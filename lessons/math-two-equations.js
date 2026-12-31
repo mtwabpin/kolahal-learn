@@ -48,6 +48,7 @@ visual('math-two-equations', (stage) => {
   const choose = (v) => { if (v === which) return; which = v; lines = true; found[1] = new Map(); };
   stage.choice({ label: 'The second equation', options: SECOND.map((e) => `$${e.left} = ${e.want}$`), get: () => which, set: choose });
   return {
+    film: { three: async (film) => { await film.set(0, 5, 1); await film.set(0, 3, 3); } },
     checks: { three: () => found[0].size >= 3, both: () => which === 0 && pair().every(fits), none: () => which === 1, all: () => which === 2 },
     solve: {
       three: () => { for (const at of [[5, 1], [4.5, 1.5], [3, 3]]) { [x, y] = at; stage.update(); } },
