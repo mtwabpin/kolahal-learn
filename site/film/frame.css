@@ -1,0 +1,71 @@
+/* The picture of the film. One unit is two pixels of the video. What moves is set by frame.js from the clock, so nothing here has a transition. */
+*, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent; }
+:root { --font: system-ui, sans-serif; --mono: ui-monospace, monospace; }
+html, body { margin: 0; padding: 0; width: 540px; height: 960px; overflow: hidden; background: var(--card); }
+body { position: relative; color: var(--text); font: 27px/1.32 var(--font); accent-color: var(--accent); user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; border: 0; }
+#lesson { position: absolute; left: var(--left); top: var(--top); width: var(--wide); height: var(--high); max-width: none; margin: 0; line-height: 1.32; }
+.scene { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; visibility: hidden; }
+.t { text-wrap: pretty; overflow-wrap: break-word; }
+.over { display: grid; }
+.over > * { grid-area: 1 / 1; }
+
+/* Words alone. */
+.lead, .ask, .title { font-size: 41px; line-height: 1.22; font-weight: 600; letter-spacing: -.01em; }
+.keep { font-size: 44px; line-height: 1.24; font-weight: 600; letter-spacing: -.01em; }
+.lead, .keep { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -54%; }
+.list { display: grid; gap: 12px; margin-top: 30px; }
+.card { display: flex; align-items: center; gap: 14px; padding: 14px 24px; min-height: 40px; border-radius: 28px; font-size: 27px; line-height: 1.28; background: var(--tile); }
+.card > span { flex: 1; }
+.card svg { flex: none; width: 34px; height: 34px; color: var(--good); }
+.lines { margin-top: 22px; padding: 14px 22px; border-radius: 20px; background: var(--tile); font: 25px/1.4 var(--mono); font-variant-ligatures: none; white-space: pre; overflow: hidden; }
+.recap { font-size: 25px; color: var(--muted); margin-bottom: 16px; }
+.right.card { font-size: 32px; font-weight: 600; background: color-mix(in srgb, var(--good) calc(var(--lit, 0) * 30%), color-mix(in srgb, var(--text) 8%, var(--card))); }
+.right.card svg { opacity: var(--lit, 0); }
+.then { font-size: 31px; line-height: 1.32; }
+.answer .over { margin-top: 30px; }
+#lesson .formula { margin-top: 30px; padding: 26px 12px; border-radius: 28px; overflow: hidden; background: var(--tile); }
+.formula math { font-size: 44px; }
+.line { font-size: 28px; color: var(--muted); margin-top: 18px; }
+
+/* The drawing with its words over it. */
+.draw .captions { position: absolute; left: 0; right: 0; top: 0; }
+.caption, .done { font-size: var(--caption, 28px); line-height: 1.3; font-weight: 500; }
+.done { display: flex; gap: 12px; }
+.done > span { flex: 1; }
+.done > svg { flex: none; width: 34px; height: 34px; margin-top: 1px; color: var(--good); }
+.work { position: absolute; left: 0; right: 0; bottom: 0; top: var(--words, 0px); display: flex; flex-direction: column; justify-content: center; }
+.stage { margin: 0 auto; width: var(--drawn, 100%); }
+.stage > div:has(> canvas) { height: var(--deep) !important; }
+.stage .tint { font-size: 22px !important; }
+.numbers { font-size: 25px; line-height: 32px; margin-top: 14px; column-gap: 24px; min-height: 32px; }
+.controls { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: end; }
+.controls > * { margin: 0 !important; flex: 1 1 100%; min-width: 0; }
+.controls > .unused { display: none; }
+.controls:not(:has(> :not(.unused))) { display: none; }
+.slider label { font-size: 24px; line-height: 30px; }
+.slider label b { padding-right: 8px; }
+.slider input { height: 40px; margin: 0; }
+.slider input::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; }
+.slider input::-webkit-slider-thumb { width: 30px; height: 30px; margin-top: -8px; }
+.controls > .stepper { flex: 1 1 128px; display: grid; grid-template: 'name name name' 'less out more' / auto 1fr auto; gap: 4px; min-height: 0; }
+.stepper .name { grid-area: name; text-align: center; font-size: 24px; line-height: 28px; }
+.stepper output { min-width: 0; font-size: 29px; line-height: 50px; font-weight: 600; }
+.stepper button { width: 50px; min-height: 50px; font-size: 30px; border-radius: calc(25px - 11px * var(--press, 0)); }
+.stepper button:disabled { opacity: 1; color: var(--muted); }
+.choice, .row { gap: 8px; padding: 0; }
+.choice button, .row button { font-size: 24px; line-height: 1.2; min-height: 54px; padding: 8px 14px; }
+.choice button { border-radius: calc(16px - 6px * var(--press, 0)); }
+.choice .on { border-radius: 27px; }
+.row button { border-radius: calc(27px - 13px * var(--press, 0)); }
+
+/* The finger. */
+#finger { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 5; opacity: 0; }
+#finger i { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; box-sizing: border-box; scale: calc(1.12 - .26 * var(--down, 0));
+  background: color-mix(in srgb, var(--text) calc(22% + 16% * var(--down, 0)), transparent); border: 2.5px solid color-mix(in srgb, var(--text) 75%, transparent);
+  box-shadow: 0 calc(10px - 8px * var(--down, 0)) calc(22px - 16px * var(--down, 0)) #0005; }
+.hand, .hand * { cursor: none; }
+
+/* What the apps cover, for the page only. */
+#safe { position: absolute; inset: 0; pointer-events: none; z-index: 6; box-sizing: border-box; border: solid color-mix(in srgb, var(--bad) 22%, transparent); border-width: var(--top) var(--end) var(--foot) var(--left); }
+#safe[hidden] { display: none; }

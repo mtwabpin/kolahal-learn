@@ -1,0 +1,57 @@
+/* The page around the film. The film itself is frame.css. */
+:root { color-scheme: light; --page: #faf4ed; --card: #fffaf3; --text: #575279; --muted: #6a6685; --accent: #a5536b; --on-accent: #fffaf3; --tile: #5752790f; --line: #dfdad9; --bad: #b4375c; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --page: #191724; --card: #26233a; --text: #e0def4; --muted: #a5a1bd; --accent: #ebbcba; --on-accent: #191724; --tile: #ffffff14; --line: #403d52; --bad: #f084a2; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.5 system-ui, sans-serif; accent-color: var(--accent); }
+main { display: grid; grid-template-columns: 1fr 400px; height: 100dvh; }
+#screen { display: grid; place-items: center; min-width: 0; min-height: 0; overflow: hidden; padding: 16px; }
+#picture { position: relative; overflow: hidden; border-radius: 16px; background: var(--film, #191724); }
+#frame { display: block; width: 540px; height: 960px; border: 0; transform-origin: 0 0; }
+#panel { overflow: auto; padding: 16px 24px 24px 8px; display: flex; flex-direction: column; gap: 16px; }
+#panel > * { flex: none; margin: 0; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 500; }
+a { color: var(--accent); min-height: 48px; display: flex; align-items: center; }
+button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 24px; background: var(--tile); color: var(--text); font: inherit; cursor: pointer; }
+button:active { border-radius: 14px; }
+button.main { background: var(--accent); color: var(--on-accent); font-weight: 500; min-width: 88px; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.bar { display: flex; align-items: center; gap: 12px; }
+.bar input { flex: 1; min-width: 0; height: 48px; margin: 0; }
+output { min-width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+.field { display: grid; gap: 4px; }
+input:is([type=text], [type=search]) { width: 100%; height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; }
+#found { display: grid; gap: 4px; margin-top: -8px; max-height: 320px; overflow: auto; }
+#found button { text-align: start; line-height: 1.3; padding: 8px 16px; border-radius: 12px; }
+#found small { display: block; color: var(--muted); font-size: 14px; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 4px; }
+.choice { display: flex; gap: 4px; }
+.choice button { flex: 1; border-radius: 12px; }
+.choice .on { background: var(--accent); color: var(--on-accent); border-radius: 24px; }
+.scene { display: flex; align-items: center; gap: 8px; }
+.scene label { display: grid; place-items: center; width: 48px; height: 48px; flex: none; margin-left: -12px; }
+.scene button { flex: 1; display: flex; justify-content: space-between; gap: 12px; align-items: center; text-align: start; padding: 0 16px; border-radius: 12px; background: none; }
+.scene button:hover, .scene .now { background: var(--tile); }
+.scene span { color: var(--muted); font-variant-numeric: tabular-nums; }
+input[type=checkbox] { width: 20px; height: 20px; margin: 0; }
+.check { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.check + .check { margin-top: -16px !important; }
+.buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.small { font-size: 14px; line-height: 20px; color: var(--muted); }
+.field + .small { margin-top: -12px !important; }
+#note { padding: 12px 16px; border-radius: 16px; background: var(--tile); }
+
+/* On a phone the choices are below, and out of the way while it plays. */
+@media (max-width: 760px) {
+  main { display: block; height: auto; }
+  #screen { height: 62dvh; padding: 8px; position: sticky; top: 0; background: var(--page); z-index: 1; }
+  #panel { overflow: visible; padding: 8px 16px 24px; }
+  .playing #screen { position: fixed; inset: 0; height: 100dvh; padding: 0; background: var(--film); z-index: 2; }
+  .playing #picture { border-radius: 0; }
+}
+/* Full screen: the film and nothing else. */
+#screen:fullscreen, .whole #screen { padding: 0; background: var(--film); }
+.whole #screen { position: fixed; inset: 0; height: 100dvh; z-index: 3; }
+#screen:fullscreen #picture, .whole #picture { border-radius: 0; }
