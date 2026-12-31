@@ -196,6 +196,8 @@ function tex(source, block = false) {
       let e = atom(), under = null, over = null;
       // A sign and not a minus: at the start, or after another sign, a bracket or a comma.
       const before = kids[kids.length - 1];
+      // A space between factors before sin and the like: 2 sin x cos y.
+      if (e.getAttribute('class') === 'name' && NAMES.has(e.textContent) && before && !/^(mo|mspace)$/.test(before.localName)) kids.push(el('mspace', [], { width: '0.17em' }));
       if (e.localName === 'mo' && /^[−+±]$/.test(e.textContent) && (!before || (before.localName === 'mo' && !/^[)\]′!|°]$/.test(before.textContent)) || before.localName === 'mspace')) {
         e.setAttribute('form', 'prefix');
         e.setAttribute('lspace', before && before.localName === 'mo' && !/^[([|{]$/.test(before.textContent) ? '0.1em' : '0');
