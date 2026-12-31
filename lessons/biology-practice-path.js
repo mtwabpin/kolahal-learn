@@ -8,7 +8,7 @@ visual('biology-practice-path', (stage) => {
   const MIDDLE = [0, 2, 5, 7];
   const edges = NEXT.flatMap((list, from) => list.map((to) => ({ from, to, strength: FIRST })));
   const edge = (from, to) => edges.find((e) => e.from === from && e.to === to);
-  let way = [0], finger = null, passes = 0, weeks = 0, forgot = false, lost = false, last = edge(0, 2), locked = false, led = false;
+  let way = [0], finger = null, passes = 0, weeks = 0, forgot = false, able = false, lost = false, last = edge(0, 2), locked = false, led = false;
   // The signal that goes by itself: the cells it came to, how far it is to the next one, and how it ended.
   let alone = null, result = null, part = 0;
 
@@ -88,7 +88,7 @@ visual('biology-practice-path', (stage) => {
 
   // ---- And by itself ----
 
-  function end(how) { run.rest(); result = how; if (how === 'stopped' && weeks) forgot = lost = true; }
+  function end(how) { run.rest(); result = how; if (how === 'through') able = true; else if (able && weeks) forgot = lost = true; }
   function move(s) {
     if (onward(alone.at(-1)) === null) return end(alone.at(-1) === 7 ? 'through' : 'stopped');
     part += s * 2.2;

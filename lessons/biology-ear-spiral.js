@@ -14,7 +14,11 @@ visual('biology-ear-spiral', (stage) => {
   const swing = (x, own) => reach(x, own) * Math.cos(TAU * ((x - own) / 0.06 + time));
   const played = () => (unknown ? UNKNOWN : tones);
   const together = () => Math.abs(placeOf(tones[0]) - placeOf(tones[1])) < 0.03;
-  const found = () => UNKNOWN.every((u) => tones.some((t) => Math.abs(placeOf(t) - placeOf(u)) < 0.016));
+  const found = () => UNKNOWN.every((u) => tones.some((t) => Math.abs(t / u - 1) < 1e-6));
+
+  /** A part of the row (0 to 1) as a tone. Near a tone of the unknown sound it goes there, so that the two lines are really the same. */
+  const toneAt = (part, near) => { const f = LOW * (HIGH / LOW) ** limit(part, 0, 1); return (unknown && UNKNOWN.find((u) => near(f, u))) || f; };
+  const byFinger = (f, u) => Math.abs(placeOf(f) - placeOf(u)) < 0.016, byKey = (f, u) => Math.abs(Math.log(f / u) / Math.log(HIGH / LOW)) < 0.005;
 
   // ---- The drawing ----
 
@@ -80,14 +84,14 @@ visual('biology-ear-spiral', (stage) => {
   stage.numbers(() => `[a:A] **${hertz(tones[0])}** | [c:B] **${hertz(tones[1])}** | ${unknown ? (found() ? 'both found' : '[b:unknown sound]') : together() ? 'one place swings' : 'two places swing'}`);
   tones.forEach((_, i) => stage.handle({
     at: () => [xOf(tones[i]), ROWS[i]], way: 'sideways',
-    to: (x) => { tones[i] = LOW * (HIGH / LOW) ** limit((x - LEFT) / (RIGHT - LEFT), 0, 1); },
-    axes: [{ label: `Tone ${'AB'[i]}, from low to high`, min: 0, max: 1, step: 0.01, get: () => Math.log(tones[i] / LOW) / Math.log(HIGH / LOW), set: (v) => { tones[i] = LOW * (HIGH / LOW) ** v; }, say: () => hertz(tones[i]) }],
+    to: (x) => { tones[i] = toneAt((x - LEFT) / (RIGHT - LEFT), byFinger); },
+    axes: [{ label: `Tone ${'AB'[i]}, from low to high`, min: 0, max: 1, step: 0.01, get: () => Math.log(tones[i] / LOW) / Math.log(HIGH / LOW), set: (v) => { tones[i] = toneAt(v, byKey); }, say: () => hertz(tones[i]) }],
   }));
   stage.choice({ label: 'What the ear hears', options: ['Your two tones', 'An unknown sound'], get: () => unknown, set: (i) => { unknown = i; } });
   stage.motion((s) => { time = (time + s * 0.7) % 1; membrane(); });
   const go = (a, b, u) => () => { tones[0] = a; tones[1] = b; unknown = u; stage.update(); };
   return {
-    checks: { deep: () => !unknown && Math.min(...tones) <= 90, one: () => !unknown && together(), unknown: () => unknown === 1 && found() },
+    checks: { deep: () => !unknown && Math.min(...tones) < 92.5, one: () => !unknown && together(), unknown: () => unknown === 1 && found() },
     solve: { deep: go(1000, 75, 0), one: go(320, 330, 0), unknown: go(2400, 200, 1) },
   };
 });
