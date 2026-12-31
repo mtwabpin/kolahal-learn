@@ -3,7 +3,7 @@
 visual('biology-atp-wheel', (stage) => {
   const W = 360, H = 320, CX = 172, CY = 168, R = 82, N = 8, GRIP = 124, LOAD = 16;
   // The angle turned so far, which of them are loaded, and how many have been used, with food and in all.
-  let turned = 0, loaded = Array(N).fill(true), used = 0, food = 0, steps = 0, dry = 0;
+  let turned = 0, loaded = Array(N).fill(true), used = 0, food = 0, steps = 0;
 
   // ---- The wheel ----
 
@@ -18,7 +18,7 @@ visual('biology-atp-wheel', (stage) => {
       // One is at the right now, and one at the left.
       const right = ((N - 1 - steps) % N + N) % N, left = (right + N / 2) % N;
       if (loaded[right]) { loaded[right] = false; used++; }
-      if (food === 0) loaded[left] = true; else dry++;
+      if (food === 0) loaded[left] = true;
       steps++;
     }
   }
@@ -84,10 +84,10 @@ visual('biology-atp-wheel', (stage) => {
     at: () => { const g = -TAU / 4 + turned; return [CX + GRIP * Math.cos(g), CY + GRIP * Math.sin(g)]; }, to: follow,
     axes: [{ label: 'Turn the wheel, in eighths', min: 0, max: 400, step: 1, get: () => Math.round(turned / TAU * N), set: (v) => turnTo(v / N * TAU), say: (v) => `${say(v / N, 2)} turns` }],
   });
-  stage.choice({ label: 'Food', options: ['With food', 'Without food'], get: () => food, set: (i) => { food = i; dry = 0; } });
-  const go = (f, by) => () => { if (food !== f) dry = 0; food = f; turnTo(turned + by * TAU); stage.update(); };
+  stage.choice({ label: 'Food', options: ['With food', 'Without food'], get: () => food, set: (i) => { food = i; } });
+  const go = (f, by) => () => { food = f; turnTo(turned + by * TAU); stage.update(); };
   return {
-    checks: { lift: () => used >= LOAD && !food, empty: () => food === 1 && dry >= 6 && !loaded.some(Boolean), again: () => food === 0 && loaded.every(Boolean) === false && loaded.filter(Boolean).length >= 4 && used > LOAD },
+    checks: { lift: () => used >= LOAD && !food, empty: () => food === 1 && !loaded.some(Boolean), again: () => food === 0 && loaded.every(Boolean) === false && loaded.filter(Boolean).length >= 4 && used > LOAD },
     solve: { lift: go(0, 1.95), empty: go(1, 1), again: go(0, 1) },
   };
 });

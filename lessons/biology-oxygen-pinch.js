@@ -56,12 +56,13 @@ visual('biology-oxygen-pinch', (stage) => {
   stage.drawn(draw);
   const show = (v) => is(v, 1).replace('= ', '');
   stage.numbers(() => `[b:sugar] for 30 [e:ATP]: **${show(sugar())}** | with [c:oxygen] **${show(burned())}**, without **${show(split())}**`);
-  const set = (v) => { open = v > 0.97 ? 1 : v < 0.03 ? 0 : v; };
+  // It stays at open, half open and shut when a finger is near.
+  const set = (v) => { open = [0, 0.5, 1].find((k) => Math.abs(v - k) < 0.045) ?? v; };
   stage.handle({ at: () => [TUBE + OPEN * open, PINCH], way: 'sideways', to: (x) => set((x - TUBE) / OPEN), axes: [{ label: 'How far the oxygen tube is open', min: 0, max: 100, step: 5, get: () => open * 100, set: (v) => set(v / 100), say: (v) => `${say(v, 0)}%` }] });
   stage.choice({ label: 'The cell', options: ['Muscle', 'Yeast'], get: () => kind, set: (i) => { kind = i; } });
   const go = (k, o) => () => { [kind, open] = [k, o]; stage.update(); };
   return {
-    checks: { half: () => Math.abs(sugar() - 8) <= 0.6, closed: () => open === 0, yeast: () => kind === 1 && open === 1 },
+    checks: { half: () => open === 0.5, closed: () => open === 0, yeast: () => kind === 1 && open === 1 },
     solve: { half: go(0, 0.5), closed: go(0, 0), yeast: go(1, 1) },
   };
 });
