@@ -10,7 +10,7 @@ visual('physics-ice-to-steam', (stage) => {
     return { i, part, t: from + (to - from) * part };
   };
 
-  const W = 360, H = 304, L = 40, R = 350, X = (q) => L + q / ALL * (R - L), Y = (t) => 226 - t * 1.42;
+  const W = 360, H = 314, L = 40, R = 345, X = (q) => L + q / ALL * (R - L), Y = (t) => 228 - t * 1.42;
   const svg = stage.svg(W, H, 'The temperature of 1 kg of water while it gets heat, from ice to steam, and a glass with what it is made of');
   for (const t of [-50, 0, 50, 100, 150]) {
     svg.add('line', { x1: L, x2: R, y1: Y(t), y2: Y(t), class: 'grid' });
@@ -60,7 +60,7 @@ visual('physics-ice-to-steam', (stage) => {
   const solve = (q) => () => { set(q); stage.update(); };
   const within = (i, low, high) => { const n = now(); return n.i === i && n.part >= low && n.part <= high; };
   return {
-    checks: { melt: () => within(1, 0.35, 0.65), hot: () => within(2, 0.9, 1) || within(3, 0, 0.02), gone: () => now().i === 4 || within(3, 0.999, 1) },
+    checks: { melt: () => within(1, 0.35, 0.65), hot: () => within(2, 0.99, 1) || within(3, 0, 0.05), gone: () => now().i === 4 || within(3, 0.999, 1) },
     solve: { melt: solve(280), hot: solve(860), gone: solve(3140) },
   };
 });
