@@ -63,7 +63,7 @@ visual('chemistry-strong-and-weak', (stage) => {
   return {
     checks: {
       thin: () => !view && apart(1, 10 ** power[1]) >= 10,
-      same: () => !view && Math.abs(ph(0) - ph(1)) < 0.06,
+      same: () => !view && round(ph(0), 1) === round(ph(1), 1),
       buffer: () => view === 1 && drops >= 10,
     },
     solve: { thin: put(0, null, -3), same: put(0, -2.9, -1), buffer: put(1, null, null, 10) },

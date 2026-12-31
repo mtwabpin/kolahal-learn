@@ -35,10 +35,10 @@ visual('chemistry-drop-by-drop', (stage) => {
   const order = PLACES.map((_, i) => PLACES[(i * 13) % PLACES.length]);
   /** The ions, each dot 0.25 mmol: what is at each place. Sodium comes with the base, chloride with the acid. */
   function dots() {
-    const n = Math.round(mmol(acid) / EACH), poured = Math.floor(base * BASE / EACH + 1e-6), out = [];
+    const n = Math.round(mmol(acid) / EACH), poured = Math.floor(base * BASE / EACH + 1e-6), over = Math.ceil(base * BASE / EACH - n - 1e-6), out = [];
     // Of the larger ones, there are 16 at most. The small ones share the rest of the places.
     for (let i = 0; i < Math.max(n - poured, 0); i++) out.push('H');
-    for (let i = 0; i < Math.max(poured - n, 0); i++) out.push('OH');
+    for (let i = 0; i < over; i++) out.push('OH');
     return { big: out, small: [n, poured] };
   }
   function draw() {

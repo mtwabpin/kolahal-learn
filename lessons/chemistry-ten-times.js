@@ -5,7 +5,8 @@ visual('chemistry-ten-times', (stage) => {
   const ph = [3, 7], COLORS = ['b', 'e'], LETTERS = ['A', 'B'];
   /** How many times ten: the steps between the two. */
   const steps = () => Math.abs(ph[0] - ph[1]);
-  const words = (n) => String(10 ** n).replace(/\B(?=(\d{3})+$)/g, ',');
+  // From a million on in words, for so many zeros don't fit.
+  const words = (n) => (n < 6 ? String(10 ** n).replace(/\B(?=(\d{3})+$)/g, ',') : `${10 ** (n % 3)} ${['million', 'billion', 'trillion'][Math.floor(n / 3) - 2]}`);
 
   const svg = stage.svg(W, H, 'A field of dots, and under it the pH scale from 0 to 14 with two pointers');
   const field = svg.group(), rest = svg.group();
