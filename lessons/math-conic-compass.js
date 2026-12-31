@@ -30,7 +30,9 @@ visual('math-conic-compass', (stage) => {
     svg.set(radius, { x1: cx, y1: cy, x2: px, y2: py });
     // The knob of the compass, as if it lay on the paper: both legs are equally long. It is on the side away from the two steps.
     const l = r * S, out = Math.sqrt(LEG * LEG - l * l / 4), side = (px - cx) * (py - cy) > 0 ? -1 : 1;
-    const [kx, ky] = [(cx + px) / 2 - side * (py - cy) / l * out, (cy + py) / 2 + side * (px - cx) / l * out];
+    // On the other side where the picture ends.
+    const place = (s) => [(cx + px) / 2 - s * (py - cy) / l * out, (cy + py) / 2 + s * (px - cx) / l * out], fits = ([x, y]) => x > 8 && x < W - 8 && y > 8 && y < H - 8;
+    const [kx, ky] = place(!fits(place(side)) && fits(place(-side)) ? -side : side);
     svg.set(legs, { d: `M${cx} ${cy}L${kx} ${ky}L${px} ${py}` });
     svg.set(knob, { cx: kx, cy: ky });
     [[cx, cy], [px, py]].forEach(([a, b], i) => { for (const e of dots[i]) svg.set(e, { cx: a, cy: b }); });
