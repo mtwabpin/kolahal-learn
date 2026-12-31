@@ -12,7 +12,7 @@ visual('math-coord-line-and-point', (stage) => {
   const svg = stage.svg(W, H, 'A line through a point on each axis, and a point P with the shortest way to the line');
   const plot = stage.plot({ svg, x: [-5, 8], y: [-4, 7], box: [X(-5), Y(7), X(8), Y(-4)], xStep: 1, yStep: 1, xName: 'x', yName: 'y', xSay: (v) => (v % 2 ? '' : say(v)), ySay: (v) => (v % 2 ? '' : say(v)) });
   const mark = (c, inside = svg) => inside.add('line', { class: c });
-  const beside = mark('c dashed', plot.inside), long = mark('a bold', plot.inside), way = mark('c heavy'), corner = svg.add('path', { class: 'c' });
+  const beside = mark('c dashed', plot.inside), long = mark('a bold', plot.inside), way = mark('c heavy', plot.inside), corner = plot.inside.add('path', { class: 'c' });
   const spots = ['a', 'a', 'c'].map((c) => [svg.add('circle', { r: 14, class: `${c} halo` }), svg.add('circle', { r: 8, class: `${c} grip` })]), name = svg.add('text', { class: 'c strong middle' }, 'P');
 
   function draw() {
@@ -26,7 +26,9 @@ visual('math-coord-line-and-point', (stage) => {
     svg.set(corner, { d: Math.abs(over) > 0.9 ? `M${at(k, 0)}L${at(k, 0.4)}L${at(0, 0.4)}` : '' });
     [[p, 0], [0, q], P].forEach(([x, y], i) => { for (const e of spots[i]) svg.set(e, { cx: X(x), cy: Y(y) }); });
     const side = over < 0 ? -1 : 1;
-    svg.set(name, { x: X(P[0]) + side * nx * 23, y: Y(P[1]) - side * ny * 23 + 5 });
+    // On the side away from the line, or beside P where the picture ends.
+    const [tx, ty] = [X(P[0]) + side * nx * 23, Y(P[1]) - side * ny * 23], fits = tx > 12 && tx < W - 12 && ty > 10 && ty < H - 10;
+    svg.set(name, fits ? { x: tx, y: ty + 5 } : { x: X(P[0]) + (P[0] > 0 ? -23 : 23), y: Y(P[1]) + 5 });
   }
   stage.drawn(draw);
   const factor = (n) => (Math.abs(n) === 1 ? '' : say(Math.abs(n)));

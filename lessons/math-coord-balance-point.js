@@ -52,7 +52,7 @@ visual('math-coord-balance-point', (stage) => {
     svg.set(support, { points: `${X(px)},${BEAM + 2} ${X(px) - 12},${BEAM + 24} ${X(px) + 12},${BEAM + 24}` });
   }
   stage.drawn(draw);
-  const point = ([x, y]) => `(${say(x)}, ${say(y)})`;
+  const point = (p) => `(${p.map((v) => (exact(v) ? '' : '≈ ') + say(v)).join(', ')})`;
   stage.numbers(() => `BD : DC = [a:${ratio(d)[0]}] : [b:${ratio(d)[1]}], [d:D] ${point(D())} | AP : PD = [a:${ratio(p)[0]}] : [b:${ratio(p)[1]}], [e:P] ${point(P())}`);
   const setD = (v) => { d = limit(Math.round(v), 2, 10); }, setP = (v) => { p = limit(Math.round(v), 2, 10); };
   /** How far along the line from a to b the place is, in twelfths. */

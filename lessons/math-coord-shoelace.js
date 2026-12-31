@@ -35,7 +35,7 @@ visual('math-coord-shoelace', (stage) => {
       svg.set(rims[i], { x1: mx, y1: my, x2: u, y2: v });
       for (const e of spots[i].slice(0, 2)) svg.set(e, { cx: x, cy: y });
       // The name on the side away from the triangle's middle, or above for three on a line. Where the board ends, straight up or down.
-      const [dx, dy] = sign ? [x - middle[0], y - middle[1]] : [0, -1], l = Math.hypot(dx, dy), fits = (v) => v > Y(SIZE) + 6 && v < BOTTOM - 4;
+      const [dx, dy] = sign ? [x - middle[0], y - middle[1]] : [0, -1], l = Math.hypot(dx, dy), fits = (v) => v > 9 && v < BOTTOM - 4;
       let [nx, ny] = [x + dx / l * 23, y + dy / l * 23];
       if (!fits(ny) || nx < LEFT + 6 || nx > X(SIZE) - 6) [nx, ny] = [limit(x, LEFT + 8, X(SIZE) - 8), y + (fits(y + Math.sign(dy) * 23) ? Math.sign(dy) || -1 : fits(y - 23) ? -1 : 1) * 23];
       svg.set(spots[i][2], { x: nx, y: ny + 5 });
