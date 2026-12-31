@@ -81,9 +81,11 @@ visual('chemistry-orbital-cloud', (stage) => {
   });
   stage.buttons([['Once', () => more(1)], ['1000 times', () => more(1000)], ['Clear', () => { start(1); motion.rest(); }]]);
   const enough = () => dots.length >= 1000 && !due;
+  // By chance the tallest bar can be one beside 53 pm: that one is right too.
+  const tallest = () => (ball >= 45 && ball < 65) || bins[slot()] === Math.max(...bins);
   const go = (r) => () => { while (dots.length < 1000) look(); due = 0; if (r) ball = r; stage.update(); };
   return {
-    checks: { catch: enough, most: () => enough() && !stage.held && ball >= 45 && ball < 65, ninety: () => enough() && !stage.held && Math.abs(inside() - 0.9) < 0.02 },
+    checks: { catch: enough, most: () => enough() && !stage.held && tallest(), ninety: () => enough() && !stage.held && Math.abs(inside() - 0.9) < 0.02 },
     solve: { catch: go(), most: go(55), ninety: () => { go()(); const all = dots.map((d) => d.r).sort((p, q) => p - q); ball = all[Math.floor(all.length * 0.9)]; stage.update(); } },
     film: { catch: async (film) => { await film.press('1000 times', 1.6); } },
   };

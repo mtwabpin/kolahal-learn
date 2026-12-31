@@ -59,7 +59,7 @@ visual('chemistry-orbital-mix', (stage) => {
     for (let i = 0; i < Math.min(fit, 40); i++) bar.add('rect', { x: x0 + i * wide, y, width: Math.min(wide, x1 - x0 - i * wide), height: h, rx: 4, class: i < 2 ? 'a area bold' : 'f area dashed' });
     if (wide > 52) for (let i = 0; i < fit; i++) bar.add('text', { x: x0 + (i + 0.5) * wide, y: y + 23, class: `middle ${i < 2 ? 'a strong' : ''}` }, `${say(s * 100, 0)}%`);
     const rest = 1 - fit * s, k = kindOf();
-    bar.add('text', { x: CX, y: y + h + 20, class: 'middle' }, !s ? 'no s in them: two pure p orbitals' : k ? `${k[1]} equal orbitals use it up: ${k[2]}` : `room for ${fit} such orbitals, and ${say(rest * 100, 0)}% is left over`);
+    bar.add('text', { x: CX, y: y + h + 20, class: 'middle' }, !s ? 'no s in them: two pure p orbitals' : k ? `${k[1]} equal orbitals use it up: ${k[2]}` : `enough s for ${fit} of them, and ${say(rest * 100, 0)}% is left over`);
   }
   stage.drawn(draw);
   stage.numbers(() => `[b:angle] ${is(angle, 1)}° | [a:s in each] ${is(share() * 100, 0)}%`);

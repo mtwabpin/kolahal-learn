@@ -23,7 +23,8 @@ visual('chemistry-orbital-sheet', (stage) => {
       k.dots.push({ p: w.map((v) => v * r), plus: k.sign(w) > 0 });
     }
   }
-  const TILT = 0.38, SIZE = 142;
+  // Seen a little from above, and d more so, or its four parts would lie behind each other.
+  const TILT = [0.38, 0.38, 0.85], SIZE = 142;
   let kind = 1, turn = KINDS[1].from, found = new Set(), low = turn, high = turn;
   /** How far a dot is to the right of the sheet when the cloud is turned by some degrees. */
   const right = (p, deg) => p[0] * Math.cos(deg * TAU / 360) + p[2] * Math.sin(deg * TAU / 360);
@@ -47,7 +48,7 @@ visual('chemistry-orbital-sheet', (stage) => {
     g.fillRect(CX - 5, 6, 10, H - 12);
     g.globalAlpha = 0.8; g.strokeStyle = b; g.lineWidth = 1;
     g.strokeRect(CX - 5, 6, 10, H - 12);
-    const t = turn * TAU / 360, [cos, sin, up, down] = [Math.cos(t), Math.sin(t), Math.cos(TILT), Math.sin(TILT)];
+    const t = turn * TAU / 360, [cos, sin, up, down] = [Math.cos(t), Math.sin(t), Math.cos(TILT[kind]), Math.sin(TILT[kind])];
     const all = k.dots.map((d) => {
       const x = d.p[0] * cos + d.p[2] * sin, z = -d.p[0] * sin + d.p[2] * cos;
       return { x, y: d.p[1] * up + z * down, z: z * up - d.p[1] * down, d };
