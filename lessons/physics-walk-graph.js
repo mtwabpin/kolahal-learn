@@ -2,7 +2,7 @@
 visual('physics-walk-graph', (stage) => {
   const END = 10, FAR = 8, LINE = [[0, 2], [3, 7], [5.5, 7], [8, 2], [END, 2]];
   // The walk: where the walker is now, the time, and [time, position] of each moment.
-  let at = 5, t = END, trail = [[0, 1], [4, 3], [6, 3], [END, 5]], follow = 0, free = true;
+  let at = 5, t = END, trail = [[0, 1], [4, 3], [6, 3], [END, 5]], follow = 0, free = true, pace = 1; // pace: the film goes through the seconds faster
   /** The position that the dashed line asks for at a time. */
   const asked = (time) => { const i = Math.max(1, LINE.findIndex(([u]) => u >= time)), [[u, a], [w, b]] = [LINE[i - 1], LINE[i]]; return a + (b - a) * (time - u) / (w - u); };
   /** How far the walk was from the dashed line, on average over the time. */
@@ -12,11 +12,11 @@ visual('physics-walk-graph', (stage) => {
     return sum / (t || 1);
   }
   /** Whether the walker has stood far away for the last two seconds. */
-  const stood = () => t > 2 && at >= 5.5 && Math.abs(trail.findLast(([u]) => u <= t - 2)[1] - at) < 0.3 && trail.every(([u, p]) => u < t - 2 || Math.abs(p - at) < 0.3);
+  const stood = () => t > 2 && at >= 5.9 && Math.abs(trail.findLast(([u]) => u <= t - 2)[1] - at) < 0.3 && trail.every(([u, p]) => u < t - 2 || Math.abs(p - at) < 0.3);
 
   const W = 360, H = 292, ROAD = 34;
   const svg = stage.svg(W, H, 'A street from above with a walker on it, and beside it a graph of the position over time');
-  const plot = stage.plot({ svg, x: [0, END], y: [0, FAR], box: [92, 14, 348, 262], xStep: 2, yStep: 2, xName: 'time in s', yName: 'position in m' });
+  const plot = stage.plot({ svg, x: [0, END], y: [0, FAR], box: [92, 18, 348, 264], xStep: 2, yStep: 2, xName: 'time in s', yName: 'position in m' });
   svg.add('rect', { x: ROAD - 22, y: 8, width: 44, height: plot.bottom - 8, rx: 6, class: 'f area plain', style: 'fill-opacity:.16' });
   svg.add('line', { x1: ROAD, x2: ROAD, y1: 16, y2: plot.bottom - 6, style: 'stroke:var(--muted);stroke-dasharray:9 11;stroke-opacity:.6' });
   svg.add('path', { d: `M${ROAD - 22} ${plot.bottom + 1}H${ROAD + 22}`, class: 'd heavy' });
@@ -39,14 +39,14 @@ visual('physics-walk-graph', (stage) => {
     svg.set(pen, { cx: x, cy: y });
   }
   const clock = stage.motion((s) => {
-    t = Math.min(t + s, END);
+    t = Math.min(t + s * pace, END);
     trail.push([t, at]);
     if (t === END) clock.rest();
     stage.update();
   }, { go: false, held: false });
-  /** The first move starts the clock. When it has run out, the next touch begins a walk from where the walker is. */
+  /** The first move starts the clock. When it has run out, the walker stays, and the next touch begins a walk from there. */
   function walk(to) {
-    if (t >= END && free) { t = 0; trail = [[0, at]]; }
+    if (t >= END) { if (!free) return; t = 0; trail = [[0, at]]; }
     free = false;
     at = limit(to, 0, FAR);
     if (t < END && !clock.on) clock.go();
@@ -64,10 +64,21 @@ visual('physics-walk-graph', (stage) => {
   const set = (mode, list) => () => { clock.rest(); [follow, trail, t] = [mode, list, END]; at = list.at(-1)[1]; stage.update(); };
   return {
     checks: {
-      stand: () => !follow && trail[0][1] < at - 0.3 && stood(),
+      stand: () => !follow && trail.some(([, p]) => Math.abs(p - at) > 0.3) && stood(),
       home: () => !follow && at <= 0.5 && trail.some(([, p]) => p >= 4),
-      line: () => follow === 1 && t === END && off() <= 0.9,
+      line: () => follow === 1 && t === END && off() < 0.95,
     },
     solve: { stand: set(0, [[0, 1], [4, 6], [7, 6], [8, 6], [END, 6]]), home: set(0, [[0, 6], [3, 6], [8, 0], [END, 0]]), line: set(1, LINE) },
+    film: {
+      line: async (film) => {
+        const go = (x, y) => walk(plot.yAt(y)), [low, high] = [[ROAD, plot.Y(2)], [ROAD, plot.Y(7)]];
+        await film.set(1, 1);
+        pace = 3.7;
+        await film.move(low, high, 1, go);
+        await film.move(high, low, 0.8, go);
+        await film.wait(0.9);
+        pace = 1;
+      },
+    },
   };
 });

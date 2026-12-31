@@ -18,7 +18,7 @@ visual('physics-speed-line', (stage) => {
   // One second of it: how much the speed changes.
   const flat = plot.points([], 'b bold dashed'), rise = plot.points([], 'b heavy'), more = svg.add('text', { class: 'b strong' });
   const grips = v.map(() => [svg.add('circle', { r: 14, class: 'a halo' }), svg.add('circle', { r: 8, class: 'a grip' })]);
-  const along = (m) => 20 + m * 10;
+  const along = (m) => 26 + m * 9.8;
   svg.add('line', { x1: along(0), x2: along(32), y1: ROAD, y2: ROAD, class: 'axis' });
   for (let m = 0; m <= 32; m += 8) svg.add('text', { x: along(m), y: ROAD + 32, class: 'middle' }, `${m}${m ? ' m' : ''}`);
   for (let m = 0; m <= 32; m += 2) svg.add('line', { x1: along(m), x2: along(m), y1: ROAD, y2: ROAD + (m % 8 ? 4 : 8), class: 'axis' });

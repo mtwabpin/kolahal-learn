@@ -5,7 +5,7 @@ visual('physics-round-velocity', (stage) => {
   const r = () => RADII[size], rad = () => turn / 360 * TAU;
   const change = () => 2 * v * Math.sin(rad() / 2), time = () => rad() * r() / v;
 
-  const W = 360, H = 266, CX = 114, CY = 136, M = 12.6, N = 18, SX = 338, SY = 136;
+  const W = 360, H = 266, CX = 122, CY = 136, M = 12, N = 17, SX = 338, SY = 136;
   const svg = stage.svg(W, H, 'A round path from above with a ball at A and later at B, and beside it their two velocities from one point');
   const ring = svg.add('circle', { cx: CX, cy: CY, class: 'f' }), arc = svg.add('path', { class: 'f heavy' });
   const spoke = svg.add('line', { x1: CX, y1: CY, class: 'c dashed' });

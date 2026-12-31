@@ -1,7 +1,7 @@
 // A throw: a barrel is turned, and the ball's shadows on the wall and on the ground show its two motions apart.
 visual('physics-throw-shadows', (stage) => {
   const SPEED = 20, G = 10, BUCKET = 40 * Math.sin(TAU / 6), BEAT = 0.5;
-  let angle = 25, time = null;
+  let angle = 25, time = null, pace = 1; // pace: the film throws faster
   const found = new Set(); // from which side of 45° the bucket was hit
   const rad = () => angle / 360 * TAU, up = () => SPEED * Math.sin(rad()), along = () => SPEED * Math.cos(rad());
   const height = (t) => up() * t - G / 2 * t * t, far = (t) => along() * t, lands = () => 2 * up() / G;
@@ -25,6 +25,8 @@ visual('physics-throw-shadows', (stage) => {
     const all = lands();
     if (!stage.held && angle === 30) found.add('flat');
     if (!stage.held && angle === 60) found.add('steep');
+    // Hit by chance in the tasks before: the shot that goes farthest is between them.
+    if (!stage.held && angle === 45 && found.size === 2) found.clear();
     svg.set(path, { d: Array.from({ length: 41 }, (_, i) => `${i ? 'L' : 'M'}${round(X(far(all * i / 40)), 1)} ${round(Y(height(all * i / 40)), 1)}`).join('') });
     dots.clear();
     for (let t = BEAT; t < all; t += BEAT) {
@@ -41,7 +43,7 @@ visual('physics-throw-shadows', (stage) => {
     svg.set(barrel, { x2: gx - Math.cos(rad()) * 8, y2: gy + Math.sin(rad()) * 8 });
     for (const e of [halo, grip]) svg.set(e, { cx: gx, cy: gy });
   }
-  const fly = stage.motion((s) => { time += s; if (time >= lands()) { time = lands(); fly.rest(); } draw(); }, { go: false });
+  const fly = stage.motion((s) => { time += s * pace; if (time >= lands()) { time = lands(); fly.rest(); } draw(); }, { go: false });
   stage.drawn(draw);
   stage.numbers(() => `Angle ${angle}° | In the air [b:${say(lands(), 1)} s] | Lands at [a:${say(far(lands()), 1)} m]`);
   const set = (a) => { angle = limit(snap(a, 5), 15, 85); time = null; fly.rest(); };
@@ -54,5 +56,6 @@ visual('physics-throw-shadows', (stage) => {
   return {
     checks: { long: () => !stage.held && lands() > 3.5, far: () => !stage.held && angle === 45, twice: () => found.size === 2 },
     solve: { long: put(70), far: put(45), twice: put(30, 60) },
+    film: { twice: async (film) => { await film.set(0, 30); await film.set(0, 60); pace = 2.5; await film.press('Throw', 1.6); pace = 1; } },
   };
 });
