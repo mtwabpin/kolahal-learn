@@ -45,7 +45,7 @@ visual('chemistry-mole-scales', (stage) => {
   return {
     checks: {
       one: () => grams[0] === 12,
-      same: () => other === 0 && grams[0] > 0 && Math.abs(moles(0) - moles(1)) < 0.03 && moles(1) > 0.9,
+      same: () => other === 0 && grams[0] > 0 && grams[0] * OTHERS[0].molar === grams[1] * CARBON.molar,
       water: () => other === 1 && grams[1] === 36,
     },
     solve: { one: put(0, 12, 30), same: put(0, 12, 56), water: put(1, null, 36) },

@@ -1,9 +1,9 @@
 // Speed and equilibrium: molecules of two gases in a box. When a blue pair meets a yellow one they may swap partners,
 // and two mixed pairs may swap back. A finger pushes the wall in, and a curve shows how much is mixed.
 visual('chemistry-there-and-back', (stage) => {
-  const COUNT = 120, W = 360, H = 316, L = 8, T = 8, WIDE = 330, TALL = 166, REACH = 7, LOOK = 10, SPAN = 40;
+  const COUNT = 120, W = 360, H = 316, L = 8, T = 8, WIDE = 330, TALL = 166, REACH = 7, LOOK = 5, SPAN = 20;
   // How fast the molecules go in units a second, and how often a meeting of two unlike pairs changes them.
-  const HEAT = [{ speed: 80, change: 0.012 }, { speed: 115, change: 0.075 }], BACK = 2 / 9;
+  const HEAT = [{ speed: 80, change: 0.024 }, { speed: 115, change: 0.15 }], BACK = 2 / 9;
   let hot = 0, wide = 1, all, time, trace, last = [], events, run, before = null, half = null, halfBefore = null, from = 0;
   const g = stage.canvas(W, H, 'Molecules in a box, and a curve of how many are mixed pairs');
 
@@ -53,9 +53,12 @@ visual('chemistry-there-and-back', (stage) => {
   const there = () => events.filter(([, way]) => way).length, back = () => events.length - there();
   const even = () => time > LOOK && Math.min(there(), back()) >= 4 && Math.abs(there() - back()) <= 0.15 * (there() + back());
 
+  // The colors and the font are asked for when the theme or a control changed, not for each picture: that takes longer than all the balls.
+  let look;
+  const looks = () => { look = { colors: ['a', 'b', 'e', 'text', 'muted', 'line', 'card'].map((n) => stage.color(n)), font: `13px ${getComputedStyle(document.body).fontFamily}` }; };
   function draw() {
-    g.clear();
-    const [a, b, e, text, muted, line, card] = ['a', 'b', 'e', 'text', 'muted', 'line', 'card'].map((n) => stage.color(n));
+    g.clearRect(0, 0, W, H);
+    const [a, b, e, text, muted, line, card] = look.colors;
     const right = L + WIDE * wide;
     g.globalAlpha = 0.09;
     g.fillStyle = a;
@@ -81,7 +84,7 @@ visual('chemistry-there-and-back', (stage) => {
     // The curve below: how much is mixed pairs, now and in the run before.
     const [x0, x1, y0, y1] = [42, W - 10, H - 20, 204], start = Math.max(0, time - SPAN);
     const X = (t) => x0 + (t - start) / SPAN * (x1 - x0), Y = (v) => y0 - v * (y0 - y1);
-    g.font = `13px ${getComputedStyle(document.body).fontFamily}`;
+    g.font = look.font;
     g.lineWidth = 1;
     for (const v of [0, 0.5, 1]) {
       g.strokeStyle = v ? line : muted;
@@ -99,7 +102,7 @@ visual('chemistry-there-and-back', (stage) => {
     curve(trace, e, 2.5, [], 0);
   }
   begin(0);
-  stage.drawn(draw);
+  stage.drawn(() => { looks(); draw(); });
   let sum = 0;
   const motion = stage.motion((s) => {
     step(s);

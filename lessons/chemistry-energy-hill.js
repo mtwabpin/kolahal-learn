@@ -7,7 +7,7 @@ visual('chemistry-energy-hill', (stage) => {
     { hill: [75, 23], end: -98, from: 'hydrogen peroxide', into: 'water and oxygen' },
     { hill: [90, 55], end: 40, from: 'at the start', into: 'products' },
   ];
-  const W = 360, H = 284, ZERO = 150, SCALE = 1.05, WALL = 22, START = 84, TOP = 190, END = 292, LAST = 346, HIGHEST = 120;
+  const W = 360, H = 284, ZERO = 150, SCALE = 1.05, WALL = 22, START = 84, TOP = 190, END = 292, LAST = 343, HIGHEST = 120;
   let kind = 0, helped = 0, x = START, speed = 0, rub = false, given = 0, push = 0;
 
   const hill = (h = helped) => KINDS[kind].hill[h], end = () => KINDS[kind].end;
@@ -26,7 +26,7 @@ visual('chemistry-energy-hill', (stage) => {
 
   const svg = stage.svg(W, H, 'A curve with a valley, a hill and another valley, and a ball on it');
   const Y = (e) => ZERO - e * SCALE;
-  const path = (h) => Array.from({ length: 163 }, (_, k) => WALL + k * 2).map((p, k) => `${k ? 'L' : 'M'}${p} ${round(Y(energy(p, h)), 1)}`).join('');
+  const path = (h) => Array.from({ length: 161 }, (_, k) => WALL + k * 2).map((p, k) => `${k ? 'L' : 'M'}${p} ${round(Y(energy(p, h)), 1)}`).join('');
   svg.add('line', { x1: START, x2: W - 6, y1: ZERO, y2: ZERO, class: 'dashed' });
   const before = svg.add('path', { class: 'f dashed' }), curve = svg.add('path', { class: 'heavy' });
   const level = svg.add('line', { class: 'e dashed' });

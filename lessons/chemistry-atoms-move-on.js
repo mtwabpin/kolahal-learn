@@ -84,7 +84,7 @@ visual('chemistry-atoms-move-on', (stage) => {
   // The larger scene has nine atoms. The smaller one leaves three handles unused.
   const handles = Array.from({ length: 9 }, (_, i) => stage.handle({
     at: () => (atoms[i] ? spot(atoms[i]) : [0, 0]),
-    to: (x, y) => { if (atoms[i]) atoms[i].finger = [limit(x, 14, W - 14), limit(y, 14, H - 14)]; },
+    to: (x, y) => { if (atoms[i]) atoms[i].finger = [limit(x, 18, W - 18), limit(y, 18, H - 18)]; },
     axes: [{
       label: `Atom ${i + 1}: its place after the reaction`, min: 0, max: 9, step: 1, get: () => (atoms[i]?.at ?? -1) + 1,
       set: (v) => { const a = atoms[i]; if (!a) return; if (v < 1) a.at = null; else if (v <= slots.length && free(a, v - 1)) a.at = v - 1; },
