@@ -1,0 +1,27 @@
+<!-- The page of every lesson in Kolahal: a web card. learn.lua gives it the lesson, and the drawing it needs is a file of its own. -->
+<link rel="stylesheet" href="kit.css">
+<div id="lesson"></div>
+<script src="kit.js"></script>
+<script>
+const loaded = {};
+const load = (file) => loaded[file] ??= new Promise((good, bad) => {
+  const s = Object.assign(document.createElement('script'), { src: file, onload: good, onerror: bad });
+  document.head.append(s);
+});
+Object.assign(host, {
+  done: (id, results, then) => kolahal.run(`done ${id} ${results ? results.map(Number).join('') : '-'} ${then}`),
+  practiced: (ids, results) => kolahal.run(`practiced ${results.map(Number).join('')}`),
+});
+let shown = '';
+async function show(data) {
+  if (!data || JSON.stringify(data) === shown) return;
+  shown = JSON.stringify(data);
+  host.later = data.later ?? '';
+  if (data.questions && !data.move) return practice(data);
+  if (data.solid) await load('solid.js');
+  await load(`${data.move.visual}.js`);
+  if (shown === JSON.stringify(data)) lesson(data);
+}
+show(kolahal.data);
+kolahal.ondata = show;
+</script>

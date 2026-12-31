@@ -1,0 +1,135 @@
+/* What every lesson looks like, in Kolahal and on the website. The colors are the page's: Kolahal gives the theme's,
+   and the website its own (site/site.css). A thing of a lesson has one color, --c, in the words, in the formula and in
+   the drawing: .a to .f name them. */
+html { direction: ltr; }
+body { padding: 12px 16px 16px; }
+#lesson { max-width: 480px; margin: 0 auto; line-height: 1.5; }
+#lesson p { margin: 0; }
+#lesson [hidden] { display: none !important; }
+#lesson :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.a { --c: var(--info); } .b { --c: var(--warn); } .c { --c: var(--bad); }
+.d { --c: var(--good); } .e { --c: var(--accent); } .f { --c: var(--muted); }
+#lesson :is(b, i, span, mrow).tint { color: var(--c); font-weight: 600; font-style: normal; }
+.said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The steps: five bars. One you have been to takes you back to it. */
+#steps { display: flex; gap: 6px; }
+#steps button { flex: 1; min-height: 0; height: 32px; padding: 0; border-radius: 8px; background: none; display: flex; align-items: center; }
+#steps button::before { content: ''; flex: 1; height: 6px; border-radius: 3px; background: var(--line); transition: background .2s; }
+#steps .been::before { background: color-mix(in srgb, var(--accent) 45%, var(--card)); }
+#steps .now::before { background: var(--accent); }
+#steps button:disabled { opacity: 1; }
+.kicker { font-size: 14px; line-height: 20px; color: var(--muted); margin: 0 0 4px !important; }
+.words { margin-top: 4px; }
+.words > * + * { margin-top: 12px !important; }
+.big { font-size: 20px; line-height: 28px; font-weight: 500; }
+.small { font-size: 14px; line-height: 20px; color: var(--muted); }
+
+/* Answers to choose from. */
+.options { display: grid; gap: 8px; margin-top: 16px; }
+.options button { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 20px; text-align: start; line-height: 1.4;
+  background: var(--tile); color: var(--text); border-radius: 28px; transition: border-radius .2s, background .2s; }
+.options button span { flex: 1; }
+.options button svg { flex: none; width: 24px; height: 24px; }
+.options .picked, .options .right, .options .wrong { border-radius: 16px; }
+.options .picked { background: color-mix(in srgb, var(--accent) 28%, var(--card)); }
+.options .right { background: color-mix(in srgb, var(--good) 28%, var(--card)); }
+.options .wrong { background: color-mix(in srgb, var(--bad) 20%, var(--card)); }
+.options.done button:not(.right, .picked, .wrong) { opacity: .55; }
+.verdict { margin-top: 16px !important; padding: 12px 16px; border-radius: 16px; background: var(--tile); }
+.verdict b:first-child { color: var(--c); }
+
+/* A number to type, with keys of its own: a web card of Kolahal has no keyboard. */
+.typed { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; min-height: 64px; box-sizing: border-box; padding: 8px 16px;
+  border-radius: 16px; background: var(--tile); font-size: 28px; line-height: 40px; font-variant-numeric: tabular-nums; }
+.typed.right { background: color-mix(in srgb, var(--good) 28%, var(--card)); }
+.typed.wrong { background: color-mix(in srgb, var(--bad) 20%, var(--card)); }
+.typed small { font-size: 18px; color: var(--muted); }
+.typed .none { color: var(--muted); }
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.keys button { min-height: 52px; padding: 0; border-radius: 26px; background: var(--tile); color: var(--text); font-size: 20px; }
+.keys button:active { border-radius: 14px; }
+.keys .check { grid-row: span 2; background: var(--accent); color: var(--on-accent); font-size: 16px; }
+.keys button:disabled { opacity: .5; }
+
+/* The buttons at the foot of a step. */
+.foot { display: flex; gap: 8px; margin-top: 20px; }
+.foot button { flex: 1; min-height: 56px; border-radius: 28px; font-weight: 500; transition: border-radius .2s; }
+.foot button:active, .options button:active { border-radius: 14px; }
+button.tonal { background: var(--tile); color: var(--text); }
+
+/* The drawing. A finger on it moves what is in it, so it is never taller than half of the window (kit.js). */
+.stage { position: relative; margin: 8px auto 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.stage svg, .stage canvas { display: block; width: 100%; overflow: visible; }
+.stage canvas { border-radius: 16px; }
+.stage text { font-family: var(--font); font-size: 13px; fill: var(--c, var(--muted)); stroke: var(--card); stroke-width: 4px; paint-order: stroke; }
+.stage :is(line, path, circle, rect, ellipse, polygon, polyline) { fill: none; stroke: var(--c, var(--muted)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.stage svg .axis { stroke: var(--muted); stroke-opacity: .8; }
+.stage svg .grid { stroke: var(--line); stroke-width: 1; }
+.stage svg .dashed { stroke-dasharray: 3 5; }
+.stage svg .bold { stroke-width: 2.5; }
+.stage svg .heavy { stroke-width: 4; }
+.stage svg .area { fill: var(--c, var(--muted)); fill-opacity: .3; }
+.stage svg .solid { fill: var(--c, var(--muted)); }
+.stage svg .plain { stroke: none; }
+.stage svg .dot { fill: var(--c, var(--text)); stroke: var(--card); stroke-width: 2; }
+.stage svg .grip { fill: var(--c, var(--text)); stroke: var(--card); stroke-width: 3; }
+.stage svg .halo { stroke: var(--c, var(--text)); stroke-width: 1.5; stroke-opacity: .5; }
+.stage svg text.strong { font-size: 15px; font-weight: 600; fill: var(--c, var(--text)); }
+.stage svg text.on { stroke: none; fill: var(--card); font-weight: 600; } /* on a filled shape */
+.stage svg .middle { text-anchor: middle; }
+.stage svg .end { text-anchor: end; }
+.handle { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; touch-action: none; }
+.handle.sideways { touch-action: pan-y; }
+.handle.upright { touch-action: pan-x; }
+.handle input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; pointer-events: none; }
+.handle:focus-within:has(:focus-visible) { outline: 2px solid var(--text); }
+.numbers { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 16px; margin-top: 8px; min-height: 24px; line-height: 24px;
+  font-variant-numeric: tabular-nums; text-align: center; }
+
+/* What changes the drawing. */
+.controls { margin-top: 8px; }
+.controls > * + * { margin-top: 4px; }
+.slider label { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 8px; font-size: 14px; line-height: 20px; }
+.slider label b { color: var(--c); font-weight: 600; padding-right: 4px; }
+.slider input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; min-height: 0; margin: -4px 0 -6px;
+  background: none; border-radius: 12px; touch-action: pan-y; }
+.slider input::-webkit-slider-runnable-track { height: 12px; border-radius: 6px;
+  background: linear-gradient(90deg, var(--c, var(--accent)) var(--filled, 0%), var(--line) var(--filled, 0%)); }
+.slider input::-moz-range-track { height: 12px; border-radius: 6px; background: var(--line); }
+.slider input::-moz-range-progress { height: 12px; border-radius: 6px; background: var(--c, var(--accent)); }
+.slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -6px; border-radius: 50%;
+  background: var(--c, var(--accent)); border: 4px solid var(--card); box-sizing: border-box; box-shadow: 0 0 0 2px var(--c, var(--accent)); }
+.slider input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--c, var(--accent)); border: 4px solid var(--card); }
+.stepper { display: flex; align-items: center; gap: 8px; min-height: 52px; }
+.stepper .name { flex: 1; }
+.stepper .name b { color: var(--c); }
+.stepper output { min-width: 40px; text-align: center; font-size: 18px; font-variant-numeric: tabular-nums; }
+.stepper button { width: 48px; padding: 0; background: var(--tile); color: var(--text); font-size: 24px; line-height: 1; }
+.stepper button:disabled { opacity: .4; }
+.choice { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 0; }
+.choice button { flex: 1 1 auto; padding: 0 14px; background: var(--tile); color: var(--text); border-radius: 12px; transition: border-radius .2s; }
+.choice .on { background: var(--accent); color: var(--on-accent); border-radius: 24px; }
+.row { display: flex; gap: 8px; padding: 4px 0; }
+.row button { flex: 1; background: var(--tile); color: var(--text); }
+
+/* What to do with it. */
+.task { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 16px; min-height: 48px; border-radius: 16px; background: var(--tile); }
+.task > div { flex: 1; }
+.task p + p { margin-top: 2px !important; }
+.task.right { background: color-mix(in srgb, var(--good) 24%, var(--card)); }
+.task button { flex: none; }
+
+/* What it is called. */
+.formula { overflow-x: auto; padding: 12px 16px; border-radius: 16px; background: var(--tile); text-align: center; }
+.formula math { font-size: 22px; }
+.words math { font-size: 1.08em; }
+math mi { font-style: italic; text-transform: none; } math .prime { font-size: 1.35em; line-height: 1; } math .name { font-style: normal; }
+math .tint { color: var(--c); }
+math .large { font-size: 1.5em; } math .cases mtd { text-align: left; }
+math mtd { padding: .15em .45em; }
+.terms { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; align-items: baseline; }
+.terms dt { font-weight: 600; max-width: 11em; } .terms dd { margin: 0; color: var(--muted); }
+.keep { font-size: 22px; line-height: 32px; font-weight: 500; }
+@media (max-width: 340px) { .terms { grid-template-columns: 1fr; gap: 0; } .terms dd { margin-bottom: 8px; } }
+@media (prefers-reduced-motion: reduce) { #lesson * { transition: none !important; } }

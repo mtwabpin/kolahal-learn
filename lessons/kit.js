@@ -1,0 +1,818 @@
+// The kit of every lesson: its five steps, its questions, and what a drawing is made of. docs/lessons.md says how to write one.
+//
+// A lesson is data (courses/<subject>/<chapter>.json) and one drawing (lessons/<name>.js), which calls visual(name, make).
+// The page that shows it, in Kolahal or on the website, gives the data and gets the answers: see `host` at the end.
+'use strict';
+
+// ---- Numbers ----
+
+const round = (n, digits = 2) => Number(Number(n).toFixed(digits)) + 0;
+/** A number in words, with a real minus sign: say(-0.5) is "−0.5". */
+const say = (n, digits = 2) => String(round(n, digits)).replace('-', '−');
+const exact = (n, digits = 2) => Math.abs(n - round(n, digits)) < 1e-9;
+/** "= 0.5", or "≈ 0.33" for one that is rounded: a rounded number is never shown as exact. */
+const is = (n, digits = 2) => `${exact(n, digits) ? '=' : '≈'} ${say(n, digits)}`;
+const limit = (n, low, high) => Math.min(high, Math.max(low, n));
+/** The nearest step, without the dust of 0.1 + 0.2. */
+const snap = (n, step) => round(Math.round(n / step) * step, 6);
+const TAU = Math.PI * 2;
+
+// ---- Elements ----
+
+/** make('p', 'small', 'text', child…): an element with a class and what is in it. Text is put in as text, never read as HTML. */
+function make(tag, className, ...inside) {
+  const e = document.createElement(tag);
+  if (className) e.className = className;
+  e.append(...inside.filter((x) => x != null));
+  return e;
+}
+const SVG = 'http://www.w3.org/2000/svg';
+const icon = (path) => {
+  const s = document.createElementNS(SVG, 'svg'), p = document.createElementNS(SVG, 'path');
+  s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('aria-hidden', 'true');
+  p.setAttribute('d', path);
+  p.setAttribute('fill', 'currentColor');
+  s.append(p);
+  return s;
+};
+const CHECK = 'M9.55 18 3.85 12.3 5.27 10.88 9.55 15.15 18.72 5.97 20.15 7.4Z';
+const CROSS = 'M6.4 19 5 17.6 10.6 12 5 6.4 6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4Z';
+
+/**
+ * Calls act() for a tap on [button]. Right after a flick of a slider the browser takes the next tap as the end of a fling
+ * and sends no click, so a finger that lifts on the button counts by itself.
+ */
+function press(button, act) {
+  let lifted = -1000;
+  button.addEventListener('pointerup', (event) => {
+    const b = button.getBoundingClientRect(), { clientX: x, clientY: y } = event;
+    if (button.disabled || event.pointerType !== 'touch' || x < b.left || x > b.right || y < b.top || y > b.bottom) return;
+    lifted = event.timeStamp;
+    act();
+  });
+  button.addEventListener('click', (event) => { if (event.timeStamp - lifted > 500) act(); });
+  return button;
+}
+const button = (words, className, act) => press(Object.assign(make('button', className, ...[words].flat()), { type: 'button' }), act);
+
+// ---- Mathematics ----
+
+const MATH = 'http://www.w3.org/1998/Math/MathML';
+const LETTERS = {
+  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ',
+  tau: 'τ', phi: 'φ', omega: 'ω', Delta: 'Δ', Sigma: 'Σ', Omega: 'Ω', Gamma: 'Γ', Phi: 'Φ', Theta: 'Θ', Lambda: 'Λ', eta: 'η', psi: 'ψ', Psi: 'Ψ', chi: 'χ',
+};
+const SIGNS = {
+  cdot: '·', times: '×', div: '÷', pm: '±', mp: '∓', le: '≤', ge: '≥', ne: '≠', approx: '≈', equiv: '≡', to: '→', rightarrow: '→', Rightarrow: '⇒',
+  Leftrightarrow: '⇔', leftrightarrow: '↔', rightleftharpoons: '⇌', infty: '∞', partial: '∂', nabla: '∇', in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆',
+  cup: '∪', cap: '∩', emptyset: '∅', forall: '∀', exists: '∃', neg: '¬', land: '∧', lor: '∨', dots: '…', cdots: '⋯', perp: '⊥', parallel: '∥', angle: '∠',
+  degree: '°', prime: '′', propto: '∝', mid: '|', setminus: '∖', circ: '∘', bullet: '•', hbar: 'ħ', ell: 'ℓ', R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ', '%': '%', '$': '$', '{': '{', '}': '}', '|': '‖',
+};
+const NAMES = new Set('sin cos tan cot sec csc log ln exp arcsin arccos arctan sinh cosh tanh det gcd lcm min max lim mod dim'.split(' '));
+const LARGE = { sum: '∑', prod: '∏', int: '∫', iint: '∬', oint: '∮' };
+
+/**
+ * MathML for a formula in a small part of TeX: x^2, x_1, \frac{a}{b}, \sqrt{x}, \sqrt[3]{x}, \sum_{i=1}^{n}, \int_0^1,
+ * \lim_{x \to 0}, \vec{v}, \bar{x}, \hat{n}, \binom{n}{k}, \text{words}, \left( … \right), \matrix{a & b \\ c & d},
+ * \cases{x & x > 0 \\ -x & x < 0}, the Greek letters and the usual signs. \a{…} to \f{…} give a part its color.
+ */
+function tex(source, block = false) {
+  const el = (tag, kids = [], attributes = {}) => {
+    const e = document.createElementNS(MATH, tag);
+    e.append(...kids);
+    for (const [k, v] of Object.entries(attributes)) e.setAttribute(k, v);
+    return e;
+  };
+  const tokens = source.match(/\\[A-Za-z]+|\\.|\d+(?:[.,]\d+)*|\s+|[\s\S]/g) ?? [];
+  let i = 0;
+  const peek = () => tokens[i], blank = () => { while (/^\s+$/.test(peek() ?? '')) i++; };
+  const wrap = (kids) => (kids.length === 1 ? kids[0] : el('mrow', kids));
+  /** What is in { }, or the one next thing. */
+  function group() {
+    blank();
+    if (peek() !== '{') return atom() ?? el('mrow');
+    i++;
+    const kids = row((t) => t === '}');
+    i++;
+    return wrap(kids);
+  }
+  /** The text of { } as it is. */
+  function plain() {
+    blank();
+    if (peek() === '{') i++;
+    let text = '';
+    while (i < tokens.length && peek() !== '}') text += tokens[i++];
+    i++;
+    return text;
+  }
+  function table(attributes) {
+    blank();
+    i++; // {
+    const rows = [];
+    let cells = [];
+    for (;;) {
+      cells.push(el('mtd', row((t) => t === '&' || t === '\\\\' || t === '}')));
+      const end = tokens[i++];
+      if (end === '&') continue;
+      rows.push(el('mtr', cells));
+      cells = [];
+      if (end !== '\\\\') break;
+    }
+    return el('mtable', rows, attributes);
+  }
+  // Brackets as tall as what is between them, and large sums. A phone has no font for mathematics, with which the browser
+  // would do it, so they are made by hand, and the browser is told not to.
+  const tall = (e) => {
+    const kids = [...e.children].map(tall);
+    if (e.localName === 'mtable') return [...e.children].reduce((sum, r) => sum + Math.max(1, tall(r)) * 1.25, 0);
+    if (e.localName === 'mfrac') return kids[0] + kids[1];
+    return Math.max(1, ...kids) + (/^(msup|msub|msubsup|msqrt)$/.test(e.localName) && kids.length > 1 ? 0.15 : 0);
+  };
+  const fence = (sign, kids = []) => {
+    const mo = el('mo', [sign], { stretchy: 'false', fence: 'true' }), k = Math.max(1, ...kids.map(tall));
+    if (k > 1.2) mo.style.cssText = `display:inline-block math;transform:scale(${sign === '{' ? 1.3 : 1.1},${round(k * 1.02)})`;
+    return mo;
+  };
+  const between = (open, kids, close) => el('mrow', [...(open ? [fence(open, kids)] : []), ...kids, ...(close ? [fence(close, kids)] : [])]);
+  function atom() {
+    blank();
+    const t = tokens[i++];
+    if (t === undefined) return null;
+    if (t === '{') {
+      const kids = row((x) => x === '}');
+      i++;
+      return el('mrow', kids);
+    }
+    if (/^\d/.test(t)) return el('mn', [t]);
+    if (/^[A-Za-zµ]$/.test(t)) return el('mi', [t]);
+    if (t[0] !== '\\') return el('mo', [{ '-': '−', '*': '·', "'": '′' }[t] ?? t], '()[]|'.includes(t) ? { stretchy: 'false' } : {});
+    const name = t.slice(1);
+    if (/^[a-f]$/.test(name)) {
+      const e = group();
+      const box = el('mrow', [e]);
+      box.setAttribute('class', `tint ${name}`);
+      return box;
+    }
+    if (name === 'frac') return el('mfrac', [group(), group()]);
+    if (name === 'binom') return between('(', [el('mfrac', [group(), group()], { linethickness: '0' })], ')');
+    if (name === 'sqrt') {
+      blank();
+      if (peek() !== '[') return el('msqrt', [group()]);
+      i++;
+      const root = wrap(row((x) => x === ']'));
+      i++;
+      return el('mroot', [group(), root]);
+    }
+    if (name === 'text') return el('mtext', [plain().replace(/^ | $/g, '\u00a0')]);
+    if (name === 'vec') return el('mover', [group(), el('mo', ['→'], { stretchy: 'false' })], { accent: 'true' });
+    if (name === 'bar') return el('mover', [group(), el('mo', ['¯'], { stretchy: 'true' })], { accent: 'true' });
+    if (name === 'hat') return el('mover', [group(), el('mo', ['^'], { stretchy: 'false' })], { accent: 'true' });
+    if (name === 'matrix') return between('[', [table({})], ']');
+    if (name === 'grid') return between('|', [table({})], '|');
+    if (name === 'cases') return between('{', [table({ class: 'cases' })]);
+    if (name === 'left') {
+      blank();
+      const open = tokens[i++], kids = row((x) => x === '\\right');
+      i++;
+      blank();
+      const close = tokens[i++];
+      return between(open === '.' ? '' : open.replace('\\', ''), kids, close === '.' ? '' : close.replace('\\', ''));
+    }
+    if (LARGE[name]) return el('mo', [LARGE[name]], { largeop: 'false', movablelimits: 'false', ...(block ? { class: 'large' } : {}) });
+    if (NAMES.has(name)) return el('mi', [name], { class: 'name' });
+    if (LETTERS[name]) return el('mi', [LETTERS[name]]);
+    if (name === ',' || name === ' ' || name === ';') return el('mspace', [], { width: name === ',' ? '0.17em' : '0.3em' });
+    if (name === 'quad') return el('mspace', [], { width: '1em' });
+    if (SIGNS[name]) return /^[A-Z]$/.test(name) || name === 'infty' ? el('mi', [SIGNS[name]], { class: 'name' }) : el('mo', [SIGNS[name]]);
+    throw new Error(`tex: \\${name} isn't known, in ${source}`);
+  }
+  /** Things with what is above and below them, until end(token) or the end. */
+  function row(end) {
+    const kids = [];
+    for (;;) {
+      blank();
+      if (i >= tokens.length || end(peek())) return kids;
+      let e = atom(), under = null, over = null;
+      const limits = e.textContent === 'lim' || e.textContent === 'max' || e.textContent === 'min' || '∑∏'.includes(e.textContent);
+      for (blank(); peek() === '^' || peek() === '_' || peek() === "'"; blank()) {
+        const t = tokens[i];
+        if (t === "'") {
+          i++;
+          e = el('mrow', [e, el('mo', ['′'], { lspace: '0.05em', rspace: '0', class: 'prime' })]);
+          continue;
+        }
+        i++;
+        if (t === '^') over = over ? el('mrow', [over, group()]) : group();
+        else under = group();
+      }
+      const all = limits && (block || e.localName === 'mi');
+      if (under && over) e = el(all ? 'munderover' : 'msubsup', [e, under, over]);
+      else if (under) e = el(all ? 'munder' : 'msub', [e, under]);
+      else if (over) e = el(all ? 'mover' : 'msup', [e, over]);
+      kids.push(e);
+      // A space after sin and the like, but none before a bracket.
+      if (e.getAttribute('class') === 'name' || e.firstElementChild?.getAttribute('class') === 'name') {
+        blank();
+        if (i < tokens.length && !end(peek()) && !/^[()\]=+,^_\-]$/.test(peek()) && peek() !== '\\left') kids.push(el('mspace', [], { width: '0.17em' }));
+      }
+    }
+  }
+  const e = el('math', row(() => false));
+  if (block) e.setAttribute('display', 'block');
+  return e;
+}
+
+/** Words with **strong** parts, $formulas$ and [a:colored] parts, as nodes. */
+function rich(text) {
+  const out = document.createDocumentFragment(), marks = /\$([^$]+)\$|\*\*([^*]+)\*\*|\[([a-f]):([^\]]+)\]/g;
+  let from = 0;
+  for (const m of String(text).matchAll(marks)) {
+    out.append(text.slice(from, m.index));
+    from = m.index + m[0].length;
+    if (m[1]) out.append(tex(m[1]));
+    else if (m[2]) out.append(make('b', '', rich(m[2])));
+    else out.append(make('b', `tint ${m[3]}`, m[4]));
+  }
+  out.append(text.slice(from));
+  return out;
+}
+
+// ---- The drawing ----
+
+const visuals = {};
+/** A drawing of a lesson: make(stage) draws it, and gives { checks: { name: () => true }, solve: { name: () => {} }, stop() }. */
+function visual(name, make) { visuals[name] = make; }
+
+/** Something was changed that a lesson shows: the colors, when the theme did. */
+const themed = new Set();
+
+class Stage {
+  /** [box] is where the drawing goes, and [controls] what changes it. changed() is called when something in it was. */
+  constructor(box, controls, changed) {
+    Object.assign(this, { box, controls, changed, ends: [], again: [], calm: matchMedia('(prefers-reduced-motion: reduce)').matches });
+  }
+
+  /** The value of a color of the theme, for a canvas: color('accent'), or color('a') to color('f') for the colors of a lesson. */
+  color(name) {
+    const own = { a: 'info', b: 'warn', c: 'bad', d: 'good', e: 'accent', f: 'muted' }[name] ?? name;
+    return getComputedStyle(document.documentElement).getPropertyValue(`--${own}`).trim() || '#888';
+  }
+
+  /** Draws with draw() now, after each change, and when the theme changes. */
+  drawn(draw) {
+    this.draw = draw;
+    themed.add(draw);
+    this.ends.push(() => themed.delete(draw));
+    draw();
+  }
+
+  /** Call after anything changed: it draws again, brings the controls up to date and looks at the task. */
+  update() {
+    this.draw?.();
+    for (const again of this.again) again();
+    this.changed();
+  }
+
+  /**
+   * A drawing of shapes, [width] by [height] units. add('circle', { cx: 10, cy: 10, r: 4, class: 'a area' }, 'text') puts a
+   * shape in it; set(shape, { cx: 20 }) changes one; group(attributes) is a place for more, with an add of its own.
+   */
+  svg(width, height, label) {
+    const root = document.createElementNS(SVG, 'svg');
+    root.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    root.setAttribute('role', 'img');
+    if (label) root.setAttribute('aria-label', label);
+    this.box.append(root);
+    this.view = { width, height, root };
+    const set = (e, attributes, text) => {
+      for (const [k, v] of Object.entries(attributes ?? {})) {
+        if (v === null || v === undefined) e.removeAttribute(k);
+        else e.setAttribute(k, typeof v === 'number' ? String(Math.round(v * 100) / 100) : v);
+      }
+      if (text !== undefined && e.textContent !== String(text)) e.textContent = text;
+      return e;
+    };
+    const into = (parent) => ({
+      root: parent,
+      add: (tag, attributes, text) => { const e = set(document.createElementNS(SVG, tag), attributes, text); parent.append(e); return e; },
+      group: (attributes) => { const g = set(document.createElementNS(SVG, 'g'), attributes); parent.append(g); return into(g); },
+      clear: () => parent.replaceChildren(),
+      set,
+      show: (e, on) => { (e.root ?? e).style.display = on ? '' : 'none'; },
+    });
+    return into(root);
+  }
+
+  /** A canvas of [width] by [height] units, and its 2D context, sharp on every screen. clear() empties it. */
+  canvas(width, height, label) {
+    const canvas = make('canvas');
+    canvas.setAttribute('role', 'img');
+    if (label) canvas.setAttribute('aria-label', label);
+    canvas.style.aspectRatio = `${width} / ${height}`;
+    this.box.append(canvas);
+    this.view = { width, height, root: canvas };
+    const g = canvas.getContext('2d');
+    const fit = () => {
+      const scale = Math.min(devicePixelRatio || 1, 3) * (canvas.clientWidth || width) / width;
+      if (Math.abs(canvas.width - width * scale) > 1) [canvas.width, canvas.height] = [Math.round(width * scale), Math.round(height * scale)];
+      g.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+    };
+    fit();
+    const watch = new ResizeObserver(() => { fit(); this.draw?.(); });
+    watch.observe(canvas);
+    this.ends.push(() => watch.disconnect());
+    g.clear = () => { fit(); g.clearRect(0, 0, width, height); };
+    return g;
+  }
+
+  /** Balls and bars in 3D that a finger turns and two zoom: see solid.js. */
+  solid(options) { return solidStage(this, options); }
+
+  /** Where a finger is, in the units of the drawing. */
+  place(event) {
+    const b = this.view.root.getBoundingClientRect();
+    return [(event.clientX - b.left) * this.view.width / b.width, (event.clientY - b.top) * this.view.height / b.height];
+  }
+
+  /** Calls act(x, y) for a tap on the drawing. */
+  tap(act) {
+    let from = null;
+    this.view.root.addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY]; });
+    this.view.root.addEventListener('pointerup', (e) => {
+      if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 12) act(...this.place(e));
+      from = null;
+    });
+  }
+
+  /**
+   * A point that a finger moves, anywhere within 24 px of it. The point keeps its distance to the finger, so it can be seen.
+   * - at() gives its place, [x, y] in units of the drawing, and to(x, y) takes the finger's.
+   * - way: 'sideways' or 'upright' for one that goes only so: a drag the other way scrolls the page.
+   * - axes: a slider for each way it moves, for a screen reader and a keyboard: { label, min, max, step, get, set, say }.
+   */
+  handle({ at, to, way, axes = [] }) {
+    const { width, height, root } = this.view, box = make('div', `handle ${way ?? ''}`);
+    const inputs = axes.map((axis) => {
+      const input = Object.assign(make('input'), { type: 'range', min: axis.min, max: axis.max, step: axis.step ?? 'any' });
+      input.setAttribute('aria-label', axis.label);
+      input.addEventListener('input', () => { axis.set(Number(input.value)); this.update(); });
+      box.append(input);
+      return input;
+    });
+    const again = () => {
+      const [x, y] = at();
+      box.style.left = `${x / width * 100}%`;
+      box.style.top = `${y / height * 100}%`;
+      axes.forEach((axis, i) => {
+        inputs[i].value = axis.get();
+        inputs[i].setAttribute('aria-valuetext', (axis.say ?? say)(axis.get()));
+      });
+    };
+    let finger = null, from, start;
+    box.addEventListener('pointerdown', (e) => {
+      if (finger !== null) return;
+      finger = e.pointerId;
+      try { box.setPointerCapture(finger); } catch { /* a finger that is gone already */ }
+      [from, start] = [at(), [e.clientX, e.clientY]];
+      this.held = true;
+    });
+    box.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== finger) return;
+      const scale = width / root.getBoundingClientRect().width;
+      to(from[0] + (e.clientX - start[0]) * scale, from[1] + (e.clientY - start[1]) * scale);
+      this.update();
+    });
+    for (const end of ['pointerup', 'pointercancel']) {
+      box.addEventListener(end, (e) => { if (e.pointerId === finger) { finger = null; this.held = false; this.update(); } });
+    }
+    this.box.append(box);
+    this.again.push(again);
+    again();
+    return { show: (on) => { box.hidden = !on; } };
+  }
+
+  /** A line of values over or under the drawing. words() gives a text for rich(). */
+  numbers(words) {
+    const line = make('div', 'numbers');
+    this.controls.before(line);
+    let last = null, tall = 0;
+    this.again.push(() => {
+      const text = words();
+      if (text === last) return;
+      last = text;
+      line.replaceChildren(...String(text).split(' | ').map((part) => make('span', '', rich(part))));
+      // As tall as it has been, so that nothing jumps under a finger.
+      tall = Math.max(tall, line.offsetHeight);
+      line.style.minHeight = `${tall}px`;
+    });
+    this.again.at(-1)();
+    return line;
+  }
+
+  /** A slider: { label, letter, color, min, max, step, get, set, say }. letter is drawn in its color before the label. */
+  slider({ label, letter, color = '', min, max, step = 1, get, set, say: words = say }) {
+    const id = `s${Stage.count = (Stage.count ?? 0) + 1}`, input = Object.assign(make('input'), { type: 'range', id, min, max, step });
+    const out = make('output'), name = make('label', '', make('span', '', letter ? make('b', '', letter) : null, label), out);
+    name.htmlFor = out.htmlFor = id;
+    const again = () => {
+      input.value = get();
+      input.style.setProperty('--filled', `${(get() - min) / (max - min) * 100}%`);
+      const text = words(get());
+      if (out.textContent !== text) out.textContent = text;
+      input.setAttribute('aria-valuetext', text);
+    };
+    input.addEventListener('input', () => { set(Number(input.value)); this.update(); });
+    const box = make('div', `slider ${color}`, name, input);
+    this.controls.append(box);
+    this.again.push(again);
+    again();
+    return { show: (on) => { box.hidden = !on; } };
+  }
+
+  /** A number with − and +: { label, color, min, max, step, get, set, say }. */
+  stepper({ label, color = '', min = 0, max = 99, step = 1, get, set, say: words = say }) {
+    const out = make('output'), by = (n) => () => { set(limit(snap(get() + n, step), min, max)); this.update(); };
+    const less = button('−', '', by(-step)), more = button('+', '', by(step));
+    less.setAttribute('aria-label', `Less: ${label}`);
+    more.setAttribute('aria-label', `More: ${label}`);
+    out.setAttribute('aria-live', 'polite');
+    const again = () => {
+      out.textContent = words(get());
+      less.disabled = get() <= min;
+      more.disabled = get() >= max;
+    };
+    const box = make('div', `stepper ${color}`, make('span', 'name', make('b', '', label)), less, out, more);
+    this.controls.append(box);
+    this.again.push(again);
+    again();
+    return { show: (on) => { box.hidden = !on; } };
+  }
+
+  /** A few things to choose one of: { label, options: ['Circle', …], get, set }. get and set have the place in the list. */
+  choice({ label, options, get, set }) {
+    const box = make('div', 'choice');
+    box.setAttribute('role', 'group');
+    if (label) box.setAttribute('aria-label', label);
+    const all = options.map((o, i) => button([rich(o)], '', () => { set(i); this.update(); }));
+    box.append(...all);
+    this.controls.append(box);
+    const again = () => all.forEach((b, i) => { b.classList.toggle('on', get() === i); b.setAttribute('aria-pressed', get() === i); });
+    this.again.push(again);
+    again();
+    return { show: (on) => { box.hidden = !on; } };
+  }
+
+  /** Buttons side by side: [['Drop it', () => {}], …]. label can be a function, for one whose words change. */
+  buttons(list) {
+    const row = make('div', 'row');
+    for (const [label, act] of list) {
+      const b = button(typeof label === 'function' ? label() : label, '', () => { act(); this.update(); });
+      if (typeof label === 'function') this.again.push(() => { const t = label(); if (b.textContent !== t) b.textContent = t; });
+      row.append(b);
+    }
+    this.controls.append(row);
+    return { show: (on) => { row.hidden = !on; } };
+  }
+
+  /**
+   * Calls step(seconds) for each frame while it runs: go() starts it, rest() stops it. It draws nothing at rest, while the
+   * drawing is out of sight, or while a finger holds a point of it. Without `go: false` it runs from the start, unless
+   * the phone's animations are off.
+   */
+  motion(step, { go = true, held = true } = {}) {
+    let on = go && !this.calm, seen = true, frame = 0, last = 0;
+    const next = () => { if (on && seen && !document.hidden && !frame) frame = requestAnimationFrame(run); };
+    const run = (now) => {
+      frame = 0;
+      const passed = last ? Math.min(now - last, 50) / 1000 : 0.016;
+      last = now;
+      if (!(held && this.held)) step(passed);
+      next();
+    };
+    const watch = new IntersectionObserver((all) => { seen = all.at(-1).isIntersecting; last = 0; next(); });
+    watch.observe(this.box);
+    const back = () => { last = 0; next(); };
+    document.addEventListener('visibilitychange', back);
+    this.ends.push(() => { on = false; cancelAnimationFrame(frame); watch.disconnect(); document.removeEventListener('visibilitychange', back); });
+    next();
+    return { go: () => { on = true; last = 0; next(); }, rest: () => { on = false; }, get on() { return on; } };
+  }
+
+  /**
+   * Axes in a drawing of shapes. { svg, x: [from, to], y: [from, to], box: [left, top, right, bottom], xName, yName,
+   * xStep, yStep, grid, xSay, ySay }. X(x) and Y(y) give a place, xAt and yAt the way back, and
+   * curve(f, class), points(list, class), area(f, from, to, class) draw. Each of those gives a shape with redo(…).
+   */
+  plot({ svg, x, y, box, xName, yName, xStep, yStep, grid = true, xSay = say, ySay = say, numbers = true }) {
+    const [left, top, right, bottom] = box ?? [34, 12, this.view.width - 12, this.view.height - 26];
+    const X = (v) => left + (v - x[0]) / (x[1] - x[0]) * (right - left), Y = (v) => bottom - (v - y[0]) / (y[1] - y[0]) * (bottom - top);
+    const nice = (from, to) => { const raw = (to - from) / 5, p = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 5, 10].map((k) => k * p).find((s) => s >= raw * 0.99); };
+    const base = svg.group(), over = svg.group(), dx = xStep ?? nice(...x), dy = yStep ?? nice(...y);
+    const y0 = limit(0, y[0], y[1]), x0 = limit(0, x[0], x[1]);
+    const marks = (from, to, step) => Array.from({ length: Math.floor((to - from) / step + 1e-6) + 2 }, (_, k) => round((Math.ceil(from / step - 1e-6) + k) * step, 6)).filter((v) => v <= to + 1e-9);
+    for (const v of marks(...x, dx)) {
+      if (grid) base.add('line', { x1: X(v), x2: X(v), y1: top, y2: bottom, class: 'grid' });
+      if (numbers && !(v === 0 && y[0] < 0)) over.add('text', { x: X(v), y: limit(Y(y0) + 16, top + 12, bottom + 16), class: 'middle' }, xSay(v));
+    }
+    for (const v of marks(...y, dy)) {
+      if (grid) base.add('line', { x1: left, x2: right, y1: Y(v), y2: Y(v), class: 'grid' });
+      if (numbers && v !== 0) over.add('text', { x: limit(X(x0) - 6, left - 6, right), y: Y(v) + 4, class: 'end' }, ySay(v));
+    }
+    base.add('line', { x1: left, x2: right, y1: Y(y0), y2: Y(y0), class: 'axis' });
+    base.add('line', { x1: X(x0), x2: X(x0), y1: top, y2: bottom, class: 'axis' });
+    if (xName) over.add('text', { x: right, y: limit(Y(y0) - 7, top + 12, bottom - 7), class: 'end' }, xName);
+    if (yName) over.add('text', { x: X(x0) + 7, y: top + 10 }, yName);
+    const clip = `clip${Stage.count = (Stage.count ?? 0) + 1}`;
+    const cut = svg.add('clipPath', { id: clip });
+    cut.append(svg.add('rect', { x: left, y: top - 1, width: right - left, height: bottom - top + 2 }));
+    const inside = svg.group({ 'clip-path': `url(#${clip})` });
+    svg.root.append(over.root);
+    const far = (v) => limit(v, -1e4, 1e4);
+    const path = (f, from = x[0], to = x[1], count = 160) => {
+      let d = '', pen = 'M', before = null;
+      for (let k = 0; k <= count; k++) {
+        const v = from + (to - from) * k / count, w = f(v);
+        // A gap where it has no value, or jumps from one end to the other.
+        if (!Number.isFinite(w) || (before !== null && Math.abs(w - before) > (y[1] - y[0]) * 3)) { pen = 'M'; before = Number.isFinite(w) ? w : null; if (before === null) continue; }
+        d += `${pen}${X(v).toFixed(1)} ${far(Y(w)).toFixed(1)}`;
+        [pen, before] = ['L', w];
+      }
+      return d;
+    };
+    const shape = (className, d) => {
+      const e = inside.add('path', { class: className });
+      const redo = (...given) => svg.set(e, { d: d(...given) });
+      return { e, redo };
+    };
+    return {
+      X, Y, inside, over, left, top, right, bottom,
+      xAt: (px) => x[0] + (px - left) / (right - left) * (x[1] - x[0]), yAt: (py) => y[0] + (bottom - py) / (bottom - top) * (y[1] - y[0]),
+      curve(f, className = 'e bold', from, to) { const s = shape(className, (g = f, a = from, b = to) => path(g, a, b)); s.redo(); return s; },
+      points(list, className = 'e bold') { const s = shape(className, (l = list) => l.map(([a, b], k) => `${k ? 'L' : 'M'}${X(a).toFixed(1)} ${far(Y(b)).toFixed(1)}`).join('')); s.redo(); return s; },
+      area(f, from, to, className = 'e area plain') {
+        const s = shape(className, (g = f, a = from, b = to) => (a === b ? '' : `M${X(a)} ${Y(y0)}${path(g, a, b).replace(/^M/, 'L')}L${X(b)} ${Y(y0)}Z`));
+        s.redo();
+        return s;
+      },
+    };
+  }
+
+  stop() { for (const end of this.ends) end(); }
+}
+
+// ---- Questions ----
+
+/** One question in [box]. ended(right) is called once, when it is answered: right is whether the first try was. */
+function question(q, box, ended) {
+  const verdict = make('p', 'verdict', ''), ask = make('p', 'big', rich(q.ask));
+  let tries = 0;
+  verdict.hidden = true;
+  verdict.setAttribute('aria-live', 'polite');
+  const tell = (right, why) => {
+    verdict.className = `verdict ${right ? 'd' : 'c'}`;
+    verdict.replaceChildren(make('b', '', right ? 'Right. ' : 'Not quite. '), rich(why ?? ''));
+    verdict.hidden = false;
+    changedHeight();
+  };
+  if (q.options) {
+    const list = make('div', 'options');
+    // In the order of the data for the number of options that says so, else in a new one each time.
+    const order = q.options.map((_, i) => i);
+    if (!q.fixed) for (let i = order.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [order[i], order[k]] = [order[k], order[i]]; }
+    for (const i of order) {
+      const b = button([make('span', '', rich(q.options[i]))], '', () => {
+        if (list.classList.contains('done') || b.classList.contains('wrong')) return;
+        const right = i === q.right, why = Array.isArray(q.why) ? q.why[i] : right ? q.why : q.hint ?? 'Try another one.';
+        tries++;
+        b.classList.add(right ? 'right' : 'wrong');
+        b.append(icon(right ? CHECK : CROSS));
+        tell(right, why);
+        if (right) { list.classList.add('done'); ended(tries === 1); }
+      });
+      b.dataset.option = i;
+      list.append(b);
+    }
+    box.append(ask, list, verdict);
+    return;
+  }
+  // A number: typed on keys of its own.
+  let text = '';
+  const shown = make('span'), typed = make('div', 'typed', q.before ? make('small', '', rich(q.before)) : null, shown, q.unit ? make('small', '', rich(q.unit)) : null);
+  const keys = make('div', 'keys');
+  let over = false;
+  const show = () => {
+    shown.className = text ? '' : 'none';
+    shown.textContent = text ? text.replace('-', '−') : '?';
+    typed.classList.remove('wrong');
+    check.disabled = !/\d/.test(text) || over;
+  };
+  const type = (k) => () => {
+    if (over) return;
+    if (k === 'back') text = text.slice(0, -1);
+    else if (k === '-') text = text.startsWith('-') ? text.slice(1) : `-${text}`;
+    else if (k === '.' ? !text.includes('.') : text.replace(/\D/g, '').length < 9) text += k;
+    show();
+  };
+  const key = (k, words = k, said) => { const b = button(words, '', type(k)); if (said) b.setAttribute('aria-label', said); return b; };
+  const check = button('Check', 'check', () => {
+    const right = Math.abs(Number(text) - q.number) <= (q.within ?? 1e-9);
+    tries++;
+    over = right || tries >= 2;
+    typed.classList.add(right ? 'right' : 'wrong');
+    if (right) tell(true, q.why);
+    else if (over) {
+      tell(false, '');
+      verdict.append(rich(`It is **${say(q.number, 6)}**${q.unit ? ` ${q.unit}` : ''}. ${q.why ?? ''}`));
+    } else tell(false, q.hint ?? 'Try once more.');
+    if (over) { keys.hidden = true; changedHeight(); ended(right && tries === 1); }
+  });
+  keys.append(key('7'), key('8'), key('9'), key('back', '⌫', 'Delete'), key('4'), key('5'), key('6'), key('-', '±', 'Minus'),
+    key('1'), key('2'), key('3'), check, key('0'), key('.'), make('span'));
+  // The empty place goes to the 0, as on a phone's keypad.
+  keys.children[12].style.gridColumn = 'span 2';
+  keys.lastElementChild.remove();
+  typed.setAttribute('aria-live', 'polite');
+  show();
+  box.append(ask, typed, keys, verdict);
+}
+
+/** The questions of [list] one after another in [box]. ended(results) gets true or false for each. */
+function questions(list, box, foot, ended) {
+  const results = [];
+  const next = () => {
+    const at = results.length, page = make('div');
+    if (at === list.length) return ended(results);
+    foot();
+    box.replaceChildren(make('p', 'kicker', `Question ${at + 1} of ${list.length}`), page);
+    question(list[at], page, (right) => {
+      results.push(right);
+      foot([at + 1 < list.length ? 'Next question' : 'Continue', next]);
+    });
+    changedHeight(true);
+  };
+  next();
+}
+
+// ---- A lesson ----
+
+const STEPS = ['Guess', 'Try it', 'What it is called', 'Questions', 'Remember'];
+let running = null;
+/** The page's height changed: where the page shows from its top. The host may want to know. */
+function changedHeight(top = false) { if (top) host.top?.(); }
+
+/** Shows the lesson [data] in #lesson. host is told about it: see there. */
+function lesson(data) {
+  running?.stop();
+  const root = document.getElementById('lesson'), bars = make('div'), body = make('div', 'words'), foot = make('div', 'foot');
+  bars.id = 'steps';
+  bars.setAttribute('role', 'group');
+  bars.setAttribute('aria-label', 'Steps');
+  root.replaceChildren(bars, make('p', 'kicker', ''), body, foot);
+  const kicker = root.children[1];
+  let step = 0, been = 0, guessed = null, results = null, stage = null, drawn = null;
+  const buttons = STEPS.map((name, i) => {
+    const b = button('', '', () => { if (i <= been && i !== step) go(i); });
+    b.setAttribute('aria-label', `Step ${i + 1}: ${name}`);
+    bars.append(b);
+    return b;
+  });
+  /** The button at the foot: [words, act]. Without one, none: something else goes on. */
+  const at = (...list) => {
+    foot.replaceChildren(...list.map(([words, act, className]) => button(words, className ?? '', act)));
+    foot.hidden = !list.length;
+  };
+  const leave = () => {
+    stage?.stop();
+    drawn?.stop?.();
+    stage = drawn = null;
+  };
+  running = { stop: leave };
+
+  const pages = [
+    // 1. A question before anything is explained. What is right comes at the third step.
+    () => {
+      const list = make('div', 'options');
+      data.guess.options.forEach((o, i) => {
+        const b = button([make('span', '', rich(o))], guessed === i ? 'picked' : '', () => {
+          guessed = i;
+          for (const x of list.children) x.classList.toggle('picked', x === b);
+          at(['Try it out', () => go(1)]);
+        });
+        list.append(b);
+      });
+      body.append(make('p', 'big', rich(data.guess.ask)), list, make('p', 'small', 'Take a guess. You will see in a moment.'));
+      if (guessed === null) at(); else at(['Try it out', () => go(1)]);
+    },
+    // 2. The drawing, and small tasks for it.
+    () => {
+      const box = make('div', 'stage'), controls = make('div', 'controls'), task = make('div', 'task');
+      const list = data.move.tasks ?? [];
+      body.append(make('p', '', rich(data.move.say)), box, controls, task);
+      let now = 0, done = false, ready = false;
+      const next = () => {
+        done = false;
+        task.className = 'task';
+        task.hidden = !list.length;
+        if (!list[now]) return;
+        task.replaceChildren(make('div', '', make('p', 'small', `Task ${now + 1} of ${list.length}`), make('p', '', rich(list[now].ask))));
+        look();
+      };
+      const look = () => {
+        if (!ready || done || !list[now] || !drawn.checks[list[now].check]()) return;
+        done = true;
+        const last = now + 1 === list.length;
+        task.className = 'task right';
+        task.replaceChildren(make('div', '', make('p', '', rich(list[now].done))));
+        if (!last) task.append(button('Next task', 'tonal', () => { now++; next(); }));
+        else at(['Continue', () => go(2)]);
+      };
+      task.setAttribute('aria-live', 'polite');
+      stage = new Stage(box, controls, () => look());
+      drawn = visuals[data.move.visual](stage, data.move.options ?? {}) ?? {};
+      ready = true;
+      next();
+      at(['Continue', () => go(2), list.length ? 'tonal' : '']);
+      window.learn = { stage, drawn, data }; // for the tests
+    },
+    // 3. The words and the formula for what was just seen.
+    () => {
+      const n = data.name, g = data.guess, right = guessed === g.right;
+      if (guessed !== null) {
+        body.append(make('p', `verdict ${right ? 'd' : 'e'}`, make('b', '', right ? 'Your guess was right. ' : 'Your guess: '),
+          ...(right ? [rich(g.then)] : [rich(`${g.options[guessed]}. It is: **${g.options[g.right].replace(/\*\*/g, '')}**. ${g.then}`)])));
+      }
+      for (const p of n.text) body.append(make('p', '', rich(p)));
+      if (n.formula) body.append(...[n.formula].flat().map((f) => make('div', 'formula', tex(f, true))));
+      if (n.terms) {
+        const list = make('dl', 'terms');
+        for (const [t, d] of n.terms) list.append(make('dt', '', rich(t)), make('dd', '', rich(d)));
+        body.append(list);
+      }
+      if (n.more) for (const p of n.more) body.append(make('p', '', rich(p)));
+      at(['Continue', () => go(3)]);
+    },
+    // 4. Questions.
+    () => {
+      const box = make('div');
+      body.append(box);
+      kicker.hidden = true;
+      questions(data.questions, box, (next) => at(...(next ? [next] : [])), (r) => { results = r; go(4); });
+    },
+    // 5. What to keep.
+    () => {
+      const right = results?.filter(Boolean).length ?? 0, count = data.questions.length;
+      body.append(make('p', 'keep', rich(data.keep)));
+      if (results) body.append(make('p', 'small', `${right} of ${count} right at the first try. ${host.later ?? ''}`));
+      const send = (then) => () => host.done(data.id, results, then);
+      at(...[data.next ? ['Contents', send('contents'), 'tonal'] : null, [data.next ? `Next: ${data.next}` : 'Done', send(data.next ? 'next' : 'contents')]].filter(Boolean));
+    },
+  ];
+  function go(i) {
+    leave();
+    [step, been] = [i, Math.max(been, i)];
+    buttons.forEach((b, k) => { b.className = k === step ? 'now' : k <= been ? 'been' : ''; b.disabled = k > been; if (k === step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    kicker.hidden = false;
+    kicker.textContent = STEPS[i];
+    body.replaceChildren();
+    pages[i]();
+    changedHeight(true);
+  }
+  running.go = go;
+  go(0);
+  return running;
+}
+
+/** A row of questions without a lesson: a review, or practice. [data] is { title, questions: [{ id, … }], end }. */
+function practice(data) {
+  running?.stop();
+  const root = document.getElementById('lesson'), body = make('div', 'words'), foot = make('div', 'foot');
+  running = { stop() {} };
+  root.replaceChildren(body, foot);
+  const at = (...list) => { foot.replaceChildren(...list.map(([w, act]) => button(w, '', act))); foot.hidden = !list.length; };
+  const box = make('div');
+  body.append(box);
+  questions(data.questions, box, (next) => at(...(next ? [next] : [])), (results) => {
+    const right = results.filter(Boolean).length;
+    box.replaceChildren(make('p', 'keep', `${right} of ${results.length} right at the first try.`), make('p', 'small', data.end ?? ''));
+    at(['Done', () => host.practiced(data.questions.map((q) => q.id), results)]);
+    changedHeight(true);
+  });
+}
+
+// ---- The page around it ----
+
+/**
+ * What the page around a lesson does. Kolahal's (lesson.html) and the website's (site/) each set these:
+ * - done(id, results, then): the lesson ended. results has true or false for each question, or is null; then is 'next' or 'contents'.
+ * - practiced(ids, results): a practice ended.
+ * - top(): show the page from its top. later: what is said after the results.
+ */
+const host = { done() {}, practiced() {}, later: '' };
+
+/** The theme changed: every drawing that has colors of its own draws again. */
+const recolor = () => { for (const draw of themed) draw(); };
+if (typeof document !== 'undefined') {
+  new MutationObserver(recolor).observe(document.head, { childList: true, characterData: true, subtree: true });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+}
