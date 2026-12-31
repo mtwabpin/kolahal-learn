@@ -36,7 +36,7 @@ visual('biology-predator-prey', (stage) => {
 
   const svg = stage.svg(360, 330, 'Above, a loop of the numbers of hares and lynx. Below, both numbers over 20 years');
   const up = stage.plot({ svg, x: [0, 900], y: [0, 60], box: [34, 8, 350, 156], xStep: 300, yStep: 20, xName: 'Hares', yName: 'Lynx' });
-  const low = stage.plot({ svg, x: [0, YEARS], y: [0, 1], box: [34, 194, 350, 284], xStep: 5, yStep: 2, xSay: (v) => (v === 5 ? 'year 5' : say(v)) });
+  const low = stage.plot({ svg, x: [0, YEARS], y: [0, 1], box: [34, 186, 350, 276], xStep: 5, yStep: 2, xSay: (v) => (v === 5 ? 'year 5' : say(v)) });
   const loop = up.points([[0, 0]], 'f bold'), path = up.points([[0, 0]], 'e heavy');
   const hares = low.points([[0, 0]], 'a bold'), lynx = low.points([[0, 0]], 'c bold');
   const ways = [0, 1, 2, 3].map(() => svg.arrow('f bold')), over = svg.group();
@@ -56,18 +56,21 @@ visual('biology-predator-prey', (stage) => {
     lynx.redo(run.map((p, i) => [i * STEP, p[1] / 64]));
     over.clear();
     const t = low.X(year);
-    over.add('path', { d: `M${t} 190V284`, style: 'stroke:var(--text);stroke-width:1.5' });
+    over.add('path', { d: `M${t} 182V276`, style: 'stroke:var(--text);stroke-width:1.5' });
     // The names of the curves, over a top of each.
     if (wide && round1 < 13) {
       const top = (k, from) => { let best = Math.round(from / STEP); for (let i = best; i < best + round1 / STEP && i < run.length; i++) if (run[i][k] > run[best][k]) best = i; return best; };
       const h = top(0, round1 * 0.6), l = top(1, 0);
-      over.add('text', { x: low.X(h * STEP), y: low.Y(run[h][0] / 960) - 7, class: 'a middle' }, 'hares');
-      over.add('text', { x: Math.max(low.X(l * STEP), 60), y: low.Y(run[l][1] / 64) - 7, class: 'c middle' }, 'lynx');
+      const [hx, lx] = [low.X(h * STEP), Math.max(low.X(l * STEP), 60)], [hy, ly] = [low.Y(run[h][0] / 960) - 7, low.Y(run[l][1] / 64) - 7];
+      // Side by side when the two tops are near each other.
+      const push = Math.abs(hy - ly) < 16 ? Math.max(0, 44 - Math.abs(hx - lx)) / 2 * (hx < lx ? -1 : 1) : 0;
+      over.add('text', { x: hx + push, y: hy, class: 'a middle' }, 'hares');
+      over.add('text', { x: lx - push, y: ly, class: 'c middle' }, 'lynx');
     }
     over.add('circle', { cx: t, cy: low.Y(x / 960), r: 5.5, class: 'a dot' });
     over.add('circle', { cx: t, cy: low.Y(y / 64), r: 5.5, class: 'c dot' });
-    over.add('circle', { cx: t, cy: 312, r: 14, class: 'halo' });
-    over.add('circle', { cx: t, cy: 312, r: 8, class: 'grip' });
+    over.add('circle', { cx: t, cy: 314, r: 14, class: 'halo' });
+    over.add('circle', { cx: t, cy: 314, r: 8, class: 'grip' });
     over.add('circle', { cx: up.X(start[0]), cy: up.Y(start[1]), r: 14, class: 'e halo' });
     over.add('circle', { cx: up.X(start[0]), cy: up.Y(start[1]), r: 8, class: 'e grip' });
     if (year > 0) over.add('circle', { cx: up.X(x), cy: up.Y(y), r: 6.5, class: 'dot' });
@@ -79,7 +82,7 @@ visual('biology-predator-prey', (stage) => {
     axes: [{ label: 'Hares at the start', min: 40, max: 860, step: 20, get: () => start[0], set: (v) => setStart(v, start[1]) }, { label: 'Lynx at the start', min: 3, max: 58, step: 1, get: () => start[1], set: (v) => setStart(start[0], v) }],
   });
   stage.handle({
-    at: () => [low.X(year), 312], to: (x) => setYear(low.xAt(x)), way: 'sideways',
+    at: () => [low.X(year), 314], to: (x) => setYear(low.xAt(x)), way: 'sideways',
     axes: [{ label: 'Year', min: 0, max: YEARS, step: 0.2, get: () => year, set: setYear, say: (v) => say(v, 1) }],
   });
   const motion = stage.motion((s) => { setYear(year + 1.6 * s); if (year >= YEARS) motion.rest(); stage.update(); }, { go: false });

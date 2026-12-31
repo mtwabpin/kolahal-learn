@@ -71,6 +71,19 @@ visual('biology-food-web', (stage) => {
       axes: [{ label: LIFE[id].name, min: 0, max: 1, step: 1, get: () => Number(out.has(id)), set: (v) => { if (v) out.add(id); else out.delete(id); }, say: (v) => (v ? 'taken out' : 'in the web') }],
     });
   }
+  // The boxes are wide: a finger can take them at their ends too.
+  for (const id of CAN) {
+    for (const side of [-1, 1]) {
+      const aside = () => side * (out.has(id) ? 20 : id === 'grass' ? 60 : 36);
+      let from = 0;
+      stage.handle({
+        at: () => { const [x, y] = place(id); if (!stage.held) from = aside(); return [x + from, y]; },
+        to: (x, y) => { drag = { id, x: limit(x - from, 50, 320), y: limit(y, 20, 296) }; },
+      });
+      // The film moves each one by its middle only.
+      stage.parts.pop();
+    }
+  }
   const only = (...ids) => () => { out.clear(); for (const id of ids) out.add(id); stage.update(); };
   const settled = () => !drag && out.size === 1;
   return {

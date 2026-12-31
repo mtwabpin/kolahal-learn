@@ -54,7 +54,7 @@ visual('biology-population-growth', (stage) => {
   return {
     checks: {
       fast: () => now() > 200, full: () => now() > 0.95 * food && food >= 200 && Math.abs(added()) < 10,
-      less: () => !stage.held && food <= 200 && Math.max(...history()) > 300 && now() < 1.1 * food,
+      less: () => !stage.held && food <= 200 && Math.max(...history()) > 1.2 * food && now() < 1.1 * food,
     },
     solve: {
       fast: () => { go(6); stage.update(); }, full: () => { food = 400; go(12); stage.update(); },
