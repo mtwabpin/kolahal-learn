@@ -1,7 +1,7 @@
 // Where the energy goes: a skater is lifted in a half-pipe and let go. Below, the energy is drawn over time in three layers.
 visual('physics-halfpipe-heat', (stage) => {
   const G = 10, MASS = 50, R = 6, LAST = 20, DRAG = [0, 0.25, 0.9]; // the drag slows by this part of the speed in each second
-  let kind = 1, start = 4, angle = 0, turn = 0, t = 0, trail = [], over = false, own = false, lifted = false;
+  let kind = 1, start = 4, angle = 0, turn = 0, t = 0, trail = [], over = false, own = false, lifted = false, pace = 1.5; // pace: seconds of the swing in each second
   const lean = (h) => Math.acos(1 - h / R), all = () => MASS * G * start;
   const high = () => MASS * G * R * (1 - Math.cos(angle)), fast = () => MASS * (R * turn) ** 2 / 2;
   const heat = () => Math.max(0, all() - high() - fast());
@@ -49,7 +49,8 @@ visual('physics-halfpipe-heat', (stage) => {
     });
   }
   const roll = stage.motion((s) => {
-    for (let k = 0; k < 12 && !over; k++) over = step(s * 1.5 / 12);
+    const parts = Math.ceil(pace * 8);
+    for (let k = 0; k < parts && !over; k++) over = step(s * pace / parts);
     note();
     if (over) roll.rest();
     stage.update();
@@ -60,9 +61,10 @@ visual('physics-halfpipe-heat', (stage) => {
   // Rounded to 10 J, and so that the three still add up.
   stage.numbers(() => { const a = Math.round(high() / 10) * 10, b = Math.min(Math.round(fast() / 10) * 10, all() - a); return `[b:Height] ${a} J | [a:Motion] ${b} J | [c:Heat] ${all() - a - b} J`; });
   const lift = (h) => { roll.rest(); begin(limit(snap(h, 0.5), 0.5, 5)); lifted = true; };
+  const take = (x, y) => { const a = Math.min(Math.abs(Math.atan2(x - CX, Math.max(y - CY, 1))), lean(5)); lift(R * (1 - Math.cos(a))); if (x > CX) angle = -angle; };
   stage.handle({
     at: () => at(angle, R * M - INSIDE),
-    to: (x, y) => { const a = Math.min(Math.abs(Math.atan2(x - CX, Math.max(y - CY, 1))), lean(5)); lift(R * (1 - Math.cos(a))); if (x > CX) angle = -angle; },
+    to: take,
     axes: [{ label: 'Height of the start', min: 0.5, max: 5, step: 0.5, get: () => start, set: lift, say: (h) => `${say(h)} m` }],
   });
   stage.choice({ label: 'Ground', options: ['No friction', 'Little', 'Much'], get: () => kind, set: (i) => { kind = i; lift(start); } });
@@ -74,5 +76,16 @@ visual('physics-halfpipe-heat', (stage) => {
       exact: () => own && over && DRAG[kind] > 0 && all() === 1500,
     },
     solve: { half: put(1, 4), same: put(0, 4), exact: put(2, 3) },
+    film: {
+      half: async (film) => {
+        const hold = (x, y) => { stage.held = true; take(x, y); };
+        await film.move(at(angle, R * M - INSIDE), at(-lean(4), R * M - INSIDE), 1.4, hold);
+        stage.held = false;
+        stage.update();
+        await film.wait(3);
+      },
+      // To the end of the picture in less time.
+      same: async (film) => { pace = 6; await film.set(1, 0); await film.wait(4); pace = 1.5; },
+    },
   };
 });

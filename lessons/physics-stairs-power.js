@@ -62,10 +62,19 @@ visual('physics-stairs-power', (stage) => {
   });
   stage.choice({ label: 'Load', options: ['40 kg', '60 kg, with a backpack'], get: () => load, set: (i) => { load = i; down(); } });
   stage.buttons([['Back to the bottom', down]]);
+  const shown = (r) => Math.round(power(r)); // as it is written, so that the number and the task agree
   const mine = (test) => () => { const r = runs.at(-1); return !!r.own && done && test(r); };
+  /** Up the stairs in the film, in [show] seconds, while the clock says [seconds]. The finger starts and ends slowly, the clock doesn't. */
+  const go = (film, seconds, show) => film.move([X0, Y0 - 18], [X1, Y1 - 18], show, (x) => {
+    const u = (x - X0) / (X1 - X0), even = u < 0.5 ? Math.cbrt(u / 4) : 1 - Math.cbrt((1 - u) * 2) / 2;
+    if (!done) t = even * seconds;
+    climb(u);
+    watch.rest();
+  });
   const put = (i, seconds) => () => { watch.rest(); [load, up, done, t] = [i, 1, true, seconds]; runs = [runs.at(-1), { t, work: work(), load, own: true }]; stage.update(); };
   return {
-    checks: { slow: mine((r) => power(r) < 200), fast: mine((r) => power(r) > 600), pack: mine((r) => r.load === 1 && Math.abs(power(r) - 300) <= 60) },
+    checks: { slow: mine((r) => !r.load && shown(r) < 200), fast: mine((r) => !r.load && shown(r) > 600), pack: mine((r) => r.load === 1 && Math.abs(shown(r) - 300) <= 60) },
     solve: { slow: put(0, 8), fast: put(0, 1.5), pack: put(1, 6) },
+    film: { slow: (film) => go(film, 8, 3), pack: async (film) => { await film.set(1, 1); await go(film, 6, 2.4); } },
   };
 });
