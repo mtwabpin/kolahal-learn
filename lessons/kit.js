@@ -817,7 +817,7 @@ function lesson(data) {
       body.append(make('p', 'keep', rich(data.keep)));
       if (results) body.append(make('p', 'small', `${right} of ${count} right at the first try. ${host.later ?? ''}`));
       const send = (then) => () => host.done(data.id, results, then);
-      at(...[data.next ? ['Contents', send('contents'), 'tonal'] : null, [data.next ? `Next: ${data.next}` : 'Done', send(data.next ? 'next' : 'contents')]].filter(Boolean));
+      at(...[data.next && host.contents ? ['Contents', send('contents'), 'tonal'] : null, [data.next ? `Next: ${data.next}` : 'Done', send(data.next ? 'next' : 'contents')]].filter(Boolean));
     },
   ];
   function go(i) {
@@ -859,9 +859,9 @@ function practice(data) {
  * - done(id, results, then): the lesson ended. results has true or false for each question, or is null; then is 'next' or 'contents'.
  * - practiced(ids, results): a practice ended.
  * - answered(question, right, results): one question was answered, with all results up to here. For those who leave before the end.
- * - top(): show the page from its top. later: what is said after the results.
+ * - top(): show the page from its top. later: what is said after the results. contents: whether the end has a button for them.
  */
-const host = { done() {}, practiced() {}, answered() {}, later: '' };
+const host = { done() {}, practiced() {}, answered() {}, contents: true, later: '' };
 
 /** The theme changed: every drawing that has colors of its own draws again. */
 const recolor = () => { for (const draw of themed) draw(); };

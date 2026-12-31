@@ -1,0 +1,297 @@
+// learn.js: lessons in math, physics, chemistry, biology and programming, with drawings to move. No network, no permissions.
+// @command
+// @desc Lessons in math, physics, chemistry, biology and programming for grades 6 to 12, each with a drawing to move and questions that come back
+// @usage [<words to find>|review]
+// @title Learn
+// @icon school
+// @author Kolahal
+// @version 1.0
+// @widget list 4x2
+// @page
+// @modules progress
+// @web lesson.html
+// @data subjects.json
+// @setup
+// @tags learn, school, math, physics, chemistry, biology, programming, science, lesson, course, study, students, kids
+// @requires 1.28.0
+//
+// Usage:
+//   gui learn                 the subjects, and where you were
+//   gui learn physics         the chapters and lessons of a subject
+//   gui learn review          the questions for today
+//   gui learn pendulum        lessons about something
+//   learn                     how far you are, in the log
+//   learn pendulum            lessons about something, in the log
+//
+// A lesson takes some minutes: a guess, a drawing to move, what it is called, and questions. The questions come back in
+// Review a day later, then after 3, 7, 16, 35 and 90 days, as long as they are answered right (modules/progress.js).
+// More than one person can learn on a phone: each learner has their own place and their own review.
+//
+// This file, the lessons and the drawings are made from https://github.com/mtwabpin/kolahal-learn by its tools/plugin.mjs, which
+// fills in the @web and @data lines. The same lessons are on its website.
+//
+// What is where:
+// - data/*.json: the lessons. The setup puts them in the database `data`, one row each.
+// - web/: the page of a lesson (lesson.html, with kit.js and kit.css), and a file with the drawings of each chapter.
+// - the plugin's own database: learners, what each has done, and when each question comes back.
+// A lesson needs Android 11: it is a web card.
+
+const { after, review, asked, learned, streak, dayOf } = require("progress");
+
+const WEEK = 604800; // a lesson doesn't get old
+const today = dayOf(new Date());
+const many = (n, one, more = one + "s") => `${n} ${n === 1 ? one : more}`;
+
+// ---- The setup: once, and again when the lessons change ----
+
+if (event?.name === "setup") {
+  db.exec("CREATE TABLE IF NOT EXISTS learners (id INTEGER PRIMARY KEY, name TEXT NOT NULL)");
+  db.exec("CREATE TABLE IF NOT EXISTS done (learner INTEGER, lesson TEXT, day INTEGER, PRIMARY KEY (learner, lesson))");
+  db.exec("CREATE TABLE IF NOT EXISTS states (learner INTEGER, id TEXT, step INTEGER, due INTEGER, PRIMARY KEY (learner, id))");
+  db.exec("CREATE TABLE IF NOT EXISTS days (learner INTEGER, day INTEGER, PRIMARY KEY (learner, day))");
+  db.exec("CREATE TABLE data.subjects (id TEXT PRIMARY KEY, n INTEGER, title TEXT, about TEXT, icon TEXT)");
+  db.exec("CREATE TABLE data.chapters (id TEXT PRIMARY KEY, subject TEXT, n INTEGER, title TEXT, level TEXT)");
+  db.exec("CREATE TABLE data.lessons (id TEXT PRIMARY KEY, chapter TEXT, n INTEGER, title TEXT, about TEXT, minutes INTEGER, solid INTEGER, words TEXT, lesson TEXT)");
+  db.load("subjects.json", "INSERT INTO data.subjects VALUES (?, ?, ?, ?, ?)", ["id", "n", "title", "about", "icon"]);
+  db.load("chapters.json", "INSERT INTO data.chapters VALUES (?, ?, ?, ?, ?)", ["id", "subject", "n", "title", "level"]);
+  const subjects = db.query("SELECT id, title FROM data.subjects ORDER BY n");
+  subjects.forEach((s, i) => {
+    setup.step(s.title, i, subjects.length);
+    db.load(`${s.id}.json`, "INSERT INTO data.lessons VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", ["id", "chapter", "n", "title", "about", "minutes", "solid", "words", "lesson"]);
+  });
+  db.exec("CREATE INDEX data.by_chapter ON lessons (chapter, n)");
+  return;
+}
+
+// ---- Who learns, and what they have done ----
+
+/** Every learner, and the one whose turn it is. There is always one, without a name until someone gives it one. */
+const learners = () => db.query("SELECT id, name FROM learners ORDER BY id");
+if (!learners().length) db.exec("INSERT INTO learners (id, name) VALUES (1, '')");
+const all = learners();
+let me = all.find((l) => String(l.id) === store.get("learner")) ?? all[0];
+const nameOf = (l) => l.name || "Me";
+
+keep();
+
+/** What the page of a lesson saved by itself, answer by answer: see web/lesson.html. It is in the store until the next run. */
+function keep() {
+  const text = store.get("answers");
+  if (!text) return;
+  store.set("answers", null);
+  const { learner, at, lesson, results } = JSON.parse(text), day = dayOf(new Date(at));
+  // A learner can be deleted while a lesson is open in the window.
+  if (!all.some((l) => l.id === learner)) return;
+  const states = (ids) => Object.fromEntries(ids.map((id) => [id, db.query("SELECT id, step, due FROM states WHERE learner = ? AND id = ?", [learner, id])[0]]));
+  const list = [];
+  if (lesson) {
+    const l = read(lesson);
+    if (!l) return;
+    list.push(...learned(l, results.map(([, right]) => right), states(asked(l).map((q) => q.id)), day));
+    db.exec("INSERT OR IGNORE INTO done VALUES (?, ?, ?)", [learner, lesson, day]);
+    store.set(`last ${learner}`, lesson);
+  } else {
+    const before = states(results.map(([id]) => id));
+    for (const [id, right] of results) list.push({ id, ...after(before[id] ?? null, right, day) });
+  }
+  db.transaction(() => { for (const s of list) db.exec("INSERT OR REPLACE INTO states VALUES (?, ?, ?, ?)", [learner, s.id, s.step, s.due]); });
+  db.exec("INSERT OR IGNORE INTO days VALUES (?, ?)", [learner, day]);
+}
+
+/** A lesson as it was written, by its id. */
+function read(id) {
+  const row = db.query("SELECT lesson FROM data.lessons WHERE id = ?", [id])[0];
+  return row && JSON.parse(row.lesson);
+}
+/** A lesson with its chapter and subject, and whether it is done. [where] is SQL on l, c, s and d. */
+const lessons = (where, values = [], order = "s.n, c.n, l.n") => db.query(`
+  SELECT l.id, l.title, l.about, l.minutes, l.solid, c.id AS chapter_id, c.title AS chapter, s.id AS subject_id, s.title AS subject, s.icon,
+    d.day IS NOT NULL AS done
+  FROM data.lessons l JOIN data.chapters c ON c.id = l.chapter JOIN data.subjects s ON s.id = c.subject
+    LEFT JOIN done d ON d.lesson = l.id AND d.learner = ?
+  WHERE ${where} ORDER BY ${order}`, [me.id, ...values]);
+/** Where to go on in a subject: the first lesson after [last] that isn't done, else the first one that isn't. */
+function next(subject, last) {
+  const list = lessons("s.id = ?", [subject]), at = list.findIndex((l) => l.id === last);
+  return list.slice(at + 1).find((l) => !l.done) ?? list.find((l) => !l.done);
+}
+/** Questions whose lesson is no longer there are left alone. */
+const states = () => db.query("SELECT q.id, q.step, q.due FROM states q WHERE q.learner = ? AND substr(q.id, 1, instr(q.id, ':') - 1) IN (SELECT id FROM data.lessons)", [me.id]);
+const waiting = () => states().filter((s) => s.due <= today);
+const inARow = () => streak(db.query("SELECT day FROM days WHERE learner = ?", [me.id]).map((d) => d.day), today);
+
+// ---- Pages ----
+
+/** Opens [p], or writes [text] where no page opens. */
+const show = (p, text) => page.show({ title: "Learn", staleAfter: WEEK, ...p }) || log(text);
+const open = (args, label) => ({ args, page: "plugin", label });
+const lessonRow = (l, title = l.title) => ({ icon: l.icon, title, detail: `${l.subject}, ${l.chapter}`, trailing: `${l.minutes} min`, tap: open(`lesson ${l.id}`, "Open the lesson") });
+
+/** What there is to do now: the lesson after the last one, and the review. */
+function now() {
+  const last = store.get(`last ${me.id}`), from = last && lessons("l.id = ?", [last])[0], rows = [];
+  const l = from && next(from.subject_id, last), due = waiting().length;
+  if (l) rows.push(lessonRow(l));
+  if (due) rows.push({ icon: "history", title: "Review", detail: `${many(due, "question")} for today`, tap: open("review", "Review") });
+  return rows;
+}
+
+function home() {
+  const rows = now(), row = inARow();
+  const subjects = db.query(`
+    SELECT s.id, s.title, s.about, s.icon, count(l.id) AS lessons, count(d.lesson) AS done
+    FROM data.subjects s JOIN data.chapters c ON c.subject = s.id JOIN data.lessons l ON l.chapter = c.id
+      LEFT JOIN done d ON d.lesson = l.id AND d.learner = ?
+    GROUP BY s.id ORDER BY s.n`, [me.id]);
+  const cards = [{
+    kind: "list", title: "Subjects",
+    items: subjects.map((s) => ({ icon: s.icon, title: s.title, detail: s.done ? `${s.done} of ${many(s.lessons, "lesson")} done` : `${s.about}, ${many(s.lessons, "lesson")}`, tap: open(`subject ${s.id}`, `Open ${s.title}`) })),
+  }];
+  if (rows.length) cards.unshift({ kind: "list", title: "Go on", items: rows });
+  show({
+    subtitle: [all.length > 1 ? nameOf(me) : "", row > 1 ? `${row} days in a row` : ""].filter(Boolean).join(" · ") || undefined,
+    cards,
+    back: { args: "" },
+    buttons: [
+      { label: "Find", icon: "search", args: "find", page: "plugin", form: { title: "Find a lesson", button: "Find", fields: [{ name: "words", kind: "text", label: "Words", hint: "pendulum, square root, DNA" }] } },
+      { label: "Learners", icon: "group", args: "learners", page: "plugin" },
+    ],
+  }, summary());
+}
+
+function subject(id) {
+  const list = lessons("s.id = ?", [id]), levels = Object.fromEntries(db.query("SELECT id, level FROM data.chapters WHERE subject = ?", [id]).map((c) => [c.id, c.level]));
+  const last = store.get(`last ${me.id}`), at = next(id, last), sections = [];
+  for (const l of list) {
+    if (sections[sections.length - 1]?.id !== l.chapter_id) sections.push({ id: l.chapter_id, title: l.chapter, detail: levels[l.chapter_id], items: [] });
+    sections[sections.length - 1].items.push({ title: l.title, detail: `${l.about}, ${l.minutes} min`, done: l.done ? true : 0, now: l.id === at?.id || undefined, tap: open(`lesson ${l.id}`, "Open the lesson") });
+  }
+  const done = list.filter((l) => l.done).length;
+  show({
+    title: list[0].subject,
+    subtitle: `${done} of ${many(list.length, "lesson")} done`,
+    cards: [{ kind: "contents", sections: sections.map(({ id: _, ...s }) => s) }],
+    back: { args: `subject ${id}` },
+    buttons: done ? [{ label: "Practice", icon: "quiz", args: `practice ${id}`, page: "plugin" }] : undefined,
+  }, `${list[0].subject}: ${done} of ${many(list.length, "lesson")} done`);
+}
+
+function lesson(id) {
+  const l = lessons("l.id = ?", [id])[0];
+  if (!l) return log("This lesson isn't there any more. Open the contents again");
+  const chapter = lessons("c.id = ?", [l.chapter_id]), subject = lessons("s.id = ?", [l.subject_id]);
+  const after = subject[subject.findIndex((x) => x.id === id) + 1];
+  show({
+    title: l.title,
+    subtitle: `${l.chapter}, ${chapter.findIndex((x) => x.id === id) + 1} of ${chapter.length}`,
+    cards: [{
+      kind: "web", file: "lesson.html",
+      data: { lesson: read(id), file: `${l.chapter_id.replace("/", "-")}.js`, solid: !!l.solid, next: after?.title, nextId: after?.id, subject: l.subject_id, learner: me.id, later: l.done ? "They come back in Review." : "They come back tomorrow, in Review." },
+      alt: `A lesson: ${l.title}. ${l.about}`.slice(0, 200),
+    }],
+  }, `${l.title}: ${l.about}. ${gui(`lesson ${id}`)}`);
+}
+
+/** Questions on a page. [what] is what the page shows again once they are answered. */
+const quiz = (title, subtitle, questions, end, what) => show({
+  title, subtitle,
+  cards: [{ kind: "web", file: "lesson.html", data: { questions, end, what, learner: me.id, at: Date.now() }, alt: `${many(questions.length, "question")} from the lessons you have done` }],
+}, `${title}: ${subtitle}. ${gui(what)}`);
+const question = (id) => { const l = read(id.split(":")[0]); return l && asked(l).find((q) => q.id === id); };
+
+function toReview() {
+  const due = waiting(), list = review(due, today).map((s) => question(s.id)).filter(Boolean);
+  if (list.length) return quiz("Review", due.length > list.length ? `${list.length} of ${many(due.length, "question")} for today` : `${many(list.length, "question")} for today`, list, "The right ones come back in some days, the others tomorrow.", "review");
+  const later = states(), first = Math.min(...later.map((s) => s.due));
+  const text = !later.length ? "There is nothing to review yet. The questions of a lesson come back here a day after it."
+    : `Nothing is left for today. ${many(later.filter((s) => s.due === first).length, "question comes", "questions come")} back ${first === today + 1 ? "tomorrow" : `in ${many(first - today, "day")}`}.`;
+  show({ title: "Review", cards: [{ kind: "text", text }] }, text);
+}
+
+/** Some questions from the lessons of a subject that are done, in no order. */
+function practice(id) {
+  const from = lessons("s.id = ? AND d.day IS NOT NULL", [id]);
+  const list = mixed(from).slice(0, 8).flatMap((l) => mixed(asked(read(l.id))).slice(0, from.length < 4 ? 3 : 1)).slice(0, 8);
+  if (!list.length) return log("Do a lesson first");
+  quiz("Practice", from[0].subject, mixed(list), "The wrong ones come back tomorrow, in Review.", `practice ${id}`);
+}
+function mixed(list) {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [out[i], out[k]] = [out[k], out[i]]; }
+  return out;
+}
+
+/** Lessons with all of these words: in the title first, then in what they explain, then anywhere. */
+function find(text) {
+  const words = text.toLowerCase().split(/\s+/).filter(Boolean).slice(0, 6);
+  const like = words.map((w) => `%${w.replace(/[%_\\]/g, "\\$&")}%`);
+  const has = (column) => like.map(() => `${column} LIKE ? ESCAPE '\\'`).join(" AND ");
+  const list = words.length ? lessons(`(${has("l.title || ' ' || l.about || ' ' || l.words || ' ' || c.title")}) OR (${has("l.lesson")})`, [...like, ...like, ...like, ...like],
+    `CASE WHEN ${has("l.title")} THEN 0 WHEN ${has("l.words || ' ' || c.title")} THEN 1 ELSE 2 END, s.n, c.n, l.n`).slice(0, 40) : [];
+  const said = list.length ? `${many(list.length, "lesson")} about ${text}` : `No lesson about ${text}`;
+  if (!page.show({ title: "Find", subtitle: text.slice(0, 80), staleAfter: WEEK, cards: [{ kind: "list", empty: said, items: list.map((l) => lessonRow(l)) }] })) {
+    log(said, ...(list.length ? [fmt.table(list.slice(0, 12).map((l) => [l.title, `${l.subject}, ${l.chapter}`])), gui(text)] : []));
+  }
+}
+
+function toLearners() {
+  const list = learners(), done = Object.fromEntries(db.query("SELECT learner, count(*) AS n FROM done GROUP BY learner").map((d) => [d.learner, d.n]));
+  const name = (value) => [{ name: "name", kind: "text", label: "Name", max: 24, value: value || undefined, notIn: list.map((l) => l.name).filter((n) => n && n !== value) }];
+  show({
+    title: "Learners",
+    cards: [{
+      kind: "list",
+      items: list.map((l) => ({
+        icon: "person", title: l.id === me.id ? fmt.color("accent", nameOf(l)) : nameOf(l), detail: `${many(done[l.id] ?? 0, "lesson")} done`, tap: { args: `learner ${l.id}`, label: `Learn as ${nameOf(l)}` },
+        menu: [
+          { label: "Rename", args: `rename ${l.id}`, form: { title: `Rename ${nameOf(l)}`, fields: name(l.name) } },
+          ...(list.length > 1 ? [{ label: "Delete", args: `delete ${l.id}`, danger: true, form: { title: `Delete ${nameOf(l)}?`.slice(0, 40), button: "Delete", fields: [] } }] : []),
+        ],
+      })),
+      footer: "Each has their own lessons and review",
+    }],
+    buttons: [{ label: "Add a learner", icon: "person_add", args: "add", form: { title: "Add a learner", button: "Add", fields: name() } }],
+  }, `Learners: ${list.map(nameOf).join(", ")}`);
+}
+
+const gui = (args) => "Open it with `gui learn " + args + "`";
+function summary() {
+  const { n, done } = db.query("SELECT count(*) AS n, (SELECT count(*) FROM done WHERE learner = ? AND lesson IN (SELECT id FROM data.lessons)) AS done FROM data.lessons", [me.id])[0], due = waiting().length;
+  return `${done} of ${n} lessons done${due ? `, ${many(due, "question")} for today` : ""}. Open them with \`gui learn\``;
+}
+
+// ---- What to do ----
+
+if (event?.name === "widget") {
+  const rows = now(), from = store.get(`last ${me.id}`), on = from && lessons("l.id = ?", [from])[0]?.subject_id;
+  // Then the next lesson of each other subject.
+  for (const s of db.query("SELECT id FROM data.subjects ORDER BY n")) if (s.id !== on) { const l = next(s.id); if (l) rows.push(lessonRow(l)); }
+  widget.show({ kind: "list", title: "Learn", items: rows, tap: open("", "Open Learn"), staleAfter: 14400 });
+  return;
+}
+
+const [what, id] = args;
+switch (what) {
+  case undefined: home(); break;
+  case "subject": subject(id); break;
+  case "lesson": lesson(id); break;
+  case "review": toReview(); break;
+  case "practice": practice(id); break;
+  case "find": find(event?.values?.words ?? args.slice(1).join(" ")); break;
+  case "learners": toLearners(); break;
+  case "learner": store.set("learner", id); me = all.find((l) => String(l.id) === id) ?? me; toLearners(); break;
+  case "add": db.exec("INSERT INTO learners (name) VALUES (?)", [event.values.name]); store.set("learner", String(db.query("SELECT max(id) AS id FROM learners")[0].id)); me = learners().at(-1); toLearners(); break;
+  case "rename": db.exec("UPDATE learners SET name = ? WHERE id = ?", [event.values.name, Number(id)]); toLearners(); break;
+  case "delete":
+    for (const table of ["done", "states", "days"]) db.exec(`DELETE FROM ${table} WHERE learner = ?`, [Number(id)]);
+    db.exec("DELETE FROM learners WHERE id = ?", [Number(id)]);
+    store.set(`last ${id}`, null);
+    me = learners().find((l) => l.id === me.id) ?? learners()[0];
+    store.set("learner", String(me.id));
+    toLearners();
+    break;
+  default: {
+    const s = db.query("SELECT id FROM data.subjects WHERE id = ? OR lower(title) = ?", [argline.toLowerCase(), argline.toLowerCase()])[0];
+    if (s) subject(s.id); else find(argline);
+  }
+}

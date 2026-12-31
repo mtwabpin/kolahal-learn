@@ -1,4 +1,5 @@
-<!-- The page of every lesson in Kolahal: a web card. learn.lua gives it the lesson, and the drawing it needs is a file of its own. -->
+<!-- The page of every lesson and review in Kolahal: a web card of the plugin (plugin/learn.js). It gets what to show as its data:
+     { lesson, file, solid, next, nextId, subject, later, learner }, or { questions, end, what, learner, at } for a review. -->
 <link rel="stylesheet" href="kit.css">
 <div id="lesson"></div>
 <script src="kit.js"></script>
@@ -8,19 +9,29 @@ const load = (file) => loaded[file] ??= new Promise((good, bad) => {
   const s = Object.assign(document.createElement('script'), { src: file, onload: good, onerror: bad });
   document.head.append(s);
 });
+let data = null, shown = '', answers = [];
+/** Answers are kept as they are given: the plugin reads them in its next run, also when a person leaves with Back. */
+const keep = () => kolahal.set('answers', JSON.stringify({ learner: data.learner, at: Date.now(), lesson: data.lesson?.id, results: answers }));
 Object.assign(host, {
-  done: (id, results, then) => kolahal.run(`done ${id} ${results ? results.map(Number).join('') : '-'} ${then}`),
-  practiced: (ids, results) => kolahal.run(`practiced ${results.map(Number).join('')}`),
+  contents: false, // Back leads there
+  answered: (q, right, results) => {
+    answers = [...answers.slice(0, results.length - 1), [q.id ?? results.length - 1, right]];
+    // A lesson counts once its last question is answered, a review from its first one.
+    if (!data.lesson || results.length === data.lesson.questions.length) keep();
+  },
+  done: () => kolahal.run(data.nextId ? `lesson ${data.nextId}` : `subject ${data.subject}`),
+  practiced: () => kolahal.run(data.what),
 });
-let shown = '';
-async function show(data) {
-  if (!data || JSON.stringify(data) === shown) return;
-  shown = JSON.stringify(data);
-  host.later = data.later ?? '';
-  if (data.questions && !data.move) return practice(data);
-  if (data.solid) await load('solid.js');
-  await load(`${data.move.visual}.js`);
-  if (shown === JSON.stringify(data)) lesson(data);
+async function show(it) {
+  if (!it || JSON.stringify(it) === shown) return;
+  shown = JSON.stringify(it);
+  [data, answers] = [it, []];
+  if (it.questions) return practice(it);
+  host.later = it.later;
+  if (it.solid) await load('solid.js');
+  await load(it.file);
+  // Another one can have come meanwhile.
+  if (data === it) lesson({ ...it.lesson, next: it.next });
 }
 show(kolahal.data);
 kolahal.ondata = show;
