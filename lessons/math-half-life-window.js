@@ -47,7 +47,8 @@ visual('math-half-life-window', (stage) => {
       svg.set(e.slope, { x1: x - k, x2: x + k, y1: y + m * k, y2: y - m * k });
       for (const c of [e.halo, e.grip]) svg.set(c, { cx: x, cy: y });
       // On the side of the curve where nothing else is.
-      svg.set(e.name, { x: x + (which ? 16 : 26), y: y + (which ? 18 : -2) }, 'AB'[i]);
+      const edge = x > 325; // no room at the right of it
+      svg.set(e.name, { x: x + (edge ? (which ? -34 : -5) : which ? 16 : 26), y: y + (edge ? (which ? 5 : -20) : which ? 18 : -2) }, 'AB'[i]);
     });
     const [x1, x2] = [at(0)[0], at(1)[0]];
     svg.set(width, { d: `M${x1} 279v8M${x1} 283H${x2}M${x2} 279v8` });

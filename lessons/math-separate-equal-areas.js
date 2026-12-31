@@ -35,7 +35,8 @@ visual('math-separate-equal-areas', (stage) => {
     if (same() && !found.some((v) => Math.abs(v - x) < 0.75)) found.push(x);
     svg.set(low, { d: `${path([0, 0], [x, 0], [x, -x])}Z` });
     svg.set(side, { d: `${path([0, FROM], [-FROM, FROM], [-y, y], [0, y])}Z` });
-    const dx = Math.min(STEP, x), dy = dx * x / y;
+    // The last step along the curve: its two strips are exactly equal.
+    const dx = Math.min(STEP, x), dy = y - curve(x - dx);
     svg.set(slims[0], { d: `${path([x - dx, 0], [x, 0], [x, -x], [x - dx, dx - x])}Z` });
     svg.set(slims[1], { d: `${path([0, y - dy], [dy - y, y - dy], [-y, y], [0, y])}Z` });
     svg.show(slims[0], same());
