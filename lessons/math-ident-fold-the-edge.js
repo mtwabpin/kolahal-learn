@@ -43,7 +43,7 @@ visual('math-ident-fold-the-edge', (stage) => {
     svg.set(one, { x: o[0] - 14 * Math.sin(rad(2 * alpha)), y: o[1] - 14 * Math.cos(rad(2 * alpha)) + 5 });
     svg.set(middle, { cx: m[0], cy: m[1] });
     bows.forEach(([arc, text], i) => {
-      const r = 44 + i * 6, from = at(r, i * alpha), end = at(r, (i + 1) * alpha), mid = at(r + 13, (i + 0.5) * alpha);
+      const r = 44 + i * 6, from = at(r, i * alpha), end = at(r, (i + 1) * alpha), mid = at(Math.max(r + 13, 15 / rad(alpha)), (i + 0.5) * alpha); // farther out where the angle is narrow
       svg.set(arc, { d: `M${from.join(' ')}A${r} ${r} 0 0 0 ${end.join(' ')}` });
       svg.set(text, { x: mid[0], y: mid[1] + 5 });
     });
