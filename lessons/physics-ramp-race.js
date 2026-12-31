@@ -68,8 +68,8 @@ visual('physics-ramp-race', (stage) => {
   return {
     checks: {
       solid: () => ran && hole === 0,
-      thin: () => ran && hole >= 0.95 && !large,
-      large: () => ran && hole >= 0.95 && large,
+      thin: () => ran && hole === 1 && !large,
+      large: () => ran && hole === 1 && large,
     },
     solve: { solid: set(0, false), thin: set(1, false), large: set(1, true) },
     film: { solid: film(0, false), thin: film(1, false), large: film(1, true) },

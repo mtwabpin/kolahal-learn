@@ -45,8 +45,8 @@ visual('physics-pull-rod', (stage) => {
   const set = (m, d) => () => { play.rest(); [mass, r, played] = [m, d, 1]; stage.update(); };
   return {
     checks: {
-      four: () => mass === 1 && Math.abs(angle() / FIRST - 4) < 0.45,
-      same: () => mass === 4 && Math.abs(angle() / FIRST - 1) < 0.14,
+      four: () => mass === 1 && Math.abs(angle() / FIRST - 4) < 0.05,
+      same: () => mass === 4 && Math.abs(angle() / FIRST - 1) < 0.02,
       hard: () => mass === 4 && r >= 0.49,
     },
     solve: { four: set(1, 0.25), same: set(4, 0.25), hard: set(4, 0.5) },

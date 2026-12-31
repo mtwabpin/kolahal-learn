@@ -17,7 +17,7 @@ visual('physics-tip-cabinet', (stage) => {
   cabinet.add('rect', { x: PX - WIDE, y: GROUND - TALL, width: WIDE, height: TALL, rx: 3, class: 'f area' });
   const box = cabinet.group();
   box.add('rect', { x: PX - WIDE + 5, y: -16, width: 90, height: 32, rx: 4, class: 'b area' });
-  box.add('text', { x: PX - WIDE + 58, y: 5, style: 'fill:var(--text);stroke:none' }, `${LOAD} kg`);
+  box.add('text', { x: PX - WIDE + 60, y: 5, style: 'fill:var(--text);stroke:none' }, `${LOAD} kg`);
   const boxHalo = box.add('circle', { cx: PX - WIDE + LX, r: 14, class: 'b halo' });
   box.add('circle', { cx: PX - WIDE + LX, r: 8, class: 'b grip' });
   const plumb = svg.add('path', { class: 'c dashed bold' }), weight = svg.arrow('c heavy'), dot = svg.add('circle', { r: 7, class: 'c dot' });

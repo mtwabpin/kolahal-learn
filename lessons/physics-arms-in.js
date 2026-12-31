@@ -58,7 +58,7 @@ visual('physics-arms-in', (stage) => {
   const set = (v) => () => { reach(v); stage.update(); };
   return {
     checks: {
-      twice: () => Math.abs(turns() - 1) < 0.06,
+      twice: () => Math.abs(turns() - 1) < 0.025,
       fastest: () => r <= NEAR + 0.02,
       out: () => r >= FAR - 0.02,
     },
