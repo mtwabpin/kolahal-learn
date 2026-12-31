@@ -1,0 +1,505 @@
+{
+  "id": "databases",
+  "title": "Tables and questions",
+  "about": "How a database keeps facts, and how you ask for them",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "db-where",
+      "title": "Asking a table",
+      "about": "Pick rows with a condition, and columns by name",
+      "minutes": 5,
+      "guess": {
+        "ask": "A school library has 8000 books in a table. You want all comics with under 100 pages. What do you tell the database?",
+        "options": ["Which steps to take: open the table, look at row 1, then at row 2", "Which conditions a row has to meet", "The numbers of the rows you want"],
+        "right": 1,
+        "then": "You describe the answer. How to find it is the work of the database."
+      },
+      "move": {
+        "visual": "programming-db-where",
+        "say": "Pull the [e:line] across the bars. Tap the head of a column to leave it out or take it in. The question above changes with it.",
+        "tasks": [
+          { "check": "short", "ask": "Ask for all books with fewer than 150 pages.", "done": "4 rows meet the condition. Each row is tested by itself, whatever stands above or below it." },
+          { "check": "title", "ask": "You only want their titles. Take the other two columns out.", "done": "Pages still decides which rows stay, although it isn't shown in the answer." },
+          { "check": "both", "ask": "Now ask for comics with fewer than 100 pages.", "done": "`AND`: both conditions have to be true. “Zig Zag” is a comic, but it has 120 pages." },
+          { "check": "either", "ask": "Change `AND` to `OR`.", "done": "Now one true condition is enough, so more rows stay: every comic, and every book under 100 pages." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **table** keeps things of one kind. Each **row** is one thing, here a book. Each **column** is one fact about it, such as its pages.",
+          "The language for asking is **SQL**. `SELECT` names the columns, `FROM` the table, and `WHERE` the condition that a row has to meet. The question is called a **query**. Its answer is a table again."
+        ],
+        "code": ["SELECT title", "FROM books", "WHERE pages < 100 AND kind = 'comic'"],
+        "terms": [
+          ["AND", "Both conditions are true"],
+          ["OR", "At least one is true. Both may be"],
+          ["=", "Is equal to. In SQL one = is enough to compare, and text stands in single quotes"]
+        ],
+        "more": ["The books are made up. SQL is spoken a little differently by each database program, but these lines work in all the common ones. `SELECT *` stands for all columns."]
+      },
+      "questions": [
+        {
+          "ask": "Five books have 80, 120, 150, 200 and 90 pages. How many rows does this query give?",
+          "code": ["SELECT title FROM books", "WHERE pages < 150"],
+          "number": 3,
+          "hint": "Is 150 smaller than 150?",
+          "why": "80, 120 and 90 are below 150. The book with exactly 150 pages isn't."
+        },
+        {
+          "ask": "You want all comics and all stories. Which condition gives them?",
+          "options": ["`kind = 'comic' OR kind = 'story'`", "`kind = 'comic' AND kind = 'story'`", "`kind = 'comic, story'`"],
+          "right": 0,
+          "why": ["Each row is tested alone, and it is one or the other.", "A row has one kind. None is both, so the answer would be empty.", "This looks for a kind with the name “comic, story”. No book has it."]
+        },
+        {
+          "ask": "8 books are comics, 10 have fewer than 100 pages, and 3 are both. How many rows does `kind = 'comic' OR pages < 100` give?",
+          "number": 15,
+          "hint": "Don't count a book twice.",
+          "why": "8 + 10 = 18, but 3 books are in both groups. 18 − 3 = 15."
+        },
+        {
+          "ask": "What does `SELECT` choose?",
+          "options": ["The columns of the answer", "The rows of the answer", "The table that is asked"],
+          "right": 0,
+          "why": ["Which facts you see of each row that stays.", "That is what `WHERE` does.", "That is what `FROM` does."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A table of pupils has the ages 14, 16, 15, 16 and 13. How many rows does this query give?",
+          "code": ["SELECT name FROM pupils", "WHERE age >= 15"],
+          "number": 3,
+          "hint": "`>=` means greater than or equal to.",
+          "why": "16, 15 and 16. The 15 counts, because of the equals sign."
+        },
+        {
+          "ask": "A query with one condition gives 40 rows. You add `AND` and a second condition. How many rows can come now?",
+          "options": ["At most 40", "Exactly 40", "More than 40"],
+          "right": 0,
+          "why": ["Every row has to pass the first condition as before, and the second one too.", "Only if all 40 also meet the second condition.", "A row that failed before still fails. `OR` could bring more."]
+        },
+        {
+          "ask": "Which query gives only the names of the pupils who are in class 8A?",
+          "options": ["`SELECT name FROM pupils WHERE class = '8A'`", "`SELECT class FROM pupils WHERE name = '8A'`", "`SELECT name FROM 8A`"],
+          "right": 0,
+          "why": ["The name is shown, the class decides.", "It looks for a pupil whose name is 8A.", "8A is a value in a column. The table is pupils."]
+        }
+      ],
+      "keep": "Say what a row has to be like, not how to find it.",
+      "sources": ["PostgreSQL documentation, Tutorial, section 2.5: Querying a Table", "SQLite documentation, SELECT", "A. Silberschatz, H. F. Korth, S. Sudarshan, Database System Concepts, chapter 3: Introduction to SQL"]
+    },
+    {
+      "id": "db-order-by",
+      "title": "First, second, third",
+      "about": "Sort the answer, and settle the ties",
+      "minutes": 5,
+      "guess": {
+        "ask": "At a sports day, the Wolves win 4 gold medals and 1 bronze. The Owls win 2 gold, 5 silver and 4 bronze. Who is at the top of the list?",
+        "options": ["The Wolves", "The Owls", "It depends on what the list is sorted by"],
+        "right": 2,
+        "then": "By gold the Wolves lead, by all medals the Owls do. The table holds both, and the question decides."
+      },
+      "move": {
+        "visual": "programming-db-order",
+        "say": "Tap the head of a column to sort by it. A second tap turns the order round, a third takes it out. Pull the [e:line] to cut the answer short.",
+        "tasks": [
+          { "check": "gold", "ask": "Sort by gold, the most first.", "done": "The Wolves lead. But Foxes and Bears both have 3, and nothing in the question says which of them comes first." },
+          { "check": "tie", "ask": "Settle the ties with silver.", "done": "The Bears have more silver than the Foxes, so they come second. Silver only counts where gold is equal." },
+          { "check": "three", "ask": "Keep only the first three.", "done": "`LIMIT 3`: Wolves, Bears, Foxes. It cuts after sorting." },
+          { "check": "name", "ask": "Now sort by the name of the team, from A to Z.", "done": "Bears, Foxes, Hawks. No two names are equal, so a second column would change nothing." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The rows of a table have **no order**. Without `ORDER BY`, a database may give them in any order, and it can be another one tomorrow.",
+          "`ORDER BY gold DESC, silver DESC` sorts by gold. Only rows with equal gold are then sorted by silver. `DESC` means from high to low. Without it, the order goes up: 1, 2, 3 or A, B, C.",
+          "`LIMIT 3` gives the first three rows of the sorted answer."
+        ],
+        "code": ["SELECT * FROM medals", "ORDER BY gold DESC, silver DESC", "LIMIT 3"],
+        "terms": [["DESC", "Descending: the largest first"], ["ASC", "Ascending: the smallest first. It is what you get when you write nothing"]],
+        "more": ["The teams are made up. Some database programs write the last line in another way, such as `FETCH FIRST 3 ROWS ONLY`."]
+      },
+      "questions": [
+        {
+          "ask": "Four runners have the times 62, 58, 71 and 65 seconds. What time stands first in the answer?",
+          "code": ["SELECT time FROM race", "ORDER BY time"],
+          "number": 58,
+          "unit": "s",
+          "hint": "There is no `DESC`.",
+          "why": "Without `DESC` the smallest comes first, and here that is the fastest."
+        },
+        {
+          "ask": "A list is sorted by `ORDER BY class, name`. Where does Ada of class 8B stand?",
+          "options": ["After all pupils of class 8A", "At the very top, because of the A", "Before Ben of class 8A"],
+          "right": 0,
+          "why": ["The class counts first. The name only sorts within a class.", "She is at the top of her own class, but 8A comes before it.", "Ben is in 8A, and 8A comes first."]
+        },
+        {
+          "ask": "You write `SELECT name FROM pupils` and the names come from A to Z. Can you rely on that?",
+          "options": ["No, an order is only sure with `ORDER BY`", "Yes, names are always sorted", "Yes, if it was so ten times"],
+          "right": 0,
+          "why": ["It can be chance, for example because they were put in that way.", "A database doesn't sort unless it is asked to.", "After a change to the table it can be different."]
+        },
+        {
+          "ask": "Which query finds the two books with the most pages?",
+          "options": ["`ORDER BY pages DESC LIMIT 2`", "`ORDER BY pages LIMIT 2`", "`WHERE pages = 2`"],
+          "right": 0,
+          "why": ["The largest first, then cut after two.", "This gives the two thinnest books.", "This gives books that have two pages."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Teams have these points and goals: A 6 and 4, B 9 and 2, C 6 and 7. The list is sorted by `points DESC, goals DESC`. Which team is second?",
+          "options": ["A", "B", "C"],
+          "right": 2,
+          "fixed": true,
+          "why": ["A and C both have 6 points, and C has more goals.", "B has the most points, so it is first.", "C ties with A on points and has more goals."]
+        },
+        {
+          "ask": "A table has 50 rows. How many rows does a query with `ORDER BY name LIMIT 10` give?",
+          "number": 10,
+          "hint": "Sorting takes no row away. What does `LIMIT` do?",
+          "why": "All 50 are sorted, then the first 10 are given."
+        },
+        {
+          "ask": "Prices are 5, 12, 8 and 3. Which one is last after `ORDER BY price DESC`?",
+          "number": 3,
+          "hint": "`DESC` starts with the largest.",
+          "why": "12, 8, 5, 3."
+        }
+      ],
+      "keep": "A table has no order. If the order matters, ask for it.",
+      "sources": ["PostgreSQL documentation, section 7.5: Sorting Rows (ORDER BY)", "PostgreSQL documentation, section 7.6: LIMIT and OFFSET"]
+    },
+    {
+      "id": "db-group-by",
+      "title": "Many rows into one",
+      "about": "Count, add up and average by group",
+      "minutes": 5,
+      "guess": {
+        "ask": "A table has 8 loans from 3 classes. You ask for the sum of the days for each class. How many rows does the answer have?",
+        "options": ["1", "3", "8"],
+        "right": 1,
+        "then": "One row for each class. The 8 loans go into 3 heaps, and each heap becomes one row."
+      },
+      "move": {
+        "visual": "programming-db-group",
+        "say": "Each brick is a loan, as long as the days it took. Pull the [e:point] to bring the rows of a group together.",
+        "tasks": [
+          { "check": "pull", "ask": "How many days did each class borrow books? Pull the rows all the way together.", "done": "14 + 5 + 11 = 30 days for 7A. The single loans can't be seen in the answer any more." },
+          { "check": "count", "ask": "How many loans were there of each kind? Change the group and what is worked out.", "done": "Each brick counts as 1 now, however long it was. 3 comics, 2 books of facts, 3 stories." },
+          { "check": "average", "ask": "How long is a loan of each kind on average?", "done": "The days of a group, shared evenly among its bricks. Stories: 45 ÷ 3 = 15 days." },
+          { "check": "one", "ask": "Make the whole table into a single row.", "done": "Without `GROUP BY` all rows are one group." }
+        ]
+      },
+      "name": {
+        "text": [
+          "`GROUP BY kind` puts all rows with the same kind into one group. The answer has **one row for each different value** in that column.",
+          "Since many rows become one, you have to say how. `COUNT(*)` counts the rows, `SUM(days)` adds up a column, and `AVG(days)` is the average. `MIN` and `MAX` give the smallest and the largest."
+        ],
+        "code": ["SELECT kind, AVG(days)", "FROM loans", "GROUP BY kind"],
+        "formula": "\\text{AVG} = \\frac{\\text{SUM}}{\\text{COUNT}}",
+        "terms": [["Aggregate function", "A function that makes one value of many rows, such as `SUM`"]],
+        "more": ["A `WHERE` works before the grouping: it decides which rows go into the heaps. To choose among the finished groups there is `HAVING`, for example `HAVING COUNT(*) > 2`. The loans are made up."]
+      },
+      "questions": [
+        {
+          "ask": "A table of sales has 200 rows, from 12 months of one year. How many rows does this give, if something was sold in each month?",
+          "code": ["SELECT month, SUM(price)", "FROM sales", "GROUP BY month"],
+          "number": 12,
+          "hint": "How many different months are there?",
+          "why": "One row for each month. The 200 sales are inside the sums."
+        },
+        {
+          "ask": "Class 9C has three loans, of 4, 6 and 11 days. What is `AVG(days)` for 9C?",
+          "number": 7,
+          "unit": "days",
+          "hint": "First the sum, then divide by the count.",
+          "why": "4 + 6 + 11 = 21, and 21 ÷ 3 = 7."
+        },
+        {
+          "ask": "You group the loans by class and also select the title of the book. Why does this make no sense?",
+          "options": ["A class has many titles, but only one row", "Titles are text, and text can't be grouped", "The titles are in another table"],
+          "right": 0,
+          "why": ["One place can't show five titles. Most databases refuse such a query.", "Grouping by text works. The kinds were text too.", "They can be in the same table, and the problem stays."]
+        },
+        {
+          "ask": "You want to know how many loans of each class took longer than 10 days. What do you need?",
+          "options": ["`WHERE days > 10`, then `GROUP BY class`", "Only `GROUP BY days`", "`SUM(days)` without a group"],
+          "right": 0,
+          "why": ["First the short loans go, then the rest are counted by class.", "This makes a heap for each number of days, and the classes are mixed.", "This adds up all days of all classes."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Six goals were scored by Ada, Ben, Ada, Cleo, Ben and Ada. How many rows does `GROUP BY player` give?",
+          "number": 3,
+          "hint": "Count the different names.",
+          "why": "Ada, Ben and Cleo."
+        },
+        {
+          "ask": "Six goals were scored by Ada, Ben, Ada, Cleo, Ben and Ada. What is `COUNT(*)` in Ada's row?",
+          "number": 3,
+          "hint": "How often does her name come up?",
+          "why": "Ada stands there three times."
+        },
+        {
+          "ask": "In a group, `SUM(days)` is 40 and `COUNT(*)` is 5. What is `AVG(days)`?",
+          "number": 8,
+          "hint": "Share the sum among the rows.",
+          "why": "40 ÷ 5 = 8."
+        },
+        {
+          "ask": "Which question needs a `GROUP BY`?",
+          "options": ["How many pupils are in each class?", "Who is in class 8A?", "How many pupils are in the school?"],
+          "right": 0,
+          "why": ["One answer for each class.", "`WHERE class = '8A'` is enough.", "One count over the whole table."]
+        }
+      ],
+      "keep": "GROUP BY makes one row for each different value, and you say what the row should tell.",
+      "sources": ["PostgreSQL documentation, Tutorial, section 2.7: Aggregate Functions", "A. Silberschatz, H. F. Korth, S. Sudarshan, Database System Concepts, section 3.7: Aggregate Functions"]
+    },
+    {
+      "id": "db-one-place",
+      "title": "One fact in one place",
+      "about": "Tear a table in two, so nothing is stored twice",
+      "minutes": 5,
+      "guess": {
+        "ask": "A club notes the phone number with each book that is lent. Kim has borrowed three books, and now gets a new number. What can go wrong?",
+        "options": ["Nothing, a computer keeps equal things equal", "One of the three places is forgotten", "The table runs out of space"],
+        "right": 1,
+        "then": "For the computer they are three separate values. It doesn't know that they mean the same number."
+      },
+      "move": {
+        "visual": "programming-db-once",
+        "say": "Tap one of Kim's phone numbers to put the new one there. The [e:point] pulls the table apart.",
+        "tasks": [
+          { "check": "all", "ask": "Enter Kim's new number everywhere it belongs.", "done": "The same fact stood in three places. As long as only some of them are changed, the table says two different things about Kim." },
+          { "check": "apart", "ask": "Now pull the table apart.", "done": "Five loans, but only three readers. Each number stands there once." },
+          { "check": "again", "ask": "Kim gets **another new number**. Enter it while there are two tables.", "done": "One tap, and it is right for all three loans. A second version can't be left behind." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A fact that is stored in several places can end up different in each. Then nobody can tell from the table which one is right. So each fact gets **one place**.",
+          "The phone number is a fact about a reader, not about a loan. So it goes into a table of readers, with one row for each. A loan only says **who** the reader is.",
+          "That works only if it is clear who is meant. There may be two Kims, so each reader gets a number of their own, the **primary key**."
+        ],
+        "terms": [
+          ["Primary key", "A column whose value is different in each row, so that it names exactly one"],
+          ["Foreign key", "The key of a row in another table, such as the reader's number in a loan"],
+          ["Normalization", "Splitting tables so that each fact is stored once"]
+        ],
+        "more": ["There is another gain. If Ola brings back her only book and the loan is deleted from the single table, her phone number is gone too. With two tables it stays. In the drawing the names are the key, because there are only three. Sometimes a copy is kept on purpose, to be faster. Then a program has to keep it right."]
+      },
+      "questions": [
+        {
+          "ask": "A table of 60 orders has the address of the customer in each row. One customer has 12 orders and moves. In how many rows must the address be changed?",
+          "number": 12,
+          "hint": "The address stands in each of the customer's orders.",
+          "why": "Once for each of the 12 orders. With a table of customers it would be once."
+        },
+        {
+          "ask": "Which column belongs in the table of loans, and not in the table of readers?",
+          "options": ["The day the book is due back", "The reader's date of birth", "The reader's class"],
+          "right": 0,
+          "why": ["It is different for each loan.", "It is the same for all loans of this reader.", "It is a fact about the reader, and it would be repeated with each loan."]
+        },
+        {
+          "ask": "Why is a name a bad key for a table of pupils?",
+          "options": ["Two pupils can have the same name", "Names are too long to compare", "Names contain letters"],
+          "right": 0,
+          "why": ["Then the key would point to both. A name can also change.", "A computer compares them without trouble.", "Letters are fine in a key. It has to be different in each row."]
+        },
+        {
+          "ask": "A table of 500 loans is split. 80 different readers have borrowed something. How many rows does the table of readers get?",
+          "number": 80,
+          "hint": "One row for each reader, however many loans.",
+          "why": "Each reader stands there once. The table of loans keeps its 500 rows."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In one table, each lesson has the teacher and the teacher's email. Where should the email go?",
+          "options": ["Into a table of teachers, once for each", "It should stay with each lesson", "Into a table of its own for each lesson"],
+          "right": 0,
+          "why": ["It is a fact about the teacher.", "Then it is repeated with every lesson, and one can be forgotten.", "Then there are even more places to keep right."]
+        },
+        {
+          "ask": "A reader's row has been changed once. For how many of the reader's 6 loans is the new phone number right?",
+          "number": 6,
+          "hint": "What does a loan say about the reader?",
+          "why": "Each loan points to the same row, so all 6 are right."
+        },
+        {
+          "ask": "Which of these is a good primary key for the books of a library, which owns some titles more than once?",
+          "options": ["A number that is given to each copy", "The title", "The author"],
+          "right": 0,
+          "why": ["No two copies share it.", "Two copies have the same title.", "An author can have written many books."]
+        }
+      ],
+      "keep": "Store each fact once, and point to it from everywhere else.",
+      "sources": ["A. Silberschatz, H. F. Korth, S. Sudarshan, Database System Concepts, chapter 7: Relational Database Design", "W. Kent, A Simple Guide to Five Normal Forms in Relational Database Theory, Communications of the ACM 26 (1983)"]
+    },
+    {
+      "id": "db-join",
+      "title": "Putting tables together",
+      "about": "Join two tables where their keys match",
+      "minutes": 6,
+      "guess": {
+        "ask": "One table says who has which book, but only by the reader's number. The names are in another table. Can one question give a list with names and books?",
+        "options": ["No, first the tables have to be made into one", "Yes, the database puts matching rows side by side", "Yes, if both tables have the same number of rows"],
+        "right": 1,
+        "then": "The tables stay as they are. They are put together only for the answer."
+      },
+      "move": {
+        "visual": "programming-db-join",
+        "say": "Slide the readers up and down. Where a [a:number] of theirs meets the same number in a loan, the two rows belong together.",
+        "tasks": [
+          { "check": "kite", "ask": "Who has “Red Kite”? Slide until its row is matched.", "done": "Reader 2 is Ben. His row and the loan became one row of the answer." },
+          { "check": "all", "ask": "Find the name for all five loans.", "done": "All five have a name now. Ben and Dev come up twice, because they have two books each. No loan matches Cleo." },
+          { "check": "alone", "ask": "Get Cleo into the answer with `LEFT JOIN`. For that, all 20 pairs have to be compared.", "done": "Now each reader comes up at least once. Cleo has no loan, so the place for the book is empty: `NULL`." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **join** takes each row of one table with each row of the other, and keeps the pairs for which the condition after `ON` is true. Here that is: the same number.",
+          "A row that matches twice comes up twice. A row that matches nothing isn't in the answer. `LEFT JOIN` keeps **all** rows of the table on its left, and fills up with `NULL` where nothing matches."
+        ],
+        "code": ["SELECT name, book", "FROM readers JOIN loans", "ON readers.id = loans.reader"],
+        "terms": [["NULL", "No value. It isn't 0 and isn't an empty text"], ["readers.id", "The column id of the table readers"]],
+        "more": ["With 4 readers and 5 loans there are 4 · 5 = 20 pairs. A real database gets the same answer without looking at every pair, for example with an index or a hash table. It chooses the way by itself."]
+      },
+      "questions": [
+        {
+          "ask": "The readers are 1 Ada, 2 Ben and 3 Cleo. The loans belong to the readers 3, 1, 3 and 3. How many rows does the `JOIN` give?",
+          "number": 4,
+          "hint": "How many readers fit each loan?",
+          "why": "Each of the 4 loans has exactly one reader. Cleo comes up three times, Ben not at all."
+        },
+        {
+          "ask": "The readers are 1 Ada, 2 Ben and 3 Cleo. The loans belong to the readers 3, 1, 3 and 3. How many rows does `readers LEFT JOIN loans` give?",
+          "number": 5,
+          "hint": "Who has no loan?",
+          "why": "The 4 matches, and one row for Ben with `NULL` as the book."
+        },
+        {
+          "ask": "Why isn't Ben in the answer of `readers JOIN loans`, if he has borrowed nothing?",
+          "options": ["No loan has his number, so no pair is kept", "He was deleted from the table of readers", "A join only shows the first match"],
+          "right": 0,
+          "why": ["Only pairs that meet the condition are in the answer.", "A query changes nothing in the tables.", "It shows all matches."]
+        },
+        {
+          "ask": "Someone forgets the condition and gets every pair of 10 readers and 30 loans. How many rows is that?",
+          "number": 300,
+          "hint": "Each reader is put beside each loan.",
+          "why": "10 · 30 = 300. Most of them say something false, such as Ada beside Ben's book."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A table of teams has 6 rows. Each of 90 players is in exactly one of these teams. How many rows does the join of players and teams give?",
+          "number": 90,
+          "hint": "How many teams fit one player?",
+          "why": "Each player matches one team, so there is one row for each player."
+        },
+        {
+          "ask": "You want a list of all pupils, also those who are in no club. What do you use?",
+          "options": ["`pupils LEFT JOIN clubs`", "`pupils JOIN clubs`", "`clubs LEFT JOIN pupils`"],
+          "right": 0,
+          "why": ["All rows of the table on the left stay.", "Pupils without a club would be missing.", "This keeps all clubs, not all pupils."]
+        },
+        {
+          "ask": "What does `NULL` in the column book mean after a `LEFT JOIN`?",
+          "options": ["There was no matching loan", "The book is called NULL", "The reader has 0 pages to read"],
+          "right": 0,
+          "why": ["The place stays without a value.", "Then it would be a text. `NULL` is no value at all.", "`NULL` isn't the number 0."]
+        }
+      ],
+      "keep": "A join puts rows side by side where their keys are the same.",
+      "sources": ["PostgreSQL documentation, Tutorial, section 2.6: Joins Between Tables", "A. Silberschatz, H. F. Korth, S. Sudarshan, Database System Concepts, section 4.1: Join Expressions"]
+    },
+    {
+      "id": "db-index",
+      "title": "Why an index is fast",
+      "about": "Four pages instead of hundreds",
+      "minutes": 5,
+      "guess": {
+        "ask": "A table has 8000 books, 20 on each page of the disk, in no order. How many pages must be read to find one book by its number, if there is an index?",
+        "options": ["About 200, half of them", "About 20", "4"],
+        "right": 2,
+        "then": "Three pages of the index and one of the table. Each step leaves a twentieth of what was left."
+      },
+      "move": {
+        "visual": "programming-db-index",
+        "say": "Each list is one page with 20 entries. The entry you choose is opened in the list below. Pull the three points.",
+        "tasks": [
+          { "check": "found", "ask": "Find book 5374: the right part in the [a:first list], then in the [b:second], then in the [d:third].", "done": "From 8000 books to 400, to 20, to 1. The last entry says on which page of the table the row is." },
+          { "check": "pages", "ask": "Search **without** the index. Pull the point through the pages until the book comes up.", "done": "Page 268 of 400. Another book would be sooner or later. To be sure that a number is missing, you would read all 400." }
+        ]
+      },
+      "name": {
+        "text": [
+          "An **index** is a second, sorted list beside the table, like the one at the end of a book. It has the values of one column, and says for each where its row is.",
+          "It is built in levels. The page at the top says which page to open next, and so on. With 20 entries on a page, each level reaches 20 times as many rows."
+        ],
+        "formula": "20 \\cdot 20 \\cdot 20 = 20^3 = 8000",
+        "code": ["CREATE INDEX by_number", "ON books (number)"],
+        "terms": [["B-tree", "The usual form of such an index: a tree in which each page has many branches"]],
+        "more": [
+          "An index has its price. It takes space, and each time a row is added, changed or deleted, it has to be brought up to date too. So you make one for columns that are often searched, not for all. An index of the numbers doesn't help when you search for a title.",
+          "Real pages hold hundreds of entries, so three or four levels are enough for many millions of rows. They are also not quite full, so that something can be added."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "With 20 entries on each page, how many rows can an index with 4 levels reach?",
+          "number": 160000,
+          "hint": "3 levels reach 8000. Each level more makes it 20 times as many.",
+          "why": "8000 · 20 = 160 000. One more page to read, and 20 times as many books."
+        },
+        {
+          "ask": "An index page has 100 entries. How many levels are needed for 1 000 000 rows?",
+          "number": 3,
+          "hint": "How often do you multiply by 100 to get to a million?",
+          "why": "100 · 100 · 100 = 1 000 000."
+        },
+        {
+          "ask": "Why not make an index for every column?",
+          "options": ["Each change to a row would have to be made in every index too", "A table can have only one index", "Then queries would give wrong answers"],
+          "right": 0,
+          "why": ["Reading gets faster, writing slower. Each one also takes space.", "It can have several.", "An index changes how fast an answer comes, not the answer."]
+        },
+        {
+          "ask": "The table of books has an index for the number. You search for a title. What happens?",
+          "options": ["The whole table is read", "The index finds the title as fast", "The query is refused"],
+          "right": 0,
+          "why": ["The index is sorted by number, and that says nothing about where a title is.", "The titles are in no order in it.", "It works, only slower."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A table has 6000 rows, 20 on each page. How many pages are read to look at every row?",
+          "number": 300,
+          "hint": "Divide the rows by the rows on a page.",
+          "why": "6000 ÷ 20 = 300."
+        },
+        {
+          "ask": "An index has 10 entries on each page and 3 levels. How many rows can it reach?",
+          "number": 1000,
+          "hint": "10 for the first level, 10 times as many for each more.",
+          "why": "10 · 10 · 10 = 1000."
+        },
+        {
+          "ask": "A weather station adds a row each second, and hardly anyone ever searches the table. What about an index?",
+          "options": ["It costs more than it brings", "It makes adding rows faster", "It is needed to add rows"],
+          "right": 0,
+          "why": ["It has to be brought up to date for each new row, and few searches gain from it.", "Adding gets slower, since the index changes too.", "A table works without one."]
+        }
+      ],
+      "keep": "An index is a sorted list beside the table: faster to search, more work to change.",
+      "sources": ["PostgreSQL documentation, chapter 11: Indexes", "M. Winand, SQL Performance Explained, chapter 1: Anatomy of an Index", "T. H. Cormen and others, Introduction to Algorithms, chapter 18: B-Trees"]
+    }
+  ]
+}
