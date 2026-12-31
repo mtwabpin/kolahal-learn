@@ -50,7 +50,7 @@ visual('math-stats-seesaw', (stage) => {
   });
   const go = (...list) => () => { pulled = list; stage.update(); };
   return {
-    checks: { far: () => sum() === 42, middle: () => median() === 5, often: () => modes().join() === '7' },
+    checks: { far: () => sum() === 42 && median() === 4, middle: () => median() === 5, often: () => modes().join() === '7' },
     solve: { far: go(2, 17), middle: go(8, 17), often: go(7, 7) },
   };
 });
