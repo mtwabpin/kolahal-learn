@@ -17,6 +17,10 @@ export async function browser({ calm = true } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'learn-'));
   const process_ = spawn(found(), ['--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-first-run', '--hide-scrollbars', '--disable-extensions',
     '--disable-background-networking', '--allow-file-access-from-files', '--touch-events=enabled', ...(calm ? ['--force-prefers-reduced-motion'] : []), `--user-data-dir=${dir}`, '--remote-debugging-port=0', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  // Its window-less browser goes with the script, also when a time limit or Ctrl+C ends that.
+  const gone = () => { try { process_.kill('SIGKILL'); rmSync(dir, { recursive: true, force: true, maxRetries: 3 }); } catch { /* it is gone */ } };
+  process.once('exit', gone);
+  for (const signal of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.once(signal, () => process.exit(1));
   const port = await new Promise((good, bad) => {
     let text = '';
     process_.stderr.on('data', (d) => { text += d; const m = /127\.0\.0\.1:(\d+)/.exec(text); if (m) good(m[1]); });
