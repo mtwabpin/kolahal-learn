@@ -78,7 +78,7 @@ visual('physics-crate-friction', (stage) => {
   const set = (on, many, ...pulls) => () => { [ground, crates] = [on, many]; other(); pulls.forEach(pulled); stage.update(); };
   return {
     checks: {
-      slides: () => slides,
+      slides: () => slides && ground === 1 && crates === 1,
       keep: () => slides && pull >= sliding() && pull < holds(),
       holds: () => !slides && pull >= 150,
     },

@@ -1,8 +1,10 @@
 // Newton's third law: two carts squeeze a spring between them. It pushes both with the same force, and the lighter one gets faster.
 visual('physics-push-apart', (stage) => {
-  const STIFF = 20, MOST = 0.4, REST = 0.6, ROOM = 1.2; // N/m, and in m: the most it is squeezed, its length, the way to a wall
+  const STIFF = 20, MOST = 0.4, REST = 0.6; // N/m, and in m: the most it is squeezed, and its length
   const mass = [2, 2];
   let squeezed = 0.2, away = false, t = 0;
+  /** The way to a wall, in m: the less the spring is squeezed, the nearer to it a cart starts. */
+  const room = () => 1 + squeezed / 2;
 
   // The two of them seen from one another: a swing of the spring until it is slack, then an even speed. Then each gets its share.
   const together = () => mass[0] + mass[1];
@@ -12,13 +14,13 @@ visual('physics-push-apart', (stage) => {
   const speed = (i) => squeezed * swing() * mass[1 - i] / together();
   const force = () => STIFF * (away ? Math.max(0, squeezed - apart(t)) : squeezed);
   /** When the first of them is at its wall. */
-  const end = () => slack() + (ROOM * together() / Math.max(...mass) / squeezed - 1) / swing();
+  const end = () => slack() + (room() * together() / Math.max(...mass) / squeezed - 1) / swing();
   const ended = () => away && t >= end() - 1e-9;
 
   const W = 360, H = 206, M = 100, WIDE = 40, FLOOR = 122, MID = W / 2;
   const svg = stage.svg(W, H, 'Two carts with a spring squeezed between them, and an arrow for the force on each');
   svg.add('line', { x1: 2, x2: W - 2, y1: FLOOR, y2: FLOOR, class: 'axis' });
-  for (const x of [2, W - 2]) svg.add('line', { x1: x, x2: x, y1: 30, y2: FLOOR, class: 'f heavy' });
+  for (const x of [7, W - 7]) svg.add('line', { x1: x, x2: x, y1: 30, y2: FLOOR, class: 'f heavy' });
   const spring = svg.add('path', { class: 'f bold' });
   const carts = [0, 1].map((i) => {
     const color = 'bd'[i], g = svg.group();

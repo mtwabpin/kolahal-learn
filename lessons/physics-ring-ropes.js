@@ -31,14 +31,20 @@ visual('physics-ring-ropes', (stage) => {
   let third;
 
   function draw() {
-    const total = sum(used());
+    const total = sum(used()), names = [];
     shapes.forEach((s, i) => {
       const r = ropes[i], l = size(r) || 1, cx = X(r.x), cy = Y(r.y);
       svg.show(s.g, i < count);
       svg.set(s.line, { x2: cx, y2: cy });
       for (const e of [s.halo, s.grip]) svg.set(e, { cx, cy });
       // Its name beyond its end, as seen from the ring.
-      svg.set(s.text, { x: limit(cx + r.x / l * 50, 34, W - 34), y: limit(cy - r.y / l * 26 + 5, 14, H - 6) }, `${r.name} ${is(size(r), 1).replace('= ', '')} N`);
+      const x = limit(cx + r.x / l * 50, 34, W - 34);
+      let y = limit(cy - r.y / l * 26 + 5, 14, H - 6);
+      // Two ropes that pull nearly the same way: one name under the other, toward the middle.
+      const way = y < H / 2 ? 17 : -17;
+      while (i < count && names.some(([u, v]) => Math.abs(u - x) < 66 && Math.abs(v - y) < 17)) y += way;
+      if (i < count) names.push([x, y]);
+      svg.set(s.text, { x, y }, `${r.name} ${is(size(r), 1).replace('= ', '')} N`);
     });
     // Rope after rope, each put at the end of the one before. For two ropes also the other way round.
     const path = (list) => list.map((_, k) => sum(list.slice(0, k + 1))).map((p, k) => `${k ? 'L' : 'M'}${X(p.x)} ${Y(p.y)}`).join('');

@@ -77,7 +77,7 @@ visual('physics-pull-cart', (stage) => {
   return {
     checks: {
       // Not on the way past it, while the finger still pulls.
-      two: () => !stage.held && acceleration() === 2,
+      two: () => !stage.held && has.blocks === 0 && acceleration() === 2,
       loaded: () => !stage.held && has.blocks > 0 && acceleration() === 2,
       load: () => !stage.held && has.force === 6 && acceleration() === 1,
     },
