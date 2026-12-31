@@ -1,7 +1,7 @@
 // A plane cut out of a cube, and a point beside it. The plane is pulled along its normal toward the point. The number d of
 // its equation goes along, and so does the distance. Seen at a slant, without perspective.
 visual('math-plane-and-normal', (stage) => {
-  const CUBE = 5, U = 36, FLAT = 0.45, TALL = 0.89, CX = 180, CY = 158, P = [4, 4, 3];
+  const CUBE = 5, U = 36, FLAT = 0.45, TALL = 0.89, CX = 180, CY = 166, P = [4, 4, 3];
   const LIST = [{ n: [1, 2, 2], name: 'x + 2y + 2z' }, { n: [2, -1, 2], name: '2x - y + 2z' }, { n: [0, 0, 1], name: 'z' }];
   let which = 0, d = 6, view = 35;
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -60,9 +60,11 @@ visual('math-plane-and-normal', (stage) => {
     const tip = see(mid.map((v, i) => v + n()[i] / long() * 1.5));
     arrow(m, tip, 'a');
     const l = Math.hypot(tip[0] - m[0], tip[1] - m[1]) || 1;
-    // Beside the arrow, on the side away from the way to P.
-    const side = (tip[0] - m[0]) * (f[1] - m[1]) - (tip[1] - m[1]) * (f[0] - m[0]) > 0 ? 1 : -1;
-    g.add('text', { x: tip[0] + (tip[1] - m[1]) / l * 13 * side, y: tip[1] - (tip[0] - m[0]) / l * 13 * side + 5, class: 'a strong middle' }, 'n');
+    // Beside the arrow, on the side away from the way to P, or on the other one when another name is there.
+    const beside = (k) => [tip[0] + (tip[1] - m[1]) / l * 13 * k, tip[1] - (tip[0] - m[0]) / l * 13 * k + 5], ends = [0, 1, 2].map((i) => see([0, 1, 2].map((k) => (k === i ? CUBE + 0.62 : 0))));
+    const free = ([x, y]) => [[p[0] + 17, p[1] - 8], ...ends.map(([u, v]) => [u, v + 4])].every(([u, v]) => Math.abs(x - u) > 13 || Math.abs(y - v) > 16);
+    const side = (tip[0] - m[0]) * (f[1] - m[1]) - (tip[1] - m[1]) * (f[0] - m[0]) > 0 ? 1 : -1, [nx, ny] = beside(free(beside(side)) ? side : -side);
+    g.add('text', { x: nx, y: ny, class: 'a strong middle' }, 'n');
     if (front) point();
     g.add('text', { x: p[0] + 12, y: p[1] - 8, class: 'strong' }, 'P');
     g.add('circle', { cx: f[0], cy: f[1], r: 14, class: 'd halo' });

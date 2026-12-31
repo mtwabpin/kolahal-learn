@@ -12,6 +12,8 @@ visual('math-cross-product-area', (stage) => {
 
   const svg = stage.svg(360, 308, 'Two arrows on a floor, the parallelogram between them and the arrow that stands on it');
   const g = svg.group();
+  // A long parallelogram can reach over the edge of the drawing. It is cut off there.
+  svg.add('clipPath', { id: 'cross-product-cut' }).append(svg.add('rect', { x: 0, y: 0, width: 360, height: 308 }));
   function arrow([x1, y1], [x2, y2], name, wide = 2.5) {
     const l = Math.hypot(x2 - x1, y2 - y1) || 1, [ux, uy] = [(x2 - x1) / l, (y2 - y1) / l], h = Math.min(13, l), [bx, by] = [x2 - ux * h, y2 - uy * h];
     g.add('line', { x1, y1, x2: bx, y2: by, class: name, style: `stroke-width:${wide}` });
@@ -19,16 +21,18 @@ visual('math-cross-product-area', (stage) => {
   }
   function draw() {
     g.clear();
-    const n = cross(), O = see(0, 0), top = see(0, 0, n / PART), stand = () => {
+    const n = cross(), O = see(0, 0), named = (v) => { const p = see(...v), l = Math.hypot(p[0] - O[0], p[1] - O[1]) || 1; return [p[0] + (p[0] - O[0]) / l * 24, p[1] + (p[1] - O[1]) / l * 22 + 5]; }, top = see(0, 0, n / PART), stand = () => {
       if (!n) return;
       arrow(O, top, 'd', 4);
-      g.add('text', { x: top[0] + 12, y: top[1] + (n > 0 ? 8 : 4), class: 'd strong' }, 'a × b');
+      // At the right of its tip, or at the left when a or b has its name there.
+      const y = top[1] + (n > 0 ? 8 : 4), left = [a, b].some((v) => { const [u, w] = named(v); return u > top[0] && u < top[0] + 62 && Math.abs(w - y) < 18; });
+      g.add('text', { x: top[0] + (left ? -12 : 12), y, class: `d strong ${left ? 'end' : ''}` }, 'a × b');
     };
     // Below the floor it is seen through it.
     if (n < 0) stand();
     g.add('path', { d: `${path([[-EDGE, -EDGE], [EDGE, -EDGE], [EDGE, EDGE], [-EDGE, EDGE]].map((p) => see(...p)))}Z`, class: 'f plain', style: 'fill:color-mix(in srgb, var(--muted) 14%, transparent)' });
     for (let k = -EDGE; k <= EDGE; k++) for (const [p, q] of [[[k, -EDGE], [k, EDGE]], [[-EDGE, k], [EDGE, k]]]) g.add('path', { d: path([see(...p), see(...q)]), class: 'grid' });
-    g.add('path', { d: `${path([O, see(...a), see(a[0] + b[0], a[1] + b[1]), see(...b)])}Z`, class: 'd area' });
+    g.add('path', { d: `${path([O, see(...a), see(a[0] + b[0], a[1] + b[1]), see(...b)])}Z`, class: 'd area', 'clip-path': 'url(#cross-product-cut)' });
     // The turn from a to b, the short way.
     const from = Math.atan2(a[1], a[0]), by = Math.atan2(n, a[0] * b[0] + a[1] * b[1]), R = 0.8;
     if (n) {
@@ -38,10 +42,10 @@ visual('math-cross-product-area', (stage) => {
       g.add('path', { d: path([[x2 - ux * 8 - uy * 5, y2 - uy * 8 + ux * 5], [x2, y2], [x2 - ux * 8 + uy * 5, y2 - uy * 8 - ux * 5]]), class: 'e bold' });
     }
     for (const [v, name] of [[a, 'a'], [b, 'b']]) {
-      const p = see(...v), l = Math.hypot(p[0] - O[0], p[1] - O[1]) || 1;
+      const p = see(...v), [x, y] = named(v);
       g.add('circle', { cx: p[0], cy: p[1], r: 14, class: `${name} area`, style: 'stroke-opacity:.5' });
       arrow(O, p, name);
-      g.add('text', { x: p[0] + (p[0] - O[0]) / l * 24, y: p[1] + (p[1] - O[1]) / l * 22 + 5, class: `${name} strong middle` }, name);
+      g.add('text', { x, y, class: `${name} strong middle` }, name);
     }
     if (n > 0) stand();
     g.add('circle', { cx: O[0], cy: O[1], r: 4, class: 'dot' });
@@ -65,7 +69,7 @@ visual('math-cross-product-area', (stage) => {
   stage.slider({ label: 'Walk around it', min: -145, max: 215, step: 5, get: () => view, set: (v) => { view = v; }, say: (v) => `${say(v - 35)}°` });
   const go = (v, w) => () => { [a, b] = [v, w]; stage.update(); };
   return {
-    checks: { eight: () => Math.abs(cross()) === 8, down: () => cross() < 0, none: () => cross() === 0 },
+    checks: { eight: () => cross() === 8, down: () => cross() < 0, none: () => cross() === 0 },
     solve: { eight: go([3, 1], [1, 3]), down: go([3, 1], [1, -2]), none: go([3, 0], [-2, 0]) },
   };
 });

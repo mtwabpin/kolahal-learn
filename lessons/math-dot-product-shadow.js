@@ -55,7 +55,9 @@ visual('math-dot-product-shadow', (stage) => {
     // Never without a direction, and the two points far enough apart for a finger.
     return long(v) >= NEAR && Math.hypot(v[0] - other[0], v[1] - other[1]) >= NEAR ? v : null;
   };
-  const setA = (p) => { a = put(p, b) ?? a; }, setB = (p) => { b = put(p, a) ?? b; };
+  /** Whether the shadow of v on the line of w ends inside the drawing. */
+  const seen = (v, w) => { const y = (v[0] * w[0] + v[1] * w[1]) / long(w) ** 2 * w[1]; return y > Y0 - 0.3 && y < Y1 + 0.3; };
+  const setA = (p) => { const v = put(p, b); if (v && seen(v, b)) a = v; }, setB = (p) => { const v = put(p, a); if (v && seen(a, v)) b = v; };
   for (const [name, get, set] of [['a', () => a, setA], ['b', () => b, setB]]) {
     stage.handle({
       at: () => [X(get()[0]), Y(get()[1])], to: (x, y) => set([(x - OX) / U, (OY - y) / U]),
