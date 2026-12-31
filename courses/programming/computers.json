@@ -1,0 +1,348 @@
+{
+  "id": "computers",
+  "title": "How computers work",
+  "about": "From a single switch to a message that crosses the world",
+  "level": "Grades 8 to 12",
+  "lessons": [
+    {
+      "id": "switches-and-gates",
+      "title": "Switches that decide",
+      "about": "Build and, or and not from switches and a lamp",
+      "minutes": 5,
+      "guess": {
+        "ask": "A processor has billions of tiny parts, nearly all of the same kind. What does each of them do?",
+        "options": ["It stores a whole number", "It lets a current through or blocks it", "It does one addition"],
+        "right": 1,
+        "then": "They are transistors: switches without moving parts. All that a computer does is put together from them."
+      },
+      "move": {
+        "visual": "programming-switch-gates",
+        "say": "Tap a [a:switch] to press it. 1 means pressed, 0 means not. The table notes what the [b:lamp] did.",
+        "tasks": [
+          { "check": "and", "ask": "**AND**: two switches in a row. Make the lamp light up.", "done": "The current has to get through both. The lamp is on only when A **and** B are 1." },
+          { "check": "or", "ask": "Change to **OR**, and fill the whole table.", "done": "The current has two ways, and one is enough. The lamp is on when A **or** B is 1, also when both are." },
+          { "check": "not", "ask": "Change to **NOT**. This switch opens when it is pressed. Turn the lamp off.", "done": "The lamp does the opposite of the switch: 0 gives 1, and 1 gives 0." },
+          { "check": "mixed", "ask": "**Mixed**: make the lamp light up.", "done": "A has to be 1 and B 0. That is A AND (NOT B), made of two of the pieces from before." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A circuit that makes one output from its inputs by a fixed rule is a **gate**. The three you built are [e:AND], [e:OR] and [e:NOT]. The table of all cases is a **truth table**.",
+          "In a processor no finger presses the switches. A **transistor** is switched by a voltage, and the output of one gate is the input of the next. In this way gates can be joined to circuits of any size.",
+          "With AND, OR and NOT you can build a circuit for **every** truth table there is. This is why such simple parts are enough for a computer."
+        ],
+        "formula": ["\\text{AND: } \\a{1}, \\a{1} \\to \\b{1} \\text{, else } \\b{0}", "\\text{OR: } \\a{0}, \\a{0} \\to \\b{0} \\text{, else } \\b{1}"],
+        "terms": [
+          ["Gate", "A small circuit with a rule for its output"],
+          ["Truth table", "A table with the output for every case of the inputs"],
+          ["Transistor", "A switch without moving parts, opened and closed by a voltage"]
+        ],
+        "more": ["Real gates are built from transistors in a slightly different way, so that hardly any current flows while nothing changes. The rules are the same."]
+      },
+      "questions": [
+        {
+          "ask": "A car may start only when the key is in and the door is closed. Which gate is this?",
+          "options": ["AND", "OR", "NOT"],
+          "right": 0,
+          "why": ["Both have to be true at the same time.", "Then one of the two would be enough, and the car would start with an open door.", "NOT has only one input."]
+        },
+        {
+          "ask": "What is NOT (1 AND 0)?",
+          "options": ["0", "1"],
+          "right": 1,
+          "fixed": true,
+          "why": ["1 AND 0 is 0. Then comes the NOT.", "1 AND 0 is 0, and NOT turns it into 1."]
+        },
+        {
+          "ask": "A gate has 3 inputs, each 0 or 1. How many rows does its truth table have?",
+          "number": 8,
+          "hint": "Each input doubles the number of cases.",
+          "why": "2 · 2 · 2 = 8."
+        },
+        {
+          "ask": "An alarm should sound when the window or the door is open, but only if it is switched on. Which rule fits?",
+          "options": ["(window OR door) AND on", "window OR door OR on", "window AND door AND on"],
+          "right": 0,
+          "why": ["One of the two is enough, and it must be switched on as well.", "It would sound as soon as it is switched on, with all closed.", "It would need both to be open at once."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In how many of the 4 cases of its two inputs does an OR gate give 1?",
+          "number": 3,
+          "hint": "When does it give 0?",
+          "why": "Only 0 and 0 give 0. The other 3 cases give 1."
+        },
+        {
+          "ask": "What is (0 OR 1) AND (NOT 1)?",
+          "options": ["0", "1"],
+          "right": 0,
+          "fixed": true,
+          "why": ["0 OR 1 is 1, NOT 1 is 0, and 1 AND 0 is 0.", "NOT 1 is 0, and an AND with a 0 gives 0."]
+        },
+        {
+          "ask": "The light in a fridge is on when its door is not closed. The input is 1 when the door is closed. Which gate is this?",
+          "options": ["AND", "OR", "NOT"],
+          "right": 2,
+          "why": ["There is only one input.", "There is only one input.", "Closed is 1 and gives 0. Open is 0 and gives 1."]
+        }
+      ],
+      "keep": "A computer is made of switches. And, or and not are enough to build every rule.",
+      "sources": ["Noam Nisan, Shimon Schocken, The Elements of Computing Systems, chapter 1: Boolean Logic"]
+    },
+    {
+      "id": "adding-with-gates",
+      "title": "Adding with gates",
+      "about": "From two gates to a circuit that adds numbers",
+      "minutes": 6,
+      "guess": {
+        "ask": "How does a processor work out 5 + 3?",
+        "options": ["It looks the answer up in a long list", "It counts up from 5 in three steps", "It adds digit by digit with a carry, as on paper"],
+        "right": 2,
+        "then": "It does what you do on paper, but with the digits 0 and 1 only. Then a few gates are enough for each place."
+      },
+      "move": {
+        "visual": "programming-adder-chain",
+        "say": "Tap the [a:blue bits] to turn them on or off. In binary the places are worth 1, 2, 4 and 8, and 1 + 1 is 10: a 0 and a carry.",
+        "tasks": [
+          { "check": "two", "ask": "Make 1 + 1 with the **half** adder.", "done": "The [d:sum] is 0 and the [c:carry] 1, that is 10, or two. XOR gives 1 for exactly one 1, and AND gives 1 for two." },
+          { "check": "three", "ask": "Change to the **full adder**. Add three ones.", "done": "11 in binary is three. A full adder is two half adders and an OR. It can take in the carry from the place before." },
+          { "check": "ripple", "ask": "**4 in a row**: make A = 7 (0111) and B = 1 (0001). Look at the carries.", "done": "7 + 1 = 8. The [c:carry] goes on from place to place, as with 999 + 1." },
+          { "check": "thirteen", "ask": "Now add 6 and 7.", "done": "0110 + 0111 = 1101, which is 8 + 4 + 1 = 13." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **half adder** adds two bits. The [d:sum] stays in this place, and the [c:carry] goes to the next one, which is worth twice as much. Its first gate is **XOR**: 1 when exactly one input is 1.",
+          "From the second place on there may be a carry coming in, so there are three bits to add. That is what the **full adder** does.",
+          "Full adders in a row add numbers of any length, one for each place. A phone's processor has such rows for 64 bits."
+        ],
+        "formula": ["\\d{\\text{sum}} = \\a{A} \\text{ XOR } \\a{B}", "\\c{\\text{carry}} = \\a{A} \\text{ AND } \\a{B}"],
+        "terms": [
+          ["Binary", "Writing numbers with 0 and 1 only. Each place is worth twice the one to its right"],
+          ["XOR", "\"Exclusive or\": one or the other, but not both"]
+        ],
+        "more": ["XOR can be built from AND, OR and NOT: (A OR B) AND NOT (A AND B). In a long row the carry needs time to get to the end. Real processors have more gates to work out the carries sooner."]
+      },
+      "questions": [
+        {
+          "ask": "A full adder gets 1, 0 and a carry of 1. What comes out?",
+          "options": ["Sum 0, carry 1", "Sum 1, carry 0", "Sum 1, carry 1"],
+          "right": 0,
+          "why": ["Two ones are 10 in binary.", "That would be one. Here two ones come in.", "That would be three, 11 in binary."]
+        },
+        {
+          "ask": "Add in binary: 0101 + 0011. Which number is it in the usual way of writing?",
+          "number": 8,
+          "hint": "0101 is 4 + 1, and 0011 is 2 + 1.",
+          "why": "5 + 3 = 8, and in binary 1000."
+        },
+        {
+          "ask": "How many full adders in a row do you need to add two numbers of 16 bits?",
+          "number": 16,
+          "hint": "One does one place.",
+          "why": "One for each place. The first one gets 0 as its carry in."
+        },
+        {
+          "ask": "Why isn't a half adder enough for each place?",
+          "options": ["It can only add zeros", "It can't take in a carry", "It is only half as fast"],
+          "right": 1,
+          "why": ["It adds any two bits.", "From the second place on, the carry from the place before has to be added too. That makes three bits.", "It is even a little faster than a full adder, which has more gates."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is 1 XOR 1?",
+          "options": ["0", "1"],
+          "right": 0,
+          "fixed": true,
+          "why": ["XOR is 1 only when exactly one input is 1.", "That is what OR gives. XOR leaves out the case of both."]
+        },
+        {
+          "ask": "Add in binary: 11 + 1. What is the result?",
+          "options": ["100", "12", "111"],
+          "right": 0,
+          "why": ["3 + 1 = 4, and 4 is 100 in binary.", "There is no digit 2 in binary.", "That is 7. The ones have to be added and carried, not written side by side."]
+        },
+        {
+          "ask": "Two numbers of 4 bits are added. What is the largest sum that can come out?",
+          "number": 30,
+          "hint": "The largest number with 4 bits is 15.",
+          "why": "15 + 15 = 30. It needs 5 bits: 11110. The fifth is the last carry."
+        }
+      ],
+      "keep": "A computer adds as you do on paper, place by place with a carry, and gates do each place.",
+      "sources": ["Noam Nisan, Shimon Schocken, The Elements of Computing Systems, chapter 2: Boolean Arithmetic"]
+    },
+    {
+      "id": "small-processor",
+      "title": "What a processor does",
+      "about": "Go through a program one step at a time",
+      "minutes": 6,
+      "guess": {
+        "ask": "Where is a program while it runs?",
+        "options": ["In the memory, beside the numbers it works with", "Built into the processor with wires", "On the screen"],
+        "right": 0,
+        "then": "A program is a row of instructions in the memory. The processor fetches one after another, and so it can run any program."
+      },
+      "move": {
+        "visual": "programming-tiny-processor",
+        "say": "Press **Fetch**, **Do** and **Next** in turn, or let it run. Tap a framed cell of the memory to change it: that starts the program again.",
+        "tasks": [
+          { "check": "add", "ask": "Go through the program until it stops. What does cell 7 have then?", "done": "The sum of cells 5 and 6. The processor did it in small steps: load, add, store." },
+          { "check": "subtract", "ask": "Tap cell 1 to turn ADD into SUB. Let the program run to its end again.", "done": "The same processor, another program. SUB takes the number away. Only a cell of the memory was changed." },
+          { "check": "loop", "ask": "Choose **A loop**. Let it run until cell 7 has three times the number of cell 6.", "done": "JUMP 0 puts 0 into the counter, and it all starts over. This is what a loop becomes. It has no STOP, so it would go on forever." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A processor repeats three steps, and nothing else. **Fetch**: get the [a:instruction] from the cell the [e:counter] points to. **Do**: carry it out. **Next**: move the counter on.",
+          "It works with numbers in its [d:registers], a few places inside it that are very fast. Numbers from the memory are loaded there first, and the results are stored back.",
+          "What you write in a language such as Python is turned into thousands of such small instructions. A phone does billions of them each second."
+        ],
+        "formula": "\\text{fetch} \\to \\text{do} \\to \\text{next} \\to \\text{fetch} \\to \\dots",
+        "terms": [
+          ["Memory", "Numbered cells for numbers and instructions. The number of a cell is its address"],
+          ["Register", "A place for a number inside the processor. Here there is one"],
+          ["Program counter", "The address of the next instruction. A jump changes it"]
+        ],
+        "more": ["Real instructions are numbers too, and only written as words for people. Real processors have more registers and hundreds of kinds of instructions, among them jumps that are taken only if something is true. They also work on several instructions at once."]
+      },
+      "questions": [
+        {
+          "ask": "Cell 8 has 10, cell 9 has 4. What is in the register at the end?",
+          "code": ["LOAD 8", "SUB 9", "SUB 9", "STOP"],
+          "number": 2,
+          "hint": "The number after a word is the address of a cell, not a number to work with.",
+          "why": "LOAD brings 10. Then 4 is taken away twice: 10 − 4 − 4 = 2."
+        },
+        {
+          "ask": "What does JUMP change?",
+          "options": ["The register", "The program counter", "A cell of the memory"],
+          "right": 1,
+          "why": ["That is what LOAD, ADD and SUB do.", "The next instruction is then fetched from the new address.", "That is what STORE does."]
+        },
+        {
+          "ask": "You want 20 + 20, and 20 is in cell 5. Which program puts the result into cell 6?",
+          "options": ["LOAD 5, ADD 5, STORE 6", "LOAD 20, ADD 20, STORE 6", "LOAD 5, STORE 6, ADD 5"],
+          "right": 0,
+          "why": ["The same cell can be used twice: 20, then 40, then into cell 6.", "This takes what is in cell 20, not the number 20.", "It stores too early. Cell 6 has only 20 then."]
+        },
+        {
+          "ask": "Cell 7 starts with 0, cell 6 has 5. The program has gone around 4 times. What does cell 7 have?",
+          "code": ["0  LOAD 7", "1  ADD 6", "2  STORE 7", "3  JUMP 0"],
+          "number": 20,
+          "hint": "What does one time around do to cell 7?",
+          "why": "Each time around adds 5: 5, 10, 15, 20."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Cell 5 has 6, and cell 6 has 1. What is in cell 7 at the end?",
+          "code": ["LOAD 5", "ADD 5", "ADD 6", "STORE 7", "STOP"],
+          "number": 13,
+          "hint": "Follow the register line by line.",
+          "why": "6, then 6 + 6 = 12, then 12 + 1 = 13."
+        },
+        {
+          "ask": "A processor does 3 billion steps each second. How many billion does it do in one minute?",
+          "number": 180,
+          "unit": "billion",
+          "hint": "A minute has 60 seconds.",
+          "why": "3 · 60 = 180 billion."
+        },
+        {
+          "ask": "In which order does a processor work?",
+          "options": ["Fetch, do, next", "Do, fetch, next", "Next, do, fetch"],
+          "right": 0,
+          "why": ["It has to have the instruction before it can do it.", "It can't do an instruction that it hasn't fetched.", "It has to fetch an instruction before it does it."]
+        }
+      ],
+      "keep": "A processor fetches an instruction, does it, and goes to the next. All programs run this way.",
+      "sources": ["Noam Nisan, Shimon Schocken, The Elements of Computing Systems, chapters 4 and 5: Machine Language, Computer Architecture"]
+    },
+    {
+      "id": "packets-and-routers",
+      "title": "How a message travels",
+      "about": "Cut the lines of a network and watch the packets",
+      "minutes": 5,
+      "guess": {
+        "ask": "You send a photo to a friend far away. How does it get there?",
+        "options": ["In one piece, over a line that is kept free for you", "In many small pieces, which may take different ways", "In one piece, from satellite to satellite"],
+        "right": 1,
+        "then": "It is cut into small pieces. Each is sent on from station to station and put together again at the end."
+      },
+      "move": {
+        "visual": "programming-packet-routes",
+        "say": "Send the message and follow its four [b:packets]. A [d:green dot] coming back says: it arrived. Tap a line to cut it, and tap again to mend it.",
+        "tasks": [
+          { "check": "arrive", "ask": "Send the message, and wait until all four packets are confirmed.", "done": "Each packet has a number, so your friend's device can put them in order, even if they come in another one." },
+          { "check": "around", "ask": "Cut a line that was used, then send the message.", "done": "The routers found another way. No one had to tell the packets." },
+          { "check": "again", "ask": "Send, and cut a line while a packet is on it. Then wait until the whole message is there.", "done": "The packet was [c:lost], and no green dot came back for it. After a while your device sent it again." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A message is cut into **packets**. Each carries a piece of it, its number, and the **address** of the device it goes to, the IP address.",
+          "The round points are **routers**. A router reads the address and passes the packet to a neighbor that is closer to the goal.",
+          "The network may lose packets. So the receiver sends back a [d:confirmation] for what arrived, and the sender sends again what isn't confirmed in time. These rules are called **TCP**."
+        ],
+        "terms": [
+          ["Packet", "A piece of a message, usually 1500 bytes at most"],
+          ["Router", "A device that passes packets on toward their address"],
+          ["IP address", "The number of a device in the network"],
+          ["TCP", "Transmission Control Protocol: numbers, confirmations and sending again"]
+        ],
+        "more": ["The drawing is slowed down a lot: a packet crosses an ocean in less than a tenth of a second. Real routers need a little time to notice a cut line, and one confirmation can stand for many packets."]
+      },
+      "questions": [
+        {
+          "ask": "A photo has 3 000 000 bytes. Each packet carries 1500 bytes of it. How many packets are needed?",
+          "number": 2000,
+          "hint": "Divide the bytes of the photo by those of a packet.",
+          "why": "3 000 000 ÷ 1500 = 2000."
+        },
+        {
+          "ask": "Packets 1, 2, 4 and 5 of a message have arrived, packet 3 is lost. What happens?",
+          "options": ["The whole message is sent again", "Packet 3 is sent again and put in its place", "The message is shown without packet 3"],
+          "right": 1,
+          "why": ["The others are there already. Only what isn't confirmed is needed.", "It wasn't confirmed, so it is sent again. Its number says where it belongs.", "TCP waits until all is there."]
+        },
+        {
+          "ask": "What does a router have to know to pass a packet on?",
+          "options": ["What is in the message", "The address it goes to", "The whole way to the goal, line by line"],
+          "right": 1,
+          "why": ["The content doesn't matter for the way.", "With it the router picks the neighbor for the next step.", "It only picks the next step. The next router does the same."]
+        },
+        {
+          "ask": "A packet arrives, but its confirmation gets lost on the way back. What does the sender do?",
+          "options": ["It sends the packet again", "It knows that the packet arrived", "It stops sending"],
+          "right": 0,
+          "why": ["It can't tell the two cases apart. The receiver sees from the number that it has the packet already.", "Nothing told it so.", "It tries again. Losses are normal in a network."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Why do packets have numbers?",
+          "options": ["So that they can be put in order again", "So that routers send the low ones faster", "So that no one can read them"],
+          "right": 0,
+          "why": ["They may take different ways and arrive in another order.", "Routers go by the address.", "Numbers hide nothing. That is what encryption is for."]
+        },
+        {
+          "ask": "A message has 6000 bytes, and each packet carries 1500 of them. One packet is lost once and sent again. How many packets were sent in all?",
+          "number": 5,
+          "hint": "First without the loss, then one more.",
+          "why": "6000 ÷ 1500 = 4, and one of them twice: 5."
+        },
+        {
+          "ask": "Between two devices one of several lines is cut. What happens to their messages?",
+          "options": ["None can be sent until it is mended", "They go another way", "They arrive with gaps"],
+          "right": 1,
+          "why": ["As long as there is some way, they can be sent.", "The routers pass the packets on over the other lines.", "What got lost is sent again."]
+        }
+      ],
+      "keep": "Messages travel as numbered packets, from router to router. What gets lost is sent again.",
+      "sources": ["RFC 791: Internet Protocol", "RFC 9293: Transmission Control Protocol (TCP)"]
+    }
+  ]
+}
