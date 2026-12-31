@@ -24,7 +24,13 @@ visual('math-parabola-by-vertex', (stage) => {
     svg.set(across, { x1: x, x2: px, y1: y, y2: y });
     svg.set(up, { x1: px, x2: px, y1: y, y2: py });
     svg.set(two, { x: (x + px) / 2 + 2, y: a < 0 ? y - 7 : y + 17 });
-    svg.set(four, { x: px + 17, y: (y + py) / 2 + 5 });
+    // It makes room for the numbers of the axes: those of x are 1 to the right of an odd place, those of y left of the axis.
+    const at = (y + py) / 2, taken = [];
+    if (h === WIDE) taken.push([plot.Y(0), 27]); // the name of the axis is there too
+    else if (h % 2) taken.push([plot.Y(0) + 11, 15]);
+    if (h + SIDE === -1) taken.push([plot.Y(-5), 15], [plot.Y(5), 15]);
+    const [number, room] = taken.find(([n, r]) => Math.abs(at - n) < r) ?? [at, 0];
+    svg.set(four, { x: px + 17, y: number + (at < number ? -room : room) + 5 });
     svg.show(four, Math.abs(a) >= 0.5);
     svg.set(vertex.root, { transform: `translate(${x} ${y})` });
     svg.set(side.root, { transform: `translate(${px} ${py})` });

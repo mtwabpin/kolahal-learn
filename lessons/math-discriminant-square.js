@@ -25,7 +25,7 @@ visual('math-discriminant-square', (stage) => {
     svg.set(stretch, { x1: left, x2: right });
     dots.forEach((e, i) => { svg.set(e, { cx: i ? right : left }); svg.show(e, d >= 0); });
     // In the wider half of the square, away from the y axis and its numbers.
-    svg.set(name, { x: plot.X(mid) + (mid > 0 ? 1 : -1) * wide / 4, y: plot.Y(0) - wide / 2 + 5 }, wide > 105 ? `D = ${d}` : d);
+    svg.set(name, { x: plot.X(mid) + (mid >= 0 ? 1 : -1) * wide / 4, y: plot.Y(0) - wide / 2 + 5 }, wide > 105 ? `D = ${d}` : d);
     svg.show(name, wide > 60);
     svg.set(grip.root, { transform: `translate(${plot.X(0)} ${plot.Y(c)})` });
     svg.set(letter, { x: plot.X(0) + 20, y: plot.Y(c) + 5 });
