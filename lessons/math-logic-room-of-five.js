@@ -3,7 +3,7 @@
 visual('math-logic-room-of-five', (stage) => {
   const SIDE = 4, WANT = 3, M = 66, LEFT = 48, TOP = 10, CLOSE = 0.78; // meters, and units for each
   const people = [[0.7, 0.8], [2.9, 0.5], [3.3, 2.7], [1.1, 3.2], [2, 1.9]];
-  let count = 4, fields = false, crowded = null; // crowded: the field that had two when the fields were switched on
+  let count = 4, fields = false, crowded = new Set(); // crowded: the fields that had two at some time since the fields were switched on
   const apart = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]), here = () => people.slice(0, count);
   /** The two who are nearest to each other. */
   function nearest() {
@@ -23,11 +23,12 @@ visual('math-logic-room-of-five', (stage) => {
       // The fifth comes in where there is most room.
       let far = -1;
       for (let x = 0; x <= SIDE; x += 0.5) for (let y = 0; y <= SIDE; y += 0.5) { const d = Math.min(...here().map((p) => apart(p, [x, y]))) - Math.hypot(x - 2.5, y - 1.5) * 0.1; if (d > far) { far = d; people[4] = [x, y]; } }
-      if (far > 2) people[4][0] += 0.7; // not at the best place at once
+      if (far > 2) people[4][0] += people[4][0] > 2 ? -0.7 : 0.7; // not at the best place at once
     }
     count = n;
+    crowded.clear();
   }
-  function setFields(on) { fields = on; crowded = on ? [0, 1, 2, 3].find((f) => inField(f) > 1) ?? null : null; }
+  function setFields(on) { fields = on; crowded.clear(); }
 
   const svg = stage.svg(360, 286, 'A square room from above, with people in it, and a line between the two who are nearest to each other');
   const X = (x) => LEFT + x * M, Y = (y) => TOP + y * M, WIDE = SIDE * M;
@@ -42,6 +43,7 @@ visual('math-logic-room-of-five', (stage) => {
   const counts = [0, 1, 2, 3].map((f) => svg.add('text', { x: f % 2 ? 336 : 24, y: Y(f > 1 ? 3 : 1) + 6, class: 'strong middle', style: 'font-size:20px' }));
   stage.drawn(() => {
     const [i, k] = nearest(), [p, q] = [people[i], people[k]], d = least(), c = d >= WANT ? 'd' : 'c';
+    if (fields) for (const f of [0, 1, 2, 3]) if (inField(f) > 1) crowded.add(f);
     squares.forEach((s, f) => { svg.show(s, fields && inField(f) > 1); svg.set(s, { class: 'c area plain' }); });
     svg.show(cross, fields);
     counts.forEach((t, f) => { svg.show(t, fields); svg.set(t, { class: `${inField(f) > 1 ? 'c' : 'b'} strong middle` }, inField(f)); });
@@ -69,7 +71,7 @@ visual('math-logic-room-of-five', (stage) => {
   const CORNERS = [[0, 0], [4, 0], [4, 4], [0, 4]];
   const put = (n, list) => { count = n; list.forEach((p, i) => { people[i] = [...p]; }); };
   return {
-    checks: { four: () => count === 4 && least() >= WANT, five: () => count === 5 && least() >= 2.65, fields: () => count === 5 && fields && crowded !== null && inField(crowded) < 2 },
+    checks: { four: () => count === 4 && least() >= WANT, five: () => count === 5 && least() >= 2.65, fields: () => count === 5 && fields && [...crowded].some((f) => inField(f) < 2) },
     solve: {
       four: () => { put(4, CORNERS); stage.update(); },
       five: () => { put(5, [...CORNERS, [2, 2]]); stage.update(); },

@@ -10,6 +10,7 @@ visual('math-logic-two-squares', (stage) => {
   function keep() {
     note = '';
     if (over() < 1 || gap() < 1) { note = over() < 1 ? 'The squares don’t overlap' : 'No corner is free'; return; }
+    if (gap() > over()) { note = 'The corners are larger than the middle'; return; }
     was = [m, n];
     came = `${m} ${n}`;
     [m, n] = [over(), gap()];
