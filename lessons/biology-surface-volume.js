@@ -53,7 +53,7 @@ visual('biology-surface-volume', (stage) => {
   stage.choice({ label: 'Cut it up', options: ['Whole', '8 pieces', '27 pieces'], get: () => cuts - 1, set: (i) => { cuts = i + 1; } });
   const set = (e, c) => () => { [edge, cuts] = [e, c]; stage.update(); };
   return {
-    checks: { double: () => edge === 4 && cuts === 1, cut: () => edge === 4 && each() >= 3, six: () => edge === 6 && each() >= 3 },
+    checks: { double: () => edge === 4 && cuts === 1, cut: () => edge === 4 && cuts === 2, six: () => edge === 6 && cuts === 3 },
     solve: { double: set(4, 1), cut: set(4, 2), six: set(6, 3) },
   };
 });

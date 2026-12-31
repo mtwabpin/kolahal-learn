@@ -96,7 +96,7 @@ visual('biology-mitosis', (stage) => {
   const go = (v) => () => { x = v; stage.update(); };
   return {
     // Reached when the finger lets go, not on the way past it.
-    checks: { line: () => !stage.held && phase() === 'metaphase', part: () => state().apart > 0.35 && !stage.held && phase() === 'anaphase', two: () => phase() === 'two' },
+    checks: { line: () => !stage.held && phase() === 'metaphase', part: () => state().apart > 0.35 && !stage.held && phase() !== 'two', two: () => phase() === 'two' },
     solve: { line: go(X), part: go(122), two: go(END) },
   };
 });
