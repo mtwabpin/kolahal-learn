@@ -194,6 +194,13 @@ function tex(source, block = false) {
       blank();
       if (i >= tokens.length || end(peek())) return kids;
       let e = atom(), under = null, over = null;
+      // A sign and not a minus: at the start, or after another sign, a bracket or a comma.
+      const before = kids[kids.length - 1];
+      if (e.localName === 'mo' && /^[−+±]$/.test(e.textContent) && (!before || (before.localName === 'mo' && !/^[)\]′!|°]$/.test(before.textContent)) || before.localName === 'mspace')) {
+        e.setAttribute('form', 'prefix');
+        e.setAttribute('lspace', before && before.localName === 'mo' && !/^[([|{]$/.test(before.textContent) ? '0.1em' : '0');
+        e.setAttribute('rspace', '0');
+      }
       const limits = e.textContent === 'lim' || e.textContent === 'max' || e.textContent === 'min' || '∑∏'.includes(e.textContent);
       for (blank(); peek() === '^' || peek() === '_' || peek() === "'"; blank()) {
         const t = tokens[i];
@@ -230,7 +237,10 @@ function rich(text) {
   for (const m of String(text).matchAll(marks)) {
     out.append(text.slice(from, m.index));
     from = m.index + m[0].length;
-    if (m[1]) out.append(tex(m[1]));
+    // What comes right after a formula, such as a comma, stays with it.
+    const close = m[1] ? /^[.,;:?!)%’”]+/.exec(text.slice(from))?.[0] ?? '' : '';
+    if (m[1] && close) { const box = make('span', '', tex(m[1]), close); box.style.whiteSpace = 'nowrap'; out.append(box); from += close.length; }
+    else if (m[1]) out.append(tex(m[1]));
     else if (m[2]) out.append(make('b', '', rich(m[2])));
     else out.append(make('b', `tint ${m[3]}`, m[4]));
   }
