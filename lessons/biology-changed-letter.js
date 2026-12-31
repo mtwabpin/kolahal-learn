@@ -82,7 +82,7 @@ visual('biology-changed-letter', (stage) => {
   ]);
   const make = (place, away, put) => () => { text = START; at = place; splice(place, away, put); stage.update(); };
   return {
-    checks: { silent: () => kind() === 'silent', one: () => kind() === 'one', early: () => kind() === 'early', shift: () => kind() === 'shift' && changed() > 2 },
+    checks: { silent: () => kind() === 'silent', one: () => kind() === 'one', early: () => kind() === 'early', shift: () => kind() === 'shift' && text.length === START.length - 1 && changed() > 2 },
     solve: { silent: make(5, 1, 'C'), one: make(7, 1, 'U'), early: make(6, 1, 'U'), shift: make(4, 1, '') },
   };
 });

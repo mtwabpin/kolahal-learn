@@ -32,10 +32,11 @@ visual('biology-dna-pairs', (stage) => {
     const middle = 92 + 44 * twist, turn = (i) => (i - (N - 1) / 2) * twist * TAU / 10;
     for (const g of [back, rungs, front, tray]) g.clear();
     for (const side of [-1, 1]) {
+      // A helix that turns to the right, as DNA does: seen from the side, the strand in front goes down to the right.
       // The strand in short pieces: those behind the bases first, and those in front of them last.
       let d = ['', ''], last = null;
       for (let u = -0.45; u < N - 0.5; u += 0.1) {
-        const here = side < 0 || filled[limit(Math.round(u), 0, N - 1)], a = turn(u), far = side * Math.sin(a) < -0.01 ? 0 : 1;
+        const here = side < 0 || filled[limit(Math.round(u), 0, N - 1)], a = turn(u), far = side * Math.sin(a) > 0.01 ? 0 : 1;
         const p = `${X(u).toFixed(1)} ${(middle + side * R * Math.cos(a)).toFixed(1)}`;
         if (here && last) d[far] += `M${last}L${p}`;
         last = here ? p : null;
