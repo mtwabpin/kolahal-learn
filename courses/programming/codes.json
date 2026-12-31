@@ -10,8 +10,8 @@
       "about": "Turn a disc to hide a message, and to read one",
       "minutes": 4,
       "guess": {
-        "ask": "Julius Caesar wrote secret letters by moving each letter three places on in the alphabet. How many different shifts could he have chosen?",
-        "options": ["25", "1000", "As many as he liked"],
+        "ask": "Julius Caesar wrote secret letters by moving each letter three places on in the alphabet. How many different shifts are there with our 26 letters?",
+        "options": ["25", "1000", "As many as you like"],
         "right": 0,
         "then": "After 26 places every letter is itself again. That leaves 25 shifts that change anything, few enough to try them all."
       },
@@ -20,14 +20,14 @@
         "say": "Pull the [e:knob] around. Each letter of the [a:message] on the disc becomes the [b:letter] outside it.",
         "tasks": [
           { "check": "three", "ask": "Send HELLO as Caesar did, with the key 3.", "done": "KHOOR. Both L have become O: the same letter is always hidden in the same way." },
-          { "check": "crack", "ask": "Change to **Read**. This message was sent with a key you don't know. Find it.", "done": "Key 10: MEET AT SIX. You didn't need the key, only a little patience." },
+          { "check": "crack", "ask": "Change to **Read**. This message was sent with a key you don't know. Find it.", "done": "Key 10: MEET AT SIX. You didn't need to be told the key: there are only 25 to try." },
           { "check": "twice", "ask": "Back to **Send**. Find the key that hides a message, and brings it back when it is used a second time.", "done": "13 and 13 are 26, once around. So A becomes N, and N becomes A." }
         ]
       },
       "name": {
         "text": [
           "Writing a message so that others can't read it is to **encrypt** it, and to **decrypt** is the way back. The rule here is the **Caesar cipher**. How far the disc is turned is the **key**.",
-          "With numbers for the letters, from A = 0 to Z = 25, encrypting is adding the key. When the sum goes past 25, 26 is taken away: the remainder after dividing by 26.",
+          "With numbers for the letters, from A = 0 to Z = 25, encrypting is adding the key. When the sum goes past 25, 26 is taken away: the remainder after dividing by 26. Decrypting takes the key away, and adds 26 if the result is below 0.",
           "Anyone who knows the rule tries all 25 keys. A good cipher has to stay safe even if everyone knows how it works. Only the key may be secret."
         ],
         "formula": ["\\b{c} = (\\a{m} + \\e{k}) \\text{ mod } 26", "\\a{m} = (\\b{c} - \\e{k}) \\text{ mod } 26"],
@@ -36,7 +36,7 @@
           ["Key", "What sender and receiver know and others don't"],
           ["mod 26", "The remainder after dividing by 26"]
         ],
-        "more": ["The Roman writer Suetonius tells of Caesar's shift by three. It is good for puzzles today, and for nothing that has to stay secret."]
+        "more": ["The Roman writer Suetonius tells of Caesar's shift by three. The Roman alphabet had fewer letters than ours, without J, U and W. The shift is good for puzzles today, and for nothing that has to stay secret."]
       },
       "questions": [
         {
@@ -103,7 +103,7 @@
         "say": "Above: how often each [b:letter] comes in a coded text. Below: how often in [a:English]. Pull the upper bars along. The first words stand at the bottom.",
         "tasks": [
           { "check": "one", "ask": "Move the upper bars until high stands over high and low over low.", "done": "One look instead of 25 tries. The tall L was the E, and the tall A the T: the key was 7." },
-          { "check": "half", "ask": "**Two keys in turn**: no place fits well. Count only the **1st, 3rd…** letters, and match those.", "done": "Every second letter had the same key, and so its bars have the shape of English again. Half of the text is right." },
+          { "check": "half", "ask": "Change to **Two keys in turn**: the 1st, 3rd, 5th… letter have one key, those between another. Count only the **1st, 3rd…** letters, and match those.", "done": "These letters all had the same key, so their bars have the shape of English again. Half of the text is right." },
           { "check": "both", "ask": "Now count the **2nd, 4th…** letters, and match those too.", "done": "Two small puzzles in place of one large one. More keys in turn make more puzzles, each with fewer letters." }
         ]
       },
@@ -134,7 +134,7 @@
         },
         {
           "ask": "For which message does counting help least?",
-          "options": ["A page from a novel", "A note with 8 letters", "Ten letters to a friend, all with the same key"],
+          "options": ["A page from a novel", "A note with 8 letters", "Ten long emails to a friend, all with the same key"],
           "right": 1,
           "why": ["It has a thousand letters or more, so the counts are clear.", "With so few letters, chance decides which one is the most common.", "They can all be counted together."]
         },
@@ -183,14 +183,14 @@
         "visual": "programming-picture-key",
         "say": "Pull the [b:upper sheet] exactly onto the [a:lower one]. Where two cells lie on each other: equal ones become empty, different ones [e:full].",
         "tasks": [
-          { "check": "lock", "ask": "Lay the [b:key] onto the [a:picture].", "done": "The house is gone. Each key cell that was full has turned the cell under it round, and nobody can see which ones." },
-          { "check": "unlock", "ask": "**Unlock**: lay the same key onto the locked picture.", "done": "It turns the same cells round once more, and so all are as before. One key does both." },
+          { "check": "lock", "ask": "Lay the [b:key] onto the [a:picture].", "done": "The house is gone. Each full key cell has flipped the cell under it, from empty to full or back. Nobody can see which ones." },
+          { "check": "unlock", "ask": "**Unlock**: lay the same key onto the locked picture.", "done": "It flips the same cells once more, and so all are as before. One key does both." },
           { "check": "reuse", "ask": "**One key twice**: somebody has caught two pictures locked with the same key. Lay them on each other.", "done": "The key falls out, without anyone knowing it, and a house and a face are left. So a key like this may be used only once." }
         ]
       },
       "name": {
         "text": [
-          "The rule for two cells is **XOR**: equal gives 0, different gives 1. A key bit of 1 turns a bit round, and 0 leaves it. Used twice, it changes nothing.",
+          "The rule for two cells is **XOR**: equal gives 0, different gives 1. A key bit of 1 flips a bit, and 0 leaves it. Used twice, it changes nothing.",
           "Everything in a computer is bits, so this works for texts, photos and calls. A random key, as long as the message and used once, is a **one-time pad**. It can't be broken: for **every** picture of this size there is a key that would give it, so trying keys tells you nothing.",
           "But the key has to be brought to the other person first, and it is as long as all you want to say. So devices make a long row of bits from a short key."
         ],
@@ -213,7 +213,7 @@
           "options": ["0", "1"],
           "right": 1,
           "fixed": true,
-          "why": ["A 0 would have left the 1 as it was.", "The bit was turned round, and that is what a 1 in the key does."]
+          "why": ["A 0 would have left the 1 as it was.", "The bit was flipped, and that is what a 1 in the key does."]
         },
         {
           "ask": "A one-time pad is wanted for a picture of 20 by 30 cells, one bit each. How many bits does the key need?",
@@ -233,7 +233,7 @@
           "ask": "A bit is XORed with 1, and the result with 1 again. What comes out?",
           "options": ["The same bit as at first", "Always 1", "Always 0"],
           "right": 0,
-          "why": ["Turned round twice is as before.", "Start with 0: it becomes 1, and then 0.", "Start with 1: it becomes 0, and then 1."]
+          "why": ["Flipped twice is as before.", "Start with 0: it becomes 1, and then 0.", "Start with 1: it becomes 0, and then 1."]
         },
         {
           "ask": "How many ones does 1100 XOR 1010 have?",
@@ -326,12 +326,12 @@
         }
       ],
       "keep": "Two people can agree on a secret in public, if there is a step that is quick to do and hard to undo.",
-      "sources": ["Whitfield Diffie, Martin Hellman, New Directions in Cryptography, 1976", "Simon Singh, The Code Book, chapter 6"]
+      "sources": ["Whitfield Diffie, Martin Hellman, New Directions in Cryptography, 1976", "Simon Singh, The Code Book"]
     },
     {
       "id": "secret-with-numbers",
       "title": "The same secret with numbers",
-      "about": "Hop around a ring that is hard to walk back",
+      "about": "From grade 9: a ring of powers that is hard to walk back",
       "minutes": 6,
       "guess": {
         "ask": "3 · 3 · 3 · 3 = 81, and 81 ÷ 17 leaves the remainder 13. If you are told only the 13, how do you find out how many threes it was?",
@@ -341,7 +341,7 @@
       },
       "move": {
         "visual": "programming-hop-ring",
-        "say": "Each hop multiplies by 3. When it gets larger than 17, only the remainder is kept. Turn the [e:crank] to choose the number of [b:hops].",
+        "say": "This needs powers, as $3^4$ = 3 · 3 · 3 · 3. Each hop multiplies by 3. When it gets larger than 17, only the remainder after dividing by 17 is kept. Turn the [e:crank] to choose the number of [b:hops].",
         "tasks": [
           { "check": "yours", "ask": "Your secret is **4**. Make 4 hops. Where you land is what you send to Ben.", "done": "13. The crank turns evenly, but the point jumps all over the ring. That is why 13 gives nothing away at first sight." },
           { "check": "his", "ask": "Ben sends you **11**. Find out how many hops he made.", "done": "7 hops, and you found it only by turning. Here there are 16 cases. In real use there are more than a computer can ever go through." },
@@ -351,15 +351,15 @@
       "name": {
         "text": [
           "Hopping is a **power**: 4 hops with 3 are $3^4$, and of that the remainder after dividing by 17. All may know the 3 and the 17. Your number of hops [a:a] and Ben's [d:b] stay secret.",
-          "It fits because both do the same hops in the end: 7 times 4 are as many as 4 times 7. This is the **Diffie-Hellman** key agreement, published in 1976.",
-          "Going back from the remainder to the number of hops is the **discrete logarithm**. In use, numbers in place of 17 have 600 digits or more. Forward stays quick, but the way back would take today's computers far too long."
+          "One hop with Ben's 11 is worth 7 hops with 3, so your 4 are worth 28. For Ben it is 7 times 4, also 28. This is the **Diffie-Hellman** key agreement, published in 1976.",
+          "Going back from the remainder to the number of hops is the **discrete logarithm**. In use, the number in place of 17 has 600 digits or more. Forward stays quick, but not the way back."
         ],
         "formula": ["(3^{\\a{a}})^{\\d{b}} = 3^{\\a{a}\\d{b}} = (3^{\\d{b}})^{\\a{a}}", "11^{\\a{4}} \\text{ mod } 17 = 4", "13^{\\d{7}} \\text{ mod } 17 = 4"],
         "terms": [
           ["mod 17", "The remainder after dividing by 17"],
           ["Discrete logarithm", "The number of hops that leads to a given remainder"]
         ],
-        "more": ["This shows the idea. A real program must also check who sent the numbers, so nobody should build their own. For large quantum computers a quick way back is known, so new methods are being brought in."]
+        "more": ["The math chapter on remainders has more such rings. A real program must also check who sent the numbers. Large quantum computers could go back quickly, so new methods are being brought in."]
       },
       "questions": [
         {
@@ -425,23 +425,23 @@
         "visual": "programming-finger-print",
         "say": "Pull the wheels up or down to change the word. First the fingerprint is the sum of the letters, with A = 1, B = 2 and so on.",
         "tasks": [
-          { "check": "forge", "ask": "Make another word with the same sum as LEMON.", "done": "One letter up and another one down, and the sum notices nothing. As a fingerprint it is worth little." },
+          { "check": "forge", "ask": "Make another word with the same sum as LEMON.", "done": "What some letters gain, others lose, and the sum stays the same. As a fingerprint it is worth little." },
           { "check": "one", "ask": "Go back to the original and change to **Hash**. Move one wheel by one letter.", "done": "About half of the 64 cells are different, for the smallest change there is. Nothing shows how near the two words are." },
-          { "check": "empty", "ask": "Find another word whose first three cells, in the green frame, are all [d:empty].", "done": "Only trying helps, about 8 times on average, since each cell is empty half of the time. For all 64 cells it would be hopeless." }
+          { "check": "empty", "ask": "Find another word whose first three cells, in the green frame, are all [d:empty].", "done": "Only trying helps, about 8 times on average, since each cell is empty half of the time. For all 64 cells it would take about 18 billion billion tries." }
         ]
       },
       "name": {
         "text": [
           "A **hash function** makes a fingerprint of fixed length from a text of any length. The same text always gives the same one, and a tiny change gives a completely different one.",
-          "For a good one nobody can find a second text with the same fingerprint, or go back from the fingerprint to the text. In use is SHA-256, with **256** bits.",
-          "With it a file can be checked after a download. Sites should store passwords only as such fingerprints, made slowly and with a random addition. And a signature signs the fingerprint, not the whole text."
+          "For a good one nobody can find a second text with the same fingerprint, or go back from the fingerprint to the text. In use is SHA-256, with **256** bits: no two texts with the same one are known. For the older MD5 and SHA-1 such pairs have been found.",
+          "With it a file can be checked after a download. Sites should store only hashes of passwords, made slowly and with a random addition."
         ],
         "formula": "\\text{fingerprints with } n \\text{ bits} = 2^n",
         "terms": [
           ["Hash", "The fingerprint: a number of fixed length, worked out from all of a text"],
           ["Collision", "Two texts with the same fingerprint"]
         ],
-        "more": ["There are more texts than fingerprints, so collisions must exist. With 256 bits none can be found in practice. The function in the drawing is a small toy with 64 bits and not safe. A hash table uses hashes too, but there it is enough that they are quick and evenly spread."]
+        "more": ["There are more texts than fingerprints, so collisions must exist. Among many texts, two that match turn up long before a match for a given one: with 64 bits after about 5 billion texts, with 256 bits never in practice. The one in the drawing is a toy and not safe."]
       },
       "questions": [
         {

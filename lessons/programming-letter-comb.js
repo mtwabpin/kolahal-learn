@@ -42,7 +42,7 @@ visual('programming-letter-comb', (stage) => {
     lines.forEach((line, r) => line.forEach(([c, good], n) => { if (c !== ' ') shapes.add('text', { x: 14 + n * 8.1, y: 264 + r * 21, class: `middle ${good ? 'd' : ''}`, style: 'font-family:var(--mono);stroke:none' }, c); }));
   }
   stage.drawn(draw);
-  stage.numbers(() => { const m = mod(move()); return `${counted().length} letters counted | moved by ${m}: [b:A] → [a:${name(m)}]`; });
+  stage.numbers(() => { const m = move(); return `${counted().length} letters counted | ${m ? `${Math.abs(m)} to the ${m < 0 ? 'left' : 'right'}` : 'not moved'}: [b:A] → [a:${name(mod(m))}]`; });
   stage.handle({ at: () => [gripX(), 18], way: 'sideways', to: (x) => put((x - LEFT) / COL - 13), axes: [{ label: 'How far the upper bars are moved', min: -12, max: 13, step: 1, get: move, set: put }] });
   stage.choice({ label: 'Text', options: ['One key', 'Two keys in turn'], get: () => text, set: (i) => { if (i !== text) { text = i; part = 0; shift = [3, 3]; } } });
   const parts = stage.choice({ label: 'Letters that are counted', options: ['All', '1st, 3rd…', '2nd, 4th…'], get: () => part, set: (i) => { part = i; } });
@@ -52,5 +52,6 @@ visual('programming-letter-comb', (stage) => {
   return {
     checks: { one: () => text === 0 && right(0) && !stage.held, half: () => text === 1 && part === 1 && right(0) && !stage.held, both: () => text === 1 && right(0) && right(1) && !stage.held },
     solve: { one: set(0, 0, [-7, -7]), half: set(1, 1, [9, 3]), both: set(1, 2, [9, -5]) },
+    film: { both: async (film) => { await film.press('2nd, 4th…', 0.6); await film.set(0, -5); } },
   };
 });
