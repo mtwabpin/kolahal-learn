@@ -70,7 +70,7 @@ visual('physics-steel-boat', (stage) => {
     checks: {
       floats: () => still() && floats() && !weights,
       loaded: () => still() && floats() && weights === MOST,
-      half: () => still() && floats() && !weights && Math.abs(draft() / h - 0.5) < 0.04,
+      half: () => still() && floats() && !weights && Math.abs(draft() / h - 0.5) < 0.02,
     },
     solve: { floats: set(3.5, 1.5, 0), loaded: set(4, 1.9, 3), half: set(4, 2, 0) },
   };
