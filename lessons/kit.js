@@ -234,6 +234,8 @@ function tex(source, block = false) {
 
 /** Words with **strong** parts, $formulas$, `code` and [a:colored] parts, as nodes. */
 function rich(text) {
+  // A number stays on one line with its unit.
+  text = String(text).replace(/(\d) (?=(?:[kcdmµnMG]?(?:m|g|s|N|J|W|V|A|Ω|Hz|Pa|L|l|mol|K|Wh|eV)|°C|min|h|u)(?:[²³\/·]|\b))/g, '$1\u00a0');
   const out = document.createDocumentFragment(), marks = /\$([^$]+)\$|\*\*([^*]+)\*\*|\[([a-f]):([^\]]+)\]|`([^`]+)`/g;
   let from = 0;
   for (const m of String(text).matchAll(marks)) {
@@ -313,6 +315,23 @@ class Stage {
       root: parent,
       add: (tag, attributes, text) => { const e = set(document.createElementNS(SVG, tag), attributes, text); parent.append(e); return e; },
       group: (attributes) => { const g = set(document.createElementNS(SVG, 'g'), attributes); parent.append(g); return into(g); },
+      /** An arrow: const a = svg.arrow('c bold'); a.to(x1, y1, x2, y2) puts it, and one shorter than 1 isn't seen. */
+      arrow: (className = '') => {
+        const line = set(document.createElementNS(SVG, 'path'), { class: className }), head = set(document.createElementNS(SVG, 'path'), { class: `${className} solid` });
+        parent.append(line, head);
+        const show = (on) => { for (const e of [line, head]) e.style.display = on ? '' : 'none'; };
+        show(false);
+        return {
+          line, head, show,
+          to(x1, y1, x2, y2, size = 11) {
+            const l = Math.hypot(x2 - x1, y2 - y1), k = Math.min(size, l), [ux, uy] = l ? [(x2 - x1) / l, (y2 - y1) / l] : [0, 0];
+            show(l >= 1);
+            const p = (along, side) => `${round(x2 - ux * along - uy * side, 1)} ${round(y2 - uy * along + ux * side, 1)}`;
+            set(line, { d: `M${round(x1, 1)} ${round(y1, 1)}L${p(k * 0.8, 0)}` });
+            set(head, { d: `M${p(0, 0)}L${p(k, k * 0.45)}L${p(k, -k * 0.45)}Z` });
+          },
+        };
+      },
       clear: () => parent.replaceChildren(),
       set,
       show: (e, on) => { (e.root ?? e).style.display = on ? '' : 'none'; },

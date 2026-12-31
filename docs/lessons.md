@@ -98,7 +98,7 @@ What a stage has:
 
 | Call | What it does |
 |---|---|
-| `stage.svg(w, h, label)` | shapes: `add(tag, attributes, text)`, `set(shape, attributes, text)`, `group()`, `show(shape, on)`, `clear()`. Prefer this |
+| `stage.svg(w, h, label)` | shapes: `add(tag, attributes, text)`, `set(shape, attributes, text)`, `group()`, `show(shape, on)`, `clear()`, and `arrow('c bold')`, which gives an arrow with `to(x1, y1, x2, y2)`. Prefer this |
 | `stage.canvas(w, h, label)` | a 2D context, for hundreds of moving things. `g.clear()` before each picture |
 | `stage.solid({ height, label })` | balls and bars in 3D that a finger turns: `load({ balls, bars, around })`, `label(p, text)`. See the top of `solid.js`. Only where three dimensions are the point |
 | `stage.plot({ svg, x: [0, 10], y: [0, 5], xName, yName })` | axes: `X(v)`, `Y(v)`, `xAt(px)`, `yAt(py)`, `curve(f, class)`, `points(list, class)`, `area(f, from, to, class)`, each with `redo(…)`, `inside` for shapes cut off at its edges |
