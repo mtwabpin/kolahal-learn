@@ -1,0 +1,374 @@
+{
+  "id": "drawing",
+  "title": "Drawing with code",
+  "about": "Pictures, patterns and movement from a few lines of a program",
+  "level": "Grades 6 to 10",
+  "lessons": [
+    {
+      "id": "screen-places",
+      "title": "Where things are on a screen",
+      "about": "Two numbers give each thing its place",
+      "minutes": 4,
+      "guess": {
+        "ask": "A program draws a ball at y = 10, and another one at y = 190. Which one is higher up on the screen?",
+        "options": ["The one at y = 10", "The one at y = 190", "Both are at the same height"],
+        "right": 0,
+        "then": "On a screen, y is counted from the top edge down. A small y is high up."
+      },
+      "move": {
+        "visual": "programming-screen-places",
+        "say": "Something is wrong here. Pull a number in the code to the left or right, or pull the sun or the fish itself.",
+        "tasks": [
+          { "check": "swap", "ask": "Bring the sun up into the sky, and the fish down into the water.", "done": "The sun has a small y now, and the fish a large one. The screen counts [d:y] from its top." },
+          { "check": "middle", "ask": "The screen is 300 wide and 200 high. Put the fish exactly in its middle.", "done": "Half of 300 is 150, half of 200 is 100. The numbers give the middle of the fish, not its nose." },
+          { "check": "corner", "ask": "Put the sun exactly in the upper right corner. Work out both numbers first.", "done": "All the way across, and nothing down: 300 and 0. What lies outside the screen isn't seen." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each place on a screen has two numbers, its **coordinates**. [e:x] says how far it is from the left edge. [d:y] says how far it is from the **top** edge. The upper left corner is 0, 0.",
+          "`sun(300, 0, 20)` is a call with three numbers. Their order says what each one is for: first x, then y, then the size."
+        ],
+        "code": ["sun(60, 50, 20)", "fish(200, 150, 25)"],
+        "terms": [
+          ["x", "How far to the right"],
+          ["y", "How far down. In math, y usually goes up"],
+          ["Pixel", "One of the small dots a screen is made of"]
+        ],
+        "more": ["`sun` and `fish` are functions that someone has written before. Most drawing programs, games and web pages count from the upper left corner. A few count from the lower left one, or from the middle, so look it up first."]
+      },
+      "questions": [
+        {
+          "ask": "A ball is drawn at y = 80. It should be 30 higher up on the screen. What is its new y?",
+          "number": 50,
+          "hint": "Up means closer to the top edge, where y is 0.",
+          "why": "80 − 30 = 50. Higher up is a smaller y."
+        },
+        {
+          "ask": "A screen is 300 wide and 200 high. Which star is closest to the lower left corner?",
+          "options": ["`star(20, 190)`", "`star(20, 10)`", "`star(280, 190)`", "`star(190, 20)`"],
+          "right": 0,
+          "why": ["20 from the left edge, and 190 of 200 down.", "It is on the left, but only 10 down: that is near the top.", "It is far down, but 280 of 300 to the right.", "It is far to the right and near the top. The first number is x."]
+        },
+        {
+          "ask": "`box(x, y, width, height)` draws a box. Its upper left corner is at x, y. What is the y of its lower edge?",
+          "code": ["box(40, 30, 100, 50)"],
+          "number": 80,
+          "hint": "Which two of the four numbers are about up and down?",
+          "why": "It begins 30 down and is 50 high: 30 + 50 = 80."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A screen is 400 wide and 300 high. A ball should be exactly in its middle. What is its y?",
+          "number": 150,
+          "hint": "y goes with the height.",
+          "why": "Half of 300 is 150. Its x is 200."
+        },
+        {
+          "ask": "A bird flies straight up on the screen. What happens to its two numbers?",
+          "options": ["x stays, y gets smaller", "x stays, y gets larger", "x gets smaller, y stays"],
+          "right": 0,
+          "why": ["Up is toward the top edge, where y is 0.", "That is a bird that falls.", "That is a bird that flies to the left."]
+        }
+      ],
+      "keep": "On a screen, x goes to the right and y goes down, both from the upper left corner.",
+      "sources": ["MDN Web Docs, Canvas tutorial: Drawing shapes with canvas (the grid)", "Processing, Tutorials: Coordinate System and Shapes"]
+    },
+    {
+      "id": "spiral-counter",
+      "title": "A loop that counts",
+      "about": "One small change turns a square into a spiral",
+      "minutes": 4,
+      "guess": {
+        "ask": "A turtle goes 60 ahead and turns left by 90°. It does this 30 times. How many lines do you see at the end?",
+        "options": ["4", "10", "30"],
+        "right": 0,
+        "then": "After 4 lines it is back at its start. It draws the other 26 on top of the first ones."
+      },
+      "move": {
+        "visual": "programming-spiral-counter",
+        "say": "This loop draws 30 lines, but you see only 4. `i` counts the rounds: 0, 1, 2, and so on. Pull the numbers in the code.",
+        "tasks": [
+          { "check": "grows", "ask": "Make each line 3 longer than the one before it.", "done": "`i` is larger in each round, so each line is longer. The square opens into a spiral." },
+          { "check": "twist", "ask": "Now turn by 1° more than 90°.", "done": "At one corner you can't see 1°. But it adds up: after 30 corners it is 30°." },
+          { "check": "three", "ask": "Find an angle that makes a spiral of triangles.", "done": "At about 120°, three lines are nearly a triangle, and the next three go round it. Try other angles, too." }
+        ]
+      },
+      "name": {
+        "text": [
+          "In `for i in range(30):` the variable `i` is the **counter** of the loop. It is 0 in the first round, then 1, then 2, up to 29.",
+          "The lines in the loop can use it. Then the loop still says the same in each round, but it does something a little different."
+        ],
+        "code": ["for i in range(30):", "    forward(60 + i * 3)", "    left(91)"],
+        "terms": [
+          ["Counter", "A variable that says which round it is"],
+          ["`60 + i * 3`", "Start with 60, and add 3 for each round so far"]
+        ],
+        "more": ["The turtle is the one of the lesson Loops. The colors are only there so that you can see which lines were first ([a:blue]) and which last ([c:red]). A line that goes past the edge of the drawing is cut off."]
+      },
+      "questions": [
+        {
+          "ask": "What does this program print?",
+          "code": ["for i in range(4):", "    print(10 + i * 5)"],
+          "options": ["10, 15, 20, 25", "15, 20, 25, 30", "10, 15, 20, 25, 30", "15, 15, 15, 15"],
+          "right": 0,
+          "why": ["i is 0, 1, 2 and 3, so 0, 5, 10 and 15 are added.", "That would be i from 1 to 4. The counter begins at 0.", "That is 5 numbers. The loop runs 4 times.", "i changes in each round, so the result does too."]
+        },
+        {
+          "ask": "How long is the last line that this turtle draws?",
+          "code": ["for i in range(20):", "    forward(30 + i * 2)", "    left(90)"],
+          "number": 68,
+          "hint": "What is i in the last of the 20 rounds?",
+          "why": "i ends at 19, and 30 + 19 × 2 = 68."
+        },
+        {
+          "ask": "A spiral should begin with a line of 100 on the outside and get smaller. Which line belongs in the loop?",
+          "options": ["`forward(100 - i * 2)`", "`forward(100 + i * 2)`", "`forward(100 - 2)`"],
+          "right": 0,
+          "why": ["100, 98, 96: a little less in each round.", "100, 102, 104: it grows.", "98 in each round, as i isn't used."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does this program print?",
+          "code": ["for i in range(5):", "    print(5 - i)"],
+          "options": ["5, 4, 3, 2, 1", "4, 3, 2, 1, 0", "0, 1, 2, 3, 4", "5, 4, 3, 2, 1, 0"],
+          "right": 0,
+          "why": ["i is 0 first, so 5 comes first. The last i is 4, and 5 − 4 = 1.", "The first i is 0, and 5 − 0 = 5.", "That is i itself.", "That is 6 numbers. The loop runs 5 times."]
+        },
+        {
+          "ask": "This program draws a row of trees. What is the x of the last one?",
+          "code": ["for i in range(6):", "    tree(20 + i * 50)"],
+          "number": 270,
+          "hint": "The first tree has i = 0. Which i has the sixth?",
+          "why": "i ends at 5, and 20 + 5 × 50 = 270."
+        }
+      ],
+      "keep": "A loop can use its own counter, so that each round is a little different.",
+      "sources": ["Python documentation, The Python Tutorial: The range() Function", "Python documentation, turtle: Turtle graphics"]
+    },
+    {
+      "id": "tile-loops",
+      "title": "A loop in a loop",
+      "about": "Lay a floor of tiles, row by row",
+      "minutes": 5,
+      "guess": {
+        "ask": "How many tiles does this program lay?",
+        "code": ["for y in range(4):", "    for x in range(6):", "        tile(x, y)"],
+        "options": ["6", "10", "24"],
+        "right": 2,
+        "then": "For each of the 4 rows, the inner loop runs all its 6 rounds: 4 × 6 = 24."
+      },
+      "move": {
+        "visual": "programming-tile-loops",
+        "say": "Pull the [e:corner] of the pattern, or the numbers in the code. `turn` says by how many quarter turns a tile is turned.",
+        "tasks": [
+          { "check": "size", "ask": "Make the pattern 8 tiles wide and 5 high.", "done": "40 tiles, and `tile` is written only once." },
+          { "check": "three", "ask": "Go back with the slider, to where 3 whole rows are laid and the next hasn't begun.", "done": "The [a:inner loop] has gone through a whole row 3 times. Next, [d:y] becomes 3, and [a:x] begins at 0 again." },
+          { "check": "same", "ask": "Run it to its end. Now all tiles in a row should look the same way, but the next row another way.", "done": "x times 0 is always 0, so x turns nothing any more. Only y does. Try the other numbers: there are 16 patterns." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A loop can stand inside another one. In each round of the [d:outer loop], the [a:inner loop] runs from its start to its end.",
+          "So the program goes over the floor as you read a page: along the first row, then along the next. The two counters say where it is, and the drawing can depend on them."
+        ],
+        "code": ["for y in range(5):", "    for x in range(8):", "        tile(x, y, x + y * 2)"],
+        "formula": "\\text{tiles} = \\d{\\text{rows}} \\times \\a{\\text{tiles in a row}}",
+        "terms": [
+          ["Nested", "One inside the other, as these two loops"],
+          ["Inner loop", "The one that is set in further. Its counter changes faster"]
+        ],
+        "more": ["Here x and y count tiles, not places on the screen: `tile` works out where each one goes. Four quarter turns are a whole one, so a tile with turn 4 looks like one with turn 0. That is why the numbers here end at 3."]
+      },
+      "questions": [
+        {
+          "ask": "How many stars does this program draw?",
+          "code": ["for y in range(3):", "    for x in range(5):", "        star(x, y)"],
+          "number": 15,
+          "hint": "How many stars are in a row, and how many rows are there?",
+          "why": "3 rows of 5 stars: 3 × 5 = 15."
+        },
+        {
+          "ask": "In which order does this program print the pairs?",
+          "code": ["for y in range(2):", "    for x in range(2):", "        print(x, y)"],
+          "options": ["0 0, 1 0, 0 1, 1 1", "0 0, 0 1, 1 0, 1 1", "0 0, 1 1"],
+          "right": 0,
+          "why": ["While y is 0, x goes through 0 and 1. Then y becomes 1.", "The second number is y. It stays until the inner loop has ended.", "The counters don't go together. The inner loop runs fully for each y."]
+        },
+        {
+          "ask": "Here the inner loop is longer in each row. How many stars are drawn?",
+          "code": ["for y in range(4):", "    for x in range(y + 1):", "        star(x, y)"],
+          "number": 10,
+          "hint": "With y = 0 the inner loop runs once. How often with y = 1?",
+          "why": "1 + 2 + 3 + 4 = 10. The stars make a staircase."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A clock is written with two loops. `minute` is 0 for the second time. What is `hour` then?",
+          "code": ["for hour in range(24):", "    for minute in range(60):", "        show(hour, minute)"],
+          "number": 1,
+          "hint": "What is hour when minute is 0 for the first time?",
+          "why": "The first time is 0:00. The minutes run through, and the second time is 1:00."
+        },
+        {
+          "ask": "A program with two loops lays 6 rows of 7 tiles. You change one number, so that each row has 10 tiles. How many tiles are there now?",
+          "number": 60,
+          "hint": "The number of rows stays the same.",
+          "why": "6 × 10 = 60. One number changed, and each of the 6 rows is 3 tiles longer."
+        }
+      ],
+      "keep": "In each round of the outer loop, the inner loop runs from start to end.",
+      "sources": ["Allen B. Downey, Think Python: Iteration", "Python documentation, The Python Tutorial: for Statements"]
+    },
+    {
+      "id": "random-meadow",
+      "title": "Chance in a picture",
+      "about": "No two flowers alike, from one rule",
+      "minutes": 4,
+      "guess": {
+        "ask": "In a game you walk through a forest of thousands of trees, and they all look a little different. How is such a forest usually made?",
+        "options": ["Someone draws each tree by hand", "One program, with numbers picked by chance", "One tree is copied again and again"],
+        "right": 1,
+        "then": "The program is the same for every tree. Chance picks the height and the place, within limits."
+      },
+      "move": {
+        "visual": "programming-random-meadow",
+        "say": "`randint(80, 110)` picks a whole number from 80 to 110 by chance. Pull the limits, in the code or in the picture.",
+        "tasks": [
+          { "check": "even", "ask": "Make all flowers equally high.", "done": "Both limits are the same, so there is only one number to pick." },
+          { "check": "wild", "ask": "A wild meadow: from 30 or less up to 120 or more. Then run it again, twice.", "done": "Each run gives another meadow, from the same program. But no flower goes past a limit." },
+          { "check": "between", "ask": "Now every height from 60 to 100 should be possible, and no other.", "done": "`randint(60, 100)`. Chance picks the number, but you decide between which ones." }
+        ]
+      },
+      "name": {
+        "text": [
+          "`randint(a, b)` gives a **random number**: a whole number from [a:a] to [c:b], and both ends can come up. Nobody can say which it will be, but it is never outside of these limits.",
+          "The call is in the loop, so each flower gets a number of its own. Close limits make things look alike, wide ones make them look wild."
+        ],
+        "code": ["from random import randint", "", "for i in range(24):", "    height = randint(80, 110)", "    x = randint(0, 340)", "    flower(x, height)"],
+        "terms": [
+          ["Random", "By chance, so that you can't know it before"],
+          ["`import`", "Fetches something that others have written, here `randint`"]
+        ],
+        "more": ["A computer works such numbers out. They look like chance, but they follow from a number at the start, the **seed**. With the same seed, the same meadow comes back. Some games make the same world again from its seed. The colors of the flowers here aren't picked by chance: they take turns."]
+      },
+      "questions": [
+        {
+          "ask": "How many different numbers can `randint(3, 8)` give?",
+          "number": 6,
+          "hint": "Write them down. Both ends can come up.",
+          "why": "3, 4, 5, 6, 7 and 8: that is 6 numbers."
+        },
+        {
+          "ask": "Which line is a die with six sides?",
+          "options": ["`randint(1, 6)`", "`randint(0, 6)`", "`randint(6, 6)`"],
+          "right": 0,
+          "why": ["1 to 6, and both ends can come up.", "It could also give 0, and a die has no such side.", "It gives 6 each time."]
+        },
+        {
+          "ask": "This program runs once. How do its 10 flowers look?",
+          "code": ["height = randint(20, 80)", "for i in range(10):", "    flower(i * 30, height)"],
+          "options": ["All are equally high", "Each has a height of its own", "Each is higher than the one before"],
+          "right": 0,
+          "why": ["randint is called only once, before the loop. All flowers get that number.", "For that, the first line must be inside the loop.", "height doesn't change in the loop. Only the place does."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the largest number that this can print?",
+          "code": ["a = randint(1, 6)", "b = randint(1, 6)", "print(a + b)"],
+          "number": 12,
+          "hint": "What is the largest value of each one?",
+          "why": "6 + 6 = 12. These are two dice."
+        },
+        {
+          "ask": "Stars should be anywhere on a screen that is 300 wide and 200 high. Which line does that?",
+          "options": ["`star(randint(0, 300), randint(0, 200))`", "`star(randint(0, 200), randint(0, 300))`", "`star(300, 200)`"],
+          "right": 0,
+          "why": ["x can be anything across, and y anything down.", "x and y are mixed up: no star would be right of 200, and some would be below the screen.", "Each star would be in the same corner."]
+        }
+      ],
+      "keep": "Chance within limits you set makes many different things from one rule.",
+      "sources": ["Python documentation, random: Generate pseudo-random numbers (randint, seed)", "Allen B. Downey, Think Python: Random numbers"]
+    },
+    {
+      "id": "easing-birds",
+      "title": "How pictures move",
+      "about": "Frame by frame, evenly or softly",
+      "minutes": 5,
+      "guess": {
+        "ask": "You close a menu on a phone. It glides away and comes to rest softly. How can a program do that with one line?",
+        "options": ["The same step in each picture", "In each picture, a part of the way that is left", "It goes to its place at once"],
+        "right": 1,
+        "then": "Near the goal little is left of the way, so the steps get small by themselves."
+      },
+      "move": {
+        "visual": "programming-easing-birds",
+        "say": "Each line runs once for every picture, called a frame. Each mark is where a bird is in one frame. Pull the numbers, and press Play.",
+        "tasks": [
+          { "check": "twenty", "ask": "Bird [a:a] should be at 300 after exactly 20 frames.", "done": "300 ÷ 20 = 15. All its steps are equally long, and at the nest it stops at once." },
+          { "check": "half", "ask": "Bird [b:b] should go half of the way that is left, in each frame.", "done": "It goes 150, then 75, then 37.5. Each step is half as long as the one before." },
+          { "check": "pass", "ask": "Divide by 10 for [b:b], and leave [a:a] at 15. Find the first frame in which [a:a] is ahead.", "done": "[b:b] begins with a step of 30, and [a:a] with 15. But b's steps get shorter, so a overtakes it in frame 17." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Nothing moves on a screen. It shows one still picture after another, the **frames**, and the eye sees movement. Before each frame, the program changes the place a little.",
+          "With `a = a + 15` the speed stays the same. The other line adds a part of $300 - \\b{b}$, which is the way that is left. That gives a quick start and a soft stop. Such a change of speed is called **easing**."
+        ],
+        "code": ["a = a + 15", "b = b + (300 - b) / 10"],
+        "terms": [
+          ["Frame", "One still picture of a movement. Films often have 24 in a second, phones 60 or more"],
+          ["`/`", "Divided by. `(300 - b) / 10` is a tenth of the way that is left"]
+        ],
+        "more": ["Play is in slow motion here: 15 frames in a second. The second bird never gets quite to 300, only closer and closer. A program puts it on its goal when less than a pixel is left. There are other rules for easing, such as a slow start."]
+      },
+      "questions": [
+        {
+          "ask": "A ball is at x = 0 and goes to 80. In each frame it goes half of the way that is left. Where is it after 3 frames?",
+          "number": 70,
+          "hint": "After the first frame it is at 40, and 40 are left.",
+          "why": "40, then 40 + 20 = 60, then 60 + 10 = 70."
+        },
+        {
+          "ask": "A car moves with `x = x + 4` in each frame. How many frames does it need for a way of 200?",
+          "number": 50,
+          "hint": "How often does 4 go into 200?",
+          "why": "200 ÷ 4 = 50."
+        },
+        {
+          "ask": "These are the places of a ball in five frames. Which one comes to rest softly?",
+          "options": ["0, 50, 75, 87, 93", "0, 25, 50, 75, 100", "0, 5, 20, 45, 80"],
+          "right": 0,
+          "why": ["The steps are 50, 25, 12 and 6: shorter and shorter.", "The steps are all 25: the same speed to the end.", "The steps are 5, 15, 25 and 35: it gets faster."]
+        },
+        {
+          "ask": "What is `x` after this line has run once?",
+          "code": ["x = 20", "x = x + (100 - x) / 4"],
+          "number": 40,
+          "hint": "First work out how much of the way to 100 is left.",
+          "why": "80 are left, a quarter of it is 20, and 20 + 20 = 40."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A phone shows 60 frames in a second. A picture moves by 3 in each frame. How far does it move in 2 seconds?",
+          "number": 360,
+          "hint": "How many frames are there in 2 seconds?",
+          "why": "2 × 60 = 120 frames, and 120 × 3 = 360."
+        },
+        {
+          "ask": "A picture follows a finger with `x = x + (finger - x) / 5`. The finger rests at 100, and x is 50. Where is x after the next frame?",
+          "number": 60,
+          "hint": "How far is it to the finger, and what is a fifth of that?",
+          "why": "50 are left, a fifth of it is 10, and 50 + 10 = 60."
+        }
+      ],
+      "keep": "Movement is many still pictures. A step that is a part of the rest makes it stop softly.",
+      "sources": ["Processing, Examples: Easing", "MDN Web Docs, Canvas tutorial: Basic animations"]
+    }
+  ]
+}
