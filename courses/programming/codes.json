@@ -1,0 +1,496 @@
+{
+  "id": "codes",
+  "title": "Secret codes",
+  "about": "From Caesar's alphabet to keys that are agreed in public",
+  "level": "Grades 7 to 12",
+  "lessons": [
+    {
+      "id": "caesar-wheel",
+      "title": "A shifted alphabet",
+      "about": "Turn a disc to hide a message, and to read one",
+      "minutes": 4,
+      "guess": {
+        "ask": "Julius Caesar wrote secret letters by moving each letter three places on in the alphabet. How many different shifts could he have chosen?",
+        "options": ["25", "1000", "As many as he liked"],
+        "right": 0,
+        "then": "After 26 places every letter is itself again. That leaves 25 shifts that change anything, few enough to try them all."
+      },
+      "move": {
+        "visual": "programming-cipher-wheel",
+        "say": "Pull the [e:knob] around. Each letter of the [a:message] on the disc becomes the [b:letter] outside it.",
+        "tasks": [
+          { "check": "three", "ask": "Send HELLO as Caesar did, with the key 3.", "done": "KHOOR. Both L have become O: the same letter is always hidden in the same way." },
+          { "check": "crack", "ask": "Change to **Read**. This message was sent with a key you don't know. Find it.", "done": "Key 10: MEET AT SIX. You didn't need the key, only a little patience." },
+          { "check": "twice", "ask": "Back to **Send**. Find the key that hides a message, and brings it back when it is used a second time.", "done": "13 and 13 are 26, once around. So A becomes N, and N becomes A." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Writing a message so that others can't read it is to **encrypt** it, and to **decrypt** is the way back. The rule here is the **Caesar cipher**. How far the disc is turned is the **key**.",
+          "With numbers for the letters, from A = 0 to Z = 25, encrypting is adding the key. When the sum goes past 25, 26 is taken away: the remainder after dividing by 26.",
+          "Anyone who knows the rule tries all 25 keys. A good cipher has to stay safe even if everyone knows how it works. Only the key may be secret."
+        ],
+        "formula": ["\\b{c} = (\\a{m} + \\e{k}) \\text{ mod } 26", "\\a{m} = (\\b{c} - \\e{k}) \\text{ mod } 26"],
+        "terms": [
+          ["Cipher", "A rule for encrypting and decrypting"],
+          ["Key", "What sender and receiver know and others don't"],
+          ["mod 26", "The remainder after dividing by 26"]
+        ],
+        "more": ["The Roman writer Suetonius tells of Caesar's shift by three. It is good for puzzles today, and for nothing that has to stay secret."]
+      },
+      "questions": [
+        {
+          "ask": "Encrypt CAT with the key 2.",
+          "options": ["ECV", "AYR", "DBU"],
+          "right": 0,
+          "why": ["C goes to E, A to C, and T to V.", "These letters are moved back by 2, not on.", "These are moved by 1 only."]
+        },
+        {
+          "ask": "A message was encrypted with the key 4. It reads XLI. What does it say?",
+          "options": ["THE", "BPM", "WKH"],
+          "right": 0,
+          "why": ["Four back: X to T, L to H, I to E.", "That goes four on once more. To decrypt, go back.", "That goes only one back."]
+        },
+        {
+          "ask": "Y has the number 24. Which number does it get with the key 5?",
+          "number": 3,
+          "hint": "24 + 5 is more than 25. Take 26 away.",
+          "why": "24 + 5 = 29, and 29 − 26 = 3. That is D."
+        },
+        {
+          "ask": "A message is encrypted with the key 5, and the result once more with the key 8. Is it safer now?",
+          "options": ["Yes, there are two keys to find", "No, it is the same as the key 13", "Yes, but only for long messages"],
+          "right": 1,
+          "why": ["Whoever tries all 25 keys finds it as before.", "5 + 8 = 13. It is again a single shift.", "The length doesn't change that it is one shift."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A message was encrypted with the key 9. By how many places does it have to be moved on, so that it can be read again?",
+          "number": 17,
+          "hint": "Together the two have to go once around.",
+          "why": "26 − 9 = 17."
+        },
+        {
+          "ask": "Encrypted with an unknown shift, a word of one letter in an English text is K. Which keys are likely?",
+          "options": ["10 or 2", "11 or 5", "Any of the 25"],
+          "right": 0,
+          "why": ["One letter alone is A or I in English. From A to K is 10, and from I to K is 2.", "These would make it Z or F, which aren't words.", "Most of them would give a letter that isn't a word."]
+        },
+        {
+          "ask": "In the Caesar cipher, what has to be kept secret?",
+          "options": ["The key", "That it is a shift", "The alphabet"],
+          "right": 0,
+          "why": ["It is the only thing that differs from one message to the next. Here there are too few keys, so it fails anyway.", "A rule that many people use can't be kept secret for long.", "Everyone knows it."]
+        }
+      ],
+      "keep": "The rule of a cipher may be known to all. Its safety lies in the key, and there must be too many keys to try.",
+      "sources": ["Suetonius, The Lives of the Caesars, Julius Caesar, section 56", "Simon Singh, The Code Book, chapter 1"]
+    },
+    {
+      "id": "counting-letters",
+      "title": "Breaking a code by counting",
+      "about": "Push letter counts together until they match",
+      "minutes": 6,
+      "guess": {
+        "ask": "Someone replaces every letter by another one, in a completely mixed order. There are more such orders than anyone could try. Is a long text safe now?",
+        "options": ["Yes, there are far too many keys to try", "No, how often each letter comes gives it away", "Only if the spaces are left out"],
+        "right": 1,
+        "then": "In English about one letter in eight is an E. Whatever sign stands for E is then the most common one."
+      },
+      "move": {
+        "visual": "programming-letter-comb",
+        "say": "Above: how often each [b:letter] comes in a coded text. Below: how often in [a:English]. Pull the upper bars along. The first words stand at the bottom.",
+        "tasks": [
+          { "check": "one", "ask": "Move the upper bars until high stands over high and low over low.", "done": "One look instead of 25 tries. The tall L was the E, and the tall A the T: the key was 7." },
+          { "check": "half", "ask": "**Two keys in turn**: no place fits well. Count only the **1st, 3rd…** letters, and match those.", "done": "Every second letter had the same key, and so its bars have the shape of English again. Half of the text is right." },
+          { "check": "both", "ask": "Now count the **2nd, 4th…** letters, and match those too.", "done": "Two small puzzles in place of one large one. More keys in turn make more puzzles, each with fewer letters." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is **frequency analysis**. A shift moves the bars but keeps their shape. A mixed alphabet puts them in another order but keeps their heights. In both, the language shows through.",
+          "The scholar al-Kindi described it in Baghdad in the 9th century. The answer to it was to use several shifts in turn: the **Vigenère cipher**, which was thought unbreakable for a long time.",
+          "It breaks as soon as it is known after how many letters the keys repeat. What repeats leaves a trace. So what about a key that never repeats?"
+        ],
+        "terms": [
+          ["Frequency", "How often something comes up, here in percent of all letters"],
+          ["Vigenère cipher", "Several shifts, used in turn. A key word says which"]
+        ],
+        "more": ["The counts for English differ a little from one collection of texts to another. A short message may have quite other counts, so this needs a hundred letters or more."]
+      },
+      "questions": [
+        {
+          "ask": "In a long English text that was shifted, K is by far the most common letter. What is the key, most likely?",
+          "number": 6,
+          "hint": "The most common letter in English is E. How far is it from E to K?",
+          "why": "E, F, G, H, I, J, K: six places on."
+        },
+        {
+          "ask": "About 12.5% of the letters in English are E. How many do you expect among 400 letters?",
+          "number": 50,
+          "hint": "12.5% is one in eight.",
+          "why": "400 ÷ 8 = 50. In a real text it is a few more or fewer."
+        },
+        {
+          "ask": "For which message does counting help least?",
+          "options": ["A page from a novel", "A note with 8 letters", "Ten letters to a friend, all with the same key"],
+          "right": 1,
+          "why": ["It has a thousand letters or more, so the counts are clear.", "With so few letters, chance decides which one is the most common.", "They can all be counted together."]
+        },
+        {
+          "ask": "A text was encrypted with three shifts in turn. Which letters have the same shift as the 1st?",
+          "options": ["The 4th, 7th and 10th", "The 2nd, 3rd and 4th", "The 3rd, 6th and 9th"],
+          "right": 0,
+          "why": ["After three letters the first shift comes again.", "The 2nd and the 3rd have the other two shifts.", "These have the third shift."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A mixed alphabet replaces each letter by a fixed other one. What stays as it was?",
+          "options": ["How often the most common letter comes", "Which letter is the most common", "The order of the alphabet"],
+          "right": 0,
+          "why": ["It has another name now, but comes as often.", "Another letter stands in its place.", "The order is mixed."]
+        },
+        {
+          "ask": "In a shifted English text the most common letter is H. By how many places was it probably shifted?",
+          "number": 3,
+          "hint": "From E to H.",
+          "why": "E, F, G, H: three places."
+        },
+        {
+          "ask": "300 letters were encrypted with 5 shifts in turn. How many letters have the first shift?",
+          "number": 60,
+          "hint": "Every fifth letter.",
+          "why": "300 ÷ 5 = 60."
+        }
+      ],
+      "keep": "A code that treats equal letters alike keeps the pattern of the language, and counting finds it.",
+      "sources": ["Simon Singh, The Code Book, chapters 1 and 2", "David Kahn, The Codebreakers"]
+    },
+    {
+      "id": "picture-and-key",
+      "title": "A key as long as the message",
+      "about": "Lay a sheet of random cells over a picture",
+      "minutes": 5,
+      "guess": {
+        "ask": "Is there a cipher that nobody can ever break, not even with all the computers in the world?",
+        "options": ["No, each one can be broken with enough time", "Yes, but it needs a very long key that is used once", "Yes, the ones in phones"],
+        "right": 1,
+        "then": "It exists, and it can be proved. But the key has to be random, as long as the message, and never used again."
+      },
+      "move": {
+        "visual": "programming-picture-key",
+        "say": "Pull the [b:upper sheet] exactly onto the [a:lower one]. Where two cells lie on each other: equal ones become empty, different ones [e:full].",
+        "tasks": [
+          { "check": "lock", "ask": "Lay the [b:key] onto the [a:picture].", "done": "The house is gone. Each key cell that was full has turned the cell under it round, and nobody can see which ones." },
+          { "check": "unlock", "ask": "**Unlock**: lay the same key onto the locked picture.", "done": "It turns the same cells round once more, and so all are as before. One key does both." },
+          { "check": "reuse", "ask": "**One key twice**: somebody has caught two pictures locked with the same key. Lay them on each other.", "done": "The key falls out, without anyone knowing it, and a house and a face are left. So a key like this may be used only once." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The rule for two cells is **XOR**: equal gives 0, different gives 1. A key bit of 1 turns a bit round, and 0 leaves it. Used twice, it changes nothing.",
+          "Everything in a computer is bits, so this works for texts, photos and calls. A random key, as long as the message and used once, is a **one-time pad**. It can't be broken: for **every** picture of this size there is a key that would give it, so trying keys tells you nothing.",
+          "But the key has to be brought to the other person first, and it is as long as all you want to say. So devices make a long row of bits from a short key."
+        ],
+        "formula": ["\\a{m} \\text{ XOR } \\b{k} = \\e{c}", "\\e{c} \\text{ XOR } \\b{k} = \\a{m}"],
+        "terms": [
+          ["XOR", "\"Exclusive or\": 1 if exactly one of the two bits is 1"],
+          ["One-time pad", "A random key as long as the message, used once"]
+        ],
+        "more": ["The key in the drawing comes from a small formula, so it isn't really random. Real programs have keys of 128 or 256 bits and methods that experts have tried to break for years. Never use one you made up yourself."]
+      },
+      "questions": [
+        {
+          "ask": "What is 1011 XOR 0110?",
+          "options": ["1101", "1111", "0010"],
+          "right": 0,
+          "why": ["Bit by bit: different, different, equal, different.", "That is OR, which is 1 also when both are 1.", "That is AND, which is 1 only when both are 1. XOR asks whether they are different."]
+        },
+        {
+          "ask": "The message bit is 1, and the locked bit is 0. What is the key bit?",
+          "options": ["0", "1"],
+          "right": 1,
+          "fixed": true,
+          "why": ["A 0 would have left the 1 as it was.", "The bit was turned round, and that is what a 1 in the key does."]
+        },
+        {
+          "ask": "A one-time pad is wanted for a picture of 20 by 30 cells, one bit each. How many bits does the key need?",
+          "number": 600,
+          "hint": "As many as the picture has.",
+          "why": "20 · 30 = 600 bits, and new ones for the next picture."
+        },
+        {
+          "ask": "You catch a message locked with a one-time pad and try all keys there are. What do you get?",
+          "options": ["The message, after a very long time", "Every message of this length, right or not", "Only nonsense that nobody can read"],
+          "right": 1,
+          "why": ["It is among them, but you can't tell which one it is.", "\"MEET AT SIX\" comes up, and \"MEET AT TEN\" as well.", "Among them is also every text that makes sense."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A bit is XORed with 1, and the result with 1 again. What comes out?",
+          "options": ["The same bit as at first", "Always 1", "Always 0"],
+          "right": 0,
+          "why": ["Turned round twice is as before.", "Start with 0: it becomes 1, and then 0.", "Start with 1: it becomes 0, and then 1."]
+        },
+        {
+          "ask": "How many ones does 1100 XOR 1010 have?",
+          "number": 2,
+          "hint": "Count the places where the two are different.",
+          "why": "It is 0110: the two in the middle are different."
+        },
+        {
+          "ask": "Why isn't every message sent with a one-time pad?",
+          "options": ["XOR takes too long on a phone", "It can be broken by counting", "The long key must be handed over safely first"],
+          "right": 2,
+          "why": ["It is one of the quickest things a processor does.", "A random key used once leaves no pattern to count.", "If you had a safe way for that, you could mostly send the message itself."]
+        }
+      ],
+      "keep": "XOR with a random key hides a message completely, but only if the key is as long and is used once.",
+      "sources": ["Claude Shannon, Communication Theory of Secrecy Systems, 1949", "Bruce Schneier, Applied Cryptography, chapter 1"]
+    },
+    {
+      "id": "secret-in-public",
+      "title": "A secret agreed in public",
+      "about": "Mix paint so that two people get one color",
+      "minutes": 5,
+      "guess": {
+        "ask": "Ada and Ben have never met. Everything they send each other can be seen by all. Can they still agree on a secret?",
+        "options": ["No, who hears everything knows everything", "Yes, if each keeps one thing back", "Only if they have a secret language"],
+        "right": 1,
+        "then": "Each sends only a mixture that has something secret in it. That is enough for the two, and too little for the others."
+      },
+      "move": {
+        "visual": "programming-paint-secret",
+        "say": "Pull at the two color strips to choose the secret paints. Each mixes theirs with the shared yellow, and only the mixtures are sent across.",
+        "tasks": [
+          { "check": "same", "ask": "Give both, Ada and Ben, another secret color. Compare the two lower pots at the sides.", "done": "Always the same: yellow, Ada's paint and Ben's paint, only added in another order. The middle pot is made from what all can see. It has yellow twice." },
+          { "check": "spy", "ask": "**You listen**, and want Ada's secret. Try colors until your mixture looks like hers.", "done": "Mixing is quick, and taking apart is not. So you had to try. With paint that works, as there are few colors." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Ada adds her secret to **Ben's** mixture, and Ben adds his to **Ada's**. In both pots are the same three parts. This is a **key agreement**: the common color can now be the key for a cipher.",
+          "It rests on a step that is quick one way and very slow the other way, a **one-way function**. Paint is a picture for it: you can pour together, but not apart.",
+          "Computers do it with numbers. For those there are so many secrets that trying them all is hopeless. The next lesson shows how."
+        ],
+        "formula": ["\\text{Ada: } (\\b{\\text{yellow}} + \\d{\\text{Ben}}) + \\a{\\text{Ada}}", "\\text{Ben: } (\\b{\\text{yellow}} + \\a{\\text{Ada}}) + \\d{\\text{Ben}}"],
+        "terms": [
+          ["Key agreement", "Two sides make a common secret from what they send openly"],
+          ["One-way function", "Quick to work out, but very slow to undo"]
+        ],
+        "more": ["The drawing mixes colors on a screen, and real paint mixes a little differently. It also leaves out a danger: somebody in the middle could swap the mixtures for their own. So a browser also checks who sent them, with a certificate."]
+      },
+      "questions": [
+        {
+          "ask": "What must Ada never send?",
+          "options": ["Her mixture with the shared paint", "Her secret paint", "The name of the shared paint"],
+          "right": 1,
+          "why": ["She has to send it. Ben needs it.", "With it, anyone could add it to Ben's mixture and have the key.", "All know it anyway."]
+        },
+        {
+          "ask": "Eve pours equal amounts of both public mixtures together. Each is half shared paint. How much of her pot is shared paint, in percent?",
+          "number": 50,
+          "unit": "%",
+          "hint": "Both halves of her pot are half shared paint.",
+          "why": "Half and half stays half. In Ada's and Ben's pots it is only a third, so Eve has another color."
+        },
+        {
+          "ask": "Which of these is quick to do and slow to undo?",
+          "options": ["Breaking a plate into pieces", "Turning a light on", "Adding 7 to a number"],
+          "right": 0,
+          "why": ["It takes a moment to break, and hours to put together.", "Turning it off is as quick.", "Taking 7 away is as quick."]
+        },
+        {
+          "ask": "Ada uses a new secret paint for each day. Eve finds out the secret of Monday. What can she read?",
+          "options": ["All of Ada's messages", "Only those of Monday", "None"],
+          "right": 1,
+          "why": ["The other days have other secrets, which Monday's doesn't give away.", "With Ada's secret and Ben's mixture of that day she can make that day's key.", "She can make the key of Monday as Ada did."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Ben gets Ada's mixture. What does he have to add to get the common color?",
+          "options": ["The shared paint", "His own secret paint", "Ada's secret paint"],
+          "right": 1,
+          "why": ["That is in the mixture already.", "Then the pot has the shared paint, Ada's and his.", "He doesn't know it, and it is in the mixture already."]
+        },
+        {
+          "ask": "There are 5000 paints that Ada may have chosen. Eve tries one each minute. How many minutes does she need at most?",
+          "number": 5000,
+          "unit": "minutes",
+          "hint": "In the worst case the last one is right.",
+          "why": "One minute for each of the 5000 paints. That is about three and a half days, so 5000 secrets are far too few."
+        }
+      ],
+      "keep": "Two people can agree on a secret in public, if there is a step that is quick to do and hard to undo.",
+      "sources": ["Whitfield Diffie, Martin Hellman, New Directions in Cryptography, 1976", "Simon Singh, The Code Book, chapter 6"]
+    },
+    {
+      "id": "secret-with-numbers",
+      "title": "The same secret with numbers",
+      "about": "Hop around a ring that is hard to walk back",
+      "minutes": 6,
+      "guess": {
+        "ask": "3 · 3 · 3 · 3 = 81, and 81 ÷ 17 leaves the remainder 13. If you are told only the 13, how do you find out how many threes it was?",
+        "options": ["Divide 13 by 3", "Take a root", "Try 1, 2, 3, 4 … until it fits"],
+        "right": 2,
+        "then": "The remainder throws away how large the number was. For large numbers, today's computers have no quick way back."
+      },
+      "move": {
+        "visual": "programming-hop-ring",
+        "say": "Each hop multiplies by 3. When it gets larger than 17, only the remainder is kept. Turn the [e:crank] to choose the number of [b:hops].",
+        "tasks": [
+          { "check": "yours", "ask": "Your secret is **4**. Make 4 hops. Where you land is what you send to Ben.", "done": "13. The crank turns evenly, but the point jumps all over the ring. That is why 13 gives nothing away at first sight." },
+          { "check": "his", "ask": "Ben sends you **11**. Find out how many hops he made.", "done": "7 hops, and you found it only by turning. Here there are 16 cases. In real use there are more than a computer can ever go through." },
+          { "check": "secret", "ask": "Now as it is meant to be: hop with **Ben's 11**, as often as your secret says.", "done": "You land on 4. Ben takes your 13 and hops 7 times: also 4. That is your common key, and it was never sent." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Hopping is a **power**: 4 hops with 3 are $3^4$, and of that the remainder after dividing by 17. All may know the 3 and the 17. Your number of hops [a:a] and Ben's [d:b] stay secret.",
+          "It fits because both do the same hops in the end: 7 times 4 are as many as 4 times 7. This is the **Diffie-Hellman** key agreement, published in 1976.",
+          "Going back from the remainder to the number of hops is the **discrete logarithm**. In use, numbers in place of 17 have 600 digits or more. Forward stays quick, but the way back would take today's computers far too long."
+        ],
+        "formula": ["(3^{\\a{a}})^{\\d{b}} = 3^{\\a{a}\\d{b}} = (3^{\\d{b}})^{\\a{a}}", "11^{\\a{4}} \\text{ mod } 17 = 4", "13^{\\d{7}} \\text{ mod } 17 = 4"],
+        "terms": [
+          ["mod 17", "The remainder after dividing by 17"],
+          ["Discrete logarithm", "The number of hops that leads to a given remainder"]
+        ],
+        "more": ["This shows the idea. A real program must also check who sent the numbers, so nobody should build their own. For large quantum computers a quick way back is known, so new methods are being brought in."]
+      },
+      "questions": [
+        {
+          "ask": "4 hops with 3 lead to 13. Where does the 5th hop lead, with remainders after dividing by 17?",
+          "number": 5,
+          "hint": "Multiply 13 by 3, then take 17 away as often as you can.",
+          "why": "13 · 3 = 39, and 39 − 34 = 5."
+        },
+        {
+          "ask": "Another ring: hops with 2, and remainders after dividing by 11. Your secret is 3. Which number do you send?",
+          "number": 8,
+          "hint": "$2^3$",
+          "why": "2 · 2 · 2 = 8. It is less than 11, so it stays 8."
+        },
+        {
+          "ask": "In the ring with 11, your secret is 3, and your friend sends you 5. What is your common key?",
+          "number": 4,
+          "hint": "Work out $5^3$, then the remainder after dividing by 11.",
+          "why": "5 · 5 · 5 = 125, and 125 − 121 = 4."
+        },
+        {
+          "ask": "Eve knows the 3, the 17, your 13 and Ben's 11. Why does she not have the key?",
+          "options": ["She needs one of the two secret numbers of hops", "She doesn't know the rule", "She would have to know the 17"],
+          "right": 0,
+          "why": ["With small numbers she finds one by trying. With large ones that would take longer than anyone can wait.", "The rule is known to all. Only the number of hops is secret.", "She knows it. It is public."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the remainder of $3^3$ after dividing by 17?",
+          "number": 10,
+          "hint": "3 · 3 · 3 = 27.",
+          "why": "27 − 17 = 10."
+        },
+        {
+          "ask": "Hops with 3, and remainders after dividing by 7. After how many hops do you first land on 2?",
+          "number": 2,
+          "hint": "Work out one hop after another.",
+          "why": "First 3. Then 3 · 3 = 9, and 9 − 7 = 2."
+        },
+        {
+          "ask": "Why are the numbers in real use so large?",
+          "options": ["So that hopping forward takes long too", "So that trying all numbers of hops is hopeless", "So that the key looks better"],
+          "right": 1,
+          "why": ["Forward it should be quick, and it is: there are shortcuts for powers.", "With 16 cases you find it in a minute.", "How it looks doesn't matter."]
+        }
+      ],
+      "keep": "Powers with remainders are quick forward and, for large numbers, hopeless backward. That lets two people share a key.",
+      "sources": ["Whitfield Diffie, Martin Hellman, New Directions in Cryptography, 1976", "RFC 7919: Finite Field Diffie-Hellman Parameters for TLS"]
+    },
+    {
+      "id": "file-fingerprint",
+      "title": "The fingerprint of a file",
+      "about": "Change one letter, and see what is left the same",
+      "minutes": 5,
+      "guess": {
+        "ask": "You download a file of a million letters. One letter was changed on the way. How can you notice it quickly?",
+        "options": ["Compare all letters with the original", "Compare a short fingerprint of both files", "Compare how long the files are"],
+        "right": 1,
+        "then": "A fingerprint is a number that is worked out from the whole file. The site shows the right one, and your device works out yours."
+      },
+      "move": {
+        "visual": "programming-finger-print",
+        "say": "Pull the wheels up or down to change the word. First the fingerprint is the sum of the letters, with A = 1, B = 2 and so on.",
+        "tasks": [
+          { "check": "forge", "ask": "Make another word with the same sum as LEMON.", "done": "One letter up and another one down, and the sum notices nothing. As a fingerprint it is worth little." },
+          { "check": "one", "ask": "Go back to the original and change to **Hash**. Move one wheel by one letter.", "done": "About half of the 64 cells are different, for the smallest change there is. Nothing shows how near the two words are." },
+          { "check": "empty", "ask": "Find another word whose first three cells, in the green frame, are all [d:empty].", "done": "Only trying helps, about 8 times on average, since each cell is empty half of the time. For all 64 cells it would be hopeless." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **hash function** makes a fingerprint of fixed length from a text of any length. The same text always gives the same one, and a tiny change gives a completely different one.",
+          "For a good one nobody can find a second text with the same fingerprint, or go back from the fingerprint to the text. In use is SHA-256, with **256** bits.",
+          "With it a file can be checked after a download. Sites should store passwords only as such fingerprints, made slowly and with a random addition. And a signature signs the fingerprint, not the whole text."
+        ],
+        "formula": "\\text{fingerprints with } n \\text{ bits} = 2^n",
+        "terms": [
+          ["Hash", "The fingerprint: a number of fixed length, worked out from all of a text"],
+          ["Collision", "Two texts with the same fingerprint"]
+        ],
+        "more": ["There are more texts than fingerprints, so collisions must exist. With 256 bits none can be found in practice. The function in the drawing is a small toy with 64 bits and not safe. A hash table uses hashes too, but there it is enough that they are quick and evenly spread."]
+      },
+      "questions": [
+        {
+          "ask": "How many different fingerprints are there with 8 bits?",
+          "number": 256,
+          "hint": "Each bit doubles the number.",
+          "why": "$2^8 = 256$. Among 257 files at least two would have the same one."
+        },
+        {
+          "ask": "As a fingerprint someone takes the sum of all digits. Which number has the same one as 4711?",
+          "options": ["7411", "4712", "5711"],
+          "right": 0,
+          "why": ["The order doesn't matter for a sum: 13 both times.", "Its sum is 14, one more.", "Its sum is 14, one more."]
+        },
+        {
+          "ask": "A site stores only the hashes of passwords. How can it check yours when you log in?",
+          "options": ["It works the password out from the hash", "It makes the hash of what you typed and compares", "It asks you for the hash"],
+          "right": 1,
+          "why": ["Nobody can go back that way, also not the site.", "The same password gives the same hash. The password itself needn't be stored.", "Then a stolen hash would be as good as the password."]
+        },
+        {
+          "ask": "A file and its fingerprint are on the same page. A thief can change the whole page. Does the fingerprint still help you?",
+          "options": ["Yes, it always shows a change", "No, the thief can put up a new fingerprint too"],
+          "right": 1,
+          "why": ["It shows that file and fingerprint fit together. The thief can make them fit.", "It helps only if it comes from a place that the thief can't change, or is signed."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A hash has 4 bits. How many files do you need so that two of them surely have the same hash?",
+          "number": 17,
+          "hint": "How many hashes with 4 bits are there? Then one more.",
+          "why": "$2^4 = 16$ hashes. With 17 files at least two share one."
+        },
+        {
+          "ask": "One letter in a book is changed. What happens to its SHA-256 hash?",
+          "options": ["It changes a little", "It changes completely", "It stays the same"],
+          "right": 1,
+          "why": ["About half of all bits are different, not only one or two.", "And nothing in it shows that the change was small.", "Then it would be useless for checking the book."]
+        },
+        {
+          "ask": "How long is the SHA-256 hash of a film, compared with that of one word?",
+          "options": ["Much longer", "Equally long"],
+          "right": 1,
+          "why": ["The length doesn't depend on the text.", "It is 256 bits for every text."]
+        }
+      ],
+      "keep": "A hash is a short fingerprint of a whole file: the smallest change makes it a different one.",
+      "sources": ["NIST FIPS 180-4: Secure Hash Standard", "NIST SP 800-63B: Digital Identity Guidelines, on storing passwords"]
+    }
+  ]
+}
