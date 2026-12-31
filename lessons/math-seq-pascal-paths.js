@@ -69,5 +69,7 @@ visual('math-seq-pascal-paths', (stage) => {
       ten: () => row() === 5 && rights() === 3,
     },
     solve: { middle: set('abab'), other: () => { path = before?.[0] === 'a' ? 'baba' : 'abab'; stage.update(); }, ten: set('babab') },
+    // Up to the top, a first step with the other letter, and down again.
+    film: { other: async (film) => { const first = before?.[0] === 'a' ? 1 : 0; await film.set(0, 0, 0); await film.set(0, 1, first); await film.set(0, 4, 2); } },
   };
 });
