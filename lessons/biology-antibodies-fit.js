@@ -57,13 +57,13 @@ visual('biology-antibodies-fit', (stage) => {
 
   // The second one: what is in the body, and the days below.
   second.add('rect', { x: 6, y: 4, width: 348, height: 134, rx: 14, class: 'f', style: 'stroke-opacity:.6' });
-  const scene = second.group(), LEFT = [[14, 172], [192, 350]], BASE = 290, HIGH = 104;
+  const scene = second.group(), LEFT = [[14, 172], [188, 346]], BASE = 290, HIGH = 104;
   LEFT.forEach(([a, b]) => {
     second.add('path', { d: `M${a} ${BASE - HIGH - 8}V${BASE}H${b}`, class: 'axis' });
     second.add('path', { d: `M${a} ${BASE - HIGH * 0.42}H${b}`, class: 'c dashed', style: 'stroke-opacity:.7' });
   });
   const heads = LEFT.map(([a]) => second.add('text', { x: a, y: 164, style: 'fill:var(--text)' }));
-  second.add('text', { x: 350, y: BASE - HIGH * 0.42 - 5, class: 'c end' }, 'ill above this');
+  second.add('text', { x: 346, y: BASE - HIGH * 0.42 - 5, class: 'c end' }, 'ill above this');
   const curves = LEFT.map(() => ({ c: second.add('path', { class: 'c', style: 'stroke-width:3' }), a: second.add('path', { class: 'a', style: 'stroke-width:3' }) }));
   const mark = second.add('path', { style: 'stroke:var(--text);stroke-width:1.5' }), dot = second.add('circle', { cy: BASE, r: 8, class: 'e grip' }), ring = second.add('circle', { cy: BASE, r: 14, class: 'e halo' });
   LEFT.forEach(([a, b]) => { for (const d of [5, 10, 15]) second.add('text', { x: a + d / DAYS * (b - a), y: 320, class: 'middle' }, d === 10 ? 'day 10' : d); });
@@ -115,7 +115,7 @@ visual('biology-antibodies-fit', (stage) => {
     const [m, d] = now(), g = germs(m, d), few = (v) => (v < 0.02 ? 'none' : v < 0.2 ? 'few' : v < 0.5 ? 'many' : 'very many');
     return `Day **${say(d, 0)}** | [c:germs]: **${few(g)}** | [a:antibodies]: **${few(own(m, d))}**`;
   });
-  const take = (x, y) => { germ = [limit(x, 20, 340), limit(y, 20, 306)]; };
+  const take = (x, y) => { germ = [limit(x, 40, 320), limit(y, 40, 286)]; };
   const put = (v) => { day = limit(v, 0, DAYS * 2 + 1); };
   handles = [
     stage.handle({
@@ -124,7 +124,7 @@ visual('biology-antibodies-fit', (stage) => {
     }),
     stage.handle({
       at: () => { const [m, d] = now(); return [xOf(m, d), BASE]; }, way: 'sideways',
-      to: (x) => put(x < 182 ? limit((x - 14) / 158 * DAYS, 0, DAYS) : DAYS + 1 + limit((x - 192) / 158 * DAYS, 0, DAYS)),
+      to: (x) => put(x < 182 ? limit((x - 14) / 158 * DAYS, 0, DAYS) : DAYS + 1 + limit((x - 188) / 158 * DAYS, 0, DAYS)),
       axes: [{ label: 'The day', min: 0, max: DAYS * 2 + 1, step: 1, get: () => day, set: put, say: () => { const [m, d] = now(); return `${m ? 'second' : 'first'} time, day ${say(d, 0)}`; } }],
     }),
   ];

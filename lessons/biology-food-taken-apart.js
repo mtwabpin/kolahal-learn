@@ -6,8 +6,8 @@ visual('biology-food-taken-apart', (stage) => {
     { name: 'Mouth', d: 'M40 24H76Q88 24 88 38', wide: 15, hours: [0, 0.02], words: ['Teeth crush the bite. Spit', 'starts to cut starch.'] },
     { name: 'Gullet', d: 'M88 38V104', wide: 10, hours: [0.02, 0.03], words: ['Muscles push the bite', 'down. Little is cut here.'] },
     { name: 'Stomach', d: 'M88 104C90 116 122 112 122 136C122 158 96 160 84 160', wide: 34, hours: [0.03, 3], words: ['Acid and an enzyme cut', 'protein into shorter chains.'] },
-    { name: 'Small intestine', d: 'M84 160Q74 162 74 176V194Q74 204 84 204H122a9 9 0 0 1 0 18H60a9 9 0 0 0 0 18H122a9 9 0 0 1 0 18H40', wide: 11, hours: [3, 8], words: ['All is cut into small pieces.', 'They go into the blood.'] },
-    { name: 'Large intestine', d: 'M40 258Q22 258 22 242V196Q22 180 38 180H140Q156 180 156 196V270Q156 288 138 288H104Q90 288 90 302V314', wide: 18, hours: [8, 36], words: ['Takes water back. Fiber', 'and other remains leave.'] },
+    { name: 'Small intestine', d: 'M84 160Q74 162 74 176V194Q74 204 84 204H122a9 9 0 0 1 0 18H60a9 9 0 0 0 0 18H122a9 9 0 0 1 0 18H40', wide: 11, hours: [3, 8], words: ['Chains and fat are cut small.', 'They go into the blood.'] },
+    { name: 'Large intestine', d: 'M40 258Q22 258 22 242V196Q22 180 38 180H140Q156 180 156 196V270Q156 288 138 288H104Q90 288 90 302V307', wide: 18, hours: [8, 36], words: ['Takes water back. Fiber', 'and other remains leave.'] },
   ];
   let at = 0, smooth = 0;
 
@@ -127,7 +127,7 @@ visual('biology-food-taken-apart', (stage) => {
   return {
     checks: {
       protein: () => !stage.held && part(at)[0] === PARTS[2] && state(at).protein > 0.3,
-      taken: () => !smooth && part(at)[0] === PARTS[3] && state(at).taken > 0.98,
+      taken: () => !smooth && at >= PARTS[3].from && state(at).taken === 1,
       smooth: () => smooth === 1 && past(4),
     },
     solve: { protein: go(0, 2, 0.65), taken: go(0, 3, 0.96), smooth: go(1, 4, 0.12) },
