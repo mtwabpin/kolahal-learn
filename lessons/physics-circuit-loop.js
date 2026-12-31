@@ -27,10 +27,11 @@ visual('physics-circuit-loop', (stage) => {
   svg.add('text', { x: LEFT, y: MIDDLE - 16, class: 'middle strong', style: 'stroke:none' }, '+');
   svg.add('text', { x: LEFT, y: MIDDLE + 28, class: 'middle strong', style: 'stroke:none' }, '−');
   const flow = svg.group();
-  flow.add('path', { d: 'M100 112H242M233 106L242 112L233 118', class: 'c bold' });
-  flow.add('text', { x: 171, y: 133, class: 'c strong middle' }, 'current');
-  flow.add('path', { d: 'M242 168H100M109 162L100 168L109 174', class: 'a bold' });
-  flow.add('text', { x: 171, y: 189, class: 'a strong middle' }, 'electrons');
+  // Both arrows go around as the loop does, so that each is right beside the upper wire and beside the lower one.
+  flow.add('path', { d: 'M86 206V110Q86 98 98 98H234Q246 98 246 110V206M240 197L246 206L252 197', class: 'c bold' });
+  flow.add('text', { x: 166, y: 119, class: 'c strong middle' }, 'current');
+  flow.add('path', { d: 'M222 206V146Q222 134 210 134H122Q110 134 110 146V206M104 197L110 206L116 197', class: 'a bold' });
+  flow.add('text', { x: 166, y: 155, class: 'a strong middle' }, 'electrons');
   const still = svg.add('text', { x: 171, y: MIDDLE + 5, class: 'strong middle' }, 'no current');
   const grips = switches.map(() => [svg.add('circle', { r: 14, class: 'e halo' }), svg.add('circle', { r: 8, class: 'e grip' })]);
 

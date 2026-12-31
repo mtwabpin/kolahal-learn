@@ -76,7 +76,7 @@ visual('physics-current-compass', (stage) => {
   stage.choice({ label: 'Wire or coil', options: ['One wire', 'A coil'], get: () => coil, set: (i) => { coil = i; } });
   const set = (which, a) => () => { coil = which; amps = a; stage.update(); };
   return {
-    checks: { rings: () => !coil && amps >= 16, back: () => !coil && amps <= -16, pole: () => coil === 1 && amps >= 5 },
+    checks: { rings: () => !coil && amps >= 16, back: () => !coil && amps <= -16, pole: () => coil === 1 && amps >= 3 },
     solve: { rings: set(0, 20), back: set(0, -20), pole: set(1, 10) },
   };
 });
