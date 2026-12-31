@@ -1,0 +1,502 @@
+{
+  "id": "integrals",
+  "title": "Integrals",
+  "about": "Areas under curves, and why they are slopes backward",
+  "level": "Grades 11 and 12",
+  "lessons": [
+    {
+      "id": "integral-strips",
+      "title": "Area under a curve",
+      "about": "Hold it between strips that are too low and too high",
+      "minutes": 5,
+      "guess": {
+        "ask": "Rectangles never fit exactly under a curve. Can they still tell the exact area under it?",
+        "options": ["No, something is always left over", "Yes, by looking at where the sums go as they get thinner", "Yes, once there are a thousand of them"],
+        "right": 1,
+        "then": "Any number of strips leaves an error. But the error can be made as small as you like, and only one area fits then."
+      },
+      "move": {
+        "visual": "math-integral-strips",
+        "say": "Under $y = x^2$ stand [a:strips that are too low]. With the [b:pieces on top] they are too high. Pull the point to change their width.",
+        "tasks": [
+          { "check": "six", "ask": "Three strips leave a gap of 9 between the two sums. Make six strips.", "done": "Half as wide, and the gap is half as large: 4.5. The pieces fill one column as wide as one strip." },
+          { "check": "narrow", "ask": "Make the gap smaller than 1.5.", "done": "The column gets thinner and thinner. The true area is always between the lower and the upper sum." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The strips below the curve add up to the [a:lower sum]. Those that reach over it add up to the [b:upper sum]. The area is between the two.",
+          "Here the gap is 27 divided by the number of strips, so it goes to 0. Both sums go to the same number, 9. That number is the **integral** of $x^2$ from 0 to 3.",
+          "The sign $\\int$ is a long S, for sum. $f(x)$ is the height of a strip and $dx$ stands for its width."
+        ],
+        "formula": ["\\int_0^3 x^2 \\, dx = 9", "\\int_a^b f(x) \\, dx = \\lim_{n \\to \\infty} \\sum_{i=1}^{n} f(x_i) \\, \\Delta x"],
+        "terms": [
+          ["$\\Delta x$", "The width of one strip: $b - a$ divided by the number of strips $n$"],
+          ["Limits", "The two ends, $a$ and $b$, between which the area is measured"]
+        ],
+        "more": ["The gap makes one column because this curve only rises. For a curve that goes up and down the pieces overlap, but for every continuous curve the gap still goes to 0."]
+      },
+      "questions": [
+        {
+          "ask": "Take $y = x^2$ from 0 to 2, with 2 strips of width 1. What is the upper sum?",
+          "number": 5,
+          "hint": "The curve rises, so each strip is as high as the curve at its right side.",
+          "why": "The heights are $1^2 = 1$ and $2^2 = 4$, and each strip is 1 wide: 1 + 4 = 5."
+        },
+        {
+          "ask": "A curve falls from left to right. Where do you measure the height of each strip for the upper sum?",
+          "options": ["At its left side", "At its right side", "In its middle"],
+          "right": 0,
+          "why": ["The curve is highest there, so the strip covers everything under it.", "There a falling curve is lowest. That gives the lower sum.", "Then part of the curve would be over the strip."]
+        },
+        {
+          "ask": "The lower sum is 5.2 and the upper sum is 5.8. Which of these can be the area?",
+          "options": ["5.9", "5.1", "5.3"],
+          "right": 2,
+          "hint": "The area is never below the lower sum, and never above the upper one.",
+          "why": "Of the three only 5.3 is between 5.2 and 5.8."
+        },
+        {
+          "ask": "A curve rises from a height of 2 to a height of 6. The strips are 0.1 wide. How large is the gap between the upper and the lower sum?",
+          "number": 0.4,
+          "hint": "Put all the pieces of the gap into one column.",
+          "why": "The column is 6 − 2 = 4 high and 0.1 wide: 4 · 0.1 = 0.4."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Take $y = x$ from 0 to 4, with 4 strips of width 1. What is the lower sum?",
+          "number": 6,
+          "hint": "The line rises, so the lower strips are as high as the line at their left side.",
+          "why": "0 + 1 + 2 + 3 = 6. The true area is 8, half of 4 · 4."
+        },
+        {
+          "ask": "A curve only rises. You use ten times as many strips on the same stretch. What happens to the gap between the upper and the lower sum?",
+          "options": ["It becomes a tenth", "It becomes a hundredth", "It stays the same"],
+          "right": 0,
+          "hint": "The gap is a column as wide as one strip.",
+          "why": "The column keeps its height and is a tenth as wide."
+        },
+        {
+          "ask": "Take $y = x^2$ from 0 to 2, with 2 strips of width 1. What is the lower sum?",
+          "number": 1,
+          "hint": "Measure each height at the left side of the strip.",
+          "why": "The heights are 0 and 1, so the sum is 0 + 1 = 1."
+        }
+      ],
+      "keep": "An integral is the one number that thinner and thinner strips close in on.",
+      "sources": ["OpenStax, Calculus Volume 1, section 5.1: Approximating Areas", "OpenStax, Calculus Volume 1, section 5.2: The Definite Integral"]
+    },
+    {
+      "id": "distance-from-speed",
+      "title": "From speed to distance",
+      "about": "The area under a drive is how far it went",
+      "minutes": 4,
+      "guess": {
+        "ask": "A car starts from rest and speeds up evenly. After 10 s it goes 20 m/s. How far has it gone?",
+        "options": ["200 m", "100 m", "20 m"],
+        "right": 1,
+        "then": "Its speed was 10 m/s on average, for 10 s. That is the area of the triangle under its speed: half of 10 · 20."
+      },
+      "move": {
+        "visual": "math-distance-from-speed",
+        "say": "Pull the [a:points] up and down to plan a drive of 10 s. The car stops where your drive takes it.",
+        "tasks": [
+          { "check": "sixty", "ask": "Get the car exactly 60 m from the start.", "done": "Each box of the grid is 2 s wide and 5 m/s high, which is 10 m. Your area is as large as 6 boxes." },
+          { "check": "stop", "ask": "Go 60 m again, but be at rest for a moment at 4 s.", "done": "Another drive, but the same area, so the same way. Only the area counts." },
+          { "check": "home", "ask": "Drive off, and be back at the start after 10 s.", "done": "Below the axis the car goes backward. The [c:area below] takes away as much as the [d:area above] gave." }
+        ]
+      },
+      "name": {
+        "text": [
+          "In a short time $\\Delta t$ the car goes $v \\cdot \\Delta t$. That is a thin strip under the curve: its height is the velocity and its width is the time. All strips together are the area, and the way.",
+          "**Velocity** is speed with a direction. Backward it is negative, and the area below the axis counts as negative. So the integral says how far the car is from where it started, which is called the **displacement**."
+        ],
+        "formula": "\\d{s} = \\int_0^{10} \\a{v}(t) \\, dt",
+        "terms": [
+          ["Displacement", "How far the end is from the start, with a sign for the direction"],
+          ["Distance traveled", "All the way that was driven, back and forth. Here the areas above and below are both added"]
+        ],
+        "more": ["The velocity here goes in straight lines from point to point, with sudden bends. A real car's would be smoother. The car isn't drawn to the scale of the road."]
+      },
+      "questions": [
+        {
+          "ask": "A bicycle speeds up evenly from 4 m/s to 10 m/s in 6 s. How far does it go in that time?",
+          "number": 42,
+          "unit": "m",
+          "hint": "The area under the line is as large as a rectangle with the average height.",
+          "why": "The average of 4 and 10 is 7 m/s, and 7 · 6 = 42 m."
+        },
+        {
+          "ask": "A robot goes forward at 3 m/s for 4 s, then backward at 2 m/s for 5 s. How far is it from its start?",
+          "number": 2,
+          "unit": "m",
+          "hint": "The second area is below the axis.",
+          "why": "3 · 4 = 12 m forward and 2 · 5 = 10 m back: 12 − 10 = 2 m."
+        },
+        {
+          "ask": "A tap's flow is measured in liters per minute and drawn over the time in minutes. What does the area under the curve say?",
+          "options": ["How many liters came out", "How fast the flow changes", "The average flow"],
+          "right": 0,
+          "why": ["Liters per minute times minutes gives liters.", "That is the slope of the curve, not its area.", "For the average you would divide the area by the time."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A train brakes evenly from 30 m/s to rest in 20 s. How far does it go while braking?",
+          "number": 300,
+          "unit": "m",
+          "hint": "The area is a triangle.",
+          "why": "Half of 30 · 20 is 300 m."
+        },
+        {
+          "ask": "A robot goes forward at 3 m/s for 4 s, then backward at 2 m/s for 5 s. How long is the whole way that it drove?",
+          "number": 22,
+          "unit": "m",
+          "hint": "For the way it drove, both areas are added.",
+          "why": "12 m forward and 10 m back make 22 m of driving, though it ends 2 m from its start."
+        },
+        {
+          "ask": "The integral of a car's velocity over one hour is 0. What is certain?",
+          "options": ["It didn't move", "It ended where it started", "Its speed was the same all the time"],
+          "right": 1,
+          "hint": "Areas above and below the axis can cancel out.",
+          "why": "Its displacement is 0. It may have driven far and come back."
+        }
+      ],
+      "keep": "The area under velocity over time is how far you got.",
+      "sources": ["OpenStax, Calculus Volume 1, section 5.4: Integration Formulas and the Net Change Theorem", "OpenStax, University Physics Volume 1, section 3.6: Finding Velocity and Displacement from Acceleration"]
+    },
+    {
+      "id": "area-so-far",
+      "title": "The fundamental theorem",
+      "about": "The slope of the area is the curve again",
+      "minutes": 5,
+      "guess": {
+        "ask": "Water runs into a tub. You slowly close the tap, but it still runs. What does the water in the tub do?",
+        "options": ["It gets less", "It gets more, but more and more slowly", "It stays as it is"],
+        "right": 1,
+        "then": "How fast the amount grows is how strongly the tap runs at that moment. It falls only when more goes out than comes in."
+      },
+      "move": {
+        "visual": "math-area-so-far",
+        "say": "Pull the point to the right. Above, the area under $f$ fills up. Below, [d:A] is how large that area is so far.",
+        "tasks": [
+          { "check": "whole", "ask": "Draw the whole curve $A$: pull the point to the end.", "done": "$A$ rises where $f$ is above its axis and falls where $f$ is below, as [c:area below the axis] counts as negative." },
+          { "check": "top", "ask": "Go back to the place where $A$ has its peak.", "done": "There $f$ is 0. No area is added at that moment, so $A$ is level." },
+          { "check": "steep", "ask": "Find the place where $A$ falls most steeply.", "done": "That is where $f$ is lowest. The [b:thick piece] is the same above and below: the height of $f$ is the slope of $A$." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Go a little further, by $\\Delta x$, and a thin strip is added to the area: about $\\b{f(x)} \\cdot \\Delta x$. So $A$ rises by $\\b{f(x)}$ for each step of 1 at that place. Its slope, or **derivative**, is $f$ itself.",
+          "This is the **fundamental theorem of calculus**. Finding areas and finding slopes undo each other.",
+          "It saves adding up strips. Find a function $F$ whose slope is $f$. The area from $a$ to $b$ is how much $F$ changes on the way."
+        ],
+        "formula": ["\\d{A}(x) = \\int_0^x f(t) \\, dt \\Rightarrow \\d{A}'(x) = \\b{f(x)}", "\\int_a^b f(x) \\, dx = F(b) - F(a)"],
+        "terms": [["$t$", "The place under the curve while the area is added up. The letter $x$ is taken: it says where the area ends"]],
+        "more": ["This needs $f$ to be continuous, which means without jumps. For example, $2x$ is the slope of $x^2$, so the area under $2x$ from 1 to 4 is $4^2 - 1^2$, which is 15."]
+      },
+      "questions": [
+        {
+          "ask": "$A(x)$ is the area under a continuous $f$ from 0 to $x$. You know that $f(5) = 3$ and $A(5) = 11$. What is the slope of $A$ at $x = 5$?",
+          "number": 3,
+          "hint": "The slope of the area is the height of the curve there.",
+          "why": "$A'(5) = f(5) = 3$. That the area is 11 by then doesn't matter for the slope."
+        },
+        {
+          "ask": "What is $\\int_1^3 2x \\, dx$, if the slope of $x^2$ is $2x$?",
+          "number": 8,
+          "hint": "How much does $x^2$ change from 1 to 3?",
+          "why": "$3^2 - 1^2 = 9 - 1 = 8$."
+        },
+        {
+          "ask": "$f$ is below the axis, but it is rising toward it. What does the area so far, $A$, do?",
+          "options": ["It rises", "It falls, less and less steeply", "It falls, more and more steeply"],
+          "right": 1,
+          "why": ["$A$ rises only where $f$ is above the axis. That $f$ rises isn't enough.", "$f$ is negative, so $A$ falls. $f$ gets closer to 0, so the slope does too.", "Then $f$ would have to move away from the axis."]
+        },
+        {
+          "ask": "$A(x) = \\int_0^x t^3 \\, dt$. What is $A'(x)$?",
+          "options": ["$3x^2$", "$\\frac{x^4}{4}$", "$x^3$"],
+          "right": 2,
+          "why": ["That is the slope of $x^3$, one step too far.", "That is $A(x)$ itself. Its slope is asked for.", "The slope of the area is the function under which it is measured."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The area under $f$ from 0 to 4 is 10, and from 0 to 7 it is 16. What is $\\int_4^7 f(x) \\, dx$?",
+          "number": 6,
+          "hint": "Take away the part that comes before 4.",
+          "why": "$A(7) - A(4) = 16 - 10 = 6$."
+        },
+        {
+          "ask": "What is $\\int_0^2 3x^2 \\, dx$, if the slope of $x^3$ is $3x^2$?",
+          "number": 8,
+          "hint": "How much does $x^3$ change from 0 to 2?",
+          "why": "$2^3 - 0^3 = 8$."
+        },
+        {
+          "ask": "$A(x)$ is the area under a continuous $f$ from 0 to $x$. Where can $A$ have a peak?",
+          "options": ["Where $f$ has its own peak", "Where $f$ goes from above the axis to below", "Where $f$ goes from below the axis to above"],
+          "right": 1,
+          "hint": "Up to its peak $A$ rises, and after it $A$ falls.",
+          "why": "Before that place area is added, and after it area is taken away."
+        }
+      ],
+      "keep": "The area under a curve grows as fast as the curve is high.",
+      "sources": ["OpenStax, Calculus Volume 1, section 5.3: The Fundamental Theorem of Calculus"]
+    },
+    {
+      "id": "antiderivative-family",
+      "title": "Antiderivatives and + C",
+      "about": "One slope, a whole family of curves",
+      "minutes": 5,
+      "guess": {
+        "ask": "For every $x$ you are told how steep a curve is there. Do you know the curve then?",
+        "options": ["Yes, there is only one", "Its shape, but not how high it is", "No, it can have any shape"],
+        "right": 1,
+        "then": "Moving a curve straight up or down changes no slope. One point of it settles the height."
+      },
+      "move": {
+        "visual": "math-antiderivative-family",
+        "say": "The short lines show the slope that is asked for at each place. The [a:curve] follows them. Pull it up and down.",
+        "tasks": [
+          { "check": "first", "ask": "The slope is $f(x) = x$. Bring the [a:curve] through the point [b:P].", "done": "The curve fits the short lines at every height. Only one of the family goes through P." },
+          { "check": "second", "ask": "Choose $f(x) = x^2$ and bring the curve through its P.", "done": "The slope $x^2$ belongs to $\\frac{x^3}{3}$. The power went up by one, and it is divided by the new power." },
+          { "check": "third", "ask": "Now the same for $f(x) = x^3$.", "done": "$\\frac{x^4}{4}$, moved down by 3. Again one more in the power, and divided by it." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A function $F$ whose slope is $f$ is an **antiderivative** of $f$. It is what you get by going backward from a slope.",
+          "With $F$, each $F + C$ is one too, for any number $C$. A constant has the slope 0, so it leaves no trace. All of them together are the **indefinite integral**, written without limits.",
+          "For powers the rule is that of the derivative backward: **raise the power by one, then divide by the new power**."
+        ],
+        "formula": ["\\int x^n \\, dx = \\frac{x^{n+1}}{n+1} + C", "\\int x^2 \\, dx = \\frac{x^3}{3} + C"],
+        "terms": [["$C$", "The constant of integration. One known point of the curve settles it"]],
+        "more": [
+          "Check it by taking the derivative: $\\frac{x^3}{3}$ gives $\\frac{3x^2}{3} = x^2$.",
+          "The rule doesn't work for $n = -1$, as it would divide by 0. The antiderivative of $\\frac{1}{x}$ is a logarithm.",
+          "In the drawing one unit upward is shorter than one to the side, so slopes look flatter than they are."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Which of these is **not** an antiderivative of $2x$?",
+          "options": ["$x^2 + 5$", "$x^2 - 3$", "$2x^2$"],
+          "right": 2,
+          "why": ["Its slope is $2x$. The 5 only moves it up.", "Its slope is $2x$. The 3 only moves it down.", "Its slope is $4x$. A factor changes the slope, a constant that is added doesn't."]
+        },
+        {
+          "ask": "What is $\\int x^4 \\, dx$?",
+          "options": ["$\\frac{x^5}{5} + C$", "$4x^3 + C$", "$x^5 + C$"],
+          "right": 0,
+          "why": ["One more in the power, divided by the new power.", "That starts from the derivative. Here you go the other way.", "Its slope is $5x^4$, five times too large."]
+        },
+        {
+          "ask": "A curve has the slope $3x^2$ and goes through the point (1, 5). Its equation is $y = x^3 + C$. What is $C$?",
+          "number": 4,
+          "hint": "Put in $x = 1$ and $y = 5$.",
+          "why": "$5 = 1^3 + C$, so $C = 4$."
+        },
+        {
+          "ask": "Two curves have the same slope at every $x$. At $x = 0$ one is at 7 and the other at 3. How far apart are they, measured straight up, at $x = 10$?",
+          "number": 4,
+          "hint": "What can be different between two of the same family?",
+          "why": "They differ only by a constant, so the distance is 7 − 3 = 4 everywhere."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$F$ has the slope $6x$, and $F(0) = 2$. What is $F(3)$?",
+          "number": 29,
+          "hint": "The slope of $3x^2$ is $6x$. Then find $C$.",
+          "why": "$F(x) = 3x^2 + 2$, so $F(3) = 27 + 2 = 29$."
+        },
+        {
+          "ask": "What is $\\int 5 \\, dx$?",
+          "options": ["$0 + C$", "$5x + C$", "$\\frac{5^2}{2} + C$"],
+          "right": 1,
+          "hint": "Which curves have the slope 5 everywhere?",
+          "why": "Straight lines with the slope 5."
+        },
+        {
+          "ask": "What is $\\int_0^3 x^2 \\, dx$? Use an antiderivative.",
+          "number": 9,
+          "hint": "Take $\\frac{x^3}{3}$ at 3, and take away what it is at 0.",
+          "why": "$\\frac{3^3}{3} - 0 = \\frac{27}{3} = 9$. The constant $C$ would cancel out."
+        }
+      ],
+      "keep": "A slope tells you the shape of a curve. One point tells you its height.",
+      "sources": ["OpenStax, Calculus Volume 1, section 4.10: Antiderivatives"]
+    },
+    {
+      "id": "area-between",
+      "title": "The area between two curves",
+      "about": "Top minus bottom, strip by strip",
+      "minutes": 5,
+      "guess": {
+        "ask": "Two curves enclose an area. Both are moved down together until part of it lies below the $x$ axis. What happens to the area between them?",
+        "options": ["It gets smaller, as the part below counts as negative", "It stays the same", "It gets larger"],
+        "right": 1,
+        "then": "Each strip between them is as tall as before. Where the axis is makes no difference to it."
+      },
+      "move": {
+        "visual": "math-area-between",
+        "say": "Pull the [b:line] and the [a:parabola]. The strips between them are drawn once more at the bottom, standing on level ground.",
+        "tasks": [
+          { "check": "whole", "ask": "Make the two curves meet at $x = -1$ and $x = 2$.", "done": "The strips reach from one meeting point to the other. Together they are 4.5." },
+          { "check": "below", "ask": "Pull the parabola down to $y = x^2 - 2$. Then use the line to make the area 4.5 again.", "done": "Both are 2 lower, and part is below the axis. The strips on the ground are the same as before." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each strip reaches from the lower curve to the upper one. Its height is [b:top] minus [a:bottom], also where one or both are negative.",
+          "The strips start and end where the curves meet. To find these places, set the two equal: $x + 2 = x^2$ gives $x = -1$ and $x = 2$."
+        ],
+        "formula": ["\\d{A} = \\int_a^b \\left( \\b{f(x)} - \\a{g(x)} \\right) dx", "\\int_{-1}^{2} \\left( \\b{x + 2} - \\a{x^2} \\right) dx = 4.5"],
+        "terms": [["$f$ and $g$", "The upper and the lower curve between $a$ and $b$"]],
+        "more": [
+          "The second one worked out: $\\frac{x^2}{2} + 2x - \\frac{x^3}{3}$ is $\\frac{10}{3}$ at 2 and $-\\frac{7}{6}$ at −1. The difference is $\\frac{27}{6} = 4.5$.",
+          "If the curves cross in between, top and bottom change places there. Then work out each part on its own and add the areas."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "At one place the upper curve is at $y = 5$ and the lower one at $y = -3$. How tall is the strip between them?",
+          "number": 8,
+          "hint": "Top minus bottom, and the bottom is negative.",
+          "why": "5 − (−3) = 8."
+        },
+        {
+          "ask": "Between which $x$ do $y = x + 6$ and $y = x^2$ enclose an area?",
+          "options": ["−2 and 3", "−3 and 2", "0 and 6"],
+          "right": 0,
+          "hint": "At a meeting point both give the same $y$. Try the numbers.",
+          "why": "At −2 both are 4, and at 3 both are 9."
+        },
+        {
+          "ask": "$y = 6x$ and $y = x^2$ meet at 0 and 6. How large is the area between them?",
+          "number": 36,
+          "hint": "The line is on top. An antiderivative of $6x - x^2$ is $3x^2 - \\frac{x^3}{3}$.",
+          "why": "At 6 it is 3 · 36 − 216 : 3 = 108 − 72 = 36, and at 0 it is 0."
+        },
+        {
+          "ask": "Two curves cross at $x = 1$. The integral of $f - g$ from 0 to 1 is 2, and from 1 to 3 it is −2. How large is the area between them from 0 to 3?",
+          "options": ["0", "2", "4"],
+          "right": 2,
+          "why": ["The integral is 0, but the parts have different signs only because top and bottom changed places.", "That is one of the two parts.", "Each part is an area of 2, and areas are added."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "From $x = 2$ to $x = 7$ one curve is always exactly 3 above another. How large is the area between them?",
+          "number": 15,
+          "hint": "All strips have the same height.",
+          "why": "The strips are 3 tall, over a width of 7 − 2 = 5: 3 · 5 = 15."
+        },
+        {
+          "ask": "How large is the area between $y = 9$ and $y = x^2$, from $x = -3$ to $x = 3$?",
+          "number": 36,
+          "hint": "Take the rectangle under $y = 9$, and take away the area under $x^2$, which is 9 on each side.",
+          "why": "6 · 9 = 54, and 54 − 18 = 36."
+        },
+        {
+          "ask": "Two curves are both moved up by 10. What happens to the area between them?",
+          "options": ["It grows by 10", "It stays the same", "It grows by 10 times the width"],
+          "right": 1,
+          "hint": "Think of the height of one strip.",
+          "why": "In top minus bottom the 10 cancels out."
+        }
+      ],
+      "keep": "Between two curves only their distance counts, not where the axis is.",
+      "sources": ["OpenStax, Calculus Volume 1, section 6.1: Areas between Curves"]
+    },
+    {
+      "id": "volume-of-turning",
+      "title": "Volume by turning a curve",
+      "about": "Strips go round and become disks",
+      "minutes": 5,
+      "guess": {
+        "ask": "A wooden chess pawn was shaped while it turned about its axis. You saw it through at a right angle to that axis. What does the cut look like?",
+        "options": ["It depends on where you cut", "A circle, wherever you cut", "An oval"],
+        "right": 1,
+        "then": "Every point went around the axis in a circle. Only the size of the circle depends on where you cut."
+      },
+      "move": {
+        "visual": "math-volume-of-turning",
+        "say": "Under the [b:curve] stand flat strips. Pull the [b:point] around in a circle: the curve turns about the $x$ axis, and the strips go with it.",
+        "tasks": [
+          { "check": "round", "ask": "Turn it all the way round, to 360°.", "done": "Each strip has become a [a:disk]. Its radius is how high the strip was." },
+          { "check": "thin", "ask": "These disks stick out over the curve. Take more of them, until they are 8.4π together or less.", "done": "The steps get smaller, and the sum comes closer to 8π, the volume of the smooth body." },
+          { "check": "cone", "ask": "Choose the straight line, $y = \\frac{x}{2}$, with 24 strips or more, turned all the way round.", "done": "A cone. The sum goes to $\\frac{16}{3}$π ≈ 16.8, a third of the cylinder around it." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A body made by turning a curve about an axis is a **solid of revolution**. Cut it into thin slices across the axis, and each is a [a:disk].",
+          "The radius of a disk is the height $\\b{y}$ of the curve there. So its area is $\\pi \\b{y}^2$, and with the thickness $\\Delta x$ its volume is $\\pi \\b{y}^2 \\cdot \\Delta x$. Thinner and thinner disks make an integral."
+        ],
+        "formula": ["V = \\pi \\int_a^b \\b{y}^2 \\, dx", "\\pi \\int_0^4 \\left( \\sqrt{x} \\right)^2 dx = \\pi \\int_0^4 x \\, dx = 8\\pi"],
+        "more": [
+          "For the cone, $y^2 = \\frac{x^2}{4}$. Its volume is $\\pi \\cdot \\frac{4^3}{12} = \\frac{16}{3}\\pi$. The formula $\\frac{1}{3} \\pi r^2 h$ with $r = 2$ and $h = 4$ gives the same.",
+          "The disks in the drawing are as high as the curve at their right side, so their sum is always a little too large. The body is drawn without perspective."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A disk has a radius of 3 cm and is 0.1 cm thick. Its volume is a number times $\\pi$. Which number?",
+          "number": 0.9,
+          "unit": "$\\pi$ cm³",
+          "hint": "The area of the circle is $\\pi r^2$. Then times the thickness.",
+          "why": "$3^2 \\cdot 0.1 = 9 \\cdot 0.1 = 0.9$."
+        },
+        {
+          "ask": "The line $y = 2$, from $x = 0$ to $x = 5$, turns about the $x$ axis. What body does it make?",
+          "options": ["A cone with the height 5", "A cylinder with the radius 2", "A ball with the radius 2"],
+          "right": 1,
+          "hint": "How large are the disks along the way?",
+          "why": "All disks have the same radius, 2. The cylinder is 5 long."
+        },
+        {
+          "ask": "A curve is made twice as high everywhere, over the same stretch of $x$. It turns about the $x$ axis. How many times as large is the volume?",
+          "number": 4,
+          "hint": "What happens to $\\pi r^2$ when the radius doubles?",
+          "why": "Each disk has twice the radius, so $2^2 = 4$ times the area, and it is as thick as before."
+        },
+        {
+          "ask": "The line $y = x$, from 0 to 3, turns about the $x$ axis. Its volume is a number times $\\pi$. Which number?",
+          "number": 9,
+          "unit": "$\\pi$",
+          "hint": "Integrate $x^2$ from 0 to 3.",
+          "why": "$\\frac{3^3}{3} = 9$. It is a cone with the radius 3 and the height 3."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The line $y = 2$, from $x = 0$ to $x = 5$, turns about the $x$ axis. The volume is a number times $\\pi$. Which number?",
+          "number": 20,
+          "unit": "$\\pi$",
+          "hint": "Every disk has the area $\\pi \\cdot 2^2$.",
+          "why": "4 · 5 = 20."
+        },
+        {
+          "ask": "The half circle over the $x$ axis from −3 to 3 turns about the $x$ axis. What body does it make?",
+          "options": ["A half ball", "A ball with the radius 3", "A cylinder with the length 6"],
+          "right": 1,
+          "hint": "The disks are small at both ends and largest in the middle.",
+          "why": "It goes all the way around, so the lower half is filled too."
+        },
+        {
+          "ask": "Which integral gives the volume when $y = x^2$, from 0 to 1, turns about the $x$ axis?",
+          "options": ["$\\pi \\int_0^1 x^2 \\, dx$", "$\\pi \\int_0^1 x^4 \\, dx$", "$2\\pi \\int_0^1 x^2 \\, dx$"],
+          "right": 1,
+          "why": ["The radius is $x^2$, and it has to be squared.", "The radius is $x^2$, and its square is $x^4$.", "$2\\pi r$ is the way around a circle. A disk needs its area."]
+        }
+      ],
+      "keep": "Turn a curve and its strips become disks. Add up the disks and you have the volume.",
+      "sources": ["OpenStax, Calculus Volume 1, section 6.2: Determining Volumes by Slicing"]
+    }
+  ]
+}
