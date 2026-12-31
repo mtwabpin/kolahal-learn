@@ -1,0 +1,510 @@
+{
+  "id": "basics",
+  "title": "First steps in code",
+  "about": "Steps, variables, decisions, loops and functions, for a first program",
+  "level": "Grades 6 to 10",
+  "lessons": [
+    {
+      "id": "robot-steps",
+      "title": "Steps in order",
+      "about": "Guide a robot with a list of commands",
+      "minutes": 4,
+      "guess": {
+        "ask": "A robot gets two commands: go one square ahead, and turn right. Does it matter which comes first?",
+        "options": ["No, it does both either way", "Yes, it ends on another square", "Only which way it looks at the end changes"],
+        "right": 1,
+        "then": "After a turn, ahead is another direction. The same commands in another order are another program."
+      },
+      "move": {
+        "visual": "programming-robot-steps",
+        "say": "Add commands with the buttons. Drag a line up or down to move it, tap it to take it out. Then press Run.",
+        "tasks": [
+          {
+            "check": "a",
+            "ask": "Bring the robot to [d:A], and let it stop there.",
+            "done": "It did one line after the other, from the top. `right()` turned it on the spot, without a step."
+          },
+          {
+            "check": "b",
+            "ask": "Now to [d:B], with four `forward()` and one `right()`.",
+            "done": "The turn comes first, then four squares ahead. Five commands that could also lead to A, in another order."
+          },
+          {
+            "check": "c",
+            "ask": "Now to [d:C]. Gray squares are walls. You have room for 7 lines.",
+            "done": "The last turn is to the left as the robot sees it, not as you see it."
+          }
+        ]
+      },
+      "name": {
+        "text": ["A **program** is a list of commands. The computer does them one at a time, from the top to the bottom, and does nothing that isn't in the list.", "Each command here is one line, such as `forward()`. The brackets say: do it now. This way of writing is the one of **Python**, a language that many people learn first."],
+        "code": ["forward()", "right()", "forward()"],
+        "terms": [
+          ["Program", "Commands for a computer, in the order it does them"],
+          ["To run", "To let the computer do the commands of a program"],
+          ["Command", "One thing to do. Left and right are meant as the robot looks"]
+        ],
+        "more": ["Python itself has no robot. Someone has to write first what `forward()`, `left()` and `right()` do. Later in this chapter you see how that works."]
+      },
+      "questions": [
+        {
+          "ask": "A robot looks north and runs this program. Which way does it go?",
+          "code": ["right()", "right()", "forward()"],
+          "options": ["North", "East", "South", "West"],
+          "right": 2,
+          "fixed": true,
+          "why": ["Two turns to the right are half a turn, so it no longer looks north.", "It looks east after the first turn, but there is a second one before it goes.", "North, then east, then south: two quarter turns are half a turn.", "West would take three turns to the right, or one to the left."]
+        },
+        {
+          "ask": "A robot looks north and runs this program. How many squares east of its start is it?",
+          "code": ["forward()", "forward()", "right()", "forward()"],
+          "number": 1,
+          "hint": "Only a step after the turn takes it east.",
+          "why": "Two steps go north. After the turn it looks east, and one step is left."
+        },
+        {
+          "ask": "A recipe for tea has these lines: 1 pour the water into the cup, 2 boil the water, 3 put in the tea. A computer follows it. What happens?",
+          "options": ["It boils the water first, as that makes sense", "It pours cold water into the cup", "It asks which line comes first"],
+          "right": 1,
+          "why": ["It doesn't know what makes sense. It takes the lines as they stand.", "Line 1 is done first, and the water isn't hot yet.", "It has an order already: from the top to the bottom."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A robot runs this program. Where is it at the end?",
+          "code": ["forward()", "left()", "left()", "forward()"],
+          "options": ["On the square where it started", "Two squares ahead", "One square to the left"],
+          "right": 0,
+          "why": ["Two turns to the left are half a turn, so the second step takes it back.", "Between the two steps it turned round.", "It turned twice before the second step, not once."]
+        },
+        {
+          "ask": "How many times must a robot run `right()` to look the same way as after one `left()`?",
+          "number": 3,
+          "hint": "Four quarter turns are a whole one.",
+          "why": "One quarter turn to the left leaves 4 − 1 = 3 quarter turns the other way round."
+        }
+      ],
+      "keep": "A computer does the lines of a program in order, and only what they say.",
+      "sources": ["Python documentation, The Python Tutorial", "Allen B. Downey, Think Python, chapter 1: The way of the program"]
+    },
+    {
+      "id": "variable-boxes",
+      "title": "Variables",
+      "about": "Watch numbers change line by line",
+      "minutes": 5,
+      "guess": {
+        "ask": "These three lines run, one after the other. What is `b` now?",
+        "code": ["a = 5", "b = a + 2", "a = 1"],
+        "options": ["3, as a is 1 now", "7", "The text a + 2"],
+        "right": 1,
+        "then": "b was worked out in the second line, when a was 5. What happens to a later doesn't change it."
+      },
+      "move": {
+        "visual": "programming-variable-boxes",
+        "say": "Pull the [e:arrow] down along the program. It runs the lines down to there. Pull it up to go back.",
+        "tasks": [
+          {
+            "check": "gone",
+            "ask": "Find the line after which [a:coins] is 1.",
+            "done": "The old number in coins is gone. gems is as it was: line 2 is over, and doesn't run again."
+          },
+          {
+            "check": "ten",
+            "ask": "Change the number in line 1, so that [b:gems] is 10 at the end. Then run to the end.",
+            "done": "coins was 8 when line 2 ran, and 8 + 2 is 10."
+          },
+          {
+            "check": "both",
+            "ask": "Now both boxes should have 6 in them at the end.",
+            "done": "gems comes from line 1: 4 + 2. coins comes from line 3 and line 4: 1 + 5."
+          }
+        ]
+      },
+      "name": {
+        "text": ["A **variable** is a name for a value, like a box with a label. `coins = 5` puts 5 in the box coins. If there was something in it, that is gone.", "The = isn't the one from math. It means: work out the right side first, then put the result in the box on the left. So `coins = coins + 3` makes sense: take the old value, add 3, put it back."],
+        "code": ["coins = 5", "coins = coins + 3"],
+        "terms": [
+          ["Variable", "A name for a value that can change while the program runs"],
+          ["Assignment", "A line with =, which gives a variable a value"]
+        ],
+        "more": ["The box is a picture. In Python a variable is more like a label tied to a value. For numbers both pictures give the same results."]
+      },
+      "questions": [
+        {
+          "ask": "What is `x` after these three lines?",
+          "code": ["x = 4", "x = x + 3", "x = x + x"],
+          "number": 14,
+          "hint": "Write down x after each line. The third line starts with the x that the second one left.",
+          "why": "4, then 4 + 3 = 7, then 7 + 7 = 14."
+        },
+        {
+          "ask": "`points = 10` has run. Which line gives one point more?",
+          "options": ["`points + 1`", "`points = points + 1`", "`points = 1`"],
+          "right": 1,
+          "why": ["It works out 11, but puts it nowhere. points is still 10.", "It takes 10, adds 1 and puts 11 back in points.", "That puts 1 in points, and the 10 is gone."]
+        },
+        {
+          "ask": "What is in the boxes after these four lines?",
+          "code": ["a = 3", "b = 8", "a = b", "b = a"],
+          "options": ["a is 8 and b is 3", "Both are 8", "Both are 3"],
+          "right": 1,
+          "why": ["The 3 was gone as soon as `a = b` put 8 in its place.", "`a = b` puts 8 in a. Then `b = a` puts that 8 in b.", "`a = b` changes the box on the left, a, not b."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is `m` after these three lines?",
+          "code": ["n = 6", "m = n + 1", "n = 10"],
+          "number": 7,
+          "hint": "What was n when the second line ran?",
+          "why": "n was 6, so m got 6 + 1 = 7. The third line changes only n."
+        },
+        {
+          "ask": "What is `s` after these three lines?",
+          "code": ["s = 2", "s = s + s", "s = s + s"],
+          "number": 8,
+          "hint": "Do one line at a time, each with the s from before.",
+          "why": "2, then 2 + 2 = 4, then 4 + 4 = 8."
+        }
+      ],
+      "keep": "A line with = works out its right side once, at that moment, and stores the result.",
+      "sources": ["Python documentation, The Python Tutorial: An Informal Introduction to Python", "Allen B. Downey, Think Python: Variables, expressions and statements"]
+    },
+    {
+      "id": "if-else-parcels",
+      "title": "If and else",
+      "about": "Sort parcels with one condition",
+      "minutes": 4,
+      "guess": {
+        "ask": "A lift says: if the load is more than 300 kg, sound the alarm. The load is exactly 300 kg. What happens?",
+        "options": ["The alarm sounds", "No alarm", "It can go either way"],
+        "right": 1,
+        "then": "300 isn't more than 300. A condition is either true or not, also right at the edge."
+      },
+      "move": {
+        "visual": "programming-if-else-parcels",
+        "say": "Drag a parcel onto the program and let go. It decides which truck takes it. **Send all** sends the rest.",
+        "tasks": [
+          {
+            "check": "asitis",
+            "ask": "Send all five through `weight > 5`, as it is. Where will the 5 kg go?",
+            "done": "Truck B. `5 > 5` is False, so the line under else ran."
+          },
+          {
+            "check": "fivetoo",
+            "ask": "Change the condition so that [a:truck A] gets 5, 7 and 9 kg, and [b:truck B] the others.",
+            "done": "5 or more. With whole numbers, `>= 5` and `> 4` sort the same."
+          },
+          {
+            "check": "onlyfive",
+            "ask": "Now only the 5 kg parcel should go to [a:truck A].",
+            "done": "`==` asks whether two values are equal. All others go to B, the light and the heavy ones."
+          }
+        ]
+      },
+      "name": {
+        "text": ["Between `if` and the colon is a **condition**: a question with the answer True or False. If it is True, the lines under if run. If not, the lines under `else` run. Never both.", "The space at the start of a line matters. It shows what belongs to if, and what belongs to else."],
+        "code": ["if weight > 5:", "    truck = \"A\"", "else:", "    truck = \"B\""],
+        "terms": [
+          ["`>`  and  `<`", "more than, less than"],
+          ["`>=`  and  `<=`", "at least, at most: the number itself counts too"],
+          ["`==`", "is equal to. One `=` alone puts a value in a variable"]
+        ],
+        "more": ["The program here is run once for each parcel, with its weight in the variable weight. An if can also stand without else: then nothing happens when the condition is False."]
+      },
+      "questions": [
+        {
+          "ask": "A slide is for children who are at least 120 cm tall. Which condition is right for letting someone in?",
+          "options": ["`height > 120`", "`height >= 120`", "`height <= 120`", "`height == 120`"],
+          "right": 1,
+          "why": ["Someone of exactly 120 cm would have to stay out.", "At least 120 means 120 or more.", "That lets in the small ones and keeps out the tall ones.", "That lets in only those of exactly 120 cm."]
+        },
+        {
+          "ask": "What is `fine` at the end?",
+          "code": ["speed = 30", "if speed < 30:", "    fine = 0", "else:", "    fine = 50"],
+          "number": 50,
+          "hint": "Is 30 less than 30?",
+          "why": "`30 < 30` is False, so the line under else runs."
+        },
+        {
+          "ask": "The numbers 1, 2, 3, 4, 5 and 6 go through this program one after the other, as n. How often does it show \"small\"?",
+          "code": ["if n > 2:", "    print(\"large\")", "else:", "    print(\"small\")"],
+          "number": 2,
+          "hint": "print shows a text. The one under else is shown for each number that is not more than 2.",
+          "why": "1 and 2 aren't more than 2. The other four go the way of if."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does `if x == 3:` do, and not `x = 3`?",
+          "options": ["It asks whether x is 3", "It puts 3 in x", "It adds 3 to x"],
+          "right": 0,
+          "why": ["Two signs ask, and nothing in x changes.", "That is what one `=` does.", "Adding would be `x = x + 3`."]
+        },
+        {
+          "ask": "The numbers 4, 8, 12 and 16 go through this program one after the other, as n. How often does it show \"yes\"?",
+          "code": ["if n <= 12:", "    print(\"yes\")", "else:", "    print(\"no\")"],
+          "number": 3,
+          "hint": "`<=` means at most, so the number itself counts.",
+          "why": "4, 8 and 12 are at most 12. Only 16 is not."
+        }
+      ],
+      "keep": "An if asks a question with two answers, and its edge belongs to one of them. Check the edge.",
+      "sources": ["Python documentation, The Python Tutorial: More Control Flow Tools, if Statements", "Python documentation, The Python Language Reference: Expressions, Comparisons"]
+    },
+    {
+      "id": "loop-turtle",
+      "title": "Loops",
+      "about": "Draw figures with a turtle",
+      "minutes": 5,
+      "guess": {
+        "ask": "You walk along a triangle with three equal sides, back to where you began. How far do you turn at each corner?",
+        "options": ["60°, the angle inside the triangle", "90°", "120°"],
+        "right": 2,
+        "then": "You turn from straight ahead, so by the angle outside: 180° − 60° = 120°."
+      },
+      "move": {
+        "visual": "programming-loop-turtle",
+        "say": "The turtle goes ahead and turns, again and again. Pull at the [e:corner], or change the numbers.",
+        "tasks": [
+          {
+            "check": "square",
+            "ask": "Draw a square, with no side twice.",
+            "done": "4 times, 90° each: 360° in all. The turtle has turned round once."
+          },
+          {
+            "check": "triangle",
+            "ask": "Now a triangle with three equal sides.",
+            "done": "Turning by 60° isn't enough. 3 times 120° is 360° again."
+          },
+          {
+            "check": "eight",
+            "ask": "A figure with 8 equal sides. Work out the angle before you set it.",
+            "done": "360° ÷ 8 = 45°. The two lines inside the loop were never written twice."
+          },
+          {
+            "check": "star",
+            "ask": "A star with 5 points: turn by twice as much as for a figure with 5 sides.",
+            "done": "5 times 144° is 720°. The turtle turned round twice, and its lines cross."
+          }
+        ]
+      },
+      "name": {
+        "text": ["A **loop** runs the same lines again and again. `for i in range(4):` runs the lines below it [a:4 times]. Only the lines that are set in from the left belong to the loop.", "To come back to its start and look the way it did, the turtle has to turn all the way round. For a figure with $\\a{n}$ equal sides, that is one whole turn, shared by the corners:"],
+        "code": ["for i in range(4):", "    forward(100)", "    left(90)"],
+        "formula": "\\b{\\text{angle}} = \\frac{360\\degree}{\\a{n}}",
+        "terms": [
+          ["Loop", "Lines that run more than once"],
+          ["`i`", "A variable that counts the times. With `range(4)` it is 0, 1, 2 and 3"]
+        ],
+        "more": ["Python comes with this turtle. A real program first has a line that fetches it, and its steps are as long as points on the screen. The drawing here is larger."]
+      },
+      "questions": [
+        {
+          "ask": "A turtle draws a figure with 6 equal sides and 6 equal angles, and turns round once. How many degrees does it turn at each corner?",
+          "number": 60,
+          "unit": "°",
+          "hint": "All turns together are 360°.",
+          "why": "360° ÷ 6 = 60°."
+        },
+        {
+          "ask": "What is `total` at the end?",
+          "code": ["total = 0", "for i in range(4):", "    total = total + 5"],
+          "number": 20,
+          "hint": "The line in the loop runs 4 times. Write down total after each.",
+          "why": "0, 5, 10, 15, 20: four times 5 more."
+        },
+        {
+          "ask": "How far does the turtle go in all?",
+          "code": ["for i in range(3):", "    forward(10)", "    left(90)", "forward(10)"],
+          "options": ["20", "30", "40", "60"],
+          "right": 2,
+          "fixed": true,
+          "why": ["That would be the loop only once. It runs 3 times.", "That is the loop alone. One line comes after it.", "3 times 10 in the loop, and 10 once after it.", "The last line isn't in the loop, so it runs once, not 3 times."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "This turtle draws a closed figure and turns round once. Which number belongs in place of the question mark?",
+          "code": ["for i in range(?):", "    forward(20)", "    left(36)"],
+          "number": 10,
+          "hint": "How many times does 36° go into a whole turn?",
+          "why": "360° ÷ 36° = 10."
+        },
+        {
+          "ask": "What is `x` at the end?",
+          "code": ["x = 1", "for i in range(3):", "    x = x + x"],
+          "number": 8,
+          "hint": "x is doubled each time.",
+          "why": "1, 2, 4, 8: doubled three times."
+        }
+      ],
+      "keep": "What repeats is written once, with how often it should run.",
+      "sources": ["Python documentation, The Python Tutorial: More Control Flow Tools, for Statements and The range() Function", "Python documentation, turtle: Turtle graphics"]
+    },
+    {
+      "id": "function-towers",
+      "title": "Functions",
+      "about": "Describe a tower once, build it often",
+      "minutes": 4,
+      "guess": {
+        "ask": "A game has 50 houses, all drawn by the same few lines that have a name. All should get a red door. How many places in the program must change?",
+        "options": ["50, one for each house", "1", "None, the computer sees it"],
+        "right": 1,
+        "then": "The lines are there once, and each house uses them. Change them, and all houses change."
+      },
+      "move": {
+        "visual": "programming-function-towers",
+        "say": "Pull a tower up or down, and watch its call. The buttons below change the function. **Step** goes through it line by line.",
+        "tasks": [
+          {
+            "check": "heights",
+            "ask": "Make the towers [a:2], [b:5] and [d:3] floors high.",
+            "done": "Three calls with three numbers. The function didn't change."
+          },
+          {
+            "check": "flags",
+            "ask": "Give all three a flag in place of the roof.",
+            "done": "One line changed, and three towers with it."
+          },
+          {
+            "check": "more",
+            "ask": "Make them 3, 6 and 4 floors high, but leave the calls at 2, 5 and 3.",
+            "done": "The function now adds a floor to whatever number it gets."
+          }
+        ]
+      },
+      "name": {
+        "text": ["A **function** is a list of steps with a name. `def tower(floors):` says what the name is, and the lines set in below it say what to do. Nothing is built yet.", "`tower(5)` is a **call**: now the steps run, with 5 in the variable floors. When they are done, the program goes on after the call."],
+        "code": ["def tower(floors):", "    for i in range(floors):", "        add_floor()", "    add_roof()", "", "tower(5)"],
+        "terms": [
+          ["`def`", "Short for define: here comes a function"],
+          ["Parameter", "The variable in the brackets, here floors. Each call gives it a value"]
+        ],
+        "more": ["In a program the calls stand below the function: Python has to have read def before the name can be used. `add_floor()`, `add_roof()` and `add_flag()` are functions too, written elsewhere. A name can't have a space in it, so there is a _."]
+      },
+      "questions": [
+        {
+          "ask": "How many stars are drawn?",
+          "code": ["def row(n):", "    for i in range(n):", "        draw_star()", "", "row(3)", "row(1)", "row(4)"],
+          "number": 8,
+          "hint": "Each call runs the loop with its own number.",
+          "why": "3 + 1 + 4 = 8."
+        },
+        {
+          "ask": "This is the whole program. What happens when it runs?",
+          "code": ["def greet():", "    print(\"Hello\")", "    print(\"How are you?\")"],
+          "options": ["The two lines run once", "Nothing can be seen: the function is never called", "The two lines run again and again"],
+          "right": 1,
+          "why": ["def only says what greet means. Without a call, `greet()`, its lines don't run.", "The steps have a name now, but nobody asked for them.", "That would take a loop, and a call."]
+        },
+        {
+          "ask": "Which number does this program show?",
+          "code": ["def add(n):", "    print(n + 10)", "", "add(7)"],
+          "number": 17,
+          "hint": "print shows what is in its brackets. In this call, n is 7.",
+          "why": "n is 7, and 7 + 10 = 17."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many calls of `side(50)` draw a whole square?",
+          "code": ["def side(n):", "    forward(n)", "    left(90)"],
+          "number": 4,
+          "hint": "What does one call draw?",
+          "why": "One call draws one side and turns. A square has 4 sides."
+        },
+        {
+          "ask": "A program calls `tower(2)` six times. Each tower should now have a door. What is the shortest way?",
+          "options": ["Add the door to the function", "Add a door after each of the six calls", "Write a second function for each tower"],
+          "right": 0,
+          "why": ["One change, and all six calls build the door too.", "It works, but it is six changes, and one is soon forgotten.", "That is the most to write, and says the same six times."]
+        }
+      ],
+      "keep": "Give steps a name once, and use them as often as you like, each time with other values.",
+      "sources": ["Python documentation, The Python Tutorial: More Control Flow Tools, Defining Functions", "Allen B. Downey, Think Python: Functions"]
+    },
+    {
+      "id": "bug-hunt",
+      "title": "Finding a bug",
+      "about": "Step through, and find the wrong line",
+      "minutes": 5,
+      "guess": {
+        "ask": "A program runs to the end without any message, but shows a wrong number. What is most likely?",
+        "options": ["The computer made a mistake in its sum", "A line says something else than what was meant", "It will be right when it runs again"],
+        "right": 1,
+        "then": "The computer did what the lines say. The way to find the wrong one is to look at what each line does."
+      },
+      "move": {
+        "visual": "programming-bug-hunt",
+        "say": "Press **Step** to run a line and see what it did. Then tap the line that is wrong. `print` shows a value.",
+        "tasks": [
+          {
+            "check": "fence",
+            "ask": "Program 1: how long is the fence round a garden of 3 m by 5 m?",
+            "done": "8 was right in line 3, and 10 was wrong in line 4. So the mistake is in line 4."
+          },
+          {
+            "check": "parcels",
+            "ask": "Open program 2. Three parcels of 5 kg each: how heavy are they together?",
+            "done": "total was 5 each time round. Now each time adds 5: 5, 10, 15."
+          },
+          {
+            "check": "ticket",
+            "ask": "Open program 3. A ticket is 4 for children under 12, and 9 for all others. What does someone of 12 pay?",
+            "done": "With any other age, the wrong program gives the right price. Only 12 shows the mistake."
+          }
+        ]
+      },
+      "name": {
+        "text": ["A mistake in a program is a **bug**, and finding it is **debugging**. Work out by hand what should be in each variable, then step through and compare. The first line where the two differ is where to look.", "Test the values at the edge, too: the number in the condition itself, zero, the first and the last."],
+        "terms": [
+          ["Bug", "A mistake in a program"],
+          ["`*`", "Times. `half * 2` is two times half"],
+          ["`print(x)`", "Shows what is in x"]
+        ],
+        "more": ["Some bugs stop a program with a message that names the line. The ones here are of the other kind: all runs well, and only the result is wrong. In longer programs the cause can also be well before the line where you see it."]
+      },
+      "questions": [
+        {
+          "ask": "This should add up 1, 2 and 3 to 6, but it shows 3. Why?",
+          "code": ["total = 0", "for i in range(3):", "    total = total + i", "print(total)"],
+          "options": ["i is 0, 1 and 2, not 1, 2 and 3", "The loop runs only once", "total starts at 0"],
+          "right": 0,
+          "why": ["0 + 1 + 2 = 3. With `total + i + 1` in line 3 it would be 6.", "It runs 3 times. Running once would give 0.", "That is right: before anything is added, the sum is 0."]
+        },
+        {
+          "ask": "The mean of 4 and 8 should be 6. In Python, `4 + 8 / 2` divides first, as in math. What number does it give?",
+          "number": 8,
+          "hint": "First 8 / 2, then add.",
+          "why": "8 / 2 = 4, and 4 + 4 = 8. With (4 + 8) / 2 it is 6. Python shows it as 8.0."
+        },
+        {
+          "ask": "Shipping is free from 50 on, and costs 5 below. Which price shows the bug?",
+          "code": ["if price > 50:", "    shipping = 0", "else:", "    shipping = 5"],
+          "options": ["20", "49", "50", "51"],
+          "right": 2,
+          "fixed": true,
+          "why": ["20 isn't free, and the program says so too.", "49 isn't free, and the program says so too.", "50 should be free, but `50 > 50` is False. It must be `>= 50`.", "51 is free, and the program says so too."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "You step through a program. After line 3 all values are as you worked them out. After line 4 one is wrong. Where do you look first?",
+          "options": ["At line 1", "At line 4", "At the last line"],
+          "right": 1,
+          "why": ["What line 1 did was still right after line 3.", "All was right before it, and not after it.", "The value was wrong before the last line ran."]
+        },
+        {
+          "ask": "This should count to 4. What is `n` at the end?",
+          "code": ["n = 0", "for i in range(4):", "    n = 1"],
+          "number": 1,
+          "hint": "Does the line in the loop use the old n?",
+          "why": "Each time, 1 is put in n anew. It must be `n = n + 1`."
+        }
+      ],
+      "keep": "A computer does what the lines say, not what you meant. Compare the two, line by line.",
+      "sources": ["Allen B. Downey, Think Python: appendix on debugging", "Python documentation, The Python Tutorial: More Control Flow Tools"]
+    }
+  ]
+}
