@@ -32,8 +32,9 @@ visual('math-two-equations', (stage) => {
       svg.show(rings[i], fits(pair()[i]));
     });
     point.set(point.root, { transform: `translate(${X(x)} ${Y(y)})` });
+    // Below the axis it stands under the numbers there.
     const left = x > 4;
-    svg.set(name, { x: X(x) + (left ? -30 : 30), y: Y(y) + (y > 6 ? 24 : -14), class: `e strong ${left ? 'end' : ''}` }, `(${say(x)}, ${say(y)})`);
+    svg.set(name, { x: X(x) + (left ? -30 : 30), y: y < 0 ? 312 : Y(y) + (y > 6 ? 24 : -14), class: `e strong ${left ? 'end' : ''}` }, `(${say(x)}, ${say(y)})`);
   });
   const half = (v) => limit(Math.round(v * 2) / 2, -1, 7);
   stage.handle({

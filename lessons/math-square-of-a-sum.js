@@ -17,8 +17,8 @@ visual('math-square-of-a-sum', (stage) => {
     const p = pieces[i];
     if (p.gap !== undefined) return gap(p.gap);
     if (p.x !== undefined) {
-      const up = far(p, gap(0)) < 80, tall = (up ? A : b) * SUM.u / 2;
-      return { x: p.x, y: limit(p.y, tall + 2, 244 - tall), up };
+      const up = far(p, gap(0)) < 80, tall = (up ? A : b) * SUM.u / 2, wide = (up ? b : A) * SUM.u / 2;
+      return { x: limit(p.x, wide + 2, 358 - wide), y: limit(p.y, tall + 2, 244 - tall), up };
     }
     return { x: 295, y: SUM.y + b * SUM.u / 2 + i * Math.max(b * SUM.u + 14, 58), up: false };
   }
@@ -27,8 +27,8 @@ visual('math-square-of-a-sum', (stage) => {
   function moved() {
     if (strip.joined) return beside();
     if (strip.x !== undefined) {
-      const turned = far(strip, beside()) < 80, tall = (turned ? A - b : b) * LESS.u / 2;
-      return { x: strip.x, y: limit(strip.y, tall + 2, 244 - tall), turned };
+      const turned = far(strip, beside()) < 80, tall = (turned ? A - b : b) * LESS.u / 2, wide = (turned ? b : A - b) * LESS.u / 2;
+      return { x: limit(strip.x, wide + 2, 358 - wide), y: limit(strip.y, tall + 2, 244 - tall), turned };
     }
     return { x: LESS.x + (A - b) / 2 * LESS.u, y: LESS.y + b / 2 * LESS.u, turned: false };
   }

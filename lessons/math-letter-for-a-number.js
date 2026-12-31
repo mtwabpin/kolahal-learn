@@ -59,7 +59,7 @@ visual('math-letter-for-a-number', (stage) => {
   stage.stepper({ label: 'Matches to start', color: 'b', min: 0, max: 4, get: () => start, set: (v) => { start = v; } });
   const set = (...to) => () => { [n, each, start] = to; stage.update(); };
   return {
-    checks: { five: () => n === 5, rule: () => each === 3 && start === 1, nineteen: () => n === 6 && each === 3 && start === 1 },
+    checks: { five: () => n === 5 && each === 4 && start === 0, rule: () => each === 3 && start === 1, nineteen: () => n === 6 && each === 3 && start === 1 },
     solve: { five: set(5, 4, 0), rule: set(5, 3, 1), nineteen: set(6, 3, 1) },
   };
 });
