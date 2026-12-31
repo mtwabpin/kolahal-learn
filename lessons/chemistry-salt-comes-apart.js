@@ -138,5 +138,6 @@ visual('chemistry-salt-comes-apart', (stage) => {
   return {
     checks: { sodium: () => !oil && !stage.held && free('Na') > 0, chloride: () => !oil && !stage.held && free('Cl') > 0, oil: () => oil && wentBack },
     solve: { sodium: pull(false, 0, [80, 90]), chloride: pull(false, 3, [250, 120]), oil: pull(true, 3, [250, 120]) },
+    film: { oil: async (film) => { await film.press('Oil'); await film.move(ions[3].at, [250, 120]); await film.wait(0.5); } },
   };
 });

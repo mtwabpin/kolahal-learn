@@ -50,10 +50,11 @@ visual('chemistry-per-liter', (stage) => {
   });
   stage.numbers(() => `yours: [c:${say(mine.sugar, 1)} g] in [a:${mine.volume} mL] | **${say(strength(mine), 0)} g/L** | to compare: **${strength(OTHER)} g/L**`);
   stage.stepper({ label: 'Sugar in yours, g', color: 'c', min: 0, max: 60, step: 4, get: () => mine.sugar, set: (v) => { mine.sugar = v; }, say: (v) => say(v, 1) });
+  stage.buttons([['Start again', () => { start = null; Object.assign(mine, { sugar: 24, volume: 200 }); }]]);
   const same = () => !stage.held && Math.abs(strength(mine) - strength(OTHER)) < 0.5;
   const put = (sugar, volume) => () => { Object.assign(mine, { sugar, volume }); stage.update(); };
   return {
-    checks: { weaker: () => same() && mine.volume > OTHER.volume, less: () => same() && mine.volume === 150, large: () => same() && mine.volume === MOST },
+    checks: { weaker: () => same() && mine.volume === 300, less: () => same() && mine.volume === 150, large: () => same() && mine.volume === MOST },
     solve: { weaker: put(24, 300), less: put(12, 150), large: put(40, 500) },
   };
 });

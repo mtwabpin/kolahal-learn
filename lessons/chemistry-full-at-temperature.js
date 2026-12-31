@@ -58,9 +58,9 @@ visual('chemistry-full-at-temperature', (stage) => {
   const put = (k, t, m) => () => { [salt, warm, amount] = [k, t, m]; stage.update(); };
   return {
     checks: {
-      full: () => salt === 0 && Math.abs(warm - 20) <= 2 && rest() > 0.4 && rest() < 5,
+      full: () => salt === 0 && Math.abs(warm - 20) <= 1 && rest() > 0.4 && rest() < 5,
       warm: () => sixty() && rest() === 0,
-      cool: () => sixty() && warm <= 11 && !stage.held,
+      cool: () => sixty() && Math.abs(warm - 10) <= 1 && !stage.held,
       table: () => salt === 1 && Math.abs(amount - 50) <= 4 && warm >= 57,
     },
     solve: { full: put(0, 20, 33), warm: put(0, 42, 60), cool: put(0, 10, 60), table: put(1, 60, 50) },

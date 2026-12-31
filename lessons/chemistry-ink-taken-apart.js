@@ -47,8 +47,8 @@ visual('chemistry-ink-taken-apart', (stage) => {
   const put = (k, f, r) => () => { [ink, front, ruler] = [k, f, r]; stage.update(); };
   return {
     checks: {
-      split: () => ink === 0 && front >= 8, far: () => front >= 9.5 && on('B') && !stage.held,
-      half: () => Math.abs(front - 5) <= 0.5 && on('B') && !stage.held, stranger: () => ink === 2 && front >= 8 && on('?') && !stage.held,
+      split: () => ink === 0 && front >= 8, far: () => front === 10 && on('B') && !stage.held,
+      half: () => front === 5 && on('B') && !stage.held, stranger: () => ink === 2 && front >= 8 && on('?') && !stage.held,
     },
     solve: { split: put(0, 9, 4), far: put(0, 10, 6), half: put(0, 5, 3), stranger: put(2, 10, 4.5) },
   };

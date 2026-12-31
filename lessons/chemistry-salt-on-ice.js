@@ -20,7 +20,7 @@ visual('chemistry-salt-on-ice', (stage) => {
   const inWater = () => Math.min(salt, Math.round(melted * 0.304));
 
   const CELL = 21, LEFT = 12, TOP = 46, SIDE = CELL * 10, UP = 24, PER = 8.5, Y = (t) => UP + (5 - t) * PER, TUBE = 308;
-  const svg = stage.svg(360, 292, 'A block of ice with water on it, and a thermometer');
+  const svg = stage.svg(360, 300, 'A block of ice with water on it, and a thermometer');
   const cells = svg.group(), grains = svg.group();
   const border = svg.add('line', { x1: LEFT - 4, x2: LEFT + SIDE + 52, class: 'e dashed' });
   const melts = svg.arrow('a bold'), freezes = svg.arrow('d bold');
@@ -55,7 +55,7 @@ visual('chemistry-salt-on-ice', (stage) => {
     for (const e of [border, ...words]) svg.show(e, both);
     for (const a of [melts, freezes]) a.show(both);
     if (both) {
-      const up = 26, down = 26 - off;
+      const up = 26, down = Math.min(26 - off, Math.max(26, 280 - y));
       svg.set(border, { y1: y, y2: y });
       melts.to(238, y, 238, y - up, 9);
       freezes.to(262, y, 262, y + down, 9);
