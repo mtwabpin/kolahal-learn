@@ -1,6 +1,6 @@
 // The three ratios of a right triangle: one corner pulls its size, the other its angle.
 visual('math-trig-ratios', (stage) => {
-  const W = 360, H = 302, X = 44, Y = 260, UNIT = 18, TALL = 12.7;
+  const W = 360, H = 302, X = 44, Y = 260, UNIT = 18, TALL = 12.7, MOST = 12.5; // so that 45° fits at every size
   const rad = (d) => d * Math.PI / 180, START = Math.atan(3 / 4);
   // The angle in radians, and the length of the side beside it. The other two follow.
   let angle = START, near = 8;
@@ -8,7 +8,7 @@ visual('math-trig-ratios', (stage) => {
   const degrees = () => angle * 180 / Math.PI;
 
   /** Another size: the angle stays, so how large it can be depends on the angle. */
-  function size(units) { near = limit(snap(units, 0.5), Math.ceil(6 / Math.tan(angle)) / 2, Math.floor(2 * Math.min(14, TALL / Math.tan(angle))) / 2); near = Math.max(near, 6); }
+  function size(units) { near = limit(snap(units, 0.5), Math.ceil(6 / Math.tan(angle)) / 2, Math.floor(2 * Math.min(MOST, TALL / Math.tan(angle))) / 2); near = Math.max(near, 6); }
   /** Another angle, in whole degrees: the side beside it stays. */
   function turn(d) { angle = rad(limit(Math.round(d), Math.ceil(Math.atan(3 / near) * 180 / Math.PI), Math.floor(Math.min(64, Math.atan(TALL / near) * 180 / Math.PI)))); }
 
@@ -51,7 +51,7 @@ visual('math-trig-ratios', (stage) => {
   });
   stage.handle({
     at: () => [X + near * UNIT, Y], to: (x) => size((x - X) / UNIT), way: 'sideways',
-    axes: [{ label: 'Size: the adjacent side', min: 6, max: 14, step: 0.5, get: () => near, set: size }],
+    axes: [{ label: 'Size: the adjacent side', min: 6, max: MOST, step: 0.5, get: () => near, set: size }],
   });
   stage.handle({
     at: () => [X + near * UNIT, Y - far() * UNIT], to: (x, y) => turn(Math.atan2(Y - y, near * UNIT) * 180 / Math.PI), way: 'upright',

@@ -1,12 +1,12 @@
 // Radians: a wheel rolls, and lays the part of its rim that touched the ground down in pieces as long as its radius.
 visual('math-trig-radians', (stage) => {
-  const W = 360, H = 178, START = 44, GROUND = 104, M = 42, LONG = TAU; // M units for a metre, and a road of 2π metres
+  const W = 360, H = 178, START = 44, GROUND = 104, M = 42, LONG = TAU; // M units for a meter, and a road of 2π meters
   const RADII = [1, 0.5];
   let size = 0, turned = 2.4; // the angle in radians
   const r = () => RADII[size], path = () => turned * r();
-  /** Rolled to the angle [a]. It catches at whole radians and at half turns, where a finger would be a little off. */
-  function roll(a) {
-    const most = LONG / r(), half = Math.round(a / Math.PI) * Math.PI, whole = Math.round(a), near = 0.05 / r();
+  /** Rolled to the angle [a]. It catches at whole radians and at half turns, [near] away from them, where a finger would be a little off. */
+  function roll(a, near = 0.05 / r()) {
+    const most = LONG / r(), half = Math.round(a / Math.PI) * Math.PI, whole = Math.round(a);
     turned = limit(Math.abs(a - half) < near ? half : Math.abs(a - whole) < near ? whole : round(a), 0, most);
   }
 
@@ -68,7 +68,7 @@ visual('math-trig-radians', (stage) => {
   stage.choice({ label: 'The wheel', options: RADII.map((v) => `Radius ${v} m`), get: () => size, set: (i) => { size = i; roll(turned); } });
   stage.handle({
     at: () => [START + path() * M, GROUND - M * r()], to: (x) => roll((x - START) / M / r()), way: 'sideways',
-    axes: [{ label: 'How far the wheel has turned, in radians', min: 0, max: 12.57, step: 0.01, get: () => turned, set: roll }],
+    axes: [{ label: 'How far the wheel has turned, in radians', min: 0, max: 12.6, step: 0.1, get: () => turned, set: (v) => roll(v, 0.045) }],
   });
   const set = (i, a) => () => { size = i; roll(a); stage.update(); };
   return {

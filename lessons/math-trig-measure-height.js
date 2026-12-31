@@ -1,7 +1,7 @@
 // The height of a tree or a tower, from where one stands and the angle up to its top.
 visual('math-trig-measure-height', (stage) => {
   const W = 360, H = 292, GROUND = 246, AT = 326, M = 9, EYE = 1.5, ARM = 84;
-  // How tall each is, and how near one can come to it, in metres.
+  // How tall each is, and how near one can come to it, in meters.
   const THINGS = [{ name: 'Tree', tall: 16.5, near: 10 }, { name: 'Tower', tall: 21.5, near: 14 }];
   let which = 0, away = 24, up = 18;
   const rad = (d) => d * Math.PI / 180, thing = () => THINGS[which];
@@ -47,7 +47,7 @@ visual('math-trig-measure-height', (stage) => {
     for (const e of [fill, rise, part, eye]) svg.show(e, on);
     svg.set(fill, { d: `M${x} ${y}H${AT}V${hy}Z` });
     svg.set(rise, { x1: AT, x2: AT, y1: y, y2: hy });
-    svg.set(part, { x: AT - 8, y: (y + hy) / 2 + 22 }, `${say(away * tangent(), 1)} m`);
+    svg.set(part, { x: AT - 8, y: (y + hy) / 2 + 40 }, `${say(away * tangent(), 1)} m`);
     svg.set(top, { x: AT, y: GROUND - thing().tall * M - 12 }, on ? `${say(measured(), 1)} m` : '? m');
     svg.set(person, { d: `M${x} ${y + 3}V${GROUND - 5}M${x} ${GROUND - 5}l-3 5M${x} ${GROUND - 5}l3 5M${x - 4} ${y + 6}h8` });
     svg.set(head, { cx: x, cy: y });
@@ -62,7 +62,7 @@ visual('math-trig-measure-height', (stage) => {
   stage.choice({ label: 'What to measure', options: THINGS.map((t) => t.name), get: () => which, set: (i) => { which = i; walk(away); } });
   stage.handle({
     at: () => [me()[0], GROUND + 20], to: (x) => walk((AT - x) / M), way: 'sideways',
-    axes: [{ label: 'Distance in metres', min: 10, max: 27, step: 1, get: () => away, set: walk }],
+    axes: [{ label: 'Distance in meters', min: 10, max: 27, step: 1, get: () => away, set: walk }],
   });
   stage.handle({
     at: () => { const [x, y] = me(); return [x + ARM * Math.cos(rad(up)), y - ARM * Math.sin(rad(up))]; },

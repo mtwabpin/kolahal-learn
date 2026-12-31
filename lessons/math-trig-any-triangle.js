@@ -10,14 +10,20 @@ visual('math-trig-any-triangle', (stage) => {
     const g = [0, 1, 2].map((i) => { const [p, q] = [s[(i + 1) % 3], s[(i + 2) % 3]]; return Math.acos(limit((p * p + q * q - s[i] ** 2) / (2 * p * q), -1, 1)); });
     return { s, g, deg: g.map((v) => v * 180 / Math.PI) };
   }
-  /** Moves a corner, unless the triangle would be too flat, or two corners too near each other to grab. */
-  function pull(i, x, y) {
+  /** Moves a corner, unless the triangle would be too flat, or two corners too near each other to grab. It catches at a right angle at γ, [near] units from it. */
+  function pull(i, x, y, near = 5) {
     let p = [limit(x, BOX[0], BOX[2]), limit(y, BOX[1], BOX[3])];
     if (i === 2) {
       // The right angle at γ is on the circle over the side c: it catches there.
       const [a, b] = corners, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], r = gap(a, b) / 2, d = gap(p, m);
       const q = [m[0] + (p[0] - m[0]) * r / (d || 1), m[1] + (p[1] - m[1]) * r / (d || 1)];
-      if (Math.abs(d - r) < 5 && q[0] >= BOX[0] && q[0] <= BOX[2] && q[1] >= BOX[1] && q[1] <= BOX[3]) p = q;
+      if (Math.abs(d - r) < near && q[0] >= BOX[0] && q[0] <= BOX[2] && q[1] >= BOX[1] && q[1] <= BOX[3]) p = q;
+    }
+    if (i < 2) {
+      // For the other two corners it is on the line through γ at a right angle to the third corner. They catch there.
+      const c = corners[2], o = corners[1 - i], n = [c[1] - o[1], o[0] - c[0]], t = ((p[0] - c[0]) * n[0] + (p[1] - c[1]) * n[1]) / (n[0] ** 2 + n[1] ** 2);
+      const q = [c[0] + n[0] * t, c[1] + n[1] * t];
+      if (gap(p, q) < near && q[0] >= BOX[0] && q[0] <= BOX[2] && q[1] >= BOX[1] && q[1] <= BOX[3]) p = q;
     }
     const next = corners.map((c, k) => (k === i ? p : c)), { s, deg } = measure(next);
     if (Math.min(...s) * UNIT >= 54 && Math.min(...deg) >= 13) corners = next;
@@ -88,7 +94,7 @@ visual('math-trig-any-triangle', (stage) => {
     at: () => corners[i], to: (x, y) => pull(i, x, y),
     axes: [['sideways', 0], ['up and down', 1]].map(([way, k]) => ({
       label: `The corner of ${ANGLES[i]}, ${way}`, min: BOX[k], max: BOX[k + 2], step: 2, get: () => corners[i][k],
-      set: (v) => pull(i, k ? corners[i][0] : v, k ? v : corners[i][1]), say: () => `${ANGLES[i]} is ${whole(measure(corners).deg)[i]}°`,
+      set: (v) => pull(i, k ? corners[i][0] : v, k ? v : corners[i][1], 1), say: () => `${ANGLES[i]} is ${whole(measure(corners).deg)[i]}°`,
     })),
   }));
   const gamma = () => measure(corners).deg[2];
@@ -96,7 +102,7 @@ visual('math-trig-any-triangle', (stage) => {
   return {
     checks: {
       blunt: () => mode === 0 && Math.max(...measure(corners).deg) >= 110,
-      right: () => mode === 1 && Math.abs(gamma() - 90) < 0.8,
+      right: () => mode === 1 && Math.abs(gamma() - 90) < 0.1,
       wide: () => mode === 1 && gamma() >= 120,
     },
     solve: { blunt: set(0, [140, 172], [290, 172], [60, 60]), right: set(1, [58, 172], [298, 172], [106, 76]), wide: set(1, [58, 172], [298, 172], [164, 116]) },

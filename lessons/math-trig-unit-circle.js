@@ -53,15 +53,15 @@ visual('math-trig-unit-circle', (stage) => {
   stage.drawn(draw);
   stage.numbers(() => `**α = ${turn}°** | [a:cos α ${is(cos())}] | [c:sin α ${is(sin())}]`);
   stage.handle({
-    at: () => [X + R * cos(), Y - R * sin()], to: (x, y) => to(Math.atan2(Y - y, x - X) * 180 / Math.PI),
+    at: () => [X + R * cos(), Y - R * sin()], to: (x, y) => { const d = Math.atan2(Y - y, x - X) * 180 / Math.PI, known = Math.round(d / 15) * 15; to(Math.abs(d - known) < 2 ? known : d); }, // it catches at 30°, 45° and the like
     axes: [{ label: 'The angle alpha', min: 0, max: 359, step: 1, get: () => turn, set: to, say: (v) => `${v}°` }],
   });
   const set = (d) => () => { to(d); stage.update(); };
   return {
     checks: {
       fourth: () => cos() > 0.05 && sin() < -0.05,
-      twin: () => Math.abs(turn - 150) <= 1,
-      halves: () => Math.abs(turn - 225) <= 1,
+      twin: () => turn === 150,
+      halves: () => turn === 225,
     },
     solve: { fourth: set(310), twin: set(150), halves: set(225) },
   };
