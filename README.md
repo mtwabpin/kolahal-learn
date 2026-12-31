@@ -1,0 +1,45 @@
+# kolahal-learn
+
+Lessons in math, physics, chemistry, biology and programming, for grades 6 to 12. A lesson takes some minutes: a guess, a drawing you move
+with a finger, what it is called, and a few questions. The questions come back days later until you know them.
+
+The same lessons make three things:
+
+- **A website** that works on a phone, a tablet and a computer, and without a network once a chapter was saved.
+- **A plugin for [Kolahal](https://github.com/mtwabpin/kolahal)**, `learn`, with pages for the subjects and a widget. It needs Kolahal 1.28.0.
+- **Upright films** for short videos: each lesson has a film mode, and a tool that makes a video file of it.
+
+No accounts, no ads and nothing sent anywhere: what someone has learned stays on their device.
+
+## What is where
+
+| | |
+|---|---|
+| `courses/<subject>/<chapter>.json` | the words of the lessons: guesses, tasks, explanations, questions |
+| `lessons/<name>.js` | the drawings, one for each lesson, and `kit.js`, which draws everything else of a lesson |
+| `shared/progress.js` | when a question comes back, for the website and the plugin |
+| `site/` | the website's pages, and `site/film/` the film mode |
+| `plugin/` | the plugin's code |
+| `tools/` | what makes and checks all of it, see `tools/README.md` |
+| `docs/lessons.md` | how to write a lesson |
+
+`courses/` and `lessons/` are the only place where a lesson is written. The website, the plugin and the films are made from them and aren't
+kept here.
+
+## Try it
+
+Node 22 or later, nothing to install:
+
+```
+node tools/site.mjs       # makes the website in out/
+node tools/serve.mjs      # shows it at http://localhost:8080/learn/
+node tools/plugin.mjs     # makes the plugin in out-plugin/
+node tools/check.mjs      # what is wrong with the lessons' data
+```
+
+## A mistake, or a lesson to add
+
+A wrong fact, a wrong answer or a sentence that is hard to follow: open an issue with the lesson's address. For a lesson of your own, read
+`docs/lessons.md`, copy `courses/chemistry/atoms.json` and its drawing, and look at it with `tools/run.sh look.mjs <subject>/<chapter>`.
+
+The code and the lessons are under the MIT license.
