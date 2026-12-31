@@ -29,30 +29,41 @@ visual('physics-two-slits', (stage) => {
   /** A color of the theme as [red, green, blue]. */
   const rgb = (name) => { pen.fillStyle = stage.color(name); pen.fillRect(0, 0, 1, 1); return pen.getImageData(0, 0, 1, 1).data; };
   const words = () => { const n = round(longer(point), 1); return n === 0 ? 'both equally long' : `≈ ${n} ${n === 1 ? 'wave' : 'waves'} longer`; };
-  let known = '', far = [];
+  // What stays the same from one moment to the next is worked out only when something was moved: for each cell the two parts of its
+  // swing, the light on the screen, and all the shapes.
+  let known = '', light = [0, 0, 0], swing = [], stripesOf = null, shapes = '';
   function draw() {
-    const [, color] = LIGHTS[kind], [r, gr, b] = rgb(color), turn = TAU / wave();
-    if (known !== `${apart}`) {
-      known = `${apart}`;
-      far = [-1, 1].map((s) => { const list = new Float32Array(wide * tall); for (let j = 0, k = 0; j < tall; j++) for (let i = 0; i < wide; i++, k++) list[k] = Math.hypot(i * CELL + 1, j * CELL + 1 - MID - s * apart / 2); return list; });
+    const name = LIGHTS[kind][1], color = stage.color(name), turn = TAU / wave(), [ct, st] = [Math.cos(t * TAU), Math.sin(t * TAU)];
+    // Light and dark along a line, without a seam between the steps.
+    const shade = (x2, y2, steps, f) => { const s = g.createLinearGradient(0, 0, x2, y2); for (let i = 0; i <= steps; i++) s.addColorStop(i / steps, `rgba(${light},${Math.max(0, f(i / steps)).toFixed(3)})`); return s; };
+    if (known !== `${apart} ${kind} ${color}`) {
+      known = `${apart} ${kind} ${color}`;
+      light = [...rgb(name)].slice(0, 3);
+      swing = [new Float32Array(wide * tall), new Float32Array(wide * tall)];
+      for (let j = 0, k = 0; j < tall; j++) {
+        for (let i = 0; i < wide; i++, k++) {
+          const [p, q] = [-1, 1].map((s) => Math.hypot(i * CELL + 1, j * CELL + 1 - MID - s * apart / 2) * turn);
+          swing[0][k] = (Math.cos(p) + Math.cos(q)) / 2;
+          swing[1][k] = (Math.sin(p) + Math.sin(q)) / 2;
+          [cells.data[4 * k], cells.data[4 * k + 1], cells.data[4 * k + 2]] = light;
+        }
+      }
+      stripesOf = shade(0, H, 100, (k) => bright(MID - k * H));
     }
-    for (let k = 0; k < wide * tall; k++) {
-      const v = (Math.cos((far[0][k]) * turn - t * TAU) + Math.cos(far[1][k] * turn - t * TAU)) / 2;
-      cells.data[4 * k] = r; cells.data[4 * k + 1] = gr; cells.data[4 * k + 2] = b;
-      cells.data[4 * k + 3] = v > 0 ? 225 * v : 0;
-    }
+    // cos(way − time) = cos(way) · cos(time) + sin(way) · sin(time), and the alpha is cut off at 0 by itself.
+    for (let k = 0; k < wide * tall; k++) cells.data[4 * k + 3] = 225 * (swing[0][k] * ct + swing[1][k] * st);
     pen.putImageData(cells, 0, 0);
     g.clear();
     g.drawImage(small, WALL, 0, SCREEN - WALL, H);
-    // Light and dark along a line, without a seam between the steps.
-    const shade = (x2, y2, steps, f) => { const s = g.createLinearGradient(0, 0, x2, y2); for (let i = 0; i <= steps; i++) s.addColorStop(i / steps, `rgba(${r},${gr},${b},${Math.max(0, f(i / steps)).toFixed(3)})`); return s; };
     g.fillStyle = shade(WALL, 0, 48, (k) => Math.cos((k - 1) * WALL * turn - t * TAU) * 0.8);
     g.fillRect(0, 0, WALL, H);
     // The screen: dark, and lit where the waves are strong.
     g.fillStyle = '#000';
     g.fillRect(SCREEN, 0, 26, H);
-    g.fillStyle = shade(0, H, 100, (k) => bright(MID - k * H));
+    g.fillStyle = stripesOf;
     g.fillRect(SCREEN, 0, 26, H);
+    if (shapes === `${apart} ${kind} ${point}`) return;
+    shapes = `${apart} ${kind} ${point}`;
     let d = '';
     for (let y = 2; y <= H - 2; y += 3) d += `${d ? 'L' : 'M'}${round(SCREEN + 30 + 28 * bright(MID - y), 1)} ${y}`;
     svg.set(curve, { d });

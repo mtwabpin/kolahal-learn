@@ -17,7 +17,7 @@ visual('physics-mirror-ray', (stage) => {
   for (let x = 8; x < W; x += 12) marks += `M${x} ${MID + 3}l-6 8`;
   svg.add('path', { d: marks, class: 'f' });
   svg.add('line', { x1: 2, x2: W - 2, y1: MID, y2: MID, class: 'f heavy' });
-  svg.add('text', { x: W - 8, y: H - 10, class: 'end' }, 'behind the mirror');
+  const where = svg.add('text', { y: H - 10 }, 'behind the mirror');
   const old = svg.group(), back = svg.add('path', { class: 'b dashed bold' });
   const upright = svg.add('line', { y1: MID, y2: MID - 92, class: 'f dashed' });
   const arcs = ['c', 'd'].map((c) => ({ line: svg.add('path', { class: `${c} bold` }), text: svg.add('text', { class: `${c} strong middle` }) }));
@@ -51,7 +51,10 @@ visual('physics-mirror-ray', (stage) => {
     arcs.forEach(({ line, text }, i) => {
       const s = i ? way : -way, r = 34, t = a > 0.72 ? a / 2 : a + 0.36, l = a > 0.72 ? 60 : 54;
       svg.set(line, { d: a < 0.03 ? '' : `M${p} ${MID - r}A${r} ${r} 0 0 ${s > 0 ? 1 : 0} ${p + s * r * Math.sin(a)} ${MID - r * Math.cos(a)}` });
-      svg.set(text, { x: limit(p + s * l * Math.sin(t), 20, W - 20), y: MID - l * Math.cos(t) + 5 }, `${Math.round(angle())}°`);
+      const tx = limit(p + s * l * Math.sin(t), 20, W - 20), ty = MID - l * Math.cos(t);
+      svg.set(text, { x: tx, y: ty + 5 }, `${Math.round(angle())}°`);
+      // Not over the lamp or the eye. The line below has it too.
+      svg.show(text, [lamp, eye].every((o) => Math.hypot(X(o.x) - tx, Y(o.y) - ty) > 32));
     });
     const [lx, ly] = [X(lamp.x), Y(lamp.y)], [vx, vy] = [X(eye.x), Y(eye.y)];
     for (const e of light) svg.set(e, { cx: lx, cy: ly });
@@ -61,14 +64,17 @@ visual('physics-mirror-ray', (stage) => {
     for (const e of [grip, halo]) svg.set(e, { cx: p });
     svg.show(image, found);
     svg.set(glow, { cx: lx, cy: Y(-lamp.y) });
-    svg.set(word, { x: lx + (lx > hitX() ? 40 : -40), y: Y(-lamp.y) + 5 });
+    // Its name on the side away from the lines, and under it where there is no room at the side.
+    const side = lx + (lx > hitX() ? 40 : -40), room = side > 24 && side < W - 24;
+    svg.set(word, { x: room ? side : lx, y: Y(-lamp.y) + (room ? 5 : 27) });
+    svg.set(where, { x: lx > W / 2 ? 8 : W - 8, class: lx > W / 2 ? '' : 'end' });
   }
   stage.drawn(draw);
   stage.numbers(() => `[c:Angle in] ≈ ${Math.round(angle())}° | [d:Angle out] ≈ ${Math.round(angle())}°`);
-  const aim = (x) => { x = limit(x, -SIDE, SIDE); hit = Math.abs(x - right()) < 0.3 ? right() : x; };
+  const aim = (x) => { x = limit(x, 1 - SIDE, SIDE - 1); hit = Math.abs(x - right()) < 0.3 ? right() : x; };
   stage.handle({
     at: () => [X(hit), MID], way: 'sideways', to: (x) => aim((x - W / 2) / N),
-    axes: [{ label: 'Where the ray meets the mirror', min: -SIDE, max: SIDE, step: 0.25, get: () => hit, set: aim, say: (n) => say(n, 1) }],
+    axes: [{ label: 'Where the ray meets the mirror', min: 1 - SIDE, max: SIDE - 1, step: 0.25, get: () => hit, set: aim, say: (n) => say(n, 1) }],
   });
   const put = (thing, other, moved) => (x, y) => {
     [x, y] = [limit(Math.round(x), -SIDE + 1, SIDE - 1), limit(Math.round(y), 2, DEEP - 1)];
