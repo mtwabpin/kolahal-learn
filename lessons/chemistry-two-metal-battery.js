@@ -79,7 +79,7 @@ visual('chemistry-two-metal-battery', (stage) => {
   }));
   stage.numbers(() => {
     const v = voltage(), [g, t] = [METALS[chosen[giver()]], METALS[chosen[1 - giver()]]];
-    if (!v) return '**0 V** | twice the same metal';
+    if (!v) return '**0 V** | the same metal twice: no current';
     return `**${v.toFixed(2)} V** | ${bridge ? `${g.symbol} gives electrons, at ${t.symbol} they are taken` : 'no current without the bridge'}`;
   });
   stage.buttons([[() => (bridge ? 'Take the salt bridge out' : 'Put the salt bridge in'), () => { bridge = !bridge; }]]);

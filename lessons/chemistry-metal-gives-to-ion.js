@@ -26,9 +26,11 @@ visual('chemistry-metal-gives-to-ion', (stage) => {
       back.add('rect', { x: x - 37, y: TOP + 14, width: 74, height: FLOOR - TOP - 14, rx: 6, class: 'plain', style: 'fill:var(--info);fill-opacity:.13' });
       back.add('path', { d: `M${x - 37} ${TOP}V${FLOOR - 6}q0 6 6 6h62q6 0 6 -6V${TOP}`, class: 'f bold' });
       // Eight ions. Those that took electrons are gone from the water, and ions of the strip are there in their place.
+      // Three for three, but for silver two for four: each of its ions takes only one electron.
+      const kept = reacts ? (metal.charge === 2 ? 5 : 4) : 8;
       for (let k = 0; k < 8; k++) {
-        const other = reacts && k >= 5 && (metal.charge === 2 || k < 7), gone = reacts && k >= 5 && !other;
-        if (!gone) back.add('circle', { cx: x + (k % 2 ? 1 : -1) * (k % 4 < 2 ? 29 : 21), cy: TOP + 26 + k * 8.6, r: 4.5, class: `${reacts && k >= 5 ? METALS[strip].color : metal.color} dot`, style: 'stroke-width:1' });
+        const other = k >= kept && (metal.charge === 2 || k < 6), gone = k >= kept && !other;
+        if (!gone) back.add('circle', { cx: x + (k % 2 ? 1 : -1) * (k % 4 < 2 ? 29 : 21), cy: TOP + 26 + k * 8.6, r: 4.5, class: `${other ? METALS[strip].color : metal.color} dot`, style: 'stroke-width:1' });
       }
       back.add('text', { x, y: FLOOR + 19, class: `${metal.color} strong middle` }, metal.ion);
       const from = METALS.filter((_, s) => tried.has(`${s} ${b}`) && gives(s, b)).map((m) => m.symbol);
@@ -61,9 +63,11 @@ visual('chemistry-metal-gives-to-ion', (stage) => {
     return gives(strip, beaker) ? `**${s.symbol} gives**, ${b.ion} takes | ${s.symbol} + ${two}${b.ion} → ${s.ion} + ${two}${b.symbol}` : `**Nothing happens**: ${s.symbol} gives no electrons to ${b.ion}`;
   });
   const has = (...list) => list.every((k) => tried.has(k));
+  const film = (s, ...list) => async (finger) => { for (const b of list) await finger.move(place(s), [X(b), IN], 0.9); };
   const go = (...list) => () => { for (const [s, b] of list) { put(s, b); stage.update(); } };
   return {
     checks: { silver: () => has('2 3'), all: () => has('0 1', '0 2', '0 3'), none: () => has('3 0', '3 1', '3 2') },
     solve: { silver: go([2, 3]), all: go([0, 1], [0, 2], [0, 3]), none: go([3, 0], [3, 1], [3, 2]) },
+    film: { all: film(0, 1, 2, 3), none: film(3, 0, 1, 2) },
   };
 });

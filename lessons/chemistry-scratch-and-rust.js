@@ -47,7 +47,7 @@ visual('chemistry-scratch-and-rust', (stage) => {
     }
     if (through) {
       over.add('text', { x: X + (gives ? floor + lost() + 30 : (notch + spot) / 2 + 4), y: IRON + (gives ? 34 : 42), class: 'a strong middle' }, 'e⁻');
-      over.add('text', { x: X + (gives ? wide + lost() + 18 : 0), y: gives ? SURFACE - 9 : IRON - 28, class: `${gives ? color : 'c'} strong middle` }, gives ? 'Zn²⁺' : 'Fe²⁺');
+      over.add('text', { x: X + (gives ? Math.min(wide + lost() + 18, 132) : 0), y: gives ? SURFACE - 9 : IRON - 28, class: `${gives ? color : 'c'} strong middle` }, gives ? 'Zn²⁺' : 'Fe²⁺');
     } else for (const h of heads) h.show(false);
     over.add('circle', { cx: X, cy: tip, r: 14, class: 'halo' });
     over.add('circle', { cx: X, cy: tip, r: 8, class: 'grip' });

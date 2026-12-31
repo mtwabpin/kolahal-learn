@@ -1,7 +1,7 @@
 // Electrolysis: a finger turns the crank of a generator, which pushes electrons through water. Each turn is four of
 // them: two molecules of hydrogen on one side, one of oxygen on the other.
 visual('chemistry-crank-splits-water', (stage) => {
-  const EACH = 4, MOST = 6;
+  const EACH = 4, MOST = 3;
   let turns = 0, most = 0;
   const electrons = () => Math.floor(turns * EACH + 1e-6), hydrogen = () => Math.floor(electrons() / 2), oxygen = () => Math.floor(electrons() / 4);
 
@@ -45,10 +45,10 @@ visual('chemistry-crank-splits-water', (stage) => {
     }
     [hydrogen(), oxygen()].forEach((n, i) => {
       for (let k = 0; k < n; k++) {
-        const x = TUBES[i] + (k % 2 ? 12 : -12), y = TOP + 13 + Math.floor(k / 2) * ROW, r = i ? 6.5 : 5;
+        const x = TUBES[i] + (k % 2 ? 12 : -12), y = TOP + 13 + k * ROW, r = i ? 6.5 : 5;
         for (const s of [-1, 1]) gas.add('circle', { cx: x + s * r * 0.8, cy: y, r, class: `${i ? 'a' : 'c'} dot`, style: 'stroke-width:1' });
       }
-      const level = TOP + (n ? 4 + n / 2 * ROW : 1);
+      const level = TOP + (n ? 4 + n * ROW : 1);
       svg.set(water[i], { y: level, height: BOTTOM - level });
       if (n) gas.add('line', { x1: TUBES[i] - 25, x2: TUBES[i] + 25, y1: level, y2: level, class: 'a' });
     });
@@ -59,13 +59,18 @@ visual('chemistry-crank-splits-water', (stage) => {
   const set = (v) => { turns = limit(v, 0, MOST); };
   stage.handle({
     at: hand,
-    to: (x, y) => { const by = Math.atan2(y - CY, x - CX) - angle(); set(turns + Math.atan2(Math.sin(by), Math.cos(by)) / TAU); },
+    to: (x, y) => {
+      const by = Math.atan2(y - CY, x - CX) - angle(), part = Math.atan2(Math.sin(by), Math.cos(by)) / TAU;
+      // At either end the crank stops. A finger that goes on round it doesn't turn it the other way.
+      if ((turns === MOST && part < -0.25) || (turns === 0 && part > 0.25)) return;
+      set(turns + part);
+    },
     axes: [{ label: 'Turns of the crank', min: 0, max: MOST, step: 0.25, get: () => turns, set, say: (v) => say(v, 2) }],
   });
   stage.numbers(() => `[b:electrons]: **${electrons()}** | [c:H₂]: **${hydrogen()}** | [a:O₂]: **${oxygen()}**`);
   const go = (v) => () => { set(v); stage.update(); };
   return {
-    checks: { one: () => oxygen() >= 1, full: () => hydrogen() >= 12, back: () => most >= 1 && electrons() === 0 },
-    solve: { one: go(1.05), full: go(6), back: go(0) },
+    checks: { one: () => oxygen() === 1, full: () => hydrogen() === 6, back: () => most >= 1 && electrons() === 0 },
+    solve: { one: go(1.05), full: go(3), back: go(0) },
   };
 });
