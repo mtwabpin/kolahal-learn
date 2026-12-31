@@ -23,8 +23,9 @@ visual('math-money-basket', (stage) => {
   });
   const count = svg.add('text', { x: X0, y: BASE + 42, class: 'b strong' });
   const knob = svg.group();
-  knob.add('circle', { r: 14, class: 'e halo' });
-  knob.add('circle', { r: 8, class: 'e grip' });
+  // Not in the accent: in a light theme that is close to the red of the price.
+  knob.add('circle', { r: 14, class: 'd halo' });
+  knob.add('circle', { r: 8, class: 'd grip' });
   stage.drawn(() => {
     const [x, y] = place(), n = buys(), corner = (k) => place(k).map((v) => round(v, 1)).join(' ');
     svg.set(way, { d: `M${Array.from({ length: MOST + 1 }, (_, k) => corner(k)).join('L')}` });

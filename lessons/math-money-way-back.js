@@ -43,9 +43,10 @@ visual('math-money-way-back', (stage) => {
   stage.numbers(() => `${START} · [b:${say(1 + one / 100)}] · [d:${say(1 + two / 100)}] ${is(last(), 1)}`);
   const setTwo = (v) => { two = limit(Math.round(v), LEAST, Math.min(MOST, Math.floor((TALL / first() - 1) * 100 + 1e-6))); };
   const setOne = (v) => { one = limit(snap(v, 5), LEAST, MOST); setTwo(two); };
+  // The last column catches at the level of the first.
   for (const [i, label, get, set, before] of [[1, 'First change, in percent', () => one, setOne, () => START], [2, 'Second change, in percent', () => two, setTwo, first]]) {
     stage.handle({
-      at: () => [XS[i] + WIDE / 2, top(i === 1 ? first() : last())], to: (x, y) => set(((BASE - y) / UNIT / before() - 1) * 100), way: 'upright',
+      at: () => [XS[i] + WIDE / 2, top(i === 1 ? first() : last())], to: (x, y) => set(((i === 2 && Math.abs(y - top(START)) < 4 ? START : (BASE - y) / UNIT) / before() - 1) * 100), way: 'upright',
       axes: [{ label, min: LEAST, max: MOST, step: i === 1 ? 5 : 1, get, set, say: percent }],
     });
   }

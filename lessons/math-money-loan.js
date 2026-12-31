@@ -54,6 +54,8 @@ visual('math-money-loan', (stage) => {
     at: () => [332, P(payment)], to: (x, y) => set((PAID[1] - y) / (PAID[1] - PAID[0]) * MOST), way: 'upright',
     axes: [{ label: 'Payment each month', min: LEAST, max: MOST, step: 5, get: () => payment, set }],
   });
+  // One step is a small move of the finger, so there are buttons for it too.
+  stage.stepper({ label: 'Payment', color: 'b', min: LEAST, max: MOST, step: 5, get: () => payment, set });
   const go = (v) => () => { payment = v; stage.update(); }, done = (v) => () => payment === v;
   return { checks: { half: done(200), five: done(225), never: done(100) }, solve: { half: go(200), five: go(225), never: go(100) } };
 });
