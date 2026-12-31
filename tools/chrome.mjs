@@ -12,11 +12,11 @@ const found = () => {
   throw new Error('No Chrome or Chromium. Set CHROME to its path');
 };
 
-/** Opens a browser and gives a page: { send, js, open, errors, picture, close }. */
-export async function browser() {
+/** Opens a browser and gives a page. calm: as if the person had animations off, so that pictures are always the same. Gives { send, js, open, errors, picture, close }. */
+export async function browser({ calm = true } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'learn-'));
   const process_ = spawn(found(), ['--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-first-run', '--hide-scrollbars', '--disable-extensions',
-    '--disable-background-networking', '--allow-file-access-from-files', '--touch-events=enabled', '--force-prefers-reduced-motion', `--user-data-dir=${dir}`, '--remote-debugging-port=0', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+    '--disable-background-networking', '--allow-file-access-from-files', '--touch-events=enabled', ...(calm ? ['--force-prefers-reduced-motion'] : []), `--user-data-dir=${dir}`, '--remote-debugging-port=0', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const port = await new Promise((good, bad) => {
     let text = '';
     process_.stderr.on('data', (d) => { text += d; const m = /127\.0\.0\.1:(\d+)/.exec(text); if (m) good(m[1]); });

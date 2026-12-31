@@ -250,7 +250,7 @@ const themed = new Set();
 class Stage {
   /** [box] is where the drawing goes, and [controls] what changes it. changed() is called when something in it was. */
   constructor(box, controls, changed) {
-    Object.assign(this, { box, controls, changed, ends: [], again: [], calm: matchMedia('(prefers-reduced-motion: reduce)').matches });
+    Object.assign(this, { box, controls, changed, ends: [], again: [], parts: [], calm: matchMedia('(prefers-reduced-motion: reduce)').matches });
   }
 
   /** The value of a color of the theme, for a canvas: color('accent'), or color('a') to color('f') for the colors of a lesson. */
@@ -335,6 +335,14 @@ class Stage {
     return [(event.clientX - b.left) * this.view.width / b.width, (event.clientY - b.top) * this.view.height / b.height];
   }
 
+  /**
+   * What a finger can move here, in the order it was made: parts, for the film (site/film), which moves them from where they are to
+   * where solve() puts them. Each has a kind, its element, and get() and set(value) of its numbers: a list with one, or one for each axis of a handle.
+   */
+  part(kind, box, axes, more) {
+    this.parts.push({ kind, box, axes, get: () => axes.map((a) => a.get()), set: (list) => { axes.forEach((a, i) => a.set(list[i])); this.update(); }, ...more });
+  }
+
   /** Calls act(x, y) for a tap on the drawing. */
   tap(act) {
     let from = null;
@@ -389,6 +397,7 @@ class Stage {
     this.box.append(box);
     this.again.push(again);
     again();
+    this.part('handle', box, axes, { at });
     return { show: (on) => { box.hidden = !on; } };
   }
 
@@ -425,6 +434,7 @@ class Stage {
     input.addEventListener('input', () => { set(Number(input.value)); this.update(); });
     const box = make('div', `slider ${color}`, name, input);
     this.controls.append(box);
+    this.part('slider', box, [{ get, set, min, max, step }]);
     this.again.push(again);
     again();
     return { show: (on) => { box.hidden = !on; } };
@@ -444,6 +454,7 @@ class Stage {
     };
     const box = make('div', `stepper ${color}`, make('span', 'name', make('b', '', label)), less, out, more);
     this.controls.append(box);
+    this.part('stepper', box, [{ get, set, min, max, step }], { less, more });
     this.again.push(again);
     again();
     return { show: (on) => { box.hidden = !on; } };
@@ -457,6 +468,7 @@ class Stage {
     const all = options.map((o, i) => button([rich(o)], '', () => { set(i); this.update(); }));
     box.append(...all);
     this.controls.append(box);
+    this.part('choice', box, [{ get, set, min: 0, max: options.length - 1, step: 1 }], { all });
     const again = () => all.forEach((b, i) => { b.classList.toggle('on', get() === i); b.setAttribute('aria-pressed', get() === i); });
     this.again.push(again);
     again();
@@ -472,6 +484,7 @@ class Stage {
       row.append(b);
     }
     this.controls.append(row);
+    this.part('buttons', row, [], { all: [...row.children] });
     return { show: (on) => { row.hidden = !on; } };
   }
 
