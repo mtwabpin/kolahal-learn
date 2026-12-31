@@ -143,11 +143,17 @@ const own = (run) => ({
     const tap = () => { if (done) return; done = true; const s = spot([x, y]), e = document.elementFromPoint(...s) ?? F.now.box; send(e, 'pointerdown', s); send(e, 'pointerup', s); e.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: s[0], clientY: s[1] })); F.now.stage.update(); };
     return run({ kind: 'own', travel: 0.45, act: 0.3, after: 0.3, place: () => spot([x, y]), start: () => { done = false; }, step: (p) => { if (p > 0.5) tap(); }, end: tap });
   },
-  press: (words, after = 0.3) => run(pressButton(() => {
-    const all = [...F.now.controls.querySelectorAll('button'), ...F.now.box.querySelectorAll('button')], b = all.find((x) => x.textContent === words || x.ariaLabel === words);
-    if (!b) throw new Error(`The drawing has no button "${words}"`);
-    return b;
-  }, after)),
+  press: (words, after = 0.3) => {
+    // The button stays the same one when its words change as it is pressed.
+    const same = (x) => (x ?? '').normalize('NFKC').replace(/\s+/g, ' ').trim();
+    let b = null;
+    return run(pressButton(() => {
+      if (b?.isConnected) return b;
+      b = [...F.now.controls.querySelectorAll('button'), ...F.now.box.querySelectorAll('button')].find((x) => same(x.textContent) === same(words) || same(x.ariaLabel) === same(words));
+      if (!b) throw new Error(`The drawing has no button "${words}"`);
+      return b;
+    }, after));
+  },
   set: (part, ...values) => run(movePart(part, { values, at: F.now.stage.parts[part].at?.() })),
   wait: (seconds) => run(waiting(seconds)),
 });

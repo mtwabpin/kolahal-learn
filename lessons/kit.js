@@ -309,6 +309,7 @@ class Stage {
     const set = (e, attributes, text) => {
       for (const [k, v] of Object.entries(attributes ?? {})) {
         if (v === null || v === undefined) e.removeAttribute(k);
+        else if (k === 'style' && e.style.display === 'none') { e.setAttribute(k, v); e.style.display = 'none'; } // show(e, false) still counts
         else e.setAttribute(k, typeof v === 'number' ? String(Math.round(v * 100) / 100) : v);
       }
       if (text !== undefined && e.textContent !== String(text)) e.textContent = text;
