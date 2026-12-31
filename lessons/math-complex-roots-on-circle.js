@@ -39,7 +39,7 @@ visual('math-complex-roots-on-circle', (stage) => {
     const [l, d] = root(0), close = Math.hypot(w[0] - all[0][0], w[1] - all[0][1]) < 34;
     [[r, turn, 26, 0], [l, d, close ? -24 : 21, close ? 16 : 0]].forEach(([l, d, far, side], k) => {
       const [x, y] = see(l + far / U, d), t = rad(d);
-      svg.set(names[k], { x: x - Math.sin(t) * side, y: y - Math.cos(t) * side + 5 });
+      svg.set(names[k], { x: x - Math.sin(t) * side, y: limit(y - Math.cos(t) * side + 5, 14, H - 5) });
     });
   }
   stage.drawn(draw);

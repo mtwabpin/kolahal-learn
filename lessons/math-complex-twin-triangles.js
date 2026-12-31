@@ -38,7 +38,7 @@ visual('math-complex-twin-triangles', (stage) => {
     svg.set(halo, { cx: see(z)[0], cy: see(z)[1] });
     [[z, 24, 23], [p, 28, 17]].forEach(([v, far, up], k) => {
       const l = long(v) || 1, [x, y] = see(v), level = k && Math.abs(v[1]) < 0.3 * l; // a level arrow has its name over it
-      svg.set(names[k], { x: limit(level ? x - Math.sign(v[0]) * 16 : x + v[0] / l * far, 22, W - 22), y: limit(level ? y - 12 : y - v[1] / l * up + 5, 14, H - 5) });
+      svg.set(names[k], { x: limit(level ? x - Math.sign(v[0]) * 16 : x + v[0] / l * far, 22, W - 22), y: limit(level ? y + (Math.hypot(v[0] - w[0], v[1] - w[1]) < 1.7 ? 24 : -12) : y - v[1] / l * up + 5, 14, H - 5) });
     });
     // z on w: one name for the place is enough.
     svg.show(names[0], z.join() !== w.join());
