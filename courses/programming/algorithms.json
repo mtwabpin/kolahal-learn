@@ -1,0 +1,583 @@
+{
+  "id": "algorithms",
+  "title": "Algorithms",
+  "about": "Search, sort and find a way, and see how much work it takes",
+  "level": "Grades 8 to 12",
+  "lessons": [
+    {
+      "id": "sorted-search",
+      "title": "Finding a name in a sorted list",
+      "about": "Throw away half of the cards with each look",
+      "minutes": 5,
+      "guess": {
+        "ask": "A list has a million names, in order of the alphabet. You look for one of them. How many names do you have to look at, at most, if you are clever about it?",
+        "options": ["About 500 000", "About 1000", "About 20"],
+        "right": 2,
+        "then": "Each look in the middle throws away half of what is left. After 20 halvings, a million is down to one."
+      },
+      "move": {
+        "visual": "programming-sorted-search",
+        "say": "The cards are in order, but closed. Pull the [e:arrow] to a card and open it. What can't be right any more goes away.",
+        "tasks": [
+          {
+            "check": "first",
+            "ask": "Find the name that is asked for.",
+            "done": "Each card you opened told you about all the cards on one side of it as well."
+          },
+          {
+            "check": "five",
+            "ask": "Press **New search**, and find the next name with at most 5 looks.",
+            "done": "Open the one in the middle and 31 cards become 15, then 7, 3 and 1. That is never more than 5 looks."
+          },
+          {
+            "check": "thousand",
+            "ask": "Now 1000 numbers, in at most 10 looks.",
+            "done": "About 32 times as many cards, but only 5 looks more."
+          }
+        ]
+      },
+      "name": {
+        "text": ["This is **binary search**: look in the middle of what is left, and keep the half where the name can be. It works only when the list is **sorted**, because only then does one card say something about its neighbors.", "Looking at one card after another is **linear search**. For a million names it takes up to a million looks. With halving it takes 20, since 20 doublings of 1 are a little more than a million:"],
+        "formula": "2^{20} = 1048576",
+        "terms": [
+          ["Algorithm", "A clear list of steps that solves a kind of problem"],
+          ["Sorted", "In order, such as by the alphabet or by size"]
+        ],
+        "more": ["After each look the arrow goes to the middle by itself. You could open another card and be lucky, but only the middle promises that at least half goes away."]
+      },
+      "questions": [
+        {
+          "ask": "A sorted list has 127 names. How many looks does binary search need at most?",
+          "number": 7,
+          "hint": "The card you open is gone too: 127 becomes 63. Go on until one is left, and look at that one.",
+          "why": "127, 63, 31, 15, 7, 3, 1: seven looks, with the last one at the only card left."
+        },
+        {
+          "ask": "A pile of cards is in no order. What is a safe way to find one of them?",
+          "options": ["Look in the middle, and throw away one half", "Look at one after another", "Look at every second card"],
+          "right": 1,
+          "why": ["The card in the middle says nothing about where the others are, so the right one may be thrown away.", "Without an order, each card tells only about itself.", "The one you want may be among those you left out."]
+        },
+        {
+          "ask": "A sorted list grows from one million names to two million. How many more looks does binary search need at most?",
+          "options": ["1", "20", "1 000 000"],
+          "right": 0,
+          "why": ["The first look brings two million back to one million.", "That would be twice the work. But one look is enough to halve the list.", "That is the growth when you look at one after another."]
+        },
+        {
+          "ask": "The middle is between low and high. The name there comes too early, so the search goes on behind it. What is low now?",
+          "code": ["low = 10", "high = 20", "middle = (low + high) // 2", "low = middle + 1"],
+          "number": 16,
+          "hint": "// divides and leaves out what is behind the point. Work out middle first.",
+          "why": "(10 + 20) // 2 = 15. The card 15 was seen already, so the search goes on at 16."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A sorted list has 15 names. How many looks does binary search need at most?",
+          "number": 4,
+          "hint": "15 becomes 7 after the first look.",
+          "why": "15, 7, 3, 1: four looks."
+        },
+        {
+          "ask": "Someone thinks of a whole number from 1 to 100. You said 50 and hear: larger. Which guess leaves the fewest numbers in the worst case?",
+          "options": ["51", "75", "99"],
+          "right": 1,
+          "why": ["If it is larger again, 49 numbers are left.", "It is in the middle of 51 to 100. At most 25 numbers are left.", "If it is smaller, 48 numbers are left."]
+        }
+      ],
+      "keep": "In a sorted list, one look in the middle does away with half of it. So a million names need only 20 looks.",
+      "sources": ["Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 1.1: Basic Programming Model (binary search)", "Python documentation, bisect: Array bisection algorithm"]
+    },
+    {
+      "id": "insertion-sort",
+      "title": "Sorting one by one",
+      "about": "Pull each bar to its place, and count",
+      "minutes": 5,
+      "guess": {
+        "ask": "You put 8 numbered cards in order, always comparing two of them. Does it matter for the work how they lie at the start?",
+        "options": ["No, 8 cards are 8 cards", "Yes, it can be 4 times as much work", "Yes, but by one or two comparisons at most"],
+        "right": 1,
+        "then": "With the way of this lesson, 8 cards take 7 comparisons when they are in order already, and 28 when they lie backwards."
+      },
+      "move": {
+        "visual": "programming-insertion-bars",
+        "say": "The [d:green] bars are in order. Pull the [e:marked] bar to the left, past all that are higher. It stops where it belongs.",
+        "tasks": [
+          {
+            "check": "mixed",
+            "ask": "Put all eight bars in order.",
+            "done": "Each bar was compared with its neighbor on the left until that one was lower. The dots show how often."
+          },
+          {
+            "check": "ordered",
+            "ask": "Choose **In order**, and go through it as well. Even here the program has to look.",
+            "done": "7 comparisons: one for each bar but the first. It can't know that the row is in order without comparing."
+          },
+          {
+            "check": "backwards",
+            "ask": "Now **Backwards**. How many comparisons will it be?",
+            "done": "1 + 2 + 3 + 4 + 5 + 6 + 7 = 28. Each bar has to pass all that came before it, and the dots make a staircase."
+          }
+        ]
+      },
+      "name": {
+        "text": ["This is **insertion sort**, the way many people sort cards in their hand. The left part is always in order, and the next one is put in where it belongs.", "We count **comparisons**, since that shows how the work grows on any computer. In the worst case with $n$ cards, the second needs 1, the third 2, and the last $n - 1$:"],
+        "formula": "1 + 2 + \\dots + (n - 1) = \\frac{n \\cdot (n - 1)}{2}",
+        "terms": [
+          ["Comparison", "One look at two values: which one is smaller?"],
+          ["Worst case", "The start that makes the most work. Here it is the row that lies backwards"]
+        ],
+        "more": ["The program also has to move the bars, which takes time too. Here each comparison leads to one move at most, so counting only the comparisons gives a fair picture."]
+      },
+      "questions": [
+        {
+          "ask": "Six cards lie backwards. How many comparisons does insertion sort make?",
+          "number": 15,
+          "hint": "The second card needs 1 comparison, the third 2, and so on up to the sixth.",
+          "why": "1 + 2 + 3 + 4 + 5 = 15."
+        },
+        {
+          "ask": "The cards 3, 5, 8 are in order, and 4 comes next, from the right. How many comparisons does it take to put it in?",
+          "number": 3,
+          "hint": "4 is compared with 8 first. It stops at the first card that is smaller.",
+          "why": "With 8, with 5 and with 3. The 3 is smaller, so 4 stays behind it."
+        },
+        {
+          "ask": "A list of 1000 numbers is in order, but for one new number at its end. What is true for insertion sort?",
+          "options": ["It needs about half a million comparisons", "It needs fewer than 2000 comparisons", "It can't be used here"],
+          "right": 1,
+          "why": ["That is the worst case, a list that lies backwards.", "One comparison for each of the numbers in order, and at most 999 for the new one.", "It works for any list, and is quick for one that is almost in order."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Five cards lie backwards. How many comparisons does insertion sort make?",
+          "number": 10,
+          "hint": "Add up 1, 2, 3 and so on. The first card needs none.",
+          "why": "1 + 2 + 3 + 4 = 10."
+        },
+        {
+          "ask": "Ten cards are in order already. How many comparisons does insertion sort make?",
+          "number": 9,
+          "hint": "Each card but the first is compared with its neighbor.",
+          "why": "9 cards have a neighbor on the left, and one comparison shows that each is in place."
+        }
+      ],
+      "keep": "Putting things in one by one is quick for a few, or when they are almost in order. For many it takes very long.",
+      "sources": ["Thomas H. Cormen and others, Introduction to Algorithms, chapter Getting Started: Insertion sort", "Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 2.1: Elementary Sorts"]
+    },
+    {
+      "id": "merge-sort",
+      "title": "Faster sorting",
+      "about": "Join small rows in order to larger ones",
+      "minutes": 6,
+      "guess": {
+        "ask": "Two piles of exams are each sorted by name. You want one sorted pile. What do you have to look at?",
+        "options": ["Every exam against every other", "Only the top one of each pile, again and again", "Nothing, you put one pile on the other"],
+        "right": 1,
+        "then": "The first of all is on top of one of the two piles. Take it, and the same is true for the rest."
+      },
+      "move": {
+        "visual": "programming-merge-rows",
+        "say": "Each row is in order from left to right. Compare the two front cards, [a:left] and [b:right], and tap the smaller one.",
+        "tasks": [
+          {
+            "check": "joined",
+            "ask": "Join the cards to pairs, the pairs to fours, and the fours to one row.",
+            "done": "Three rounds. When one row was empty, the rest of the other came along without a comparison."
+          },
+          {
+            "check": "twice",
+            "ask": "Now 8, 16, 32 and 64 cards, in the worst case. Find the first size where one by one takes more than twice as many comparisons.",
+            "done": "120 against 49. Twice as many cards are only one round more on the right, but four times the staircase."
+          },
+          {
+            "check": "six",
+            "ask": "Where is it more than 6 times as many?",
+            "done": "2016 against 321. The more cards there are, the greater the gain."
+          }
+        ]
+      },
+      "name": {
+        "text": ["This is **merge sort**. Split the list in halves, and those again, until each part is a single card: one card alone is always in order. Then **merge**, which means join two rows in order to one.", "Each round goes through all $\\b{n}$ cards once. The rows double each time, so there are only $\\a{\\log_2 n}$ rounds: that is how often you double 1 to get to $n$. For 8 cards it is 3."],
+        "formula": "\\text{work} \\approx \\b{n} \\cdot \\a{\\log_2 n}",
+        "terms": [
+          ["Merge", "Join two rows in order to one row in order"],
+          ["$\\log_2 n$", "How often you double 1 to reach n: $\\log_2 8 = 3$, since 2 · 2 · 2 = 8"]
+        ],
+        "more": ["The drawing starts where the splitting is done, with single cards. One by one is insertion sort, from the lesson before. Merge sort needs a second place to put the cards, which insertion sort doesn't."]
+      },
+      "questions": [
+        {
+          "ask": "The rows 2, 5, 9 and 1, 7 are merged. How many comparisons does it take?",
+          "number": 4,
+          "hint": "Take the smaller front card each time. When one row is empty, no more comparisons are needed.",
+          "why": "2 and 1, 2 and 7, 5 and 7, 9 and 7. Then only the 9 is left."
+        },
+        {
+          "ask": "How many rounds of joining do 16 single cards need?",
+          "number": 4,
+          "hint": "The rows have 1 card, then 2, then 4.",
+          "why": "1, 2, 4, 8, 16: doubled four times."
+        },
+        {
+          "ask": "Why is it enough to compare the two front cards?",
+          "options": ["Both rows are in order, so all other cards are larger than a front card", "The other cards were thrown away", "The computer compares the others in secret"],
+          "right": 0,
+          "why": ["Behind each front card there are only larger ones, so the smallest of all is one of the two.", "They are still there, and each comes to the front in its turn.", "It doesn't have to. The order of the rows says enough."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The rows 1, 2, 3 and 4, 5, 6 are merged. How many comparisons does it take?",
+          "number": 3,
+          "hint": "What happens once 1, 2 and 3 are taken?",
+          "why": "1, 2 and 3 are each compared with the 4. Then the first row is empty, and 4, 5, 6 follow."
+        },
+        {
+          "ask": "How many rounds of joining do 32 single cards need?",
+          "number": 5,
+          "hint": "How often do you double 1 to get 32?",
+          "why": "1, 2, 4, 8, 16, 32: five doublings."
+        }
+      ],
+      "keep": "Split a large problem into halves, solve those, and join the results. For sorting, that saves most of the work.",
+      "sources": ["Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 2.2: Mergesort", "Thomas H. Cormen and others, Introduction to Algorithms, chapter Getting Started: Designing algorithms"]
+    },
+    {
+      "id": "growth-of-work",
+      "title": "How the work grows",
+      "about": "Pull n, and watch four programs fall behind",
+      "minutes": 5,
+      "guess": {
+        "ask": "A program compares every photo with every other to find doubles. For 1000 photos it takes 1 second. How long for 10 000 photos?",
+        "options": ["About 10 seconds", "About 100 seconds", "About 11 seconds"],
+        "right": 1,
+        "then": "10 times as many photos, and each is compared with 10 times as many others: 10 · 10 = 100."
+      },
+      "move": {
+        "visual": "programming-growth-of-work",
+        "say": "n is how many things a program has to deal with. Each curve is one kind of program, and shows its steps. Pull [e:n].",
+        "tasks": [
+          {
+            "check": "smaller",
+            "ask": "There is one n where [c:2ⁿ] is smaller than [b:n²]. Find it.",
+            "done": "2³ = 8, and 3² = 9. At 2 and at 4 they are equal, and from 5 on 2ⁿ is always ahead."
+          },
+          {
+            "check": "tenfold",
+            "ask": "Find the first n where [c:2ⁿ] is more than 10 times as large as [b:n²].",
+            "done": "1024 against 100. At 9 it was 512 against 81, which is not yet 10 times."
+          },
+          {
+            "check": "four",
+            "ask": "Find the n where [a:log₂ n] is 4, and look at the other three.",
+            "done": "4, 16, 256 and 65 536 steps, for the same 16 things. The kind of program matters more than a fast computer."
+          }
+        ]
+      },
+      "name": {
+        "text": ["How the steps grow with n is written with a large **O**: $O(n)$, say \"order n\", grows like n. Factors are left out: 5n steps are $O(n)$ too, since twice the things are still twice the work.", "[a:O(log n)] is halving, as in binary search. [d:O(n)] looks at each thing once. [b:O(n²)] compares each with each. [c:O(2ⁿ)] tries all ways to say yes or no to each thing."],
+        "terms": [
+          ["$O(\\log n)$", "Twice as many things: one step more"],
+          ["$O(n)$", "Twice as many things: twice the work"],
+          ["$O(n^2)$", "Twice as many things: 4 times the work"],
+          ["$O(2^n)$", "One thing more: twice the work"]
+        ],
+        "more": ["O is about large n. For a few things, a program of a slower kind can be the faster one. Strictly, O says that the steps grow at most like this, for the start one looks at, mostly the worst one."]
+      },
+      "questions": [
+        {
+          "ask": "How often does this program print something, if n is 5?",
+          "code": ["for i in range(n):", "    for k in range(n):", "        print(i, k)"],
+          "number": 25,
+          "hint": "The inner loop runs from its start again for each i.",
+          "why": "5 times 5 is 25. A loop in a loop over the same things is $O(n^2)$."
+        },
+        {
+          "ask": "A program needs $2^n$ steps. For n = 20 it takes 1 second. How many seconds for n = 23?",
+          "number": 8,
+          "unit": "s",
+          "hint": "One more doubles the time. Here there are three more.",
+          "why": "2 · 2 · 2 = 8 times as long."
+        },
+        {
+          "ask": "A list with n names isn't sorted. A program looks at one after another until it finds the right one. What is its growth in the worst case?",
+          "options": ["$O(\\log n)$", "$O(n)$", "$O(n^2)$"],
+          "right": 1,
+          "fixed": true,
+          "why": ["Halving needs a sorted list.", "In the worst case it looks at each of the n names once.", "It doesn't compare names with each other, only each with the one it looks for."]
+        },
+        {
+          "ask": "Program A takes 100 · n steps, program B takes n² steps. Which one takes fewer steps for n = 1000?",
+          "options": ["A", "B", "Both take the same"],
+          "right": 0,
+          "why": ["100 · 1000 = 100 000, but 1000 · 1000 = 1 000 000. The factor 100 lost.", "B is ahead only while n is less than 100.", "They are equal at n = 100. Beyond that they differ."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A program of the kind $O(n)$ takes 3 seconds for 200 pictures. About how many seconds for 1000 pictures?",
+          "number": 15,
+          "unit": "s",
+          "hint": "How many times as many pictures are there?",
+          "why": "5 times as many pictures take 5 times as long: 5 · 3 = 15."
+        },
+        {
+          "ask": "What is $\\log_2 64$?",
+          "number": 6,
+          "hint": "How often do you double 1 to get 64?",
+          "why": "2, 4, 8, 16, 32, 64: six doublings."
+        }
+      ],
+      "keep": "Ask how the work grows when there is more to do. That decides whether a program can still be used.",
+      "sources": ["Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 1.4: Analysis of Algorithms", "Thomas H. Cormen and others, Introduction to Algorithms, part Foundations: growth of functions"]
+    },
+    {
+      "id": "recursion-tree",
+      "title": "Recursion",
+      "about": "A function that calls itself draws a tree",
+      "minutes": 6,
+      "guess": {
+        "ask": "A function calls itself. Can such a program come to an end?",
+        "options": ["No, it goes on for ever", "Yes, if in some case it doesn't call itself", "Yes, the second call ends it"],
+        "right": 1,
+        "then": "Each call must bring it closer to a case that is done without another call."
+      },
+      "move": {
+        "visual": "programming-recursive-tree",
+        "say": "tree(n) draws a branch, then calls tree(n − 1) twice, for the left and for the right. tree(0) draws a leaf. Run it with the slider.",
+        "tasks": [
+          {
+            "check": "high",
+            "ask": "Stop where 4 calls are open at the same time.",
+            "done": "A leaf. tree(3), tree(2) and tree(1) aren't finished: each waits for the call above it in the pile."
+          },
+          {
+            "check": "end",
+            "ask": "Run it to its end, and watch the pile on the way.",
+            "done": "15 calls, but never more than 4 open at once. The left side was finished before the right one began."
+          },
+          {
+            "check": "leaves",
+            "ask": "Which n gives a tree with 32 leaves? Set it, and run it to its end. You can pull the tree into another shape, too.",
+            "done": "Each n more doubles the leaves: 2, 4, 8, 16, 32. The function is as short as before."
+          }
+        ]
+      },
+      "name": {
+        "text": ["A function that calls itself is **recursive**. It has two parts: the **base case**, which is done at once, here the leaf, and the step, which hands on a smaller problem of the same kind.", "The computer keeps the open calls in a pile, the **call stack**. The newest lies on top. When it is done, the one below goes on where it had stopped."],
+        "code": ["def tree(n):", "    if n == 0:", "        draw_leaf()", "        return", "    draw_branch()", "    tree(n - 1)    # to the left", "    tree(n - 1)    # to the right"],
+        "terms": [
+          ["Base case", "The case without a further call. Without it, the calls never end"],
+          ["`return`", "Leave the function now, and go back to where it was called"]
+        ],
+        "more": ["The program is shortened: a real one also has to turn, and to go back to the foot of the branch. The text behind # is a note for people, and the computer skips it."]
+      },
+      "questions": [
+        {
+          "ask": "What does `count(3)` print?",
+          "code": ["def count(n):", "    if n == 0:", "        return", "    print(n)", "    count(n - 1)"],
+          "options": ["3, 2, 1", "1, 2, 3", "3, 2, 1, 0", "3"],
+          "right": 0,
+          "why": ["Each call prints its n and then calls the next. With 0 it returns before it prints.", "It prints first and calls then, so the largest comes first.", "With n = 0 it returns before it gets to print.", "After print it calls itself with 2, which prints too."]
+        },
+        {
+          "ask": "What number does `total(4)` give?",
+          "code": ["def total(n):", "    if n == 0:", "        return 0", "    return n + total(n - 1)"],
+          "number": 10,
+          "hint": "return with a value gives it to the one who called. total(4) is 4 + total(3).",
+          "why": "4 + 3 + 2 + 1 + 0 = 10."
+        },
+        {
+          "ask": "Someone forgets the base case. What happens in Python when the function is called?",
+          "options": ["It stops with an error after many calls", "It gives 0", "It runs once"],
+          "right": 0,
+          "why": ["The pile of open calls grows and grows, until Python stops the program with a RecursionError.", "There is no line that would give 0.", "The call in it runs each time, and leads to the next one."]
+        },
+        {
+          "ask": "`tree(4)` of this lesson is run. How many leaves does the tree have?",
+          "number": 16,
+          "hint": "tree(0) is one leaf, and each n more doubles them.",
+          "why": "1, 2, 4, 8, 16: doubled four times."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What number does `f(5)` give?",
+          "code": ["def f(n):", "    if n == 0:", "        return 1", "    return 2 * f(n - 1)"],
+          "number": 32,
+          "hint": "f(0) is 1. What are f(1) and f(2)?",
+          "why": "1 is doubled five times: 2, 4, 8, 16, 32."
+        },
+        {
+          "ask": "What does `up(3)` print?",
+          "code": ["def up(n):", "    if n == 0:", "        return", "    up(n - 1)", "    print(n)"],
+          "options": ["1, 2, 3", "3, 2, 1", "0, 1, 2, 3"],
+          "right": 0,
+          "why": ["Each call first waits for the smaller one, and prints after it.", "The call comes before print here, so the smaller numbers are printed first.", "With n = 0 it returns before it gets to print."]
+        }
+      ],
+      "keep": "Recursion solves a problem with a smaller one of the same kind, down to one that is done at once.",
+      "sources": ["Allen B. Downey, Think Python: chapters on conditionals and recursion", "Python documentation, Built-in Exceptions: RecursionError"]
+    },
+    {
+      "id": "shortest-way",
+      "title": "The shortest way",
+      "about": "Let a wave run over a map",
+      "minutes": 6,
+      "guess": {
+        "ask": "One way to school has 3 roads, another has 4. Which one is faster?",
+        "options": ["The one with 3 roads", "The one with 4 roads", "That depends on how long the roads are"],
+        "right": 2,
+        "then": "Counting roads and adding up minutes are two different questions, and can have different answers."
+      },
+      "move": {
+        "visual": "programming-shortest-way",
+        "say": "A [a:wave] runs from the start along all roads at once, equally fast on each. The number at a place says when it got there.",
+        "tasks": [
+          {
+            "check": "roads",
+            "ask": "Each road counts as 1. Let the wave run from [e:A] until it reaches Z.",
+            "done": "Three roads, A B E Z. All places at 1 were reached first, then those at 2, then Z."
+          },
+          {
+            "check": "minutes",
+            "ask": "Now count the minutes on the roads. How long does it take to Z?",
+            "done": "10 minutes, by A B D E Z. That is one road more, but the long road from B to E is left out."
+          },
+          {
+            "check": "seven",
+            "ask": "Pull the [e:start] to the place from which Z is 7 minutes away.",
+            "done": "From F it is 2 + 5 minutes over H. The way over D takes 6 + 2 + 3 = 11."
+          }
+        ]
+      },
+      "name": {
+        "text": ["Places with roads between them are a **graph**. Going out from the start in rings, first all places one road away, then all that are two away, is **breadth-first search**. It finds the way with the fewest roads.", "With minutes, always go on from the place that is reached next. That is **Dijkstra's algorithm**. The first time the wave gets to a place is the shortest time, as every other way arrives later or at the same moment."],
+        "terms": [
+          ["Graph", "Points with lines between them: places and roads, people and friendships"],
+          ["Dijkstra", "Edsger W. Dijkstra, a Dutch computer scientist, who published the algorithm in 1959"]
+        ],
+        "more": ["The computer has no wave. It keeps a list of times and jumps from one arrival to the next, with the same result. This works as long as no road has a time below zero. Navigation programs start from this idea, and use many tricks on top to be fast."]
+      },
+      "questions": [
+        {
+          "ask": "The road from P to Q takes 4 minutes, from Q to R 3 minutes, and from P straight to R 9 minutes. How many minutes is the fastest way from P to R?",
+          "number": 7,
+          "unit": "min",
+          "hint": "There are two ways. Add up the one over Q.",
+          "why": "4 + 3 = 7, which is less than 9."
+        },
+        {
+          "ask": "You want to know over how many friends you are connected with someone. Which way fits?",
+          "options": ["Breadth-first search: friends, then their friends, and so on", "Binary search in the list of all people", "Sort all people by age first"],
+          "right": 0,
+          "why": ["Each friendship counts as one step, and the rings give the smallest number of steps.", "That finds a name in a list, but not a connection.", "Age says nothing about who knows whom."]
+        },
+        {
+          "ask": "Dijkstra's algorithm has reached three new places so far: B with 5 minutes, C with 3 and D with 8. From which one does it go on?",
+          "options": ["B", "C", "D"],
+          "right": 1,
+          "fixed": true,
+          "why": ["C comes first, and there may be a way over C to B that is shorter than 5.", "The nearest one is certain: any other way to C would be over a place that is farther already.", "D may still be reached faster over B or C."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Roads: P to Q 2 minutes, P to R 6, Q to R 3, R to S 1. How many minutes is the fastest way from P to S?",
+          "number": 6,
+          "unit": "min",
+          "hint": "Find the fastest way to R first.",
+          "why": "To R it is 2 + 3 = 5 over Q, which is less than 6. Then 1 more to S."
+        },
+        {
+          "ask": "Breadth-first search has given a place the number 3. A road leads from it to a place without a number. Which number does that one get?",
+          "number": 4,
+          "hint": "How many roads is it from the start?",
+          "why": "One road more than 3. If there were a shorter way, it would have a number already."
+        }
+      ],
+      "keep": "Spread out from the start and always go on from the nearest place. Whatever is reached first is reached the shortest way.",
+      "sources": ["Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, sections 4.1: Undirected Graphs and 4.4: Shortest Paths", "E. W. Dijkstra, A note on two problems in connexion with graphs, Numerische Mathematik 1, 1959"]
+    },
+    {
+      "id": "greedy-coins",
+      "title": "When greedy is wrong",
+      "about": "Pay with fewer coins than the quick rule",
+      "minutes": 5,
+      "guess": {
+        "ask": "You pay with as few coins as possible, and always take the largest coin that fits. Does that always give the fewest coins?",
+        "options": ["Yes, for any coins", "It depends on which coins there are", "No, never"],
+        "right": 1,
+        "then": "With coins of 1, 2 and 5 it does. With coins of 1, 3 and 4 it sometimes doesn't."
+      },
+      "move": {
+        "visual": "programming-greedy-coins",
+        "say": "Each coin is as long as its value, and together they must fill the amount. Add coins below, or pull the [e:amount].",
+        "tasks": [
+          {
+            "check": "six",
+            "ask": "Pay 6 with fewer coins than the greedy way.",
+            "done": "3 and 3. The 4 looked best at first, but left a 2 that only small coins can fill."
+          },
+          {
+            "check": "other",
+            "ask": "Pull to another amount where greedy takes too many coins, and pay it with fewer.",
+            "done": "This happens at 6, 10 and 14: greedy is left with a 2 each time."
+          },
+          {
+            "check": "thirteen",
+            "ask": "Now coins of 1, 2 and 5. Pay 13 with as few as you can.",
+            "done": "5, 5, 2, 1: the greedy way. With these coins, it is never beaten."
+          }
+        ]
+      },
+      "name": {
+        "text": ["An algorithm is **greedy** when it takes what looks best at each step and never goes back on it. That is quick and short to write. Sometimes it gives the best result, and sometimes not.", "To show that a greedy rule fails, one example is enough, such as 6 with coins of 1, 3 and 4. To show that it always works, you need a proof. Trying many examples isn't one."],
+        "terms": [
+          ["Greedy", "Take the best next step, and never undo it"],
+          ["Counterexample", "One case that shows that a rule isn't always true"]
+        ],
+        "more": ["For euro and US coins the greedy way always gives the fewest, as long as there are enough of each. Where greedy fails, a program can work out the best way for 1, then for 2, for 3 and so on, and build each on the ones before."]
+      },
+      "questions": [
+        {
+          "ask": "There are coins of 1, 5 and 8. What is the fewest number of coins for 10?",
+          "number": 2,
+          "hint": "The greedy way starts with 8. Try without it.",
+          "why": "5 + 5. Greedy takes 8 + 1 + 1, which are three."
+        },
+        {
+          "ask": "A backpack holds 10 kg. There is a thing of 6 kg worth 60, and two of 5 kg worth 45 each. What is the most that the things in it can be worth?",
+          "number": 90,
+          "hint": "If the most valuable one is in, does anything else fit?",
+          "why": "Both things of 5 kg fit: 45 + 45 = 90. With the one worth 60, only 4 kg are left, and nothing fits."
+        },
+        {
+          "ask": "Someone tests a greedy rule with 20 examples, and it is right each time. What is known now?",
+          "options": ["It is always right", "It is right for these 20", "It is wrong somewhere"],
+          "right": 1,
+          "why": ["Example 21 could still be one where it fails.", "For all others, a proof is needed, or a counterexample.", "It may be right for all. The examples don't decide it."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "There are coins of 1, 4 and 5. How many coins does the greedy way take for 8?",
+          "number": 4,
+          "hint": "The largest that fits comes first. What is left then?",
+          "why": "5, then 1 + 1 + 1. The best way is 4 + 4, with two coins."
+        },
+        {
+          "ask": "In thick fog you walk uphill with each step, until no step leads up any more. Where are you?",
+          "options": ["On top of the highest mountain around", "On a top, but maybe not the highest", "Back where you started"],
+          "right": 1,
+          "why": ["Only if you happened to start on its side. Each step looked only at what is near.", "To get to a higher one you would have to go down first, and a greedy rule never does.", "Each step went up, so you are higher than before."]
+        }
+      ],
+      "keep": "The best next step doesn't always lead to the best result. Look for a counterexample before you trust the rule.",
+      "sources": ["Thomas H. Cormen and others, Introduction to Algorithms, chapter Greedy Algorithms"]
+    }
+  ]
+}
