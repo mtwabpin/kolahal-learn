@@ -52,7 +52,7 @@ visual('math-poly-division-box', (stage) => {
   });
   stage.numbers(() => {
     const { rest } = divide(), by = a ? `x ${a < 0 ? '+' : '-'} ${Math.abs(a)}` : 'x - 0';
-    return `$(x^3 - 3x^2 - 6x + 8) : (\\a{${by}})$ | ${rest ? `[c:left over: ${say(rest)}]` : 'nothing left over'} | the curve at [a:${say(a)}]: ${say(rest)}`;
+    return `$(x^3 - 3x^2 - 6x + 8) \\div (\\a{${by}})$ | ${rest ? `[c:left over: ${say(rest)}]` : 'nothing left over'} | the curve at [a:${say(a)}]: ${say(rest)}`;
   });
   // A zero counts as found when the point is let go on it, not when it only slides over it.
   const keep = () => { if (value(a) === 0) found.add(a); };
