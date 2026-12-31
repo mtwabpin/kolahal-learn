@@ -41,8 +41,8 @@ visual('math-two-machines', (stage) => {
     for (const [e, on] of [[P, inside(a, mid)], [pText, inside(a, mid)], [ring, inside(a, mid)], [fold, inside(a, mid)], [Q, inside(mid, end)], [qText, inside(mid, end)]]) svg.show(e, on);
     svg.set(P, { cx: X(a), cy: Y(mid), class: `${two[0].color} dot` });
     svg.set(Q, { cx: X(mid), cy: Y(end), class: `${two[1].color} dot` });
-    // Each letter on the outer side of the mirror line, unless the two points are on each other.
-    const left = mid >= a, below = mid >= end;
+    // Each letter on the outer side of the mirror line, unless the two points are on each other or close: then the letters go apart.
+    const left = mid >= a, close = Math.hypot(X(a) - X(mid), Y(mid) - Y(end)) < 24, below = close ? left : mid >= end;
     svg.set(pText, { x: X(a) + (left ? -11 : 11), y: Y(mid) + (left ? -5 : 15), class: `${two[0].color} strong ${left ? 'end' : ''}` });
     svg.set(qText, { x: Math.min(X(mid) + (below ? 13 : -13), 346), y: Math.max(Y(end) + (below ? 17 : -7), 27), class: `${two[1].color} strong ${below ? '' : 'end'}` });
     svg.set(ring, { cx: X(mid), cy: Y(a) });

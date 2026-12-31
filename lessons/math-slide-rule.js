@@ -54,11 +54,11 @@ visual('math-slide-rule', (stage) => {
   stage.numbers(() => `**[a:${say(a)}] · [b:${say(b)}] = ${say(a * b)}** | [a:${log(a)}] | [b:${log(b)}] | ${log(a * b)}`);
   // The line stays on the rule: a slide that is pulled far out takes it to a smaller number.
   const setA = (v) => { a = near(v, 32); b = near(b, 64 / a); }, setB = (v) => { b = near(v, 64 / a); };
-  stage.handle({ at: () => [X(a), KNOB], to: (x) => setA(back(x)), way: 'sideways', axes: [{ label: 'The slide: where its 1 is, in steps', min: 0, max: 5, get: () => Math.log2(a), set: (v) => setA(2 ** v), say: () => say(a) }] });
-  stage.handle({ at: () => [X(a * b), GRIP], to: (x) => setB(back(x) / a), way: 'sideways', axes: [{ label: 'The line: its number on the slide, in steps', min: 0, max: 6, get: () => Math.log2(b), set: (v) => setB(2 ** v), say: () => say(b) }] });
+  stage.handle({ at: () => [X(a), KNOB], to: (x) => setA(back(x)), way: 'sideways', axes: [{ label: 'The slide: where its 1 is', min: 0, max: PLACES.indexOf(32), step: 1, get: () => PLACES.indexOf(a), set: (i) => setA(PLACES[Math.round(i)]), say: () => say(a) }] });
+  stage.handle({ at: () => [X(a * b), GRIP], to: (x) => setB(back(x) / a), way: 'sideways', axes: [{ label: 'The line: its number on the slide', min: 0, max: PLACES.length - 1, step: 1, get: () => PLACES.indexOf(b), set: (i) => setB(PLACES[Math.round(i)]), say: () => say(b) }] });
   const set = (...to) => () => { [a, b] = to; stage.update(); };
   return {
-    checks: { whole: () => a === 4 && b === 8, between: () => a === 3 && b === 5, divide: () => a === 8 && b === 6 },
+    checks: { whole: () => a === 4 && b === 8, between: () => (a === 3 && b === 5) || (a === 5 && b === 3), divide: () => a === 8 && b === 6 },
     solve: { whole: set(4, 8), between: set(3, 5), divide: set(8, 6) },
   };
 });
