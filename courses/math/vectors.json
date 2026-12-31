@@ -1,0 +1,596 @@
+{
+  "id": "vectors",
+  "title": "Vectors and 3D",
+  "about": "Arrows that add and multiply, and the space they describe",
+  "level": "Grades 11 and 12",
+  "lessons": [
+    {
+      "id": "vector-as-step",
+      "title": "A vector is a step",
+      "about": "How far and which way, but not where",
+      "minutes": 4,
+      "guess": {
+        "ask": "Two ships leave two different harbors. Each sails 3 km east and then 4 km north. What is the same for both?",
+        "options": ["The place they reach", "How far and in which direction they are from their harbor", "Nothing, as they started in different places"],
+        "right": 1,
+        "then": "Both end 5 km from where they started, in the same direction. That is all a vector says. The place isn't part of it."
+      },
+      "move": {
+        "visual": "math-vector-as-step",
+        "say": "The gray sail is moved, and each corner goes along [a:an arrow]. Pull the moved sail, or the gray one.",
+        "tasks": [
+          { "check": "step", "ask": "Pull the moved sail so that each corner goes [b:4 to the right] and [c:3 up].", "done": "Three arrows, one for each corner. All have the same parts and the same length, 5." },
+          { "check": "carry", "ask": "Now pull the gray sail into the lower left corner.", "done": "All arrows went along, and none of them changed. It is still the same step, made from another place." },
+          { "check": "left", "ask": "Find another step of length 5, one that goes to the left.", "done": "The same length, but another direction. So it is another vector." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **vector** is a length and a direction together. You draw it as an arrow, and you may start the arrow anywhere. All your arrows were one vector, [a:v].",
+          "Its **components** are its parts: [b:how far to the right] and [c:how far up]. To the left and down are negative. They are written in a column.",
+          "The length is written $|\\vec{v}|$. The parts are the two short sides of a right triangle and the arrow is the long one, so Pythagoras gives the length."
+        ],
+        "formula": ["\\a{\\vec{v}} = \\matrix{\\b{4} \\\\ \\c{3}}", "|\\a{\\vec{v}}| = \\sqrt{\\b{4}^2 + \\c{3}^2} = 5"],
+        "terms": [
+          ["Scalar", "A plain number without a direction, such as a mass or a temperature"],
+          ["Magnitude", "Another word for the length of a vector"],
+          ["From $A$ to $B$", "The vector $\\vec{AB}$. Its components are those of $B$ minus those of $A$"]
+        ],
+        "more": ["Many books write the same vector as $4\\hat{i} + 3\\hat{j}$. Here $\\hat{i}$ is one step to the right and $\\hat{j}$ is one step up."]
+      },
+      "questions": [
+        {
+          "ask": "How long is the vector $\\matrix{6 \\\\ -8}$?",
+          "number": 10,
+          "hint": "Square both parts, add them and take the root. The square of −8 is positive.",
+          "why": "$\\sqrt{36 + 64} = \\sqrt{100} = 10$."
+        },
+        {
+          "ask": "Which vector goes from $A(2, 5)$ to $B(7, 1)$?",
+          "options": ["$\\matrix{5 \\\\ -4}$", "$\\matrix{-5 \\\\ 4}$", "$\\matrix{9 \\\\ 6}$"],
+          "right": 0,
+          "why": ["End minus start: 7 − 2 = 5 and 1 − 5 = −4.", "That is the way back, from $B$ to $A$.", "Here the coordinates were added. Take the end minus the start."]
+        },
+        {
+          "ask": "One arrow goes from $(0, 0)$ to $(2, 3)$. Another goes from $(4, 1)$ to $(6, 4)$. Are they the same vector?",
+          "options": ["Yes, both go 2 to the right and 3 up", "No, they start in different places", "No, the second one is longer"],
+          "right": 0,
+          "why": ["6 − 4 = 2 and 4 − 1 = 3, the same parts as the first.", "Where an arrow starts isn't part of the vector.", "Both have the parts 2 and 3, so both have the same length."]
+        },
+        {
+          "ask": "The vector $\\matrix{x \\\\ 12}$ is 13 long, and $x$ is positive. What is $x$?",
+          "number": 5,
+          "hint": "$x^2 + 12^2 = 13^2$",
+          "why": "$x^2 = 169 - 144 = 25$, so $x = 5$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How long is the vector $\\matrix{-9 \\\\ 12}$?",
+          "number": 15,
+          "hint": "Square both parts and add them.",
+          "why": "$\\sqrt{81 + 144} = \\sqrt{225} = 15$."
+        },
+        {
+          "ask": "You start at $(3, -2)$ and make the step $\\matrix{-4 \\\\ 6}$. Where are you?",
+          "options": ["$(-1, 4)$", "$(7, -8)$", "$(-4, 6)$"],
+          "right": 0,
+          "why": ["3 − 4 = −1 and −2 + 6 = 4.", "That is start minus step. Add the step instead.", "Those are the parts of the step. It would lead there only from $(0, 0)$."]
+        },
+        {
+          "ask": "Which of these is a vector?",
+          "options": ["A mass of 5 kg", "A wind of 5 m/s from the west", "A temperature of −5 °C"],
+          "right": 1,
+          "why": ["A mass has no direction.", "It has a size and a direction.", "The minus sign says that it is below zero. It isn't a direction in space."]
+        }
+      ],
+      "keep": "A vector says how far and which way, never where.",
+      "sources": ["OpenStax, Calculus Volume 3, section 2.1: Vectors in the Plane", "NCERT, Mathematics, Textbook for Class XII, chapter 10: Vector Algebra"]
+    },
+    {
+      "id": "vector-sum-boat",
+      "title": "Adding and scaling vectors",
+      "about": "A boat across a stream that flows",
+      "minutes": 5,
+      "guess": {
+        "ask": "A boat always points straight at the other bank. How does a current along the river change the time it needs to cross?",
+        "options": ["It takes longer", "It takes the same time", "It is faster"],
+        "right": 1,
+        "then": "The current carries the boat along the river, not toward either bank. Its way across goes on as in still water."
+      },
+      "move": {
+        "visual": "math-vector-boat",
+        "say": "A model boat on a stream 8 m wide. [a:a] is its own velocity and [b:b] is the current, one square for each m/s. Pull both arrows.",
+        "tasks": [
+          { "check": "cross", "ask": "Send the boat off, and see where it lands.", "done": "It follows [d:a + b], not the way it points. Each second adds the same step once more." },
+          { "check": "straight", "ask": "Pull the boat's arrow so that it lands straight across, at 0 m.", "done": "It has to steer against the current. The parts along the stream cancel out, and only the way across is left." },
+          { "check": "flag", "ask": "Now land at the flag, 4 m along.", "done": "For each 2 m across, the sum goes 1 m along. Any sum in this direction gets there, a longer one in less time." }
+        ]
+      },
+      "name": {
+        "text": [
+          "To **add** two vectors, put the tail of the second at the tip of the first. [d:The sum] goes from the first tail to the last tip. With numbers, each part is added to its own kind.",
+          "After $t$ seconds the boat has gone $t$ times the sum. To **multiply** a vector by a number, multiply each part. Times 3, it is three times as long in the same direction. Times −1, it is as long as before and points the other way."
+        ],
+        "formula": ["\\a{\\matrix{a_1 \\\\ a_2}} + \\b{\\matrix{b_1 \\\\ b_2}} = \\d{\\matrix{a_1 + b_1 \\\\ a_2 + b_2}}", "t \\cdot \\matrix{a_1 \\\\ a_2} = \\matrix{t \\, a_1 \\\\ t \\, a_2}"],
+        "terms": [
+          ["Resultant", "Another word for the sum of vectors"],
+          ["Difference", "$\\vec{a} - \\vec{b}$ is $\\vec{a}$ plus the opposite of $\\vec{b}$"],
+          ["Unit vector", "A vector of length 1. You get it when you divide a vector by its length"]
+        ],
+        "more": ["The current here is as strong at the banks as in the middle, and the boat has its full speed at once. In a real stream the water is slower near the banks. The boat is drawn larger than it is."]
+      },
+      "questions": [
+        {
+          "ask": "What is $\\matrix{3 \\\\ -1} + \\matrix{-5 \\\\ 4}$?",
+          "options": ["$\\matrix{-2 \\\\ 3}$", "$\\matrix{8 \\\\ 5}$", "$\\matrix{8 \\\\ -5}$"],
+          "right": 0,
+          "why": ["3 − 5 = −2 and −1 + 4 = 3.", "The signs were left out. −5 goes to the left.", "That is the first vector minus the second."]
+        },
+        {
+          "ask": "A river is 60 m wide. A boat points straight across and goes at 3 m/s through the water. The current is 1.5 m/s. How far downstream does it land?",
+          "number": 30,
+          "unit": "m",
+          "hint": "First find how long the crossing takes.",
+          "why": "It needs 60 : 3 = 20 s to cross. In that time the current carries it 20 · 1.5 = 30 m."
+        },
+        {
+          "ask": "$\\vec{a}$ has the length 4. How long is $-2\\vec{a}$?",
+          "number": 8,
+          "hint": "The minus turns the arrow round. Can a length be negative?",
+          "why": "It is twice as long, 8, and points the other way. A length is never negative."
+        },
+        {
+          "ask": "A plane heads north at 240 km/h through the air. The wind blows toward the east at 70 km/h. How fast does the plane move over the ground?",
+          "number": 250,
+          "unit": "km/h",
+          "hint": "The two velocities are at a right angle, so use Pythagoras.",
+          "why": "$\\sqrt{240^2 + 70^2} = \\sqrt{62500} = 250$. That is less than 240 + 70, as the two don't point the same way."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the upper part of $3 \\cdot \\matrix{2 \\\\ 1} - \\matrix{4 \\\\ 5}$?",
+          "number": 2,
+          "hint": "Multiply first, then subtract the upper parts.",
+          "why": "3 · 2 − 4 = 2."
+        },
+        {
+          "ask": "Divide $\\matrix{3 \\\\ 4}$ by its length. What is the upper part of the unit vector you get?",
+          "number": 0.6,
+          "hint": "The length is $\\sqrt{9 + 16}$.",
+          "why": "The length is 5, and 3 : 5 = 0.6."
+        },
+        {
+          "ask": "One force is 3 N, another is 5 N. Which size can their sum not have?",
+          "options": ["2 N", "6 N", "9 N"],
+          "right": 2,
+          "hint": "What is the most that two arrows can reach, and what is the least?",
+          "why": "The sum is largest, 8 N, when both point the same way, and smallest, 2 N, when they are opposite."
+        }
+      ],
+      "keep": "To add vectors, walk one and then the other.",
+      "sources": ["OpenStax, Calculus Volume 3, section 2.1: Vectors in the Plane", "OpenStax, University Physics Volume 1, section 4.5: Relative Motion in One and Two Dimensions"]
+    },
+    {
+      "id": "dot-product-shadow",
+      "title": "The dot product",
+      "about": "The shadow of one arrow on another",
+      "minutes": 5,
+      "guess": {
+        "ask": "You pull a cart on straight, level rails by a rope, always with the same force. When does it gain speed fastest?",
+        "options": ["When the rope points along the rails", "When the rope points half to the side", "It makes no difference, the force is the same"],
+        "right": 0,
+        "then": "Only the part of the pull that goes along the rails moves the cart. The dot product measures such a part."
+      },
+      "move": {
+        "visual": "math-dot-product-shadow",
+        "say": "Light falls at a right angle onto the line of [b:b]. There [a:a] casts [d:a shadow]. Pull both arrows.",
+        "tasks": [
+          { "check": "none", "ask": "Turn the arrows until there is no shadow.", "done": "The arrows are at a right angle. Nothing of [a:a] goes along [b:b], and the dot product is 0." },
+          { "check": "behind", "ask": "Now let the shadow fall behind the start of [b:b].", "done": "[a:a] goes partly against [b:b]. The shadow counts as [c:negative], and so does the dot product." },
+          { "check": "twelve", "ask": "Make the dot product exactly 12.", "done": "Move the tip of [a:a] along its ray of light and the shadow stays the same. So many arrows have the same dot product with [b:b]." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **dot product** of two vectors is a number: [d:the shadow] of [a:a] on the line of [b:b], times the length of [b:b]. The shadow is $|\\a{\\vec{a}}| \\cos \\phi$, where $\\phi$ is the angle between them.",
+          "You don't need the angle to find it. Multiply the parts that belong together, and add.",
+          "**Work** in physics is a dot product: a force $\\vec{F}$ on the way $\\vec{s}$ does the work $\\vec{F} \\cdot \\vec{s}$. Only the part of the force along the way counts."
+        ],
+        "formula": ["\\a{\\vec{a}} \\cdot \\b{\\vec{b}} = \\a{a_1} \\b{b_1} + \\a{a_2} \\b{b_2}", "\\a{\\vec{a}} \\cdot \\b{\\vec{b}} = |\\a{\\vec{a}}| \\, |\\b{\\vec{b}}| \\cos \\phi"],
+        "terms": [
+          ["Perpendicular", "At a right angle. For two vectors with a length, this is so exactly when their dot product is 0"],
+          ["Projection", "The mathematical word for the shadow"],
+          ["Scalar product", "Another name for the dot product, because the result is a plain number"]
+        ],
+        "more": ["You can swap the two: the shadow of $\\vec{b}$ on $\\vec{a}$, times the length of $\\vec{a}$, gives the same number. In space a third product is added: $a_3 b_3$."]
+      },
+      "questions": [
+        {
+          "ask": "What is $\\matrix{2 \\\\ 3} \\cdot \\matrix{4 \\\\ -1}$?",
+          "number": 5,
+          "hint": "Upper times upper, lower times lower, then add.",
+          "why": "2 · 4 + 3 · (−1) = 8 − 3 = 5."
+        },
+        {
+          "ask": "For which $k$ are $\\matrix{3 \\\\ k}$ and $\\matrix{4 \\\\ -2}$ at a right angle?",
+          "number": 6,
+          "before": "$k =$",
+          "hint": "The dot product has to be 0.",
+          "why": "$12 - 2k = 0$, so $k = 6$."
+        },
+        {
+          "ask": "You pull a sled 10 m over level ground with a force of 50 N. The rope is at 60° to the ground, and $\\cos 60\\degree = 0.5$. How much work does your pull do?",
+          "number": 250,
+          "unit": "J",
+          "hint": "Only the part of the force along the way counts.",
+          "why": "The part along the way is 50 · 0.5 = 25 N, and 25 N · 10 m = 250 J."
+        },
+        {
+          "ask": "The dot product of two vectors is negative. What do you know about the angle between them?",
+          "options": ["It is less than 90°", "It is exactly 90°", "It is more than 90°"],
+          "right": 2,
+          "fixed": true,
+          "why": ["Then the shadow falls forward and the product is positive.", "Then there is no shadow and the product is 0.", "The shadow falls behind the start, so one goes partly against the other."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How long is the shadow of $\\matrix{2 \\\\ 6}$ on the line of $\\matrix{3 \\\\ 4}$?",
+          "number": 6,
+          "hint": "Divide the dot product by the length of the second vector.",
+          "why": "The dot product is 6 + 24 = 30, and the second vector is 5 long: 30 : 5 = 6."
+        },
+        {
+          "ask": "You carry a bag along a level floor at a steady speed. You hold it with a force straight up. How much work does this force do?",
+          "options": ["None", "Its weight times the way", "Its weight times its height over the floor"],
+          "right": 0,
+          "hint": "What is the angle between the force and the way?",
+          "why": "The force is at a right angle to the way, so the dot product is 0. That your arm gets tired is another matter: it happens inside your muscles."
+        },
+        {
+          "ask": "Which vector is at a right angle to $\\matrix{5 \\\\ 2}$?",
+          "options": ["$\\matrix{-2 \\\\ 5}$", "$\\matrix{2 \\\\ 5}$", "$\\matrix{-5 \\\\ -2}$"],
+          "right": 0,
+          "why": ["5 · (−2) + 2 · 5 = 0.", "5 · 2 + 2 · 5 = 20, which isn't 0.", "This one points exactly the other way. The angle is 180°."]
+        }
+      ],
+      "keep": "The dot product tells how much two arrows go the same way.",
+      "sources": ["OpenStax, Calculus Volume 3, section 2.3: The Dot Product", "OpenStax, University Physics Volume 1, section 7.1: Work"]
+    },
+    {
+      "id": "point-in-space",
+      "title": "Points in space",
+      "about": "Three numbers, and Pythagoras twice",
+      "minutes": 4,
+      "guess": {
+        "ask": "A box is 3 dm by 4 dm by 12 dm inside. How long is the longest thin stick that fits in?",
+        "options": ["12 dm", "13 dm", "19 dm"],
+        "right": 1,
+        "then": "It goes from one corner to the opposite one, through the middle of the box. How to find its length is what this lesson is about."
+      },
+      "move": {
+        "visual": "math-point-in-space",
+        "say": "The point P is a corner of a box. Change its three numbers, and turn the picture with a finger.",
+        "tasks": [
+          { "check": "flat", "ask": "Put P on the floor, at $(4, 3, 0)$.", "done": "On the floor this is the triangle you know: 4 and 3 give 5." },
+          { "check": "seven", "ask": "Set $x = 2$ and $y = 3$. How high must P be to be 7 away from the origin?", "done": "The [d:floor diagonal] is a side of a second right triangle, which stands upright: $13 + 36 = 49$, and the root is 7." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A point in space has three **coordinates**. [a:x] goes toward you, [b:y] to the right and [c:z] up. The place where the axes meet is the **origin**, $O$.",
+          "Pythagoras works twice. Across the floor, $\\d{f}^2 = \\a{x}^2 + \\b{y}^2$. Then up, $\\e{r}^2 = \\d{f}^2 + \\c{z}^2$. Put together, that is one root with three squares.",
+          "The arrow from $O$ to $P$ is the **position vector** of $P$. It has the same three numbers, in a column."
+        ],
+        "formula": ["\\e{r} = \\sqrt{\\a{x}^2 + \\b{y}^2 + \\c{z}^2}", "\\vec{OP} = \\matrix{\\a{x} \\\\ \\b{y} \\\\ \\c{z}} = \\a{x}\\hat{i} + \\b{y}\\hat{j} + \\c{z}\\hat{k}"],
+        "terms": [
+          ["$\\hat{i}, \\hat{j}, \\hat{k}$", "Vectors of length 1 along the three axes"],
+          ["Two points", "For the distance from $A$ to $B$, take the length of $\\vec{AB}$, which is end minus start"]
+        ],
+        "more": ["Axes can be drawn in other ways. In most books $z$ goes up, but on many computer screens $y$ does. The formula for the distance is the same."]
+      },
+      "questions": [
+        {
+          "ask": "How far is $P(1, -2, 2)$ from the origin?",
+          "number": 3,
+          "hint": "Add three squares, then take the root.",
+          "why": "$\\sqrt{1 + 4 + 4} = \\sqrt{9} = 3$."
+        },
+        {
+          "ask": "How far is it from $A(1, 2, 3)$ to $B(3, 5, 9)$?",
+          "number": 7,
+          "hint": "First find the vector from $A$ to $B$.",
+          "why": "$\\vec{AB}$ has the parts 2, 3 and 6, and $\\sqrt{4 + 9 + 36} = \\sqrt{49} = 7$."
+        },
+        {
+          "ask": "Where is the point $(0, 5, 0)$?",
+          "options": ["On the y axis", "Straight above the origin", "On the floor, but on none of the axes"],
+          "right": 0,
+          "why": ["Only $y$ isn't 0, so you go 5 along the y axis and nowhere else.", "For that only $z$ may be different from 0.", "It is on the floor, as $z = 0$. But $x$ is 0 too, so it is on the y axis."]
+        },
+        {
+          "ask": "The point $(1, 4, z)$ is 9 away from the origin, and $z$ is positive. What is $z$?",
+          "number": 8,
+          "before": "$z =$",
+          "hint": "$1 + 16 + z^2 = 81$",
+          "why": "$z^2 = 81 - 17 = 64$, so $z = 8$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How far is it from $A(2, -1, 4)$ to $B(5, 3, 4)$?",
+          "number": 5,
+          "hint": "Both points are at the same height.",
+          "why": "The parts are 3, 4 and 0, so the distance is $\\sqrt{9 + 16} = 5$."
+        },
+        {
+          "ask": "How far is the point $(3, 4, 10)$ from the z axis?",
+          "options": ["5", "10", "$\\sqrt{125}$"],
+          "right": 0,
+          "why": ["The nearest point of the axis is $(0, 0, 10)$. From there it is $\\sqrt{9 + 16} = 5$.", "That is its height over the floor.", "That is its distance from the origin."]
+        },
+        {
+          "ask": "Which point is in the middle between $A(2, 0, 6)$ and $B(4, 8, 0)$?",
+          "options": ["$(3, 4, 3)$", "$(1, 4, -3)$", "$(6, 8, 6)$"],
+          "right": 0,
+          "why": ["It is the average of both, number by number.", "That is half of the way from $A$ to $B$. It still has to be added to $A$.", "That is the sum. Half of it is the middle."]
+        }
+      ],
+      "keep": "In space, Pythagoras adds three squares instead of two.",
+      "sources": ["OpenStax, Calculus Volume 3, section 2.2: Vectors in Three Dimensions", "NCERT, Mathematics, Textbook for Class XII, chapter 11: Three Dimensional Geometry"]
+    },
+    {
+      "id": "cross-product-area",
+      "title": "The cross product",
+      "about": "An arrow that stands on an area",
+      "minutes": 5,
+      "guess": {
+        "ask": "Two sticks, 3 and 2 long, are joined at one end. They are two sides of a parallelogram. When is its area largest?",
+        "options": ["When the sticks are at a right angle", "When they point almost the same way", "It is always 6"],
+        "right": 0,
+        "then": "At a right angle it is a rectangle with the area 6. When you close or open the sticks further, it gets flatter and smaller."
+      },
+      "move": {
+        "visual": "math-cross-product-area",
+        "say": "[a:a] and [b:b] lie on a floor and span [d:a parallelogram]. Pull them, and watch the arrow that stands on it.",
+        "tasks": [
+          { "check": "eight", "ask": "Make the area 8, with the arrow pointing up.", "done": "The arrow is as long as the area is large: 8. To fit in, it is drawn at a quarter of its length." },
+          { "check": "down", "ask": "Now make the arrow point down, below the floor.", "done": "The [e:short turn] from [a:a] to [b:b] goes round the other way now, and the arrow turned over." },
+          { "check": "none", "ask": "Make the arrow vanish.", "done": "[a:a] and [b:b] are on one line. There is no area between them, so nothing stands on it." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **cross product** of two vectors in space is a vector again, [d:a × b]. It is at a right angle to both, and its length is the area of the parallelogram between them: $|\\vec{a}| \\, |\\vec{b}| \\sin \\phi$.",
+          "Two directions are at a right angle to a floor: up and down. The **right-hand rule** says which one it is. Curl the fingers of your right hand from [a:a] to [b:b], the short way. Your thumb points along [d:a × b].",
+          "The formula works for any two vectors in space. On the floor $a_3$ and $b_3$ are 0, so only the lowest part is left."
+        ],
+        "formula": ["\\a{\\matrix{a_1 \\\\ a_2 \\\\ a_3}} \\times \\b{\\matrix{b_1 \\\\ b_2 \\\\ b_3}} = \\d{\\matrix{a_2 b_3 - a_3 b_2 \\\\ a_3 b_1 - a_1 b_3 \\\\ a_1 b_2 - a_2 b_1}}"],
+        "terms": [
+          ["Swapped", "$\\vec{b} \\times \\vec{a}$ is as long as $\\vec{a} \\times \\vec{b}$, but points the other way"],
+          ["Parallel", "Two vectors along the same direction or opposite ones. Their cross product is the zero vector"]
+        ],
+        "more": ["If the arrows have units, a length can't be equal to an area as such: it is the number that is the same. The triangle between $\\vec{a}$ and $\\vec{b}$ is half of the parallelogram."]
+      },
+      "questions": [
+        {
+          "ask": "$\\vec{a} = 2\\hat{i} + \\hat{j}$ and $\\vec{b} = \\hat{i} + 4\\hat{j}$. Which number stands before $\\hat{k}$ in $\\vec{a} \\times \\vec{b}$?",
+          "number": 7,
+          "hint": "It is the lowest part of the column: $a_1 b_2 - a_2 b_1$.",
+          "why": "2 · 4 − 1 · 1 = 7. The two arrows lie on the floor, so the other two parts are 0."
+        },
+        {
+          "ask": "$\\vec{a} \\times \\vec{b} = 2\\hat{i} - 3\\hat{j} + 6\\hat{k}$. How large is the parallelogram between $\\vec{a}$ and $\\vec{b}$?",
+          "number": 7,
+          "hint": "The area is the length of the cross product.",
+          "why": "$\\sqrt{4 + 9 + 36} = \\sqrt{49} = 7$."
+        },
+        {
+          "ask": "What is $\\vec{b} \\times \\vec{a}$, if $\\vec{a} \\times \\vec{b} = 2\\hat{i} - 3\\hat{j} + 6\\hat{k}$?",
+          "options": ["$\\matrix{-2 \\\\ 3 \\\\ -6}$", "$\\matrix{2 \\\\ -3 \\\\ 6}$", "$\\matrix{6 \\\\ -3 \\\\ 2}$"],
+          "right": 0,
+          "why": ["The turn goes round the other way, so the arrow is turned over. All signs change.", "The order matters here. With the dot product it wouldn't.", "The parts keep their places. Only their signs change."]
+        },
+        {
+          "ask": "What is $\\vec{a} \\times \\vec{a}$?",
+          "options": ["The zero vector", "$|\\vec{a}|^2$", "$2\\vec{a}$"],
+          "right": 0,
+          "why": ["A vector and itself span no area.", "That is the dot product of $\\vec{a}$ with itself.", "That is the sum of $\\vec{a}$ and $\\vec{a}$."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$\\vec{a}$ is 4 long and $\\vec{b}$ is 5 long, with 30° between them, and $\\sin 30\\degree = 0.5$. How long is $\\vec{a} \\times \\vec{b}$?",
+          "number": 10,
+          "hint": "The length is the area of the parallelogram.",
+          "why": "4 · 5 · 0.5 = 10."
+        },
+        {
+          "ask": "Two sides of a triangle are $\\vec{a}$ and $\\vec{b}$, and $\\vec{a} \\times \\vec{b} = 6\\hat{j} + 8\\hat{k}$. What is the area of the triangle?",
+          "number": 5,
+          "hint": "The triangle is half of the parallelogram.",
+          "why": "The cross product is $\\sqrt{36 + 64} = 10$ long, and half of that is 5."
+        },
+        {
+          "ask": "$\\vec{c} = \\vec{a} \\times \\vec{b}$. What is the dot product $\\vec{c} \\cdot \\vec{a}$?",
+          "options": ["0", "The area of the parallelogram", "It depends on $\\vec{a}$ and $\\vec{b}$"],
+          "right": 0,
+          "hint": "What is the angle between $\\vec{c}$ and $\\vec{a}$?",
+          "why": "The cross product is at a right angle to both vectors, so the dot product is 0."
+        }
+      ],
+      "keep": "The cross product stands at a right angle on two arrows, as long as their area is large.",
+      "sources": ["OpenStax, Calculus Volume 3, section 2.4: The Cross Product", "OpenStax, University Physics Volume 1, section 2.4: Products of Vectors"]
+    },
+    {
+      "id": "line-in-space",
+      "title": "Lines in space",
+      "about": "A point, a direction, and a number that slides",
+      "minutes": 5,
+      "guess": {
+        "ask": "Two planes leave straight trails in the sky. From the ground the trails cross. Did the two paths meet?",
+        "options": ["Yes, else they wouldn't cross", "You can't tell from there", "No, straight paths in the sky never meet"],
+        "right": 1,
+        "then": "One can be far above the other. From the ground you see the directions, but not the heights."
+      },
+      "move": {
+        "visual": "math-line-in-space",
+        "say": "[d:P] and [c:Q] each slide along a line. The thin bars go straight down to the floor. Turn the picture with a finger.",
+        "tasks": [
+          { "check": "reach", "ask": "The arrow [b:d] leads one step along the first line. Make 3 such steps from its start, to the last [b:mark].", "done": "P is at $(6, 4, 4)$: from $(0, 1, 1)$, three times 2 along x, three times 1 along y and three times 1 up." },
+          { "check": "above", "ask": "Bring P and Q over the same place on the floor.", "done": "Here x and y are the same for both, but z isn't. Seen from above the lines cross. From the side they pass each other." },
+          { "check": "meet", "ask": "Change the height of the second line so that the two lines meet.", "done": "Now one $t$ and one $s$ give the same x, y and z. All three have to agree." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A line in space needs one of its points and a direction. [a:a] leads from the origin to the point, and [b:d] is the **direction vector**. The number [d:t] says how many times $\\b{\\vec{d}}$ is added. Each number gives a point of the line, and negative ones go backward.",
+          "To see whether two lines meet, set them equal. That gives three equations, for x, y and z, with two unknowns, $t$ and $s$. Two of them give $t$ and $s$. The third one decides."
+        ],
+        "formula": ["\\vec{r} = \\a{\\vec{a}} + \\d{t} \\, \\b{\\vec{d}}", "\\matrix{x \\\\ y \\\\ z} = \\a{\\matrix{0 \\\\ 1 \\\\ 1}} + \\d{t} \\b{\\matrix{2 \\\\ 1 \\\\ 1}}"],
+        "terms": [
+          ["Parameter", "The number $t$ that slides along the line. Each line has its own, so the second one gets another letter"],
+          ["Parallel", "The direction of one line is a multiple of the direction of the other"],
+          ["Skew", "Two lines that aren't parallel and never meet. This is possible only in space"]
+        ],
+        "more": ["The lines go on forever. The gap straight up and down isn't the shortest way between two skew lines: that one is at a right angle to both."]
+      },
+      "questions": [
+        {
+          "ask": "A line is $\\vec{r} = \\hat{i} + 2\\hat{j} + t(3\\hat{i} - \\hat{j} + 2\\hat{k})$. Which point belongs to $t = 2$?",
+          "options": ["$(7, 0, 4)$", "$(4, 1, 2)$", "$(5, 3, 2)$"],
+          "right": 0,
+          "why": ["1 + 6 = 7, 2 − 2 = 0 and 0 + 4 = 4.", "That is the point for $t = 1$.", "Here the first vector was doubled, but $t$ belongs to the direction."]
+        },
+        {
+          "ask": "The line $\\vec{r} = \\hat{i} + 2\\hat{j} + 6\\hat{k} + t(2\\hat{i} + \\hat{j} - 3\\hat{k})$ goes through the floor, where $z = 0$. What is $x$ there?",
+          "number": 5,
+          "before": "$x =$",
+          "hint": "First find $t$ from $6 - 3t = 0$.",
+          "why": "$t = 2$, so $x = 1 + 2 \\cdot 2 = 5$."
+        },
+        {
+          "ask": "Two lines have the directions $\\hat{i} - 2\\hat{j} + 3\\hat{k}$ and $-2\\hat{i} + 4\\hat{j} - 6\\hat{k}$. What is true?",
+          "options": ["They are parallel, or the same line", "They are at a right angle", "They are skew"],
+          "right": 0,
+          "why": ["The second direction is −2 times the first.", "Their dot product is −2 − 8 − 18 = −28, not 0.", "Skew lines have directions that aren't multiples of each other."]
+        },
+        {
+          "ask": "You set two lines equal. The equations for x and y give $t = 1$ and $s = 4$. For z the first line then has 3 and the second has 5. The directions aren't parallel. What do the lines do?",
+          "options": ["They meet at $t = 1$", "They pass each other", "They are the same line"],
+          "right": 1,
+          "why": ["For that z would have to agree too.", "x and y agree at one place only, and there the heights are different. So the lines are skew.", "Then their directions would be parallel."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A line goes through $A(1, 1, 2)$ and $B(3, 4, 2)$. Which vector is a direction of it?",
+          "options": ["$\\matrix{2 \\\\ 3 \\\\ 0}$", "$\\matrix{4 \\\\ 5 \\\\ 4}$", "$\\matrix{3 \\\\ 4 \\\\ 2}$"],
+          "right": 0,
+          "why": ["It is $B$ minus $A$. Any multiple of it, but not 0 times it, would do as well.", "That is the sum of the two points.", "That leads from the origin to $B$, not from $A$ to $B$."]
+        },
+        {
+          "ask": "The lines $\\hat{k} + t(\\hat{i} + \\hat{j} + \\hat{k})$ and $3\\hat{i} + \\hat{j} + 2\\hat{k} + s(-\\hat{i} + \\hat{j} + \\hat{k})$ meet. What is $t$ at that point?",
+          "number": 2,
+          "before": "$t =$",
+          "hint": "For x it is $t = 3 - s$, and for y it is $t = 1 + s$.",
+          "why": "From $3 - s = 1 + s$ comes $s = 1$, so $t = 2$. For z both have 3, so they meet at $(2, 2, 3)$."
+        },
+        {
+          "ask": "The straight paths of two planes meet at one point. Do the planes have to collide?",
+          "options": ["Yes, if both fly along the whole path", "No, they can be there at different times", "Yes, if they are equally fast"],
+          "right": 1,
+          "why": ["Both come through the point, but one may be long gone when the other arrives.", "The paths share a place. A collision also needs the same moment.", "One may have started closer to the point than the other."]
+        }
+      ],
+      "keep": "A line is a starting point plus any number of steps in one direction.",
+      "sources": ["OpenStax, Calculus Volume 3, section 2.5: Equations of Lines and Planes in Space", "NCERT, Mathematics, Textbook for Class XII, chapter 11: Three Dimensional Geometry"]
+    },
+    {
+      "id": "plane-and-normal",
+      "title": "Planes in space",
+      "about": "One arrow tells how a whole plane lies",
+      "minutes": 5,
+      "guess": {
+        "ask": "A lamp hangs near a sloping roof. You want the shortest string from the lamp to the roof. Which way does it go?",
+        "options": ["Straight down", "Level, to the side", "At a right angle to the roof"],
+        "right": 2,
+        "then": "Any other way is the long side of a right triangle, so it is longer. For a level floor, this direction is straight down."
+      },
+      "move": {
+        "visual": "math-plane-and-normal",
+        "say": "[d:A plane] cuts through a cube of side 5. Its normal [a:n] is at a right angle to it. Pull the point to move the plane toward $P(4, 4, 3)$.",
+        "tasks": [
+          { "check": "through", "ask": "Pull the plane until it goes through P.", "done": "At $d = 18$. Put P into the left side: $4 + 8 + 6$ is 18 too. Only the points of the plane fulfill its equation." },
+          { "check": "two", "ask": "Pull it back until it is exactly 2 away from P.", "done": "$d$ is 6 less than before, and the normal is 3 long: $6 : 3 = 2$." },
+          { "check": "level", "ask": "Choose the plane $z = d$, and bring it to P.", "done": "Its normal points straight up, so the plane is level. x and y don't come up in the equation: all its points are 3 high." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **normal** $\\a{\\vec{n}}$ of a plane is a vector at a right angle to it. Its parts are the numbers before x, y and z in the equation of the plane. The number [d:d] says how far the plane is moved along the normal.",
+          "This is a dot product. For all points of the plane $\\a{\\vec{n}} \\cdot \\vec{r}$ is the same number: their arrows from the origin cast the same shadow on the line of the normal.",
+          "For another point the left side isn't [d:d]. Divide the difference by the length of the normal, and you have [b:the distance] of the point from the plane."
+        ],
+        "formula": ["\\a{a}x + \\a{b}y + \\a{c}z = \\d{d}, \\quad \\a{\\vec{n}} = \\a{\\matrix{a \\\\ b \\\\ c}}", "\\b{\\text{distance}} = \\frac{|\\a{a}x_1 + \\a{b}y_1 + \\a{c}z_1 - \\d{d}|}{\\sqrt{\\a{a}^2 + \\a{b}^2 + \\a{c}^2}}"],
+        "terms": [
+          ["$x_1, y_1, z_1$", "The coordinates of the point whose distance is measured"],
+          ["Parallel planes", "Their normals point along the same line. The equations can differ in $d$ alone"]
+        ],
+        "more": ["A plane goes on forever in all directions. The drawing shows only the piece inside the cube, and [a:n] isn't drawn to scale. Here $d$ is a number. In the lesson on lines, $\\vec{d}$ was a direction."]
+      },
+      "questions": [
+        {
+          "ask": "Which vector is a normal of the plane $2x - 3y + 6z = 5$?",
+          "options": ["$\\matrix{2 \\\\ -3 \\\\ 6}$", "$\\matrix{2 \\\\ 3 \\\\ 6}$", "$\\matrix{5 \\\\ 5 \\\\ 5}$"],
+          "right": 0,
+          "why": ["Its parts are the numbers before x, y and z, with their signs.", "The sign of $-3y$ belongs to the number.", "5 is the number $d$. It says where the plane is, not how it is tilted."]
+        },
+        {
+          "ask": "How far is the point $(3, 0, 2)$ from the plane $2x - 3y + 6z = 4$?",
+          "number": 2,
+          "hint": "Put the point into the left side. The normal is $\\sqrt{4 + 9 + 36}$ long.",
+          "why": "6 − 0 + 12 = 18, which is 14 more than 4. The normal is 7 long, and 14 : 7 = 2."
+        },
+        {
+          "ask": "Which point is on the plane $x + 2y - z = 4$?",
+          "options": ["$(1, 2, 1)$", "$(2, 1, 1)$", "$(4, 1, 1)$"],
+          "right": 0,
+          "why": ["1 + 4 − 1 = 4.", "2 + 2 − 1 = 3, not 4.", "4 + 2 − 1 = 5, not 4."]
+        },
+        {
+          "ask": "A plane has the normal $3\\hat{i} + \\hat{j} - 2\\hat{k}$ and goes through $(2, 1, 1)$. Its equation is $3x + y - 2z = d$. What is $d$?",
+          "number": 5,
+          "before": "$d =$",
+          "hint": "The point fulfills the equation.",
+          "why": "6 + 1 − 2 = 5."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How far apart are the planes $x + 2y + 2z = 3$ and $x + 2y + 2z = 15$?",
+          "number": 4,
+          "hint": "They have the same normal. How long is it?",
+          "why": "The numbers differ by 12 and the normal is 3 long: 12 : 3 = 4."
+        },
+        {
+          "ask": "How far is the origin from the plane $3x + 4z = 20$?",
+          "number": 4,
+          "hint": "The normal has the parts 3, 0 and 4.",
+          "why": "At the origin the left side is 0, so the difference is 20. The normal is 5 long, and 20 : 5 = 4."
+        },
+        {
+          "ask": "The direction of a line and the normal of a plane have the dot product 0. What does the line do?",
+          "options": ["It goes through the plane at a right angle", "It is parallel to the plane or lies in it", "It cuts the plane at one point, at a slant"],
+          "right": 1,
+          "hint": "The direction is at a right angle to the normal.",
+          "why": "The normal stands on the plane. What is at a right angle to it goes along the plane."
+        }
+      ],
+      "keep": "One arrow at a right angle to it says how a plane is tilted.",
+      "sources": ["OpenStax, Calculus Volume 3, section 2.5: Equations of Lines and Planes in Space", "NCERT, Mathematics, Textbook for Class XII, chapter 11: Three Dimensional Geometry"]
+    }
+  ]
+}
