@@ -60,7 +60,7 @@ visual('math-growing-square', (stage) => {
     for (const e of [halo, grip]) svg.set(e, { cx: hx, cy: hy });
   }
   stage.drawn(draw);
-  const near = (n) => (exact(n, 3) ? '' : '≈ ') + say(n, 3);
+  const near = (n) => (exact(n, 4) ? '' : '≈ ') + say(n, 4);
   stage.numbers(() => `$\\Delta x = ${say(more)}$ | [b:${cube ? 'plates' : 'strips'}] ${near(flat())} + [c:rest] ${near(all() - flat())} | growth for each 1 of $\\Delta x$: **${near(all() / more)}**`);
   const set = (v) => { more = limit(snap(v, 0.05), LEAST, MOST); };
   stage.handle({

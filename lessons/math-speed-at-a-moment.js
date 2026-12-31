@@ -2,7 +2,7 @@
 // A lens on the first point shows why it works: from near, a curve is as good as straight.
 visual('math-speed-at-a-moment', (stage) => {
   const W = 360, H = 316, END = 4, R = 50, LX = 104, LY = 92;
-  /** Metres after t seconds: a ball that starts from rest and gets faster. */
+  /** Meters after t seconds: a ball that starts from rest and gets faster. */
   const way = (t) => t * t;
   const average = (from, to) => (way(to) - way(from)) / (to - from);
   let p = 1, gap = 2; // the moment of P, and how much later Q is, in seconds

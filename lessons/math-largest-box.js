@@ -45,7 +45,7 @@ visual('math-largest-box', (stage) => {
   stage.handle({ at: onCurve, to: (px) => set(plot.xAt(px)), way: 'sideways', axes: axis('Place on the curve') });
   const go = (v) => () => { set(v); stage.update(); };
   return {
-    checks: { largest: () => volume(x) > 127.7, falls: () => Math.abs(x - 4) < 0.15, flat: () => x === 6 },
+    checks: { largest: () => x === 2, falls: () => Math.abs(x - 4) < 0.15, flat: () => x === 6 },
     solve: { largest: go(2), falls: go(4), flat: go(6) },
   };
 });

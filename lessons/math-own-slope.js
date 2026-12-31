@@ -76,7 +76,7 @@ visual('math-own-slope', (stage) => {
   stage.again.at(-1)();
   const go = (change) => () => { change(); stage.update(); };
   return {
-    checks: { top: () => !power && Math.abs(cos()) < 0.01, half: () => !power && Math.abs(cos() + 0.5) < 0.01, own: () => power && Math.abs(Math.log(base) - 1) < 0.02 },
+    checks: { top: () => !power && Math.abs(cos()) < 0.01, half: () => !power && Math.abs(cos() + 0.5) < 0.01, own: () => power && Math.abs(Math.log(base) - 1) < 0.01 },
     solve: { top: go(() => setAngle(90)), half: go(() => setAngle(120)), own: go(() => { power = true; base = 2.72; }) },
   };
 });

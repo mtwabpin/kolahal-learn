@@ -26,6 +26,9 @@ visual('math-slope-draws-a-curve', (stage) => {
     svg.set(run, { x1: px, y1: py, x2: next, y2: py });
     svg.set(rise, { x1: next, y1: py, x2: next, y2: after });
     svg.set(one, { x: (px + next) / 2 + 2, y: py + (m >= 0 ? 16 : -7) });
+    // Not on the numbers of the axes.
+    const ox = (px + next) / 2 + 2, oy = py + (m >= 0 ? 16 : -7), near = (nx, ny) => Math.abs(ox - nx) < 12 && Math.abs(oy - ny) < 13;
+    svg.show(one, ![-2, 2, 4].some((v) => near(top.X(0) - 10, top.Y(v) + 4)) && ![-3, -2, -1, 1, 2, 3, 4].some((v) => near(top.X(v), top.Y(0) + 16)));
     for (const e of [halo, grip]) svg.set(e, { cx: px, cy: py });
     svg.set(down, { x1: px, y1: py, x2: px, y2: low.Y(m) });
     svg.set(bar, { x1: px, y1: low.Y(0), x2: px, y2: low.Y(m) });
