@@ -32,7 +32,7 @@ visual('math-symmetry-compass', (stage) => {
     axes: [{ label: 'How far the compass is open', min: 32, max: 124, step: 1, get: () => open, set: setOpen, say: (v) => `${say(v / U, 1)} cm` }],
   });
   const armHandle = stage.handle({
-    at: arm, to: (x, y) => setAngle(Math.atan2(TIP[1] - y, x - TIP[0]) * 180 / Math.PI),
+    at: arm, to: (x, y) => { const v = Math.atan2(TIP[1] - y, x - TIP[0]) * 180 / Math.PI; setAngle(Math.abs(v - 90) < 2 ? 90 : v); }, // it catches at the right angle
     axes: [{ label: 'The angle', min: 32, max: 100, step: 1, get: () => angle, set: setAngle, say: (v) => `${v}°` }],
   });
   stage.drawn(() => {
@@ -73,7 +73,7 @@ visual('math-symmetry-compass', (stage) => {
     if (kind) grip(arm(), 'f');
     grip(tip, 'e');
   });
-  stage.numbers(() => `[e:opening] ${is(open / U, 1)} cm${kind ? ` | angle = ${angle}°` : ` | AB = 6 cm${crossings() ? ` | [d:PQ] ${is(between() / U, 1)} cm` : ' | the circles don’t cross'}`}`);
+  stage.numbers(() => `[e:opening] ${is(open / U, 1)} cm${kind ? ` | angle = ${angle}°` : ` | AB = 6 cm${crossings() ? ` | [d:PQ] ${is(between() / U, 1)} cm` : ' | the circles do not cross'}`}`);
   stage.choice({ label: 'What to halve', options: ['A line', 'An angle'], get: () => kind, set: (i) => { if (i !== kind) { kind = i; open = 44; angle = 64; trail.clear(); } } });
   const set = (k, r, g) => () => { if (k !== kind) trail.clear(); [kind, open] = [k, r]; setAngle(g); stage.update(); };
   return {
