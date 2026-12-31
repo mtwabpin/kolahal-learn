@@ -87,5 +87,21 @@ visual('programming-merge-rows', (stage) => {
       joined: () => { start(); while (!done()) { const [a, b] = groups(); take(a[left] < b[right] ? 0 : 1); } show(0)(); },
       twice: show(2), six: show(4),
     },
+    film: {
+      // The first two pairs by finger. The other cards go quicker, as there are many.
+      joined: async (film) => {
+        const smaller = () => { const [a, b] = groups(); return a[left] < b[right] ? 0 : 1; };
+        for (let n = 0; n < 2 && !done(); n++) {
+          const long = 2 ** level, side = smaller();
+          await film.tap(X(level, pair * long * 2 + side * long + (side ? right : left)) + 18, ROW(level) + 20);
+        }
+        for (let n = 0; n < 24 && !done(); n++) {
+          take(smaller());
+          stage.update();
+          await film.wait(0.2);
+        }
+        await film.wait(0.4);
+      },
+    },
   };
 });

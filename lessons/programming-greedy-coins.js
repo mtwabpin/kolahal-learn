@@ -60,5 +60,12 @@ visual('programming-greedy-coins', (stage) => {
   return {
     checks: { six: () => kind === 0 && amount === 6 && better(), other: () => kind === 0 && amount !== 6 && better(), thirteen: () => kind === 1 && amount === 13 && paid() && mine.length === 4 },
     solve: { six: set(0, 6, [3, 3]), other: set(0, 10, [4, 3, 3]), thirteen: set(1, 13, [5, 5, 2, 1]) },
+    film: {
+      thirteen: async (film) => {
+        await film.press('Coins 1, 2, 5', 0);
+        await film.set(0, 13);
+        for (const coin of [5, 5, 2, 1]) await film.press(`+ ${coin}`, 0);
+      },
+    },
   };
 });
