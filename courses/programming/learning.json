@@ -1,0 +1,481 @@
+{
+  "id": "learning",
+  "title": "Machines that learn",
+  "about": "From examples to rules: how it works, and where it goes wrong",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "ml-neighbors",
+      "title": "Ask the nearest",
+      "about": "Name a leaf after the ones most like it",
+      "minutes": 5,
+      "guess": {
+        "ask": "A program is to tell willow leaves from beech leaves. Nobody writes a rule for it. It only gets 15 leaves with their names. Can that be enough?",
+        "options": ["No, a computer needs a rule for each kind", "Yes, it can compare a leaf with the ones it has", "Yes, but only for leaves it has seen before"],
+        "right": 1,
+        "then": "A leaf without a name gets the name of the examples that are most like it."
+      },
+      "move": {
+        "visual": "programming-ml-neighbors",
+        "say": "Each leaf stands where its length and its width put it. Pull the [e:one without a name]. It asks its nearest neighbor what it is.",
+        "tasks": [
+          { "check": "narrow", "ask": "Make the leaf so narrow that the machine says [a:willow].", "done": "Its nearest neighbor is a willow now. In the whole [a:blue area] the answer is willow." },
+          { "check": "fooled", "ask": "Find a place among the wide leaves, over 4 cm, where it says [a:willow] too.", "done": "Someone wrote the wrong name beside one leaf. The machine can't know, and repeats the mistake for all leaves near it." },
+          { "check": "vote", "ask": "Leave the leaf there, and ask more than 1 neighbor.", "done": "The wrong name is outvoted by the others." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This way is called **k nearest neighbors**. $k$ is how many are asked, and most votes win.",
+          "The leaves with names are the **training data**, and a name is a **label**. Length and width are the **features**: the numbers that a leaf is turned into. The machine sees nothing else of it.",
+          "How alike two leaves are is their distance on the chart:"
+        ],
+        "formula": "d = \\sqrt{(l_1 - l_2)^2 + (w_1 - w_2)^2}",
+        "terms": [["Classification", "Putting a thing into one of several kinds"], ["Label", "The right answer that belongs to an example, given by a person"]],
+        "more": ["The leaves are made up, but the sizes are about right. A larger $k$ isn't always better: if all 15 leaves were asked, the more frequent kind would win everywhere. And the unit matters. With the width in millimeters and the length in centimeters, the width would count ten times as much."]
+      },
+      "questions": [
+        {
+          "ask": "With $k = 5$, the nearest neighbors of a leaf are beech, willow, beech, beech and willow. What does the machine say?",
+          "options": ["Beech", "Willow", "It can't decide"],
+          "right": 0,
+          "why": ["3 votes to 2.", "Willow has only 2 of the 5 votes.", "With two kinds and an odd number of votes there is no tie."]
+        },
+        {
+          "ask": "One leaf is 9 cm long and 5 cm wide, another 6 cm long and 1 cm wide. How far apart are they on the chart, in cm?",
+          "number": 5,
+          "unit": "cm",
+          "hint": "The differences are 3 and 4. They are the short sides of a right triangle.",
+          "why": "$\\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$."
+        },
+        {
+          "ask": "You show this machine a maple leaf. What does it do?",
+          "options": ["It says willow or beech", "It says that it doesn't know the leaf", "It adds maple as a third kind"],
+          "right": 0,
+          "why": ["It only has these two names to give. Its answer sounds no different when the question makes no sense.", "For that, someone would have to build in a limit, such as a largest distance.", "New names only come with new examples that someone labels."]
+        },
+        {
+          "ask": "With $k = 1$ and one wrong label in the data, which leaves get a wrong name because of it?",
+          "options": ["Those that are nearest to that example", "All leaves of the same size or larger", "None, one mistake doesn't count"],
+          "right": 0,
+          "why": ["For them it is the only one that is asked.", "Only the distance to the example matters.", "With 1 neighbor, one mistake decides alone in its surroundings."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "With $k = 3$, how many votes does a kind need to be sure to win?",
+          "number": 2,
+          "hint": "More than half of 3.",
+          "why": "2 of 3 are more than half."
+        },
+        {
+          "ask": "A program guesses from height and age whether someone plays basketball. What are the features?",
+          "options": ["Height and age", "“plays” and “doesn't play”", "The people"],
+          "right": 0,
+          "why": ["They are the numbers the program gets.", "Those are the labels.", "The people are the examples."]
+        },
+        {
+          "ask": "Two cars differ by 6 in one feature and by 8 in the other. What is their distance?",
+          "number": 10,
+          "hint": "Square both, add, take the root.",
+          "why": "36 + 64 = 100, and the root of 100 is 10."
+        }
+      ],
+      "keep": "A machine can learn from examples alone, and it learns their mistakes too.",
+      "sources": ["T. Hastie, R. Tibshirani, J. Friedman, The Elements of Statistical Learning, section 13.3: k-Nearest-Neighbor Classifiers", "T. M. Cover, P. E. Hart, Nearest Neighbor Pattern Classification, IEEE Transactions on Information Theory 13 (1967)"]
+    },
+    {
+      "id": "ml-line",
+      "title": "A line that learns",
+      "about": "One neuron, corrected by its mistakes",
+      "minutes": 5,
+      "guess": {
+        "ask": "A filter has to tell spam from wanted mail. It starts with a rule that is mostly wrong. How can it get better by itself?",
+        "options": ["It tries new rules at random until one fits", "It changes its rule a little after each mistake", "It learns all mails by heart"],
+        "right": 1,
+        "then": "A mistake says in which direction the rule has to move. Many small corrections add up."
+      },
+      "move": {
+        "visual": "programming-ml-line",
+        "say": "What lies in the [c:red area] is taken for spam. A [b:ring] marks a mail on the wrong side. Tap it, and the line moves a little in its favor.",
+        "tasks": [
+          { "check": "once", "ask": "Correct the line with one of the wrong mails.", "done": "The line moved so that this mail is on the right side, or closer to it. Others may have changed sides." },
+          { "check": "all", "ask": "Go on until no mail is on the wrong side.", "done": "Nobody told the line where to be. It got there by its mistakes alone." },
+          { "check": "corners", "ask": "Now take the **four corners**, and make at least 20 corrections.", "done": "There are still mistakes, and there always will be. No straight line has both red corners on one side and both blue ones on the other." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The machine here is a single **neuron**. It multiplies each input by a **weight**, adds everything up, and says yes if the result is above 0. All places where it is exactly 0 form the [e:line].",
+          "**Learning** means changing the weights. After a mistake, the inputs of that mail are added to the weights, or taken away from them, a little at a time. If there is a line that parts the two kinds, this rule finds one."
+        ],
+        "formula": "w_1 \\cdot x + w_2 \\cdot y + b > 0",
+        "terms": [["$w_1$, $w_2$", "The weights: how much each input counts, and for which side"], ["$b$", "The bias. It moves the line without turning it"], ["Perceptron", "The name of this neuron with this rule, from 1958"]],
+        "more": ["The mails are made up. A real filter looks at thousands of features, such as single words, but it can work in the same way. The word neuron comes from the nerve cells in the brain. They gave the idea, but a real nerve cell does far more than add up numbers."]
+      },
+      "questions": [
+        {
+          "ask": "A neuron works out $2x + y - 5$. A mail has $x = 3$ links and $y = 2$ words in capitals. What is the result?",
+          "number": 3,
+          "hint": "Put in 3 for $x$ and 2 for $y$.",
+          "why": "2 · 3 + 2 − 5 = 3. That is above 0, so it is taken for spam."
+        },
+        {
+          "ask": "A mail is on its right side. What does the rule do with it?",
+          "options": ["Nothing", "It moves the line further away from it", "It turns the line towards it"],
+          "right": 0,
+          "why": ["Only mistakes change the weights.", "Nothing moves without a mistake.", "Then a right answer could turn into a wrong one."]
+        },
+        {
+          "ask": "The weight for the number of links is 0. What does that mean?",
+          "options": ["Links don't count for the answer", "Mails without links are spam", "The neuron hasn't learned yet"],
+          "right": 0,
+          "why": ["Whatever is multiplied by 0 adds nothing.", "The number of links has no influence at all.", "0 can be what it learned: links don't help."]
+        },
+        {
+          "ask": "When can one neuron alone not get everything right?",
+          "options": ["When no straight line parts the two kinds", "When there are more than 100 examples", "When the first line is very wrong"],
+          "right": 0,
+          "why": ["Its border is always straight.", "The number doesn't matter, only how they lie.", "The rule gets there from any start, if there is a line."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A neuron works out $x - 2y + 1$. What is the result for $x = 4$ and $y = 3$?",
+          "number": -1,
+          "hint": "First 2 · 3.",
+          "why": "4 − 6 + 1 = −1. It is below 0, so the answer is no."
+        },
+        {
+          "ask": "What does a neuron change when it learns?",
+          "options": ["Its weights and its bias", "Its examples", "The number of its inputs"],
+          "right": 0,
+          "why": ["They settle where the line is.", "The examples stay as they are.", "That is settled before it learns."]
+        },
+        {
+          "ask": "A neuron works out $3x - 12$ and says yes above 0. At which value of $x$ is its border?",
+          "number": 4,
+          "hint": "At the border the result is 0.",
+          "why": "3 · 4 − 12 = 0. From there on up it says yes."
+        }
+      ],
+      "keep": "A neuron adds up what it is given, and learns by changing what counts how much.",
+      "sources": ["F. Rosenblatt, The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain, Psychological Review 65 (1958)", "C. M. Bishop, Pattern Recognition and Machine Learning, section 4.1.7: The perceptron algorithm"]
+    },
+    {
+      "id": "ml-downhill",
+      "title": "Downhill in the fog",
+      "about": "How a machine makes its error smaller",
+      "minutes": 5,
+      "guess": {
+        "ask": "You stand on a hill in thick fog and want to get to the bottom. You only feel how the ground slopes under your feet. What do you do?",
+        "options": ["Go straight on in one direction", "Take a step downhill, feel again, and go on", "Wait, since you can't see where the bottom is"],
+        "right": 1,
+        "then": "That is how most machines learn. The height is their error, and each step changes their weights a little."
+      },
+      "move": {
+        "visual": "programming-ml-downhill",
+        "say": "Each place on the map is one setting of a machine with two weights. The lines join places with the same error. Pull the [e:start], and the [b:way] shows 40 steps from there.",
+        "tasks": [
+          { "check": "deep", "ask": "These steps are far too small. Let the way end in the **deep** hollow.", "done": "Large enough to arrive, small enough to come to rest. Near the bottom the ground is flat, so the steps get short by themselves." },
+          { "check": "wild", "ask": "Now make the steps so large that the way never comes to rest.", "done": "Each step goes past the bottom and up the other side. The error jumps up and down." },
+          { "check": "shallow", "ask": "Find a start and a step size with which it comes to rest in the **shallow** hollow.", "done": "There is a deeper one, but from here every direction goes up. The slope under the feet says nothing about that." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is **gradient descent**. The **gradient** says in which direction the error grows fastest, and how steep it is. The machine changes its weights the opposite way.",
+          "How far it goes is the slope times the **step size**, also called the learning rate. It is the same for each weight $w$:"
+        ],
+        "formula": "w_{\\text{new}} = w - \\text{step size} \\cdot \\text{slope}",
+        "terms": [["Error", "How far the answers are off, added up over all examples. Also called loss"], ["Local minimum", "A hollow that is lower than all around it, but not the lowest of all"]],
+        "more": ["The map is made up. A real network has thousands to billions of weights, so its map has as many directions, and nobody can draw it. The rule stays the same. The slope isn't measured by trying, it is worked out with derivatives, for all weights at once. Often only a few examples are used for each step, which is quicker."]
+      },
+      "questions": [
+        {
+          "ask": "A weight is 5. The slope there is 4, and the step size is 0.5. What is the weight after one step?",
+          "number": 3,
+          "hint": "The step is 0.5 · 4, and it goes against the slope.",
+          "why": "5 − 0.5 · 4 = 3."
+        },
+        {
+          "ask": "The slope at a weight is negative: the error falls when the weight grows. What does the step do?",
+          "options": ["It makes the weight larger", "It makes the weight smaller", "It leaves the weight as it is"],
+          "right": 0,
+          "why": ["Taking away something negative adds. The error gets smaller that way.", "Then the error would grow.", "It stays only where the slope is 0."]
+        },
+        {
+          "ask": "During training, the error jumps up and down and doesn't get smaller. What should you try first?",
+          "options": ["A smaller step size", "A larger step size", "More steps of the same size"],
+          "right": 0,
+          "why": ["The steps probably go past the hollow.", "They would go even further past it.", "The jumping would only go on."]
+        },
+        {
+          "ask": "Why can two trainings with different starts end with different errors?",
+          "options": ["They can end in different hollows", "The examples change during training", "Computers add up differently each time"],
+          "right": 0,
+          "why": ["The start decides into which one the way leads.", "The examples stay the same.", "The same start gives the same way."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A weight is 2, the slope there is −3, and the step size is 0.1. What is the weight after one step?",
+          "number": 2.3,
+          "hint": "0.1 · (−3) = −0.3. Take that away from 2.",
+          "why": "2 − (−0.3) = 2.3."
+        },
+        {
+          "ask": "The error is $w^2$, with the slope $2w$. You start at $w = 4$ with a step size of 0.25. Where are you after one step?",
+          "number": 2,
+          "hint": "The slope at 4 is 8.",
+          "why": "4 − 0.25 · 8 = 2. The next step would lead to 1, then to 0.5."
+        },
+        {
+          "ask": "Where does gradient descent stop moving?",
+          "options": ["Where the slope is 0", "Where the error is 0", "After 40 steps"],
+          "right": 0,
+          "why": ["The step is the slope times the step size, so it is 0 too.", "The bottom of a hollow can lie higher than 0.", "It could go on for as long as you like."]
+        }
+      ],
+      "keep": "Learning is walking downhill on the error, one small step after another.",
+      "sources": ["I. Goodfellow, Y. Bengio, A. Courville, Deep Learning, section 4.3: Gradient-Based Optimization", "C. M. Bishop, Pattern Recognition and Machine Learning, section 5.2.4: Gradient descent optimization"]
+    },
+    {
+      "id": "ml-network",
+      "title": "Several neurons together",
+      "about": "Train a small network and watch its lines",
+      "minutes": 6,
+      "guess": {
+        "ask": "Blue points lie in the middle, red ones all around. One neuron draws one straight line. How many neurons are needed to fence in the blue ones?",
+        "options": ["1 is enough, if it learns for long", "At least 3", "One for each blue point"],
+        "right": 1,
+        "then": "Two straight lines always leave a side open. Three can make a triangle."
+      },
+      "move": {
+        "visual": "programming-ml-network",
+        "say": "This network is trained right here. Where the ground is [a:blue], it says blue. Each dashed line belongs to a neuron. A thin circle marks a mistake.",
+        "tasks": [
+          { "check": "one", "ask": "Train the single neuron for all 600 rounds.", "done": "However long it learns, one line can't part the middle from what is around it." },
+          { "check": "three", "ask": "Give the network more neurons, until no point is wrong.", "done": "The neurons have shared the work: together their lines fence in the middle. Nobody told them how. Pull the slider back to see how it came about." },
+          { "check": "two", "ask": "Pull the [e:ring] with the blue points to a place where 2 neurons are enough.", "done": "Here two lines can cut the blue points off. That works best near the edge, where there is little red behind them." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **neural network**. Its first layer has the neurons with the lines. One more neuron takes what they say, weighs it and adds it up. So straight lines become a border with bends.",
+          "All weights start at random. In each round the network looks at all examples and works out how far it is off. The error is then sent back through the layers, so that each weight gets its share, and all go one step downhill. This is called **backpropagation**."
+        ],
+        "formula": "3 \\cdot 3 + 4 = 13 \\text{ numbers}",
+        "terms": [["Hidden layer", "A layer between the inputs and the output"], ["Parameters", "All weights and biases together: what is learned"]],
+        "more": [
+          "The formula counts what 3 neurons learn. Each has 2 weights and 1 bias, which makes 9. The last one has 3 weights and 1 bias, which makes 4.",
+          "The neurons here don't switch from no to yes at once. They go over smoothly, so that there is a slope to follow. The random start is the same each time. With another one the lines can end up elsewhere, and now and then a network gets stuck."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A neuron has 2 inputs. How many numbers does it learn, with its bias?",
+          "number": 3,
+          "hint": "One weight for each input.",
+          "why": "2 weights and 1 bias."
+        },
+        {
+          "ask": "A network has 2 inputs, a layer of 5 neurons, and 1 output neuron. How many numbers does it learn, with all biases?",
+          "number": 21,
+          "hint": "Each of the 5 has 2 weights and a bias. The output has a weight for each of the 5, and a bias.",
+          "why": "5 · 3 = 15, and 5 + 1 = 6. Together 21."
+        },
+        {
+          "ask": "Who decides which neuron draws which line?",
+          "options": ["It comes out of the training", "The programmer", "The order of the examples in the file"],
+          "right": 0,
+          "why": ["From the random start, each weight goes where the error gets smaller.", "The programmer chooses how many neurons there are, not what each one does.", "Here all examples are used in each round, so their order doesn't matter."]
+        },
+        {
+          "ask": "What does the network know at the very start, after 0 rounds?",
+          "options": ["Nothing, its weights are random", "The colors, but not the places", "The rule, but not the examples"],
+          "right": 0,
+          "why": ["So its lines lie anywhere, and its answers are guesses.", "Colors and places both come with the examples.", "There is no rule yet. It comes from the training."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A layer has 4 neurons, each with 3 inputs and a bias. How many numbers does this layer learn?",
+          "number": 16,
+          "hint": "How many does one neuron learn?",
+          "why": "3 + 1 = 4 for each neuron, and 4 · 4 = 16."
+        },
+        {
+          "ask": "What is sent back through the network during training?",
+          "options": ["How far the answer was off", "The examples", "The right weights"],
+          "right": 0,
+          "why": ["From it, each weight gets the direction in which it has to change.", "The examples go in at the front.", "Nobody knows them. They are what is looked for."]
+        },
+        {
+          "ask": "Why does a single neuron not become better at this task by training longer?",
+          "options": ["Its border stays a straight line", "Its weights can't change any more", "It forgets the first examples"],
+          "right": 0,
+          "why": ["The best straight line still leaves mistakes.", "They could, but no change helps.", "It sees all examples in each round."]
+        }
+      ],
+      "keep": "One neuron draws a line. Several together can draw any shape, if there are enough of them.",
+      "sources": ["I. Goodfellow, Y. Bengio, A. Courville, Deep Learning, chapter 6: Deep Feedforward Networks", "D. E. Rumelhart, G. E. Hinton, R. J. Williams, Learning representations by back-propagating errors, Nature 323 (1986)"]
+    },
+    {
+      "id": "ml-by-heart",
+      "title": "Learned by heart",
+      "about": "Why no mistakes can be a bad sign",
+      "minutes": 5,
+      "guess": {
+        "ask": "Two programs learn from the same 10 plants how water changes the harvest. One is off by a little for each plant, the other hits all 10 exactly. Which one do you trust for an 11th plant?",
+        "options": ["The one that hits all 10", "You can't tell yet, it has to be tested on new plants", "Neither, 10 plants are never enough"],
+        "right": 1,
+        "then": "A perfect fit can mean that it learned the plants by heart, with all that was chance about them."
+      },
+      "move": {
+        "visual": "programming-ml-by-heart",
+        "say": "The [e:curve] was made from the [a:blue plants]. The higher its degree, the more it can bend. The [c:red lines] show how far it is off.",
+        "tasks": [
+          { "check": "all", "ask": "Let the curve go through all ten blue points.", "done": "Off by 0. But between the points it swings up and down, and no plant bears less than nothing." },
+          { "check": "fresh", "ask": "Show the [b:new plants]. Which degree is best for them?", "done": "2 or 3: a hill. Too little water is bad, and too much as well. The other bends were only chance." },
+          { "check": "swing", "ask": "Go back to degree 9, and pull the ringed point down by more than 1 kg.", "done": "One plant, and the whole curve moves, even far away. The dashed one is as it was. With degree 2 it would hardly stir." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A model that fits its examples so closely that it gets worse on new ones is **overfitted**. It has learned the chance in them too. One that is too stiff even for the examples is **underfitted**, like the straight line here.",
+          "The error on known examples only gets smaller when the model may bend more. So it says little. What counts is the error on examples that the model has **never seen**. That is why some are put aside before training: the **test data**."
+        ],
+        "terms": [["Degree", "The highest power of $x$ in the formula. Degree 1 is a straight line, degree 2 bends once"], ["Test data", "Examples that are kept away from the training, to check it at the end"]],
+        "more": ["The plants are made up: a smooth hill, with chance on top. With far more plants, degree 9 would do less harm, because the curve couldn't follow each single one. Large networks can overfit too. More examples help, and so does stopping the training early."]
+      },
+      "questions": [
+        {
+          "ask": "A model is right for 99% of its training pictures, and for 60% of new ones. What has happened?",
+          "options": ["It is overfitted", "It is underfitted", "It is a good model"],
+          "right": 0,
+          "why": ["It knows its examples, but what it learned doesn't carry over.", "Then it would already be bad on the training pictures.", "New pictures are what it is for, and there it is wrong in 4 of 10."]
+        },
+        {
+          "ask": "You have 500 labeled pictures and put a fifth aside for the test. How many are left for training?",
+          "number": 400,
+          "hint": "A fifth of 500 is 100.",
+          "why": "500 − 100 = 400."
+        },
+        {
+          "ask": "Why must the test examples not be used for training?",
+          "options": ["Then the test only shows how well they were remembered", "Then the training takes too long", "Then there are too many examples"],
+          "right": 0,
+          "why": ["It is like a class test whose questions were handed out with the answers.", "A few more examples hardly matter.", "More examples are good for learning. But then nothing is left to test with."]
+        },
+        {
+          "ask": "A curve is off by 0.5, −1, 2 and −0.5 kg for four new plants. How far is it off on average, without the signs?",
+          "number": 1,
+          "unit": "kg",
+          "hint": "Add 0.5, 1, 2 and 0.5.",
+          "why": "0.5 + 1 + 2 + 0.5 = 4, and 4 ÷ 4 = 1."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Three models are off by this much, for known and for new examples: A 0 and 9, B 2 and 3, C 7 and 8. Which one do you take?",
+          "options": ["A", "B", "C"],
+          "right": 1,
+          "fixed": true,
+          "why": ["Perfect on what it knows and the worst on new ones: overfitted.", "It is the best on new examples.", "Bad on both: too stiff."]
+        },
+        {
+          "ask": "What helps against overfitting?",
+          "options": ["More examples", "A model that can bend more", "Testing with the training data"],
+          "right": 0,
+          "why": ["Chance averages out, and what is always true stays.", "Then it can follow chance even better.", "Then you don't notice it."]
+        },
+        {
+          "ask": "A pupil learns the answers of old tests by heart and fails the new one. What is this like?",
+          "options": ["Overfitting", "Underfitting", "A test that wasn't fair"],
+          "right": 0,
+          "why": ["The examples are known, but not what they have in common.", "Then the old tests would have gone badly too.", "New questions are the point of a test."]
+        }
+      ],
+      "keep": "What counts isn't how well it knows the examples, but how well it does on new ones.",
+      "sources": ["C. M. Bishop, Pattern Recognition and Machine Learning, section 1.1: Example: Polynomial Curve Fitting", "T. Hastie, R. Tibshirani, J. Friedman, The Elements of Statistical Learning, section 7.2: Bias, Variance and Model Complexity"]
+    },
+    {
+      "id": "ml-next-word",
+      "title": "Guessing the next word",
+      "about": "A machine says what its examples say",
+      "minutes": 5,
+      "guess": {
+        "ask": "A machine has only counted which word follows which in some sentences. Now it writes sentences of its own. Are they true?",
+        "options": ["Yes, if all its examples were true", "No, they are always wrong", "They can be true or not, it doesn't check"],
+        "right": 2,
+        "then": "It puts together what often stands together. Whether it is so never comes into it."
+      },
+      "move": {
+        "visual": "programming-ml-next-word",
+        "say": "In the examples, [a:blue] is the last word written and [b:yellow] what came after it. The bars count them. Tap one to go on. Tap an example to take it away.",
+        "tasks": [
+          { "check": "unsaid", "ask": "Write a sentence, up to its end, that is **not** among the examples. Leave all six on.", "done": "Each step was in an example, but the whole was in none. Nothing here asks whether it is true." },
+          { "check": "loud", "ask": "Start over and write “the dog is”. Then take examples away until only [b:loud] can follow.", "done": "Now the machine can only go on with “loud”. Nothing about dogs, cats or parks has changed, only the examples." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **language model**: it gives each possible next word a chance, taken from its examples. Then it picks one, adds it, and asks again.",
+          "It can only repeat what the examples hold. If something is missing in them, it is missing in the model. If they are one-sided, so are its answers. This is called **bias**, and it holds for all machines that learn, not only for those that write."
+        ],
+        "formula": ["\\text{chance of } \\b{\\text{dog}} \\text{ after } \\a{\\text{the}}", "= \\frac{\\b{3}}{\\a{8}} = 0.375"],
+        "terms": [["Language model", "A model that says how likely each next word is"], ["Bias in data", "Examples that show the world lopsided, so that the model does too"]],
+        "more": ["This model looks at one word only. So after “is” it no longer knows whether it was about a dog or a cat. Large language models are neural networks that take thousands of words into account, and they learn from huge amounts of text. They can do much more than this one. But they too are trained to guess what comes next, and something that sounds right can be false."]
+      },
+      "questions": [
+        {
+          "ask": "In a text, “good” is followed by “morning” 6 times, by “night” 3 times and by “luck” once. What is the chance of “night”?",
+          "number": 0.3,
+          "hint": "How often does “good” come up in all?",
+          "why": "6 + 3 + 1 = 10, and 3 of 10 are 0.3."
+        },
+        {
+          "ask": "A model writes a sentence about a person, with a date of birth. What do you know?",
+          "options": ["Such a sentence is likely, not that it is true", "The date is right, or it wouldn't write it", "The date is certainly wrong"],
+          "right": 0,
+          "why": ["A sentence like this fits what it has read. Look the date up.", "A wrong date fits the sentence as well as the right one.", "It can be right, for example if it was often in the examples."]
+        },
+        {
+          "ask": "A program learns from a firm's old decisions whom to invite for a job. In the past, the firm hardly ever invited people over 50. What will the program do?",
+          "options": ["Rate people over 50 lower", "Treat all ages alike, because a computer is fair", "Refuse to decide"],
+          "right": 0,
+          "why": ["It learns what was done, not what is right.", "It has no idea of fairness. It copies the pattern in its examples.", "It gives an answer for everyone."]
+        },
+        {
+          "ask": "The word “snow” is in none of a model's examples. How likely does this counting model think it is as the next word?",
+          "number": 0,
+          "hint": "How often did it count the word?",
+          "why": "It counted it 0 times, so the chance is 0, even in winter."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "After “the”, a model has counted “sea” 5 times, “sun” 10 times and “sky” 5 times. What is the chance of “sun”?",
+          "number": 0.5,
+          "hint": "20 words in all.",
+          "why": "10 ÷ 20 = 0.5."
+        },
+        {
+          "ask": "A program for skin spots learned almost only from pictures of light skin. What do you expect?",
+          "options": ["It makes more mistakes on dark skin", "It works equally well for everyone", "It makes more mistakes on light skin"],
+          "right": 0,
+          "why": ["It has seen few examples of it.", "It can only learn what the pictures show.", "Those are the ones it knows best."]
+        },
+        {
+          "ask": "How can such a one-sided model be made better?",
+          "options": ["With examples that show what was missing", "By training longer on the same examples", "By adding more neurons"],
+          "right": 0,
+          "why": ["What isn't in the examples can't be learned from them.", "It would learn the same lopsided picture even better.", "They would learn from the same examples."]
+        }
+      ],
+      "keep": "A machine that learns says what its examples say. Ask where they came from.",
+      "sources": ["D. Jurafsky, J. H. Martin, Speech and Language Processing, chapter 3: N-gram Language Models", "C. E. Shannon, A Mathematical Theory of Communication, Bell System Technical Journal 27 (1948), section 3", "J. Buolamwini, T. Gebru, Gender Shades, Proceedings of Machine Learning Research 81 (2018)"]
+    }
+  ]
+}
