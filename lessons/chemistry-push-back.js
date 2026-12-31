@@ -26,7 +26,7 @@ visual('chemistry-push-back', (stage) => {
   const Y = (v) => BASE - Math.min(v, FULL + 0.3) / FULL * TALL;
   for (const v of [0, 2, 4, 6, 8]) { svg.add('line', { x1: 28, x2: 330, y1: Y(v), y2: Y(v), class: v ? 'grid' : 'axis' }); svg.add('text', { x: 22, y: Y(v) + 4, class: 'end' }, v); }
   svg.add('text', { x: 28, y: 18 }, 'mol/L');
-  svg.add('text', { x: 109, y: BASE - 40, class: 'strong middle' }, '+');
+  svg.add('text', { x: 112, y: BASE + 22, class: 'strong middle' }, '+');
   const cols = NAMES.map((name, i) => {
     const cx = XS[i] + WIDE / 2, color = COLORS[i];
     svg.add('text', { x: cx, y: BASE + 22, class: `${color} strong middle` }, `${['', '3 ', '2 '][i]}${name}`);
@@ -43,7 +43,9 @@ visual('chemistry-push-back', (stage) => {
       svg.set(c.old, { y1: Y(before[i]), y2: Y(before[i]) });
       svg.show(c.old, act !== null);
       for (const e of [c.grip, c.halo]) svg.set(e, { cy: y });
-      svg.set(c.words, { y: y - 20 > 14 ? y - 20 : y + 32 }, say(much[i], much[i] < 0.95 ? 2 : 1));
+      // Over its point, or where the dashed line leaves room for it.
+      const old = act === null ? -99 : Y(before[i]), free = (v) => v > 14 && v < BASE - 4 && Math.abs(old - v + 5) > 10;
+      svg.set(c.words, { y: [y - 20, y + 32, old - 7, y + 50].find(free) ?? y - 20 }, say(much[i], much[i] < 0.95 ? 2 : 1));
     });
     const d = rest();
     if (Math.abs(d) < 0.02) { arrow.to(203, BASE - 45, 235, BASE - 45); svg.set(arrow.line, { style: 'stroke-opacity:.35' }); svg.set(arrow.head, { style: 'fill-opacity:.35;stroke-opacity:.35' }); } else {

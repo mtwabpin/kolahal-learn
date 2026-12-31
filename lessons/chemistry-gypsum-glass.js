@@ -52,7 +52,7 @@ visual('chemistry-gypsum-glass', (stage) => {
   });
   const go = (a, b) => () => { put = [a, b]; stage.update(); };
   return {
-    checks: { full: () => !stage.held && put[0] === put[1] && solid() > 0 && solid() < 1.5, common: () => !stage.held && put[0] === 10 && loose(0) < 4.05, clear: () => !stage.held && put[0] === 10 && !solid() },
+    checks: { full: () => !stage.held && put[0] === put[1] && solid() > 0 && solid() < 1.5, common: () => !stage.held && put[0] === 10 && Math.abs(loose(0) - 4) < 0.05, clear: () => !stage.held && put[0] === 10 && !solid() },
     solve: { full: go(9, 9), common: go(10, 22), clear: go(10, 5) },
   };
 });

@@ -48,7 +48,7 @@ visual('chemistry-buffer-border', (stage) => {
   stage.choice({ label: 'Which buffer', options: ['Acetic acid', 'Blood'], get: () => kind, set: choose });
   const go = (i, n) => () => { choose(i); to(n); stage.update(); };
   return {
-    checks: { ten: () => !kind && !stage.held && Math.abs(pH() - 3.76) < 0.06, end: () => !kind && !stage.held && whole >= 99, blood: () => kind === 1 && !stage.held && Math.abs(pH() - 7.4) < 0.11 },
+    checks: { ten: () => !kind && !stage.held && whole === 91, end: () => !kind && !stage.held && whole >= 99, blood: () => kind === 1 && !stage.held && whole === 5 },
     solve: { ten: go(0, 91), end: go(0, 99), blood: go(1, 5) },
   };
 });
