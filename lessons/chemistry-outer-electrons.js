@@ -4,7 +4,7 @@ visual('chemistry-outer-electrons', (stage) => {
     ['H', 'Hydrogen', 'burns in air'], ['He', 'Helium', 'does not react'],
     ['Li', 'Lithium', 'fizzes on water'], ['Be', 'Beryllium', 'burns as a powder'], ['B', 'Boron', 'burns when hot'], ['C', 'Carbon', 'burns when hot'],
     ['N', 'Nitrogen', 'joins in pairs, N₂'], ['O', 'Oxygen', 'makes iron rust'], ['F', 'Fluorine', 'attacks almost anything'], ['Ne', 'Neon', 'does not react'],
-    ['Na', 'Sodium', 'fizzes on water'], ['Mg', 'Magnesium', 'burns bright white'], ['Al', 'Aluminium', 'burns as a powder'], ['Si', 'Silicon', 'burns when very hot'],
+    ['Na', 'Sodium', 'fizzes on water'], ['Mg', 'Magnesium', 'burns bright white'], ['Al', 'Aluminum', 'burns as a powder'], ['Si', 'Silicon', 'burns when very hot'],
     ['P', 'Phosphorus', 'can catch fire in air'], ['S', 'Sulfur', 'burns with a blue flame'], ['Cl', 'Chlorine', 'attacks metals'], ['Ar', 'Argon', 'does not react'],
   ];
   const ROOM = [2, 8, 8], RADII = [40, 67, 94], X = 104, Y = 104, CELL = [40, 34], TOP = 212, LEFT = 20;

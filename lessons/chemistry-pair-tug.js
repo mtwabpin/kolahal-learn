@@ -3,7 +3,7 @@
 visual('chemistry-pair-tug', (stage) => {
   // Electronegativity after Pauling, first ionization energy in kJ/mol, and whether it is a metal.
   const ELEMENTS = [
-    ['Na', 'Sodium', 0.93, 496, true], ['Mg', 'Magnesium', 1.31, 738, true], ['Al', 'Aluminium', 1.61, 578, true], ['H', 'Hydrogen', 2.2, 1312], ['C', 'Carbon', 2.55, 1086],
+    ['Na', 'Sodium', 0.93, 496, true], ['Mg', 'Magnesium', 1.31, 738, true], ['Al', 'Aluminum', 1.61, 578, true], ['H', 'Hydrogen', 2.2, 1312], ['C', 'Carbon', 2.55, 1086],
     ['Cl', 'Chlorine', 3.16, 1251], ['O', 'Oxygen', 3.44, 1314], ['F', 'Fluorine', 3.98, 1681],
   ];
   const EVEN = 0.4, OVER = 1.8;

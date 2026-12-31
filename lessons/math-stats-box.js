@@ -3,7 +3,7 @@
 visual('math-stats-box', (stage) => {
   const DATA = [[8, 10, 11, 13, 13, 13, 15, 16, 16, 18, 19, 21], [4, 6, 7, 9, 10, 12, 16, 19, 21, 25, 28, 30]], COLORS = ['a', 'b'];
   const LEFT = 18, UNIT = 10.1, LINE = 118, HIGH = 26, LOW = 158, BOXES = [218, 266], END = 32;
-  /** Where a cut can be: in the middle between two neighbours that differ. */
+  /** Where a cut can be: in the middle between two neighbors that differ. */
   const GAPS = DATA.map((d) => d.slice(1).map((v, i) => [d[i], v]).filter(([a, b]) => a < b).map(([a, b]) => (a + b) / 2));
   let group = 0;
   const cuts = [[1, 4, 7], [0, 3, 9]]; // places in GAPS, for each class

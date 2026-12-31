@@ -46,8 +46,8 @@ visual('biology-flower-to-seed', (stage) => {
   const xOf = (m) => 84 + Math.log10(m) * 86;
   const WAYS = [
     { m: 2, name: 'A cherry drops', words: ['It lands in the shade of its tree,', 'which takes most of the light and water.'] },
-    { m: 50, name: 'A maple’s seed with a wing', words: ['It turns as it falls. The wind has', 'more time to carry it off.'] },
-    { m: 500, name: 'A cherry eaten by a bird', words: ['The flesh is the bird’s food. The seed', 'comes out again, far away.'] },
+    { m: 50, name: 'A maple\'s seed with a wing', words: ['It turns as it falls. The wind has', 'more time to carry it off.'] },
+    { m: 500, name: 'A cherry eaten by a bird', words: ['The flesh is the bird\'s food. The seed', 'comes out again, far away.'] },
   ];
   const GROUND = 214;
   trip.add('rect', { x: 4, y: GROUND, width: 352, height: 10, rx: 3, class: 'b plain', style: mix(26) });

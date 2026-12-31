@@ -15,7 +15,7 @@ visual('math-seq-pascal-paths', (stage) => {
   const UP = ['', '', '²', '³', '⁴', '⁵'], power = (letter, n) => (n ? letter + UP[n] : ''), product = (n, k) => power('a', n - k) + power('b', k) || '1';
   const whole = (n) => Array.from({ length: n + 1 }, (_, k) => `${choose(n, k) > 1 ? choose(n, k) : ''}${product(n, k)}`).join(' + ');
 
-  const svg = stage.svg(W, H, 'Pascal’s triangle, with a path from the top down to one of its numbers');
+  const svg = stage.svg(W, H, 'Pascal\'s triangle, with a path from the top down to one of its numbers');
   const ways = svg.group(), walk = svg.group(), places = svg.group();
   function draw() {
     for (const g of [ways, walk, places]) g.clear();

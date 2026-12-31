@@ -37,7 +37,7 @@ visual('math-tile-rectangles', (stage) => {
   });
   stage.numbers(() => {
     const r = rows();
-    if (!r) return `${n} tiles don’t fill one row of ${wide}`;
+    if (!r) return `${n} tiles don't fill one row of ${wide}`;
     if (over()) return `${n} = ${wide} · ${r} + [c:${over()}] | [c:${over()} left over]`;
     const parts = [...primes(wide), ...primes(r)].sort((a, b) => a - b);
     return `[d:${n} = ${wide} · ${r}]${r > 1 && parts.length > 2 ? ` | = ${parts.join(' · ')}` : ''}`;

@@ -245,7 +245,7 @@ function rich(text) {
     out.append(text.slice(from, m.index));
     from = m.index + m[0].length;
     // What comes right after a formula, such as a comma, stays with it.
-    const close = m[1] ? /^[.,;:?!)%’”]+/.exec(text.slice(from))?.[0] ?? '' : '';
+    const close = m[1] ? /^[.,;:?!)%'"’”]+/.exec(text.slice(from))?.[0] ?? '' : '';
     if (m[1] && close) { const box = make('span', '', tex(m[1]), close); box.style.whiteSpace = 'nowrap'; out.append(box); from += close.length; }
     else if (m[1]) out.append(tex(m[1]));
     else if (m[2]) out.append(make('b', '', rich(m[2])));

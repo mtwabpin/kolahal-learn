@@ -10,7 +10,7 @@ visual('biology-osmosis', (stage) => {
   const settles = () => limit(SOLID + (1 - SOLID) * OWN / Math.max(salt, 0.01), 0, plant ? FULL : 1.9);
   const place = (c) => FROM + c / SALTIEST * (TO - FROM);
 
-  const svg = stage.svg(W, H, 'A cell in a dish with water that is saltier towards the right');
+  const svg = stage.svg(W, H, 'A cell in a dish with water that is saltier toward the right');
   svg.add('rect', { x: L, y: T, width: R - L, height: B - T, rx: 14, class: 'a', style: 'fill:color-mix(in srgb, var(--c) 12%, var(--card));stroke-opacity:.6' });
   // The salt in the water: as many dots in a place as the cell has at the same strength.
   // The places come from a fixed row of numbers, so that the dish always looks the same.

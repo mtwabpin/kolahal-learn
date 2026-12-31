@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { ROOT, courses, issues, solid } from './data.mjs';
 
 /** What a search looks through beside the title: the words a lesson explains, without their marks. */
-const words = (lesson) => [...new Set((lesson.name.terms ?? []).map(([t]) => t.replace(/\$[^$]*\$|[*`]|\[[a-f]:|\]/g, '').trim()))].filter(Boolean).join(' ');
+const words = (lesson) => [...new Set((lesson.name.terms ?? []).map(([t]) => t.replace(/\$[^$]*\$|[*`]|\[(?:[a-f]:)?|\]/g, '').trim()))].filter(Boolean).join(' ');
 
 /** The plugin's data files: { 'subjects.json': […], 'chapters.json': […], 'math.json': […] … }, each a list of rows. */
 export function data(all = courses()) {

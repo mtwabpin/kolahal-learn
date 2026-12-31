@@ -87,7 +87,7 @@ visual('math-seq-dominoes', (stage) => {
   }, { go: false, held: false });
   stage.drawn(draw);
   stage.numbers(() => {
-    if (!pushed) return extra ? 'Tile 4 can’t reach tile 5' : 'Each tile can reach the next';
+    if (!pushed) return extra ? 'Tile 4 can\'t reach tile 5' : 'Each tile can reach the next';
     return fallen() === COUNT ? 'All 8 have fallen' : over ? `${front} have fallen, the others stand` : 'Falling';
   });
   stage.handle({

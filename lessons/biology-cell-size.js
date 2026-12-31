@@ -1,5 +1,5 @@
 // How small a cell is: one picture at true scale, from a fingertip to a molecule of water. A finger moves along a ruler of
-// powers of ten and the picture zooms towards one place, where everything lies, each thing beside the next smaller one.
+// powers of ten and the picture zooms toward one place, where everything lies, each thing beside the next smaller one.
 visual('biology-cell-size', (stage) => {
   const W = 360, H = 226, X = W / 2, Y = H / 2 - 4, RULER = 266, LEFT = 20, RIGHT = 340;
   const UM = 1e-6, NM = 1e-9, MOST = 0.03, LEAST = 1e-9;

@@ -9,7 +9,7 @@ visual('math-logic-two-squares', (stage) => {
   const setSmall = (v) => { const next = limit(Math.round(v), 1, m); if (next !== n) { n = next; came = null; note = ''; } };
   function keep() {
     note = '';
-    if (over() < 1 || gap() < 1) { note = over() < 1 ? 'The squares don’t overlap' : 'No corner is free'; return; }
+    if (over() < 1 || gap() < 1) { note = over() < 1 ? 'The squares don\'t overlap' : 'No corner is free'; return; }
     if (gap() > over()) { note = 'The corners are larger than the middle'; return; }
     was = [m, n];
     came = `${m} ${n}`;

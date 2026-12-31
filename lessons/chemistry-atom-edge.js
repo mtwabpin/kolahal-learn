@@ -4,7 +4,7 @@ visual('chemistry-atom-edge', (stage) => {
   // Covalent radii in pm (Cordero and others, 2008), of the first two and the last five columns before the noble gases.
   const ROWS = {
     2: [['Li', 'Lithium', 3, 128], ['Be', 'Beryllium', 4, 96], ['B', 'Boron', 5, 84], ['C', 'Carbon', 6, 76], ['N', 'Nitrogen', 7, 71], ['O', 'Oxygen', 8, 66], ['F', 'Fluorine', 9, 57]],
-    3: [['Na', 'Sodium', 11, 166], ['Mg', 'Magnesium', 12, 141], ['Al', 'Aluminium', 13, 121], ['Si', 'Silicon', 14, 111], ['P', 'Phosphorus', 15, 107], ['S', 'Sulfur', 16, 105], ['Cl', 'Chlorine', 17, 102]],
+    3: [['Na', 'Sodium', 11, 166], ['Mg', 'Magnesium', 12, 141], ['Al', 'Aluminum', 13, 121], ['Si', 'Silicon', 14, 111], ['P', 'Phosphorus', 15, 107], ['S', 'Sulfur', 16, 105], ['Cl', 'Chlorine', 17, 102]],
     4: [['K', 'Potassium', 19, 203], ['Ca', 'Calcium', 20, 176], ['Ga', 'Gallium', 31, 122], ['Ge', 'Germanium', 32, 120], ['As', 'Arsenic', 33, 119], ['Se', 'Selenium', 34, 120], ['Br', 'Bromine', 35, 120]],
   };
   const X = 26, Y = 84, WIDE = 0.35, SMALL = 0.115, COLUMNS = [42, 94, 142, 186, 230, 274, 318], LINES = { 2: 190, 3: 229, 4: 276 };
