@@ -40,10 +40,12 @@ visual('math-seq-endless-sum', (stage) => {
     }
     if (X(end()) <= RIGHT - 4) {
       row.add('path', { d: `M${X(end())} ${GROUND + 26}v-24m-5 7l5 -7l5 7`, class: 'c bold' });
-      row.add('text', { x: limit(X(end()), 40, W - 40), y: GROUND + 43, class: 'c strong middle' }, `ends at ${say(end())}`);
-    } else row.add('text', { x: W - 8, y: GROUND + 43, class: 'c strong end' }, factor < 1 ? `ends at ${say(end())}, further right` : 'never ends');
+      row.add('text', { x: limit(X(end()), 40, W - 40), y: GROUND + 43, class: 'c strong middle' }, `ends at ${about()}`);
+    } else row.add('text', { x: W - 8, y: GROUND + 43, class: 'c strong end' }, factor < 1 ? `ends at ${about()}, further right` : 'never ends');
     for (const [r, className] of [[14, 'b halo'], [8, 'b grip']]) row.add('circle', { cx: X(1), cy: Y(factor), r, class: className });
   }
+  /** Where the row ends. A rounded number is said to be one. */
+  const about = () => `${exact(end()) ? '' : 'about '}${say(end())}`;
   let grip, stepper;
   function draw() {
     svg.show(square, mode === 0);

@@ -8,7 +8,7 @@ visual('math-seq-two-staircases', (stage) => {
 
   // The hinge is halfway between the two staircases, so half a turn about it brings the copy exactly on top of the first one.
   // As large as the turn and the rectangle have room for.
-  const cell = () => Math.min(150 / (count + 0.5), 150 / Math.hypot(count, last() - high() / 2), 216 / high());
+  const cell = () => Math.min(150 / (count + 0.5), 166 / Math.hypot(count + 0.5, high() / 2), 216 / high());
   const wide = () => count * cell(), floor = () => PY + high() * cell() / 2;
   const svg = stage.svg(W, H, 'Two equal staircases of squares. The second one turns about a point between them');
   const base = svg.group(), copy = svg.group(), marks = svg.group();
