@@ -1,0 +1,578 @@
+{
+  "id": "derivatives",
+  "title": "Derivatives",
+  "about": "How fast something changes at one moment, and the rules to work it out",
+  "level": "Grades 11 and 12",
+  "lessons": [
+    {
+      "id": "speed-at-a-moment",
+      "title": "Speed at one moment",
+      "about": "From two points of a curve to one",
+      "minutes": 5,
+      "guess": {
+        "ask": "A train takes 2 hours for 120 km. What does its speedometer show 40 minutes after the start?",
+        "options": ["60 km/h", "40 km/h", "These two numbers don't tell"],
+        "right": 2,
+        "then": "120 km in 2 hours is an average of 60 km/h. At one moment the train can be faster, slower or standing."
+      },
+      "move": {
+        "visual": "math-speed-at-a-moment",
+        "say": "A ball rolls down a slope: after $t$ seconds it has come $t^2$ metres. The line through P and Q is as steep as its average speed between them. Drag Q.",
+        "tasks": [
+          { "check": "closer", "ask": "Pull Q towards P until [a:Δt] is 0.1 s or less.", "done": "The average is close to 2 m/s now. In the lens the curve and the line are almost the same." },
+          { "check": "before", "ask": "Now come from the other side: Q before P, by 0.1 s or less.", "done": "A little less than 2 m/s from this side, a little more from the other. Between them is 2 m/s, the speed at 1 s." },
+          { "check": "five", "ask": "Keep Q that close, and find the moment of P at which the ball rolls at 5 m/s.", "done": "At 2.5 s. The closer Q is, the closer the average comes to 5 m/s." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A line through two points of a curve is a **secant**. Its slope is the average speed between them: the [b:distance] divided by the [a:time].",
+          "When Q comes closer and closer to P, the secant turns into the **tangent** at P. The number its slope closes in on is the speed at that moment. It is called the **derivative** at P.",
+          "For $s = t^2$ at 1 s, with Q later by $h$ seconds, the slope is $\\frac{(1+h)^2 - 1}{h} = 2 + h$. As $h$ goes to 0, that goes to 2."
+        ],
+        "formula": "\\text{speed at } t = \\lim_{\\a{\\Delta t} \\to 0} \\frac{\\b{\\Delta s}}{\\a{\\Delta t}}",
+        "terms": [
+          ["Δt, Δs", "Read “delta t”: the change of t, and of s"],
+          ["lim", "The limit: the number that something closes in on"]
+        ],
+        "more": ["Q may never be at P itself: 0 m divided by 0 s has no value. The limit asks where the slope is heading, not what it is there."]
+      },
+      "questions": [
+        {
+          "ask": "A ball has come $t^2$ metres after $t$ seconds. What is its average speed between 3 s and 5 s?",
+          "number": 8, "unit": "m/s",
+          "hint": "How far has it come at 3 s, and at 5 s?",
+          "why": "From 9 m to 25 m is 16 m, in 2 s: 8 m/s."
+        },
+        {
+          "ask": "A stone falls $5t^2$ metres in $t$ seconds. Between 1 s and $1 + h$ seconds its average speed is $10 + 5h$ m/s. How fast is it at 1 s?",
+          "number": 10, "unit": "m/s",
+          "hint": "Let $h$ get closer and closer to 0.",
+          "why": "As $h$ goes to 0, $5h$ does too, and 10 m/s is left."
+        },
+        {
+          "ask": "Why isn't the speed at a moment worked out with both points at that moment?",
+          "options": ["0 divided by 0 has no value", "The speed would come out as 0", "Clocks aren't exact enough"],
+          "right": 0,
+          "why": ["0 m in 0 s: this fraction has no value, so a limit is needed.", "0 divided by 0 isn't 0. It has no value at all.", "It would be the same with a perfect clock."]
+        },
+        {
+          "ask": "What is the slope of the secant of $y = x^2$ through the points at $x = 3$ and $x = 3 + h$?",
+          "options": ["$6 + h$", "$6$", "$h$", "$9 + h$"],
+          "right": 0,
+          "why": ["$\\frac{(3+h)^2 - 9}{h} = \\frac{6h + h^2}{h} = 6 + h$.", "That is the slope of the tangent, when $h$ has gone to 0.", "Work out $(3+h)^2 = 9 + 6h + h^2$ and take 9 away.", "The 9 cancels out: $(3+h)^2 - 9 = 6h + h^2$."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A ball has come $t^2$ metres after $t$ seconds. What is its average speed between 2 s and 2.5 s?",
+          "number": 4.5, "unit": "m/s",
+          "hint": "$2.5^2 = 6.25$.",
+          "why": "6.25 m − 4 m = 2.25 m, in 0.5 s: 4.5 m/s."
+        },
+        {
+          "ask": "The graph of distance against time is a straight line that rises. What about the speed?",
+          "options": ["It is the same at each moment", "It grows all the time", "It is 0"],
+          "right": 0,
+          "why": ["A straight line is as steep everywhere, so each average and each moment has the same speed.", "The distance grows all the time. The speed is the slope, and that stays the same.", "Then the distance wouldn't change, and the line would be level."]
+        },
+        {
+          "ask": "The secants from a point of a curve have the slopes 7.1, then 7.01, then 7.001 as the second point comes closer. If it goes on like that, what is the slope of the tangent?",
+          "number": 7,
+          "hint": "Which number do they close in on?",
+          "why": "0.1, 0.01, 0.001: what is over 7 goes to 0."
+        }
+      ],
+      "keep": "The speed at one moment is what the average closes in on as the time gets shorter.",
+      "sources": ["OpenStax, Calculus Volume 1, section 3.1: Defining the Derivative"]
+    },
+    {
+      "id": "slope-draws-a-curve",
+      "title": "A curve of slopes",
+      "about": "The derivative as a function",
+      "minutes": 4,
+      "guess": {
+        "ask": "A path goes up a round hill and down the other side. What is its slope at the very top?",
+        "options": ["The largest of all", "0", "As large as the hill is high"],
+        "right": 1,
+        "then": "At the top it doesn't climb any more and doesn't fall yet. How high a place is says nothing about how steep it is."
+      },
+      "move": {
+        "visual": "math-slope-draws-a-curve",
+        "say": "Drag the point along the [a:curve]. Below, the height is the [b:slope] at that place: how far the tangent goes up over 1 to the right.",
+        "tasks": [
+          { "check": "whole", "ask": "Take the point all the way to the right end.", "done": "A second curve. Where the first one climbs it is above 0, and where the first one falls it is below." },
+          { "check": "flat", "ask": "Stop at a place where the curve is level.", "done": "The slope is 0 there, so the lower curve crosses its axis. It happens at −2 and at 2." },
+          { "check": "steepest", "ask": "Find the place where the curve falls most steeply.", "done": "At 0, with a slope of −2. That is the lowest point of the lower curve." }
+        ]
+      },
+      "name": {
+        "text": [
+          "To each $x$ belongs one slope. So the slope is a function too: the **derivative** of $f$. It is written $\\b{f'(x)}$, read “f prime of x”, or $\\frac{dy}{dx}$ when the curve is $y = f(x)$.",
+          "$\\frac{dy}{dx}$ looks like a fraction because it comes from one: $\\frac{\\Delta y}{\\Delta x}$, with $\\Delta x$ going to 0.",
+          "$f'$ above 0: $f$ rises. $f'$ below 0: $f$ falls. The height of $f$ itself doesn't matter."
+        ],
+        "formula": "\\b{f'(x)} = \\lim_{h \\to 0} \\frac{\\a{f(x+h)} - \\a{f(x)}}{h}",
+        "terms": [["To differentiate", "To find the derivative of a function"]],
+        "more": ["The curve in the drawing is $f(x) = \\frac{1}{6}x^3 - 2x$, and its derivative is $f'(x) = \\frac{1}{2}x^2 - 2$. A curve with a sharp corner has no derivative at the corner: there is no single slope there."]
+      },
+      "questions": [
+        {
+          "ask": "$f'(x)$ is negative for all $x$ from 1 to 4. What does $f$ do there?",
+          "options": ["It falls", "It is below the x axis", "It gets steeper and steeper"],
+          "right": 0,
+          "why": ["A negative slope means that it goes down to the right.", "It can fall and still be high above the axis.", "It falls, but whether it gets steeper depends on how $f'$ changes."]
+        },
+        {
+          "ask": "What is the derivative of $f(x) = 3x - 5$?",
+          "options": ["3, for every $x$", "$3x$", "$-5$, for every $x$"],
+          "right": 0,
+          "why": ["A straight line has the same slope everywhere, here 3.", "$3x$ grows with $x$. The slope of a straight line doesn't.", "−5 says where the line crosses the y axis, not how steep it is."]
+        },
+        {
+          "ask": "A curve is moved up by 2. What happens to its derivative?",
+          "options": ["It stays as it is", "It moves up by 2 too", "It is doubled"],
+          "right": 0,
+          "why": ["Each place is higher, but as steep as before.", "Only the height changed. The slopes are the same.", "The curve would have to be stretched for that, not moved."]
+        },
+        {
+          "ask": "A function has the derivative $f'(x) = \\frac{1}{2}x^2 - 2$. What is the slope of its curve at $x = 4$?",
+          "number": 6,
+          "hint": "The derivative gives the slope: put 4 in for $x$.",
+          "why": "Half of 16 is 8, and 8 − 2 = 6."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$f'(2) = 0$. What is certain?",
+          "options": ["The tangent at $x = 2$ is level", "The curve crosses the x axis at $x = 2$", "The curve has its highest point at $x = 2$"],
+          "right": 0,
+          "why": ["A slope of 0 is a level tangent.", "That would be $f(2) = 0$.", "It could be a lowest point as well, or neither."]
+        },
+        {
+          "ask": "$f(2) = 5$ and $f'(2) = 3$. Go along the tangent from $x = 2$ to $x = 2.1$. Which height does it reach?",
+          "number": 5.3,
+          "hint": "It climbs 3 for each 1 to the right.",
+          "why": "0.1 to the right is 0.3 up: 5.3. The curve itself will be near that."
+        },
+        {
+          "ask": "$h(t)$ is the height of a drone in metres after $t$ seconds. What does $h'(10) = {-4}$ say?",
+          "options": ["After 10 s it sinks at 4 m/s", "After 10 s it is 4 m below the ground", "It has sunk by 4 m in 10 s"],
+          "right": 0,
+          "why": ["The derivative is how fast the height changes at that moment.", "That would be $h(10) = {-4}$.", "That would be the change over all of the 10 s, not the speed at one moment."]
+        }
+      ],
+      "keep": "The derivative tells for each place how steep the curve is there.",
+      "sources": ["OpenStax, Calculus Volume 1, section 3.2: The Derivative as a Function"]
+    },
+    {
+      "id": "growing-square",
+      "title": "The power rule",
+      "about": "What a square and a cube gain",
+      "minutes": 5,
+      "guess": {
+        "ask": "A square field is 100 m wide. Each side is made 1 m longer. By how much does its area grow?",
+        "options": ["1 m²", "4 m²", "201 m²"],
+        "right": 2,
+        "then": "Along two sides comes a strip of 100 m by 1 m, and in the corner 1 m²."
+      },
+      "move": {
+        "visual": "math-growing-square",
+        "say": "Pull at the corner: the side $x$ grows by $\\Delta x$. The new parts are [b:yellow] and [c:red].",
+        "tasks": [
+          { "check": "corner", "ask": "Keep the side at 3, and make $\\Delta x$ 0.1 or less.", "done": "Almost nothing is left of the [c:corner]. The two [b:strips] bring 6 for each 1 of Δx, twice the side." },
+          { "check": "plates", "ask": "Change to the cube, and let its side grow by 0.4 or more.", "done": "3 [b:plates] lie on the cube, each x · x · Δx. The bars and the small cube are the [c:rest]." },
+          { "check": "thin", "ask": "Give the cube a side of 2, and make $\\Delta x$ 0.1 or less.", "done": "Close to 12 for each 1 of Δx. The plates alone give 3 · 2² = 12." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The square grows by $\\b{2x \\cdot \\Delta x} + \\c{(\\Delta x)^2}$. Divided by $\\Delta x$, that is $\\b{2x} + \\c{\\Delta x}$. As $\\Delta x$ goes to 0, the red part goes too, and $2x$ is left.",
+          "In the same way the 3 plates of the cube give $3x^2$. A power of $n$ has $n$ such parts, each $x^{n-1}$. That is the **power rule**.",
+          "A factor stays: $(5x^2)' = 5 \\cdot 2x = 10x$. In a sum, each part is differentiated on its own. A number alone, such as 7, has the derivative 0: it doesn't change."
+        ],
+        "formula": ["(x^2)' = \\b{2x} \\quad (x^3)' = \\b{3x^2}", "(x^n)' = n \\cdot x^{n-1}"],
+        "more": ["The rule also holds for negative powers and for fractions, where $x^n$ can be differentiated: $\\frac{1}{x} = x^{-1}$ and $\\sqrt{x} = x^{1/2}$. The picture shows only 2 and 3. The parts of the cube are drawn a little apart, so that each can be seen."]
+      },
+      "questions": [
+        {
+          "ask": "What is the slope of $y = x^5$ at $x = 2$?",
+          "number": 80,
+          "hint": "The derivative is $5x^4$, and $2^4 = 16$.",
+          "why": "$5 \\cdot 2^4 = 5 \\cdot 16 = 80$."
+        },
+        {
+          "ask": "What is the derivative of $4x^3$?",
+          "options": ["$12x^2$", "$7x^2$", "$12x^3$", "$4x^2$"],
+          "right": 0,
+          "why": ["The factor 4 stays, and $x^3$ gives $3x^2$: $4 \\cdot 3x^2$.", "4 and 3 are multiplied, not added.", "The power goes down by one, from 3 to 2.", "The power 3 comes to the front as a factor."]
+        },
+        {
+          "ask": "What is the slope of $y = x^2 - 6x + 10$ at $x = 5$?",
+          "number": 4,
+          "hint": "Differentiate each part on its own. The 10 gives 0.",
+          "why": "$y' = 2x - 6$, and at 5 that is 10 − 6 = 4."
+        },
+        {
+          "ask": "What is the derivative of $\\frac{1}{x} = x^{-1}$?",
+          "options": ["$-\\frac{1}{x^2}$", "$\\frac{1}{x^2}$", "$-1$", "$-\\frac{1}{x}$"],
+          "right": 0,
+          "why": ["$-1 \\cdot x^{-2}$: the power −1 comes to the front, and one less than −1 is −2.", "The minus is missing. For $x > 0$ the curve falls, so its slope is negative.", "One less than −1 is −2, not 0.", "The power has to go down by one, from −1 to −2."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A cube with a side of 10 cm grows to 10.1 cm. How much volume do its three plates bring?",
+          "number": 30, "unit": "cm³",
+          "hint": "Each plate is 10 cm by 10 cm by 0.1 cm.",
+          "why": "$3 \\cdot 10^2 \\cdot 0.1 = 30$. All of the growth is a little more, 30.301 cm³."
+        },
+        {
+          "ask": "What is the slope of $y = \\sqrt{x}$ at $x = 4$?",
+          "number": 0.25,
+          "hint": "$\\sqrt{x} = x^{1/2}$, so the derivative is $\\frac{1}{2}x^{-1/2} = \\frac{1}{2\\sqrt{x}}$.",
+          "why": "$\\frac{1}{2 \\cdot 2} = \\frac{1}{4} = 0.25$."
+        },
+        {
+          "ask": "What is the derivative of $f(x) = 7$?",
+          "options": ["$0$", "$7$", "$1$", "$7x$"],
+          "right": 0,
+          "why": ["Its graph is a level line. It never changes.", "7 is its height. Its slope is another thing.", "That is the derivative of $x$.", "It is the other way round: $7x$ has the derivative 7."]
+        },
+        {
+          "ask": "What is the slope of $y = 2x^4$ at $x = 1$?",
+          "number": 8,
+          "hint": "The derivative is $2 \\cdot 4x^3$.",
+          "why": "$8x^3$ at 1 is 8."
+        }
+      ],
+      "keep": "To differentiate a power, bring it to the front and make it one less: $x^3$ gives $3x^2$.",
+      "sources": ["OpenStax, Calculus Volume 1, section 3.3: Differentiation Rules"]
+    },
+    {
+      "id": "two-growing-sides",
+      "title": "The product rule",
+      "about": "A rectangle with two growing sides",
+      "minutes": 5,
+      "guess": {
+        "ask": "The width and the height of a rectangle both grow, each at its own speed. How fast does its area grow?",
+        "options": ["The two speeds multiplied", "The two speeds added", "Each speed times the other side, both added"],
+        "right": 2,
+        "then": "Each side that moves brings a strip, and the strip is as long as the other side."
+      },
+      "move": {
+        "visual": "math-two-growing-sides",
+        "say": "The arrows are the speeds of the [a:width u] and the [b:height v], in m/s. Pull at their tips, and at the corner. Each strip is what its side brings in 1 s at that speed.",
+        "tasks": [
+          { "check": "nine", "ask": "Only the width grows. Let the height grow too, until the area grows by 9 m² each second.", "done": "Two strips. The one on the right is as long as the height, and the one on top as long as the width." },
+          { "check": "still", "ask": "Now let the width grow while the area stays about the same.", "done": "The height has to shrink. What comes in on the right goes away at the top." },
+          { "check": "twice", "ask": "Let both sides grow at the same speed. Then find a shape whose top strip brings twice as much as the right one.", "done": "The width is twice the height. At equal speeds, the longer strip brings more." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The area is a product, $u \\cdot v$. When $u$ grows at the speed $\\a{u'}$, its strip brings $\\a{u'} \\cdot v$ each second. When $v$ grows at the speed $\\b{v'}$, its strip brings $u \\cdot \\b{v'}$. This is the **product rule**, and it holds for any two functions that have a derivative.",
+          "A test with a product that can be done in both ways: $x^2 \\cdot x^3$. The rule gives $2x \\cdot x^3 + x^2 \\cdot 3x^2 = 5x^4$, the same as $(x^5)'$."
+        ],
+        "formula": "(u \\cdot v)' = \\a{u'} \\cdot v + u \\cdot \\b{v'}",
+        "more": [
+          "And the dashed corner? In a short time $\\Delta t$ it is $u'\\Delta t$ by $v'\\Delta t$. Divided by $\\Delta t$, a factor $\\Delta t$ is still in it, so it goes to 0. The drawing shows a whole second, which makes the corner look larger than it counts.",
+          "For a quotient there is a rule too: $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$, where $v$ isn't 0."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "At one moment $u = 3$, $v = 10$, $u' = 2$ and $v' = 4$. What is $(u \\cdot v)'$?",
+          "number": 32,
+          "hint": "Each speed goes with the other one: $u'$ with $v$, and $v'$ with $u$.",
+          "why": "$2 \\cdot 10 + 3 \\cdot 4 = 20 + 12 = 32$."
+        },
+        {
+          "ask": "What is the derivative of $(x + 1) \\cdot x^3$?",
+          "options": ["$x^3 + (x+1) \\cdot 3x^2$", "$3x^2$", "$(x+1) \\cdot 3x^2$", "$x^3 + 3x^2$"],
+          "right": 0,
+          "why": ["$(x+1)' = 1$ times $x^3$, plus $(x+1)$ times $3x^2$.", "This is the two derivatives multiplied. A product doesn't work like that.", "The part in which $x + 1$ changes is missing.", "In the second part, the factor $x + 1$ has to stay."]
+        },
+        {
+          "ask": "A bakery sells 200 loaves a day for 3 coins each. The price goes up by 0.1 coins a week, and the sales go down by 5 loaves a day each week. By how many coins a week do the takings of a day change now?",
+          "number": 5,
+          "hint": "Takings = price · loaves. One part of the change is up, the other is down.",
+          "why": "$0.1 \\cdot 200 - 3 \\cdot 5 = 20 - 15 = 5$. They still go up."
+        },
+        {
+          "ask": "$f(x) = x^2 \\cdot g(x)$, with $g(3) = 5$ and $g'(3) = 2$. What is $f'(3)$?",
+          "number": 48,
+          "hint": "$f'(x) = 2x \\cdot g(x) + x^2 \\cdot g'(x)$.",
+          "why": "$6 \\cdot 5 + 9 \\cdot 2 = 30 + 18 = 48$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A rectangle is 6 m wide and 2 m high. The width shrinks by 1 m/s and the height grows by 0.5 m/s. How fast does the area change?",
+          "number": 1, "unit": "m²/s",
+          "hint": "The width brings $-1 \\cdot 2$.",
+          "why": "$-1 \\cdot 2 + 6 \\cdot 0.5 = {-2} + 3 = 1$."
+        },
+        {
+          "ask": "In $(u \\cdot v)' = u'v + uv'$, let $u$ be a number that never changes. What is left?",
+          "options": ["$u \\cdot v'$", "$u' \\cdot v$", "$v'$", "$0$"],
+          "right": 0,
+          "why": ["$u' = 0$, so only this part is left: a constant factor stays.", "$u'$ is 0, so this is the part that goes.", "The factor $u$ stays in front.", "Only if $v$ didn't change either."]
+        },
+        {
+          "ask": "What is the slope of $y = x \\cdot \\sqrt{x}$ at $x = 4$? The derivative of $\\sqrt{x}$ is $\\frac{1}{2\\sqrt{x}}$.",
+          "number": 3,
+          "hint": "$1 \\cdot \\sqrt{x} + x \\cdot \\frac{1}{2\\sqrt{x}}$, with $\\sqrt{4} = 2$.",
+          "why": "$2 + 4 \\cdot \\frac{1}{4} = 3$."
+        }
+      ],
+      "keep": "In a product, each factor's change counts as much as the other factor is large.",
+      "sources": ["OpenStax, Calculus Volume 1, section 3.3: Differentiation Rules"]
+    },
+    {
+      "id": "linked-scales",
+      "title": "The chain rule",
+      "about": "One change drives the next",
+      "minutes": 5,
+      "guess": {
+        "ask": "Of three gears, the second turns 2 times for each turn of the first. The third turns 3 times for each turn of the second. How often does the third turn for one turn of the first?",
+        "options": ["5 times", "6 times", "3 times"],
+        "right": 1,
+        "then": "2 turns of the second, and 3 of the third for each of those: 2 · 3."
+      },
+      "move": {
+        "visual": "math-linked-scales",
+        "say": "A small piece of the x scale is carried to u, and from there to y. Each step makes it longer or shorter by a factor. Drag it along.",
+        "tasks": [
+          { "check": "double", "ask": "Find the place where the piece gets twice as long on the u scale.", "done": "[a:× 2] in the first step. The second is about [b:× −2] and turns it round. Together that is about −4." },
+          { "check": "stands", "ask": "Find a place where the piece almost vanishes on the y scale.", "done": "Here u is close to 4, where the [b:second factor] is 0. The first factor can't help: anything times 0 is 0." },
+          { "check": "fast", "ask": "Now make y grow more than 6 times as fast as x.", "done": "Neither factor is over 6. Multiplied, they are." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Here $y$ depends on $u$, and $u$ depends on $x$. A small step of $x$ is multiplied by $\\a{\\frac{du}{dx}}$, and what comes out by $\\b{\\frac{dy}{du}}$. So the two rates are multiplied. This is the **chain rule**.",
+          "With $y = f(u)$ and $u = g(x)$ it reads as in the second line: the derivative of the outer function, taken at the inner one, times the derivative of the inner one.",
+          "For $y = (3x+1)^2$ the inner one is $u = 3x + 1$ and the outer one $u^2$. So $y' = \\b{2(3x+1)} \\cdot \\a{3}$."
+        ],
+        "formula": ["\\frac{dy}{dx} = \\b{\\frac{dy}{du}} \\cdot \\a{\\frac{du}{dx}}", "\\left( f(g(x)) \\right)' = \\b{f'(g(x))} \\cdot \\a{g'(x)}"],
+        "more": ["In the drawing the factors are $\\frac{du}{dx} = x$ and $\\frac{dy}{du} = u - 4$. The piece is 0.3 long, so that it can be seen. The factors are exact only for a piece whose length goes to 0, so the pieces drawn can differ from them a little."]
+      },
+      "questions": [
+        {
+          "ask": "What is the slope of $y = (3x + 1)^2$ at $x = 1$?",
+          "number": 24,
+          "hint": "The outer part gives $2(3x+1)$. Don't forget the factor of the inner part.",
+          "why": "$2 \\cdot 4 \\cdot 3 = 24$."
+        },
+        {
+          "ask": "What is the derivative of $(x^2 + 1)^3$?",
+          "options": ["$3(x^2+1)^2 \\cdot 2x$", "$3(x^2+1)^2$", "$3(2x)^2$", "$(2x)^3$"],
+          "right": 0,
+          "why": ["The outer derivative at $x^2+1$, times the inner one, $2x$.", "The factor of the inner part, $2x$, is missing.", "The outer derivative is taken at $x^2+1$ itself, not at its derivative.", "The power has to be differentiated too."]
+        },
+        {
+          "ask": "On a mountain it gets 6 °C colder for each km higher. A hiker climbs 0.5 km each hour. By how many °C does the air around the hiker change each hour? Give a minus if it gets colder.",
+          "number": -3, "unit": "°C",
+          "hint": "Degrees for each km, times km for each hour.",
+          "why": "$-6 \\cdot 0.5 = {-3}$: 3 °C colder each hour."
+        },
+        {
+          "ask": "At this moment, a balloon gains 1200 cm³ for each cm of radius, and its radius grows by 0.5 cm each second. How fast does its volume grow?",
+          "number": 600, "unit": "cm³/s",
+          "hint": "$\\frac{dV}{dt} = \\frac{dV}{dr} \\cdot \\frac{dr}{dt}$",
+          "why": "$1200 \\cdot 0.5 = 600$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the slope of $y = (5 - x)^2$ at $x = 2$?",
+          "number": -6,
+          "hint": "The inner part, $5 - x$, has the derivative −1.",
+          "why": "$2 \\cdot 3 \\cdot ({-1}) = {-6}$."
+        },
+        {
+          "ask": "What is the slope of $y = \\sqrt{x^2 + 9}$ at $x = 4$? The derivative of $\\sqrt{u}$ is $\\frac{1}{2\\sqrt{u}}$.",
+          "number": 0.8,
+          "hint": "At $x = 4$, $u = 25$. The inner derivative is $2x = 8$.",
+          "why": "$\\frac{1}{2 \\cdot 5} \\cdot 8 = 0.8$."
+        },
+        {
+          "ask": "$\\frac{dy}{du} = 4$ and $\\frac{du}{dx} = {-0.5}$. What is $\\frac{dy}{dx}$?",
+          "options": ["$-2$", "$3.5$", "$-8$", "$2$"],
+          "right": 0,
+          "why": ["$4 \\cdot ({-0.5}) = {-2}$.", "The rates are multiplied, not added.", "This is 4 divided by −0.5.", "One factor is negative, so the product is too."]
+        }
+      ],
+      "keep": "When one thing drives the next, their rates multiply.",
+      "sources": ["OpenStax, Calculus Volume 1, section 3.6: The Chain Rule"]
+    },
+    {
+      "id": "own-slope",
+      "title": "Sine, cosine and e",
+      "about": "Whose slope is what",
+      "minutes": 6,
+      "guess": {
+        "ask": "A big wheel at a fair turns evenly. Where does your height change fastest?",
+        "options": ["Near the top", "Halfway up or down", "The same everywhere"],
+        "right": 1,
+        "then": "Halfway you go straight up or down. At the top and at the bottom you go sideways."
+      },
+      "move": {
+        "visual": "math-own-slope",
+        "say": "A point goes round a circle of radius 1, at the speed 1. The arrow is its speed. Its height is the [a:sine], and the upright part of the arrow is how fast that changes. Drag the point.",
+        "tasks": [
+          { "check": "top", "ask": "Go to a place where the height stands still for a moment.", "done": "The arrow is level. The [b:cosine] is 0 too: the point is neither right nor left of the middle." },
+          { "check": "half", "ask": "Find a place where the height falls at a speed of 0.5.", "done": "The cosine is −0.5 here. Everywhere, the upright part of the arrow is as long as the [b:cosine]." },
+          { "check": "own", "ask": "Change to $b^x$. The [b:slope] is what the tangent rises over 1. Pull the curve until it is as large as the [a:height].", "done": "The base is about 2.72. Move the place x: the two stay equal all along the curve." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The speed at which the sine changes is at each place the cosine, with its sign: the sine falls where the cosine is negative. So the cosine is the derivative of the sine.",
+          "The level part of the arrow is how fast the cosine changes. It is as long as the sine, but it points left while the sine is positive. So the derivative of the cosine is **minus** the sine.",
+          "For $b^x$ the slope is always a fixed multiple of the height. For one base the multiple is 1: **e**, about 2.71828. $e^x$ is its own derivative."
+        ],
+        "formula": ["(\\a{\\sin x})' = \\b{\\cos x} \\quad (\\cos x)' = {-\\sin x}", "(e^x)' = e^x"],
+        "terms": [["Radian", "The angle at which the arc is as long as the radius: about 57.3°. 180° are π radians"]],
+        "more": ["These rules hold for $x$ in radians. The drawing gives the angle in degrees only to make it easier to read. For other bases, $(b^x)' = \\ln b \\cdot b^x$, and $\\ln x$ has the derivative $\\frac{1}{x}$ for $x > 0$."]
+      },
+      "questions": [
+        {
+          "ask": "What is the slope of $y = \\sin x$ at $x = \\pi$?",
+          "number": -1,
+          "hint": "It is $\\cos \\pi$. On the circle, π is half a turn from the right.",
+          "why": "$\\cos \\pi = {-1}$. The sine falls there, as fast as it ever does."
+        },
+        {
+          "ask": "At some point the curve $y = e^x$ has the height 5. What is its slope there?",
+          "number": 5,
+          "hint": "What is the derivative of $e^x$?",
+          "why": "$e^x$ is its own derivative: the slope is the height."
+        },
+        {
+          "ask": "Why does the derivative of $\\cos x$ have a minus?",
+          "options": ["From 0 to π the cosine falls, while the sine is positive", "Because the cosine is always negative", "Because the circle is turned the other way for it"],
+          "right": 0,
+          "why": ["Its slope is negative there, and $-\\sin x$ is too.", "The cosine is positive on the right half of the circle.", "The point goes round the same way for both."]
+        },
+        {
+          "ask": "What is the derivative of $e^{3x}$?",
+          "options": ["$3e^{3x}$", "$e^{3x}$", "$3x \\cdot e^{3x-1}$", "$e^3$"],
+          "right": 0,
+          "why": ["The chain rule: $e^{3x}$, times 3 for the inner part.", "The inner part $3x$ changes 3 times as fast as $x$. That factor is missing.", "That is the rule for powers of $x$. Here $x$ is up in the exponent.", "This is a fixed number. The slope of $e^{3x}$ grows with $x$."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the slope of $y = 4 \\sin x$ at $x = 0$?",
+          "number": 4,
+          "hint": "The factor 4 stays, and $\\cos 0 = 1$.",
+          "why": "$4 \\cdot \\cos 0 = 4$."
+        },
+        {
+          "ask": "What is the slope of $y = \\sin(2x)$ at $x = 0$?",
+          "number": 2,
+          "hint": "The inner part, $2x$, has the derivative 2.",
+          "why": "$\\cos 0 \\cdot 2 = 2$."
+        },
+        {
+          "ask": "What is the slope of $y = x \\cdot e^x$ at $x = 0$?",
+          "number": 1,
+          "hint": "The product rule gives $1 \\cdot e^x + x \\cdot e^x$.",
+          "why": "$e^0 + 0 \\cdot e^0 = 1$."
+        },
+        {
+          "ask": "Where is the slope of $y = \\sin x$ equal to 0?",
+          "options": ["At its highest and lowest points", "Where it crosses the x axis", "Nowhere"],
+          "right": 0,
+          "why": ["There $\\cos x = 0$, and the curve is level.", "There it is steepest: the slope is 1 or −1.", "The curve is level at each top and each bottom."]
+        }
+      ],
+      "keep": "The slope of the sine is the cosine, and the slope of $e^x$ is its own height.",
+      "sources": ["OpenStax, Calculus Volume 1, section 3.5: Derivatives of Trigonometric Functions", "OpenStax, Calculus Volume 1, section 3.9: Derivatives of Exponential and Logarithmic Functions"]
+    },
+    {
+      "id": "largest-box",
+      "title": "The largest and the smallest",
+      "about": "Where the slope is 0",
+      "minutes": 6,
+      "guess": {
+        "ask": "A square is cut from each corner of a sheet of 12 cm by 12 cm. The sides are folded up to an open box. Which cut makes the box that holds the most?",
+        "options": ["1 cm", "2 cm", "3 cm"],
+        "right": 1,
+        "then": "1 cm gives 1 · 10 · 10 = 100 cm³, 2 cm gives 2 · 8 · 8 = 128 cm³, and 3 cm gives 3 · 6 · 6 = 108 cm³."
+      },
+      "move": {
+        "visual": "math-largest-box",
+        "say": "Drag the [c:cut], or the point on the curve. The curve shows how much the box holds, its [d:volume V].",
+        "tasks": [
+          { "check": "largest", "ask": "Make the box that holds the most.", "done": "Cut 2 cm: 128 cm³. The [b:tangent] is level there, its slope is 0." },
+          { "check": "flat", "ask": "There is one more place with the slope 0. Find it.", "done": "At 6 cm nothing is left of the bottom. Here the volume is smallest, and the slope is 0 as well." },
+          { "check": "falls", "ask": "Between the two, find the place where the volume falls fastest.", "done": "At about 4 cm. Before it the curve bends down like a hill, after it up like a bowl." }
+        ]
+      },
+      "name": {
+        "text": [
+          "On top of a hill and at the bottom of a valley a smooth curve is level. So look for places where the [b:derivative] is 0. Here $\\d{V} = x(12-2x)^2$, and $\\b{V'} = 12(x-2)(x-6)$. It is 0 at 2 and at 6.",
+          "Which is which? The derivative of the derivative tells, the **second derivative** $f''$. If it is negative, the slope gets smaller and the curve bends down: a top. If it is positive, the curve bends up: a bottom.",
+          "Here $V'' = 24x - 96$. At 2 it is −48: a top. At 6 it is +48: a bottom. At 4 it is 0, and the bend changes."
+        ],
+        "formula": ["f'(a) = 0, \\; f''(a) < 0 \\; \\Rightarrow \\; \\text{top at } a", "f'(a) = 0, \\; f''(a) > 0 \\; \\Rightarrow \\; \\text{bottom at } a"],
+        "terms": [
+          ["Local maximum", "A top: higher than everything near it. A bottom is a local minimum"],
+          ["Point of inflection", "Where the bend changes from down to up, or from up to down"]
+        ],
+        "more": ["The largest or smallest value can also be at an end of the range, where the slope needn't be 0. With a cut of 0 the volume is 0 too, but the curve is steep there. If $f'$ and $f''$ are both 0, this test says nothing: compare $x^3$ and $x^4$ at 0."]
+      },
+      "questions": [
+        {
+          "ask": "A field by a straight river gets a fence of 40 m on three sides. The river needs none. The two sides that start at the river are each $x$ metres long, so the area is $x(40 - 2x)$. Which $x$ gives the largest area?",
+          "number": 10, "unit": "m",
+          "hint": "The area is $40x - 2x^2$. Where is its derivative 0?",
+          "why": "$40 - 4x = 0$ at $x = 10$. The field is 10 m by 20 m, 200 m²."
+        },
+        {
+          "ask": "$f(x) = x^3 - 3x$ has $f'(1) = 0$ and $f''(1) = 6$. What is at $x = 1$?",
+          "options": ["A bottom: a local minimum", "A top: a local maximum", "A point of inflection"],
+          "right": 0,
+          "why": ["$f''$ is positive, so the curve bends up around its level place.", "For a top, $f''$ would be negative.", "There the bend changes, so $f''$ would be 0."]
+        },
+        {
+          "ask": "What is the smallest value of $f(x) = x^2 - 8x + 20$?",
+          "number": 4,
+          "hint": "First find where $2x - 8 = 0$. Then put that $x$ into $f$.",
+          "why": "At $x = 4$: 16 − 32 + 20 = 4."
+        },
+        {
+          "ask": "From $x = 0$ to $x = 5$, the slope of $f$ is positive everywhere. Where in this range is $f$ largest?",
+          "options": ["At $x = 5$", "At $x = 0$", "In the middle", "Nowhere, as no slope is 0"],
+          "right": 0,
+          "why": ["It rises all the way, so the end is the highest. The ends have to be looked at too.", "It rises from there on, so this is the smallest value.", "It goes on rising after the middle.", "The largest value can be at an end, without a slope of 0."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Two numbers add up to 20. How large can their product be at most?",
+          "number": 100,
+          "hint": "The product is $x(20 - x) = 20x - x^2$.",
+          "why": "$20 - 2x = 0$ at $x = 10$, and 10 · 10 = 100."
+        },
+        {
+          "ask": "For which $x > 0$ is $x + \\frac{9}{x}$ smallest?",
+          "number": 3,
+          "hint": "The derivative is $1 - \\frac{9}{x^2}$.",
+          "why": "It is 0 when $x^2 = 9$. The second derivative, $\\frac{18}{x^3}$, is positive for $x > 0$, so it is a bottom."
+        },
+        {
+          "ask": "$f(x) = x^3$ has the slope 0 at $x = 0$. What is there?",
+          "options": ["Neither a top nor a bottom", "A top", "A bottom"],
+          "right": 0,
+          "why": ["The curve rises before 0 and after it. A slope of 0 alone isn't enough.", "To the right of 0 the curve is higher.", "To the left of 0 the curve is lower."]
+        }
+      ],
+      "keep": "At a smooth top or bottom the slope is 0, and the bend tells which of the two it is.",
+      "sources": ["OpenStax, Calculus Volume 1, section 4.3: Maxima and Minima", "OpenStax, Calculus Volume 1, section 4.5: Derivatives and the Shape of a Graph", "OpenStax, Calculus Volume 1, section 4.7: Applied Optimization Problems"]
+    }
+  ]
+}
