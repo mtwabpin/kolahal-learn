@@ -19,16 +19,18 @@ visual('programming-ml-network', (stage) => {
   function output(w, x, y) { let z = w[4 * many]; for (let k = 0; k < many; k++) z += w[4 * k + 3] * bend(w, k, x, y); return 1 / (1 + Math.exp(-z)); }
   /** The whole training, kept every LEAP rounds: for each example how far the output is off, sent back through the network, and all weights go a step downhill. */
   function train(list) {
-    const r = random(SEED), n = 4 * many + 1, w = Array.from({ length: n }, () => (r() - 0.5) * 2), speed = w.map(() => 0), kept = [];
+    const r = random(SEED), n = 4 * many + 1, w = Array.from({ length: n }, () => (r() - 0.5) * 2), speed = w.map(() => 0), says = new Array(many).fill(0), kept = [];
     for (let round_ = 0; ; round_++) {
       if (round_ % LEAP === 0) kept.push([...w]);
       if (round_ === MOST) return kept;
       const g = w.map(() => 0);
       for (const [x, y, inside] of list) {
-        const off = output(w, x, y) - inside;
+        let z = w[4 * many];
+        for (let k = 0; k < many; k++) { says[k] = bend(w, k, x, y); z += w[4 * k + 3] * says[k]; }
+        const off = 1 / (1 + Math.exp(-z)) - inside;
         g[4 * many] += off;
         for (let k = 0; k < many; k++) {
-          const a = bend(w, k, x, y), back = off * w[4 * k + 3] * (1 - a * a);
+          const a = says[k], back = off * w[4 * k + 3] * (1 - a * a);
           g[4 * k] += back * x; g[4 * k + 1] += back * y; g[4 * k + 2] += back; g[4 * k + 3] += off * a;
         }
       }

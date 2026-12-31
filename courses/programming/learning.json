@@ -70,7 +70,7 @@
         },
         {
           "ask": "A program guesses from height and age whether someone plays basketball. What are the features?",
-          "options": ["Height and age", "“plays” and “doesn't play”", "The people"],
+          "options": ["Height and age", "\"plays\" and \"doesn't play\"", "The people"],
           "right": 0,
           "why": ["They are the numbers the program gets.", "Those are the labels.", "The people are the examples."]
         },
@@ -122,7 +122,7 @@
         },
         {
           "ask": "A mail is on its right side. What does the rule do with it?",
-          "options": ["Nothing", "It moves the line further away from it", "It turns the line towards it"],
+          "options": ["Nothing", "It moves the line further away from it", "It turns the line toward it"],
           "right": 0,
           "why": ["Only mistakes change the weights.", "Nothing moves without a mistake.", "Then a right answer could turn into a wrong one."]
         },
@@ -171,7 +171,7 @@
         "ask": "You stand on a hill in thick fog and want to get to the bottom. You only feel how the ground slopes under your feet. What do you do?",
         "options": ["Go straight on in one direction", "Take a step downhill, feel again, and go on", "Wait, since you can't see where the bottom is"],
         "right": 1,
-        "then": "That is how most machines learn. The height is their error, and each step changes their weights a little."
+        "then": "Many machines learn like this. The height is their error, and each step changes their weights a little."
       },
       "move": {
         "visual": "programming-ml-downhill",
@@ -184,12 +184,12 @@
       },
       "name": {
         "text": [
-          "This is **gradient descent**. The **gradient** says in which direction the error grows fastest, and how steep it is. The machine changes its weights the opposite way.",
-          "How far it goes is the slope times the **step size**, also called the learning rate. It is the same for each weight $w$:"
+          "This is **gradient descent**: going down a slope. The **slope** of a weight says how fast the error grows when this weight grows a little. If the slope is above 0, the weight has to get smaller. If it is below 0, the weight has to get larger. The slopes of all weights together are the **gradient**.",
+          "A step is the slope times the **step size**, also called the learning rate. So steep ground gives long steps, and flat ground short ones. With a weight of 3, a slope of 2 and a step size of 0.5, the new weight is 3 − 0.5 · 2 = 2. The rule is the same for each weight $w$:"
         ],
         "formula": "w_{\\text{new}} = w - \\text{step size} \\cdot \\text{slope}",
         "terms": [["Error", "How far the answers are off, added up over all examples. Also called loss"], ["Local minimum", "A hollow that is lower than all around it, but not the lowest of all"]],
-        "more": ["The map is made up. A real network has thousands to billions of weights, so its map has as many directions, and nobody can draw it. The rule stays the same. The slope isn't measured by trying, it is worked out with derivatives, for all weights at once. Often only a few examples are used for each step, which is quicker."]
+        "more": ["The map is made up. A real network has thousands to billions of weights, so its map has as many directions, and nobody can draw it. The rule stays the same. The slope isn't measured by trying, it is worked out for all weights at once, with derivatives, which are the mathematics of slopes. Often only a few examples are used for each step, which is quicker."]
       },
       "questions": [
         {
@@ -237,8 +237,8 @@
           "why": ["The step is the slope times the step size, so it is 0 too.", "The bottom of a hollow can lie higher than 0.", "It could go on for as long as you like."]
         }
       ],
-      "keep": "Learning is walking downhill on the error, one small step after another.",
-      "sources": ["I. Goodfellow, Y. Bengio, A. Courville, Deep Learning, section 4.3: Gradient-Based Optimization", "C. M. Bishop, Pattern Recognition and Machine Learning, section 5.2.4: Gradient descent optimization"]
+      "keep": "Many machines learn by going downhill on their error, one small step after another.",
+      "sources": ["I. Goodfellow, Y. Bengio, A. Courville, Deep Learning, chapter 4: Numerical Computation", "C. M. Bishop, Pattern Recognition and Machine Learning, section 5.2.4: Gradient descent optimization"]
     },
     {
       "id": "ml-network",
@@ -263,12 +263,12 @@
       "name": {
         "text": [
           "This is a **neural network**. Its first layer has the neurons with the lines. One more neuron takes what they say, weighs it and adds it up. So straight lines become a border with bends.",
-          "All weights start at random. In each round the network looks at all examples and works out how far it is off. The error is then sent back through the layers, so that each weight gets its share, and all go one step downhill. This is called **backpropagation**."
+          "All weights start at random. In each round the network looks at all examples and works out how far it is off. The error is then sent back through the layers, so that each weight gets its share, and all go one step downhill. This is called **backpropagation**.",
+          "With 3 neurons there are 13 numbers to learn. Each neuron has 2 weights and 1 bias, which makes 9. The last one has 3 weights and 1 bias, which makes 4."
         ],
         "formula": "3 \\cdot 3 + 4 = 13 \\text{ numbers}",
         "terms": [["Hidden layer", "A layer between the inputs and the output"], ["Parameters", "All weights and biases together: what is learned"]],
         "more": [
-          "The formula counts what 3 neurons learn. Each has 2 weights and 1 bias, which makes 9. The last one has 3 weights and 1 bias, which makes 4.",
           "The neurons here don't switch from no to yes at once. They go over smoothly, so that there is a slope to follow. The random start is the same each time. With another one the lines can end up elsewhere, and now and then a network gets stuck."
         ]
       },
@@ -318,7 +318,7 @@
           "why": ["The best straight line still leaves mistakes.", "They could, but no change helps.", "It sees all examples in each round."]
         }
       ],
-      "keep": "One neuron draws a line. Several together can draw any shape, if there are enough of them.",
+      "keep": "One neuron draws a line. Several together can draw almost any shape, if there are enough of them.",
       "sources": ["I. Goodfellow, Y. Bengio, A. Courville, Deep Learning, chapter 6: Deep Feedforward Networks", "D. E. Rumelhart, G. E. Hinton, R. J. Williams, Learning representations by back-propagating errors, Nature 323 (1986)"]
     },
     {
@@ -338,16 +338,16 @@
         "tasks": [
           { "check": "all", "ask": "Let the curve go through all ten blue points.", "done": "Off by 0. But between the points it swings up and down, and no plant bears less than nothing." },
           { "check": "fresh", "ask": "Show the [b:new plants]. Which degree is best for them?", "done": "2 or 3: a hill. Too little water is bad, and too much as well. The other bends were only chance." },
-          { "check": "swing", "ask": "Go back to degree 9, and pull the ringed point down by more than 1 kg.", "done": "One plant, and the whole curve moves, even far away. The dashed one is as it was. With degree 2 it would hardly stir." }
+          { "check": "swing", "ask": "Go back to degree 9, and pull the ringed point down by more than 1 kg.", "done": "One plant, and the whole curve moves, even far away. The dashed one is as it was. With degree 2 it would move much less." }
         ]
       },
       "name": {
         "text": [
           "A model that fits its examples so closely that it gets worse on new ones is **overfitted**. It has learned the chance in them too. One that is too stiff even for the examples is **underfitted**, like the straight line here.",
-          "The error on known examples only gets smaller when the model may bend more. So it says little. What counts is the error on examples that the model has **never seen**. That is why some are put aside before training: the **test data**."
+          "The more a model may bend, the closer it can come to the known examples. So a small error there says little. What counts is the error on examples that the model has **never seen**. That is why some are put aside before training: the **test data**."
         ],
         "terms": [["Degree", "The highest power of $x$ in the formula. Degree 1 is a straight line, degree 2 bends once"], ["Test data", "Examples that are kept away from the training, to check it at the end"]],
-        "more": ["The plants are made up: a smooth hill, with chance on top. With far more plants, degree 9 would do less harm, because the curve couldn't follow each single one. Large networks can overfit too. More examples help, and so does stopping the training early."]
+        "more": ["The plants are made up: a smooth hill, with chance on top. With far more plants, degree 9 would do less harm, because the curve couldn't follow each single one. Large networks can overfit too. More examples help, and so does stopping the training early.", "Here the new plants were used to choose the degree. After that they are no longer a fair test. So a third group is often put aside for choosing, the **validation data**, and the test data are used only once, at the end."]
       },
       "questions": [
         {
@@ -416,23 +416,23 @@
         "say": "In the examples, [a:blue] is the last word written and [b:yellow] what came after it. The bars count them. Tap one to go on. Tap an example to take it away.",
         "tasks": [
           { "check": "unsaid", "ask": "Write a sentence, up to its end, that is **not** among the examples. Leave all six on.", "done": "Each step was in an example, but the whole was in none. Nothing here asks whether it is true." },
-          { "check": "loud", "ask": "Start over and write “the dog is”. Then take examples away until only [b:loud] can follow.", "done": "Now the machine can only go on with “loud”. Nothing about dogs, cats or parks has changed, only the examples." }
+          { "check": "loud", "ask": "Start over and write \"the dog is\". Then take examples away until only [b:loud] can follow.", "done": "Now the machine can only go on with \"loud\". Nothing about dogs, cats or parks has changed, only the examples." }
         ]
       },
       "name": {
         "text": [
           "This is a **language model**: it gives each possible next word a chance, taken from its examples. Then it picks one, adds it, and asks again.",
-          "It can only repeat what the examples hold. If something is missing in them, it is missing in the model. If they are one-sided, so are its answers. This is called **bias**, and it holds for all machines that learn, not only for those that write."
+          "It can only put together what the examples hold. If they are one-sided, so are its answers. This is called **bias**, and it happens to all machines that learn."
         ],
         "formula": ["\\text{chance of } \\b{\\text{dog}} \\text{ after } \\a{\\text{the}}", "= \\frac{\\b{3}}{\\a{8}} = 0.375"],
-        "terms": [["Language model", "A model that says how likely each next word is"], ["Bias in data", "Examples that show the world lopsided, so that the model does too"]],
-        "more": ["This model looks at one word only. So after “is” it no longer knows whether it was about a dog or a cat. Large language models are neural networks that take thousands of words into account, and they learn from huge amounts of text. They can do much more than this one. But they too are trained to guess what comes next, and something that sounds right can be false."]
+        "terms": [["Language model", "A model that says how likely each next word is"], ["Bias in data", "Examples that show only one side. Not the bias of a neuron, which is a number"]],
+        "more": ["This model looks at one word only. After \"is\" it no longer knows if it was about a dog or a cat.", "Today's large language models don't count. They are neural networks that look at thousands of words, with billions of weights. They can write what stands in none of their examples. But they too are first trained to guess what comes next, and what sounds right can be false. Most are then trained further, for example with ratings by people."]
       },
       "questions": [
         {
-          "ask": "In a text, “good” is followed by “morning” 6 times, by “night” 3 times and by “luck” once. What is the chance of “night”?",
+          "ask": "In a text, \"good\" is followed by \"morning\" 6 times, by \"night\" 3 times and by \"luck\" once. What is the chance of \"night\"?",
           "number": 0.3,
-          "hint": "How often does “good” come up in all?",
+          "hint": "How often does \"good\" come up in all?",
           "why": "6 + 3 + 1 = 10, and 3 of 10 are 0.3."
         },
         {
@@ -448,7 +448,7 @@
           "why": ["It learns what was done, not what is right.", "It has no idea of fairness. It copies the pattern in its examples.", "It gives an answer for everyone."]
         },
         {
-          "ask": "The word “snow” is in none of a model's examples. How likely does this counting model think it is as the next word?",
+          "ask": "The word \"snow\" is in none of a model's examples. How likely does this counting model think it is as the next word?",
           "number": 0,
           "hint": "How often did it count the word?",
           "why": "It counted it 0 times, so the chance is 0, even in winter."
@@ -456,7 +456,7 @@
       ],
       "practice": [
         {
-          "ask": "After “the”, a model has counted “sea” 5 times, “sun” 10 times and “sky” 5 times. What is the chance of “sun”?",
+          "ask": "After \"the\", a model has counted \"sea\" 5 times, \"sun\" 10 times and \"sky\" 5 times. What is the chance of \"sun\"?",
           "number": 0.5,
           "hint": "20 words in all.",
           "why": "10 ÷ 20 = 0.5."

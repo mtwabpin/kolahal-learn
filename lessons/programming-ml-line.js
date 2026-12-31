@@ -1,4 +1,4 @@
-// One neuron: a line between two kinds of mail. A tap on one that is on the wrong side turns the line a little towards it, by the rule of the perceptron.
+// One neuron: a line between two kinds of mail. A tap on one that is on the wrong side turns the line a little toward it, by the rule of the perceptron.
 visual('programming-ml-line', (stage) => {
   const W = 360, H = 300, X = (x) => 184 + x * 164, Y = (y) => 136 - y * 126, STEP = 0.35;
   // x: links, y: capital letters, both from −1 (few) to 1 (many). The third is 1 for spam and −1 for wanted mail.

@@ -12,6 +12,8 @@ visual('programming-ml-next-word', (stage) => {
   }
   const total = () => next().reduce((s, [, n]) => s + n, 0);
   const take = (word) => { if (word && !ended()) chain.push(word); };
+  /** The end of what is written, as much as fits on one line. */
+  function tail() { const list = join(chain); let from = 0; while (list.slice(from).join('').length > 32) from++; return [...(from ? [['… ', '']] : []), ...list.map((w, i) => [i === from ? w.trim() : w, i === chain.length - 1 && !ended() ? 'a' : '']).slice(from)]; }
   const known = () => TEXTS.some((t, i) => on[i] && t.join(' ') === chain.join(' '));
   /** Draws a word by lot: one that came up twice as often is taken twice as often. The lots are the same each time. */
   function draw1() { lot = (lot * 16807) % 2147483647; let n = lot % total(); for (const [w, c] of next()) { if (n < c) return w; n -= c; } }
@@ -33,7 +35,7 @@ visual('programming-ml-next-word', (stage) => {
       words(32, y + 17, t.map((w, k) => [parts[k], !on[i] ? '' : w === now() && !ended() ? 'a' : k && t[k - 1] === now() ? 'b' : '']), on[i] ? '' : 'opacity:.4');
     });
     shapes.add('line', { x1: 6, x2: W - 6, y1: LINE - 24, y2: LINE - 24, class: 'grid' });
-    words(6, LINE - 2, [...join(chain).map((w, i) => [w, i === chain.length - 1 && !ended() ? 'a' : '']), ...(ended() ? [] : [[' …', '']])], 'font-size:18px;font-weight:600');
+    words(6, LINE - 2, [...tail(), ...(ended() ? [] : [[' …', '']])], 'font-size:18px;font-weight:600');
     const list = next(), all = total();
     if (ended()) words(6, BARS + 24, [[known() ? 'This sentence is one of the examples.' : 'No example says this.', known() ? '' : 'e']]);
     else if (!all) words(6, BARS + 24, [['Nothing to go by: no example has this word.', '']], 'font-size:14px');
@@ -66,7 +68,7 @@ visual('programming-ml-next-word', (stage) => {
     stage.update();
   });
   stage.buttons([['Start over', () => { chain = ['the']; }], ['Let it write', write]]);
-  const only = () => { const l = next(); return now() === 'is' && l.length === 1 && l[0][0] === 'loud'; };
+  const only = () => { const l = next(); return chain.join(' ') === 'the dog is' && l.length === 1 && l[0][0] === 'loud'; };
   const put = (list, off = []) => () => { chain = list.split(' '); on = TEXTS.map((_, i) => !off.includes(i)); stage.update(); };
   const pick = async (film, word) => { const i = next().findIndex(([w]) => w === word); await film.tap(120, BARS + i * BAR + 16); await film.wait(0.4); };
   return {
