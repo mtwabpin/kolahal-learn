@@ -1,0 +1,495 @@
+{
+  "id": "limits",
+  "title": "Limits and continuity",
+  "about": "Where a function is heading, even where it has no value",
+  "level": "Grades 11 and 12",
+  "lessons": [
+    {
+      "id": "limit-with-a-hole",
+      "title": "Coming closer without arriving",
+      "about": "What a limit is, at a curve with a hole",
+      "minutes": 4,
+      "guess": {
+        "ask": "A film shows a ball in flight, but one frame is missing. Can you tell where the ball was in that frame?",
+        "options": ["No, that frame is gone", "Yes, from the frames around it", "Only if someone measured it"],
+        "right": 1,
+        "then": "The frames on both sides lead to one place. A limit asks the same of a function: where do the values around a gap lead?"
+      },
+      "move": {
+        "visual": "math-limit-with-a-hole",
+        "say": "This curve has a hole at $x = 2$. Pull the point toward it. The ruler keeps a mark for each height you have been at.",
+        "tasks": [
+          { "check": "left", "ask": "Come from the left, until the height is more than 3.8.", "done": "The [a:marks from the left] crowd together below 4. They get as close to 4 as you like." },
+          { "check": "right", "ask": "Now come from the right, until the height is less than 4.2.", "done": "The [b:marks from the right] close in on 4 from above. Both sides lead to the same height." },
+          { "check": "hole", "ask": "Put the point exactly on $x = 2$.", "done": "No height there, and no mark at 4. Still, all the heights around it said where it would be." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The height comes as close to 4 as you like when $x$ is close enough to 2. So 4 is the **limit** of the function as $x$ goes to 2. The function never has to reach it.",
+          "At $x = 2$ the fraction is 0 divided by 0, which has no value. Everywhere else you can cancel $x - 2$ from top and bottom, and $x^2$ is left. The limit asks only about the $x$ nearby, so canceling is allowed."
+        ],
+        "formula": ["f(x) = \\frac{x^3 - 2x^2}{x - 2} = \\frac{x^2 (x - 2)}{x - 2}", "\\lim_{x \\to 2} \\frac{x^3 - 2x^2}{x - 2} = \\lim_{x \\to 2} x^2 = 4"],
+        "terms": [["$x \\to 2$", "$x$ gets closer and closer to 2, from both sides, but isn't 2"]],
+        "more": ["The hole is one single point, so it has no width. It is drawn large to be seen.", "When top and bottom both go to 0, the limit can be any number, or there may be none. It has to be worked out each time."]
+      },
+      "questions": [
+        {
+          "ask": "What is $\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}$?",
+          "number": 6,
+          "hint": "$x^2 - 9 = (x - 3)(x + 3)$. Then cancel.",
+          "why": "$x + 3$ is left, and it goes to 6 as $x$ goes to 3."
+        },
+        {
+          "ask": "Near $x = 5$, on both sides, the values of $f$ come as close to 4 as you like. At 5 itself, $f(5) = 1$. What is $\\lim_{x \\to 5} f(x)$?",
+          "options": ["1", "4", "There is none"],
+          "right": 1,
+          "why": ["That is the value at 5. The limit asks only about the $x$ around it.", "Both sides lead to 4. What happens at 5 itself doesn't matter.", "Both sides lead to the same number, so there is one."]
+        },
+        {
+          "ask": "In a fraction, the top and the bottom both go to 0 as $x \\to 1$. What do you know about the limit of the fraction?",
+          "options": ["It is 0", "It is 1", "Nothing yet"],
+          "right": 2,
+          "why": ["The bottom goes to 0 as well, and that pulls the other way.", "Only if both shrink equally fast.", "It depends on how fast each goes to 0. Change the fraction first, for example by canceling."]
+        },
+        {
+          "ask": "What is $\\lim_{x \\to 1} (x^2 + 3x)$?",
+          "number": 4,
+          "hint": "There is no gap here. What do $x^2$ and $3x$ go to?",
+          "why": "$x^2$ goes to 1 and $3x$ goes to 3: together 4. Here the limit is also the value at 1."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is $\\lim_{x \\to 0} \\frac{x^2 + 5x}{x}$?",
+          "number": 5,
+          "hint": "Take $x$ out of the top, then cancel it.",
+          "why": "$x + 5$ is left, and it goes to 5."
+        },
+        {
+          "ask": "What is $\\lim_{x \\to 4} \\frac{x - 4}{x^2 - 16}$? Give it as a decimal number.",
+          "number": 0.125,
+          "hint": "$x^2 - 16 = (x - 4)(x + 4)$.",
+          "why": "$\\frac{1}{x + 4}$ is left, and it goes to $\\frac{1}{8} = 0.125$."
+        },
+        {
+          "ask": "$f(1.9) = 6.8$, $f(1.99) = 6.98$, $f(2.01) = 7.02$ and $f(2.1) = 7.2$. Which number do these values suggest for the limit at 2?",
+          "options": ["6.98", "7", "7.02"],
+          "right": 1,
+          "hint": "Which number do both sides close in on?",
+          "why": "From the left the values rise toward 7, and from the right they fall toward 7. A table can only suggest it. A formula can prove it."
+        }
+      ],
+      "keep": "A limit says where a function is heading, not what it is when it gets there.",
+      "sources": ["OpenStax, Calculus Volume 1, section 2.2: The Limit of a Function", "OpenStax, Calculus Volume 1, section 2.3: The Limit Laws"]
+    },
+    {
+      "id": "limit-from-two-sides",
+      "title": "From the left and from the right",
+      "about": "When both sides agree, and when there is no limit",
+      "minutes": 5,
+      "guess": {
+        "ask": "Two hikers walk toward the same signpost, one from the west and one from the east. When both are a hand's width away from it, are they at the same height?",
+        "options": ["Yes, always", "Yes, unless one path is steeper", "Not if the post is at the edge of a cliff"],
+        "right": 2,
+        "then": "Steep or flat, paths that meet have the same height at the post. At a cliff, one hiker stands at the top and the other at the foot."
+      },
+      "move": {
+        "visual": "math-limit-from-two-sides",
+        "say": "Pull the [a:left hiker] toward $x = 0$. The [b:right one] comes as close from the other side. Watch the two gauges.",
+        "tasks": [
+          { "check": "step", "ask": "Bring both within 0.1 of the step.", "done": "The left one goes to 1, the right one to 3. Each side has its own number, so there is no limit." },
+          { "check": "kink", "ask": "Choose “Kink” and bring them together again.", "done": "They come up different slopes, but both to 3. So the limit is 3." },
+          { "check": "both", "ask": "Choose 1/x² and get both higher than 100.", "done": "There is no top. For any height you name, there is a place near 0 that is higher." },
+          { "check": "apart", "ask": "Choose 1/x and bring both within 0.1.", "done": "One goes up without end, the other down without end." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Coming from one side only gives a **one-sided limit**. A small − or + after the number says from which side: [a:from below], with smaller $x$, or [b:from above], with larger $x$.",
+          "The limit exists when both one-sided limits exist and are the same number.",
+          "If the values grow beyond every number, we write $\\infty$, **infinity**. It isn't a number that is reached, so this is one way of having no limit. The upright line that the curve runs along is a **vertical asymptote**."
+        ],
+        "formula": ["\\a{\\lim_{x \\to 0^-} f(x)} = \\b{\\lim_{x \\to 0^+} f(x)} = L \\Leftrightarrow \\lim_{x \\to 0} f(x) = L", "\\lim_{x \\to 0} \\frac{1}{x^2} = \\infty"],
+        "more": ["$\\frac{1}{x}$ goes to $-\\infty$ from the left and to $\\infty$ from the right, so not even $\\infty$ can be written for both sides together.", "Some functions swing faster and faster near a place and settle on nothing, such as $\\sin \\frac{1}{x}$ near 0. That is a third way to have no limit."]
+      },
+      "questions": [
+        {
+          "ask": "Parking costs €2 for up to one hour, and €4 for more than one hour and up to two. What does the price go to as the time comes down to one hour from above?",
+          "number": 4,
+          "before": "€",
+          "hint": "What do 61 minutes cost?",
+          "why": "Any time a little over one hour costs €4. From below it is €2, so there is no limit at one hour."
+        },
+        {
+          "ask": "What is $\\lim_{x \\to 0} \\frac{|x|}{x}$? The bars mean the size of $x$ without its sign.",
+          "options": ["1", "0", "There is none"],
+          "right": 2,
+          "why": ["That is only the limit from the right.", "0 is halfway between the two sides, but no value near 0 is close to it.", "It is −1 for every negative $x$ and 1 for every positive one."]
+        },
+        {
+          "ask": "What does $\\frac{1}{(x - 3)^2}$ do as $x$ goes to 3?",
+          "options": ["It grows without end on both sides", "It grows on one side and falls on the other", "It goes to 0"],
+          "right": 0,
+          "why": ["The bottom goes to 0, and a square is never negative.", "That is $\\frac{1}{x - 3}$. The square makes both sides positive.", "It is the bottom that goes to 0. The fraction gets large."]
+        },
+        {
+          "ask": "From the left $f$ goes to 5 as $x \\to 2$, from the right it goes to 5 too, and $f(2) = 7$. What is $\\lim_{x \\to 2} f(x)$?",
+          "number": 5,
+          "hint": "Does the value at 2 itself matter?",
+          "why": "Both sides agree on 5. The value at 2 has no part in the limit."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does $\\frac{1}{x - 1}$ do as $x$ goes to 1 from the left?",
+          "options": ["It goes to $\\infty$", "It goes to $-\\infty$", "It goes to 0"],
+          "right": 1,
+          "hint": "Try $x = 0.9$ and $x = 0.99$.",
+          "why": "At 0.9 it is −10 and at 0.99 it is −100. The bottom is negative and goes to 0."
+        },
+        {
+          "ask": "$f(x) = x + 1$ for $x < 2$, and $f(x) = 7 - 2x$ for $x > 2$. What is $\\lim_{x \\to 2} f(x)$?",
+          "number": 3,
+          "hint": "Work out where each side goes.",
+          "why": "From the left 2 + 1 = 3, and from the right 7 − 4 = 3. They agree."
+        },
+        {
+          "ask": "How large is $\\frac{1}{x^2}$ at $x = 0.01$?",
+          "number": 10000,
+          "hint": "0.01 is one hundredth. Square it first.",
+          "why": "$0.01^2 = 0.0001$, one ten-thousandth, and 1 divided by that is 10000."
+        }
+      ],
+      "keep": "There is a limit only where both sides lead to the same number.",
+      "sources": ["OpenStax, Calculus Volume 1, section 2.2: The Limit of a Function"]
+    },
+    {
+      "id": "limit-epsilon-band",
+      "title": "How close is close enough?",
+      "about": "The exact meaning of a limit, as a game",
+      "minutes": 5,
+      "guess": {
+        "ask": "A square plate must have an area of 4 m², and may be off a little. You cut its sides. The buyer now allows only a tenth of the error. What do you do?",
+        "options": ["Nothing, no cut is ever exact", "Cut more exactly", "Refuse, as some error always remains"],
+        "right": 1,
+        "then": "Some error stays, but it can be made as small as anyone asks. That is what a limit promises, too."
+      },
+      "move": {
+        "visual": "math-limit-epsilon-band",
+        "say": "The height may be off from 2 by [b:ε], the yellow band. Pull the edge of the [a:blue band], until all of the curve inside it is [d:green].",
+        "tasks": [
+          { "check": "one", "ask": "Find a band that fits for ε = 1. Make δ at least 0.4.", "done": "Every $x$ in the blue band gives a height in the yellow one. A narrower band would fit as well." },
+          { "check": "half", "ask": "Now choose ε = 0.5 and find a δ that fits.", "done": "A stricter yellow band, and a narrower blue band answers it." },
+          { "check": "fifth", "ask": "Do it again for ε = 0.2.", "done": "You found one again. For this curve there is an answer to every ε, however small." },
+          { "check": "jump", "ask": "Take the curve with a jump, with ε = 0.5. Make δ as small as you can.", "done": "However narrow the band is, the right side of it is [c:outside]. The limit isn't 2." }
+        ]
+      },
+      "name": {
+        "text": [
+          "[b:ε] (epsilon) is how far the height may be off. [a:δ] (delta) is how far $x$ may be off. These are Greek letters, used for small distances.",
+          "$L$ is the **limit** at $a$ if for every [b:ε] above 0, however small, there is a [a:δ] above 0 that fits. The ε comes first, and then the δ is found for it."
+        ],
+        "formula": "0 < |x - a| < \\a{\\delta} \\Rightarrow |f(x) - L| < \\b{\\epsilon}",
+        "terms": [["$|x - a|$", "The distance between $x$ and $a$"], ["$0 <$", "$x$ isn't $a$ itself. What happens there doesn't count"]],
+        "more": [
+          "Here $a = 2$ and $L = 2$. The first curve is $y = \\frac{x^2}{2}$.",
+          "At the jump no other $L$ works either. The two sides are 1.5 apart, and a band for ε = 0.5 is only 1 tall."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "$f(x) = 2x + 1$ goes to 7 as $x \\to 3$. The height may be off by less than ε = 0.1. What is the largest δ that fits?",
+          "number": 0.05,
+          "hint": "If $x$ is off by some amount, how much is $2x + 1$ off?",
+          "why": "The height is off twice as much as $x$. So $x$ may be off by half of 0.1, which is 0.05."
+        },
+        {
+          "ask": "For some ε, δ = 0.01 fits. Does δ = 0.005 fit for the same ε?",
+          "options": ["Yes, always", "No, never", "Only if the function is a line"],
+          "right": 0,
+          "why": ["All $x$ in the narrower band are in the wider one too, and there everything was close enough.", "A narrower band leaves out some $x$. It can't bring in a bad one.", "It is true for any function: the narrower band is a part of the wider one."]
+        },
+        {
+          "ask": "You want to show that a limit is $L$. What has to be shown?",
+          "options": ["That one δ fits for every ε", "That each ε has a δ that fits it", "That some ε has a δ that fits it"],
+          "right": 1,
+          "why": ["That asks too much. A smaller ε may need a smaller δ.", "The ε is given first, and δ may depend on it.", "One wide band proves little. It has to work for the narrow ones too."]
+        },
+        {
+          "ask": "$f(x) = 5x$ goes to 10 as $x \\to 2$. The height may be off by less than 1. What is the largest δ that fits?",
+          "number": 0.2,
+          "hint": "The height is off five times as much as $x$.",
+          "why": "1 : 5 = 0.2."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$f(x) = 4x$ goes to 4 as $x \\to 1$. What is the largest δ that fits for ε = 0.2?",
+          "number": 0.05,
+          "hint": "The height is off four times as much as $x$.",
+          "why": "0.2 : 4 = 0.05."
+        },
+        {
+          "ask": "δ = 0.3 fits for ε = 1. Does it fit for ε = 2 as well?",
+          "options": ["Yes, always", "No, δ has to be 0.6 then", "It depends on the function"],
+          "right": 0,
+          "hint": "Is ε = 2 stricter than ε = 1, or less strict?",
+          "why": "What is off by less than 1 is also off by less than 2. A larger δ may fit too, but it isn't needed."
+        },
+        {
+          "ask": "At $x = 1$ a function goes to 2 from the left and to 5 from the right. For which ε does every $L$ fail?",
+          "options": ["ε = 1", "ε = 2", "ε = 5"],
+          "right": 0,
+          "hint": "The band is 2ε tall. When is it too low to hold both 2 and 5?",
+          "why": "For ε = 1 the band is 2 tall, but 2 and 5 are 3 apart. For ε = 2 it is 4 tall, and $L = 3.5$ would pass."
+        }
+      ],
+      "keep": "A limit is a promise: say how close you want to be, and there is a way to get that close.",
+      "sources": ["OpenStax, Calculus Volume 1, section 2.5: The Precise Definition of a Limit"]
+    },
+    {
+      "id": "limit-sine-over-x",
+      "title": "The limit of sin x / x",
+      "about": "Why a short arc is as good as straight",
+      "minutes": 5,
+      "guess": {
+        "ask": "You walk 1 km on the round Earth. How much longer is your curved way than the straight line through the ground?",
+        "options": ["About a meter", "About a centimeter", "Less than the width of a hair"],
+        "right": 2,
+        "then": "It is about a thousandth of a millimeter. A short piece of a large circle is almost exactly as long as the straight line between its ends."
+      },
+      "move": {
+        "visual": "math-limit-sine-over-x",
+        "say": "Pull the point down to make the slice thinner. At the right the slice is enlarged, so that its [b:arc] always looks equally long.",
+        "tasks": [
+          { "check": "nine", "ask": "Make sin x / x about 0.9.", "done": "The [a:upright line] is a tenth shorter than the [b:arc]. In the enlarged slice they have moved closer together." },
+          { "check": "near", "ask": "Now get sin x / x above 0.995.", "done": "The enlarged arc is nearly straight. Below, cos x moves toward 1 and leaves the fraction less and less room." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The circle has the radius 1, and $x$ is the angle in **radians**. So [b:the arc] is $x$ long, and [a:the upright line] is $\\sin x$ long. At $x = 0$ the fraction would be 0 divided by 0.",
+          "Compare three areas. The triangle inside the slice is $\\a{\\sin x} / 2$, the slice is $\\b{x} / 2$, and the large triangle up to the [c:tangent] is $\\c{\\tan x} / 2$. Each fits inside the next.",
+          "From this, $\\frac{\\sin x}{x}$ is always between $\\cos x$ and 1. As $\\cos x$ goes to 1, nothing else is left for it. This is the **squeeze theorem**."
+        ],
+        "formula": ["\\a{\\sin x} < \\b{x} < \\c{\\tan x} \\Rightarrow \\cos x < \\frac{\\a{\\sin x}}{\\b{x}} < 1", "\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1"],
+        "terms": [["Squeeze theorem", "What is held between two functions with the same limit has that limit too"]],
+        "more": [
+          "The step in between: divide by $\\sin x$ to get $1 < \\frac{x}{\\sin x} < \\frac{1}{\\cos x}$. Then turn all three upside down, which turns the signs around.",
+          "The drawing shows positive $x$. For negative ones both $\\sin x$ and $x$ change their sign, so the fraction is the same."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Without a calculator: about how large is $\\sin 0.02$, with 0.02 in radians? Round to two decimals.",
+          "number": 0.02,
+          "within": 0.0001,
+          "hint": "Near 0, $\\sin x$ divided by $x$ is almost 1.",
+          "why": "$\\sin x$ is almost the same as $x$ here. The exact value is 0.0199987."
+        },
+        {
+          "ask": "What is $\\lim_{x \\to 0} \\frac{\\sin 3x}{x}$?",
+          "number": 3,
+          "hint": "Write it as $3 \\cdot \\frac{\\sin 3x}{3x}$.",
+          "why": "$3x$ goes to 0 too, so $\\frac{\\sin 3x}{3x}$ goes to 1. The factor 3 stays."
+        },
+        {
+          "ask": "Someone measures $x$ in degrees. What does $\\frac{\\sin x}{x}$ go to then?",
+          "options": ["$1$", "$\\frac{\\pi}{180}$", "$\\frac{180}{\\pi}$"],
+          "right": 1,
+          "why": ["That needs an arc of length $x$, and only radians give it.", "$x$ degrees are $\\frac{\\pi}{180} \\cdot x$ radians, and the sine of a small angle is about that. It is about 0.017.", "It is the other way around. The sine of 1° is about 0.017, so the fraction is small."]
+        },
+        {
+          "ask": "For every $x$, $g(x)$ is between $5 - x^2$ and $5 + x^2$. What is $\\lim_{x \\to 0} g(x)$?",
+          "number": 5,
+          "hint": "Where do the two outer functions go?",
+          "why": "Both go to 5, and $g$ is held between them."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is $\\lim_{x \\to 0} \\frac{\\sin x}{2x}$?",
+          "number": 0.5,
+          "hint": "Take the factor $\\frac{1}{2}$ out.",
+          "why": "$\\frac{1}{2} \\cdot \\frac{\\sin x}{x}$ goes to $\\frac{1}{2} \\cdot 1 = 0.5$."
+        },
+        {
+          "ask": "What does $\\frac{\\sin x}{x}$ go to as $x$ goes to $\\pi$, in radians?",
+          "options": ["0", "1", "There is no limit"],
+          "right": 0,
+          "hint": "What is $\\sin \\pi$? Is the bottom 0 there?",
+          "why": "$\\sin \\pi = 0$ and the bottom is $\\pi$, so it is 0 divided by about 3.14. The limit 1 belongs to $x \\to 0$ only."
+        },
+        {
+          "ask": "Near 0, $h(x)$ is always between $3 \\cos x$ and 3. What is $\\lim_{x \\to 0} h(x)$?",
+          "number": 3,
+          "hint": "Where does $3 \\cos x$ go?",
+          "why": "$\\cos 0 = 1$, so $3 \\cos x$ goes to 3. The upper one is always 3, and $h$ is squeezed between them."
+        }
+      ],
+      "keep": "For a small angle in radians, the sine is almost the angle itself.",
+      "sources": ["OpenStax, Calculus Volume 1, section 2.3: The Limit Laws"]
+    },
+    {
+      "id": "continuity-join",
+      "title": "Continuity",
+      "about": "A curve that joins can't skip a height",
+      "minutes": 5,
+      "guess": {
+        "ask": "You hike from a village at 800 m up to a hut at 2000 m. Were you at a height of exactly 1234 m at some moment?",
+        "options": ["Yes, at least once", "Yes, exactly once", "Not necessarily"],
+        "right": 0,
+        "then": "Your height can't jump, so it passes through every number in between. With ups and downs it may pass 1234 m several times."
+      },
+      "move": {
+        "visual": "math-continuity-join",
+        "say": "A curve in two pieces. Pull the [a:right piece] and the [d:point] up and down.",
+        "tasks": [
+          { "check": "meet", "ask": "Pull the right piece until it meets the left one.", "done": "Both sides lead to 2.5 now, so there is a limit. But the value [d:f(2)] is somewhere else, which leaves a hole." },
+          { "check": "whole", "ask": "Fill the hole with the point.", "done": "Now the curve joins. It starts below the [b:yellow line] and ends above it, so it has to cross it: see the ring." },
+          { "check": "past", "ask": "Get the right end above the yellow line, but without any crossing.", "done": "It takes a jump. Only a curve that is broken gets past a height without having it." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A function is **continuous** at a place if its limit there is its value. That asks for three things: both sides lead to the same number, there is a value, and the two are equal.",
+          "If it is continuous everywhere from $a$ to $b$, it takes every height between $f(a)$ and $f(b)$ at least once. This is the **intermediate value theorem**. It says that there is such a place, not where it is, nor how many there are."
+        ],
+        "formula": "\\lim_{x \\to 2} f(x) = \\d{f(2)}",
+        "terms": [["Removable gap", "The limit exists, so one point would repair it"], ["Jump", "The two sides lead to different numbers. No single point repairs it"]],
+        "more": ["A kink is allowed: the joined curve bends sharply at 2 and is still continuous.", "Polynomials, sine and cosine are continuous everywhere. Fractions of polynomials are, except where the bottom is 0."]
+      },
+      "questions": [
+        {
+          "ask": "$f(x) = x + 3$ for $x < 2$, and $f(x) = c \\cdot x$ for $x \\ge 2$. For which $c$ is $f$ continuous?",
+          "number": 2.5,
+          "hint": "Both pieces need the same height at $x = 2$.",
+          "why": "The left piece goes to 5. So $2c = 5$, and $c = 2.5$."
+        },
+        {
+          "ask": "$p(x) = x^3 + x - 1$ has $p(0) = -1$ and $p(1) = 1$. What follows from the intermediate value theorem?",
+          "options": ["$p(x) = 0$ somewhere between 0 and 1", "$p(0.5) = 0$", "Nothing, as 0 was not tried"],
+          "right": 0,
+          "why": ["$p$ is a polynomial, so it is continuous, and 0 is between −1 and 1.", "The theorem doesn't say where. In fact $p(0.5) = -0.375$.", "It doesn't need to be tried. A continuous curve can't get from −1 to 1 without passing 0."]
+        },
+        {
+          "ask": "$\\frac{1}{x}$ is −1 at $x = -1$ and 1 at $x = 1$, yet it is never 0. Why does that not break the theorem?",
+          "options": ["It has no value at 0, so it isn't continuous in between", "The theorem only holds for lines", "The two values are too close together"],
+          "right": 0,
+          "why": ["The theorem needs a curve without a gap from −1 to 1.", "It holds for every continuous function.", "How far apart they are doesn't matter."]
+        },
+        {
+          "ask": "At 6:00 it is −3 °C, at noon it is 5 °C. How often was it exactly 0 °C in between?",
+          "options": ["At least once", "Exactly once", "Perhaps never"],
+          "right": 0,
+          "why": ["Temperature changes without jumps, so it passes 0.", "It may have gone above 0, below it and above it again.", "Then it would have had to jump over 0."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$f(x) = \\frac{x^2 - 9}{x - 3}$ has a hole at $x = 3$. Which value at 3 makes it continuous?",
+          "number": 6,
+          "hint": "The value has to be the limit. Cancel $x - 3$.",
+          "why": "$x + 3$ is left, which goes to 6."
+        },
+        {
+          "ask": "$f$ is continuous, $f(1) = 2$ and $f(4) = 10$. Which value does $f$ certainly take between 1 and 4?",
+          "options": ["1", "7", "11"],
+          "right": 1,
+          "hint": "The theorem speaks only of heights between the two ends.",
+          "why": "7 is between 2 and 10. The curve may reach 1 or 11 as well, but it doesn't have to."
+        },
+        {
+          "ask": "Which of these changes over time without jumps?",
+          "options": ["The number of people in a room", "The height of a plant", "The goals in a match"],
+          "right": 1,
+          "hint": "Which one can take any value in between?",
+          "why": "A plant passes through every height on its way up. People and goals are counted: they go from 3 to 4 with nothing in between."
+        }
+      ],
+      "keep": "A continuous curve can't get from below to above without crossing.",
+      "sources": ["OpenStax, Calculus Volume 1, section 2.4: Continuity"]
+    },
+    {
+      "id": "limit-far-away",
+      "title": "Limits at infinity",
+      "about": "Far away, only the largest powers count",
+      "minutes": 5,
+      "guess": {
+        "ask": "A printer asks €500 to set up the machine and €3 for each poster. You order more and more. What does one poster cost you on average?",
+        "options": ["Closer and closer to €3", "Closer and closer to €0", "Always more than €500"],
+        "right": 0,
+        "then": "The €500 is shared by more and more posters. For 1000 posters it adds €0.50 to each, for a million almost nothing."
+      },
+      "move": {
+        "visual": "math-limit-far-away",
+        "say": "Take hold of the $x$ axis and pull it in toward the middle, again and again. More of the [a:curve] comes into view.",
+        "tasks": [
+          { "check": "level", "ask": "Pull until you see as far as $x = 100$.", "done": "The bumps shrink to a speck, and the curve lies along the [b:dashed line] at 2. In the bars, the terms with $x^2$ have taken nearly all the room." },
+          { "check": "zero", "ask": "Choose the second fraction and see as far as 100 again.", "done": "Here the largest power is in the bottom. It outgrows the top, and the curve goes to 0." },
+          { "check": "grows", "ask": "Do the same with the third fraction.", "done": "Now the largest power is on top, and the curve grows without end. From far away it looks like the line $y = x$." }
+        ]
+      },
+      "name": {
+        "text": [
+          "For large $x$, a higher power outgrows every lower one, whatever the numbers before them. So far away a fraction behaves like its [b:largest powers] alone.",
+          "A line that a curve comes closer and closer to is an **asymptote**. Here they are $y = 2$ and $y = 0$, which are level, and $y = x$, which is slanted.",
+          "To work it out, divide top and bottom by the largest power in the bottom. Everything with $x$ left below it goes to 0."
+        ],
+        "formula": ["\\lim_{x \\to \\infty} \\frac{\\b{2x^2} + 5x}{\\b{x^2} + 4} = \\lim_{x \\to \\infty} \\frac{\\b{2} + \\frac{5}{x}}{\\b{1} + \\frac{4}{x^2}} = 2"],
+        "terms": [["$x \\to \\infty$", "$x$ grows beyond every number"]],
+        "more": ["For the first two fractions the height scale stays as it is. For the third it shrinks along with the $x$ axis, or the curve would leave the picture.", "The bars show sizes without a sign, so $-9x$ counts as $9x$."]
+      },
+      "questions": [
+        {
+          "ask": "What is $\\lim_{x \\to \\infty} \\frac{6x^2 + x}{2x^2 - 5}$?",
+          "number": 3,
+          "hint": "Keep only the largest power in the top and in the bottom.",
+          "why": "$\\frac{6x^2}{2x^2} = 3$. The other terms no longer count far away."
+        },
+        {
+          "ask": "What is $\\lim_{x \\to \\infty} \\frac{5x + 1}{x^2}$?",
+          "options": ["5", "0", "$\\infty$"],
+          "right": 1,
+          "why": ["That would need the same power in the top and in the bottom.", "It behaves like $\\frac{5x}{x^2} = \\frac{5}{x}$, which goes to 0.", "The top does grow, but the bottom grows faster."]
+        },
+        {
+          "ask": "Which of these grows without end as $x \\to \\infty$?",
+          "options": ["$\\frac{1000x}{x^2 + 1}$", "$\\frac{900x^2}{x^2 + 1}$", "$\\frac{x^3}{100x^2 + 1}$"],
+          "right": 2,
+          "why": ["A factor of 1000 helps only for a while. It goes to 0.", "It comes close to 900 and stays below it.", "It behaves like $\\frac{x}{100}$: slow at first, but without end."]
+        },
+        {
+          "ask": "A player has hit 2 of 10 throws. From now on every throw hits. After $n$ more throws the share of hits is $\\frac{2 + n}{10 + n}$. What does it go to?",
+          "number": 1,
+          "hint": "The largest power of $n$ is $n$ itself, in both.",
+          "why": "$\\frac{n}{n} = 1$, which is 100%. The share gets as close to it as you like but never reaches it, as the 8 misses stay."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is $\\lim_{x \\to \\infty} \\frac{4x - 1}{8x + 3}$?",
+          "number": 0.5,
+          "hint": "Keep $4x$ and $8x$.",
+          "why": "$\\frac{4x}{8x} = 0.5$."
+        },
+        {
+          "ask": "At $x = 1000$, how many times as large as $100x$ is $x^2$?",
+          "number": 10,
+          "hint": "Work out both, or divide $x^2$ by $100x$ first.",
+          "why": "$\\frac{x^2}{100x} = \\frac{x}{100} = 10$. At a million it is 10000 times."
+        },
+        {
+          "ask": "Can a curve cross its level asymptote?",
+          "options": ["No, never", "Yes, it may", "Only at $x = 0$"],
+          "right": 1,
+          "hint": "Look at $\\frac{x - 1}{x^2 + 1}$, which goes to 0. What is it at $x = 1$?",
+          "why": "$\\frac{x - 1}{x^2 + 1}$ goes to 0 far away, and is exactly 0 at $x = 1$. The asymptote only says what happens far away."
+        }
+      ],
+      "keep": "Far enough away, the largest power decides everything.",
+      "sources": ["OpenStax, Calculus Volume 1, section 4.6: Limits at Infinity and Asymptotes"]
+    }
+  ]
+}
