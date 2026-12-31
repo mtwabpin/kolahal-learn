@@ -1,0 +1,437 @@
+{
+  "id": "data",
+  "title": "How data is kept",
+  "about": "From lamps and numbers to letters, colors, lists and tables",
+  "level": "Grades 8 to 12",
+  "lessons": [
+    {
+      "id": "binary-lamps",
+      "title": "Binary numbers",
+      "about": "Count with lamps that are on or off",
+      "minutes": 5,
+      "guess": {
+        "ask": "Eight lamps stand in a row, each on or off. How many different patterns can they show?",
+        "options": ["8", "16", "256"],
+        "right": 2,
+        "then": "Each lamp doubles the number of patterns: 2 with one lamp, 4 with two, 8 with three, and 256 with eight."
+      },
+      "move": {
+        "visual": "programming-binary-lamps",
+        "say": "Tap a lamp to turn it on or off. The [b:number] above it says what it is worth. The bar adds up all that are on.",
+        "tasks": [
+          {
+            "check": "ten",
+            "ask": "Make 10.",
+            "done": "8 + 2. As ones and zeros it is 1010, and the zeros in front can be left out."
+          },
+          {
+            "check": "carry",
+            "ask": "Make 7. Then press **+ 1** once, and watch the lamps.",
+            "done": "111 became 1000. Three lamps went off and one went on, as when 999 becomes 1000."
+          },
+          {
+            "check": "hundred",
+            "ask": "Make 100. Begin with the largest lamp that fits.",
+            "done": "64 + 32 + 4. There is only one way to do it, for any number."
+          },
+          {
+            "check": "most",
+            "ask": "What is the largest number that eight lamps can show?",
+            "done": "255, which is 256 − 1. With 0 there are 256 numbers."
+          }
+        ]
+      },
+      "name": {
+        "text": ["This is the **binary** way to write numbers. It has only the digits 0 and 1. In the usual way each place is worth 10 times the one to its right; here it is worth **2 times** as much.", "A computer keeps everything like this, because two states, such as a high and a low voltage, are hard to mix up. One such digit is a **bit**, and 8 bits are a **byte**."],
+        "formula": "1010_2 = \\b{8} + 0 + \\b{2} + 0 = 10",
+        "terms": [
+          ["Bit", "One digit that is 0 or 1"],
+          ["Byte", "8 bits. It can hold a number from 0 to 255"],
+          ["$1010_2$", "The small 2 says: read this as binary, not as one thousand and ten"]
+        ],
+        "more": ["Larger numbers take more bytes. Numbers below zero and those with a point are kept in bits too, by other rules that aren't shown here."]
+      },
+      "questions": [
+        {
+          "ask": "Which number is 1101 in binary?",
+          "number": 13,
+          "hint": "From the right, the places are worth 1, 2, 4 and 8.",
+          "why": "8 + 4 + 0 + 1 = 13."
+        },
+        {
+          "ask": "How is 6 written in binary?",
+          "options": ["110", "101", "11", "1000"],
+          "right": 0,
+          "why": ["4 + 2 + 0 = 6.", "4 + 0 + 1 is 5.", "2 + 1 is 3.", "The fourth place from the right is worth 8."]
+        },
+        {
+          "ask": "How many different numbers can 4 bits show?",
+          "number": 16,
+          "hint": "Each bit doubles the number of patterns.",
+          "why": "2 · 2 · 2 · 2 = 16: the numbers from 0 to 15."
+        },
+        {
+          "ask": "How can you see at once that a binary number is odd?",
+          "options": ["Its first digit is 1", "Its last digit is 1", "It has an odd number of digits"],
+          "right": 1,
+          "why": ["The first digit is always 1, if zeros in front are left out.", "All other places are worth 2, 4, 8 and so on, which are even. Only the last one is worth 1.", "100 has three digits, and is 4."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Which number is 10010 in binary?",
+          "number": 18,
+          "hint": "The five places are worth 16, 8, 4, 2 and 1.",
+          "why": "16 + 2 = 18."
+        },
+        {
+          "ask": "What is 1 more than 1011 in binary?",
+          "options": ["1012", "1100", "1111", "10000"],
+          "right": 1,
+          "why": ["Binary has no digit 2. Two ones carry to the next place.", "1011 is 11, and 1100 is 12.", "1111 is 15.", "10000 is 16."]
+        }
+      ],
+      "keep": "With only 0 and 1, each place is worth twice the one to its right. 8 of them are a byte: 0 to 255.",
+      "sources": ["Charles Petzold, Code: The Hidden Language of Computer Hardware and Software", "IEC 80000-13: Quantities and units, Information science and technology (bit, byte)"]
+    },
+    {
+      "id": "bytes-text-color",
+      "title": "Text and colors as numbers",
+      "about": "Read the same three bytes in two ways",
+      "minutes": 5,
+      "guess": {
+        "ask": "Somewhere in a computer are the three numbers 72, 105 and 33. What do they mean?",
+        "options": ["A word", "A color", "It depends on how a program reads them"],
+        "right": 2,
+        "then": "Read as letters they are a greeting, and read as a color they are a dark green. The numbers don't say which."
+      },
+      "move": {
+        "visual": "programming-bytes-read",
+        "say": "Pull the three bytes. Each goes from 0 to 255. Above they are read as letters, on the right as the color of the picture.",
+        "tasks": [
+          {
+            "check": "ho",
+            "ask": "Change the letter in the middle, so that the text is **Ho!** The small steps below help.",
+            "done": "i is 105 and o is 111, six letters on. The green became a little brighter with it."
+          },
+          {
+            "check": "yellow",
+            "ask": "Now watch the color. Red light and green light together look yellow: make the heart bright yellow.",
+            "done": "[c:Red] and [d:green] full, [a:blue] off. As text these bytes make little sense."
+          },
+          {
+            "check": "gray",
+            "ask": "Make it a middle gray.",
+            "done": "Gray is the same amount of all three. All at 0 is black, all at 255 is white."
+          }
+        ]
+      },
+      "name": {
+        "text": ["For letters there is a list that the whole world shares: **Unicode**. It gives each sign a number. A is 65, B is 66, a is 97. In Python, `ord(\"A\")` gives the number, and `chr(65)` the letter.", "A screen makes colors from [c:red], [d:green] and [a:blue] light. One byte for each says how much. A picture is a **grid** of small dots, each with its three bytes: that is all there is in it."],
+        "code": ["ord(\"H\")     # 72", "chr(111)     # \"o\""],
+        "terms": [
+          ["Unicode", "A list of the signs of all writing systems, with a number for each"],
+          ["Pixel", "One dot of a picture"],
+          ["RGB", "Red, green, blue: the three numbers of a color"]
+        ],
+        "more": ["Unicode has far more than 256 signs, so one byte isn't enough for all. Text is mostly kept as UTF-8: one byte for the letters of English, two to four for all other signs. Here each byte is read as the number of a sign. Photos are packed to take up less room."]
+      },
+      "questions": [
+        {
+          "ask": "The letter A has the number 65, and the letters follow in order. Which number has D?",
+          "number": 68,
+          "hint": "B is 66.",
+          "why": "D is three letters after A: 65 + 3 = 68."
+        },
+        {
+          "ask": "A picture is 100 pixels wide and 50 pixels high. Each pixel takes 3 bytes. How many bytes are that, without packing?",
+          "number": 15000,
+          "hint": "How many pixels are there?",
+          "why": "100 · 50 = 5000 pixels, and 5000 · 3 = 15 000 bytes."
+        },
+        {
+          "ask": "Which color is red 0, green 0, blue 0?",
+          "options": ["White", "Black", "Gray"],
+          "right": 1,
+          "why": ["White is all three at 255: as much light as there is.", "No light of any color.", "Gray is some of each, and the same amount."]
+        },
+        {
+          "ask": "In a text stands the sign 5. Its number in Unicode is 53. What is true?",
+          "options": ["The sign 5 and the number 5 are kept in different ways", "That is a mistake, it should be 5", "The 5 is a letter from another language"],
+          "right": 0,
+          "why": ["A digit in a text is a sign like any other, with a place in the list. To add with it, a program has to turn it into the number.", "The digits stand at 48 to 57 in the list, so 5 is at 53.", "It is a digit. Digits have places in the list as letters do."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The letter a has the number 97. Which word is 99, 97, 98?",
+          "options": ["cab", "bac", "abc"],
+          "right": 0,
+          "why": ["99 is c, 97 is a, 98 is b.", "b would be 98, but the first number is 99.", "That would be 97, 98, 99."]
+        },
+        {
+          "ask": "A color has red 255, green 0 and blue 255. Which one is it?",
+          "options": ["A bright purple", "A dark green", "A light gray"],
+          "right": 0,
+          "why": ["Red and blue light together, without green.", "Green is at 0, so there is none of it.", "For gray all three would have to be the same."]
+        }
+      ],
+      "keep": "In a computer everything is a number. Only the way it is read makes a letter or a color of it.",
+      "sources": ["The Unicode Standard, code charts: C0 Controls and Basic Latin", "Python documentation, Built-in Functions: ord() and chr()", "W3C, CSS Color Module Level 4: sRGB colors"]
+    },
+    {
+      "id": "list-insert",
+      "title": "Lists",
+      "about": "Put a card in, and see who has to move",
+      "minutes": 4,
+      "guess": {
+        "ask": "Here is a list in Python. What is `names[1]`?",
+        "code": ["names = [\"Ana\", \"Ben\", \"Cem\"]"],
+        "options": ["Ana", "Ben", "Cem"],
+        "right": 1,
+        "then": "The first one has the number 0. So 1 is the second, Ben."
+      },
+      "move": {
+        "visual": "programming-list-insert",
+        "say": "Pull the [e:new card] over the row, and down into it. All that stand behind it have to move up by one.",
+        "tasks": [
+          {
+            "check": "two",
+            "ask": "Put Zoe in at index 2.",
+            "done": "Zoe is the third in the row now. The [b:marked] cards behind her each got a new index."
+          },
+          {
+            "check": "none",
+            "ask": "Put the next card in so that nobody has to move.",
+            "done": "At the end there is no one behind it. That is quick, however long the list is."
+          },
+          {
+            "check": "all",
+            "ask": "Now put one in so that all have to move.",
+            "done": "At index 0, every other card stands behind it. In a list with a million cards, a million would move."
+          }
+        ]
+      },
+      "name": {
+        "text": ["A **list** keeps values in a row, side by side in memory. Each has an **index**, which says how far it is from the start. So the first one has the index 0: it is no step away.", "Side by side is good for looking things up. The computer works out where index 500 is, and goes straight there. But it is bad for putting something in at the front, since all the others have to make room."],
+        "code": ["names[0]                # look", "names[2] = \"Tim\"        # replace", "names.insert(2, \"Zoe\")  # put in", "names.append(\"Max\")     # at end"],
+        "terms": [
+          ["Index", "The number of a place in a list, counted from 0"],
+          ["`len(names)`", "How many are in the list. The last index is one less"]
+        ],
+        "more": ["A few languages count from 1. Now and then a list has to be copied to a larger place when it grows at its end. Python makes extra room each time, so that this is rare."]
+      },
+      "questions": [
+        {
+          "ask": "What number does this program print?",
+          "code": ["a = [4, 7, 9, 2]", "print(a[2])"],
+          "number": 9,
+          "hint": "The 4 has the index 0.",
+          "why": "Index 0 is 4, index 1 is 7, index 2 is 9."
+        },
+        {
+          "ask": "A list has 10 values. What is the index of the last one?",
+          "number": 9,
+          "hint": "The first one has the index 0.",
+          "why": "0 to 9 are ten numbers."
+        },
+        {
+          "ask": "A list has 1000 values. One is put in at index 0. How many of the old ones have to move?",
+          "number": 1000,
+          "hint": "Which of them stand behind the new one?",
+          "why": "All of them. Each gets an index that is one higher."
+        },
+        {
+          "ask": "What is in the list a after this?",
+          "code": ["a = [5, 6, 7]", "a.insert(1, 9)"],
+          "options": ["[5, 9, 6, 7]", "[9, 5, 6, 7]", "[5, 9, 7]"],
+          "right": 0,
+          "why": ["The 9 gets index 1, and 6 and 7 move up.", "That would be index 0.", "insert makes room and takes nothing out. `a[1] = 9` would do this."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A list has 20 values. One is put in at index 15. How many of the old ones have to move?",
+          "number": 5,
+          "hint": "Those with index 15 to 19 stand behind it.",
+          "why": "15, 16, 17, 18 and 19: five values."
+        },
+        {
+          "ask": "What happens here?",
+          "code": ["a = [1, 2, 3]", "print(a[3])"],
+          "options": ["It prints 3", "It stops with an error", "It prints 0"],
+          "right": 1,
+          "why": ["The 3 has the index 2.", "The list has the indexes 0, 1 and 2. Python says: list index out of range.", "Python doesn't make up a value for a place that isn't there."]
+        }
+      ],
+      "keep": "An index says how far from the start, so it begins at 0. Putting something in the middle moves all that is behind it.",
+      "sources": ["Python documentation, The Python Tutorial: Data Structures, More on Lists", "Python documentation, Design and History FAQ: How are lists implemented in CPython?"]
+    },
+    {
+      "id": "stack-and-queue",
+      "title": "Stack and queue",
+      "about": "Who comes out first?",
+      "minutes": 5,
+      "guess": {
+        "ask": "You type A, then B, then C, and press undo once. Which letter goes away?",
+        "options": ["A, the first", "C, the last", "All three"],
+        "right": 1,
+        "then": "Undo takes back what was done last. The first is taken back at the very end."
+      },
+      "move": {
+        "visual": "programming-stack-queue",
+        "say": "Pull the [e:next ball] into the tube, or a [b:free one] out of it. You can mix the two as you like.",
+        "tasks": [
+          {
+            "check": "back",
+            "ask": "With the stack, get the balls out in the order 4, 3, 2, 1.",
+            "done": "All in, then all out. The last one in lies on top, so it comes out first."
+          },
+          {
+            "check": "line",
+            "ask": "Choose **Queue**, and get all four out.",
+            "done": "1, 2, 3, 4. However you mix putting in and taking out, a queue keeps the order."
+          },
+          {
+            "check": "puzzle",
+            "ask": "Back to the stack: get them out in the order 2, 4, 3, 1.",
+            "done": "Two in, one out, two in, three out. The 1 lay at the bottom all the time."
+          }
+        ]
+      },
+      "name": {
+        "text": ["A **stack** has one opening. Last in, first out: like plates on a pile, like undo, and like the back button of a browser.", "A **queue** has two ends. First in, first out: like the line at a counter, or the files that wait for a printer. Both leave out most of what a list can do, and so it is clear at any moment what comes next."],
+        "code": ["stack = []", "stack.append(1)    # put on top", "stack.append(2)", "stack.pop()        # takes the 2"],
+        "terms": [
+          ["Stack", "Last in, first out"],
+          ["Queue", "First in, first out"]
+        ],
+        "more": ["A Python list works well as a stack. For a queue it is slow, since all the others move when the first is taken out. Python has `deque` for that, which is quick at both ends."]
+      },
+      "questions": [
+        {
+          "ask": "What number does the last line print?",
+          "code": ["s = []", "s.append(5)", "s.append(8)", "s.pop()", "s.append(2)", "s.append(9)", "s.pop()", "print(s.pop())"],
+          "number": 2,
+          "hint": "Write down the pile after each line. pop takes the top one away.",
+          "why": "5, 8, then the 8 goes. 5, 2, 9, then the 9 goes. Now the 2 is on top."
+        },
+        {
+          "ask": "Three people send a file to the same printer. What should it use, to be fair?",
+          "options": ["A stack", "A queue"],
+          "right": 1,
+          "why": ["Then the last one who sends a file would be first, and the first might wait for ever.", "Who came first is served first."]
+        },
+        {
+          "ask": "1, 2 and 3 go into a stack in this order. In between, some may be taken out. Which order of coming out is not possible?",
+          "options": ["1, 2, 3", "2, 1, 3", "3, 1, 2"],
+          "right": 2,
+          "why": ["Take each one out as soon as it is in.", "Put in 1 and 2, take both out, then 3 in and out.", "When 3 comes out first, 1 and 2 are both inside, with 2 on top. So 2 has to come before 1."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A queue is empty. 4 goes in, then 6. One comes out. 3 goes in. One comes out. Which number was the second to come out?",
+          "number": 6,
+          "hint": "The first to come out was the 4.",
+          "why": "4 came first and left first. Then 6 was at the front, before 3."
+        },
+        {
+          "ask": "You go from page A to page B, and from there to page C. You press back once. What does the browser use to know where to go?",
+          "options": ["A stack: the page you left last is on top", "A queue: page A was first", "A sorted list of page names"],
+          "right": 0,
+          "why": ["B was put on top when you left it, so you get to B.", "Then you would land on A, and B would be skipped.", "The alphabet has nothing to do with where you were."]
+        }
+      ],
+      "keep": "A stack gives back the last thing first, a queue the first thing first.",
+      "sources": ["Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 1.3: Bags, Queues, and Stacks", "Python documentation, The Python Tutorial: Data Structures, Using Lists as Stacks and Using Lists as Queues"]
+    },
+    {
+      "id": "hash-table",
+      "title": "Looking up by a key",
+      "about": "Let a rule choose the drawer",
+      "minutes": 6,
+      "guess": {
+        "ask": "A phone has 5000 contacts. A program wants the number of Kim. Can it find her without searching through the names?",
+        "options": ["No, it must search in some way", "Yes, if it can work out from the name where she is kept", "Yes, but only if the list is sorted"],
+        "right": 1,
+        "then": "A rule turns the name into the number of a drawer. The same rule finds the drawer again later."
+      },
+      "move": {
+        "visual": "programming-hash-drawers",
+        "say": "The rule: take the number of the first letter, divide by the number of drawers. The remainder says which drawer. Pull the card there.",
+        "tasks": [
+          {
+            "check": "three",
+            "ask": "Put in the first three names by hand.",
+            "done": "With 5 drawers: 1 leaves the remainder 1, 3 leaves 3, and 5 leaves 0. To find Eva again, you work out the same."
+          },
+          {
+            "check": "alone",
+            "ask": "Put the rest in. Then pull the [e:foot] of the cabinet until each name has a drawer of its own.",
+            "done": "9 drawers. With 10 there would be two pairs again: more drawers help mostly, but not each time."
+          },
+          {
+            "check": "worst",
+            "ask": "Make the cabinet as bad as you can: as many names as possible in one drawer.",
+            "done": "With 2 drawers, all odd numbers end up in drawer 1. To find one there, you search through five."
+          }
+        ]
+      },
+      "name": {
+        "text": ["This is a **hash table**. What you look up by, here the name, is the **key**, and the rule that makes a number of it is the **hash function**. To look something up, the computer works out the drawer and looks only there. For a million keys that takes about as long as for ten.", "Two keys in one drawer are a **collision**. Both are kept, and compared when you search. If the drawers get full, the table is made larger and all keys are put in anew. In Python a hash table is a **dictionary**:"],
+        "code": ["phone = {\"Ada\": 4711, \"Eva\": 3052}", "phone[\"Kim\"] = 8264", "print(phone[\"Eva\"])    # 3052"],
+        "formula": "\\text{drawer} = 11 \\text{ mod } 5 = 1",
+        "terms": [
+          ["mod", "The remainder of a division. 11 ÷ 5 is 2, remainder 1. In Python: `11 % 5`"],
+          ["Collision", "Two keys that get the same drawer"]
+        ],
+        "more": ["Real rules use the whole name, not only its first letter, so that names spread evenly over the drawers. There are also tables that put the second key in another free drawer. Python's dictionary does that."]
+      },
+      "questions": [
+        {
+          "ask": "A table has 5 drawers, with the numbers 0 to 4. The key has the number 23. Which drawer is it?",
+          "number": 3,
+          "hint": "How often does 5 go into 23, and what is left?",
+          "why": "4 · 5 = 20, and 23 − 20 = 3."
+        },
+        {
+          "ask": "Two names get the same drawer. What does the table do?",
+          "options": ["It keeps both, and compares the names later", "It throws the first one out to make room", "It refuses the second one"],
+          "right": 0,
+          "why": ["The key is kept with its value, so the right one can be told from the other.", "Then a contact would be lost. That happens only if the same key gets a new value.", "Then you could store no more than fits by luck."]
+        },
+        {
+          "ask": "1000 names are spread evenly over 10 drawers. How many are in each?",
+          "number": 100,
+          "hint": "Share 1000 names among 10 drawers.",
+          "why": "1000 ÷ 10 = 100. Each search goes through up to 100 names, so there should be far more drawers."
+        },
+        {
+          "ask": "What number does this program print?",
+          "code": ["age = {\"Ada\": 15, \"Cem\": 13}", "age[\"Cem\"] = 14", "print(age[\"Cem\"])"],
+          "number": 14,
+          "hint": "The second line gives a value to a key that is there already.",
+          "why": "Each key has one value. The 14 takes the place of the 13."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A table has 6 drawers, with the numbers 0 to 5. The key has the number 17. Which drawer is it?",
+          "number": 5,
+          "hint": "2 · 6 = 12.",
+          "why": "17 − 12 = 5."
+        },
+        {
+          "ask": "A table has 4 drawers. The key 9 is in it. Which other key gets the same drawer?",
+          "options": ["12", "13", "14"],
+          "right": 1,
+          "fixed": true,
+          "why": ["12 leaves the remainder 0, and 9 leaves 1.", "9 and 13 both leave the remainder 1.", "14 leaves the remainder 2, and 9 leaves 1."]
+        }
+      ],
+      "keep": "Work out from the key where a thing is kept, and you don't have to search for it.",
+      "sources": ["Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 3.4: Hash Tables", "Python documentation, The Python Tutorial: Data Structures, Dictionaries", "Python documentation, Design and History FAQ: How are dictionaries implemented in CPython?"]
+    }
+  ]
+}
