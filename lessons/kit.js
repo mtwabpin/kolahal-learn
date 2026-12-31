@@ -69,7 +69,7 @@ const SIGNS = {
   cup: '∪', cap: '∩', emptyset: '∅', forall: '∀', exists: '∃', neg: '¬', land: '∧', lor: '∨', dots: '…', cdots: '⋯', perp: '⊥', parallel: '∥', angle: '∠',
   degree: '°', prime: '′', propto: '∝', mid: '|', setminus: '∖', circ: '∘', bullet: '•', hbar: 'ħ', ell: 'ℓ', R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ', '%': '%', '$': '$', '{': '{', '}': '}', '|': '‖',
 };
-const NAMES = new Set('sin cos tan cot sec csc log ln exp arcsin arccos arctan sinh cosh tanh det gcd lcm min max lim mod dim'.split(' '));
+const NAMES = new Set('sin cos tan cot sec csc log ln exp arcsin arccos arctan sinh cosh tanh arg det gcd lcm min max lim mod dim'.split(' '));
 const LARGE = { sum: '∑', prod: '∏', int: '∫', iint: '∬', oint: '∮' };
 
 /**
@@ -167,7 +167,7 @@ function tex(source, block = false) {
     if (name === 'bmod') return el('mo', ['mod'], { lspace: '.35em', rspace: '.35em' });
     if (name === 'text') return el('mtext', [plain().replace(/^ | $/g, '\u00a0')]);
     if (name === 'vec') return el('mover', [group(), el('mo', ['→'], { stretchy: 'false' })], { accent: 'true' });
-    if (name === 'bar') return el('mover', [group(), el('mo', ['¯'], { stretchy: 'true' })], { accent: 'true' });
+    if (name === 'bar') return el('mover', [group(), el('mo', ['¯'], { stretchy: 'true' })], { accent: 'true', class: 'bar' });
     if (name === 'hat') return el('mover', [group(), el('mo', ['^'], { stretchy: 'false' })], { accent: 'true' });
     if (name === 'matrix') return between('[', [table({})], ']');
     if (name === 'grid') return between('|', [table({})], '|');
@@ -184,7 +184,7 @@ function tex(source, block = false) {
     if (NAMES.has(name)) return el('mi', [name], { class: 'name' });
     if (LETTERS[name]) return el('mi', [LETTERS[name]]);
     if (name === ',' || name === ' ' || name === ';') return el('mspace', [], { width: name === ',' ? '0.17em' : '0.3em' });
-    if (name === 'quad') return el('mspace', [], { width: '1em' });
+    if (name === 'quad' || name === 'qquad') return el('mspace', [], { width: name === 'quad' ? '1em' : '2em' });
     if (SIGNS[name]) return /^[A-Z]$/.test(name) || name === 'infty' ? el('mi', [SIGNS[name]], { class: 'name' }) : el('mo', [SIGNS[name]]);
     throw new Error(`tex: \\${name} isn't known, in ${source}`);
   }
