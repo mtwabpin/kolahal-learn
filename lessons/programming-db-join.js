@@ -62,7 +62,8 @@ visual('programming-db-join', (stage) => {
     at: () => [16, Y(slide) + middle], way: 'upright', to: (x, y) => move((y - middle - ZERO) / ROW),
     axes: [{ label: 'Slide the readers', min: LOW, max: HIGH, step: 1, get: () => slide, set: move }],
   });
-  stage.numbers(() => `${pairs().length} of ${READERS.length * LOANS.length} pairs compared | **${found() + (left && whole() ? alone().length : 0)}** rows in the answer`);
+  const rows = () => found() + (left && whole() ? alone().length : 0);
+  stage.numbers(() => `${pairs().length} of ${READERS.length * LOANS.length} pairs compared | **${rows()}** ${rows() === 1 ? 'row' : 'rows'} in the answer`);
   stage.choice({ label: 'Which join', options: ['JOIN', 'LEFT JOIN'], get: () => left, set: (i) => { left = i; } });
   stage.buttons([['Start over', () => { slide = 0; seen = new Set([0]); }]]);
   const set = (l, ...to) => () => { left = l; to.forEach(move); stage.update(); };
