@@ -146,7 +146,7 @@ function tex(source, block = false) {
     }
     if (/^\d/.test(t)) return el('mn', [t]);
     if (/^[A-Za-zµ]$/.test(t)) return el('mi', [t]);
-    if (t[0] !== '\\') return el('mo', [{ '-': '−', '*': '·', "'": '′' }[t] ?? t], '()[]|'.includes(t) ? { stretchy: 'false' } : {});
+    if (t[0] !== '\\') return el('mo', [{ '-': '−', '*': '·', "'": '′' }[t] ?? t], t === '|' ? { stretchy: 'false', lspace: '.08em', rspace: '.08em' } : '()[]'.includes(t) ? { stretchy: 'false' } : {});
     const name = t.slice(1);
     if (/^[a-f]$/.test(name)) {
       const e = group();
@@ -158,11 +158,12 @@ function tex(source, block = false) {
     if (name === 'binom') return between('(', [el('mfrac', [group(), group()], { linethickness: '0' })], ')');
     if (name === 'sqrt') {
       blank();
-      if (peek() !== '[') return el('msqrt', [group()]);
-      i++;
-      const root = wrap(row((x) => x === ']'));
-      i++;
-      return el('mroot', [group(), root]);
+      let degree = null;
+      if (peek() === '[') { i++; degree = wrap(row((x) => x === ']')); i++; }
+      const under = group();
+      // Over a fraction the browser would draw the sign only as tall as one line.
+      if (tall(under) > 1.2) return el('mrow', [...(degree ? [el('mpadded', [degree], { voffset: `${round(tall(under) * .35)}em`, class: 'degree' })] : []), el('mrow', [under], { class: 'root' })]);
+      return degree ? el('mroot', [under, degree]) : el('msqrt', [under]);
     }
     if (name === 'bmod') return el('mo', ['mod'], { lspace: '.35em', rspace: '.35em' });
     if (name === 'text') return el('mtext', [plain().replace(/^ | $/g, '\u00a0')]);
@@ -209,7 +210,8 @@ function tex(source, block = false) {
         const t = tokens[i];
         if (t === "'") {
           i++;
-          e = el('mrow', [e, el('mo', ['′'], { lspace: '0.05em', rspace: '0', class: 'prime' })]);
+          // The sign is a raised one already, and the browser would raise it once more.
+          e = el('mrow', [e, el('mpadded', [el('mo', ['′'], { lspace: '0.05em', rspace: '0', class: 'prime' })], { voffset: '-0.28em' })]);
           continue;
         }
         i++;
