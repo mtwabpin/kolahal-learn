@@ -29,12 +29,11 @@ visual('biology-virus-in-cell', (stage) => {
   const OPEN = 'M96 118C100 56 140 14 200 9M244 9C300 12 340 40 350 92M352 140C354 200 340 260 296 288M262 304C200 316 128 300 106 236';
   const things = svg.group();
   things.add('circle', { cx: 170, cy: 62, r: 30, class: 'f', style: mix(16) });
-  things.add('text', { x: 170, y: 66, class: 'middle' }, 'nucleus');
+  const nucleus = things.add('text', { x: 170, y: 66, class: 'middle' }, 'nucleus');
   const station = ([x, y], name, below) => {
     const g = things.group({ transform: `translate(${x} ${y})` });
     const back = g.add('rect', { x: -38, y: -27, width: 76, height: 54, rx: 16, class: 'a' });
-    g.add('text', { x: 0, y: below, class: 'a middle' }, name);
-    return { g, back };
+    return { g, back, name: g.add('text', { x: 0, y: below, class: 'a middle' }, name) };
   };
   const copier = station(COPIER, 'copies', 43), builder = station(BUILDER, 'builds', -34);
   thread(copier.g, -16, 0, 1.3);
@@ -54,7 +53,8 @@ visual('biology-virus-in-cell', (stage) => {
   function draw() {
     // What was let go of: the virus at the door, or the thread at a machine.
     if (!stage.held) {
-      if (!inside) { if (near(hand, DOOR, 34)) inside = true; hand = inside ? [...HOME] : hand; } else if (!burst()) {
+      // Anywhere else on the cell it doesn't fit, and goes back.
+      if (!inside) { if (near(hand, DOOR, 34)) inside = true; hand = inside ? [...HOME] : hand[0] > 80 ? [...START] : hand; } else if (!burst()) {
         if (near(hand, COPIER, 50)) copies = Math.min(FULL, copies + AT_ONCE);
         else if (near(hand, BUILDER, 50)) shells = Math.min(FULL, shells + AT_ONCE);
         hand = [...HOME];
@@ -63,7 +63,7 @@ visual('biology-virus-in-cell', (stage) => {
     const over = burst();
     svg.set(body, { d: over ? OPEN : CELL, style: over ? 'stroke-width:3' : `${mix(12)};stroke-width:3` });
     svg.set(things.root, { style: over ? 'opacity:.35' : null });
-    svg.show(door, !over);
+    for (const e of [door, nucleus, copier.name, builder.name]) svg.show(e, !over);
     for (const [s, p] of [[copier, COPIER], [builder, BUILDER]]) svg.set(s.back, { style: inside && !over && near(hand, p, 50) ? `${mix(50)};stroke-width:3` : mix(14) });
     pile.clear();
     for (let i = 0; i < made(); i++) {

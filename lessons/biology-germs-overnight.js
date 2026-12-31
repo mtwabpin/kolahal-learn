@@ -69,7 +69,7 @@ visual('biology-germs-overnight', (stage) => {
   stage.handle({ at: () => at(fridge, RIM), to: (x, y) => setFridge(hour(x, y, fridge)), axes: [axis('Into the fridge at', () => fridge, setFridge, 0)] });
   const go = (n, f) => () => { [now, fridge] = [n, f]; stage.update(); };
   return {
-    checks: { thousand: () => count() >= 1000, million: () => count() >= 1e6, cold: () => now >= NIGHT - 0.01 && fridge > 0 && count() < 1000 },
+    checks: { thousand: () => count() >= 1000, million: () => count() >= 1e6, cold: () => now >= NIGHT - 0.01 && count() < 1000 },
     solve: { thousand: go(10 * STEP, NIGHT), million: go(20 * STEP, NIGHT), cold: go(NIGHT, 7 * STEP) },
   };
 });

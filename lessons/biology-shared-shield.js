@@ -98,19 +98,21 @@ visual('biology-shared-shield', (stage) => {
     at: () => brush, to: paint,
     axes: [{ label: 'The vaccine, sideways', min: 10, max: 350, step: 15.5, get: () => brush[0], set: (v) => paint(v, brush[1]) }, { label: 'The vaccine, up and down', min: 26, max: 300, step: 18.5, get: () => 326 - brush[1], set: (v) => paint(brush[0], 326 - v) }],
   });
-  stage.buttons([['3 fall ill', start], ['Mix', shuffle], ['Clear', () => { motion.rest(); fresh(); }]]);
+  stage.buttons([['Infect 3', start], ['Mix', shuffle], ['Clear', () => { motion.rest(); fresh(); }]]);
   const run = () => { arrive(); while (queue.length) spread(); motion.rest(); stage.update(); };
   const well = () => [...yellow].every((i) => !state[i]);
+  // Chance has a part in this: with 55 to 65 vaccinated, about two of three tries come out so.
+  const half = () => safe.size >= 50 && open() - sum() >= sum();
   return {
-    checks: { none: () => over() && !safe.size && sum() === N, around: () => over() && safe.size > 0 && safe.size <= 38 && well(), random: () => over() && mixed && sum() <= 12 && open() - sum() >= 10 },
+    checks: { none: () => over() && !safe.size && sum() === N, around: () => over() && safe.size > 0 && safe.size <= 38 && well(), random: () => over() && mixed && half() },
     solve: {
       none: () => { fresh(); run(); },
       around: () => { fresh(); for (const i of SPOTS) for (const k of NEAR[i]) if (!yellow.has(k)) safe.add(k); run(); },
       // Chance decides here too, so it may take more than one try.
-      random: () => { fresh(); for (let i = 0; safe.size < 54; i++) if (!yellow.has(i)) safe.add(i); for (let k = 0; k < 200; k++) { shuffle(); arrive(); while (queue.length) spread(); if (sum() <= 12) break; } motion.rest(); stage.update(); },
+      random: () => { fresh(); for (let i = 0; safe.size < 60; i++) if (!yellow.has(i)) safe.add(i); for (let k = 0; k < 200; k++) { shuffle(); arrive(); while (queue.length) spread(); if (half()) break; } motion.rest(); stage.update(); },
     },
     film: {
-      none: (film) => film.press('3 fall ill', 3),
+      none: (film) => film.press('Infect 3', 3),
       // Around each of the three in turn.
       around: async (film) => {
         await film.press('Clear');
@@ -118,7 +120,7 @@ visual('biology-shared-shield', (stage) => {
           const [x, y] = place(i), turn = (k) => Math.atan2(place(k)[1] - y, place(k)[0] - x);
           for (const k of [...NEAR[i]].sort((p, q) => turn(p) - turn(q))) await film.move([...brush], place(k), 0.18);
         }
-        await film.press('3 fall ill', 2);
+        await film.press('Infect 3', 2);
       },
       random: (film) => film.press('Mix', 1),
     },

@@ -113,7 +113,7 @@ visual('biology-resistance-plate', (stage) => {
   const film = (...to) => async (film) => { for (const [i, v] of to) await film.set(i, v); await film.press('Let them grow', 3); };
   return {
     checks: {
-      across: () => winner >= 0 && dose[1] > 0,
+      across: () => winner >= 0 && dose[1] > 0 && dose[2] > dose[1] && dose[3] > dose[2],
       held: () => ticks >= DAYS * DAY && !out(),
       still: () => winner >= 0 && dose[3] === 0 && dose[2] >= 2,
     },
