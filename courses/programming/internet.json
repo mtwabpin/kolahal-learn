@@ -20,24 +20,24 @@
         "say": "The square has a point for each of the 256 addresses from 192.0.2.0 to 192.0.2.255. Pull the [e:cut]: all that have the same [a:bits before it] are one block.",
         "tasks": [
           { "check": "quarter", "ask": "Pull the cut until your block has 64 addresses.", "done": "Each bit that goes to the block halves it: 256, 128, 64. Now there are 4 blocks, and the first two bits tell them apart." },
-          { "check": "both", "ask": "Find the smallest block that holds both you and the [d:printer].", "done": "77 is 01001101 and 90 is 01011010. They begin with the same three bits, and the fourth is different. So the cut is after the third." },
+          { "check": "both", "ask": "You are .77. Find the smallest block that holds both you and the [d:printer].", "done": "77 is 01001101 and 90 is 01011010. They begin with the same three bits, and the fourth is different. So the cut is after the third." },
           { "check": "closer", "ask": "Now pull **yourself** in the square, so that a block of 16 is enough for you both.", "done": "The block goes from .80 to .95. Being near isn't enough: .79 and .80 are neighbors, but in different blocks of 16." }
         ]
       },
       "name": {
         "text": [
           "An address such as 192.0.2.77 is a number with 32 bits, written as four numbers from 0 to 255. The [a:first part] names the block, the network. The [b:rest] names one device in it.",
-          "`/27` after an address means: the first 27 bits are the same in the whole block. The other 5 bits can be anything, which makes 32 addresses.",
-          "A router has a table with blocks, and for each the line to send on. It only compares the first bits, so one line is enough for a whole school or a provider."
+          "`/27` after an address means: the first 27 bits are the same in the whole block. The other 5 bits can be anything, which makes 32 addresses. Two are mostly reserved.",
+          "A router has a table with blocks, and for each the line to send on. It only compares the first bits, so one line is enough for a whole school."
         ],
         "formula": ["\\text{addresses in a block} = 2^{\\b{32 - n}}", "\\text{/27: } 2^{\\b{5}} = 32"],
         "terms": [
-          ["Prefix", "The first bits, which all addresses of a block have in common"],
+          ["Prefix", "The first bits, the same in the whole block"],
           ["Routing table", "The router's list: which block is reached over which line"]
         ],
         "more": [
-          "If several lines of a table fit, the router takes the one with the longest prefix.",
-          "32 bits make about 4.3 billion addresses, too few for all devices. The newer kind has 128 bits and looks like 2001:db8::4d. The cut works the same way."
+          "If several lines fit, the longest prefix counts.",
+          "32 bits make about 4.3 billion addresses, too few today. Newer ones have 128 bits, such as 2001:db8::4d."
         ]
       },
       "questions": [
@@ -106,9 +106,9 @@
         "visual": "programming-name-servers",
         "say": "You are the helper that looks up names. Pull the [e:name] to a server you [a:know] to ask it. At first you know only the root.",
         "tasks": [
-          { "check": "first", "ask": "Find the address of www.example.org.", "done": "Three questions. The name is read from its end: first .org, then example.org. Only the last server knew the address." },
+          { "check": "first", "ask": "Find the address of www.example.org.", "done": "From the root it takes three questions. The name is read from its end: first .org, then example.org. Only the last server knew the address." },
           { "check": "once", "ask": "Press **Next name**. Find mail.example.org with one question.", "done": "You still knew the server for example.org, so you went to it at once. What is remembered saves most of the questions." },
-          { "check": "moved", "ask": "Press **Site moves**: www.example.org gets a new address. Find it.", "done": "Your memory gave the old address until its time ran out. For a while, some people still get the old address and others the new one." }
+          { "check": "moved", "ask": "Press **Site moves**: www.example.org gets a new address. Find it.", "done": "What is remembered may be the old address, until its time runs out. For a while, some people still get the old address and others the new one." }
         ]
       },
       "name": {
@@ -190,15 +190,15 @@
         "visual": "programming-page-ladder",
         "say": "Time goes down. Lines are messages: [a:from you] and [b:from the server]. Pull the [e:phone] down through time, and the [b:server] nearer or farther.",
         "tasks": [
-          { "check": "complete", "ask": "Pull the phone down until the page is complete.", "done": "Four times there and back: connect, agree on keys, get the text, get its pictures. For most of the time the screen was empty." },
-          { "check": "near", "ask": "Pull the server nearer until the page is complete within 100 ms, and see the page.", "done": "At 2500 km, once there and back takes 25 ms, and four times take 100 ms. Large sites keep copies in many countries, near their readers." },
-          { "check": "again", "ask": "Put the server at 10 000 km. Get the page complete within 300 ms all the same.", "done": "On the second visit the pictures are still on your phone. The browser asks only for the text, and saves one time there and back." }
+          { "check": "complete", "ask": "On the **first visit**, pull the phone down until the page is complete.", "done": "Four times there and back: connect, agree on keys, get the text, get its pictures. For most of the time the screen was empty." },
+          { "check": "near", "ask": "Still on the first visit, pull the server nearer until the page is complete within 100 ms, and see the page.", "done": "At 2500 km, once there and back takes 25 ms, and four times take 100 ms. Large sites keep copies in many countries, near their readers." },
+          { "check": "again", "ask": "Put the server at 10 000 km. Get the page complete within 300 ms all the same, and see it.", "done": "On the second visit the pictures are still on your phone. The browser asks only for the text, and saves one time there and back." }
         ]
       },
       "name": {
         "text": [
           "A browser needs several **round trips**. First the two sides **connect**. Then they agree on keys, so that nobody else can read along. Then the browser asks for the page. The text names the pictures and other files, and it asks for those.",
-          "In a glass fiber, light goes about 200 km in a millisecond. No technology makes that much faster, so a far server always costs time.",
+          "In a glass fiber, light goes about 200 km in a millisecond. Even in empty space it is only 300 km, and nothing is faster. So a far server always costs time.",
           "To save trips, the browser keeps files on the phone, in its **cache**. A page can say for how long. If the file changes sooner, you may still see the old one."
         ],
         "formula": ["\\text{round trip} = \\frac{2 \\cdot \\text{distance}}{200 \\text{ km per ms}}", "\\text{page} = 4 \\cdot \\text{round trip}"],
@@ -282,15 +282,16 @@
       },
       "name": {
         "text": [
-          "With **https**, browser and site agree on a secret key before the first request. From then on all is **encrypted**: without the key, it can't be told from random signs. How two sides can agree on a key while others listen is shown in the chapter Secret codes.",
-          "The site also shows a **certificate**. With it the browser checks that it is talking to the owner of this name, and not to somebody in between.",
-          "What stays visible: the addresses, mostly the name of the site, when, and how much. A **VPN** wraps all this once more, as far as its own server."
+          "With **https**, browser and site agree on a secret key before the first request. From then on all is **encrypted**: without the key, it can't be told from random signs. The chapter Secret codes shows how they agree.",
+          "The site also shows a **certificate**. With it the browser checks that nobody in between pretends to be the site.",
+          "What stays visible: the addresses, in most connections the name of the site, when, and how much. What comes after the name, such as `/size-42/red`, is hidden.",
+          "A **VPN** wraps all this again, as far as its own server. Wi-Fi and provider see only that you use it, when and how much. The VPN sees what they saw before, and the site sees the VPN's address, not yours."
         ],
         "terms": [
           ["Certificate", "A signed statement that a key belongs to the name of a site"],
-          ["VPN", "Virtual private network: a tunnel to a server that sends your packets on"]
+          ["VPN", "Virtual private network: a tunnel to a server"]
         ],
-        "more": ["The lock in a browser says that the way is safe. It doesn't say that the site is honest: a fraud can have https too. Newer methods also hide the name of the site from the stations, but not its address. A home router often replaces your address by its own, which is left out here."]
+        "more": ["The lock says that the way is safe, not that the site is honest. Newer methods also hide the site's name, but not its address. Left out: a home router often replaces your address by its own."]
       },
       "questions": [
         {
@@ -359,21 +360,21 @@
           { "check": "again", "ask": "Open shoes.example twice.", "done": "Your browser brought the number along the second time. This is how a shop knows whose cart it is, and that you are logged in." },
           { "check": "forget", "ask": "Make the shoe shop forget you: take out its cookie, then open the shop again.", "done": "A new visitor with a new number. The shop still has notes about the old number, but doesn't know that both are you." },
           { "check": "track", "ask": "Fill the list below: let the ad network see one number on all three sites.", "done": "The ad was loaded from ads.example each time, and its cookie went along. No single site knows this much about you." },
-          { "check": "block", "ask": "**Block** the ad's cookie, and open all three sites.", "done": "The network still sees that someone was there, but no number joins the visits." }
+          { "check": "block", "ask": "**Block** the ad's cookie, and open all three sites.", "done": "The network still sees that someone was there, and from which address. But no number joins the visits." }
         ]
       },
       "name": {
         "text": [
-          "The rules for getting pages, HTTP, have no memory: each request stands alone. A **cookie** adds one. The site sends a short text along with the page, and the browser sends it back with each later request to the same site.",
-          "If a page has parts from another site, such as an ad, a video or a like button, that site can have its own cookies. These are **third-party cookies**. A company that is on many pages can follow a browser from one to the next with them.",
+          "The rules for getting pages, HTTP, have no memory. A **cookie** adds one. The site sends a short text along with the page, and the browser sends it back with each later request to the same site.",
+          "If a page has parts from another site, such as an ad, a video or a like button, that site can have its own cookies, if the browser allows it. With these **third-party cookies** a company that is on many pages can follow a browser from one to the next.",
           "A cookie goes only to the site it came from. The shoe shop can't read the cookie of the news."
         ],
-        "code": ["Set-Cookie: visitor=52   the site, once", "Cookie: visitor=52       you, each time"],
+        "code": ["Set-Cookie: visitor=52  the site", "Cookie: visitor=52      you"],
         "terms": [
-          ["Cookie", "A short text that a site stores in your browser and gets back at each visit"],
+          ["Cookie", "A short text that a site stores in your browser"],
           ["Third party", "Another site than the one you opened, with a part on its page"]
         ],
-        "more": ["Several browsers block third-party cookies by themselves, others let you choose. A browser can also be known again by its address and settings, or by a login. So blocking cookies helps, but doesn't hide you completely."]
+        "more": ["Some browsers block third-party cookies by themselves, others allow them. A browser can still be known again by its address, settings or a login, and a shop can tell the network what you did. So blocking helps, but not completely."]
       },
       "questions": [
         {
@@ -386,7 +387,7 @@
           "ask": "You looked at a tent in a shop. An hour later a news site shows you an ad for that tent. What is a likely way?",
           "options": ["The news site read the shop's cookie", "The same ad network has a part on both pages", "The shop called the news site"],
           "right": 1,
-          "why": ["The browser gives a cookie only to the site it came from.", "It saw the same number on both, so it can join the two visits.", "It wouldn't know which sites you visit next."]
+          "why": ["The browser gives a cookie only to the site it came from.", "If its cookie is allowed, it saw the same number on both and can join the visits.", "It wouldn't know which sites you visit next."]
         },
         {
           "ask": "An ad network has a part on 40 of the 50 sites you visited, with its cookie allowed. On how many of the 50 did it not see you?",

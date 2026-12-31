@@ -61,7 +61,7 @@ visual('programming-cookie-jar', (stage) => {
     });
     if (!list.length) shapes.add('rect', { x: 8, y: JAR - 6, width: W - 16, height: 44, rx: 14, class: 'f dashed' });
     if (!list.length) shapes.add('text', { x: W / 2, y: JAR + 21, class: 'middle' }, 'none yet');
-    [0, 1, 2, 3].forEach((k) => { svg.show(keys[3 + k], k < list.length); svg.set(keys[3 + k], { 'aria-label': `Take out the cookie of ${list[k]}` }); });
+    [0, 1, 2, 3].forEach((k) => { svg.show(keys[3 + k], k < list.length); svg.set(keys[3 + k], { 'aria-label': `Take out the cookie of ${list[k] ?? 'none'}` }); });
     // The list of the ad network: the last two numbers, and the visits without one.
     shapes.add('rect', { x: 4, y: 226, width: W - 8, height: 94, rx: 12, class: 'b', style: 'fill:none' });
     shapes.add('text', { x: 16, y: 245, class: 'b strong' }, 'What ads.example knows');

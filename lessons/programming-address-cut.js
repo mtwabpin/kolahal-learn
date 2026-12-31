@@ -47,7 +47,7 @@ visual('programming-address-cut', (stage) => {
       { label: 'Your row', min: 0, max: 15, step: 1, get: () => Math.floor(you / 16), set: (v) => move(you % 16, v) }] });
   const set = (c, n) => () => { [cut, you] = [c, n ?? you]; stage.update(); };
   return {
-    checks: { quarter: () => cut === 2, both: () => cut === 3 && same(), closer: () => cut === 4 && same() },
+    checks: { quarter: () => cut === 2, both: () => cut === 3 && you === 77, closer: () => cut === 4 && same() },
     solve: { quarter: set(2), both: set(3, 77), closer: set(4, 84) },
   };
 });

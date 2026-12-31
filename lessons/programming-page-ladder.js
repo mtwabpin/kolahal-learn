@@ -53,7 +53,7 @@ visual('programming-page-ladder', (stage) => {
   stage.choice({ label: 'Visit', options: ['First visit', 'Second visit'], get: () => Number(again), set: (i) => { again = i === 1; } });
   const set = (km, t, second) => () => { [far, time, again] = [km, t, second]; stage.update(); };
   return {
-    checks: { complete: () => time >= whole(), near: () => !again && whole() <= 100 && time >= whole(), again: () => far === MOST && time >= whole() && time <= 300 },
+    checks: { complete: () => !again && time >= whole(), near: () => !again && whole() <= 100 && time >= whole(), again: () => far === MOST && whole() <= 300 && time >= whole() },
     solve: { complete: set(6000, 250, false), near: set(2500, 250, false), again: set(MOST, 300, true) },
   };
 });

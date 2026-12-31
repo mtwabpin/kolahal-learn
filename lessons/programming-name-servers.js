@@ -10,13 +10,14 @@ visual('programming-name-servers', (stage) => {
     { name: 'www.example.net', way: ['root', 'net', 'examplenet'] },
   ];
   const ADDRESS = ['192.0.2.10', '192.0.2.25', '192.0.2.130'], NEW = '192.0.2.80';
-  let which = 0, moved = false, pull = null, said = '';
+  const KEYS = ['examplenet', 'exampleorg', null, 'root', 'org', 'net']; // for the arrow keys: the card lies at the third place
+  let which = 0, moved = false, ever = false, pull = null, said = '', key = 0; // moved: whether www.example.org has its second address now. key: the server that the arrow keys are at
   let known, found, asked; // known: servers whose address is remembered. found: addresses that are. asked: questions for the name of now
-  const forget = () => { known = new Set(['root']); found = {}; asked = 0; };
+  const forget = () => { known = new Set(['root']); found = {}; asked = key = 0; };
   const truth = (i) => (i === 0 && moved ? NEW : ADDRESS[i]);
   const answer = () => found[which];
   const fresh = () => {
-    asked = 0;
+    asked = key = 0;
     said = answer() ? 'Answered from memory, 0 questions' : '';
   };
   /** The question comes to server [s]: it knows the address, or who is nearer to it, or nothing about it. */
@@ -57,23 +58,29 @@ visual('programming-name-servers', (stage) => {
   stage.drawn(draw);
   const card = stage.handle({
     at: () => pull ?? HOME, to: (x, y) => { if (!answer()) pull = [limit(x, 74, W - 74), limit(y, 20, H - 20)]; },
-    axes: [{ label: 'Ask a server: 1 root, 2 .org, 3 .net, 4 example.org, 5 example.net', min: 0, max: 5, step: 1, get: () => 0, set: (v) => { if (v && !answer()) ask(Object.keys(SERVERS)[v - 1]); } }],
+    axes: [{ label: 'Ask a server: right for root, .org, .net, left for example.org, example.net', min: -2, max: 3, step: 1, get: () => key, set: (v) => { key = Math.round(v); if (key && !answer()) ask(KEYS[key + 2]); },
+      say: (v) => (v ? SERVERS[KEYS[v + 2]][2] : 'none') }],
   });
   stage.again.push(() => card.show(!answer()));
   stage.numbers(() => `${said || 'Not asked yet'} | asked: ${asked}`);
   stage.buttons([
     ['Next name', () => { which = (which + 1) % 3; fresh(); }],
-    ['Site moves', () => { moved = true; which = 0; fresh(); if (answer()) said = `www.example.org is now ${NEW}, but the memory says ${answer()}`; }],
-    ['A day later', () => { forget(); said = 'The memory ran out'; }],
+    ['Site moves', () => {
+      // While the memory still has the old address, it stays at the new one.
+      if (!found[0] || found[0] === truth(0)) moved = !moved;
+      ever = true; which = 0; fresh();
+      said = answer() ? `www.example.org is now ${truth(0)}, but the memory says ${answer()}` : 'www.example.org has another address now';
+    }],
   ]);
+  stage.buttons([['A day later', () => { forget(); said = 'The memory ran out'; }]]);
   const run = (before) => () => { before(); while (!answer()) ask([...NAMES[which].way].reverse().find((s) => known.has(s))); stage.update(); };
   const drag = (film, s) => film.move(HOME, [SERVERS[s][0], SERVERS[s][1]], 0.9);
   return {
-    checks: { first: () => which === 0 && Boolean(answer()), once: () => which === 1 && Boolean(answer()) && asked === 1, moved: () => moved && which === 0 && answer() === NEW },
+    checks: { first: () => which === 0 && Boolean(answer()), once: () => which === 1 && Boolean(answer()) && asked === 1, moved: () => ever && which === 0 && answer() === truth(0) },
     solve: {
-      first: run(() => { which = 0; moved = false; forget(); }),
+      first: run(() => { which = 0; moved = ever = false; forget(); }),
       once: run(() => { forget(); ['org', 'exampleorg'].forEach((s) => known.add(s)); found[0] = truth(0); which = 1; }),
-      moved: run(() => { moved = true; which = 0; forget(); }),
+      moved: run(() => { moved = ever = true; which = 0; forget(); }),
     },
     film: {
       first: async (film) => { for (const s of ['root', 'org', 'exampleorg']) await drag(film, s); },
