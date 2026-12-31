@@ -62,7 +62,7 @@ visual('math-rem-bead-frame', (stage) => {
   const steps = (...list) => () => { for (const [from, to] of list) move(from, to); stage.update(); };
   const carry = (...list) => async (film) => { for (const [from, to] of list) await film.move(top(from), [X[to], 60], 0.8); };
   return {
-    checks: { ninety: () => last === -90, large: () => value() > 5000 && !drag, nine: () => count() % 9 === 0 },
+    checks: { ninety: () => last === -90, large: () => value() > 5000 && last !== null && !drag, nine: () => count() % 9 === 0 },
     solve: { ninety: steps([1, 2]), large: steps([2, 0], [2, 0], [2, 0]), nine: () => { setCount(9); stage.update(); } },
     film: { ninety: carry([1, 2]), large: carry([2, 0], [2, 0], [2, 0]) },
   };

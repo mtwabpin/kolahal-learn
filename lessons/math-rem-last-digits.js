@@ -59,7 +59,7 @@ visual('math-rem-last-digits', (stage) => {
     return `$${factor}^{\\b{${n()}}} = ${v.slice(0, -1)}\\a{${v.slice(-1)}}$${n() === MOST ? ' | it stops here' : ''}`;
   });
   stage.handle({
-    at, to: (x, y) => { drag = { x: limit(x, 20, 340), y: limit(y, 20, 290) }; },
+    at, to: (x, y) => { drag = { x: limit(x, 22, 338), y: limit(y, 22, 279) }; },
     axes: [{ label: 'Exponent', min: 0, max: MOST, step: 1, get: n, set: (v) => { wrong = ''; path = path.slice(0, v + 1); while (n() < v) step(); } }],
   });
   stage.again.push(() => { if (drag && !stage.held) { const d = drag; drag = null; drop(d); stage.update(); } });
