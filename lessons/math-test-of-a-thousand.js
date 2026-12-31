@@ -19,7 +19,7 @@ visual('math-test-of-a-thousand', (stage) => {
   svg.add('text', { x: 8, y: 14, class: 'strong' }, '1000 people');
   const legend = svg.add('text', { x: 352, y: 14, class: 'c strong end' });
   const people = Array.from({ length: ALL }, (_, i) => { const [cx, cy] = spot(i); return svg.add('circle', { cx, cy }); });
-  const LOW = TOP + 24 * STEP + 28, title = svg.add('text', { x: 8, y: LOW, class: 'strong' }), rest = svg.add('text', { x: 352, y: LOW, class: 'b strong end' });
+  const LOW = TOP + 24 * STEP + 24, title = svg.add('text', { x: 8, y: LOW, class: 'strong' }), rest = svg.add('text', { x: 352, y: LOW, class: 'b strong end' });
   const below = svg.group();
 
   function draw() {
@@ -30,7 +30,7 @@ visual('math-test-of-a-thousand', (stage) => {
       svg.set(e, { r: isIll || positive ? 3.4 : 2, class: isIll ? (positive ? 'c solid plain' : 'c') : positive ? 'b solid plain' : 'f solid plain', style: isIll || positive ? '' : 'fill-opacity:.4' });
     });
     below.clear();
-    for (let i = 0; i < t + f; i++) below.add('circle', { cx: LEFT + (i % IN_ROW) * STEP, cy: LOW + 15 + Math.floor(i / IN_ROW) * STEP, r: 3.4, class: `${i < t ? 'c' : 'b'} solid plain` });
+    for (let i = 0; i < t + f; i++) below.add('circle', { cx: LEFT + (i % IN_ROW) * STEP, cy: LOW + 13 + Math.floor(i / IN_ROW) * 7.3, r: 3.4, class: `${i < t ? 'c' : 'b'} solid plain` });
     svg.set(legend, {}, `${say(n)} ill`);
     svg.set(title, {}, `Positive test: ${t + f}`);
     svg.set(rest, {}, `${f} healthy`);

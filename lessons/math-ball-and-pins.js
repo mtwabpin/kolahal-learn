@@ -1,7 +1,7 @@
 // A board of pins: at each row a ball goes left or right, by a chance that a finger sets by tilting the board. The places at the
 // bottom count how often it went right, and dashed outlines show how many balls the binomial distribution has there.
 visual('math-ball-and-pins', (stage) => {
-  const X = 172, Y = 160, MOST = 8, PINS = 172, FLOOR = 276, TALL = 74, ARM = 142, TURN = 45; // degrees for each 1 of p
+  const X = 172, Y = 166, MOST = 8, PINS = 178, FLOOR = 282, TALL = 74, ARM = 142, TURN = 45; // degrees for each 1 of p
   let n = 4, p = 0.5, piles, total, falling = [], waiting = 0, wait = 0;
   const choose = (m, k) => { let c = 1; for (let i = 1; i <= k; i++) c = c * (m - k + i) / i; return Math.round(c); };
   const chance = (k) => choose(n, k) * p ** k * (1 - p) ** (n - k);
@@ -23,7 +23,7 @@ visual('math-ball-and-pins', (stage) => {
   function fixed() {
     still.clear();
     const w = wide(), top = Math.max(...Array.from({ length: n + 1 }, (_, k) => chance(k))), unit = TALL / Math.max(top, ...piles.map((c) => (total > 50 ? c / total : 0)));
-    still.add('rect', { x: X - 132, y: 14, width: 264, height: FLOOR - 14, rx: 12, class: 'f area', style: 'fill-opacity:.1;stroke-opacity:.5' });
+    still.add('rect', { x: X - 132, y: 24, width: 264, height: FLOOR - 24, rx: 12, class: 'f area', style: 'fill-opacity:.1;stroke-opacity:.5' });
     for (let row = 0; row < n; row++) for (let k = 0; k <= row; k++) { const [cx, cy] = place(row, k); still.add('circle', { cx, cy: cy + 5, r: 3.5, class: 'solid plain', style: 'fill:var(--text)' }); }
     for (let k = 0; k <= n; k++) {
       const [x] = place(n, k), h = total ? Math.min(TALL + 10, piles[k] / Math.max(total, 12) * unit) : 0, e = chance(k) * unit;
