@@ -53,7 +53,11 @@ visual('programming-tiny-processor', (stage) => {
     e.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); tapped(i); stage.update(); } });
     return e;
   });
-  stage.tap((x, y) => { const i = Math.floor((y - 24) / TALL); if (x > LEFT - 10 && i >= 0 && i < 8) { tapped(i); stage.update(); } });
+  // A cell is lower than a finger, so a tap a little beside one that can be changed counts too.
+  stage.tap((x, y) => {
+    const far = (i) => Math.abs(Y(i) - y), i = cells.map((_, k) => k).filter(taps).sort((a, b) => far(a) - far(b))[0];
+    if (x > LEFT - 10 && far(i) < 27) { tapped(i); stage.update(); }
+  });
   const MONO = 'font-family:var(--mono);font-size:15px;stroke:none';
   function draw() {
     shapes.clear();
@@ -110,6 +114,8 @@ visual('programming-tiny-processor', (stage) => {
       if (stage.calm) for (let k = 0; k < 12 && !stopped; k++) step(); else { goes = BEAT; motion.go(); }
     }],
   ]);
+  // A name that stays, as the words on the button change.
+  stage.parts.at(-1).all[1].setAttribute('aria-label', 'Run or pause');
   stage.choice({ label: 'Program', options: PROGRAMS.map((p) => p.name), get: () => program, set: (i) => { program = i; cells = [...PROGRAMS[i].cells]; motion.rest(); restart(); } });
   const until = (i, change, done) => () => {
     motion.rest();
@@ -125,5 +131,21 @@ visual('programming-tiny-processor', (stage) => {
     subtract: () => program === 0 && stopped && cells[1].startsWith('SUB') && cells[OUT] === cells[5] - cells[6],
     loop: () => program === 1 && cells[1].startsWith('ADD') && counter === 0 && cells[OUT] >= 3 * cells[6],
   };
-  return { checks, solve: { add: until(0, null, checks.add), subtract: until(0, () => { cells[1] = 'SUB 6'; }, checks.subtract), loop: until(1, null, checks.loop) } };
+  /** For the film: the rest of a program goes quicker, as three times around the loop take 20 seconds. */
+  const quick = async (film, done) => {
+    motion.rest();
+    for (let k = 0; k < 40 && !done(); k++) { step(); stage.update(); await film.wait(0.1); }
+  };
+  return {
+    checks,
+    solve: { add: until(0, null, checks.add), subtract: until(0, () => { cells[1] = 'SUB 6'; }, checks.subtract), loop: until(1, null, checks.loop) },
+    film: {
+      subtract: async (film) => { await film.tap(LEFT + 82, Y(1)); await film.press('Run or pause', BEAT * 5); await quick(film, checks.subtract); },
+      loop: async (film) => {
+        await film.press('A loop');
+        await film.press('Run or pause', BEAT * 5);
+        await quick(film, checks.loop);
+      },
+    },
+  };
 });

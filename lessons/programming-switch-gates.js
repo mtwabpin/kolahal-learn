@@ -89,11 +89,19 @@ visual('programming-switch-gates', (stage) => {
     for (const w of ways) { on = GATES[g].two ? [w > 1, w % 2 === 1] : [w === 1, false]; note(); }
     stage.update();
   };
+  /** The finger of the film taps switch [i] of the gate that is shown. */
+  const tap = (film, i) => film.tap(places()[i][0] + 28, places()[i][1]);
   return {
     checks: {
       and: () => gate === 0 && lit(), or: () => gate === 1 && seen[1].size === 4,
       not: () => gate === 2 && on[0], mixed: () => gate === 3 && lit(),
     },
     solve: { and: set(0, 2, 3), or: set(1, 0, 1, 2, 3), not: set(2, 0, 1), mixed: set(3, 2) },
+    film: {
+      and: async (film) => { await tap(film, 0); await tap(film, 1); },
+      or: async (film) => { await film.press('OR'); for (const i of [0, 1, 0]) await tap(film, i); },
+      not: async (film) => { await film.press('NOT', 0.8); await tap(film, 0); },
+      mixed: async (film) => { await film.press('Mixed', 0.8); await tap(film, 0); },
+    },
   };
 });

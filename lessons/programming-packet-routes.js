@@ -21,8 +21,10 @@ visual('programming-packet-routes', (stage) => {
   }
   const start = (n, back) => flying.push({ n, back, from: back ? FRIEND : YOU, to: null, part: 0, stay: 0 });
   const done = () => sent && known.every(Boolean);
+  /** The lines that packets take when none is cut. */
+  const USUAL = (() => { const [a, b] = [steps(YOU), steps(FRIEND)]; return LINES.map(([p, q]) => Math.min(a[p] + b[q], a[q] + b[p]) + 1 === a[FRIEND]); })(), cutUsual = () => cut.some((c, i) => c && USUAL[i]);
   function reset() { [sent, time, flying, lost, detour] = [false, 0, [], 0, false]; [got, known, last, tries] = [false, false, -1, 0].map((v) => WORDS.map(() => v)); }
-  function send() { reset(); sent = true; detour = cut.some(Boolean); }
+  function send() { reset(); sent = true; detour = cutUsual(); }
   function pass(s) {
     time += s;
     WORDS.forEach((_, n) => {
@@ -112,7 +114,7 @@ visual('programming-packet-routes', (stage) => {
     return `${got.filter(Boolean).length} of 4 arrived | [c:lost]: ${lost} | sent again: ${again}`;
   });
   stage.buttons([
-    [() => (done() ? 'Send again' : sent ? 'Start again' : 'Send'), () => {
+    [() => (sent && !done() ? 'Reset' : 'Send'), () => {
       if (sent && !done()) { motion.rest(); reset(); return; }
       send();
       if (stage.calm) pass(0.4); else motion.go();
@@ -120,6 +122,8 @@ visual('programming-packet-routes', (stage) => {
     ...(stage.calm ? [['Go on', () => { if (sent) for (let k = 0; k < 8 && !done(); k++) pass(0.1); }]] : []),
     ['Mend all', () => { cut = cut.map(() => false); }],
   ]);
+  // A name that stays, as the words on the button change.
+  stage.parts.at(-1).all[0].setAttribute('aria-label', 'Send or reset');
   const run = (before, during) => () => {
     motion.rest();
     cut = LINES.map(() => false);
@@ -130,7 +134,22 @@ visual('programming-packet-routes', (stage) => {
   };
   const all = () => sent && got.every(Boolean);
   return {
-    checks: { arrive: () => all() && known.every(Boolean), around: () => all() && detour && cut.some(Boolean), again: () => all() && lost > 0 && tries.some((t) => t > 1) },
+    checks: { arrive: () => all() && known.every(Boolean), around: () => all() && detour && cutUsual(), again: () => all() && lost > 0 && tries.some((t) => t > 1) },
     solve: { arrive: run(), around: run(() => { cut[4] = true; }), again: run(null, () => toggle(4)) },
+    film: {
+      around: async (film) => { await film.tap(188, 34); await film.press('Send or reset', 5); },
+      again: async (film) => {
+        if (sent && !done()) { motion.rest(); reset(); }
+        if (cut[4]) await film.tap(188, 34);
+        await film.press('Send or reset', 0.4); // the first packet is on the line when the finger is there
+        await film.tap(188, 34);
+        await film.wait(1.5);
+        // Until it is sent again the time goes quicker.
+        motion.rest();
+        for (let k = 0; k < 40 && tries.every((t) => t < 2); k++) { pass(0.15); pass(0.15); stage.update(); await film.wait(0.06); }
+        motion.go();
+        await film.wait(2.7);
+      },
+    },
   };
 });

@@ -108,6 +108,10 @@ visual('programming-adder-chain', (stage) => {
   });
   stage.choice({ label: 'Circuit', options: NAMES, get: () => level, set: (i) => { level = i; } });
   const set = (l, bitsNow, x = a, y = b) => () => { [level, one, a, b] = [l, bitsNow, x, y]; stage.update(); };
+  /** The finger of the film taps the bits, by their places in bits(), until they are [want]. */
+  const tapTo = async (film, want) => { for (const [i, v] of want.entries()) { const it = bits()[i]; if (it.value !== v) await film.tap(it.x, it.y); } };
+  /** The bits of x and y, from the right, as the four in a row have them. */
+  const both = (x, y) => [0, 1, 2, 3].flatMap((k) => [bit(x, k), bit(y, k)]);
   return {
     checks: {
       two: () => level === 0 && one[0] + one[1] === 2,
@@ -116,5 +120,11 @@ visual('programming-adder-chain', (stage) => {
       thirteen: () => level === 2 && ((a === 6 && b === 7) || (a === 7 && b === 6)),
     },
     solve: { two: set(0, [1, 1, 0]), three: set(1, [1, 1, 1]), ripple: set(2, [1, 1, 1], 7, 1), thirteen: set(2, [1, 1, 1], 6, 7) },
+    film: {
+      two: async (film) => { await tapTo(film, [1, 1]); },
+      three: async (film) => { await film.press('Full'); await tapTo(film, [1, 1, 1]); },
+      ripple: async (film) => { await film.press('4 in a row'); await tapTo(film, both(7, 1)); },
+      thirteen: async (film) => { if (level !== 2) await film.press('4 in a row'); await tapTo(film, both(6, 7)); },
+    },
   };
 });
