@@ -66,7 +66,7 @@ visual('biology-ring-gene', (stage) => {
     place = PLACES.findIndex((deg) => { const [a, b] = point(deg); return Math.hypot(a - gene[0], b - gene[1]) < 24; });
   };
   // Let go away from the ring, the gene goes back.
-  stage.again.unshift(() => { if (!stage.held && place < 0 && gene[1] !== HOME[1]) { gene = [...HOME]; draw(); } });
+  stage.again.unshift(() => { if (!stage.held && place < 0 && (gene[0] !== HOME[0] || gene[1] !== HOME[1])) { gene = [...HOME]; draw(); } });
   const set = (i) => { if (i) take(...point(PLACES[i - 1])); else take(...HOME); };
   stage.handle({
     at: () => (stage.held || place < 0 ? gene : point(PLACES[place])), to: take,

@@ -73,7 +73,7 @@ visual('biology-gel-cuts', (stage) => {
   stage.slider({ label: 'Time with the current on', color: 'e', min: 0, max: END, step: 5, get: () => time, set: (v) => { time = v; }, say: (v) => `${v} min` });
   const go = (a, b) => () => { [cuts[0], cuts[1], time] = [a, b, END]; stage.update(); };
   return {
-    checks: { run: () => time >= 55, twins: () => ran() && kinds() === 2, sample: () => ran() && same() },
+    checks: { run: () => time === END, twins: () => ran() && kinds() === 2, sample: () => ran() && same() },
     solve: { run: () => { time = END; stage.update(); }, twins: go(1, 5.5), sample: go(1.5, 5) },
   };
 });
