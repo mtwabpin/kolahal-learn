@@ -42,16 +42,18 @@ visual('physics-spring-circle', (stage) => {
   stage.drawn(draw);
   stage.numbers(() => `[a:Speed] ≈ ${say(Math.abs(speed()), 0)} cm/s | [c:Pull] ≈ ${say(Math.abs(force()), 1)} N | One turn ≈ ${swing().toFixed(1)} s`);
   const turn = (deg) => { turned = (Math.round(deg) + 360) % 360; runs = false; };
+  /** By a finger or the button: close to the middle, the top or the bottom it is put exactly there. */
+  const settle = (deg) => { const quarter = Math.round(deg / 90) * 90; turn(Math.abs(deg - quarter) < 4 ? quarter : deg); };
   stage.handle({
     at: () => [CX + R * Math.cos(a()), MID - R * Math.sin(a())],
-    to: (x, y) => { if (Math.hypot(x - CX, y - MID) > 12) turn(Math.atan2(MID - y, x - CX) * 180 / Math.PI); },
+    to: (x, y) => { if (Math.hypot(x - CX, y - MID) > 12) settle(Math.atan2(MID - y, x - CX) * 180 / Math.PI); },
     axes: [{ label: 'The wheel, turned by', min: 0, max: 359, step: 1, get: () => Math.round(turned) % 360, set: turn, say: (v) => `${v}°` }],
   });
   stage.stepper({ label: 'Mass on the spring', color: 'b', min: 1, max: 4, get: () => mass, set: (n) => { mass = n; }, say: (n) => `${n} kg` });
-  stage.buttons([[() => (runs ? 'Stop the wheel' : 'Let the wheel turn'), () => { runs = !runs; }]]);
+  stage.buttons([[() => (runs ? 'Stop the wheel' : 'Let the wheel turn'), () => { if (runs) settle(turned); else runs = true; }]]);
   const set = (deg, m) => () => { [turned, mass, runs] = [deg, m, false]; stage.update(); };
   return {
-    checks: { fast: () => !runs && Math.abs(Math.sin(a())) < 0.09, hard: () => !runs && Math.abs(Math.cos(a())) < 0.12, slow: () => mass === 4 },
+    checks: { fast: () => !runs && Math.round(turned) % 180 === 0, hard: () => !runs && Math.round(turned) % 180 === 90, slow: () => mass === 4 },
     solve: { fast: set(0, 1), hard: set(90, 1), slow: set(60, 4) },
   };
 });

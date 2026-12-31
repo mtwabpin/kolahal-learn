@@ -1,11 +1,11 @@
-// Resonance: pushes on a swing. First by hand, each at a moment you choose, with a bar for how far each swing went. Then by a machine with a
+// Resonance: pushes on a swing. First by hand, each at a moment you choose, with a bar for how far it got each time it turned. Then by a machine with a
 // steady beat, with a bar for each beat that was tried: at one of them the swing gets far higher than at all others.
 visual('physics-swing-push', (stage) => {
   const W = 360, H = 302, PX = 180, PY = 12, LONG = 142, SWING = 3, BEST = 60 / SWING, KEPT = 0.88, MOST = 60, FAST = 1.4;
   const w = TAU / SWING, fade = -Math.log(KEPT) / SWING, HAND = 8, MACHINE = 5, SLOWEST = 8, FASTEST = 32, BASE = 280, UNIT = 1.4;
   let machine = 0, rate = 17, wait = 0, flash = 0, pushed = 0;
   // at is the angle in degrees. go is the speed, counted as the angle it would get to from the lowest place.
-  let at = -18, go = 0, past = [[12, 0], [14, 0], [16, 0], [18, 0]], tried = new Set([17]);
+  let at = -18, go = 0, past = [[21.8, 0], [20.5, 0], [19.2, 0], [18, 0]], tried = new Set([17]);
   /** What becomes of an angle and a speed in s seconds without a push. */
   const free = (x, v, s) => { const k = Math.exp(-fade * s), c = Math.cos(w * s), n = Math.sin(w * s); return [k * (x * c + v * n), k * (v * c - x * n)]; };
   /** Angle and speed after a push of the machine, once every push finds the swing as the one before did. */
@@ -71,7 +71,7 @@ visual('physics-swing-push', (stage) => {
       for (const beat of tried) bars.add('rect', { x: X(beat) - 5, y: BASE - reach(beat) * UNIT, width: 10, height: reach(beat) * UNIT, rx: 2, class: `d ${beat === rate ? 'solid' : 'area'}` });
       for (const beat of [10, 15, 20, 25, 30]) bars.add('text', { x: X(beat), y: BASE + 17, class: 'middle' }, beat === 30 ? '30 a min' : beat);
     } else {
-      svg.set(title, {}, 'How far each swing went');
+      svg.set(title, {}, 'How far it got, to one side and the other');
       past.forEach(([deg, p], i) => {
         const left = 16 + i * 24;
         bars.add('rect', { x: left, y: BASE - deg * UNIT, width: 16, height: deg * UNIT, rx: 2, class: `${p > 0 ? 'd' : p < 0 ? 'c' : 'f'} area` });
@@ -94,11 +94,11 @@ visual('physics-swing-push', (stage) => {
   function show() { for (const m of mine) m.show(!machine); its.show(machine === 1); }
   show();
   const set = (m, x, n) => () => { mode(m); if (m) for (const k of [19, 21, n]) beat(k); else [at, go, past] = [-x, 0, [...past, [x, x > 20 ? 1 : -1]].slice(-14)]; show(); stage.update(); };
-  /** For the film: taps when the swing moves fastest, to the right (1) or to the left (-1), until done(). A tap comes 0.65 s after it is asked for. */
-  const taps = (way, done) => async (film) => {
+  /** For the film: taps when the swing moves about as fast as it gets (near is the part of it), to the right (1) or to the left (-1), until done(). A tap comes 0.65 s after it is asked for. */
+  const taps = (way, done, near) => async (film) => {
     for (let n = 0; n < 12 && !done(); n++) {
       let t = 0;
-      for (; t < 3; t += 0.02) { const [x, v] = free(at, go, (t + 0.65) * FAST); if (v * way > 0.95 * Math.hypot(x, v)) break; }
+      for (; t < 3; t += 0.02) { const [x, v] = free(at, go, (t + 0.65) * FAST); if (v * way > near * Math.hypot(x, v)) break; }
       if (t) await film.wait(t);
       await film.press('Push to the right', 0);
     }
@@ -106,15 +106,15 @@ visual('physics-swing-push', (stage) => {
   const checks = {
     high: () => !machine && Math.hypot(at, go) >= 30,
     // Not by waiting: at least one of the last swings was braked by a push.
-    stop: () => !machine && Math.hypot(at, go) <= 8 && (pushed < 0 || past.some((p) => p[1] < 0)),
+    stop: () => !machine && Math.hypot(at, go) < 8 && (pushed < 0 || past.some((p) => p[1] < 0)),
     beat: () => machine === 1 && rate === BEST && tried.has(BEST - 1) && tried.has(BEST + 1),
   };
   return {
     checks,
     solve: { high: set(0, 37, 0), stop: set(0, 5, 0), beat: set(1, 0, BEST) },
     film: {
-      high: taps(1, checks.high), stop: taps(-1, checks.stop),
-      beat: async (film) => { beat(BEST - 1); await film.set(0, 1); await film.set(2, BEST + 1); await film.set(2, BEST); await film.wait(1); },
+      high: taps(1, checks.high, 0.8), stop: taps(-1, checks.stop, 0.95),
+      beat: async (film) => { beat(BEST - 1); await film.set(0, 1); await film.set(2, BEST + 1); await film.set(2, BEST); },
     },
   };
 });
