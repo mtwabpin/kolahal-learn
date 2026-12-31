@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+// Makes the website in out/: node tools/site.mjs. No packages.
+//
+//   --url https://…/kolahal-learn/   where it will be, for the canonical addresses, the sitemap and the page for a wrong
+//                                    address. Without it these are left out, and everything else works the same
+//   --out <folder>                   instead of out/
+//   --strict                         exit status 1 when a lesson had to be left out
+//
+// The files of the program have a hash of what is in them in their names, and the data of a lesson is asked for with its hash
+// (?v=…), so a page never gets a file of another version. tools/README.md says what is where.
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { THEMES, css as colors } from '../site/colors.mjs';
+import * as pages from '../site/pages.mjs';
+import { bare, readable } from '../site/words.mjs';
+import { ROOT, courses, lessons, solid, unread } from './data.mjs';
+
+const hash = (...texts) => createHash('sha256').update(texts.join('\0')).digest('hex').slice(0, 10);
+const text = (path) => readFileSync(join(ROOT, path), 'utf8');
+
+/** Makes the site in [out] and gives what it has: { version, pages, lessons, left }. */
+export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
+  rmSync(out, { recursive: true, force: true });
+  const put = (path, content) => { mkdirSync(dirname(join(out, path)), { recursive: true }); writeFileSync(join(out, path), content); return path; };
+  /** A file with its hash in its name. */
+  const keep = (name, content) => put(`app/${name.replace(/(\.\w+)$/, `.${hash(content)}$1`)}`, content);
+
+  // A lesson whose drawing isn't written yet, or with a formula that can't be read, is left out, and named.
+  const left = [];
+  const all = courses().map((course) => ({ ...course, chapters: course.chapters.map((chapter) => ({ ...chapter, lessons: chapter.lessons.filter((l) => {
+    const wrong = existsSync(join(ROOT, 'lessons', `${l.move?.visual}.js`)) ? readable(l) : `no lessons/${l.move?.visual}.js yet`;
+    if (wrong) left.push(`${course.id}/${chapter.id}/${l.id}: ${wrong}`);
+    return !wrong;
+  }) })).filter((c) => c.lessons.length) })).filter((c) => c.chapters.length);
+  left.push(...unread);
+
+  // The pictures there are, by lesson (tools/pictures.mjs), and one for each chapter.
+  const pictures = Object.fromEntries(readdirSync(join(ROOT, 'site/pictures')).filter((f) => f.endsWith('.svg')).map((f) => [f.slice(0, -4), text(`site/pictures/${f}`)]));
+  for (const course of all) {
+    for (const chapter of course.chapters) chapter.picture = chapter.lessons.find((l) => pictures[l.id])?.id;
+    const wanted = SHOWN.map((id) => course.chapters.find((c) => c.picture === id)?.picture).find(Boolean) ?? course.chapters.find((c) => c.picture)?.picture;
+    course.picture = pictures[wanted];
+  }
+
+  // The program.
+  const kit = keep('kit.js', text('lessons/kit.js')), solidFile = keep('solid.js', text('lessons/solid.js'));
+  const css = keep('site.css', `${colors()}${text('lessons/kit.css')}\n${text('site/site.css')}`);
+  const drawings = {}, drawing = (name) => (drawings[name] ??= keep(`${name}.js`, `(() => {\n${text(`lessons/${name}.js`)}\n})();\n`));
+
+  // The data: a file for each lesson, one list of all, and the words they explain.
+  const list = [], terms = [], data = {};
+  for (const course of all) for (const chapter of course.chapters) {
+    chapter.lessons.forEach((l, i) => {
+      const key = `${course.id}/${chapter.id}/${l.id}`, is3d = solid(l);
+      const files = [kit, ...(is3d ? [solidFile] : []), drawing(l.move.visual)];
+      const content = JSON.stringify({ ...l, next: chapter.lessons[i + 1] ? bare(chapter.lessons[i + 1].title) : undefined, solid: is3d, files });
+      const path = put(`data/${key}.json`, content);
+      data[key] = { url: `${path}?v=${hash(content)}`, files };
+      list.push({ key, id: l.id, title: bare(l.title), about: bare(l.about), minutes: l.minutes, solid: is3d, subject: course.title, chapter: bare(chapter.title),
+        questions: l.questions.length + l.practice.length, data: data[key].url, picture: chapter.picture && `pictures/${chapter.picture}.svg?v=${hash(pictures[chapter.picture])}` });
+      for (const [t, d] of l.name.terms ?? []) terms.push([bare(t), bare(d), key]);
+    });
+    if (chapter.picture) put(`pictures/${chapter.picture}.svg`, pictures[chapter.picture]);
+  }
+  const listed = JSON.stringify(list), worded = JSON.stringify(terms);
+  put('data/lessons.json', listed);
+  put('data/words.json', worded);
+  put('data/files.json', JSON.stringify({ css, kit, solid: solidFile }));
+  const js = keep('site.js', `${text('shared/progress.js')}\n${text('site/site.js')}`
+    .replace("get('LIST')", `get('data/lessons.json?v=${hash(listed)}')`).replace("get('WORDS')", `get('data/words.json?v=${hash(worded)}')`));
+
+  // Pages.
+  const film = existsSync(join(ROOT, 'site/film'));
+  const version = hash(css, js, kit, solidFile, listed, text('site/pages.mjs'), text('site/words.mjs'), JSON.stringify(all), url);
+  const policy = `default-src 'self'; script-src 'self' 'sha256-${createHash('sha256').update(pages.FIRST).digest('base64')}'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'self'`;
+  const site = { version, css, js, policy, url, themes: THEMES }, made = [];
+  const page = (path, given) => {
+    const up = given.up ?? '../'.repeat(path.split('/').length - 1);
+    put(`${path}index.html`, pages.whole({ ...given, path, up }, site));
+    made.push(path);
+  };
+  const key = TRY.find((k) => data[k]) ?? list.find((l) => !l.solid)?.key, first = key && { key, url: data[key].url, lesson: lessons(all).find((x) => x.key === key).lesson };
+  page('', { kind: 'home', title: pages.NAME, about: 'Short lessons with drawings that you move, in math, physics, chemistry, biology and programming. Free, without an account.', main: pages.home({ courses: all, pictures, first }) });
+  for (const course of all) {
+    page(`${course.id}/`, { kind: 'subject', title: course.title, about: `${course.about}. Lessons of a few minutes, each with a drawing to move.`, main: pages.subject({ course, pictures }) });
+    for (const chapter of course.chapters) {
+      put(`${course.id}/${chapter.id}/index.html`, pages.lead(bare(chapter.title), bare(chapter.about), chapter.id));
+      chapter.lessons.forEach((lesson, i) => {
+        const key = `${course.id}/${chapter.id}/${lesson.id}`, next = chapter.lessons[i + 1];
+        page(`${key}/`, { kind: 'lesson', title: bare(lesson.title), about: `${bare(lesson.about)}. ${bare(lesson.guess.ask)}`, load: [data[key].url, ...data[key].files], data: { key, url: data[key].url, ...(next ? { next: `../${next.id}/` } : {}) }, main: pages.lesson({ course, chapter, lesson, key, film }) });
+      });
+    }
+  }
+  page('review/', { kind: 'review', title: 'Review', about: 'The questions of your lessons come back here, after a day and then after more and more days.', main: pages.review() });
+  page('search/', { kind: 'search', title: 'Search', about: 'Find a lesson by its title, or by a word it explains.', main: pages.search() });
+  page('you/', { kind: 'you', title: 'You', about: 'Learners on this device, the theme, and your progress as a file.', main: pages.you() });
+  page('about/', { kind: 'about', title: 'About', about: 'How the lessons and the review work, what is kept in your browser, sources and license.', main: pages.about({ courses: all }) });
+  const top = url ? new URL(url).pathname : './';
+  put('404.html', pages.whole({ kind: 'lost', title: "This page isn't here", about: 'There is no page at this address.', up: url ? top : '', path: '', main: pages.lost({ top }) }, site));
+  if (url) put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${made.map((p) => `<url><loc>${url}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+
+  // What makes it an app.
+  put('icon.svg', text('site/icon.svg'));
+  cpSync(join(ROOT, 'site/icons'), join(out, 'icons'), { recursive: true });
+  put('manifest.webmanifest', JSON.stringify({ name: pages.NAME, short_name: 'Learn', description: 'Short lessons with drawings that you move', id: './', start_url: './', scope: './', display: 'standalone', background_color: THEMES.dark.page, theme_color: THEMES.dark.page,
+    icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }, ...[192, 512].flatMap((s) => ['any', 'maskable'].map((purpose) => ({ src: `icons/${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose })))] }));
+  const shell = ['', 'review/', 'search/', 'you/', 'about/', css, js, kit, `data/lessons.json?v=${hash(listed)}`, `data/words.json?v=${hash(worded)}`, 'icon.svg', 'icons/180.png', 'icons/192.png', 'manifest.webmanifest', ...(first ? [first.url, ...data[first.key].files.slice(1)] : [])];
+  put('sw.js', text('site/sw.js').replace("'VERSION'", `'${version}'`).replace("['FILES']", JSON.stringify(shell)));
+  put('.nojekyll', '');
+  // A page of its own, for making videos: its files as they are.
+  if (film) {
+    cpSync(join(ROOT, 'site/film'), join(out, 'film'), { recursive: true });
+    put('film/kit.css', text('lessons/kit.css'));
+  }
+  return { version, pages: made, lessons: list, left, files: { css, js, kit, solid: solidFile } };
+}
+
+/** The lesson on the first page: the first of these that is there. Its drawing says what it is without a word, and a finger pulls at it. */
+const TRY = ['programming/basics/loop-turtle', 'chemistry/atoms/build-an-atom'];
+/** The chapters' pictures for the subjects, best first; without one of these, that of the first chapter. */
+const SHOWN = ['trig-sine-wave'];
+
+if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
+  const given = (flag) => { const i = process.argv.indexOf(flag); return i > 0 ? process.argv[i + 1] : undefined; };
+  const url = given('--url')?.replace(/\/*$/, '/'), made = build({ out: given('--out') && resolve(given('--out')), url });
+  for (const line of made.left) console.log(`left out: ${line}`);
+  console.log(`${made.lessons.length} lessons, ${made.pages.length} pages, version ${made.version}`);
+  if (process.argv.includes('--strict') && made.left.length) process.exit(1);
+}

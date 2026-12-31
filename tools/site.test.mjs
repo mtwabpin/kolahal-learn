@@ -1,0 +1,90 @@
+// The website as it is made: its links, its words for search engines, its colors.
+import { strict as is } from 'node:assert';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, test } from 'node:test';
+import { THEMES } from '../site/colors.mjs';
+import { words } from '../site/words.mjs';
+import { lessons } from './data.mjs';
+import { build } from './site.mjs';
+
+const top = mkdtempSync(join(tmpdir(), 'learn-test-')), out = join(top, 'learn'), URL_ = 'https://example.org/learn/', made = build({ out, url: URL_ });
+after(() => rmSync(top, { recursive: true, force: true }));
+const all = readdirSync(out, { recursive: true }).filter((f) => statSync(join(out, f)).isFile());
+// film/ is a page of its own, with rules of its own.
+const pages = all.filter((f) => f.endsWith('.html') && !f.startsWith('film/')).map((f) => ({ f, html: readFileSync(join(out, f), 'utf8') }));
+const values = (html, name) => [...html.matchAll(new RegExp(`\\s${name}="([^"]*)"`, 'g'))].map((m) => m[1].replace(/&amp;/g, '&'));
+
+test('every link leads to a file', () => {
+  const ids = new Map(pages.map(({ f, html }) => [f, new Set(values(html, 'id'))]));
+  for (const { f, html } of pages) {
+    const canonical = /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1];
+    for (const link of [...values(html, 'href'), ...values(html, 'src'), ...values(html, 'data-next'), ...[...html.matchAll(/url=([^"]+)"/g)].map((m) => m[1])]) {
+      if (link === canonical || link.startsWith('#') && ids.get(f).has(link.slice(1))) continue;
+      const to = new URL(link, URL_ + f.replace(/index\.html$/, ''));
+      is.ok(to.href.startsWith(URL_), `${f}: ${link} leaves the site`);
+      let path = decodeURIComponent(to.pathname.slice(new URL(URL_).pathname.length));
+      if (path === '' || path.endsWith('/')) path += 'index.html';
+      if (path === 'film/index.html') continue;
+      is.ok(existsSync(join(out, path)), `${f}: ${link} leads to no file`);
+      if (to.hash) is.ok(ids.get(path)?.has(to.hash.slice(1)), `${f}: ${link}: no such place`);
+    }
+  }
+});
+test('every page has a title, a description, one h1 and its own ids', () => {
+  const titles = new Set();
+  for (const { f, html } of pages) {
+    is.match(html, /<html lang="en"/, f);
+    const title = /<title>([^<]+)<\/title>/.exec(html)?.[1];
+    is.ok(title, `${f}: no title`);
+    is.ok(/<meta name="description" content="[^"]{10,}">/.test(html), `${f}: no description`);
+    is.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, `${f}: h1`);
+    is.equal((html.match(/<main[\s>]/g) ?? []).length, 1, `${f}: main`);
+    const ids = values(html, 'id');
+    is.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], `${f}: an id twice`);
+    if (!html.includes('noindex')) { is.ok(!titles.has(title), `${f}: the title "${title}" is on another page too`); titles.add(title); }
+  }
+});
+test('no page asks another host for anything', () => {
+  for (const { f, html } of pages) {
+    const asked = [...html.matchAll(/<(?:script|link|img|source|iframe|use|image)\b[^>]*?\s(?:src|href)="([^"]*)"/g)].filter((m) => !m[0].includes('rel="canonical"'));
+    for (const m of asked) is.ok(!/^(\w+:)?\/\//.test(m[1]), `${f}: ${m[1]}`);
+    if (!html.includes('http-equiv="refresh"')) is.match(html, /default-src 'self'/, f);
+  }
+  for (const f of all.filter((f) => /^app\/.*\.(js|css)$|^sw\.js$/.test(f))) {
+    const hosts = [...readFileSync(join(out, f), 'utf8').matchAll(/\bhttps?:\/\/[^\s'"`)]+/g)].map((m) => m[0]).filter((u) => !u.startsWith('http://www.w3.org/'));
+    is.deepEqual(hosts, [], f);
+  }
+});
+test('each lesson has its page, its data and its words', () => {
+  const written = Object.fromEntries(lessons().map(({ key, lesson }) => [key, lesson]));
+  const list = JSON.parse(readFileSync(join(out, 'data/lessons.json'), 'utf8'));
+  is.equal(list.length, made.lessons.length);
+  for (const { key, solid, data: file } of list) {
+    is.ok(existsSync(join(out, file.replace(/\?.*/, ''))), file);
+    const html = readFileSync(join(out, key, 'index.html'), 'utf8'), data = JSON.parse(readFileSync(join(out, 'data', `${key}.json`), 'utf8'));
+    is.ok(html.includes(words(written[key])), key);
+    is.equal(data.solid, solid);
+    is.equal(data.files.length, solid ? 3 : 2);
+    for (const file of data.files) is.ok(existsSync(join(out, file)), `${key}: ${file}`);
+  }
+});
+test('the worker keeps files that are there, and the sitemap names every page', () => {
+  const sw = readFileSync(join(out, 'sw.js'), 'utf8'), files = JSON.parse(/FILES = (\[.*?\])/.exec(sw)[1]);
+  is.ok(sw.includes(made.version) && files.length > 8);
+  for (const f of files) is.ok(existsSync(join(out, f.replace(/\?.*/, ''), /(^|\/)$/.test(f) ? 'index.html' : '')), f);
+  is.equal((readFileSync(join(out, 'sitemap.xml'), 'utf8').match(/<loc>/g) ?? []).length, made.pages.length);
+});
+test('texts can be read in both themes', () => {
+  const channels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const light = (rgb) => { const [r, g, b] = rgb.map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  for (const [name, t] of Object.entries(THEMES)) {
+    const card = channels(t.card), alpha = parseInt(t.tile.slice(7), 16) / 255, tile = channels(t.tile).map((v, i) => v * alpha + card[i] * (1 - alpha));
+    for (const c of ['text', 'muted', 'accent', 'good', 'warn', 'bad', 'info', 'link']) {
+      for (const [where, on] of [['card', card], ['tile', tile], ['page', channels(t.page)]]) is.ok(contrast(channels(t[c]), on) >= 4.5, `${name}: ${c} on a ${where} is ${contrast(channels(t[c]), on).toFixed(2)}`);
+    }
+    is.ok(contrast(channels(t['on-accent']), channels(t.accent)) >= 4.5, `${name}: on-accent`);
+  }
+});
