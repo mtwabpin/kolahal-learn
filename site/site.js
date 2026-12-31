@@ -108,14 +108,10 @@ const subjectOf = (l) => l.key.split('/')[0], chapterOf = (l) => l.key.slice(0, 
 // ---- Between the kit and the site ----
 
 let hooked = false, answered = null;
-/** The kit says what was answered when a person leaves with its last button. It is kept at each answer here, so that nothing is lost before. */
+/** Each answer is kept as it is given, so that nothing is lost when a person leaves before the last button. */
 function hook() {
   hooked = true;
-  const ask = window.question;
-  window.question = (q, box, ended) => {
-    if (q.id) box.dataset.question = q.id;
-    ask(q, box, (right) => { answered?.(q, right); ended(right); });
-  };
+  host.answered = (q, right, results) => answered?.(q, right, results);
   host.top = () => {
     if (document.activeElement === document.body) $('#lesson')?.focus({ preventScroll: true });
     const top = $('.sheet')?.getBoundingClientRect().top ?? 0;
@@ -216,11 +212,8 @@ const PAGES = {
       return;
     }
     if (page !== main) return;
-    let got = [], saved = false;
-    answered = (q, right) => {
-      const i = data.questions.indexOf(q);
-      if (i === 0) got = [];
-      got[i] = right;
+    let saved = false;
+    answered = (_, right, got) => {
       if (saved || got.length < data.questions.length) return;
       saved = true;
       change((r) => {
@@ -335,12 +328,7 @@ async function practiceFrom(mine) {
   state.textContent = `Practice: ${mine[0].chapter}.`;
   $('#rest', main).replaceChildren();
   scrollTo(0, 0);
-  // Asked before its day, a right answer moves nothing: it isn't remembered for long yet. A wrong one comes back tomorrow.
-  ask(list, 'The wrong ones come back tomorrow.', (q, right) => change((r) => {
-    const s = r.states[q.id];
-    if (!s || !right || s.due <= today()) r.states[q.id] = after(s ?? null, right, today());
-    been(r);
-  }));
+  ask(list, 'The wrong ones come back tomorrow.', (q, right) => change((r) => { r.states[q.id] = after(r.states[q.id] ?? null, right, today()); been(r); }));
 }
 
 /** A picture of a chapter, in the page, so that it has the colors of the theme. */

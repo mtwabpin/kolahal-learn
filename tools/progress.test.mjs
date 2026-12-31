@@ -12,6 +12,12 @@ test('right answers come later and later, a wrong one tomorrow', () => {
   for (const d of [...DAYS, 90]) { s = after(s, true, day); is.equal(s.due, day + d); day = s.due; }
   is.deepEqual(after(s, false, day), { step: 0, due: day + 1 });
 });
+test('a right answer before its day changes nothing, a wrong one does', () => {
+  is.deepEqual(after({ step: 2, due: 110 }, true, 105), { step: 2, due: 110 });
+  is.deepEqual(after({ step: 2, due: 110 }, false, 105), { step: 0, due: 106 });
+  const lesson = { id: 'x', questions: [{}], practice: [] };
+  is.deepEqual(learned(lesson, [true], { 'x:0': { step: 0, due: 11 } }, 10), [{ id: 'x:0', step: 0, due: 11 }]);
+});
 test('a review takes what waits longest, and mixes lessons', () => {
   const states = [['a:0', 5], ['a:1', 5], ['b:0', 6], ['c:0', 11]].map(([id, due]) => ({ id, step: 0, due }));
   is.deepEqual(review(states, 10).map((s) => s.id), ['a:0', 'b:0', 'a:1']);

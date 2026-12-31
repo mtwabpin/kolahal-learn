@@ -61,7 +61,7 @@ const button = (words, className, act) => press(Object.assign(make('button', cla
 const MATH = 'http://www.w3.org/1998/Math/MathML';
 const LETTERS = {
   alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ',
-  tau: 'τ', phi: 'φ', omega: 'ω', Delta: 'Δ', Sigma: 'Σ', Omega: 'Ω', Gamma: 'Γ', Phi: 'Φ', Theta: 'Θ', Lambda: 'Λ', eta: 'η', psi: 'ψ', Psi: 'Ψ', chi: 'χ',
+  tau: 'τ', phi: 'φ', varphi: 'φ', omega: 'ω', Delta: 'Δ', Sigma: 'Σ', Omega: 'Ω', Gamma: 'Γ', Phi: 'Φ', Theta: 'Θ', Lambda: 'Λ', eta: 'η', psi: 'ψ', Psi: 'Ψ', chi: 'χ',
 };
 const SIGNS = {
   cdot: '·', times: '×', div: '÷', pm: '±', mp: '∓', le: '≤', ge: '≥', ne: '≠', approx: '≈', equiv: '≡', to: '→', rightarrow: '→', Rightarrow: '⇒',
@@ -164,6 +164,7 @@ function tex(source, block = false) {
       i++;
       return el('mroot', [group(), root]);
     }
+    if (name === 'bmod') return el('mo', ['mod'], { lspace: '.35em', rspace: '.35em' });
     if (name === 'text') return el('mtext', [plain().replace(/^ | $/g, '\u00a0')]);
     if (name === 'vec') return el('mover', [group(), el('mo', ['→'], { stretchy: 'false' })], { accent: 'true' });
     if (name === 'bar') return el('mover', [group(), el('mo', ['¯'], { stretchy: 'true' })], { accent: 'true' });
@@ -693,8 +694,10 @@ function questions(list, box, foot, ended) {
     if (at === list.length) return ended(results);
     foot();
     box.replaceChildren(make('p', 'kicker', `Question ${at + 1} of ${list.length}`), page);
+    if (list[at].id) page.dataset.question = list[at].id; // for the tests
     question(list[at], page, (right) => {
       results.push(right);
+      host.answered(list[at], right, results);
       foot([at + 1 < list.length ? 'Next question' : 'Continue', next]);
     });
     changedHeight(true);
@@ -855,9 +858,10 @@ function practice(data) {
  * What the page around a lesson does. Kolahal's (lesson.html) and the website's (site/) each set these:
  * - done(id, results, then): the lesson ended. results has true or false for each question, or is null; then is 'next' or 'contents'.
  * - practiced(ids, results): a practice ended.
+ * - answered(question, right, results): one question was answered, with all results up to here. For those who leave before the end.
  * - top(): show the page from its top. later: what is said after the results.
  */
-const host = { done() {}, practiced() {}, later: '' };
+const host = { done() {}, practiced() {}, answered() {}, later: '' };
 
 /** The theme changed: every drawing that has colors of its own draws again. */
 const recolor = () => { for (const draw of themed) draw(); };

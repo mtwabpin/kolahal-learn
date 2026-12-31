@@ -3,6 +3,7 @@
 //
 // A question that was asked in a lesson comes back a day later, then after 3, 7, 16, 35 and 90 days, as long as the first answer is
 // right. After a wrong one it starts again with tomorrow. That is spaced repetition: a thing is asked again when it begins to fade.
+// A right answer before its day says little, so it changes nothing: a lesson done twice in a day isn't known twice as well.
 'use strict';
 
 const DAYS = [1, 3, 7, 16, 35, 90];
@@ -14,6 +15,7 @@ const dayOf = (date) => Math.floor((date.getTime() - date.getTimezoneOffset() * 
 
 /** A question's state after an answer: { step, due }. before is its last one, or null for the first time. */
 function after(before, right, today) {
+  if (before && right && today < before.due) return { step: before.step, due: before.due };
   const step = right ? Math.min((before ? before.step : -1) + 1, DAYS.length - 1) : 0;
   return { step, due: today + DAYS[step] };
 }
