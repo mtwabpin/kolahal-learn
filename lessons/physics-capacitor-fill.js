@@ -72,7 +72,8 @@ visual('physics-capacitor-fill', (stage) => {
     if (l < 2) flow.show(false); else if (lamp) flow.to(258 - l / 2, 22, 258 + l / 2, 22); else if (drive() > 0) flow.to(96 - l / 2, 22, 96 + l / 2, 22); else flow.to(96 + l / 2, 22, 96 - l / 2, 22);
     svg.set(bars[0], { width: FULL * V, 'fill-opacity': lamp ? 0.1 : null, 'stroke-opacity': lamp ? 0.35 : null });
     svg.set(bars[1], { width: limit(v, 0, 13) * V });
-    svg.set(bars[2], { width: limit(Math.abs(drive()), 0, 13) * V, x: lamp ? L : L + Math.min(v, FULL) * V });
+    // With more than the battery's voltage, after the plates were pulled apart, what drives the current back is what is over.
+    svg.set(bars[2], { width: (lamp ? limit(v, 0, 13) : Math.abs(FULL - Math.min(v, 13))) * V, x: lamp ? L : L + Math.min(v, FULL) * V });
     svg.set(ticks, { d: marks.map((n) => `M${L + limit(n, 0, 13) * V} 227v16`).join('') });
   }
   const run = stage.motion((s) => { pass(s); if (rests()) run.rest(); stage.update(); }, { go: false, held: false });
@@ -84,7 +85,7 @@ visual('physics-capacitor-fill', (stage) => {
   stage.handle({ at: tip, way: 'sideways', to: (x) => turn(x > CX), axes: [{ label: 'The switch', min: 0, max: 1, step: 1, get: () => Number(lamp), set: (v) => turn(v > 0.5), say: (v) => (v ? 'to the lamp' : 'to the battery') }] });
   stage.handle({ at: () => [CX + PLATE + 20, TOP + gap], way: 'upright', to: (x, y) => spread(y - TOP), axes: [{ label: 'The distance of the plates', min: NEAREST, max: FARTHEST, step: 4, get: () => gap, set: spread, say: () => `${Math.round(size() * 1000)} microfarads` }] });
   const set = (on, g) => () => { [lamp, gap, time, marks] = [on, g, 0, []]; pass(40); run.rest(); stage.update(); };
-  const seen = (...moves) => async (film) => { for (const [i, v] of moves) await film.set(i, v); await film.wait(5.5); };
+  const seen = (...moves) => async (film) => { for (const [i, v] of moves) await film.set(i, v); await film.wait(4.5); };
   return {
     checks: { full: () => !lamp && volts() > 11.4, empty: () => lamp && volts() < 0.6, more: () => !lamp && charge > 23 },
     solve: { full: set(false, 24), empty: set(true, 24), more: set(false, 12) },
