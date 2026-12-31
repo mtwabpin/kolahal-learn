@@ -250,7 +250,7 @@ function rich(text) {
     else if (m[1]) out.append(tex(m[1]));
     else if (m[2]) out.append(make('b', '', rich(m[2])));
     else if (m[5]) out.append(make('code', '', m[5]));
-    else out.append(make('b', `tint ${m[3]}`, m[4]));
+    else out.append(make('b', `tint ${m[3]}`, rich(m[4])));
   }
   out.append(text.slice(from));
   return out;
