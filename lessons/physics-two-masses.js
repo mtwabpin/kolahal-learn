@@ -5,7 +5,7 @@ visual('physics-two-masses', (stage) => {
   let d = 1, earths = 1, balls = 1; // balls: how many of 9 kg
   const now = () => pull(earths, balls * 9, d);
 
-  const W = 360, H = 272, CX = 56, CY = 96, UNIT = 80, TILE = 34, FAR = 3.5, NEWTON = 340 / 288, X = (v) => CX + v * UNIT;
+  const W = 360, H = 272, CX = 56, CY = 96, UNIT = 80, TILE = 34, FAR = 3.4, NEWTON = 340 / 288, X = (v) => CX + v * UNIT;
   const svg = stage.svg(W, H, 'A planet, a ball at a distance from it, and a square between lines that spread out from the planet');
   const rays = svg.group(), planet = svg.add('circle', { cx: CX, cy: CY, r: 51 });
   svg.add('text', { x: CX - 10, y: CY + 5, class: 'middle strong' }, 'Planet');

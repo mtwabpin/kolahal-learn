@@ -46,7 +46,7 @@ visual('physics-falling-cabin', (stage) => {
     wind.clear();
     // Lines that run past the cabin, against the way it gets faster.
     if (Math.abs(a) > 0.05) for (let k = 0; k < 8; k++) {
-      const long = 10 + Math.abs(a) * 3, at = (((k * 83 + t * 24 * a) % 270) + 270) % 270 + 20;
+      const long = 10 + Math.abs(a) * 3, at = (((k * 83 + t * 24 * a) % 246) + 246) % 246 + 20;
       wind.add('path', { d: `M${k % 2 ? 60 - k % 3 * 16 : 256 + k % 3 * 8} ${at}v${long}`, class: 'f', style: 'stroke-opacity:.6' });
     }
   }
