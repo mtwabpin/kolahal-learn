@@ -5,7 +5,7 @@ visual('math-count-once', (stage) => {
     { circles: [[130, 122, 92], [230, 122, 92]], names: [[36, 28], [324, 28]], steps: ['A', 'B', 'AB'],
       parts: { A: [86, 122, 7], AB: [180, 122, 4], B: [274, 122, 6] } },
     { circles: [[136, 85, 82], [224, 85, 82], [180, 159, 82]], names: [[46, 20], [314, 20], [276, 226]], steps: ['A', 'B', 'C', 'AB', 'AC', 'BC', 'ABC'],
-      parts: { A: [100, 65, 5], B: [260, 65, 4], C: [180, 205, 6], AB: [180, 51, 2], AC: [122, 136, 3], BC: [238, 136, 1], ABC: [180, 109, 2] } },
+      parts: { A: [100, 65, 5], B: [260, 65, 4], C: [180, 205, 6], AB: [180, 51, 2], AC: [129, 136, 3], BC: [231, 136, 1], ABC: [180, 109, 2] } },
   ];
   let which = 0, on = [new Set(), new Set(['A', 'B', 'C'])]; // for three sets, the circles are added already
   const scene = () => SCENES[which], picked = () => on[which];

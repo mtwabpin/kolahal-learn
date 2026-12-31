@@ -1,7 +1,7 @@
 // Two sets as circles: numbers are dragged to where they belong. A choice then lights up a part of the plane, such as what is in
 // both, and the numbers in it.
 visual('math-sets-two-circles', (stage) => {
-  const A = [134, 120], B = [226, 120], R = 88, W = 360, H = 306, ROOM = 44; // ROOM: how far two numbers keep apart
+  const A = [134, 120], B = [226, 120], R = 88, W = 360, H = 306, ROOM = 48; // ROOM: how far two numbers keep apart
   const inA = (x, y) => Math.hypot(x - A[0], y - A[1]) < R, inB = (x, y) => Math.hypot(x - B[0], y - B[1]) < R;
   const PARTS = [
     { name: 'A ∪ B', has: (a, b) => a || b }, { name: 'A ∩ B', has: (a, b) => a && b },
@@ -17,7 +17,7 @@ visual('math-sets-two-circles', (stage) => {
   const start = `M180 ${round(top)}`;
   const shapes = [
     [true, false, `${start}${arc(1, 0, low)}${arc(0, 1, top)}Z`], [true, true, `${start}${arc(0, 1, low)}${arc(0, 1, top)}Z`],
-    [false, true, `${start}${arc(1, 1, low)}${arc(0, 0, top)}Z`], [false, false, `M12 4H348a8 8 0 0 1 8 8V294a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8Z${start}${arc(1, 0, low)}${arc(1, 0, top)}Z`],
+    [false, true, `${start}${arc(1, 1, low)}${arc(0, 0, top)}Z`], [false, false, `M12 4H348a8 8 0 0 1 8 8V290a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8Z${start}${arc(1, 0, low)}${arc(1, 0, top)}Z`],
   ].map(([a, b, d]) => [a, b, svg.add('path', { d, class: 'e area plain', style: 'fill-rule:evenodd' })]);
   svg.add('rect', { x: 4, y: 4, width: W - 8, height: H - 12, rx: 8, class: 'f' });
   svg.add('circle', { cx: A[0], cy: A[1], r: R, class: 'a bold' });
