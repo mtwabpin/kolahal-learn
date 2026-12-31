@@ -131,6 +131,16 @@ visual('programming-robot-steps', (stage) => {
   for (const b of stage.controls.lastElementChild.children) b.style.cssText = 'font-family:var(--mono);font-size:13px;padding:0 2px';
   stage.buttons([['Run', () => { at = 0; clock = 0.4; run.go(); }], ['Step', () => { run.rest(); step(); }], ['Clear', () => { program = []; changed(); }]]);
 
+  /** For the film: adds the lines that are missing for [lines], and starts anew if the program begins another way. */
+  const written = async (film, lines) => {
+    if (!lines.startsWith(program.join(''))) await film.press('Clear', 0);
+    for (const key of lines.slice(program.length)) await film.press(`+ ${WORDS[key]}`, 0);
+  };
+  /** For the film: presses Run and waits until the last line has run. */
+  const ran = async (film) => {
+    await film.press('Run', 0);
+    for (let n = 0; n < 12 && !over(); n++) await film.wait(0.51);
+  };
   const solve = (lines) => () => { run.rest(); program = [...lines]; at = program.length; stage.update(); };
   return {
     checks: {
@@ -139,5 +149,26 @@ visual('programming-robot-steps', (stage) => {
       c: () => isAt('C'),
     },
     solve: { a: solve('FFRFF'), b: solve('RFFFF'), c: solve('FFRFFLF') },
+    film: {
+      a: async (film) => {
+        for (const word of ['right()', 'forward()', 'forward()']) await film.press(`+ ${word}`, 0);
+        await ran(film);
+      },
+      // The line with right() is dragged to the top.
+      b: async (film) => {
+        if (program.join('') === 'FFRFF') await film.move([SIDE + WIDE / 2, TOP + 2.5 * SLOT], [SIDE + WIDE / 2, TOP + SLOT / 2], 0.8);
+        else await written(film, 'RFFFF');
+        await ran(film);
+      },
+      // After b, right() is dragged down to line 3. Then the lines that are missing are added, and the end of the run goes quicker.
+      c: async (film) => {
+        if (program.join('') === 'RFFFF') await film.move([SIDE + WIDE / 2, TOP + SLOT / 2], [SIDE + WIDE / 2, TOP + 2.5 * SLOT], 0.4);
+        await written(film, 'FFRFFLF');
+        await film.press('Run', 0.7);
+        run.rest();
+        for (let n = 0; n < SLOTS && !over(); n++) { step(); stage.update(); await film.wait(0.18); }
+        await film.wait(0.4);
+      },
+    },
   };
 });

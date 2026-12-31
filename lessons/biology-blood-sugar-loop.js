@@ -119,8 +119,11 @@ visual('biology-blood-sugar-loop', (stage) => {
     if (i) for (let k = 0; k < 40; k++) push(); else settle();
     stage.update();
   };
+  /** A finger pulls the level away, and waits until it is back. */
+  const film = (to) => async (finger) => { await finger.move([R, Y(level)], [R, Y(to)], 0.9); await finger.wait(4.6); };
   return {
     checks: { up: () => back === 'up', down: () => back === 'down', without: () => on === 1 && !stage.held && level >= 8 },
     solve: { up: away(0, 9.5), down: away(0, 3), without: away(1, 9.5) },
+    film: { up: film(9.5), down: film(3) },
   };
 });

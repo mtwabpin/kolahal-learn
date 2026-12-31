@@ -77,9 +77,12 @@ visual('biology-dna-pairs', (stage) => {
   const which = () => { for (const h of handles) h.show(!whole()); slider.show(whole()); again.show(whole()); };
   stage.again.push(which);
   which();
+  /** A finger brings so many bases, one after another. */
+  const film = (n, seconds) => async (finger) => { for (const i of open().slice(0, n)) await finger.move(home(KINDS.indexOf(PARTNER[TOP[i]])), [X(i), 122], seconds); };
   const fill = (n, turned = 0) => () => { filled.fill(true, FREE, FREE + n); twist = turned; stage.update(); };
   return {
     checks: { pair: () => open().length < N - FREE, strand: whole, helix: () => whole() && twist > 0.95 },
     solve: { pair: fill(1), strand: fill(5), helix: fill(5, 1) },
+    film: { pair: film(1, 1.2), strand: film(5, 0.6), helix: async (finger) => { await film(5, 0.3)(finger); await finger.set(KINDS.length, 360); } },
   };
 });

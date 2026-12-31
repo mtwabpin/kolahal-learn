@@ -67,5 +67,10 @@ visual('programming-hash-drawers', (stage) => {
   return {
     checks: { three: () => byHand >= 3, alone: () => all() && fullest() === 1, worst: () => all() && fullest() === 5 },
     solve: { three: set(5, 3, 3), alone: set(9, 6, 3), worst: set(2, 6, 3) },
+    film: {
+      three: async (film) => {
+        for (let n = 0; n < 3 && byHand < 3 && put < NAMES.length; n++) await film.move(HOME, [LEFT + 40, TOP + (rule(put) + 0.5) * ROW], 0.8);
+      },
+    },
   };
 });

@@ -58,5 +58,39 @@ visual('programming-stack-queue', (stage) => {
   /** i puts one in, o takes one out. */
   const solve = (k, steps) => () => { kind = k; start(); for (const s of steps) if (s === 'i') put(); else take(); stage.update(); };
   const is = (k, order) => () => kind === k && out.join('') === order;
-  return { checks: { back: is(0, '4321'), line: is(1, '1234'), puzzle: is(0, '2431') }, solve: { back: solve(0, 'iiiioooo'), line: solve(1, 'iiiioooo'), puzzle: solve(0, 'iioiiooo') } };
+  /** For the film: one press of the finger, and the further ones quickly while it stays on the button. */
+  const presses = async (film, words, times) => {
+    await film.press(words, 0);
+    const b = [...stage.controls.querySelectorAll('button')].find((x) => x.textContent.trim() === words);
+    for (let n = 1; n < times; n++) {
+      b.style.setProperty('--press', 1);
+      await film.wait(0.12);
+      b.style.setProperty('--press', 0);
+      b.click();
+      await film.wait(0.2);
+    }
+  };
+  return {
+    checks: { back: is(0, '4321'), line: is(1, '1234'), puzzle: is(0, '2431') },
+    solve: { back: solve(0, 'iiiioooo'), line: solve(1, 'iiiioooo'), puzzle: solve(0, 'iioiiooo') },
+    film: {
+      back: async (film) => {
+        await film.move(nextIn(), [180, 190], 0.6);
+        await presses(film, 'Put in', 3);
+        await presses(film, 'Take out', 4);
+        await film.wait(0.5);
+      },
+      line: async (film) => {
+        await film.press('Queue', 0);
+        await presses(film, 'Put in', 4);
+        await presses(film, 'Take out', 4);
+        await film.wait(0.5);
+      },
+      puzzle: async (film) => {
+        await film.press('Stack', 0);
+        for (const [words, times] of [['Put in', 2], ['Take out', 1], ['Put in', 2], ['Take out', 3]]) await presses(film, words, times);
+        await film.wait(0.4);
+      },
+    },
+  };
 });

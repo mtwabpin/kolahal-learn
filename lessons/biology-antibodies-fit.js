@@ -134,5 +134,7 @@ visual('biology-antibodies-fit', (stage) => {
   return {
     checks: { fit: () => fits, first: () => fits && !vaccine && day >= 15, second: () => fits && !vaccine && day >= DAYS + 7, vaccine: () => vaccine === 1 && day >= DAYS + 7 },
     solve: { fit: go(0, 0), first: go(0, 15.5), second: go(0, DAYS + 8), vaccine: go(1, DAYS + 8) },
+    // One that doesn't fit, then the one that does.
+    film: { fit: async (film) => { await film.move(germ, [126, 219], 0.9); await film.move(germ, [234, 219]); await film.wait(0.4); } },
   };
 });

@@ -98,5 +98,12 @@ visual('physics-magnet-coil', (stage) => {
   return {
     checks: { pass: () => crossed, rest: () => Math.abs(x - COIL) < 14 && speed === 0 && still > 0.6, strong: () => peak >= 80 },
     solve: { pass: pushed(300, 1.6), rest: pushed(COIL, 1.2), strong: pushed(FIRST, 0.2) },
+    film: {
+      // A quick push through the coil.
+      strong: async (film) => {
+        await film.move([x, AXIS], [x > COIL - 20 ? FIRST : LAST, AXIS], 0.3);
+        await film.wait(1.6);
+      },
+    },
   };
 });

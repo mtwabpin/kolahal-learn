@@ -57,6 +57,11 @@ visual('programming-list-insert', (stage) => {
   stage.buttons([['Put it in', () => put(aim)], ['Take the first', takeFirst]]);
   stage.buttons([['Start again', start]]);
   const set = (names, came, at) => () => { [list, come] = [names, came]; put(at); stage.update(); };
+  /** For the film: the new card is pulled into the row at an index. */
+  const pulled = async (film, at) => {
+    await film.move([X(aim), NEW], [X(at), ROW], 1.3);
+    await film.wait(1);
+  };
   return {
     checks: {
       two: () => last?.at === 2 && list[2] === 'Zoe',
@@ -64,5 +69,10 @@ visual('programming-list-insert', (stage) => {
       all: () => last?.at === 0 && last.size >= 5 && last.moved === last.size,
     },
     solve: { two: set([...FIRST], 0, 2), none: set(['Ana', 'Ben', 'Zoe', 'Cem', 'Dan', 'Eva'], 1, 6), all: set(['Ana', 'Ben', 'Zoe', 'Cem', 'Dan', 'Eva', 'Max'], 2, 0) },
+    film: {
+      two: (film) => pulled(film, 2),
+      none: (film) => pulled(film, list.length),
+      all: (film) => pulled(film, 0),
+    },
   };
 });

@@ -81,6 +81,19 @@ visual('physics-rope-shake', (stage) => {
     motion.rest();
     stage.update();
   };
+  /** For the film: a finger on the end goes up and down once for each time in starts, by the film's clock. */
+  const shakes = async (film, starts, long, high) => {
+    const all = starts.at(-1) + long, end = [LEFT, MID];
+    let began = null;
+    const up = (t) => { const from = starts.find((s) => t > s && t < s + long); return from === undefined ? 0 : high * Math.sin((t - from) / long * Math.PI) ** 2; };
+    // The finger is where the hand is.
+    Object.defineProperty(end, 1, { get: () => MID - (began === null ? 0 : up((performance.now() - began) / 1000)) });
+    // Held all the way, so that the hand doesn't sink back between two pictures.
+    // A little longer than the shaking, as a film that is quicker shortens the move.
+    await film.move(end, end, all * 1.2, (x, y) => { began ??= performance.now(); stage.held = true; film.stage.parts[0].set([MID - y]); });
+    stage.held = false;
+    stage.update();
+  };
   return {
     checks: {
       passed: () => touched && !stage.held && top > 15 && Math.abs(red()) < 3,
@@ -91,6 +104,20 @@ visual('physics-rope-shake', (stage) => {
       passed: shake((t) => (t < 0.7 ? 48 * Math.sin(t / 0.7 * Math.PI) ** 2 : 0), 2.35),
       two: shake((t) => 42 * Math.sin(t * TAU / 1.25), 3.6),
       close: shake((t) => 42 * Math.sin(t * TAU / 0.62), 3.7),
+    },
+    film: {
+      passed: async (film) => {
+        await shakes(film, [0], 0.6, 48);
+        await film.wait(2);
+      },
+      two: async (film) => {
+        await shakes(film, [0, 1], 0.5, 46);
+        await film.wait(0.6);
+      },
+      close: async (film) => {
+        await shakes(film, [0, 0.6], 0.42, 44);
+        await film.wait(0.8);
+      },
     },
   };
 });

@@ -84,5 +84,6 @@ visual('biology-changed-letter', (stage) => {
   return {
     checks: { silent: () => kind() === 'silent', one: () => kind() === 'one', early: () => kind() === 'early', shift: () => kind() === 'shift' && text.length === START.length - 1 && changed() > 2 },
     solve: { silent: make(5, 1, 'C'), one: make(7, 1, 'U'), early: make(6, 1, 'U'), shift: make(4, 1, '') },
+    film: { early: async (film) => { await film.press('Reset'); await film.set(0, 7); await film.press('U'); } },
   };
 });

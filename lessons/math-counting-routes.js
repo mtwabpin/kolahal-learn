@@ -65,5 +65,15 @@ visual('math-counting-routes', (stage) => {
       same: go([1, 0, 3, 2, 4]), cafe: go([3, 1, 4, 0, 2]),
       six: () => { for (const o of [[3, 4, 0, 1, 2], [0, 3, 4, 1, 2], [0, 3, 1, 4, 2], [0, 1, 3, 4, 2], [0, 1, 2, 3, 4]]) go(o)(); },
     },
+    film: {
+      // One tile at a time is dragged to another place, so that the way is a new one each time.
+      six: async (film) => {
+        for (let n = 0; n < 6 && found.size < 6; n++) {
+          const moves = [4, 3, 2, 1, 0].flatMap((from) => [0, 4, 1, 3, 2].map((to) => [from, to]));
+          const next = moves.find(([from, to]) => { const o = order.filter((_, k) => k !== from); o.splice(to, 0, order[from]); return !found.has(word(o)); });
+          await film.move([slot(next[0]), ROW], [slot(next[1]), ROW], 0.45);
+        }
+      },
+    },
   };
 });

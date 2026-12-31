@@ -49,5 +49,13 @@ visual('math-conic-pins-string', (stage) => {
   return {
     checks: { round: whole, eight: () => Math.abs(b() - 4) < 0.001, circle: () => c === 0 },
     solve: { round: go(4), eight: go(3), circle: go(0) },
+    film: {
+      // Once round, in two pulls: the finger goes along with the pencil.
+      round: async (film) => {
+        const pencil = film.stage.parts[0], from = pencil.get()[0];
+        await film.set(0, from + 180);
+        await film.set(0, from + 360);
+      },
+    },
   };
 });

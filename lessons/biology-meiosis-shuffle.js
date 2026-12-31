@@ -69,5 +69,7 @@ visual('biology-meiosis-shuffle', (stage) => {
   return {
     checks: { turn: () => found.size >= 4, all: () => found.size === 8, cross: () => swap >= 15 && kinds() === 4 },
     solve: { turn: () => to(0, 1, 0), all: () => { swap = 0; to(0, 0, 0); to(1, 0, 0); to(0, 1, 0); to(0, 0, 1); }, cross: () => { swap = 35; stage.update(); } },
+    // The task before leaves the middle pair turned: two more turns make the kinds that are missing.
+    film: { all: async (film) => { for (const i of [0, 1]) await film.move([PAIRS[i].x, MID + OFF * (2 * turned[i] - 1)], [PAIRS[i].x, MID + OFF * (1 - 2 * turned[i])], 0.9); } },
   };
 });

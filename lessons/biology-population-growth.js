@@ -60,5 +60,6 @@ visual('biology-population-growth', (stage) => {
       fast: () => { go(6); stage.update(); }, full: () => { food = 400; go(12); stage.update(); },
       less: () => { go(12); food = 150; go(19); stage.update(); },
     },
+    film: { less: async (film) => { await film.set(1, 150); await film.set(0, 19); } },
   };
 });

@@ -101,5 +101,7 @@ visual('biology-water-up-a-tree', (stage) => {
   return {
     checks: { pull: () => !broken && low > 100, leaf: () => !broken && ringAt() >= LONG - 60, air: () => broken === 1 && high > 90, sugar: () => sugar > 0.93 },
     solve: { pull: draws(0, 1), leaf: draws(0, 3), air: draws(1, 1), sugar: () => { sugar = 1; stage.update(); } },
+    // The task before has pulled once.
+    film: { leaf: async (film) => { for (const to of [FROM, TO, FROM, TO]) await film.move([hand, 48], [to, 48], to === TO ? 0.8 : 0.4); } },
   };
 });

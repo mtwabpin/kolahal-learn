@@ -79,5 +79,6 @@ visual('chemistry-table-missing-cards', (stage) => {
   return {
     checks: { first: () => right(2), gap: () => right(1), swapped: () => right(0) && right(3) },
     solve: { first: go(2), gap: go(1), swapped: go(3, 0) },
+    film: { swapped: async (film) => { for (const i of [3, 0]) await film.move(at(i), middle(LOOSE[i])); } },
   };
 });

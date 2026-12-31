@@ -50,5 +50,15 @@ visual('programming-binary-lamps', (stage) => {
   return {
     checks: { ten: () => number === 10, carry: () => number === 8 && carried, hundred: () => number === 100, most: () => number === 255 },
     solve: { ten: set(10), carry: set(8, true), hundred: set(100), most: set(255) },
+    film: {
+      hundred: async (film) => {
+        if (number) await film.press('All off', 0);
+        for (const i of [1, 2, 5]) await film.tap(2 + (i + 0.5) * SLOT, 56);
+      },
+      // Every lamp that is off.
+      most: async (film) => {
+        for (let i = 0; i < N; i++) if (!on(i)) await film.tap(2 + (i + 0.5) * SLOT, 56);
+      },
+    },
   };
 });

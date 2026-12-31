@@ -67,6 +67,7 @@ visual('chemistry-pass-a-proton', (stage) => {
   shown();
   stage.buttons([['Start again', begin]]);
   const is = (list) => () => { begin(); for (const [i, k] of list) pass(i, k); stage.update(); };
+  const film = (i, k) => (finger) => finger.move(spot(i), [X(k), Y(k)]);
   const FIRST = [0, 1], SECOND = [4, 5];
   return {
     checks: {
@@ -75,5 +76,6 @@ visual('chemistry-pass-a-proton', (stage) => {
       water: () => !stage.held && count('Cl⁻') === 1 && count('NH₄⁺') === 1 && !count('H₃O⁺') && !count('OH⁻'),
     },
     solve: { acid: is([FIRST]), base: is([FIRST, SECOND]), water: is([FIRST, SECOND, [1, 4]]) },
+    film: { acid: film(...FIRST), base: film(...SECOND), water: async (finger) => { if (all[5].has === 3) await film(...SECOND)(finger); await film(1, 4)(finger); } },
   };
 });

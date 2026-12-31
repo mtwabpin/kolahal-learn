@@ -5,7 +5,7 @@ visual('biology-diffusion', (stage) => {
   // is steps twice as long.
   const WATER = [{ name: '5 °C', speed: 190 }, { name: '60 °C', speed: 380 }], TURNS = 10;
   const g = stage.canvas(W, H, 'A box with particles, and a gate in the middle');
-  let water = 0, open = 0, passed, time, all, trail, sum = 0;
+  let water = 0, open = 0, passed, time, all, trail, sum = 0, fast = 1; // fast: how many steps for one, in the film
   const even = [null, null]; // how long it took in each water
 
   /** Everything on the left again, and the gate closed. */
@@ -77,10 +77,10 @@ visual('biology-diffusion', (stage) => {
   stage.drawn(draw);
   stage.numbers(() => {
     const took = WATER.map((w, i) => (even[i] === null ? null : `Even at ${w.name}: **${say(even[i], 0)} s**`)).filter(Boolean);
-    return [`Went right: **${passed[0]}**`, `came back: **${passed[1]}**`, ...took].join(' | ');
+    return [`Went right: **${passed[0]}**`, `came back: **${passed[1]}**`, ...took, ...(fast > 1 ? [`shown ${fast} times as fast`] : [])].join(' | ');
   });
   const motion = stage.motion((s) => {
-    step(s);
+    for (let k = 0; k < fast; k++) step(s);
     sum += s;
     // The numbers a few times a second, the picture each time.
     if (sum > 0.2) { sum = 0; stage.update(); } else draw();
@@ -100,5 +100,10 @@ visual('biology-diffusion', (stage) => {
     stage.update();
   };
   const checks = { even: () => even[0] !== null || even[1] !== null, back: () => passed[1] >= 400, warm: () => water === 1 && even[1] !== null && open > 0 };
-  return { checks, solve: { even: run(0, checks.even), back: run(0, checks.back), warm: run(1, checks.warm) } };
+  /** Waiting takes long, so the film goes on faster. */
+  const soon = async (film) => { fast = 6; await film.wait(3.6); fast = 1; };
+  return {
+    checks, solve: { even: run(0, checks.even), back: run(0, checks.back), warm: run(1, checks.warm) },
+    film: { even: async (film) => { await film.move(grip(), [WALL, B - 20 - HIGHEST]); await soon(film); }, back: soon },
+  };
 });

@@ -91,5 +91,19 @@ visual('physics-circuit-loop', (stage) => {
   return {
     checks: { light: closed, apart: () => upper.open === 0 && lower.open > 15, round: () => closed() && lap >= ROUND },
     solve: { light: set(0, 0), apart: set(0, 34), round: set(0, 0, true) },
+    film: {
+      // The open switch is closed, and the way around goes quicker after a moment, as it takes 12 seconds.
+      round: async (film) => {
+        for (const s of [lower, upper]) if (s.open) await film.move(free(s), [s.x + ARM, s.y], 0.6);
+        await film.wait(0.7);
+        for (let n = 0; n < 120 && lap < ROUND; n++) {
+          moved += 7;
+          lap += 7;
+          stage.update();
+          await film.wait(1 / 30);
+        }
+        await film.wait(0.4);
+      },
+    },
   };
 });

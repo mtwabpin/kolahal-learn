@@ -67,5 +67,6 @@ visual('biology-tree-of-life', (stage) => {
       crocodile: () => { choose('Pigeon', 'Crocodile'); stage.update(); }, salmon: () => { choose('Salmon', 'Human'); stage.update(); },
       beside: () => { choose('Shark', 'Human'); turn(ROOT); stage.update(); },
     },
+    film: { beside: (film) => film.tap(...places.get(ROOT)) },
   };
 });

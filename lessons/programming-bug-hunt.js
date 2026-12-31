@@ -83,8 +83,19 @@ visual('programming-bug-hunt', (stage) => {
     ['Start again', () => { [found[which], ran, tapped] = [false, 0, -1]; }],
   ]);
   const solve = (i) => () => { open(i); found[i] = false; pick(PROGRAMS[i].wrong); };
+  /** For the film: opens a program, steps through some of it and taps the wrong line. */
+  const hunt = async (film, i, steps) => {
+    if (which !== i) await film.press(`Program ${i + 1}`, 0);
+    for (let n = 0; n < steps; n++) await film.press('Step', 0.15);
+    await film.tap(150, TOP + (PROGRAMS[i].wrong + 0.5) * ROW);
+  };
   return {
     checks: { fence: () => found[0], parcels: () => found[1], ticket: () => found[2] },
     solve: { fence: solve(0), parcels: solve(1), ticket: solve(2) },
+    film: {
+      fence: (film) => hunt(film, 0, 4),
+      parcels: (film) => hunt(film, 1, 3),
+      ticket: (film) => hunt(film, 2, 3),
+    },
   };
 });
