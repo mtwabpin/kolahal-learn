@@ -55,6 +55,7 @@ const LOOK = `(() => {
     if (r.width && b.closest('#steps') === null && (r.height < 47 || r.width < 47)) out.push('the button "' + (b.textContent || b.ariaLabel) + '" is ' + Math.round(r.width) + ' by ' + Math.round(r.height) + ' px: 48 at least');
     if (b.scrollWidth > b.clientWidth + 1) out.push('the words of the button "' + b.textContent + '" are cut off');
   }
+  for (const f of document.querySelectorAll('.formula, .ask')) if (f.scrollWidth > f.clientWidth + 1) out.push('a formula is ' + (f.scrollWidth - f.clientWidth) + ' px wider than its card: ' + f.textContent.slice(0, 60));
   return out;
 })()`;
 
@@ -116,7 +117,7 @@ try {
           for (const line of await b.js(LOOK)) wrong('practice', line);
           await b.js(`(() => { const box = document.createElement('div'); for (const t of ${JSON.stringify([q.why, q.hint].flat().filter(Boolean))}) box.append(rich(t)); })()`);
           if (q.options) await click(`.options button[data-option="${q.right}"]`);
-          else { for (let k = 0; k < 2; k++) { await b.js(`[...document.querySelectorAll('.keys button')].find((x) => x.textContent === '0')?.click()`); await b.js(`document.querySelector('.keys .check')?.click()`); } }
+          else { for (let k = 0; k < 2 && !await b.js(`!!document.querySelector('.foot button')`); k++) { await b.js(`[...document.querySelectorAll('.keys button')].find((x) => x.textContent === '0')?.click()`); await b.js(`document.querySelector('.keys .check')?.click()`); } }
           await click('.foot button:last-child');
         }
       } catch (e) { wrong('', e.message.split('\n').slice(0, 3).join(' ')); }
