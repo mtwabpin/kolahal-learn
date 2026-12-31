@@ -3,7 +3,7 @@
 visual('chemistry-runs-by-itself', (stage) => {
   // ΔS in J/K and ΔH in kJ, at 25 °C, for the amounts in the equation.
   const REAL = [
-    { name: 'limestone breaks', s: 161, h: 178, dx: -11, dy: -8, way: 'end' },
+    { name: 'limestone breaks', s: 161, h: 178, dx: -8, dy: -13, way: 'middle' },
     { name: 'water boils', s: 119, h: 44, dx: 10, dy: 17, way: '' },
     { name: 'ammonia forms', s: -198, h: -92, dx: -14, dy: 21, way: '' },
     { name: 'peroxide falls apart', s: 126, h: -196, dx: 12, dy: 21, way: 'middle' },
@@ -41,7 +41,7 @@ visual('chemistry-runs-by-itself', (stage) => {
     for (const e of [grip, halo]) svg.set(e, { cx: X(x), cy: Y(y) });
   }
   stage.drawn(draw);
-  stage.numbers(() => `[c:temperature] ${say(warm, 0)} K | [e:your reaction]: ${runs(own) ? '[d:runs by itself]' : 'doesn’t run'}`);
+  stage.numbers(() => `[c:temperature] ${say(warm, 0)} K | [e:your reaction]: ${runs(own) ? '[d:runs by itself]' : 'doesn\'t run'}`);
   const heat = (t) => { warm = limit(round(t / 10) * 10, 0, HOT); };
   stage.handle({
     at: () => { const [x, y] = end(); return [plot.X(x), plot.Y(y)]; },
