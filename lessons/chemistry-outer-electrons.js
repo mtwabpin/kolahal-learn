@@ -61,9 +61,11 @@ visual('chemistry-outer-electrons', (stage) => {
     axes: [{ label: 'Element', min: 1, max: 18, step: 1, get: () => z, set: (v) => { z = v; }, say: (v) => ELEMENTS[v - 1][1] }],
   });
   stage.tap((x, y) => { if (y > TOP - 6) { z = nearest(x, y); stage.update(); } });
+  // Reached when the finger lets go, not on the way past it.
+  const found = (n) => () => !stage.held && z === n;
   const go = (n) => () => { z = n; stage.update(); };
   return {
-    checks: { full: () => z === 10, one: () => z === 11, missing: () => z === 17, alike: () => z === 3 },
+    checks: { full: found(10), one: found(11), missing: found(17), alike: found(3) },
     solve: { full: go(10), one: go(11), missing: go(17), alike: go(3) },
   };
 });
