@@ -1,0 +1,493 @@
+{
+  "id": "matrices",
+  "title": "Matrices and determinants",
+  "about": "Four numbers that move the whole plane, and what they tell",
+  "level": "Grades 11 and 12",
+  "lessons": [
+    {
+      "id": "matrix-moves-plane",
+      "title": "A matrix moves the plane",
+      "about": "Two arrows decide where every point goes",
+      "minutes": 5,
+      "guess": {
+        "ask": "A drawing on squared paper is changed so that the grid lines stay straight, parallel and evenly spaced. The point $(0, 0)$ stays put. Where did $(1, 0)$ and $(0, 1)$ go? If you know that, what else do you know?",
+        "options": ["Where every point went", "Only where these two went", "Where the points on the two axes went"],
+        "right": 0,
+        "then": "Each point is some steps along one arrow and some along the other. If the arrows move, the steps go along."
+      },
+      "move": {
+        "visual": "math-matrix-moves-plane",
+        "say": "Arrow [a:a] shows where $(1, 0)$ goes, arrow [b:b] where $(0, 1)$ goes. Pull their tips, and the whole sheet follows. The dashed boat is the one from before.",
+        "tasks": [
+          { "check": "wide", "ask": "Make the boat twice as wide, and exactly as high as before.", "done": "[a:a] is twice as long, [b:b] is as it was. All squares of the grid are 2 wide now." },
+          { "check": "turn", "ask": "Now give the boat a quarter turn to the left, in its first size.", "done": "[a:a] points up and [b:b] points left. Two arrows were enough to turn every point." },
+          { "check": "star", "ask": "[d:P] started at $(2, 1)$. Find arrows that bring it onto the star at $(1, 3)$.", "done": "There are many pairs. For each of them, two times [a:a] plus one time [b:b] ends on the star." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The four numbers under the drawing are a **matrix**. Its first column is the arrow [a:a], where $(1, 0)$ goes. Its second column is [b:b], where $(0, 1)$ goes.",
+          "The point $(2, 1)$ is 2 steps along the first arrow and 1 along the second. After the move it still is, with the new arrows: $2\\a{\\vec{a}} + 1\\b{\\vec{b}}$.",
+          "The same for any point $(x, y)$: take $x$ times the first column and $y$ times the second, and add. That is what a matrix times a vector means."
+        ],
+        "formula": ["\\matrix{\\a{a} & \\b{b} \\\\ \\a{c} & \\b{d}} \\cdot \\matrix{x \\\\ y} = x\\,\\matrix{\\a{a} \\\\ \\a{c}} + y\\,\\matrix{\\b{b} \\\\ \\b{d}}", "= \\matrix{\\a{a}x + \\b{b}y \\\\ \\a{c}x + \\b{d}y}"],
+        "terms": [
+          ["Matrix", "Numbers in rows and columns. Here two by two, for moves of a plane"],
+          ["Linear map", "A move that a matrix describes: grid lines stay straight, parallel and evenly spaced, and $(0, 0)$ stays put"]
+        ],
+        "more": ["Sliding everything 3 to the right is not such a move, because $(0, 0)$ would not stay where it is. For that a vector is added afterwards."]
+      },
+      "questions": [
+        {
+          "ask": "Where does $\\matrix{3 & -1 \\\\ 1 & 2}$ send the point $(0, 1)$?",
+          "options": ["$(-1, 2)$", "$(3, 1)$", "$(1, 2)$", "$(3, -1)$"],
+          "right": 0,
+          "why": ["$(0, 1)$ goes to the second column.", "This is the first column. $(1, 0)$ goes there.", "This is the lower row. Where a point goes is read from the columns.", "This is the upper row. Where a point goes is read from the columns."]
+        },
+        {
+          "ask": "What is the upper number of the vector $\\matrix{2 & 5 \\\\ 1 & 3} \\cdot \\matrix{4 \\\\ -1}$?",
+          "number": 3,
+          "hint": "4 times the first column, and −1 times the second. Look only at the upper numbers.",
+          "why": "$4 \\cdot 2 + (-1) \\cdot 5 = 8 - 5 = 3$."
+        },
+        {
+          "ask": "A move sends $(1, 0)$ to $(0, -1)$ and $(0, 1)$ to $(1, 0)$. Which matrix is it?",
+          "options": ["$\\matrix{0 & 1 \\\\ -1 & 0}$", "$\\matrix{0 & -1 \\\\ 1 & 0}$", "$\\matrix{1 & 0 \\\\ 0 & -1}$"],
+          "right": 0,
+          "why": ["The first column is $(0, -1)$ and the second is $(1, 0)$. It is a quarter turn to the right.", "Here the two results are written as rows. They belong in the columns.", "This one leaves $(1, 0)$ where it is."]
+        },
+        {
+          "ask": "Which point does every matrix leave where it is?",
+          "options": ["$(0, 0)$", "$(1, 1)$", "$(1, 0)$", "There is no such point"],
+          "right": 0,
+          "why": ["0 times one column plus 0 times the other is always $(0, 0)$.", "It goes to the sum of the two columns, which can be anywhere.", "It goes to the first column, which can be anywhere.", "Take 0 steps along each arrow. Where does that lead?"]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the upper number of the vector $\\matrix{1 & 4 \\\\ 2 & 0} \\cdot \\matrix{3 \\\\ 1}$?",
+          "number": 7,
+          "hint": "3 times the first column plus 1 times the second.",
+          "why": "$3 \\cdot 1 + 1 \\cdot 4 = 7$."
+        },
+        {
+          "ask": "What does $\\matrix{2 & 0 \\\\ 0 & 2}$ do to a picture?",
+          "options": ["It makes it twice as wide and twice as high", "It moves it 2 to the right and 2 up", "It makes it twice as wide only"],
+          "right": 0,
+          "why": ["Both arrows are twice as long and point the same way as before.", "A matrix leaves $(0, 0)$ in its place, so it can't slide a picture along.", "The second arrow is twice as long too, so the height doubles as well."]
+        },
+        {
+          "ask": "A matrix sends $(1, 0)$ to $(2, 1)$ and $(0, 1)$ to $(0, 3)$. Where does it send $(1, 1)$?",
+          "options": ["$(2, 4)$", "$(3, 3)$", "$(2, 3)$", "$(0, 3)$"],
+          "right": 0,
+          "why": ["One time each arrow: $(2, 1) + (0, 3) = (2, 4)$.", "Add the first numbers of both arrows, and then the second numbers.", "The second numbers are 1 and 3, and they are added.", "That is where $(0, 1)$ goes."]
+        }
+      ],
+      "keep": "The columns of a matrix are the places where (1, 0) and (0, 1) go, and every other point follows them.",
+      "sources": ["Gilbert Strang, Introduction to Linear Algebra, 5th edition, chapter 8: Linear Transformations", "OpenStax, Precalculus 2e, section 9.5: Matrices and Matrix Operations"]
+    },
+    {
+      "id": "matrix-known-moves",
+      "title": "Turn, mirror, stretch, shear",
+      "about": "Four kinds of moves and their matrices",
+      "minutes": 5,
+      "guess": {
+        "ask": "In a photo the writing on a shirt is mirrored. You may turn the photo as you like, but not flip it over. Can you make the writing readable?",
+        "options": ["No, with no turn at all", "Yes, with a half turn", "Yes, with a quarter turn"],
+        "right": 0,
+        "then": "A turn never undoes a mirror. They are two different kinds of moves, and their matrices show it."
+      },
+      "move": {
+        "visual": "math-matrix-known-moves",
+        "say": "Choose a move and pull the [e:round point]. The thick arrows [a:a] and [b:b] are the columns of the matrix.",
+        "tasks": [
+          { "check": "turn", "ask": "Turn the lorry by 90° to the left.", "done": "[a:a] points up and [b:b] points left. Both are still 1 long: a turn changes no length." },
+          { "check": "mirror", "ask": "Choose Mirror. Turn the line until the lorry drives to the left with its wheels at the bottom.", "done": "The mirror stands upright. [a:a] changed sides and [b:b] lies in the mirror, so it stayed." },
+          { "check": "stretch", "ask": "Choose Stretch. Make the lorry twice as wide and half as high.", "done": "The arrows keep their directions and change only their lengths. The other two numbers are 0." },
+          { "check": "shear", "ask": "Choose Shear. Push the top edge until the back of the lorry leans at 45° to the right.", "done": "The ground stays, and each point moves to the side by as much as it is high: 1 for each 1 up." }
+        ]
+      },
+      "name": {
+        "text": [
+          "To find the matrix of a move, ask it two things: where does $(1, 0)$ go, and where does $(0, 1)$? Write the answers as columns.",
+          "For a **turn** by the angle $\\theta$ to the left the answers are on the unit circle, at $(\\cos\\theta, \\sin\\theta)$ and a quarter turn further. This is the first formula.",
+          "Then in this order: the **mirror** that swaps left and right, a **stretch** by $p$ in width and $q$ in height, and a **shear** that moves each point $k$ to the side for each 1 up."
+        ],
+        "formula": [
+          "\\matrix{\\a{\\cos\\theta} & \\b{-\\sin\\theta} \\\\ \\a{\\sin\\theta} & \\b{\\cos\\theta}}",
+          "\\matrix{\\a{-1} & \\b{0} \\\\ \\a{0} & \\b{1}} \\quad \\matrix{\\a{p} & \\b{0} \\\\ \\a{0} & \\b{q}} \\quad \\matrix{\\a{1} & \\b{k} \\\\ \\a{0} & \\b{1}}"
+        ],
+        "terms": [["Shear", "One line stays, and everything else slides along it, the further away the more"]],
+        "more": ["The turns go around $(0, 0)$, and each mirror line goes through $(0, 0)$. The mirror and the shear here are one of many: a mirror can lie at any angle, and a shear can go upward too."]
+      },
+      "questions": [
+        {
+          "ask": "What does $\\matrix{1 & 0 \\\\ 0 & -1}$ do?",
+          "options": ["It swaps up and down", "It swaps left and right", "It turns by 180°", "It turns by 90°"],
+          "right": 0,
+          "why": ["$(1, 0)$ stays, and $(0, 1)$ goes to $(0, -1)$: a mirror along the x axis.", "Then $(1, 0)$ would go to $(-1, 0)$. Here it stays.", "A half turn sends $(1, 0)$ to $(-1, 0)$. Here it stays.", "A quarter turn sends $(1, 0)$ to $(0, 1)$. Here it stays."]
+        },
+        {
+          "ask": "The shear $\\matrix{1 & 3 \\\\ 0 & 1}$ moves the point $(2, 4)$. What is its new $x$?",
+          "number": 14,
+          "hint": "It moves 3 to the side for each 1 up. How high is the point?",
+          "why": "$2 + 3 \\cdot 4 = 14$. Its height stays 4."
+        },
+        {
+          "ask": "Which matrix is a half turn?",
+          "options": ["$\\matrix{-1 & 0 \\\\ 0 & -1}$", "$\\matrix{0 & -1 \\\\ -1 & 0}$", "$\\matrix{-1 & 0 \\\\ 0 & 1}$"],
+          "right": 0,
+          "why": ["$(1, 0)$ goes to $(-1, 0)$ and $(0, 1)$ goes to $(0, -1)$: each point lands on the opposite side.", "This sends $(1, 0)$ to $(0, -1)$. A half turn sends it to $(-1, 0)$.", "This leaves $(0, 1)$ where it is. A half turn doesn't."]
+        },
+        {
+          "ask": "A turn by $\\theta$ to the left has $\\cos\\theta = 0.8$ and $\\sin\\theta = 0.6$. The point $(5, 0)$ is turned. What is its new $y$?",
+          "number": 3,
+          "hint": "5 times the first column.",
+          "why": "$(5, 0)$ goes to $5 \\cdot (0.8, 0.6) = (4, 3)$. It is still 5 from $(0, 0)$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Which matrix makes a picture 3 times as wide and leaves its height as it is?",
+          "options": ["$\\matrix{3 & 0 \\\\ 0 & 1}$", "$\\matrix{1 & 3 \\\\ 0 & 1}$", "$\\matrix{3 & 0 \\\\ 0 & 3}$", "$\\matrix{3 & 0 \\\\ 0 & 0}$"],
+          "right": 0,
+          "why": ["$(1, 0)$ goes to $(3, 0)$, and $(0, 1)$ stays.", "This is a shear: it pushes the top to the side.", "This makes the picture 3 times as high too.", "The second column is $(0, 0)$, so the picture has no height left."]
+        },
+        {
+          "ask": "The point $(3, 8)$ is moved by the stretch $\\matrix{4 & 0 \\\\ 0 & 0.5}$. What is its new $y$?",
+          "number": 4,
+          "hint": "The height is multiplied by 0.5.",
+          "why": "$0.5 \\cdot 8 = 4$. The new $x$ is $4 \\cdot 3 = 12$."
+        },
+        {
+          "ask": "What does $\\matrix{0 & 1 \\\\ 1 & 0}$ do?",
+          "options": ["It mirrors at the line $y = x$", "It turns by 90° to the left", "It leaves every point where it is"],
+          "right": 0,
+          "why": ["$(x, y)$ goes to $(y, x)$. The points of the line $y = x$ stay.", "Then $(0, 1)$ would go to $(-1, 0)$. Here it goes to $(1, 0)$.", "$(1, 0)$ goes to $(0, 1)$, so not every point stays."]
+        }
+      ],
+      "keep": "To find the matrix of a move, look where (1, 0) and (0, 1) go, and write these places as its columns.",
+      "sources": ["Gilbert Strang, Introduction to Linear Algebra, 5th edition, chapter 8: Linear Transformations"]
+    },
+    {
+      "id": "matrix-order-of-moves",
+      "title": "One move after another",
+      "about": "The product of two matrices, and its order",
+      "minutes": 5,
+      "guess": {
+        "ask": "You and a friend stand on the same spot and look north. You walk 3 steps ahead and then turn right. Your friend turns right and then walks 3 steps ahead. Where do you end up?",
+        "options": ["In two different places", "In the same place, looking the same way", "In the same place, looking different ways"],
+        "right": 0,
+        "then": "You are 3 steps to the north, your friend 3 steps to the east. The same two moves, in another order."
+      },
+      "move": {
+        "visual": "math-matrix-order-of-moves",
+        "say": "Each tap moves the key: R is a quarter turn to the left, M flips left and right, S makes it twice as wide. After two moves, the next tap begins again.",
+        "tasks": [
+          { "check": "lockA", "ask": "Bring the key into [d:A], with two moves.", "done": "First [a:R], then [b:M]. In the product the first move stands on the right, next to the point it moves." },
+          { "check": "lockB", "ask": "Now bring it into [d:B], with the same two moves.", "done": "The other way round, and the key lands in another place. The two products are different matrices." },
+          { "check": "columns", "ask": "Find two moves whose product sends $(1, 0)$ to $(0, 1)$, and $(0, 1)$ to $(-2, 0)$.", "done": "Turn first, then stretch. The other way round it would be the length of the key that is doubled." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Two moves, one after the other, are one move again, so they have one matrix. It is called the **product**. $\\b{B} \\cdot \\a{A}$ means: first $\\a{A}$, then $\\b{B}$. It is read from the right, because the point stands on the right: $\\b{B} \\cdot (\\a{A} \\cdot \\vec{v})$.",
+          "Its columns are found as always: where does $(1, 0)$ go? $\\a{A}$ sends it to $\\a{A}$'s first column, and $\\b{B}$ sends that on. The same for the second column.",
+          "So each number of the product is a row of the left matrix times a column of the right one. And in general $\\b{B} \\cdot \\a{A}$ is not $\\a{A} \\cdot \\b{B}$."
+        ],
+        "formula": ["\\b{\\matrix{a & b \\\\ c & d}} \\cdot \\a{\\matrix{e & f \\\\ g & h}}", "= \\matrix{\\b{a}\\a{e} + \\b{b}\\a{g} & \\b{a}\\a{f} + \\b{b}\\a{h} \\\\ \\b{c}\\a{e} + \\b{d}\\a{g} & \\b{c}\\a{f} + \\b{d}\\a{h}}"],
+        "more": ["Some pairs can be swapped, such as two turns about $(0, 0)$: 20° and then 50° is the same as 50° and then 20°. With three matrices the order counts, but not which product you work out first: $(C \\cdot B) \\cdot A = C \\cdot (B \\cdot A)$."]
+      },
+      "questions": [
+        {
+          "ask": "In $P \\cdot Q \\cdot \\vec{v}$, which matrix moves the vector first?",
+          "options": ["$Q$", "$P$", "Both at the same time"],
+          "right": 0,
+          "why": ["$Q$ stands next to the vector. $P$ moves what comes out.", "$P$ is written first, but it gets what $Q$ has already moved.", "They act one after the other, from the right."]
+        },
+        {
+          "ask": "What is the number at the top left of the product $\\matrix{1 & 2 \\\\ 3 & 4} \\cdot \\matrix{5 & 6 \\\\ 7 & 8}$?",
+          "number": 19,
+          "hint": "The upper row of the left matrix times the first column of the right one.",
+          "why": "$1 \\cdot 5 + 2 \\cdot 7 = 19$."
+        },
+        {
+          "ask": "$A = \\matrix{2 & 0 \\\\ 0 & 1}$ is a stretch and $B = \\matrix{1 & 1 \\\\ 0 & 1}$ a shear. First stretch, then shear: which matrix is that?",
+          "options": ["$\\matrix{2 & 1 \\\\ 0 & 1}$", "$\\matrix{2 & 2 \\\\ 0 & 1}$", "$\\matrix{3 & 1 \\\\ 0 & 2}$", "$\\matrix{2 & 0 \\\\ 0 & 1}$"],
+          "right": 0,
+          "why": ["It is $B \\cdot A$. $(1, 0)$ goes to $(2, 0)$ and stays there. $(0, 1)$ stays and then goes to $(1, 1)$.", "This is $A \\cdot B$: first the shear, then the stretch.", "Here the two matrices are added. One move after another is a product.", "These are the products of numbers in the same place. A product of matrices takes rows times columns."]
+        },
+        {
+          "ask": "Which two moves can be swapped, so that the result stays the same?",
+          "options": ["Turns by 20° and by 50° about $(0, 0)$", "A quarter turn, and making it twice as wide", "A quarter turn, and swapping left and right"],
+          "right": 0,
+          "why": ["Both ways it is a turn by 70°.", "After the turn it is another side of the picture that gets longer.", "In the drawing these two orders led to two different places, A and B."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the number at the bottom right of the product $\\matrix{2 & 1 \\\\ 0 & 3} \\cdot \\matrix{4 & 1 \\\\ 5 & 2}$?",
+          "number": 6,
+          "hint": "The lower row of the left matrix times the second column of the right one.",
+          "why": "$0 \\cdot 1 + 3 \\cdot 2 = 6$."
+        },
+        {
+          "ask": "$R = \\matrix{0 & -1 \\\\ 1 & 0}$ is a quarter turn to the left. What is $R \\cdot R$?",
+          "options": ["$\\matrix{-1 & 0 \\\\ 0 & -1}$", "$\\matrix{0 & 1 \\\\ 1 & 0}$", "$\\matrix{0 & -2 \\\\ 2 & 0}$", "$\\matrix{1 & 0 \\\\ 0 & 1}$"],
+          "right": 0,
+          "why": ["Two quarter turns are a half turn: each point goes to the opposite side.", "Here each number was multiplied by itself. A product of matrices takes rows times columns.", "This is $R + R$.", "This leaves everything in place. For that, four quarter turns are needed."]
+        },
+        {
+          "ask": "$B$ sends $(1, 0)$ to $(2, 3)$. $A$ mirrors at the x axis, so $(x, y)$ goes to $(x, -y)$. Where does $A \\cdot B$ send $(1, 0)$?",
+          "options": ["$(2, -3)$", "$(2, 3)$", "$(-2, 3)$", "$(1, 0)$"],
+          "right": 0,
+          "why": ["First $B$: $(2, 3)$. Then the mirror: $(2, -3)$.", "$A$ still has to move it.", "The mirror at the x axis changes the sign of $y$, not of $x$.", "That is where $A$ leaves it, but $B$ moves it first."]
+        }
+      ],
+      "keep": "A product of matrices is one move after another, read from the right, and the order counts.",
+      "sources": ["OpenStax, Precalculus 2e, section 9.5: Matrices and Matrix Operations", "NCERT, Mathematics, Textbook for Class XII, chapter 3: Matrices"]
+    },
+    {
+      "id": "matrix-determinant-area",
+      "title": "The determinant",
+      "about": "How much a matrix makes an area grow",
+      "minutes": 5,
+      "guess": {
+        "ask": "A stack of cards has a rectangle as its front side. You push the stack so that it leans to one side and the rectangle becomes a parallelogram. What about the area of the front side?",
+        "options": ["It gets smaller", "It stays the same", "It gets larger"],
+        "right": 1,
+        "fixed": true,
+        "then": "It is made of the same cards. Each has only moved to the side, and the stack is as high as before."
+      },
+      "move": {
+        "visual": "math-matrix-area-map",
+        "say": "The dashed square, 1 by 1, becomes the parallelogram between [a:a] and [b:b]. Pull [b:b] over the map: each line has a number.",
+        "tasks": [
+          { "check": "six", "ask": "Make the area 6, as large as 6 of the small squares.", "done": "[b:b] is on the line 6. Slide it along that line: the shape leans more or less, and its area stays 6." },
+          { "check": "flat", "ask": "Now press the parallelogram flat, with [b:b] not at 0.", "done": "[b:b] lies on the line of [a:a]. There is no area left between them, and the number is 0." },
+          { "check": "back", "ask": "Pull [b:b] on to the other side, until the number is −4.", "done": "The area is 4, but the sheet was turned over: you see its [c:back], and the letter F is mirrored." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The number on the map is the **determinant** of the matrix with the columns [a:a] and [b:b]. It says by what factor the matrix makes areas larger. This holds for every shape on the sheet, not only for the square.",
+          "Below 0, the sheet was turned over as well, like in a mirror. At 0 it is flat: the whole plane was pressed onto one line, or even onto one point.",
+          "If one move follows another, the factors are multiplied: $\\det(B \\cdot A) = \\det B \\cdot \\det A$."
+        ],
+        "formula": "\\det \\matrix{\\a{a} & \\b{b} \\\\ \\a{c} & \\b{d}} = \\grid{\\a{a} & \\b{b} \\\\ \\a{c} & \\b{d}} = \\a{a}\\b{d} - \\b{b}\\a{c}",
+        "terms": [["Determinant", "Written det, or with two straight bars instead of the brackets"]],
+        "more": ["Where the formula comes from, for positive numbers: the parallelogram fits into a rectangle $a + b$ wide and $c + d$ high. Take away the corners, which are $ac + bd + 2bc$ in all, and $ad - bc$ is left. In space, a matrix with three columns has a determinant too: it says how much a volume grows."]
+      },
+      "questions": [
+        {
+          "ask": "What is $\\grid{4 & 1 \\\\ 2 & 3}$?",
+          "number": 10,
+          "hint": "Top left times bottom right, minus the other two multiplied.",
+          "why": "$4 \\cdot 3 - 1 \\cdot 2 = 10$."
+        },
+        {
+          "ask": "A triangle has the area 5. What is its area after the move $\\matrix{2 & 1 \\\\ 1 & 3}$?",
+          "number": 25,
+          "hint": "The determinant is the factor for every area.",
+          "why": "The determinant is $2 \\cdot 3 - 1 \\cdot 1 = 5$, and $5 \\cdot 5 = 25$."
+        },
+        {
+          "ask": "The determinant of a matrix is −1. What does it do to a picture?",
+          "options": ["It turns it over and keeps its area", "It makes its area smaller", "It presses it flat", "It keeps its area and doesn't turn it over"],
+          "right": 0,
+          "why": ["The size 1 says that the area stays. The minus says that the picture is turned over.", "The area is multiplied by 1, the size of the determinant. The minus stands for something else.", "Flat would be a determinant of 0.", "Then it would be +1."]
+        },
+        {
+          "ask": "For which $k$ does $\\matrix{6 & k \\\\ 4 & 2}$ press everything flat?",
+          "number": 3, "before": "$k =$",
+          "hint": "The determinant must be 0.",
+          "why": "$6 \\cdot 2 - k \\cdot 4 = 0$ gives $k = 3$. Then both columns lie on one line: $(6, 4)$ is twice $(3, 2)$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is $\\grid{3 & -2 \\\\ 5 & 1}$?",
+          "number": 13,
+          "hint": "Take care with the signs: $3 \\cdot 1 - (-2) \\cdot 5$.",
+          "why": "$3 + 10 = 13$."
+        },
+        {
+          "ask": "A picture of 12 cm² is moved by $\\matrix{0.5 & 0 \\\\ 0 & 0.5}$. What is its area then?",
+          "number": 3, "unit": "cm²",
+          "hint": "The determinant is $0.5 \\cdot 0.5$.",
+          "why": "The determinant is 0.25, and $0.25 \\cdot 12 = 3$. Half as wide and half as high is a quarter of the area."
+        },
+        {
+          "ask": "$\\det A = 3$ and $\\det B = -2$. What is $\\det(A \\cdot B)$?",
+          "number": -6,
+          "hint": "One factor for the area comes after the other.",
+          "why": "$3 \\cdot (-2) = -6$: areas get 6 times as large, and the sheet is turned over once."
+        },
+        {
+          "ask": "What is the determinant of any turn about $(0, 0)$?",
+          "options": ["1", "0", "−1", "It depends on the angle"],
+          "right": 0,
+          "why": ["A turn changes no area and doesn't turn the sheet over. In numbers: $\\cos^2\\theta + \\sin^2\\theta = 1$.", "At 0 everything would be flat.", "Below 0 the picture would be mirrored, and a turn doesn't do that.", "At each angle, a turned picture is as large as before."]
+        }
+      ],
+      "keep": "The determinant is the factor by which a matrix changes every area. Below 0 it turns over, at 0 all is flat.",
+      "sources": ["Gilbert Strang, Introduction to Linear Algebra, 5th edition, section 5.3: Cramer's Rule, Inverses, and Volumes", "NCERT, Mathematics, Textbook for Class XII, chapter 4: Determinants"]
+    },
+    {
+      "id": "matrix-way-back",
+      "title": "The inverse matrix",
+      "about": "The move that takes everything back",
+      "minutes": 5,
+      "guess": {
+        "ask": "The sun is straight overhead, and a bent wire throws a shadow on flat ground. You see only the shadow. Can you tell the shape of the wire?",
+        "options": ["No, many wires have the same shadow", "Yes, always", "Yes, if the shadow is sharp enough"],
+        "right": 0,
+        "then": "How high each part is can't be seen in the shadow. Where many things land on the same place, there is no way back."
+      },
+      "move": {
+        "visual": "math-matrix-way-back",
+        "say": "A matrix moves the left plane onto the right one. Pull the point [b:after] the move, and see [a:where it came from]. The tile shows what becomes of a square, 1 by 1.",
+        "tasks": [
+          { "check": "start", "ask": "Find the place where the point $(2, 1)$ lands.", "done": "$(4, 0)$. Each place on the right belongs to exactly one on the left, so there is a way back." },
+          { "check": "unit", "ask": "Pull the point [b:after] the move to $(1, 0)$.", "done": "It came from $(0.5, 0.25)$. This is the first column of the matrix that leads back." },
+          { "check": "flat", "ask": "Choose the second matrix. Then find a place on the right that something lands on.", "done": "Only the places on one line are reached, and each of them from a whole line on the left. No matrix can lead back." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The matrix that takes every point back is the **inverse** of $A$, written $A^{-1}$. First $A$ and then $A^{-1}$ changes nothing: that is the **identity** $I$.",
+          "For two by two: swap the numbers at the top left and bottom right, change the signs of the other two, and divide all of them by the determinant.",
+          "The first matrix in the drawing has the determinant $1 \\cdot 2 - 2 \\cdot (-1) = 4$, so its inverse is $\\frac{1}{4} \\matrix{2 & -2 \\\\ 1 & 1}$. The second has the determinant 0. It is flat, and has no inverse."
+        ],
+        "formula": ["A^{-1} = \\matrix{a & b \\\\ c & d}^{-1} = \\frac{1}{ad - bc} \\matrix{d & -b \\\\ -c & a}", "A^{-1} \\cdot A = \\matrix{1 & 0 \\\\ 0 & 1} = I"],
+        "terms": [["Identity", "The matrix that leaves every point where it is. It does what 1 does for numbers"]],
+        "more": ["$A^{-1}$ is read “A inverse”. It is not 1 divided by $A$: there is no division by a matrix. An area that $A$ makes 4 times as large gets back to its size, so the inverse has the determinant $\\frac{1}{4}$."]
+      },
+      "questions": [
+        {
+          "ask": "Which of these matrices has no inverse?",
+          "options": ["$\\matrix{2 & 4 \\\\ 1 & 2}$", "$\\matrix{2 & 1 \\\\ 1 & 2}$", "$\\matrix{0 & 1 \\\\ 1 & 0}$", "$\\matrix{1 & 0 \\\\ 0 & -1}$"],
+          "right": 0,
+          "why": ["$2 \\cdot 2 - 4 \\cdot 1 = 0$: it presses the plane onto a line.", "Its determinant is $4 - 1 = 3$, so there is a way back.", "Its determinant is −1, not 0. This mirror is its own inverse.", "Its determinant is −1, not 0. Mirroring twice brings all back."]
+        },
+        {
+          "ask": "What is the number at the top left of the inverse of $\\matrix{3 & 1 \\\\ 5 & 2}$?",
+          "number": 2,
+          "hint": "The determinant is $3 \\cdot 2 - 1 \\cdot 5$.",
+          "why": "The determinant is 1, so nothing changes by dividing. The inverse is $\\matrix{2 & -1 \\\\ -5 & 3}$."
+        },
+        {
+          "ask": "$A$ is a turn by 30° to the left. What does $A^{-1}$ do?",
+          "options": ["It turns by 30° to the right", "It turns by 30° to the left", "It mirrors the picture", "It turns by 180°"],
+          "right": 0,
+          "why": ["That brings each point back to where it was.", "Then it would be turned by 60° in the end.", "A mirrored picture isn't the one from before.", "Then it would be turned by 210° in the end."]
+        },
+        {
+          "ask": "What is the inverse of $\\matrix{2 & 0 \\\\ 0 & 4}$?",
+          "options": ["$\\matrix{0.5 & 0 \\\\ 0 & 0.25}$", "$\\matrix{-2 & 0 \\\\ 0 & -4}$", "$\\matrix{4 & 0 \\\\ 0 & 2}$"],
+          "right": 0,
+          "why": ["What was made 2 times as wide and 4 times as high becomes half as wide and a quarter as high.", "This stretches further, and turns the picture round. It doesn't take it back.", "The two numbers are swapped, but they must be divided by the determinant, 8, as well."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the number at the top right of the inverse of $\\matrix{4 & 2 \\\\ 1 & 1}$?",
+          "number": -1,
+          "hint": "Change the sign of the 2, and divide by the determinant.",
+          "why": "The determinant is $4 - 2 = 2$, and $-2$ divided by 2 is $-1$."
+        },
+        {
+          "ask": "$\\det A = 4$. What is $\\det A^{-1}$?",
+          "number": 0.25,
+          "hint": "Both factors together must be 1.",
+          "why": "$4 \\cdot 0.25 = 1$. The area gets its old size back."
+        },
+        {
+          "ask": "A picture is moved first by $A$ and then by $B$. Which product takes it back?",
+          "options": ["$A^{-1} \\cdot B^{-1}$", "$B^{-1} \\cdot A^{-1}$", "$B \\cdot A$"],
+          "right": 0,
+          "why": ["The last move is undone first, and the first one to act stands on the right. It is like shoes and socks: the shoes come off first.", "This undoes $A$ first, but $B$ still lies on top of it.", "This makes both moves once more."]
+        }
+      ],
+      "keep": "A matrix can be taken back exactly when its determinant isn't 0.",
+      "sources": ["OpenStax, Precalculus 2e, section 9.7: Solving Systems with Inverses", "NCERT, Mathematics, Textbook for Class XII, chapter 4: Determinants"]
+    },
+    {
+      "id": "matrix-ratio-of-areas",
+      "title": "Two equations, one goal",
+      "about": "Cramer's rule as a ratio of areas",
+      "minutes": 6,
+      "guess": {
+        "ask": "In a town all streets run in one of two directions, not at a right angle. You may go forward and back. How many pairs of distances, one for each direction, lead from your door to the station?",
+        "options": ["Exactly one", "None, unless you are lucky", "As many as you like"],
+        "right": 0,
+        "then": "Walking back counts as negative. The way can have many corners, but how far you go in each direction in all is fixed."
+      },
+      "move": {
+        "visual": "math-matrix-ratio-of-areas",
+        "say": "Two equations, $3\\a{x} - \\b{y} = 3$ and $\\a{x} + \\b{y} = 5$, ask one thing: how much of the arrows [a:a] and [b:b] leads to the goal [d:g]? Pull both.",
+        "tasks": [
+          { "check": "goal", "ask": "Bring the far corner of the parallelogram onto the goal [d:g].", "done": "$\\a{x} = 2$ and $\\b{y} = 3$. Both equations are true at once, as both parts of the arrow are right." },
+          { "check": "tiles", "ask": "Choose Compare areas. Slide the corner from [d:g] along the line, until the shape covers whole tiles.", "done": "The shape kept its base [b:b] and its height, so its area too. It is as large as 2 tiles, and that is [a:x]." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The numbers in front of $x$ are one arrow, those in front of $y$ the other, and the right sides are the goal. In one line: $A \\cdot \\matrix{x \\\\ y} = \\vec{g}$. If $A$ has an inverse, the answer is $A^{-1} \\cdot \\vec{g}$.",
+          "Or compare areas. The parallelogram on [d:g] and [b:b] slides along [b:b], keeps its area, and becomes $x$ tiles. So $x$ is its area divided by the area of one tile: $8 \\div 4 = 2$.",
+          "This is **Cramer's rule**. Below stands the determinant of the two arrows. Above, the goal takes the place of the arrow you ask for. For $y$ it is $12 \\div 4 = 3$."
+        ],
+        "formula": ["\\a{x} = \\frac{\\grid{\\d{3} & \\b{-1} \\\\ \\d{5} & \\b{1}}}{\\grid{\\a{3} & \\b{-1} \\\\ \\a{1} & \\b{1}}} = \\frac{8}{4}", "\\b{y} = \\frac{\\grid{\\a{3} & \\d{3} \\\\ \\a{1} & \\d{5}}}{\\grid{\\a{3} & \\b{-1} \\\\ \\a{1} & \\b{1}}} = \\frac{12}{4}"],
+        "more": ["If the determinant below is 0, both arrows lie on one line. Then a goal beside that line can't be reached at all, and one on it can be reached in endlessly many ways. For many equations at once, computers use a faster method than this rule."]
+      },
+      "questions": [
+        {
+          "ask": "Work out $x$: $2x + y = 7$ and $x + 3y = 11$.",
+          "number": 2, "before": "$x =$",
+          "hint": "Below: $2 \\cdot 3 - 1 \\cdot 1$. Above: 7 and 11 take the place of the first column.",
+          "why": "$\\frac{7 \\cdot 3 - 1 \\cdot 11}{2 \\cdot 3 - 1 \\cdot 1} = \\frac{10}{5} = 2$. Then $y = 3$, and both equations hold."
+        },
+        {
+          "ask": "$4x + 2y = 10$ and $x + 3y = 5$. Which determinant stands above for $y$?",
+          "options": ["$\\grid{4 & 10 \\\\ 1 & 5}$", "$\\grid{10 & 2 \\\\ 5 & 3}$", "$\\grid{4 & 2 \\\\ 10 & 5}$", "$\\grid{4 & 2 \\\\ 1 & 3}$"],
+          "right": 0,
+          "why": ["For $y$, the right sides take the place of the second column.", "This one is for $x$: the first column was replaced.", "The right sides belong in a column, not in a row.", "This is the determinant of the two arrows. It stands below."]
+        },
+        {
+          "ask": "The determinant of two equations is 0. How many solutions can they have?",
+          "options": ["None, or endlessly many", "Exactly one", "Exactly two"],
+          "right": 0,
+          "why": ["Both arrows lie on one line. The goal is beside it, or it is on it.", "For exactly one, the two arrows must point in different directions.", "If there were two, all points of the line through them would be solutions too."]
+        },
+        {
+          "ask": "$A^{-1} = \\matrix{2 & -1 \\\\ -5 & 3}$, and $A \\cdot \\matrix{x \\\\ y} = \\matrix{4 \\\\ 7}$. What is $x$?",
+          "number": 1, "before": "$x =$",
+          "hint": "Multiply $A^{-1}$ by the goal.",
+          "why": "$2 \\cdot 4 - 1 \\cdot 7 = 1$. And $y = -5 \\cdot 4 + 3 \\cdot 7 = 1$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Work out $y$: $3x + 2y = 12$ and $x + 2y = 8$.",
+          "number": 3, "before": "$y =$",
+          "hint": "Above: $3 \\cdot 8 - 12 \\cdot 1$.",
+          "why": "$\\frac{24 - 12}{6 - 2} = \\frac{12}{4} = 3$. Then $x = 2$."
+        },
+        {
+          "ask": "How many solutions do $x + 2y = 3$ and $2x + 4y = 5$ have?",
+          "options": ["None", "One", "Endlessly many"],
+          "right": 0,
+          "why": ["Twice the first equation says $2x + 4y = 6$. It can't be 5 at the same time.", "The determinant is $1 \\cdot 4 - 2 \\cdot 2 = 0$, so it can't be one.", "Then the second equation would have to be twice the first, with a 6 on the right."]
+        },
+        {
+          "ask": "2 adults and 3 children pay 27 for the museum. 1 adult and 2 children pay 16. What does an adult pay?",
+          "number": 6,
+          "hint": "$2x + 3y = 27$ and $x + 2y = 16$. The determinant below is $4 - 3$.",
+          "why": "$x = \\frac{27 \\cdot 2 - 3 \\cdot 16}{1} = 54 - 48 = 6$. A child pays 5."
+        }
+      ],
+      "keep": "Two equations ask how much of each arrow leads to a goal, and the answer is a ratio of two areas.",
+      "sources": ["OpenStax, Precalculus 2e, section 9.8: Solving Systems with Cramer's Rule", "Gilbert Strang, Introduction to Linear Algebra, 5th edition, section 5.3: Cramer's Rule, Inverses, and Volumes"]
+    }
+  ]
+}
