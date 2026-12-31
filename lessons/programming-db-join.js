@@ -22,7 +22,7 @@ visual('programming-db-join', (stage) => {
   stage.drawn(() => {
     if (!stage.held) slide = Math.round(slide);
     shapes.clear();
-    text(112, 14, 'SELECT name, book', '', mono);
+    text(112, 14, 'SELECT book, name', '', mono);
     text(112, 32, left ? 'FROM readers LEFT JOIN loans' : 'FROM readers JOIN loans', '', mono);
     text(112, 50, 'ON readers.id = loans.reader', '', `${mono};font-weight:600`);
     text(118, Y(0) - 8, 'reader', 'a');

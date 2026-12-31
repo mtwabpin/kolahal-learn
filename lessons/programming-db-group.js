@@ -32,7 +32,7 @@ visual('programming-db-group', (stage) => {
           text(44, TOP + r * ROW + 15, l[1], `fill:var(--text);opacity:${Math.max(0, 1 - 2 * t)}${by === 1 ? ';font-weight:700' : ''}`);
         }
         const inside = how === 0 && done ? '1' : how === 2 && done ? '' : l[2];
-        if (inside !== '' && w > 8) text(x + (w - 2 * t) / 2, y + tall() / 2 + 5, inside, 'fill:var(--text)', 'middle');
+        if (inside !== '' && w > 8) text(x + (w - 2 * t) / 2, y + tall() / 2 + 5, inside, `fill:var(--text);opacity:${limit(Math.max(1 - 6 * t, 6 * t - 5), 0, 1)}`, 'middle'); // on the way the bricks pass each other
         end += last;
       });
       if (done) {

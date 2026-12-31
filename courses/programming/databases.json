@@ -21,7 +21,7 @@
         "tasks": [
           { "check": "short", "ask": "Ask for all books with fewer than 150 pages.", "done": "4 rows meet the condition. Each row is tested by itself, whatever stands above or below it." },
           { "check": "title", "ask": "You only want their titles. Take the other two columns out.", "done": "Pages still decides which rows stay, although it isn't shown in the answer." },
-          { "check": "both", "ask": "Now ask for comics with fewer than 100 pages.", "done": "`AND`: both conditions have to be true. “Zig Zag” is a comic, but it has 120 pages." },
+          { "check": "both", "ask": "Now ask for comics with fewer than 100 pages.", "done": "`AND`: both conditions have to be true. \"Zig Zag\" is a comic, but it has 120 pages." },
           { "check": "either", "ask": "Change `AND` to `OR`.", "done": "Now one true condition is enough, so more rows stay: every comic, and every book under 100 pages." }
         ]
       },
@@ -50,7 +50,7 @@
           "ask": "You want all comics and all stories. Which condition gives them?",
           "options": ["`kind = 'comic' OR kind = 'story'`", "`kind = 'comic' AND kind = 'story'`", "`kind = 'comic, story'`"],
           "right": 0,
-          "why": ["Each row is tested alone, and it is one or the other.", "A row has one kind. None is both, so the answer would be empty.", "This looks for a kind with the name “comic, story”. No book has it."]
+          "why": ["Each row is tested alone, and it is one or the other.", "A row has one kind. None is both, so the answer would be empty.", "This looks for a kind with the name \"comic, story\". No book has it."]
         },
         {
           "ask": "8 books are comics, 10 have fewer than 100 pages, and 3 are both. How many rows does `kind = 'comic' OR pages < 100` give?",
@@ -87,7 +87,7 @@
         }
       ],
       "keep": "Say what a row has to be like, not how to find it.",
-      "sources": ["PostgreSQL documentation, Tutorial, section 2.5: Querying a Table", "SQLite documentation, SELECT", "A. Silberschatz, H. F. Korth, S. Sudarshan, Database System Concepts, chapter 3: Introduction to SQL"]
+      "sources": ["PostgreSQL documentation, Tutorial, section 2.5: Querying a Table", "SQLite documentation, SELECT", "A. Silberschatz, H. F. Korth, S. Sudarshan, Database System Concepts, 7th edition, chapter 3: Introduction to SQL"]
     },
     {
       "id": "db-order-by",
@@ -107,7 +107,7 @@
           { "check": "gold", "ask": "Sort by gold, the most first.", "done": "The Wolves lead. But Foxes and Bears both have 3, and nothing in the question says which of them comes first." },
           { "check": "tie", "ask": "Settle the ties with silver.", "done": "The Bears have more silver than the Foxes, so they come second. Silver only counts where gold is equal." },
           { "check": "three", "ask": "Keep only the first three.", "done": "`LIMIT 3`: Wolves, Bears, Foxes. It cuts after sorting." },
-          { "check": "name", "ask": "Now sort by the name of the team, from A to Z.", "done": "Bears, Foxes, Hawks. No two names are equal, so a second column would change nothing." }
+          { "check": "name", "ask": "Now sort by the name of the team, from A to Z.", "done": "Bears, Foxes and Hawks come first. No two names are equal, so a second column would change nothing." }
         ]
       },
       "name": {
@@ -258,7 +258,7 @@
         }
       ],
       "keep": "GROUP BY makes one row for each different value, and you say what the row should tell.",
-      "sources": ["PostgreSQL documentation, Tutorial, section 2.7: Aggregate Functions", "A. Silberschatz, H. F. Korth, S. Sudarshan, Database System Concepts, section 3.7: Aggregate Functions"]
+      "sources": ["PostgreSQL documentation, Tutorial, section 2.7: Aggregate Functions", "A. Silberschatz, H. F. Korth, S. Sudarshan, Database System Concepts, 7th edition, section 3.7: Aggregate Functions"]
     },
     {
       "id": "db-one-place",
@@ -291,7 +291,7 @@
           ["Foreign key", "The key of a row in another table, such as the reader's number in a loan"],
           ["Normalization", "Splitting tables so that each fact is stored once"]
         ],
-        "more": ["There is another gain. If Ola brings back her only book and the loan is deleted from the single table, her phone number is gone too. With two tables it stays. In the drawing the names are the key, because there are only three. Sometimes a copy is kept on purpose, to be faster. Then a program has to keep it right."]
+        "more": ["There is another gain. If Ola brings back her only book and the loan is deleted from the single table, her phone number is gone too. With two tables it stays. In the drawing the names are the key, because no two readers have the same one. Sometimes a copy is kept on purpose, to be faster. Then a program has to keep it right."]
       },
       "questions": [
         {
@@ -340,7 +340,7 @@
         }
       ],
       "keep": "Store each fact once, and point to it from everywhere else.",
-      "sources": ["A. Silberschatz, H. F. Korth, S. Sudarshan, Database System Concepts, chapter 7: Relational Database Design", "W. Kent, A Simple Guide to Five Normal Forms in Relational Database Theory, Communications of the ACM 26 (1983)"]
+      "sources": ["A. Silberschatz, H. F. Korth, S. Sudarshan, Database System Concepts, 7th edition, chapter 7: Relational Database Design", "W. Kent, A Simple Guide to Five Normal Forms in Relational Database Theory, Communications of the ACM 26 (1983)"]
     },
     {
       "id": "db-join",
@@ -357,7 +357,7 @@
         "visual": "programming-db-join",
         "say": "Slide the readers up and down. Where a [a:number] of theirs meets the same number in a loan, the two rows belong together.",
         "tasks": [
-          { "check": "kite", "ask": "Who has “Red Kite”? Slide until its row is matched.", "done": "Reader 2 is Ben. His row and the loan became one row of the answer." },
+          { "check": "kite", "ask": "Who has \"Red Kite\"? Slide until its row is matched.", "done": "Reader 2 is Ben. His row and the loan became one row of the answer." },
           { "check": "all", "ask": "Find the name for all five loans.", "done": "All five have a name now. Ben and Dev come up twice, because they have two books each. No loan matches Cleo." },
           { "check": "alone", "ask": "Get Cleo into the answer with `LEFT JOIN`. For that, all 20 pairs have to be compared.", "done": "Now each reader comes up at least once. Cleo has no loan, so the place for the book is empty: `NULL`." }
         ]
@@ -367,7 +367,7 @@
           "A **join** takes each row of one table with each row of the other, and keeps the pairs for which the condition after `ON` is true. Here that is: the same number.",
           "A row that matches twice comes up twice. A row that matches nothing isn't in the answer. `LEFT JOIN` keeps **all** rows of the table on its left, and fills up with `NULL` where nothing matches."
         ],
-        "code": ["SELECT name, book", "FROM readers JOIN loans", "ON readers.id = loans.reader"],
+        "code": ["SELECT book, name", "FROM readers JOIN loans", "ON readers.id = loans.reader"],
         "terms": [["NULL", "No value. It isn't 0 and isn't an empty text"], ["readers.id", "The column id of the table readers"]],
         "more": ["With 4 readers and 5 loans there are 4 · 5 = 20 pairs. A real database gets the same answer without looking at every pair, for example with an index or a hash table. It chooses the way by itself."]
       },
@@ -418,7 +418,7 @@
         }
       ],
       "keep": "A join puts rows side by side where their keys are the same.",
-      "sources": ["PostgreSQL documentation, Tutorial, section 2.6: Joins Between Tables", "A. Silberschatz, H. F. Korth, S. Sudarshan, Database System Concepts, section 4.1: Join Expressions"]
+      "sources": ["PostgreSQL documentation, Tutorial, section 2.6: Joins Between Tables", "A. Silberschatz, H. F. Korth, S. Sudarshan, Database System Concepts, 7th edition, section 4.1: Join Expressions"]
     },
     {
       "id": "db-index",
@@ -426,7 +426,7 @@
       "about": "Four pages instead of hundreds",
       "minutes": 5,
       "guess": {
-        "ask": "A table has 8000 books, 20 on each page of the disk, in no order. How many pages must be read to find one book by its number, if there is an index?",
+        "ask": "A disk is read in pages. A table has 8000 books, 20 on each page, in no order. How many pages must be read to find one book by its number, if there is an index?",
         "options": ["About 200, half of them", "About 20", "4"],
         "right": 2,
         "then": "Three pages of the index and one of the table. Each step leaves a twentieth of what was left."
@@ -448,7 +448,7 @@
         "code": ["CREATE INDEX by_number", "ON books (number)"],
         "terms": [["B-tree", "The usual form of such an index: a tree in which each page has many branches"]],
         "more": [
-          "An index has its price. It takes space, and each time a row is added, changed or deleted, it has to be brought up to date too. So you make one for columns that are often searched, not for all. An index of the numbers doesn't help when you search for a title.",
+          "An index has its price. It takes space, and each time a row is added or deleted, or the value in its column changes, it has to be brought up to date too. So you make one for columns that are often searched, not for all. An index of the numbers doesn't help when you search for a title.",
           "Real pages hold hundreds of entries, so three or four levels are enough for many millions of rows. They are also not quite full, so that something can be added."
         ]
       },
@@ -467,7 +467,7 @@
         },
         {
           "ask": "Why not make an index for every column?",
-          "options": ["Each change to a row would have to be made in every index too", "A table can have only one index", "Then queries would give wrong answers"],
+          "options": ["Each new row would have to be entered in every index too", "A table can have only one index", "Then queries would give wrong answers"],
           "right": 0,
           "why": ["Reading gets faster, writing slower. Each one also takes space.", "It can have several.", "An index changes how fast an answer comes, not the answer."]
         },
@@ -499,7 +499,7 @@
         }
       ],
       "keep": "An index is a sorted list beside the table: faster to search, more work to change.",
-      "sources": ["PostgreSQL documentation, chapter 11: Indexes", "M. Winand, SQL Performance Explained, chapter 1: Anatomy of an Index", "T. H. Cormen and others, Introduction to Algorithms, chapter 18: B-Trees"]
+      "sources": ["PostgreSQL documentation, chapter 11: Indexes", "M. Winand, SQL Performance Explained, the chapter Anatomy of an Index", "T. H. Cormen and others, Introduction to Algorithms, chapter 18: B-Trees"]
     }
   ]
 }

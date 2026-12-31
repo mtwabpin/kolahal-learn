@@ -3,7 +3,7 @@ visual('programming-db-once', (stage) => {
   const W = 360, H = 292, TOP = 84, ROW = 33, X = [6, 110, 172], GAP = 48, WIDE = [104, 58, 70];
   const LOANS = [['Red Kite', 'Kim'], ['Moon Dogs', 'Ola'], ['Ice Map', 'Kim'], ['Old Salt', 'Raj'], ['Bee Book', 'Kim']], NEWS = ['90 17', '64 52', '71 38', '26 05'];
   const phones = ['20 41', '33 10', '20 41', '58 27', '20 41'];
-  let news = 0, pull = 0, asked = 0, said = ''; // news: Kim's newest number. asked: how often there was a further one
+  let news = 0, pull = 0, once = false, said = ''; // news: Kim's newest number. once: whether it was entered while there were two tables
   const kims = () => LOANS.flatMap(([, who], i) => (who === 'Kim' ? [phones[i]] : [])), numbers = () => new Set(kims()).size;
   const right = () => kims().every((p) => p === NEWS[news]);
   /** The rows of the second table: each reader with a number once. Two numbers for one reader are two rows. */
@@ -16,6 +16,7 @@ visual('programming-db-once', (stage) => {
     const who = LOANS[rows[0]][1];
     said = who === 'Kim' ? '' : `${who}'s number hasn't changed`;
     if (who === 'Kim') for (const i of rows) phones[i] = NEWS[news];
+    if (who === 'Kim') once = pull === 1 && news > 0;
   }
   const svg = stage.svg(W, H, 'A table of loans in which a phone number stands several times, and which can be pulled apart into two tables');
   const shapes = svg.group(), foot = TOP + LOANS.length * ROW;
@@ -74,14 +75,14 @@ visual('programming-db-once', (stage) => {
     axes: [{ label: 'Pull the table apart', min: 0, max: 1, step: 1, get: () => pull, set: (v) => { pull = v; said = ''; }, say: (v) => (v ? 'two tables' : 'one table') }],
   });
   stage.numbers(() => said || (numbers() > 1 ? `[c:Kim has ${numbers()} different numbers here]` : `Kim's number stands in **${pull ? 1 : 3}** ${pull ? 'place' : 'places'}`));
-  stage.buttons([['Another new number', () => { news = (news + 1) % NEWS.length; asked++; said = ''; }]]);
+  stage.buttons([['Another new number', () => { news = news % (NEWS.length - 1) + 1; once = false; said = ''; }]]);
   const all = () => LOANS.forEach(([, who], i) => { if (who === 'Kim') phones[i] = NEWS[news]; });
   return {
-    checks: { all: () => right(), apart: () => pull === 1 && pairs().length === 3, again: () => pull === 1 && asked > 0 && right() },
+    checks: { all: () => right(), apart: () => pull === 1 && pairs().length === 3, again: () => pull === 1 && once && right() },
     solve: {
       all: () => { all(); stage.update(); },
       apart: () => { all(); pull = 1; stage.update(); },
-      again: () => { pull = 1; news = 1; asked = 1; all(); stage.update(); },
+      again: () => { pull = 1; news = 1; once = true; all(); stage.update(); },
     },
     film: {
       all: async (film) => { for (const i of [0, 2, 4]) { await film.tap(205, TOP + i * ROW + 16); await film.wait(0.5); } },

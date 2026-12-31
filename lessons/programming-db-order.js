@@ -16,7 +16,7 @@ visual('programming-db-order', (stage) => {
   }
   const svg = stage.svg(W, H, 'Six teams with their medals as they are stored, and lines to the same teams in the order of the answer');
   const shapes = svg.group(), Y = (r) => TOP + r * ROW + ROW / 2;
-  const sql = (y, text, c) => shapes.add('text', { x: 8, y, class: c, style: 'font-family:var(--mono);fill:var(--c,var(--text));white-space:pre' }, text);
+  const sql = (y, text, c) => shapes.add('text', { x: 8, y, class: c, style: `font-family:var(--mono);fill:var(--c,var(--text));white-space:pre${text.length > 43 ? ';font-size:11px' : ''}` }, text);
   stage.drawn(() => {
     shapes.clear();
     sql(14, 'SELECT * FROM medals');
@@ -61,7 +61,7 @@ visual('programming-db-order', (stage) => {
     axes: [{ label: 'How many rows of the answer', min: 1, max: N, step: 1, get: () => first, set: (v) => { first = v; } }],
   });
   const ties = () => { const l = sorted(); return keys.length ? l.filter((t, i) => i && compare(l[i - 1], t) === 0).length : 0; };
-  stage.numbers(() => (!keys.length ? 'No order asked for: any order is right' : ties() ? `[c:=] ${ties() === 1 ? 'a tie' : `${ties()} ties`}: which comes first isn't settled` : 'Each place is settled'));
+  stage.numbers(() => (!keys.length ? (first < N ? `No order asked for: any ${first === 1 ? 'row is' : `${first} rows are`} right` : 'No order asked for: any order is right') : ties() ? `[c:=] ${ties() === 1 ? 'a tie' : `${ties()} ties`}: which comes first isn't settled` : 'Each place is settled'));
   stage.buttons([['Clear the order', () => { keys = []; }]]);
   const by = (...cols) => keys.length === cols.length && cols.every((c, i) => keys[i][0] === c && keys[i][1]);
   const set = (list, n) => () => { keys = list.map((k) => [...k]); first = n; stage.update(); };
