@@ -22,9 +22,11 @@ visual('math-matrix-known-moves', (stage) => {
   svg.add('path', { d, class: 'grid' });
   svg.add('path', { d: path([[-4.05, 0], [4.05, 0]], '') + path([[0, -3.4], [0, 3.4]], ''), class: 'axis' });
   svg.add('path', { d: [...BODY, ...WHEELS].map((s) => path(s)).join(''), class: 'f dashed' });
-  const guide = svg.add('path', { class: 'e dashed bold' });
-  const body = svg.add('path', { class: 'd area bold' }), wheels = svg.add('path', { class: 'd solid' });
-  const arrows = ['a', 'b'].map((c) => svg.arrow(`${c} heavy`));
+  const cut = svg.add('clipPath', { id: 'lorry-sheet' });
+  cut.append(svg.add('rect', { x: 0, y: 0, width: W, height: H }));
+  const inside = svg.group({ 'clip-path': 'url(#lorry-sheet)' }), guide = inside.add('path', { class: 'e dashed bold' });
+  const body = inside.add('path', { class: 'd area bold' }), wheels = inside.add('path', { class: 'd solid' });
+  const arrows = ['a', 'b'].map((c) => svg.arrow(`${c} heavy`)), names = ['a', 'b'].map((c) => svg.add('text', { class: `${c} strong middle` }, c));
   const halo = svg.add('circle', { r: 14, class: 'e halo' }), grip = svg.add('circle', { r: 8, class: 'e grip' });
 
   const PLACE = [
@@ -37,7 +39,12 @@ visual('math-matrix-known-moves', (stage) => {
     svg.set(wheels, { d: WHEELS.map((s) => path(s.map(move))).join('') });
     const frame = [[0, 0], [FRAME[0], 0], FRAME, [0, FRAME[1]]].map(move);
     svg.set(guide, { d: kind === 0 ? path([[0, 0], at], '') : kind === 1 ? path([at, at.map((v) => -v)], '') : path(frame) });
-    [[p, r], [q, s]].forEach((v, k) => arrows[k].to(CX, CY, ...see(v)));
+    [[p, r], [q, s]].forEach((v, k) => {
+      arrows[k].to(CX, CY, ...see(v));
+      // Beside the tip, a on the right of its arrow and b on the left of it.
+      const [x, y] = see(v), l = Math.hypot(...v), side = k ? -14 : 14;
+      svg.set(names[k], { x: x + side * v[1] / l, y: y + side * v[0] / l + 5 });
+    });
     const [x, y] = see(at);
     for (const e of [halo, grip]) svg.set(e, { cx: x, cy: y });
   }

@@ -20,7 +20,7 @@ visual('math-matrix-area-map', (stage) => {
     if (y > 20 && y < H - 4) map.add('text', { x, y: y - (left ? 5 : 1), class: left ? '' : 'end' }, say(k));
   }
   svg.add('path', { d: path([[0, 0], [1, 0], [1, 1], [0, 1]], 'Z'), class: 'f dashed' });
-  const sheet = svg.add('path', {}), letter = svg.add('path', {}), first = svg.arrow('a bold'), second = svg.arrow('b bold');
+  const shown = svg.group({ 'clip-path': 'url(#map)' }), sheet = shown.add('path', {}), letter = shown.add('path', {}), first = svg.arrow('a bold'), second = svg.arrow('b bold');
   first.to(CX, CY, ...see(a));
   svg.add('text', { x: see(a)[0] + 14, y: see(a)[1] + 14, class: 'a strong middle' }, 'a');
   const halo = svg.add('circle', { r: 14, class: 'b area', style: 'stroke-opacity:.5' }), name = svg.add('text', { class: 'b strong middle' }, 'b');
@@ -31,7 +31,7 @@ visual('math-matrix-area-map', (stage) => {
     svg.set(letter, { d: path(F.map(move), 'Z'), class: `${c} solid plain` });
     second.to(CX, CY, x, y);
     svg.set(halo, { cx: x, cy: y });
-    svg.set(name, { x: x + b[0] / l * 24, y: y - b[1] / l * 22 + 5 });
+    svg.set(name, { x: x + b[0] / l * 24, y: Math.max(14, y - b[1] / l * 22 + 5) });
   }
   stage.drawn(draw);
   stage.numbers(() => {

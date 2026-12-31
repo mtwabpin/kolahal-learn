@@ -17,11 +17,12 @@ visual('math-matrix-moves-plane', (stage) => {
   svg.set(axes, { d: `${path([[-9, 0], [9, 0]])}${path([[0, -9], [0, 9]])}` });
   inside.add('path', { d: BOAT.map((s) => path(s, 'Z')).join(''), class: 'f dashed' });
   const boat = inside.add('path', { class: 'e area' });
-  const ways = [svg.add('path', { class: 'a dashed bold' }), svg.add('path', { class: 'b dashed bold' })];
+  const ways = [inside.add('path', { class: 'a dashed bold' }), inside.add('path', { class: 'b dashed bold' })];
   const star = Array.from({ length: 10 }, (_, k) => { const r = (k % 2 ? 5 : 12) / U, t = TAU * (k / 20 + 0.25) + k * TAU / 20; return [STAR[0] + r * Math.cos(t), STAR[1] + r * Math.sin(t)]; });
   svg.add('path', { d: path(star, 'Z'), class: 'd area bold' });
   const arrows = ['a', 'b'].map((c) => ({ halo: svg.add('circle', { r: 14, class: `${c} area`, style: 'stroke-opacity:.5' }), arrow: svg.arrow(`${c} bold`), name: svg.add('text', { class: `${c} strong middle` }, c) }));
-  const dot = svg.add('circle', { r: 6, class: 'd dot' }), name = svg.add('text', { class: 'd strong' }, 'P');
+  // P can go out of the picture. Its place is in the numbers too.
+  const over = svg.group({ 'clip-path': 'url(#sheet)' }), dot = over.add('circle', { r: 6, class: 'd dot' }), name = over.add('text', { class: 'd strong' }, 'P');
 
   function draw() {
     let d = '';
@@ -34,7 +35,7 @@ visual('math-matrix-moves-plane', (stage) => {
       arrow.to(CX, CY, x, y);
       // Beside the arrow, a on its right and b on its left: the dashed way to P goes straight on from a.
       const side = k ? -1 : 1;
-      svg.set(name, { x: x + (v[0] * 12 + side * v[1] * 21) / l, y: y - (v[1] * 12 - side * v[0] * 21) / l + 5 });
+      svg.set(name, { x: limit(x + (v[0] * 12 + side * v[1] * 21) / l, 8, W - 8), y: limit(y - (v[1] * 12 - side * v[0] * 21) / l + 5, 13, H - 5) });
     });
     const p = move([2, 1]), corner = move([2, 0]);
     svg.set(ways[0], { d: path([a, corner]) });

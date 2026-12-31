@@ -19,13 +19,17 @@ visual('math-matrix-order-of-moves', (stage) => {
   for (let k = -4; k <= 4; k++) d += `M${CX + k * U} 2V${H - 2}` + (Math.abs(k) < 4 ? `M6 ${CY + k * U}H${W - 6}` : '');
   svg.add('path', { d, class: 'grid' });
   svg.add('path', { d: `M6 ${CY}H${W - 6}M${CX} 2V${H - 2}`, class: 'axis' });
-  const goals = [['M', 'R', 'A', 60, -62], ['R', 'M', 'B', -58, 66]].map(([p, q, name, x, y]) => {
+  const goals = [['M', 'R', '1', 60, -62], ['R', 'M', '2', -58, 66]].map(([p, q, name, x, y]) => {
     svg.add('path', { d: path(times(MOVES[p], MOVES[q])), class: 'd dashed bold' });
     svg.add('text', { x: CX + x, y: CY + y, class: 'd strong middle' }, name);
     return times(MOVES[p], MOVES[q]).join();
   });
-  const trail = [svg.add('path', { class: 'f' }), svg.add('path', { class: 'f' })];
-  const key = svg.add('path', { class: 'e area bold', 'fill-rule': 'evenodd' });
+  // Twice as wide, and twice more, the key is longer than the picture.
+  const cut = svg.add('clipPath', { id: 'key-sheet' });
+  cut.append(svg.add('rect', { x: 0, y: 0, width: W, height: H }));
+  const inside = svg.group({ 'clip-path': 'url(#key-sheet)' });
+  const trail = [inside.add('path', { class: 'f' }), inside.add('path', { class: 'f' })];
+  const key = inside.add('path', { class: 'e area bold', 'fill-rule': 'evenodd' });
 
   function draw() {
     const n = Math.floor(shown), rest = shown - n;

@@ -39,7 +39,7 @@ visual('math-matrix-ratio-of-areas', (stage) => {
       for (const e of [halo, grip]) { svg.show(e, (k === 2) === areas); svg.set(e, { cx, cy }); }
     });
     const [ax, ay] = see(p), [bx, by] = see(q);
-    svg.set(names[0], { x: ax + (areas ? 8 : 14), y: ay + (areas ? 19 : 24) }, areas ? 'a' : 'x · a');
+    svg.set(names[0], { x: Math.min(ax + (areas ? 8 : 14), W - 22), y: ay + (areas ? 19 : 24) }, areas ? 'a' : 'x · a');
     svg.set(names[1], { x: areas ? bx - 12 : Math.max(bx - 4, 22), y: areas ? by + 14 : by - 20 }, areas ? 'b' : 'y · b');
     // The sliding point starts on the goal and hides it.
     svg.show(goal, !areas || slid !== 0);
