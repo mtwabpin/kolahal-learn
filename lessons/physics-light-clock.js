@@ -52,7 +52,7 @@ visual('physics-light-clock', (stage) => {
     at: () => [X(), GRIP], way: 'sideways', to: (x) => set((view ? 312 - x : x - 48) / v() / APART),
     axes: [{ label: 'Time, in ticks of the clock at rest', min: 0, max: MOST, step: 0.1, get: () => t, set, say: (n) => `${say(n, 1)} ticks, ${say(n / gamma(), 1)} on the moving clock` }],
   });
-  stage.choice({ label: 'The speed, as a part of that of light', options: SPEEDS.map((s) => `${s * 100}% of c`), get: () => which, set: (i) => { which = i; } });
+  stage.choice({ label: 'The speed, as a part of that of light', options: SPEEDS.map((s) => `${s * 100}% of c`), get: () => which, set: (i) => { if (which !== i) t = Math.min(t, 1); which = i; } });
   stage.choice({ label: 'Who is at rest', options: ['From the platform', 'From the ship'], get: () => view, set: (i) => { if (view !== i) t = Math.min(t, 1); view = i; } });
   const go = (speed, from) => () => { [which, view, t] = [speed, from, MOST]; stage.update(); };
   const film = (words) => async (f) => { await f.press(words); await f.set(0, 2); await f.set(0, MOST); };

@@ -9,7 +9,11 @@ visual('physics-slow-circle', (stage) => {
   function set(degrees) {
     const a = limit(degrees, 1.5, 90) * Math.PI / 180;
     if (Math.cos(a) < 0.985) { beta = snap(Math.cos(a), 0.01); own = Math.sqrt(1 - beta ** 2); } else { own = Math.max(0.03, snap(Math.sin(a), 0.001)); beta = Math.sqrt(1 - own ** 2); }
+    if (Math.abs(own - 0.5) < 0.008) { own = 0.5; beta = Math.sqrt(0.75); }
   }
+  /** The stops for the keys, from rest up: each hundredth of c, and near c each hundredth of a second on the moving clock. */
+  const STOPS = [...Array.from({ length: 99 }, (_, i) => Math.acos(i / 100)), ...Array.from({ length: 15 }, (_, i) => Math.asin(0.17 - i / 100))].map((a) => a * 180 / Math.PI);
+  const stop = () => STOPS.reduce((best, a, i) => (Math.abs(a - angle()) < Math.abs(STOPS[best] - angle()) ? i : best), 0);
   const angle = () => Math.atan2(own, beta) * 180 / Math.PI;
 
   const W = 360, H = 292, X0 = 36, Y0 = 254, R = 206, SKY = 306, HIGH = 34, KM = (Y0 - HIGH) / UP;
@@ -54,14 +58,14 @@ visual('physics-slow-circle', (stage) => {
     svg.set(limitLine, { y1: HIGH + beta * LIFE * KM, y2: HIGH + beta * LIFE * KM });
   }
   stage.drawn(draw);
-  stage.numbers(() => `[e:Speed] ${beta > 0.985 ? '≈ ' : ''}${say(beta, beta > 0.985 ? 4 : 2)} c | γ ${is(gamma(), gamma() < 1.1 ? 3 : 2)} | [d:Muon] gets ${way() >= UP ? '**to the ground**' : `${say(way(), 1)} km down`}`);
+  stage.numbers(() => `[e:Speed] ${Math.abs(beta - snap(beta, 0.01)) > 1e-6 ? '≈ ' : ''}${say(beta, beta > 0.985 ? 4 : 2)} c | γ ${is(gamma(), gamma() < 1.1 ? 3 : 2)} | [d:Muon] gets ${way() >= UP ? '**to the ground**' : `${say(way(), 1)} km down`}`);
   stage.handle({
-    at: () => [X0 + beta * R, Y0 - own * R], to: (x, y) => set(Math.atan2(Math.max(0, Y0 - y), Math.max(0, x - X0)) * 180 / Math.PI),
-    axes: [{ label: 'The place on the circle, from the speed of light up to rest', min: 1.5, max: 90, step: 0.5, get: angle, set, say: () => `speed ${say(beta, 4)} c, ${say(own, 3)} seconds on the moving clock for each second here` }],
+    at: () => [X0 + beta * R, Y0 - own * R], to: (x, y) => { set(Math.atan2(Math.max(0, Y0 - y), Math.max(0, x - X0)) * 180 / Math.PI); if (Math.abs(beta - 0.1) < 0.015) set(STOPS[10]); },
+    axes: [{ label: 'The speed, from rest to nearly that of light', min: 0, max: STOPS.length - 1, step: 1, get: stop, set: (i) => set(STOPS[Math.round(i)]), say: () => `speed ${say(beta, 4)} c, ${say(own, 3)} seconds on the moving clock for each second here` }],
   });
   const go = (degrees) => () => { set(degrees); stage.update(); };
   return {
-    checks: { ten: () => Math.abs(beta - 0.1) < 0.011, half: () => Math.abs(own - 0.5) < 0.015, muon: () => way() >= UP },
-    solve: { ten: go(84.26), half: go(29.5), muon: go(3.4) },
+    checks: { ten: () => Math.abs(beta - 0.1) < 1e-6, half: () => own === 0.5, muon: () => way() >= UP },
+    solve: { ten: go(STOPS[10]), half: go(30), muon: go(STOPS[110]) },
   };
 });
