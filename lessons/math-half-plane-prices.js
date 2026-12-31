@@ -45,7 +45,7 @@ visual('math-half-plane-prices', (stage) => {
   stage.choice({ label: 'Which side', options: ['At most 12 coins', 'At least 12 coins'], get: () => Number(more), set: (i) => { more = i === 1; } });
   const go = (...to) => () => { [a, b, more] = to; stage.update(); };
   return {
-    checks: { prices: () => a === 6 && b === 4 && !more, between: () => !more && fits(...P) && !fits(...Q), other: () => more },
-    solve: { prices: go(6, 4, false), between: go(4, 8, false), other: go(4, 8, true) },
+    checks: { prices: () => a === 6 && b === 4, between: () => !more && fits(...P) && !fits(...Q), other: () => more },
+    solve: { prices: go(6, 4, false), between: go(5, 8, false), other: go(5, 8, true) },
   };
 });

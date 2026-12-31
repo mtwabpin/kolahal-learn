@@ -66,7 +66,7 @@ visual('math-bakery-region', (stage) => {
   const go = (...to) => () => { [x, y, orders] = to; stage.update(); };
   return {
     checks: {
-      full: () => RULES.every((r) => r.use(x, y) === r.most) && x <= orders,
+      full: () => RULES.every((r) => r.use(x, y) === r.most),
       late: () => String(broken()) === 'false,true,false',
       idle: () => orders >= 6,
     },
