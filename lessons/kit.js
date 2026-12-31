@@ -232,9 +232,9 @@ function tex(source, block = false) {
   return e;
 }
 
-/** Words with **strong** parts, $formulas$ and [a:colored] parts, as nodes. */
+/** Words with **strong** parts, $formulas$, `code` and [a:colored] parts, as nodes. */
 function rich(text) {
-  const out = document.createDocumentFragment(), marks = /\$([^$]+)\$|\*\*([^*]+)\*\*|\[([a-f]):([^\]]+)\]/g;
+  const out = document.createDocumentFragment(), marks = /\$([^$]+)\$|\*\*([^*]+)\*\*|\[([a-f]):([^\]]+)\]|`([^`]+)`/g;
   let from = 0;
   for (const m of String(text).matchAll(marks)) {
     out.append(text.slice(from, m.index));
@@ -244,11 +244,15 @@ function rich(text) {
     if (m[1] && close) { const box = make('span', '', tex(m[1]), close); box.style.whiteSpace = 'nowrap'; out.append(box); from += close.length; }
     else if (m[1]) out.append(tex(m[1]));
     else if (m[2]) out.append(make('b', '', rich(m[2])));
+    else if (m[5]) out.append(make('code', '', m[5]));
     else out.append(make('b', `tint ${m[3]}`, m[4]));
   }
   out.append(text.slice(from));
   return out;
 }
+
+/** Lines of a program, as they are. */
+const program = (lines) => make('pre', 'code', make('code', '', lines.join('\n')));
 
 // ---- The drawing ----
 
@@ -618,7 +622,7 @@ function question(q, box, ended) {
       b.dataset.option = i;
       list.append(b);
     }
-    box.append(ask, list, verdict);
+    box.append(ask, ...(q.code ? [program(q.code)] : []), list, verdict);
     return;
   }
   // A number: typed on keys of its own.
@@ -659,7 +663,7 @@ function question(q, box, ended) {
   keys.lastElementChild.remove();
   typed.setAttribute('aria-live', 'polite');
   show();
-  box.append(ask, typed, keys, verdict);
+  box.append(ask, ...(q.code ? [program(q.code)] : []), typed, keys, verdict);
 }
 
 /** The questions of [list] one after another in [box]. ended(results) gets true or false for each. */
@@ -726,7 +730,7 @@ function lesson(data) {
         });
         list.append(b);
       });
-      body.append(make('p', 'big', rich(data.guess.ask)), list, make('p', 'small', 'Take a guess. You will see in a moment.'));
+      body.append(make('p', 'big', rich(data.guess.ask)), ...(data.guess.code ? [program(data.guess.code)] : []), list, make('p', 'small', 'Take a guess. You will see in a moment.'));
       if (guessed === null) at(); else at(['Try it out', () => go(1)]);
     },
     // 2. The drawing, and small tasks for it.
@@ -769,6 +773,7 @@ function lesson(data) {
       }
       for (const p of n.text) body.append(make('p', '', rich(p)));
       if (n.formula) body.append(...[n.formula].flat().map((f) => make('div', 'formula', tex(f, true))));
+      if (n.code) body.append(program(n.code));
       if (n.terms) {
         const list = make('dl', 'terms');
         for (const [t, d] of n.terms) list.append(make('dt', '', rich(t)), make('dd', '', rich(d)));

@@ -31,7 +31,8 @@ formulas, sliders and axes, so a lesson has none of that. `courses/chemistry/ato
 - SI units. Everyday things that are known everywhere.
 - `sources`: where the facts can be looked up, a book or a standard with its section. Name only what you are sure exists. Never copy its text: write your own.
 
-In any text, `**strong**`, `$formula$` and `[a:colored]` work. The colors a to f have a meaning inside one lesson: the
+In any text, `**strong**`, `$formula$`, `[a:colored]` and code in backticks work. A question, `guess` and `name` can have `code`, a list of the lines of a program,
+which is shown under the words in the mono font (at most about 36 characters a line). The colors a to f have a meaning inside one lesson: the
 force is [a:blue] in the drawing, in the text and in the formula. a is blue, b yellow, c red, d green, e the theme's accent, f gray.
 Color is never the only sign: the thing has a name or a letter too.
 

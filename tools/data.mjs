@@ -38,6 +38,7 @@ export function issues(all = courses()) {
     if (value === undefined && !needed) return;
     if (typeof value !== 'string' || !value.trim()) return say(where, 'needs a text');
     if (value.length > most) say(where, `has ${value.length} characters, at most ${most}`);
+    value = value.replace(/`[^`]*`/g, '');
     if (/[—–]/.test(value.replace(/\$[^$]*\$/g, ''))) say(where, 'has a long dash: use a comma, a colon or two sentences');
     if (/\s-\s?\d|(^|\s)-\d/.test(value.replace(/\$[^$]*\$/g, ''))) say(where, 'has a hyphen for a minus: use − or a formula');
     if ((value.match(/\$/g) ?? []).length % 2) say(where, 'has a $ without its pair');
@@ -47,6 +48,7 @@ export function issues(all = courses()) {
   };
   const question = (where, q) => {
     text(`${where} ask`, q.ask, 260);
+    if (q.code && !(Array.isArray(q.code) && q.code.every((l) => typeof l === 'string' && l.length <= 40))) say(where, 'code is a list of lines, 40 characters at most');
     if (q.options) {
       if (q.options.length < 2 || q.options.length > 5) say(where, `has ${q.options.length} options: 2 to 5`);
       q.options.forEach((o, i) => text(`${where} option ${i + 1}`, o, 110));
