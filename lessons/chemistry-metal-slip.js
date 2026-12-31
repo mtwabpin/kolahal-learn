@@ -5,7 +5,7 @@ visual('chemistry-metal-slip', (stage) => {
   const KINDS = [
     { name: 'Copper', symbol: '+', free: 20, current: 'strong' }, { name: 'Silicon', symbol: 'Si', free: 2, current: 'very weak' }, { name: 'Diamond', symbol: 'C', free: 0, current: 'none' },
   ];
-  const STEP = 46, X = (c) => 82 + c * STEP, Y = (r) => 40 + r * 44, COLUMNS = 5, SNAP = 0.35, LEFT = 62, RIGHT = 286;
+  const STEP = 46, X = (c) => 74 + c * STEP, Y = (r) => 40 + r * 44, COLUMNS = 5, SNAP = 0.35, LEFT = 54, RIGHT = 278;
   let kind = 0, shift = 0, broken = false, battery = false;
   const metal = () => kind === 0, upper = (y) => y < Y(1.5);
   // Spread evenly without being in order. Each stays in its own half of the block.
