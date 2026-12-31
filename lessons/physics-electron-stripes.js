@@ -66,10 +66,10 @@ visual('physics-electron-stripes', (stage) => {
   stage.drawn(draw);
   stage.numbers(() => `[e:${say(v, 1)} million m/s]: [a:wavelength] ≈ ${say(picometers(), 0)} pm | **${count}** ${count === 1 ? 'electron' : 'electrons'}`);
   // A new speed or a detector is a new experiment, with an empty screen.
-  const set = (to) => { const n = limit(snap(to, 0.2), 2, 8); if (n !== v) { v = n; empty(); } };
+  const set = (to) => { const n = limit(snap(to, 0.5), 2, 8); if (n !== v) { v = n; empty(); } };
   stage.handle({
     at: () => [tip(), SY], way: 'sideways', to: (x) => set((x - 12) / 13),
-    axes: [{ label: 'The speed of the electrons', min: 2, max: 8, step: 0.2, get: () => v, set, say: (n) => `${say(n, 1)} million meters per second` }],
+    axes: [{ label: 'The speed of the electrons', min: 2, max: 8, step: 0.5, get: () => v, set, say: (n) => `${say(n, 1)} million meters per second` }],
   });
   const MANY = 200, MOST = 1600, fire = (n) => () => { if (count + n > MOST) empty(); shoot(n); };
   stage.buttons([['Shoot 1', fire(1)], [`Shoot ${MANY}`, fire(MANY)]]);
@@ -80,7 +80,7 @@ visual('physics-electron-stripes', (stage) => {
     checks: {
       few: () => count >= 5,
       many: () => !watched && count >= 600,
-      half: () => !watched && v >= 5.8 && v <= 6.2 && count >= 400,
+      half: () => !watched && v === 6 && count >= 400,
       watch: () => watched === 1 && count >= 400,
     },
     solve: { few: have(3, 0, 5), many: have(3, 0, 605), half: have(6, 0, 600), watch: have(6, 1, 600) },

@@ -6,7 +6,7 @@ visual('physics-electron-falls', (stage) => {
   const nm = (from, to) => 1e9 / (R * Math.abs(1 / to ** 2 - 1 / from ** 2));
   const energy = (from, to) => HC / (nm(from, to) * 1e-9) / EV;
   const depth = (n) => HC * R / EV / n ** 2;
-  let level = 1, last = null, finger = null, t = 1;
+  let level = 1, last = null, finger = null, keys = 0, t = 1;
   const lines = new Set();
 
   const W = 360, H = 306, DEEP = 226, UP = 46, place = (n) => [[36, DEEP], [94, 0], [150, 0], [206, 0], [262, 0], [318, 0]][n - 1].map((v, i) => (i && n > 1 ? 24 + depth(n) * UP : v));
@@ -44,7 +44,7 @@ visual('physics-electron-falls', (stage) => {
 
   function draw() {
     // A finger that has let go: the electron stays on the ledge that is nearest.
-    if (finger && !stage.held) { const to = nearest(finger); finger = null; jump(to); }
+    if (finger && !stage.held && !keys) { const to = nearest(finger); finger = null; jump(to); }
     const [x, y] = finger ?? place(level), aim = finger ? nearest(finger) : level;
     for (const e of electron) svg.set(e, { cx: x, cy: y });
     made.clear();
@@ -72,10 +72,14 @@ visual('physics-electron-falls', (stage) => {
   stage.drawn(draw);
   const seen = () => LEVELS.slice(2).filter((n) => lines.has(`${n} 2`)).length;
   const what = (l) => (l < 380 ? 'ultraviolet' : l > 760 ? 'infrared, not in the picture' : l > 600 ? 'red' : l > 450 ? 'blue-green' : 'violet');
-  stage.numbers(() => (last ? `${last[1] < last[0] ? 'Light goes out' : 'Light is taken in'}: ${what(nm(...last))}` : 'The electron is on the lowest level') + ` | Visible lines: **${seen()}**`);
+  stage.numbers(() => (last ? `${last[1] < last[0] ? 'Light goes out' : 'Light is taken in'}: ${what(nm(...last))}` : `The electron is on level ${level}${level === 1 ? ', the lowest' : ''}`) + ` | Visible lines: **${seen()}**`);
+  // The keys lift the electron as a finger does, and it is let go when they rest: so it can fall past levels too.
+  const rest = () => { clearTimeout(keys); keys = 0; };
+  stage.ends.push(rest);
+  const lift = (n) => { rest(); finger = place(n); keys = setTimeout(() => { keys = 0; stage.update(); }, 900); };
   stage.handle({
-    at: () => finger ?? place(level), to: (x, y) => { finger = [limit(x, 10, 350), limit(y, 14, 240)]; },
-    axes: [{ label: 'The level of the electron', min: 1, max: 6, step: 1, get: () => level, set: (n) => jump(n) }],
+    at: () => finger ?? place(level), to: (x, y) => { rest(); finger = [limit(x, 14, 346), limit(y, 14, 240)]; },
+    axes: [{ label: 'The level of the electron', min: 1, max: 6, step: 1, get: () => (finger ? nearest(finger) : level), set: lift }],
   });
   stage.buttons([['Empty the spectrum', () => { lines.clear(); last = null; }]]);
   const go = (...steps) => () => { for (const n of steps) jump(n); stage.update(); };

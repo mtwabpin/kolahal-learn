@@ -80,7 +80,8 @@ visual('physics-light-portions', (stage) => {
     const inBar = energy > 2.5, most = cost() + Math.max(0, left());
     svg.set(portionName, { x: inBar ? X(0) + 7 : X(cost()) + 8, class: 'b', style: inBar ? 'stroke:none' : null }, 'one portion of light');
     svg.set(payName, {}, `to get out: ${say(cost())} eV`);
-    svg.set(restName, { x: X(most) > 270 ? X(cost()) - 8 : X(most) + 8, class: X(most) > 270 ? 'a end' : 'a' }, `left: ${say(left())} eV`);
+    const inRest = left() * EACH > 90, before = !inRest && X(most) > 270;
+    svg.set(restName, { x: inRest ? X(cost()) + 7 : before ? X(cost()) - 8 : X(most) + 8, class: before ? 'a end' : 'a', style: inRest ? 'stroke:none' : null }, `left: ${say(left())} eV`);
     svg.show(restName, left() > 0.01);
     for (const e of grip) svg.set(e, { cx: X(energy) });
   }
@@ -98,7 +99,7 @@ visual('physics-light-portions', (stage) => {
   const go = (m, e, r) => () => { [metal, energy, rate] = [m, e, r]; stage.update(); };
   return {
     checks: {
-      bright: () => metal === 0 && energy <= 2 && rate === LAMP,
+      bright: () => metal === 0 && name(energy) === 'red' && rate === LAMP,
       edge: () => metal === 0 && out() && left() <= 0.2,
       fast: () => metal === 0 && left() >= 1 && rate === 1,
       zinc: () => metal === 1 && out(),

@@ -53,9 +53,10 @@ visual('physics-half-life-dial', (stage) => {
     axes: [{ label: 'Turns of the dial', min: 0, max: MOST, step: 0.05, get: () => turns, set, say: (t) => `${say(t)} half-lives, ${left(t)} atoms left` }],
   });
   stage.tap((x, y) => {
-    const i = Math.round((x - X0) / EACH), j = Math.round((y - Y0) / EACH / 1.25);
-    if (i < 0 || j < 0 || i >= ACROSS || j >= ACROSS || ends[j * ACROSS + i] <= turns) return;
-    ring = j * ACROSS + i;
+    // The nearest one that is still there: the dots are smaller than a finger.
+    const far = (i) => Math.hypot(at(i)[0] - x, at(i)[1] - y), near = ends.reduce((best, e, i) => (e > turns && far(i) < (best < 0 ? 24 : far(best)) ? i : best), -1);
+    if (near < 0) return;
+    ring = near;
     stage.update();
   });
   stage.choice({ label: 'The atoms', options: KINDS.map(([n]) => n), get: () => kind, set: (i) => { if (i !== kind) { kind = i; fresh(); } } });
@@ -63,7 +64,7 @@ visual('physics-half-life-dial', (stage) => {
   /** One that will live a while from now, but not long. */
   const candidate = () => ends.findIndex((e, i) => e > turns + 0.6 && e < turns + 0.9 && i % ACROSS > 6 && i > 80);
   return {
-    checks: { half: () => turns >= 0.97 && turns <= 1.03, one: () => ring !== null && ends[ring] <= turns, wood: () => kind === 1 && Math.abs(turns - 3) <= 0.1 },
+    checks: { half: () => turns === 1, one: () => ring !== null && ends[ring] <= turns, wood: () => kind === 1 && turns === 3 },
     solve: {
       half: () => { set(1); stage.update(); },
       one: () => { if (turns > 4) set(1); ring = candidate(); set(ends[ring] + 0.1); stage.update(); },
