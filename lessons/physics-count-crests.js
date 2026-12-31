@@ -6,7 +6,7 @@ visual('physics-count-crests', (stage) => {
   const speed = () => SPEEDS[kind], often = () => speed() / long, waves = () => count * often(), full = () => count === SECONDS;
   const height = (x) => Math.cos((x - crest) / long * TAU);
 
-  const W = 360, H = 224, M = 46, MID = 84, TALL = 27, X = (m) => 8 + m * M, LINE = 146, FLOOR = 186;
+  const W = 360, H = 224, PIECE = 348 / 36, M = 46, MID = 84, TALL = 27, X = (m) => 8 + m * M, LINE = 146, FLOOR = 186;
   const svg = stage.svg(W, H, 'A wave runs along a rope to the right, past a post. Under it the length of one wave, and a ruler in meters');
   const ends = [0, 1].map(() => svg.add('line', { y1: MID - TALL - 6, y2: LINE, class: 'b dashed' }));
   svg.add('line', { x1: X(POST), x2: X(POST), y1: 38, y2: FLOOR, class: 'c heavy' });
@@ -24,8 +24,13 @@ visual('physics-count-crests', (stage) => {
   const goes = svg.add('text', { x: X(0) + 47, y: 22, class: 'a strong' });
 
   function draw() {
-    let d = '';
-    for (let px = X(0); px <= W - 4; px += 2) d += `${d ? 'L' : 'M'}${px} ${(MID - TALL * height((px - X(0)) / M)).toFixed(1)}`;
+    // A few smooth pieces: many short lines take far longer to paint.
+    const y = (px) => MID - TALL * height((px - X(0)) / M), lean = (px) => (y(px + 0.5) - y(px - 0.5)) * PIECE / 3;
+    let d = `M${X(0)} ${y(X(0)).toFixed(1)}`;
+    for (let px = X(0), to; px < W - 5; px = to) {
+      to = px + PIECE;
+      d += `C${(px + PIECE / 3).toFixed(1)} ${(y(px) + lean(px)).toFixed(1)} ${(to - PIECE / 3).toFixed(1)} ${(y(to) - lean(to)).toFixed(1)} ${to.toFixed(1)} ${y(to).toFixed(1)}`;
+    }
     svg.set(rope, { d });
     [FROM, FROM + long].forEach((m, i) => {
       svg.set(ends[i], { x1: X(m), x2: X(m) });

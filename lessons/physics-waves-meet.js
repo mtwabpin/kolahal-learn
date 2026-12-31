@@ -27,7 +27,16 @@ visual('physics-waves-meet', (stage) => {
   const ear = [svg.add('circle', { cy: FOOT, r: 8, class: 'c grip' }), svg.add('circle', { cy: FOOT, r: 14, class: 'c halo' })];
   let shift, motion;
 
-  const path = (f, y, tall = TALL) => { let d = ''; for (let x = FROM; x <= TO; x += 2) d += `${d ? 'L' : 'M'}${x} ${(y - tall * f(x)).toFixed(1)}`; return d; };
+  /** A curve in a few smooth pieces: many short lines take far longer to paint. */
+  function path(f, mid) {
+    const step = (TO - FROM) / 32, y = (x) => mid - TALL * f(x), lean = (x) => (y(x + 0.5) - y(x - 0.5)) * step / 3;
+    let d = `M${FROM} ${y(FROM).toFixed(1)}`;
+    for (let k = 0; k < 32; k++) {
+      const x = FROM + k * step, to = x + step;
+      d += `C${(x + step / 3).toFixed(1)} ${(y(x) + lean(x)).toFixed(1)} ${(to - step / 3).toFixed(1)} ${(y(to) - lean(to)).toFixed(1)} ${to.toFixed(1)} ${y(to).toFixed(1)}`;
+    }
+    return d;
+  }
   function draw() {
     [A, B, sum].forEach((f, i) => {
       svg.set(lines[i], { d: path(f, ROWS[i]) });
@@ -53,7 +62,7 @@ visual('physics-waves-meet', (stage) => {
   // The last bit goes by itself: to crest on crest, to half a wavelength, and to a place that stays at rest.
   const near = (n, places, reach) => places.find((p) => Math.abs(n - p) <= reach) ?? Math.round(n);
   const pulled = (n) => { by = near(limit(n, -70, 70), [0, -LONG / 2, LONG / 2], 6); };
-  const looked = (x) => { x = limit(x, 44, W - 20) - CENTER; at = CENTER + (against ? near(x, [-90, -30, 30, 90], 6) : Math.round(x)); };
+  const looked = (x) => { x = limit(x, 44, W - 20) - CENTER; at = CENTER + (against ? near(x, [-90, -30, 30, 90, 150], 6) : Math.round(x)); };
   shift = stage.handle({
     at: () => [CENTER + by, ROWS[1] - TALL], way: 'sideways', to: (x) => pulled(x - CENTER),
     axes: [{ label: 'How far wave B is shifted', min: -70, max: 70, step: 5, get: () => by, set: pulled, say: (n) => `${say(n / LONG)} of a wavelength` }],

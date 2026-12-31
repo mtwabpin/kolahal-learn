@@ -31,24 +31,41 @@ visual('physics-sound-strip', (stage) => {
   const grip = svg.add('circle', { r: 8, class: 'b grip' }), halo = svg.add('circle', { r: 14, class: 'b halo' });
   const bent = (by, l) => `M${BASE} ${FOOT}Q${BASE} ${round(FOOT - l * 0.5)} ${round(BASE + by)} ${round(FOOT - l)}`;
 
+  // One dot, painted once for each color: a copy of it is quicker than a circle, for so many.
+  const stamp = document.createElement('canvas');
+  let stamped = '';
+  function dotOf(color) {
+    if (stamped !== color) {
+      stamped = color;
+      [stamp.width, stamp.height] = [12, 12];
+      const pen = stamp.getContext('2d');
+      pen.fillStyle = color;
+      pen.arc(6, 6, 5.4, 0, TAU);
+      pen.fill();
+    }
+    return stamp;
+  }
   function draw() {
     const l = long(pitch), by = pull * Math.sin(SPEED * t / wave() * TAU);
     svg.set(far, { d: bent(-pull, l) });
     svg.set(strip, { d: bent(by, l) });
     for (const e of [grip, halo]) svg.set(e, { cx: BASE - pull, cy: FOOT - l });
     g.clear();
-    g.fillStyle = stage.color('f');
-    g.beginPath();
+    const dot = dotOf(stage.color('f'));
     for (const [x, y] of dots) {
       const now = x + moved(x);
-      if (now > AIR && now < END) { g.moveTo(now + 1.8, y); g.arc(now, y, 1.8, 0, TAU); }
+      if (now > AIR && now < END) g.drawImage(dot, now - 2, y - 2, 4, 4);
     }
-    g.fill();
     const most = press() * wave() / TAU;
     svg.set(track, { d: `M${RED[0] - most} ${RED[1] + 12}h${2 * most}M${RED[0] - most} ${RED[1] + 8}v8M${RED[0] + most} ${RED[1] + 8}v8` });
     svg.set(one, { cx: RED[0] + moved(RED[0]) });
-    let d = '';
-    for (let x = AIR; x <= END; x += 2) d += `${d ? 'L' : 'M'}${x} ${(CURVE - 46 * crowded(x)).toFixed(1)}`;
+    // A few smooth pieces: many short lines take far longer to paint.
+    const y = (x) => CURVE - 46 * crowded(x), step = (END - AIR) / 30, lean = (x) => (y(x + 0.5) - y(x - 0.5)) * step / 3;
+    let d = `M${AIR} ${y(AIR).toFixed(1)}`;
+    for (let k = 0; k < 30; k++) {
+      const x = AIR + k * step, to = x + step;
+      d += `C${(x + step / 3).toFixed(1)} ${(y(x) + lean(x)).toFixed(1)} ${(to - step / 3).toFixed(1)} ${(y(to) - lean(to)).toFixed(1)} ${to.toFixed(1)} ${y(to).toFixed(1)}`;
+    }
     svg.set(curve, { d });
   }
   stage.motion((s) => { t += s; stage.update(); });
