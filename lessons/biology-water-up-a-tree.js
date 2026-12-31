@@ -100,6 +100,6 @@ visual('biology-water-up-a-tree', (stage) => {
   const draws = (i, times) => () => { change(i); for (let k = 0; k < times; k++) { pull(TO); if (k < times - 1) pull(FROM); } stage.update(); };
   return {
     checks: { pull: () => !broken && low > 100, leaf: () => !broken && ringAt() >= LONG - 60, air: () => broken === 1 && high > 90, sugar: () => sugar > 0.93 },
-    solve: { pull: draws(0, 1), leaf: draws(0, 4), air: draws(1, 1), sugar: () => { sugar = 1; stage.update(); } },
+    solve: { pull: draws(0, 1), leaf: draws(0, 3), air: draws(1, 1), sugar: () => { sugar = 1; stage.update(); } },
   };
 });

@@ -90,7 +90,7 @@ visual('biology-leaf-stomata', (stage) => {
   return {
     checks: {
       mild: () => kind === 0 && open > 0.9, wilt: () => kind === 1 && firm() < 0.65,
-      best: () => !stage.held && kind === 1 && firm() === 1 && sugar() >= 6.5, night: () => kind === 2 && open < 0.06,
+      best: () => !stage.held && kind === 1 && firm() === 1 && sugar() >= 7.6, night: () => kind === 2 && open < 0.06,
     },
     solve: { mild: go(0, 1), wilt: go(1, 1), best: go(1, 0.5), night: go(2, 0) },
   };

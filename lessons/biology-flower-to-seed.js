@@ -115,12 +115,12 @@ visual('biology-flower-to-seed', (stage) => {
   stage.drawn(draw);
   const SAY = ['1. Bring the pollen', '2. Pull the pollen tube down', '3. Pull the fruit larger', ''];
   stage.numbers(() => (step < 3 ? `**${SAY[step]}**` : `From the tree to the seed: about **${WAYS[way].m} m**`));
-  const fly = (x, y) => { bee = [limit(x, 24, 336), limit(y, 28, 296)]; }, grow = (v) => { tube = limit(v, 0, 1); }, swell = (v) => { ripe = limit(v, 0, 1); };
+  const fly = (x, y) => { bee = [limit(x, 28, 336), limit(y, 28, 296)]; }, grow = (v) => { tube = limit(v, 0, 1); }, swell = (v) => { ripe = limit(v, 0, 1); };
   handles = [
     stage.handle({
       at: () => bee, to: fly,
       axes: [
-        { label: 'The bee, across', min: 24, max: 336, step: 12, get: () => bee[0], set: (v) => { bee[0] = v; if (Math.abs(v - MID) < 14) bee[1] = STIGMA - 12; } },
+        { label: 'The bee, across', min: 28, max: 336, step: 12, get: () => bee[0], set: (v) => { bee[0] = v; if (Math.abs(v - MID) < 14) bee[1] = STIGMA - 12; } },
         { label: 'The bee, down', min: 28, max: 296, step: 12, get: () => bee[1], set: (v) => { bee[1] = v; } },
       ],
     }),

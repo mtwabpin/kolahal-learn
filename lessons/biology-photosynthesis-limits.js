@@ -6,7 +6,7 @@ visual('biology-photosynthesis-limits', (stage) => {
 
   // ---- How many bubbles a minute each of them allows ----
 
-  const WARM = [[5, 8], [15, 32], [25, 54], [30, 60], [35, 56], [40, 34], [45, 6]];
+  const WARM = [[5, 8], [15, 32], [25, 54], [30, 60], [35, 56], [40, 30], [42, 8], [45, 2]];
   const byLight = (d) => Math.min(MOST, MOST * (20 / d) ** 2);
   const byGas = (c) => Math.min(MOST, c <= 0.04 ? c * 600 : 24 + (c - 0.04) * 300);
   function byWarmth(t) {
