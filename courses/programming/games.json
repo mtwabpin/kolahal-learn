@@ -1,0 +1,366 @@
+{
+  "id": "games",
+  "title": "Making a game",
+  "about": "What is inside a game: a loop, a jump, a hit, and an opponent",
+  "level": "Grades 7 to 11",
+  "lessons": [
+    {
+      "id": "game-loop",
+      "title": "The loop of a game",
+      "about": "Ask, move, draw, and again",
+      "minutes": 5,
+      "guess": {
+        "ask": "You don't touch the phone, and in the game apples go on falling. What is the program doing all the time?",
+        "options": ["It waits until you touch the screen", "It runs the same few lines again and again", "It plays a film that was made before"],
+        "right": 1,
+        "then": "Many times in a second it asks where your finger is, moves everything a little and draws the picture anew."
+      },
+      "move": {
+        "visual": "programming-game-loop",
+        "say": "Press Play, and pull the [e:finger] to catch apples. A missed apple costs nothing. Tap a line to switch it off or on.",
+        "tasks": [
+          { "check": "three", "ask": "Catch 3 apples. It can be as slow as you like.", "done": "In each frame, all three lines ran once. Try 1 frame in a second to see them take turns." },
+          { "check": "steer", "ask": "Switch off one line, so that apples fall but the basket doesn't follow your finger. Let it run.", "done": "The program no longer asks where your finger is. All else goes on." },
+          { "check": "frozen", "ask": "Switch it on again. Now switch off one line, so that the game goes on, but the picture stands still.", "done": "The frames go on, and apples still fall. But nobody draws them. Switch `draw()` on again, and the picture jumps." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Nearly every game is one large loop, the **game loop**. Each round makes one frame, and it always has the same three parts: ask what the player does, change the world a little, draw it.",
+          "`while playing:` runs the lines below it as long as the game goes on. The world and its picture are two things: the program changes numbers, and `draw()` shows them."
+        ],
+        "code": ["while playing:", "    basket = finger()", "    drop(apples)", "    draw()"],
+        "terms": [
+          ["`while`", "Repeat as long as the condition is true"],
+          ["Frame rate", "How many frames a game makes in a second. 30 and 60 are common"]
+        ],
+        "more": ["A real loop also waits until it is time for the next frame. If it moved things by the same step in each frame, a game would be quicker on a quick phone. So many games measure the time since the last frame, and make the step fit."]
+      },
+      "questions": [
+        {
+          "ask": "A game makes 30 frames in a second. How often does its loop run in one minute?",
+          "number": 1800,
+          "hint": "A minute has 60 seconds.",
+          "why": "30 × 60 = 1800. Each frame is one round of the loop."
+        },
+        {
+          "ask": "A game is paused. The picture stays, and nothing moves. Which part of the loop is left out?",
+          "options": ["Moving the things", "Drawing the picture", "Asking what the player does"],
+          "right": 0,
+          "why": ["The numbers stay as they are, so each new picture looks the same.", "Without it the game would go on behind the picture.", "Then it wouldn't notice that you want to go on."]
+        },
+        {
+          "ask": "A ball moves by 4 in each frame. The game is made for 60 frames in a second. A slow phone makes only 30. What do you see there?",
+          "options": ["The ball is half as fast", "The ball is as fast as before", "The ball is twice as fast"],
+          "right": 0,
+          "why": ["30 steps of 4 in a second are half as far as 60 steps of 4.", "For that, each step would have to be 8.", "There are fewer steps in a second, not more."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "An apple falls by 5 in each frame, at 30 frames in a second. How far does it fall in 2 seconds?",
+          "number": 300,
+          "hint": "How many frames are there in 2 seconds?",
+          "why": "2 × 30 = 60 frames, and 60 × 5 = 300."
+        },
+        {
+          "ask": "What does this program print last?",
+          "code": ["n = 0", "while n < 10:", "    n = n + 4", "print(n)"],
+          "number": 12,
+          "hint": "The loop looks at its condition before each round. Write n down after each one.",
+          "why": "4, 8, 12. With 8 the condition is still true, so it runs once more."
+        }
+      ],
+      "keep": "A game is a loop: ask the player, change the world, draw it, many times in a second.",
+      "sources": ["Robert Nystrom, Game Programming Patterns: Game Loop", "MDN Web Docs, Anatomy of a video game"]
+    },
+    {
+      "id": "jump-gravity",
+      "title": "A jump in two lines",
+      "about": "Speed, gravity and a frog",
+      "minutes": 5,
+      "guess": {
+        "ask": "In a game, a frog jumps up, slows down, and falls again. How does the program make the curve?",
+        "options": ["Someone has drawn the curve by hand", "It takes a little from the speed in each frame", "It goes up at one speed, and down at another"],
+        "right": 1,
+        "then": "The speed gets smaller, then 0, then less than 0. The frog goes up, stops, and falls, all with the same line."
+      },
+      "move": {
+        "visual": "programming-jump-gravity",
+        "say": "Each dot is one frame of the next jump. Pull the [e:arrow] or a number in the code, then press Jump.",
+        "tasks": [
+          { "check": "next", "ask": "Jump to the next pad.", "done": "The frog goes equally far ahead in each frame. So more frames in the air make a longer jump." },
+          { "check": "far", "ask": "Now jump on to the last pad.", "done": "The dots are far apart where the frog is quick, and close together at the top. There its speed is nearly 0." },
+          { "check": "over", "ask": "Go back to the first pad. Jump from there all the way to the last one. The speed alone isn't enough.", "done": "With less gravity, the speed gets smaller more slowly. On the Moon you would jump like this." }
+        ]
+      },
+      "name": {
+        "text": [
+          "In each frame, two lines run. The first adds the [e:speed] to the height. The second takes [c:gravity] from the speed.",
+          "With a speed of 5 and gravity 2, the speed is 5, 3, 1, −1, −3, −5. While it is above 0 the frog rises. Below 0 it falls, and faster each time."
+        ],
+        "code": ["height = 0", "speed = 9", "while height >= 0:", "    height = height + speed", "    speed = speed - 2"],
+        "terms": [
+          ["Speed", "Here: by how much the height changes in one frame. Below 0 it goes down"],
+          ["Gravity", "Pulls everything down. Here: by how much the speed changes in one frame"]
+        ],
+        "more": ["Here the height is counted upward from the pad. On a screen y goes down, so many games write `y = y - speed`. Going in steps is close to a real jump, but not exact: real speed changes all the time, not once in each frame."]
+      },
+      "questions": [
+        {
+          "ask": "What is `height` after this program?",
+          "code": ["height = 0", "speed = 6", "for i in range(3):", "    height = height + speed", "    speed = speed - 2"],
+          "number": 12,
+          "hint": "The speeds are 6, then 4, then 2.",
+          "why": "6 + 4 + 2 = 12."
+        },
+        {
+          "ask": "A frog starts with speed 8, and gravity is 2. What is its speed after 5 frames?",
+          "number": -2,
+          "hint": "Take 2 away five times. It can go below 0.",
+          "why": "8 − 5 × 2 = −2. It is falling already."
+        },
+        {
+          "ask": "You make gravity smaller, and leave the speed at the start as it is. How does the jump change?",
+          "options": ["Higher and longer", "Higher, but shorter in time", "Lower and longer"],
+          "right": 0,
+          "why": ["The speed shrinks more slowly, so the frog rises for longer, and falls for longer.", "If it rises for longer, it needs longer to come down, too.", "It rises for more frames, so it gets higher."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In a game you should be able to jump only from the ground. Which line belongs before `speed = 9`?",
+          "options": ["`if height == 0:`", "`if speed > 0:`", "`if height > 0:`"],
+          "right": 0,
+          "why": ["Height 0 is the ground, so in the air the line isn't run.", "Speed above 0 means that it is rising now.", "Then you could jump only in the air."]
+        },
+        {
+          "ask": "A stone falls from a tower. Its speed is 0 at first and grows by 3 in each frame. The speed is changed first, then the stone moves. How far has it fallen after 3 frames?",
+          "number": 18,
+          "hint": "In the three frames it moves by 3, 6 and 9.",
+          "why": "3 + 6 + 9 = 18."
+        }
+      ],
+      "keep": "Speed changes the place, and gravity changes the speed: two lines make a jump.",
+      "sources": ["Daniel Shiffman, The Nature of Code: Vectors, and Forces", "OpenStax, Physics (High School): Representing Acceleration with Equations and Graphs"]
+    },
+    {
+      "id": "boxes-touch",
+      "title": "Do two things touch?",
+      "about": "Four questions find every hit",
+      "minutes": 4,
+      "guess": {
+        "ask": "How does a game usually notice that the player has touched a coin?",
+        "options": ["It looks at the picture on the screen", "It compares the edges of two boxes", "It feels it, as a hand does"],
+        "right": 1,
+        "then": "The program knows only numbers. Around each thing it has a box, and it compares where the boxes begin and end."
+      },
+      "move": {
+        "visual": "programming-boxes-touch",
+        "say": "Pull the [b:bee]. `it` is the thing that is closest to it. Watch the shadows of both boxes at the left and the lower edge.",
+        "tasks": [
+          { "check": "above", "ask": "Bring the bee right above or below something, without touching it.", "done": "The shadows below lie on each other, so two lines are True. The shadows at the left are apart, so it isn't a hit." },
+          { "check": "three", "ask": "Now visit all three gray flowers. The thistle with the spikes sends you back to the start.", "done": "At each flower, all four lines were True at the same moment. That is how the game knew it." },
+          { "check": "corner", "ask": "Touch a flower only with a corner of the box, so that the pictures don't touch.", "done": "The game says they touch, and your eye says no. So many games make the boxes a little smaller than the pictures." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The box around a thing is its **hitbox**. Two boxes touch if they share a part [a:across] and also a part down. Four comparisons find that out, two for each direction.",
+          "`and` between them means: only if every one is True. If a single one is False, there is a gap on that side."
+        ],
+        "code": ["if (bee.left < it.right", "    and bee.right > it.left", "    and bee.top < it.bottom", "    and bee.bottom > it.top):", "    collect(it)"],
+        "terms": [
+          ["Hitbox", "The box that a game uses in place of the picture"],
+          ["`bee.left`", "The left edge of the bee's box. The point means: of the bee"],
+          ["`and`", "True only if both sides are True"]
+        ],
+        "more": ["This works for boxes that aren't turned. For round things, games compare the distance of the middles with the sum of the two radii. y goes down here too, so `top` is the smaller number and `bottom` the larger one."]
+      },
+      "questions": [
+        {
+          "ask": "Box A goes from x = 10 to x = 50. Box B goes from x = 42 to x = 90. How wide is the part they share across?",
+          "number": 8,
+          "hint": "It begins where B begins, and ends where A ends.",
+          "why": "From 42 to 50: 50 − 42 = 8."
+        },
+        {
+          "ask": "Three of the four lines are True. Only `bee.bottom > it.top` is False. Where is the bee?",
+          "options": ["Above it", "Below it", "To the left of it", "It touches it"],
+          "right": 0,
+          "why": ["Its lower edge isn't past the upper edge of the other box: there is no overlap down.", "Then `bee.top < it.bottom` would be False.", "Then `bee.right > it.left` would be False.", "For that, all four must be True."]
+        },
+        {
+          "ask": "Box A ends at x = 60, and box B begins at x = 60. The game asks `a.right > b.left`. What does it get?",
+          "options": ["True", "False"],
+          "right": 1,
+          "fixed": true,
+          "why": ["60 is not larger than 60. With `>=` it would be True.", "60 > 60 is False. Boxes that only meet at an edge don't count as a hit here."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A game has 5 balls and 12 bricks. In each frame it checks each ball with each brick. How many pairs is that?",
+          "number": 60,
+          "hint": "One ball is checked with 12 bricks.",
+          "why": "5 × 12 = 60 pairs, in every frame."
+        },
+        {
+          "ask": "Box A is 20 to 60 across and 10 to 40 down. Box B is 50 to 90 across and 45 to 80 down. Do they touch?",
+          "options": ["Yes, they share a part across", "No, A ends at 40 down, and B begins at 45", "No, they are apart across"],
+          "right": 1,
+          "why": ["They share 50 to 60 across. But they also need to share a part down.", "Across they overlap, but down there is a gap of 5.", "Across, A ends at 60, and B begins at 50, so they overlap."]
+        }
+      ],
+      "keep": "Two boxes touch if they overlap across and down, both at the same time.",
+      "sources": ["MDN Web Docs, 2D collision detection: Axis-Aligned Bounding Box"]
+    },
+    {
+      "id": "cat-states",
+      "title": "What is the cat doing?",
+      "about": "States: a character that remembers",
+      "minutes": 5,
+      "guess": {
+        "ask": "In a game, a mouse stands close to a cat. Once the cat runs after it, another time it walks past. The place is the same. What is different?",
+        "options": ["The cat decides by chance each time", "What the cat was doing before", "The program has a mistake"],
+        "right": 1,
+        "then": "The cat was chasing the first time, and on its way home the second time. A variable keeps that, and it decides what comes next."
+      },
+      "move": {
+        "visual": "programming-cat-states",
+        "say": "Lead the [a:mouse] with your finger. Time goes on only while it moves, or when you press Wait. Below you see what the cat is doing.",
+        "tasks": [
+          { "check": "wake", "ask": "Go so close that the cat wakes up.", "done": "The mouse came nearer than the number says. The cat's state changed from sleeps to chases." },
+          { "check": "sleep", "ask": "Get the cat to sleep again.", "done": "From chases it can't go to sleep at once. The only way leads through goes home." },
+          { "check": "cheese", "ask": "Bring the [d:cheese] into the hole. In which state does the cat not care about the mouse?", "done": "While it goes home, no arrow says anything about a mouse that is near. That is the moment to go." }
+        ]
+      },
+      "name": {
+        "text": [
+          "What a character is doing now is its **state**. It is one variable with a word in it. In each frame the program looks at the state first, and then does what belongs to it.",
+          "The plan with boxes and arrows is a **state machine**. An arrow says what has to happen for the state to change. What has no arrow can't happen."
+        ],
+        "code": ["if state == \"sleeps\":", "    if distance < 90:", "        state = \"chases\"", "elif state == \"chases\":", "    run_to(mouse)", "    if in_hole(mouse):", "        state = \"goes home\""],
+        "terms": [
+          ["State", "What something is doing now. It is always in exactly one"],
+          ["`elif`", "Short for else if: only looked at when the one before was False"]
+        ],
+        "more": ["The program is shortened: going home is left out. There is one more arrow that the plan doesn't show: a cat that has caught the mouse goes home, too. Doors, traffic lights and washing machines work with states as well."]
+      },
+      "questions": [
+        {
+          "ask": "The cat of this lesson goes home, and the mouse is right beside it. What does the cat do?",
+          "options": ["It goes on home", "It chases the mouse", "It falls asleep at once"],
+          "right": 0,
+          "why": ["In this state only one thing counts: whether it is back in its basket.", "That arrow begins at sleeps, not at goes home.", "It sleeps only when it is in its basket."]
+        },
+        {
+          "ask": "A lamp has one button. What is `state` after 3 presses?",
+          "code": ["state = \"off\"", "for press in range(3):", "    if state == \"off\":", "        state = \"on\"", "    elif state == \"on\":", "        state = \"off\""],
+          "options": ["on", "off"],
+          "right": 0,
+          "fixed": true,
+          "why": ["on, off, on: each press takes one arrow.", "After 2 presses it is off. There is a third one."]
+        },
+        {
+          "ask": "An automatic door is closed, opening, open or closing. Someone comes while it is closing. Which arrow should the plan have, so that nobody gets hurt?",
+          "options": ["From closing to opening", "From closed to opening", "From open to closing"],
+          "right": 0,
+          "why": ["It turns round before it has closed.", "It needs that one too, but it helps only when the door is closed already.", "That one makes it close, and it is closing now."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A button makes a light go from green to yellow, from yellow to red, and from red to green. It is green now. How many presses until it is green again?",
+          "number": 3,
+          "hint": "Follow the arrows, and count them.",
+          "why": "Yellow, red, green: three arrows."
+        },
+        {
+          "ask": "Someone writes `if` in place of `elif` here. The lamp is off, and the button is pressed once. What is `state` then?",
+          "code": ["if state == \"off\":", "    state = \"on\"", "if state == \"on\":", "    state = \"off\""],
+          "options": ["on", "off"],
+          "right": 1,
+          "fixed": true,
+          "why": ["The first two lines make it on. But the next question is asked too, and it is True now.", "The first if makes it on, and the second one makes it off right away. `elif` would have been left out."]
+        }
+      ],
+      "keep": "A state remembers what something is doing, and decides what can happen next.",
+      "sources": ["Robert Nystrom, Game Programming Patterns: State"]
+    },
+    {
+      "id": "looks-ahead",
+      "title": "An opponent that looks ahead",
+      "about": "Tic-tac-toe against a program",
+      "minutes": 6,
+      "guess": {
+        "ask": "A program never loses at tic-tac-toe. How does it do that?",
+        "options": ["It tries out how each game could go on", "It has learned from good players", "It takes a free square by chance"],
+        "right": 0,
+        "then": "Before each move it plays all games to their end, in its memory. In tic-tac-toe that takes less than a second."
+      },
+      "move": {
+        "visual": "programming-looks-ahead",
+        "say": "You are [a:X] and begin: three in a row win. Each free square says what the program sees for you there, as far as it looks. ? means: no end in sight.",
+        "tasks": [
+          { "check": "win", "ask": "The program looks 0 moves ahead. Win a game.", "done": "It took the first free square each time, and never saw your row coming." },
+          { "check": "block", "ask": "Let it look 2 moves ahead: its own, and yours after it. Try to get three in a row.", "done": "It saw that you would win with your next move, and took that square first." },
+          { "check": "draw", "ask": "Let it look at all moves, to the end. Finish a game without losing. The words in the squares help you.", "done": "A draw. If nobody makes a mistake, tic-tac-toe always ends like this." }
+        ]
+      },
+      "name": {
+        "text": [
+          "For each square it could take, the program asks: what would you do then? And what would it do after that? So it goes on, until a game ends or it has looked far enough.",
+          "It expects that you always choose what is best for [a:you], and it chooses what is best for [c:itself]. So a move is only as good as the best answer to it. This way of choosing is called **minimax**."
+        ],
+        "terms": [
+          ["To look ahead", "To try moves in memory, without making them on the board"],
+          ["Minimax", "One side wants the largest result, and the other the smallest"]
+        ],
+        "more": ["Chess has far too many games to look at all of them. A chess program looks some moves ahead, and then estimates who is better off. In this drawing, the program takes the first one of several squares that are equally good. So it always plays the same way."]
+      },
+      "questions": [
+        {
+          "ask": "You think about a move. Your opponent could answer in three ways: then you would win, draw or lose. The opponent plays well. What is your move worth?",
+          "options": ["You lose", "A draw, the middle of the three", "You win"],
+          "right": 0,
+          "why": ["The opponent picks the answer, and takes the one that is best for them.", "The opponent has no reason to take the middle one.", "That happens only if the opponent makes a mistake."]
+        },
+        {
+          "ask": "Three squares are free, and no row can be finished any more. In how many different orders can they be filled?",
+          "number": 6,
+          "hint": "There are 3 squares for the next move. How many are left for the one after it?",
+          "why": "3 × 2 × 1 = 6."
+        },
+        {
+          "ask": "In a game there are 20 possible moves each time. A program looks 2 moves ahead: its own, and the answer. How many pairs of moves is that?",
+          "number": 400,
+          "hint": "After each of the 20 moves there are 20 answers.",
+          "why": "20 × 20 = 400. With 3 moves it is 8000 already."
+        },
+        {
+          "ask": "A program looks only 1 move ahead: its own. What does it miss?",
+          "options": ["That you can win with your next move", "That it can win at once", "Which squares are free"],
+          "right": 0,
+          "why": ["Your move is the second one, and it doesn't look that far.", "That is its own move, and this is the one it looks at.", "It has to know them to try its own move."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Move A leads to a draw, whatever the opponent does. Move B wins if the opponent makes a mistake, and loses if not. Which one does minimax choose?",
+          "options": ["Move A", "Move B"],
+          "right": 0,
+          "why": ["It expects the best answer. With B that means losing, and a draw is better.", "It never counts on a mistake."]
+        },
+        {
+          "ask": "A game has 3 possible moves each time. A program looks 4 moves ahead. How many ways is that?",
+          "number": 81,
+          "hint": "With each move ahead there are 3 times as many.",
+          "why": "3 × 3 × 3 × 3 = 81."
+        }
+      ],
+      "keep": "A move is only as good as the best answer to it.",
+      "sources": ["Stuart Russell and Peter Norvig, Artificial Intelligence: A Modern Approach: Adversarial Search and Games"]
+    }
+  ]
+}
