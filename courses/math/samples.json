@@ -1,0 +1,196 @@
+{
+  "id": "samples",
+  "title": "Samples and tests",
+  "about": "What a part can say about the whole, and how sure that is",
+  "level": "Grades 11 and 12",
+  "lessons": [
+    {
+      "id": "sample-net-in-pond",
+      "title": "Small samples jump around",
+      "about": "Why a small catch misleads",
+      "minutes": 6,
+      "guess": {
+        "ask": "About 10% of people are left-handed, in cities and in villages alike. You list all places by their share of left-handed people. Which places are at the very top?",
+        "options": ["Large cities", "Small villages", "Both equally often"],
+        "right": 1,
+        "then": "And at the very bottom of the list as well. In a village of 20 people, one person more or less changes the share by 5 points."
+      },
+      "move": {
+        "visual": "math-sample-net-in-pond",
+        "say": "In this pond 40% of the dots are [a:blue]. Pull the [e:net] around. The [e:ring] below shows the share of blue dots in it.",
+        "tasks": [
+          { "check": "fooled", "ask": "Find a place where the net says 70% or more.", "done": "Whoever sees only this catch thinks that most of the pond is blue. Nothing is wrong with the net. It is small." },
+          { "check": "small", "ask": "Keep the net for 10. Let chance decide now: stir and catch 20 times.", "done": "Each catch is a dot in the first row. Most are between 20% and 60%, and some are even farther out." },
+          { "check": "large", "ask": "Do the same with the net for 160 dots.", "done": "Now nearly all are between 32% and 48%. The net holds 16 times as many, and the spread is a quarter as wide." }
+        ]
+      },
+      "name": {
+        "text": [
+          "All the dots together are the **population**, and what is in the net is a **sample**. The share in the sample is an estimate of the share in the population.",
+          "How far such estimates usually are from the true share $p$ is the **standard error**. It gets smaller with the number $n$ in the sample, but slowly: for half the error you need four times as many.",
+          "So the extremes, both the best and the worst, are mostly found among small groups. That alone says nothing about those groups."
+        ],
+        "formula": "\\text{standard error} = \\sqrt{\\frac{\\a{p} \\cdot (1 - \\a{p})}{n}}",
+        "terms": [["Random sample", "Chance alone decides who is in it, and everyone has the same chance"], ["Point", "Percentage point: from 40% to 45% it is 5 points"]],
+        "more": [
+          "The formula is for random samples from a population that is much larger than the sample. The net takes dots that lie side by side, which is as good as random only because the pond is well mixed.",
+          "A large sample doesn't help if it isn't random. Asking 10 000 people at a football match tells little about how many people in the country like football."
+        ]
+      },
+      "questions": [
+        { "ask": "In one hospital 15 children are born each day, in another one 45. Which has more days in a year on which over 60% of the children are boys?", "options": ["The small one", "The large one", "Both about equally many"], "right": 0, "why": ["With few births the share jumps around more, so it is far from the middle more often.", "With more births the share stays closer to the middle.", "The average share is the same, but the small hospital strays from it more."] },
+        { "ask": "Half of a population says yes. A random sample has 100 people. What is the standard error of the share, in percentage points?", "number": 5, "unit": "points", "hint": "Take the root of 0.5 · 0.5 ÷ 100.", "why": "√(0.25 ÷ 100) = √0.0025 = 0.05, which is 5 points." },
+        { "ask": "A random sample of 200 people has a certain standard error. How many people do you have to ask for half of it?", "number": 800, "hint": "n is under a root.", "why": "Four times as many: √4 = 2, so 800 people give half the error." },
+        { "ask": "The ten schools with the best results in a country are all small. What follows from this?", "options": ["Not much: see if the worst ten are small too", "Small schools teach better", "Large schools should be split up"], "right": 0, "why": ["In a small school a few good or bad results change the average a lot. So small schools are found at both ends.", "Chance alone puts small schools at the top, and at the bottom as well.", "This would only help if the size were the reason. Chance explains such a list as well."] }
+      ],
+      "practice": [
+        { "ask": "A true share is 20%. What is the standard error for a random sample of 400, in percentage points?", "number": 2, "unit": "points", "hint": "0.2 · 0.8 ÷ 400, then the root.", "why": "0.16 ÷ 400 = 0.0004, and its root is 0.02: 2 points." },
+        { "ask": "Which is more surprising for a fair coin?", "options": ["70 heads in 100 tosses", "7 heads in 10 tosses", "Both equally, as both are 70%"], "right": 0, "why": ["In 100 tosses the share seldom gets even 10 points away from 50%, and this is 20.", "With 10 tosses, 7 or more heads come up in about one of six tries.", "The share is the same, but with more tosses it strays less."] },
+        { "ask": "A radio station asks its listeners to call in, and 50 000 do. Why can this say less than 1000 people drawn at random?", "options": ["Those who call aren't like all people", "50 000 is still too few", "The share can't be worked out"], "right": 0, "why": ["Only listeners hear of it, and those with a strong opinion call more often. More calls don't change that.", "For a random sample it would be more than enough. How they were chosen is what counts.", "It can, but it is the share among those who called."] }
+      ],
+      "keep": "The smaller the sample, the wilder the result, so look at the number of cases before you believe a percentage.",
+      "sources": ["OpenStax, Introductory Statistics, section 1.2: Data, Sampling, and Variation in Data and Sampling", "OpenStax, Introductory Statistics, section 8.3: A Population Proportion"]
+    },
+    {
+      "id": "sample-forty-polls",
+      "title": "How sure is a poll?",
+      "about": "Intervals that catch the true value most of the time",
+      "minutes": 7,
+      "guess": {
+        "ask": "A country has 80 million people. How many of them, drawn at random, do you have to ask to be within about 3 percentage points of the truth most of the time?",
+        "options": ["About 1000", "About 100 000", "About 8 million"],
+        "right": 0,
+        "then": "It depends on how many you ask, and hardly on how large the country is. A spoonful is enough to taste a pot of any size, if it is well stirred."
+      },
+      "move": {
+        "visual": "math-sample-forty-polls",
+        "say": "Here we know the [e:true share]. 40 polls ask 100 random people each at first, and draw an interval around the result. [d:Green] ones contain the true share, thick [c:red] ones don't. Pull the point to widen all of them.",
+        "tasks": [
+          { "check": "most", "ask": "Widen them until at least 38 of the 40 catch the true share.", "done": "38 of 40 are 95%. In the long run that takes about 2 standard errors to each side, here about 10 points." },
+          { "check": "more", "ask": "Now ask 400 people in each poll.", "done": "Each interval is half as wide, and still most of them catch it. Four times the people, half the width." },
+          { "check": "all", "ask": "Widen them until all 40 catch it.", "done": "Wider is surer, but it says less. From 0% to 100% would always be right, and of no use." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Such an interval is a **confidence interval**. With 2 standard errors to each side it is made in a way that catches the true value in about 95% of all samples. This is its **confidence level**.",
+          "The 95% belong to the method. One finished interval either contains the true value or it doesn't, and you can't see which: in real life you have one interval, and no line.",
+          "In the formula, $\\hat{p}$ is the share in your sample. What comes after ± is the **margin of error**."
+        ],
+        "formula": "\\hat{p} \\pm 2 \\cdot \\sqrt{\\frac{\\hat{p} \\cdot (1 - \\hat{p})}{n}}",
+        "terms": [["$\\hat{p}$", "Read “p hat”: the share in the sample"], ["Rule of thumb", "Near 50% the margin is about 1 ÷ √n: for 1000 people about 3 points"]],
+        "more": [
+          "The exact number for 95% is 1.96, and 2 is close to it. The formula needs a random sample with enough answers of both kinds, at least about 10 of each. For very small ones there are better formulas.",
+          "The margin covers only the luck of the draw. It doesn't cover people who don't answer, don't tell the truth or change their mind."
+        ]
+      },
+      "questions": [
+        { "ask": "In a random sample 52% say yes, with a margin of error of 3 points at 95%. What is the lower end of the interval, in percent?", "number": 49, "unit": "%", "hint": "Go 3 points down from the result.", "why": "52 − 3 = 49. The interval goes from 49% to 55%, so it leaves open whether more than half say yes." },
+        { "ask": "A poll gives a 95% confidence interval. What does the 95% mean?", "options": ["Of many such polls, about 95% have an interval with the true share in it", "95% of all people gave their true opinion", "A second poll will give the same result in 95% of cases"], "right": 0, "why": ["It says how often the method works.", "The interval knows nothing about honesty. It only covers the luck of the draw.", "A second poll has its own luck, and its result will nearly always be a little different."] },
+        { "ask": "Near 50%, what is the margin of error (2 standard errors) for 400 people, in percentage points?", "number": 5, "unit": "points", "hint": "1 ÷ √n.", "why": "1 ÷ √400 = 1 ÷ 20 = 0.05: 5 points." },
+        { "ask": "A poll asked 1000 random people about two candidates. A has 51% and B 49%, with a margin of 3 points. What can you say?", "options": ["The poll can't tell who is ahead", "A is ahead for sure", "Both have exactly 50%"], "right": 0, "why": ["For A the interval goes from 48% to 54%, so A can be above or below half.", "A is ahead in the sample. The whole country can be different by 3 points and sometimes more.", "50% is possible, and so is every other share in the interval."] }
+      ],
+      "practice": [
+        { "ask": "A poll has a margin of 4 points. Next time four times as many people are asked. What is the margin then, about?", "number": 2, "unit": "points", "hint": "The error goes with the root of the number of people.", "why": "√4 = 2, so the margin is half: 2 points." },
+        { "ask": "100 institutes each draw their own sample and give a 95% confidence interval. About how many of the intervals miss the true value, on average?", "number": 5, "hint": "About 95% catch it.", "why": "5% of 100 are 5. Nobody can see from the outside which ones they are." },
+        { "ask": "What happens to the interval if you want 99% instead of 95%, with the same sample?", "options": ["It gets wider", "It stays the same", "It gets narrower"], "right": 0, "fixed": true, "why": ["To catch the true value more often, it has to reach farther: about 2.6 standard errors to each side.", "The result stays the same, but the interval around it has to reach farther.", "A narrower one would miss more often, not less."] }
+      ],
+      "keep": "A result from a sample comes with a margin, and with the usual 95% about one interval in twenty misses the truth.",
+      "sources": ["OpenStax, Introductory Statistics, section 8.3: A Population Proportion"]
+    },
+    {
+      "id": "sample-fair-coins",
+      "title": "Is the coin fair?",
+      "about": "What a p-value says, and what it doesn't",
+      "minutes": 7,
+      "guess": {
+        "ask": "You suspect that a coin isn't fair. You toss it 20 times, and it shows heads 14 times. Does a fair coin do such a thing?",
+        "options": ["No, never", "Yes, but in less than 1 of 100 tries", "Yes, in more than 1 of 10 tries"],
+        "right": 2,
+        "then": "In 11 or 12 of 100 tries a fair coin is at least this far from 10, with 14 heads or more, or with 6 or fewer."
+      },
+      "move": {
+        "visual": "math-sample-fair-coins",
+        "say": "Pull the point to set how many [b:heads] your coin had. Below, 400 fair coins were tossed 20 times each. The [c:red] ones are at least as far from 10 as yours.",
+        "tasks": [
+          { "check": "rare", "ask": "Pull to the right, and stop at the first number where [c:p] is below 0.05.", "done": "15 heads. A fair coin is that far off in about 4 of 100 tries. Many people take 0.05 as the border for calling a result significant." },
+          { "check": "twin", "ask": "The coin could also be bent the other way. Which number of [b:heads] below 10 has the same [c:p]?", "done": "5 heads, as far from 10 as 15 are. As you didn't say before in which direction, both sides count." },
+          { "check": "none", "ask": "Go so far from 10 that none of these 400 fair coins got there.", "done": "p is tiny, but not 0. Such a result with a fair coin is very rare, not impossible." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **test** starts with an assumption, the **null hypothesis**: the coin is fair. Then it asks how well the result fits.",
+          "The **p-value** is the chance of a result at least as far off as yours, **if the assumption is true**. When it is below a border that was set beforehand, often 0.05, the result is called **significant**, and the assumption is rejected.",
+          "The p-value isn't the chance that the coin is fair. It is worked out for a fair coin, so it can't say how likely such a coin is. A large p doesn't prove that the coin is fair either: a slightly bent one often gives such results too."
+        ],
+        "formula": ["\\c{p} = P(\\text{this far off or more} | \\text{fair})", "\\c{p} \\ne P(\\text{fair} | \\text{this far off or more})"],
+        "terms": [["Null hypothesis", "The assumption that is tested, often that there is nothing special"], ["Significant", "p is below the border. It doesn't mean large or important"]],
+        "more": [
+          "Both directions count here: the test is two-sided. If only one was of interest from the start, only that side is counted.",
+          "p is worked out exactly. The 400 coins are tossed by chance, so their share is a little different."
+        ]
+      },
+      "questions": [
+        { "ask": "A fair coin is tossed 6 times. What is the chance that all six are the same, all heads or all tails? Round to 2 decimals.", "number": 0.03, "within": 0.002, "hint": "There are 64 equally likely rows. How many of them fit?", "why": "2 of 64 rows: 2 ÷ 64 ≈ 0.03. This is the p-value (two-sided) of six equal tosses." },
+        { "ask": "A test of a coin gives p = 0.04. What does that mean?", "options": ["A fair coin gives a result at least this far off in 4% of cases", "The coin is fair with a chance of 4%", "The coin is bent with a chance of 96%"], "right": 0, "why": ["That is the definition: the chance of such a result, if the coin is fair.", "p is worked out for a fair coin. How likely a fair coin is, also depends on how common bent ones are.", "This turns the condition round. Most coins are fair, so even with p = 0.04 yours may well be."] },
+        { "ask": "A coin shows heads 12 times in 20 tosses, and p is about 0.5. What follows?", "options": ["The result fits a fair coin, but doesn't prove that it is one", "The coin is proven to be fair", "The coin is fair with a chance of 50%"], "right": 0, "why": ["A coin that is a little bent gives 12 heads quite often too. The test can't tell them apart with 20 tosses.", "Not finding a difference isn't the same as showing that there is none.", "p is not the chance that the assumption is true."] },
+        { "ask": "20 remedies without any effect are tested. Each test has a chance of 5% to call its remedy significant. How many false finds are there on average?", "number": 1, "hint": "5% of 20.", "why": "20 · 0.05 = 1. Whoever tries many things finds something, so all tries have to be reported." }
+      ],
+      "practice": [
+        { "ask": "A coin shows 60% heads. When is the p-value smaller?", "options": ["After 100 tosses", "After 20 tosses", "It is the same, as the share is the same"], "right": 0, "why": ["A share of 60% is rarer for a fair coin the more often it is tossed. Here p is about 0.06, after 20 tosses about 0.5.", "With few tosses the share jumps around, so 60% is nothing special.", "The number of tosses counts too: a share strays less when there are many."] },
+        { "ask": "A fair coin is tossed 5 times. What is the two-sided p-value of 5 heads? Round to 2 decimals.", "number": 0.06, "within": 0.003, "hint": "All heads and all tails are equally far off. There are 32 rows.", "why": "2 ÷ 32 = 0.0625. Five equal tosses aren't enough to get below 0.05." },
+        { "ask": "After a very large number of tosses a coin has 50.5% heads, and p is 0.001. What is right?", "options": ["It is probably bent, but only a little", "It is strongly bent, as p is so small", "Chance is ruled out"], "right": 0, "why": ["The result fits a fair coin badly. How strongly it is bent, you see from the 50.5%, not from p.", "p doesn't measure how large a difference is. With enough tosses even a tiny one gives a small p.", "A fair coin does this in 1 of 1000 cases. That is rare, not impossible."] }
+      ],
+      "keep": "A p-value says how rare the result would be if nothing were special. It doesn't say how likely it is that nothing is.",
+      "sources": ["OpenStax, Introductory Statistics, section 9.4: Rare Events, the Sample, Decision and Conclusion", "American Statistical Association, Statement on Statistical Significance and P-Values, 2016"]
+    },
+    {
+      "id": "sample-alarm-limit",
+      "title": "Two kinds of mistakes",
+      "about": "False alarm, or missed",
+      "minutes": 6,
+      "guess": {
+        "ask": "A smoke detector goes off at every piece of toast. You make it less sensitive. What do you pay for the quiet?",
+        "options": ["Nothing", "It may miss a real fire", "It gives more false alarms"],
+        "right": 1,
+        "then": "Fewer false alarms, but more missed fires. As long as the detector itself doesn't get better, you can only trade one for the other."
+      },
+      "move": {
+        "visual": "math-sample-alarm-limit",
+        "say": "A machine fills bags with 500 g. Each dot is the mean weight of a few bags on one day, at first 4. For the last 30 days it filled 10 g too little. Pull the [e:limit]: below it there is an alarm.",
+        "tasks": [
+          { "check": "calm", "ask": "Each [c:false alarm] stops the machine for nothing. Pull the limit until there is at most 1.", "done": "It is quiet now. But look on the right: many of the bad days are [b:missed]." },
+          { "check": "sharp", "ask": "Now put it so that at most 1 bad day is [b:missed].", "done": "The bad days are found, and many good days have a [c:false alarm]. One limit can't make both small here." },
+          { "check": "both", "ask": "Get both down to at most 1. The limit alone won't do it: change how many bags are weighed.", "done": "With 16 bags the means of a day lie closer together, so the good and the bad days hardly mix. More data makes both mistakes rarer." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The assumption that is tested is: the machine is fine. A [c:false alarm] gives it up although it is true. This is an **error of the first kind**, or type I. Its chance is $\\c{\\alpha}$.",
+          "To [b:miss] a machine that isn't fine is an **error of the second kind**, or type II. Its chance is $\\b{\\beta}$. The chance to notice, 1 − β, is the **power** of the test.",
+          "α is chosen, often 5%, by setting the limit. β then depends on how large the fault is, how much single values vary, and how many you measure. Which mistake is worse isn't a question for math."
+        ],
+        "formula": ["\\c{\\alpha} = P(\\text{alarm} | \\text{fine})", "\\b{\\beta} = P(\\text{no alarm} | \\text{not fine})"],
+        "terms": [["α, β", "Alpha and beta: how often each mistake is made, in the long run"]],
+        "more": [
+          "No alarm doesn't show that the machine is fine, only that nothing stood out.",
+          "The weights are made up: single bags differ by a standard deviation of 10 g. When you change the number of bags, each day keeps its good or bad luck, so that you can compare. A real new sample would have new luck."
+        ]
+      },
+      "questions": [
+        { "ask": "A court assumes that a person is innocent until there is proof. Someone innocent is convicted. Which kind of mistake is that?", "options": ["The first kind: a false alarm", "The second kind: missed", "Neither of them"], "right": 0, "why": ["The assumption, innocent, is true and was given up.", "This would be a guilty person who goes free.", "The assumption was given up although it is true. This is the first kind."] },
+        { "ask": "A machine is fine on 200 days. The test has α = 5%. How many false alarms are to be expected?", "number": 10, "hint": "5% of 200.", "why": "200 · 0.05 = 10." },
+        { "ask": "A test notices a real effect with a chance of 80%. What is β, in percent?", "number": 20, "unit": "%", "hint": "β is the chance to miss it.", "why": "It is noticed or missed, so 100% − 80% = 20%." },
+        { "ask": "With the same amount of data, someone lowers α from 5% to 1%. What happens to β?", "options": ["It grows", "It stays the same", "It gets smaller"], "right": 0, "fixed": true, "why": ["The test is more careful with alarms, so it misses more.", "The limit moves, so on the other side other days fall below it.", "The limit moves away from the bad days, so fewer of them give an alarm."] }
+      ],
+      "practice": [
+        { "ask": "A mail filter tests each message, and assumes that it is wanted. Which is an error of the first kind?", "options": ["A letter from a friend lands in spam", "Advertising lands in the inbox", "Advertising lands in spam"], "right": 0, "why": ["The assumption, wanted, was true and was given up.", "This one was missed: an error of the second kind.", "That is no mistake at all."] },
+        { "ask": "α is 1%, and the assumption is true in 300 tests. How many false alarms are to be expected?", "number": 3, "hint": "1% of 300.", "why": "300 · 0.01 = 3." },
+        { "ask": "Which step makes false alarms and missed cases rarer at the same time?", "options": ["Measuring more", "Moving the limit up", "Moving the limit down"], "right": 0, "why": ["Means of more values vary less, so the two groups are told apart more clearly.", "One of the two gets rarer, and the other one more common.", "One of the two gets rarer, and the other one more common."] }
+      ],
+      "keep": "Fewer false alarms mean more missed cases, unless you measure more.",
+      "sources": ["OpenStax, Introductory Statistics, section 9.2: Outcomes and the Type I and Type II Errors"]
+    }
+  ]
+}
