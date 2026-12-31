@@ -1,4 +1,4 @@
-# Checks the lessons and the website, and puts the website on GitHub Pages after a push to main.
+# Checks the lessons, the website and the plugin, and puts the website and the plugin's list on GitHub Pages after a push to main.
 name: Website
 on:
   push:
@@ -30,6 +30,18 @@ jobs:
         run: node tools/site.mjs --strict --url "${BASE_URL:-https://example.org/}"
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
+      # The plugin for Kolahal, from the same lessons: its list (index.json) and its files go beside the website. The tools that check a plugin
+      # and write the list are those of kolahal-scripts.
+      - uses: actions/checkout@v4
+        with:
+          repository: mtwabpin/kolahal-scripts
+          ref: 1.28.0
+          path: kolahal-scripts
+      - name: Make the plugin
+        run: |
+          node tools/plugin.mjs --strict --out "$RUNNER_TEMP/plugins"
+          cd "$RUNNER_TEMP/plugins"
+          node "$GITHUB_WORKSPACE/kolahal-scripts/tools/check.mjs" --out "$GITHUB_WORKSPACE/out"
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:

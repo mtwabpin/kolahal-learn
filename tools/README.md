@@ -6,7 +6,8 @@ Node 22 or later, no packages. `tools/run.sh <tool> …` runs one with a limit o
 |---|---|
 | `node tools/site.mjs` | makes the website in `out/`. `--url https://…/` for the canonical addresses and the sitemap. A lesson that isn't finished is left out and named |
 | `node tools/serve.mjs` | shows `out/` at http://localhost:8080/learn/ |
-| `node --test tools/*.test.mjs` | the rules of the review, and every page of the website |
+| `node tools/plugin.mjs --out <folder>` | makes the plugin for Kolahal in `<folder>/scripts/learn/`, from the same lessons, see `plugin/README.md`. `node <kolahal-scripts>/tools/check.mjs --out <list>`, run in `<folder>`, checks it and writes the list that Kolahal reads |
+| `node --test tools/*.test.mjs` | the rules of the review, every page of the website, and the plugin's files |
 | `tools/run.sh try-site.mjs` | goes through the website in a browser. `--out <folder>` makes pictures of the pages |
 | `tools/run.sh pictures.mjs` | makes `site/pictures/`, a small picture for each chapter that has none. `--all` makes them again, `--sheet <file>` shows them |
 | `tools/run.sh look.mjs <chapter>` | goes through lessons, see `docs/lessons.md` |
