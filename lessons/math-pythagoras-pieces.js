@@ -53,7 +53,8 @@ visual('math-pythagoras-pieces', (stage) => {
     svg.set(grips[3].root, { transform: `translate(${px([a, 0]).join(' ')})` });
   });
   stage.numbers(() => `[a:a = ${say(a)}] | [b:b = ${say(b())}] | ${apart() ? `[a:${say(a * a)}] + [b:${say(b() * b())}] = **${say(square())}**` : `[e:c ${is(Math.sqrt(square()))}]`}`);
-  const setA = (v) => { a = limit(Math.round(v * 2) / 2, 4, 10); };
+  // A piece on its way stays inside the square when its shape changes.
+  const setA = (v) => { a = limit(Math.round(v * 2) / 2, 4, 10); for (const i of moving) if (Array.isArray(where[i])) pull(i, ...heart(i)); };
   moving.forEach((i) => stage.handle({
     at: () => px(heart(i)), to: (x, y) => pull(i, (x - X) / U, (y - Y) / U),
     axes: ['sideways', 'up and down'].map((way, k) => ({

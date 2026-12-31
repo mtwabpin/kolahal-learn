@@ -21,7 +21,7 @@ visual('math-cut-to-rectangle', (stage) => {
     }
     return {
       stays: [[o / 2, 0], [(low + r) / 2, 0], [(low + r) / 2, mid], [r, high], [o, high], [o / 2, mid]],
-      pieces: [{ at: [[0, 0], [o / 2, 0], [o / 2, mid]], about: [o / 2, mid], turn: -1 }, { at: [[low, 0], [(low + r) / 2, 0], [(low + r) / 2, mid]], about: [(low + r) / 2, mid], turn: 1 }],
+      pieces: [{ at: [[0, 0], [o / 2, 0], [o / 2, mid]], about: [o / 2, mid], turn: 1 }, { at: [[low, 0], [(low + r) / 2, 0], [(low + r) / 2, mid]], about: [(low + r) / 2, mid], turn: -1 }],
       made: [o / 2, 0, (low + r) / 2 - o / 2, high],
     };
   }
