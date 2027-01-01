@@ -54,11 +54,11 @@ visual('chemistry-soap-and-grease', (stage) => {
     const at = hold();
     for (const e of [halo, grip]) svg.set(e, { cx: at[0], cy: at[1] });
   }
-  /** Where the finger takes hold: in the grease, under its top, or in the middle of a drop that is loose. */
-  const hold = () => { const [x, y] = tip(); return loose ? [x, y] : [x, y + 12]; };
+  /** Where the finger takes hold: in the grease, under its top, also when the drop is loose, so that nothing jumps when it comes off. */
+  const hold = () => { const [x, y] = tip(); return [x, loose ? y - BALL + 12 : y + 12]; };
   function take(x, y) {
     pulled = true;
-    if (loose) { loose = [limit(x, 60, 300), limit(y, 60, CLOTH - BALL - 12)]; return; }
+    if (loose) { loose = [limit(x, 60, 300), limit(y + BALL - 12, 60, CLOTH - BALL - 12)]; return; }
     pull = [limit(x - X, -90, 90), limit(CLOTH - shape().h - (y - 12), 0, 130)];
     if (soap >= ENOUGH && pull[1] > HOLD) { loose = [X + pull[0], CLOTH - shape().h - pull[1] + BALL]; [pull, down] = [[0, 0], false]; }
   }

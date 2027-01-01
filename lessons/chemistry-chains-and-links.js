@@ -14,8 +14,8 @@ visual('chemistry-chains-and-links', (stage) => {
   const given = () => { const { gives } = KINDS[kind], l = Math.hypot(...way); return l ? way.map((v) => v / l * gives * (1 - Math.exp(-l / gives))) : [0, 0]; };
   /** Where a bead is. A net is stretched as a whole: the nearer to the finger, the further, and its chains get straighter. */
   function place(r, c) {
-    if (loose() || slid) { if (r === MINE) return rope[c]; return home(r, c); }
-    const [dx, dy] = given(), k = c / (BEADS - 1), near = 1 - Math.abs(r - MINE) * 0.13, [x, y] = home(r, c), line = 44 + r * 41, tight = Math.max(0, dx) / 105;
+    if (loose()) return r === MINE ? rope[c] : home(r, c);
+    const [dx, dy] = given(), k = c / (BEADS - 1), near = 1 - Math.abs(r - MINE) * 0.13, [x, y] = slid && r === MINE ? rope[c] : home(r, c), line = 44 + r * 41, tight = Math.max(0, dx) / 105;
     return [x + dx * k * near, line + (y - line) * (1 - 0.6 * tight * k) + (dy * k * near) - (line - 126) * 0.3 * tight * k];
   }
   // Where a chain comes near the one below it. Links are only there: two for each pair of chains, not so short that they are hidden, or all there is room for.
@@ -30,7 +30,7 @@ visual('chemistry-chains-and-links', (stage) => {
       const [a, b] = rope[c + 1], [u, v] = rope[c], l = Math.hypot(u - a, v - b) || 1, long = Math.hypot(home(MINE, c)[0] - home(MINE, c + 1)[0], home(MINE, c)[1] - home(MINE, c + 1)[1]);
       if (l > long) rope[c] = [a + (u - a) / l * long, b + (v - b) / l * long];
     }
-    slid = Math.max(slid, rope[0][0] - LEFT);
+    slid = Math.max(slid, rope[0][0] - LEFT, 0.01); // more than 0: it was moved
   }
   function settle() {
     if (stage.held || !pulled) return;
@@ -38,6 +38,8 @@ visual('chemistry-chains-and-links', (stage) => {
     if (!loose()) way = [0, 0];
   }
   const end = () => place(MINE, BEADS - 1);
+  /** Where the marked end is when nothing pulls. A chain that slid and then got cold stays where it is. */
+  const rests = () => (slid ? rope[BEADS - 1] : last);
 
   const svg = stage.svg(360, 252, 'Five long chains side by side, and a point at the end of the middle one to pull it');
   const ties = svg.add('path', { class: 'c heavy', style: 'stroke-width:5' }), chains = svg.group(), mine = svg.group(), pull = svg.arrow('e bold');
@@ -56,14 +58,14 @@ visual('chemistry-chains-and-links', (stage) => {
     svg.show(ties, kind > 0);
     const [x, y] = end(), l = Math.hypot(...way);
     // What the finger pulls and the chain doesn't give.
-    if (!loose() && l > 24) { const k = Math.min(l, 90) / l; pull.to(x + way[0] / l * 17, y + way[1] / l * 17, limit(x + way[0] * k, 8, 352), y + way[1] * k); } else pull.show(false);
+    if (!loose() && l > 24 && (x < 320 || way[0] < 0)) { const k = Math.min(l, 90) / l; pull.to(x + way[0] / l * 17, y + way[1] / l * 17, limit(x + way[0] * k, 8, 352), y + way[1] * k); } else pull.show(false);
     for (const e of [halo, grip]) svg.set(e, { cx: x, cy: y });
   }
   function take(x, y) {
     pulled = true;
     if (loose()) { follow(x, y); return; }
     // A handle gives the end's place plus the finger's way since it went down, which was at rest then.
-    way = [x - last[0], y - last[1]];
+    way = [x - rests()[0], y - rests()[1]];
     const l = Math.hypot(...way);
     if (kind === 1) stretched = Math.max(stretched, given()[0]);
     if (hot) tried = Math.max(tried, l);
@@ -71,11 +73,11 @@ visual('chemistry-chains-and-links', (stage) => {
   stage.drawn(draw);
   stage.handle({
     at: end, to: take,
-    axes: [{ label: 'Pull at the end of the chain', min: 0, max: 100, step: 25, get: () => (loose() ? limit(rope[BEADS - 1][0] - last[0], 0, 100) : 0), set: (v) => take(last[0] + v * 1.1, last[1]), say: (v) => (v ? 'pulled' : 'not pulled') }],
+    axes: [{ label: 'Pull at the end of the chain', min: 0, max: 100, step: 25, get: () => (loose() ? limit(rope[BEADS - 1][0] - last[0], 0, 100) : 0), set: (v) => { const [x, y] = loose() ? last : rests(); take(x + v * 1.1, y); }, say: (v) => (v ? 'pulled' : 'not pulled') }],
   });
-  stage.numbers(() => `Like ${KINDS[kind].like} | ${slid > 20 ? 'the chain slides out' : loose() ? 'the chains can slide' : kind === 1 ? 'it stretches and goes back' : kind === 2 ? 'the net holds' : 'the chains hold on to each other'}`);
+  stage.numbers(() => `Like ${KINDS[kind].like} | ${slid > 20 ? (hot ? 'the chain slides out' : 'cold, it keeps its new shape') : loose() ? 'the chains can slide' : kind === 1 ? 'it stretches and goes back' : kind === 2 ? 'the net holds' : 'the chains hold on to each other'}`);
   stage.choice({ label: 'Links between the chains', options: KINDS.map((k) => k.name), get: () => kind, set: (v) => { kind = v; fresh(); } });
-  stage.choice({ label: 'Temperature', options: ['Cold, 20 °C', 'Hot, 150 °C'], get: () => Number(hot), set: (v) => { hot = Boolean(v); fresh(); } });
+  stage.choice({ label: 'Temperature', options: ['Cold, 20 °C', 'Hot, 150 °C'], get: () => Number(hot), set: (v) => { hot = Boolean(v); if (slid) way = [0, 0]; else fresh(); } });
   const go = (k, h, far) => () => { [kind, hot] = [k, h]; fresh(); take(last[0] + far, last[1]); stage.update(); };
   const film = (k, h, far) => async (f) => {
     if (kind !== k) await f.set(1, k);
