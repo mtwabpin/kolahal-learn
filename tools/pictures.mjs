@@ -49,6 +49,12 @@ const WANTED = {
   'computers/booting': 'boot-chain', 'computers/fast-cpu': 'fast-branch', 'learning-machines/rewards': 'reward-worth',
   'learning-machines/clusters': 'cluster-shadow', 'physics/collisions': 'collisions-cue', 'physics/sport': 'sport-bar',
   'chemistry/arrows': 'arrows-from-behind', 'chemistry/spectra': 'spectra-puzzle',
+  'engineering/flow': 'flow-sticking-layer', 'engineering/pipes': 'pipes-cavitation', 'engineering/walls-heat': 'walls-exchanger', 'engineering/bending-lines': 'bending-third', 'engineering/mohr': 'mohr-chalk', 'engineering/cracks': 'crack-long-hole', 'engineering/phase-diagram': 'phase-iron-carbon',
+  'engineering/convolution': 'convolution-slide', 'engineering/feedback': 'feedback-late', 'engineering/stability': 'stability-rails', 'engineering-math/spaces': 'spaces-flattened', 'engineering-math/least-squares': 'least-right-angle', 'engineering-math/sums-end': 'sums-reach',
+  'engineering-math/singular': 'singular-picture', 'engineering-math/numeric': 'numeric-steps-explode', 'engineering-math/phase-plane': 'phase-ring-opens', 'engineering-math/heat-waves': 'plate-settled', 'math/puzzles': 'puzzle-small-tower', 'physics/particles': 'particles-gold-foil',
+  'chemistry/titration': 'titration-indicator', 'chemistry/in-solution': 'solution-osmotic-pressure', 'chemistry/colored-metals': 'metal-swap-partner', 'chemistry/in-space': 'space-chair-flip', 'biology/animal-senses': 'senses-bee-flower', 'biology/animal-size': 'size-ant-carries', 'biology/behavior': 'behavior-swarm-rules', 'biology/sleep': 'sleep-teenagers-late',
+  'programming/small-video': 'video-goes-blocky', 'programming/digital-sound': 'sound-how-often', 'programming/triangles': 'tri-depth', 'programming/curves-letters': 'curve-four', 'programming/graph-walks': 'graph-narrow-cut', 'programming/remembering': 'remember-way-back', 'programming/clean-memory': 'clean-marking',
+  'programming/repair-codes': 'repair-line', 'programming/balanced': 'balanced-turn', 'programming/hash-inside': 'hash-too-full', 'programming/pattern-machines': 'pattern-takes-forever', 'programming/query-run': 'query-two-columns', 'programming/no-machine': 'limits-same', 'programming/maybe-sets': 'maybe-bits',
 };
 /** A shader's picture can't be taken as shapes: these are drawn by hand, and stay. */
 const HAND = ['shader-pixel', 'shape-distance', 'space-march'];
