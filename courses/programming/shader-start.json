@@ -26,7 +26,7 @@
       },
       "name": {
         "text": [
-          "A **shader** is a program that is run for every pixel of a picture. It gets the place of the pixel, `p`, and gives back one color.",
+          "A **shader** of the kind shown here is a program that is run for every pixel of a picture. It gets the place of the pixel, `p`, and gives back one color.",
           "Other programs draw things: here a circle, there a line. In a shader each pixel asks: **what is at my place?** For a circle the question is how far it is to the middle.",
           "A pixel knows nothing of the others. So none has to be first, and the **graphics chip** works on very many at once."
         ],
@@ -36,7 +36,7 @@
           ["`float`, `float2`", "A number with a point, and two in one: `p.x` and `p.y`"],
           ["`half4`", "Red, green, blue, and how opaque"]
         ],
-        "more": ["`sun`, `gold` and `sky` were set before. This is AGSL, Android's shader language. Write 50.0, not 50: many of them don't mix whole numbers with others. GLSL has `vec2`, `vec4`, and the place in `gl_FragCoord`. WGSL has `vec2f` and `vec4f`."]
+        "more": ["`sun`, `gold` and `sky` were set before. This is AGSL, Android's shader language. Write 50.0, not 50: many of them don't mix whole numbers with others. GLSL has `vec2`, `vec4`, and the place in `gl_FragCoord`. WGSL has `vec2f` and `vec4f`. In those two this kind is called a fragment shader. Another kind, the vertex shader, works out where the corners of shapes are."]
       },
       "questions": [
         {
@@ -140,9 +140,9 @@
         "terms": [
           ["`p / size`", "Divides both numbers: x by the width, y by the height"],
           ["`1.0 - uv.x`", "The same change, the other way round"],
-          ["`half`", "A number that is less exact than a `float`. For a color that is enough"]
+          ["`half`", "A number that may be less exact than a `float`. For a color that is enough"]
         ],
-        "more": ["People who write shaders do this to look inside them. A shader can't print a number, so they give it back as a color: what is brighter is larger. In AGSL, y goes down, as on the screen. In GLSL on the web it goes up, so the same lines give a picture that is upside down."]
+        "more": ["People who write shaders do this to look inside them. Most shaders can't print a number, so they give it back as a color: what is brighter is larger. In AGSL, y goes down, as on the screen. In GLSL on the web it goes up, so the same lines give a picture that is upside down."]
       },
       "questions": [
         {
@@ -203,7 +203,7 @@
           "ask": "A shader gives a wrong picture. You want to know how large its variable `d` is at each pixel. What helps?",
           "options": ["Give d back as a brightness, and look", "Print d for every pixel", "Run the program for one pixel only"],
           "right": 0,
-          "why": ["`half4(d, d, d, 1.0)` shows it everywhere at once: bright is large. Divide it first if it goes above 1.", "A shader can't print, and there would be millions of lines.", "The chip runs it for all of them, and it can only answer with a color."]
+          "why": ["`half4(d, d, d, 1.0)` shows it everywhere at once: bright is large. Divide it first if it goes above 1.", "Most shaders can't print, and there would be millions of lines.", "The chip runs it for all of them, and it can only answer with a color."]
         },
         {
           "ask": "`uv` goes from 0 to 1, to the right and downward. Which corner of this picture is blue, and nothing but blue?",
