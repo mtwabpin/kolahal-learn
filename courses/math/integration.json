@@ -1,0 +1,494 @@
+{
+  "id": "integration",
+  "title": "More about integrals",
+  "about": "Ways to work out an area, areas without an end, and averages",
+  "level": "Grades 11 and 12",
+  "lessons": [
+    {
+      "id": "integral-stretched-axis",
+      "title": "Substitution",
+      "about": "The same area on a stretched axis",
+      "minutes": 5,
+      "guess": {
+        "ask": "A rectangle of dough is pulled to three times its width. Its area should stay the same. What has to happen to its height?",
+        "options": ["It stays as it is", "It becomes a third", "It becomes three times as large"],
+        "right": 1,
+        "then": "Width times height has to stay the same. So what the width gains as a factor, the height loses."
+      },
+      "move": {
+        "visual": "math-integral-stretched-axis",
+        "say": "Each strip above is drawn once more below, on the axis of $u = x^2$. There it gets another width, and the height that keeps its area. Pull the point.",
+        "tasks": [
+          { "check": "same", "ask": "Find the strip that is as wide below as it is above.", "done": "From 0.4 to 0.6. Before it the axis is squeezed, and after it stretched: the factor is $2x$, with $x$ in the middle of the strip." },
+          { "check": "three", "ask": "Go on to the strip that gets 3 times as wide.", "done": "Its middle is at 1.5, and 2 · 1.5 = 3. Its height is divided by 3, so the area stays." },
+          { "check": "whole", "ask": "Pull the point to $x = 2$.", "done": "Below is a triangle: half of 4 · 4 is 8. So the area under the curve above is 8 too." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Above is $\\int_0^2 2x \\, (4 - x^2) \\, dx$. With $u = x^2$, a thin strip of the width $dx$ gets the width $du = 2x \\, dx$. The factor $2x$ goes from the height into the width, and $4 - u$ is left as the height. This is **substitution**.",
+          "So look for an inner function whose derivative is there as a factor too. Call the inner function $u$. Then the derivative and $dx$ together become $du$.",
+          "The limits change too: $x$ from 0 to 2 is $u$ from 0 to 4. It is the chain rule backward."
+        ],
+        "formula": ["\\int_a^b f(g(x)) \\cdot g'(x) \\, dx = \\int_{g(a)}^{g(b)} f(u) \\, du", "\\int_0^2 2x \\, (4 - x^2) \\, dx = \\int_0^4 (4 - u) \\, du"],
+        "more": ["Without limits, put the inner function back in at the end: $\\int 2x \\cos(x^2) \\, dx = \\sin(x^2) + C$.", "If only a number is missing as a factor, it can be added. In $\\int \\cos 5x \\, dx$ with $u = 5x$, $dx$ is $\\frac{1}{5} du$. The strips in the drawing have level tops, so their sum is only close to 8."]
+      },
+      "questions": [
+        {
+          "ask": "What is $\\int_0^1 2x \\, (x^2 + 1)^3 \\, dx$?",
+          "number": 3.75,
+          "hint": "With $u = x^2 + 1$ it is $\\int_1^2 u^3 \\, du$.",
+          "why": "$\\frac{2^4 - 1^4}{4} = \\frac{15}{4} = 3.75$."
+        },
+        {
+          "ask": "In $\\int_1^3 f(x^2) \\cdot 2x \\, dx$ you put $u = x^2$. What are the limits for $u$?",
+          "options": ["1 and 9", "1 and 3", "2 and 6", "0 and 9"],
+          "right": 0,
+          "why": ["$1^2 = 1$ and $3^2 = 9$.", "These are the limits for $x$.", "These are the values of $2x$. The limits come from $u = x^2$.", "The lower limit is $1^2$, not 0."]
+        },
+        {
+          "ask": "What is $\\int \\cos 5x \\, dx$?",
+          "options": ["$\\frac{1}{5} \\sin 5x + C$", "$5 \\sin 5x + C$", "$\\sin 5x + C$", "$-\\frac{1}{5} \\sin 5x + C$"],
+          "right": 0,
+          "why": ["Its derivative is $\\frac{1}{5} \\cdot 5 \\cos 5x$, which is $\\cos 5x$.", "Its derivative is $25 \\cos 5x$.", "Its derivative is $5 \\cos 5x$.", "Its derivative is $-\\cos 5x$."]
+        },
+        {
+          "ask": "The area under $f$ from 0 to 6 is 12. What is $\\int_0^3 f(2x) \\, dx$?",
+          "number": 6,
+          "hint": "With $u = 2x$, each strip gets twice as wide: $du = 2 \\, dx$.",
+          "why": "$\\frac{1}{2} \\int_0^6 f(u) \\, du = 6$. The curve is squeezed to half its width, and so is the area."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is $\\int_0^4 \\sqrt{2x + 1} \\, dx$? Round to 2 decimals. An antiderivative of $\\sqrt{u}$ is $\\frac{2}{3} u \\sqrt{u}$.",
+          "number": 8.67, "within": 0.01,
+          "hint": "With $u = 2x + 1$ it is $\\frac{1}{2} \\int_1^9 \\sqrt{u} \\, du$.",
+          "why": "$\\frac{1}{2} \\cdot \\frac{2}{3} \\cdot (27 - 1) = \\frac{26}{3} \\approx 8.67$."
+        },
+        {
+          "ask": "What is $\\int_0^{\\pi/2} 6 \\sin^2 x \\cos x \\, dx$?",
+          "number": 2,
+          "hint": "With $u = \\sin x$ it is $\\int_0^1 6u^2 \\, du$.",
+          "why": "$2u^3$ from 0 to 1 is 2."
+        },
+        {
+          "ask": "Which $u$ helps with $\\int x^2 \\sqrt{x^3 + 1} \\, dx$?",
+          "options": ["$u = x^3 + 1$", "$u = x^2$", "$u = \\sqrt{x}$"],
+          "right": 0,
+          "why": ["Its derivative is $3x^2$, and $x^2$ is there as a factor. Only a number is missing.", "Its derivative is $2x$. That leaves a root of $u \\sqrt{u} + 1$ and one more root, which is no help.", "Then there is a sixth power under the root. It gets worse."]
+        },
+        {
+          "ask": "What is $\\int_0^1 10x \\, (x^2 + 1)^4 \\, dx$?",
+          "number": 31,
+          "hint": "With $u = x^2 + 1$, $10x \\, dx$ is $5 \\, du$.",
+          "why": "$\\int_1^2 5u^4 \\, du$ is $u^5$ from 1 to 2: 32 − 1 = 31."
+        },
+        {
+          "ask": "What is $\\int \\frac{2x}{x^2 + 1} \\, dx$?",
+          "options": ["$\\ln(x^2 + 1) + C$", "$\\ln(2x) + C$", "$\\frac{x^2}{x^2 + 1} + C$"],
+          "right": 0,
+          "why": ["With $u = x^2 + 1$ it is $\\int \\frac{1}{u} \\, du = \\ln u + C$.", "Its derivative is $\\frac{1}{x}$.", "Top and bottom can't be integrated each on its own."]
+        },
+        {
+          "ask": "$u = x^3$. A very thin strip at $x = 2$ is 0.001 wide on the $x$ axis. About how wide is it on the $u$ axis?",
+          "number": 0.012, "within": 0.0001,
+          "hint": "$du = 3x^2 \\, dx$.",
+          "why": "The factor is $3 \\cdot 2^2 = 12$, and 12 · 0.001 = 0.012."
+        }
+      ],
+      "keep": "Stretch the axis and lower the curve by the same factor: the area stays, and can be much simpler.",
+      "sources": ["OpenStax, Calculus Volume 1, section 5.5: Substitution"]
+    },
+    {
+      "id": "integral-by-parts",
+      "title": "Integration by parts",
+      "about": "Two areas in one rectangle",
+      "minutes": 5,
+      "guess": {
+        "ask": "A curve cuts a rectangle in two pieces. One of them is hard to work out, the other one isn't. What do you do?",
+        "options": ["Cover the hard one with small squares", "Work out the other one, and take it from the whole", "It can't be done without the hard one"],
+        "right": 1,
+        "then": "The whole rectangle is width times height. What the one piece doesn't have belongs to the other."
+      },
+      "move": {
+        "visual": "math-integral-by-parts",
+        "say": "The curve has $u = x$ to the side and $v = e^x$ upward. It cuts the rectangle into the area [b:under] it and the area [a:beside] it. Pull the corner.",
+        "tasks": [
+          { "check": "one", "ask": "Pull the corner to $u = 1$.", "done": "The rectangle is $1 \\cdot e$. [b:Under] the curve is $e - 1$. So [a:beside] it is exactly 1." },
+          { "check": "equal", "ask": "Find the place where the curve cuts the rectangle in two equal areas, to within 0.05.", "done": "At about 1.6. Before it more is [b:under] the curve, and after it more is [a:beside] it." },
+          { "check": "quarter", "ask": "Choose the second integral, where $v = \\sin x$, and pull the corner all the way to the right.", "done": "The rectangle is $\\frac{\\pi}{2} \\cdot 1$, and [b:under] the sine is 1. That leaves about 0.57." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Cut the area [b:under] the curve in upright strips: each is $v$ high and $du$ wide. Cut the area [a:beside] it in level strips: each is $u$ long and $dv$ thick. Together they are the rectangle, $u \\cdot v$.",
+          "So one integral can be had from the other. This is **integration by parts**. For $\\int x \\, e^x \\, dx$ choose $u = x$ and $dv = e^x \\, dx$. Then $du = dx$ and $v = e^x$, and only $\\int e^x \\, dx$ is left.",
+          "Choose as $u$ what gets simpler when it is differentiated, such as $x$. For the rest you have to know an antiderivative."
+        ],
+        "formula": ["\\a{\\int u \\, dv} = u \\cdot v - \\b{\\int v \\, du}", "\\int x \\, e^x \\, dx = x \\, e^x - e^x + C"],
+        "more": [
+          "With limits, $u \\cdot v$ is taken at the upper limit minus at the lower one. In the drawing $u$ starts at 0, so the lower one is 0.",
+          "It is the product rule backward: $(u \\cdot v)' = u'v + uv'$. So it holds also where the curve isn't as tidy as here. $\\int \\ln x \\, dx$ works with $u = \\ln x$ and $v = x$: it is $x \\ln x - x + C$."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "$u$ and $v$ both start at 0 and grow to $u = 3$ and $v = 4$. $\\int v \\, du$ is 5. What is $\\int u \\, dv$?",
+          "number": 7,
+          "hint": "Both areas together are the rectangle.",
+          "why": "$3 \\cdot 4 - 5 = 7$."
+        },
+        {
+          "ask": "What is the best choice for $\\int x \\sin x \\, dx$?",
+          "options": ["$u = x$ and $dv = \\sin x \\, dx$", "$u = \\sin x$ and $dv = x \\, dx$", "$u = x \\sin x$ and $dv = dx$"],
+          "right": 0,
+          "why": ["Then $du = dx$, and the $x$ is gone from the integral that is left.", "Then $v = \\frac{x^2}{2}$, and what is left has an $x^2$. It gets worse.", "Then $du$ comes from the product rule, and an $x^2 \\cos x$ is left to integrate."]
+        },
+        {
+          "ask": "$\\int_0^{\\pi} x \\sin x \\, dx$ is a number times π. Which number? By parts it is $-x \\cos x + \\sin x$, from 0 to π.",
+          "number": 1,
+          "hint": "$\\cos \\pi = -1$ and $\\sin \\pi = 0$.",
+          "why": "At π it is $-\\pi \\cdot (-1) + 0 = \\pi$, and at 0 it is 0. So the integral is 1 · π."
+        },
+        {
+          "ask": "Which is an antiderivative of $x \\, e^x$?",
+          "options": ["$x \\, e^x - e^x$", "$\\frac{x^2}{2} e^x$", "$x \\, e^x$", "$x \\, e^x + e^x$"],
+          "right": 0,
+          "why": ["Its derivative is $e^x + x \\, e^x - e^x = x \\, e^x$.", "The factors can't be integrated each on its own. By the product rule its derivative has a second part.", "Its derivative is $e^x + x \\, e^x$: one $e^x$ too much.", "Its derivative is $2e^x + x \\, e^x$."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is $\\int_1^e \\ln x \\, dx$? An antiderivative is $x \\ln x - x$.",
+          "number": 1,
+          "hint": "$\\ln e = 1$ and $\\ln 1 = 0$.",
+          "why": "At $e$ it is $e - e = 0$, and at 1 it is $0 - 1 = {-1}$. The difference is 1."
+        },
+        {
+          "ask": "What is $\\int_0^2 x \\, e^x \\, dx$? Use $e^2 \\approx 7.39$ and round to 2 decimals.",
+          "number": 8.39, "within": 0.01,
+          "hint": "An antiderivative is $(x - 1) \\, e^x$.",
+          "why": "At 2 it is $e^2$, and at 0 it is −1. So the integral is $e^2 + 1 \\approx 8.39$."
+        },
+        {
+          "ask": "For $\\int x^2 e^x \\, dx$ with $u = x^2$, how often do you have to integrate by parts until no power of $x$ is left in the integral?",
+          "number": 2, "unit": "times",
+          "hint": "Each time the power of $x$ goes down by one.",
+          "why": "$x^2$ becomes $2x$, and $2x$ becomes 2."
+        },
+        {
+          "ask": "You choose $u = x^2$. What is $du$?",
+          "options": ["$2x \\, dx$", "$\\frac{x^3}{3}$", "$x^2 \\, dx$", "$2 \\, dx$"],
+          "right": 0,
+          "why": ["$u$ is differentiated, and the result times $dx$ is $du$.", "$u$ is differentiated, not integrated.", "The derivative of $x^2$ is $2x$.", "That is the second derivative."]
+        },
+        {
+          "ask": "What is $\\int_0^1 x \\, (x + 1)^3 \\, dx$? By parts it is $\\frac{x (x+1)^4}{4} - \\frac{(x+1)^5}{20}$, from 0 to 1.",
+          "number": 2.45,
+          "hint": "At 1 it is $\\frac{16}{4} - \\frac{32}{20}$.",
+          "why": "At 1 it is 4 − 1.6 = 2.4. At 0 it is −0.05. The difference is 2.45."
+        },
+        {
+          "ask": "Which rule for derivatives does integration by parts come from?",
+          "options": ["The product rule", "The chain rule", "The power rule"],
+          "right": 0,
+          "why": ["$(uv)' = u'v + uv'$. Integrate both sides and you have it.", "The chain rule backward is substitution.", "The power rule backward gives only the integrals of powers."]
+        }
+      ],
+      "keep": "Two areas make a rectangle: whoever knows one of them knows the other.",
+      "sources": ["OpenStax, Calculus Volume 2, section 3.1: Integration by Parts"]
+    },
+    {
+      "id": "integral-few-strips",
+      "title": "An area from a few measurements",
+      "about": "Rectangles, trapezoids and Simpson's rule",
+      "minutes": 5,
+      "guess": {
+        "ask": "A field lies between a straight path and a brook that winds. You may measure its width at only five places. Which is the best way to its area?",
+        "options": ["Five widths allow only a rough guess", "Join the measured points with straight lines", "Join the measured points with curves"],
+        "right": 2,
+        "then": "The brook itself is curved, so curves through the same five points usually lie closer to it."
+      },
+      "move": {
+        "visual": "math-integral-few-strips",
+        "say": "The upright lines are the measured widths. What the [d:strips] miss, or have too much, is [c:red]. Pull the point to measure at more places, and choose the tops.",
+        "tasks": [
+          { "check": "flat", "ask": "With flat tops, get closer to the true area than 100 m².", "done": "It takes at least ten strips. Each has the height of its left side, and that fits badly on a slope." },
+          { "check": "slanted", "ask": "Slanted tops need fewer. Be closer than 50 m² with as few strips as you can.", "done": "Four strips, and only about 42 m² are missing. Each strip is a trapezoid now." },
+          { "check": "bent", "ask": "Keep these four strips, and choose the bent tops.", "done": "The same five widths, and now it is off by only about 5 m² of about 4200. Each bend goes through three points." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Often there are only measurements, or no antiderivative can be found. Then the area is worked out from heights $y_0, y_1, \\dots$ at equal distances $h$. This is **numerical integration**.",
+          "**Trapezoids**: each strip has the mean of its two heights. In the sum, the heights inside count twice and the ends once, all times $\\frac{h}{2}$.",
+          "**Simpson's rule** puts a parabola through each three points. The heights count 1, 4, 2, 4, …, 4, 1, all times $\\frac{h}{3}$. The number of strips has to be even."
+        ],
+        "formula": ["\\frac{h}{2} \\left( y_0 + 2y_1 + 2y_2 + y_3 \\right)", "\\frac{h}{3} \\left( y_0 + 4y_1 + 2y_2 + 4y_3 + y_4 \\right)"],
+        "terms": [["Trapezoid", "A shape with four sides, two of them parallel: here the two heights"]],
+        "more": ["With twice as many strips the error of flat tops gets about half as large, of trapezoids about a quarter, and of Simpson's rule about a sixteenth. That holds for a smooth curve once the strips are narrow.", "For a cubic Simpson's rule is exact. That is more than one would expect from parabolas."]
+      },
+      "questions": [
+        {
+          "ask": "A field is 4 m, 6 m and 8 m wide at three places, each 10 m from the next. How large is it, with trapezoids?",
+          "number": 120, "unit": "m²",
+          "hint": "The first strip has the mean width 5 m.",
+          "why": "$10 \\cdot 5 + 10 \\cdot 7 = 120$."
+        },
+        {
+          "ask": "A stream is 4 m wide. At the banks it is 0 m deep, and in the middle 3 m. How large is its cross-section, by Simpson's rule?",
+          "number": 8, "unit": "m²",
+          "hint": "$h = 2$, and the heights count 1, 4, 1.",
+          "why": "$\\frac{2}{3} (0 + 4 \\cdot 3 + 0) = 8$. Two triangles would give only 6."
+        },
+        {
+          "ask": "A curve bends down everywhere, like a hill. What about the area from trapezoids?",
+          "options": ["It is too small", "It is exact", "It is too large"],
+          "right": 0,
+          "fixed": true,
+          "why": ["Each straight top lies below the curve, so a sliver is missing in every strip.", "Only if the curve were straight.", "That is so for a curve that bends up."]
+        },
+        {
+          "ask": "A speedometer shows 0, 10, 16 and 20 m/s, each 5 s after the last. How far did the car go in these 15 s, with trapezoids?",
+          "number": 180, "unit": "m",
+          "hint": "$\\frac{5}{2} (0 + 2 \\cdot 10 + 2 \\cdot 16 + 20)$.",
+          "why": "$2.5 \\cdot 72 = 180$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Heights of 2, 5 and 2, at a distance of 3. What is the area by Simpson's rule?",
+          "number": 24,
+          "hint": "$\\frac{3}{3} (2 + 4 \\cdot 5 + 2)$.",
+          "why": "$1 \\cdot 24 = 24$."
+        },
+        {
+          "ask": "Find $\\int_0^2 x^2 \\, dx$ with two trapezoids of width 1.",
+          "number": 3,
+          "hint": "The heights are 0, 1 and 4.",
+          "why": "$\\frac{1}{2} (0 + 2 \\cdot 1 + 4) = 3$. The true area is $\\frac{8}{3} \\approx 2.67$: the curve bends up, so this is too much."
+        },
+        {
+          "ask": "Find $\\int_0^2 x^3 \\, dx$ with Simpson's rule and two strips.",
+          "number": 4,
+          "hint": "The heights are 0, 1 and 8, and $h = 1$.",
+          "why": "$\\frac{1}{3} (0 + 4 \\cdot 1 + 8) = 4$. That is the true area, $\\frac{2^4}{4}$."
+        },
+        {
+          "ask": "How much do the five heights count in Simpson's rule with four strips?",
+          "options": ["1, 4, 2, 4, 1", "1, 2, 2, 2, 1", "1, 4, 4, 4, 1", "1, 1, 1, 1, 1"],
+          "right": 0,
+          "why": ["Each parabola counts 1, 4, 1. In the middle the ends of two parabolas meet: 1 + 1 = 2.", "That is the rule with trapezoids.", "The one in the middle is an end of both parabolas, so it counts 1 + 1.", "Then the heights between the ends would count too little."]
+        },
+        {
+          "ask": "An area from trapezoids is off by 8 m². The curve is smooth and the strips are narrow. About how far off is it with twice as many strips?",
+          "number": 2, "unit": "m²",
+          "hint": "The error goes down to about a quarter.",
+          "why": "8 ÷ 4 = 2. Twice as many strips, and about four times as exact."
+        },
+        {
+          "ask": "Why can't Simpson's rule be used with 5 strips all the way?",
+          "options": ["Each parabola needs two strips", "5 strips are too few", "Parabolas must not touch"],
+          "right": 0,
+          "why": ["A parabola goes through three points, so it covers two strips. One strip would be left over.", "It works with 2 strips already.", "Each one starts where the last one ends."]
+        }
+      ],
+      "keep": "With a few measured heights, the way you join them matters as much as how many there are.",
+      "sources": ["OpenStax, Calculus Volume 2, section 3.6: Numerical Integration"]
+    },
+    {
+      "id": "integral-without-end",
+      "title": "An area without an end",
+      "about": "Improper integrals: 1/x² against 1/x",
+      "minutes": 5,
+      "guess": {
+        "ask": "The strip under a curve goes on to the right forever, and gets lower and lower. Can its area be finite?",
+        "options": ["No, it never ends", "Yes, always, as it gets lower and lower", "Yes, if it gets low fast enough"],
+        "right": 2,
+        "then": "Each piece further out adds something. What counts is how quickly these pieces get smaller."
+      },
+      "move": {
+        "visual": "math-integral-without-end",
+        "say": "From 1 to the [e:end] lies an area under [a:1/x²] and one under [b:1/x]. At the right both are piled up, a piece for each time the end doubles. Pull the end.",
+        "tasks": [
+          { "check": "first", "ask": "Go back to 2, where each pile has one piece.", "done": "The first pieces: [a:0.5] and [b:about 0.69]. That isn't a large difference yet." },
+          { "check": "nearly", "ask": "Pull the end out until the [a:blue area] is more than 0.99.", "done": "Each [a:blue piece] is half as large as the one before. What is missing to 1 halves each time, and never gets to 0." },
+          { "check": "over", "ask": "Get the [b:yellow area] over 6.", "done": "Each [b:yellow piece] is as large as the one before, about 0.69. So the pile grows past every height, if you go far enough." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Up to an end $b$ the area under $\\a{\\frac{1}{x^2}}$ is $1 - \\frac{1}{b}$. As $b$ grows without end, that goes to 1. So the whole endless strip has the area 1: the integral **converges**.",
+          "Under $\\b{\\frac{1}{x}}$ it is $\\ln b$, which gets larger than any number. This integral **diverges**.",
+          "An integral with an end at infinity is called **improper**. It means the limit: work it out up to $b$, then let $b$ go to infinity."
+        ],
+        "formula": ["\\int_1^{\\infty} \\a{\\frac{1}{x^2}} \\, dx = \\lim_{b \\to \\infty} \\left( 1 - \\frac{1}{b} \\right) = 1", "\\int_1^b \\b{\\frac{1}{x}} \\, dx = \\ln b"],
+        "more": ["Why are the yellow pieces equal? From 2 to 4 the strip is twice as wide as from 1 to 2, and half as high. For $\\frac{1}{x^2}$ it is twice as wide and a quarter as high.", "From 1 to infinity, $\\frac{1}{x^p}$ has a finite area for every $p$ above 1, and none for $p = 1$ or less. In the drawing the lower axis doubles with each step."]
+      },
+      "questions": [
+        {
+          "ask": "What is $\\int_2^{\\infty} \\frac{1}{x^2} \\, dx$?",
+          "number": 0.5,
+          "hint": "$-\\frac{1}{x}$ is an antiderivative. At infinity it goes to 0.",
+          "why": "Up to $b$ it is $\\frac{1}{2} - \\frac{1}{b}$, and that goes to $\\frac{1}{2}$."
+        },
+        {
+          "ask": "Does the area under $\\frac{1}{x}$ from 1 to $b$ ever get larger than 100?",
+          "options": ["Yes, if $b$ is large enough", "No, it stays below 100", "No, as $\\frac{1}{x}$ goes to 0"],
+          "right": 0,
+          "why": ["$\\ln b$ is larger than 100 once $b$ is larger than $e^{100}$. That is very far out, but it is a number.", "No number is a limit for it: each doubling of $b$ adds about 0.69.", "The height goes to 0, but not fast enough."]
+        },
+        {
+          "ask": "What is $\\int_0^{\\infty} e^{-x} \\, dx$?",
+          "number": 1,
+          "hint": "$-e^{-x}$ is an antiderivative.",
+          "why": "Up to $b$ it is $1 - e^{-b}$, and $e^{-b}$ goes to 0."
+        },
+        {
+          "ask": "For $x > 1$ the curve $\\frac{1}{\\sqrt{x}}$ is higher than $\\frac{1}{x}$. What follows for its area from 1 to infinity?",
+          "options": ["It is infinite too", "It is finite", "Nothing follows from that"],
+          "right": 0,
+          "why": ["The area under $\\frac{1}{x}$ grows past every number, and this one is larger still.", "It lies over an area that isn't finite.", "It does follow: what is always larger than something without a limit has no limit either."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is $\\int_1^{\\infty} \\frac{6}{x^3} \\, dx$?",
+          "number": 3,
+          "hint": "$-\\frac{3}{x^2}$ is an antiderivative.",
+          "why": "Up to $b$ it is $3 - \\frac{3}{b^2}$, and that goes to 3."
+        },
+        {
+          "ask": "Up to which $b$ do you have to go for the area under $\\frac{1}{x^2}$, from 1 to $b$, to be 0.95?",
+          "number": 20,
+          "hint": "The area is $1 - \\frac{1}{b}$.",
+          "why": "$\\frac{1}{b} = 0.05$, so $b = 20$."
+        },
+        {
+          "ask": "Which of these has a finite area from 1 to infinity?",
+          "options": ["$\\frac{1}{x^{1.5}}$", "$\\frac{1}{x^{0.5}}$", "$\\frac{5}{x}$", "$\\frac{x}{x + 1}$"],
+          "right": 0,
+          "why": ["The power is above 1. The area is 2.", "The power is below 1, so it is higher than $\\frac{1}{x}$.", "That is 5 times an infinite area.", "It doesn't even go to 0: it comes closer to 1."]
+        },
+        {
+          "ask": "What is $\\int_0^{\\infty} 4e^{-2x} \\, dx$?",
+          "number": 2,
+          "hint": "$-2e^{-2x}$ is an antiderivative.",
+          "why": "At infinity it goes to 0, and at 0 it is −2. The difference is 2."
+        },
+        {
+          "ask": "$f$ is positive, and $f(x)$ goes to 0 as $x \\to \\infty$. Is the area under $f$ from 1 to infinity finite?",
+          "options": ["It can be, but it needn't be", "Yes, certainly", "No, never"],
+          "right": 0,
+          "why": ["$\\frac{1}{x^2}$ and $\\frac{1}{x}$ both go to 0. Only the first has a finite area.", "$\\frac{1}{x}$ goes to 0, and its area has no limit.", "$\\frac{1}{x^2}$ has the area 1."]
+        },
+        {
+          "ask": "All of the area under $\\frac{1}{x^2}$ from 1 to infinity is 1. How much of it lies to the right of $x = 8$?",
+          "number": 0.125,
+          "hint": "Up to 8 it is $1 - \\frac{1}{8}$.",
+          "why": "$1 - \\frac{7}{8} = \\frac{1}{8} = 0.125$."
+        }
+      ],
+      "keep": "Something without an end can have a finite area, if it gets thin fast enough.",
+      "sources": ["OpenStax, Calculus Volume 2, section 3.7: Improper Integrals"]
+    },
+    {
+      "id": "integral-average-level",
+      "title": "The average of a curve",
+      "about": "Level the heap, and read the height",
+      "minutes": 4,
+      "guess": {
+        "ask": "A thermometer writes a curve all day long. The lowest value was 10 °C and the highest 20 °C. Was the average of the day 15 °C?",
+        "options": ["Yes", "Not certainly: the whole curve counts", "No, an average of a curve doesn't exist"],
+        "right": 1,
+        "then": "If it was 10 °C nearly all day and 20 °C for an hour only, the average is close to 10 °C."
+      },
+      "move": {
+        "visual": "math-integral-average",
+        "say": "Sand lies between two walls. Rake it flat: what is [b:over the line] should fill the [c:gaps] under it exactly. Pull the [d:line], and the right wall.",
+        "tasks": [
+          { "check": "level", "ask": "Find the level at which the sand over the line fills the gaps.", "done": "At 6. The middle between the lowest point, 0, and the highest, 9, was too low: more of the heap is high than low." },
+          { "check": "half", "ask": "Pull the wall to 3, so that half of the heap is left. What is its level?", "done": "6 again. Half the sand on half the width gives the same level." },
+          { "check": "most", "ask": "Pull the wall to 4.5, and find the level there.", "done": "6.75. That is the highest level of all. With this wall, the heap at the wall is exactly as high as the average." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The sand is the area under the curve. Raked flat it is a rectangle of the same width and the same area. Its height is the **average** of the function on that stretch.",
+          "So divide the integral by the width. Here the sand is $\\int_0^6 (6x - x^2) \\, dx = 36$, and $36 \\div 6 = 6$.",
+          "It is the same as with a list of numbers, where the sum is divided by how many there are. Here the integral is the sum, and the width is how many."
+        ],
+        "formula": "\\d{\\bar{f}} = \\frac{1}{b - a} \\int_a^b f(x) \\, dx",
+        "terms": [["$\\bar{f}$", "Read \"f bar\": the average of $f$ from $a$ to $b$"]],
+        "more": ["A continuous curve reaches its average somewhere: it can't be above it all the way, nor below. This is the mean value theorem for integrals.", "Why is the level highest at 4.5? While the heap at the wall is higher than the average, moving the wall on brings the average up. Once it is lower, the average goes down."]
+      },
+      "questions": [
+        {
+          "ask": "What is the average of $x^2$ from 0 to 3?",
+          "number": 3,
+          "hint": "The integral is $\\frac{3^3}{3} = 9$.",
+          "why": "9 divided by the width 3 is 3. The middle between 0 and 9 would be 4.5."
+        },
+        {
+          "ask": "From $x = 0$ to 4 the average of $f$ is 5, and from 4 to 10 it is 10. What is it from 0 to 10?",
+          "number": 8,
+          "hint": "First find the two areas: average times width.",
+          "why": "$4 \\cdot 5 + 6 \\cdot 10 = 80$, and 80 ÷ 10 = 8. The longer stretch counts more."
+        },
+        {
+          "ask": "$f$ is continuous from 0 to 10 and has the average 7 there. What is certain?",
+          "options": ["Somewhere $f(x)$ is 7", "$f(5) = 7$", "$f$ is as often above 7 as below"],
+          "right": 0,
+          "why": ["If it were above 7 all the way, the average would be larger, and below it smaller.", "The middle of the stretch isn't special.", "A short high peak can make up for a long stretch a little below 7."]
+        },
+        {
+          "ask": "A train has an average velocity of 15 m/s for 8 s. What is the integral of its velocity over that time?",
+          "number": 120, "unit": "m",
+          "hint": "Average = integral ÷ width.",
+          "why": "$15 \\cdot 8 = 120$. It is the distance it has moved."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the average of $3x^2$ from 0 to 2?",
+          "number": 4,
+          "hint": "The integral is $2^3$.",
+          "why": "8 ÷ 2 = 4."
+        },
+        {
+          "ask": "What is the average of $\\sin x$ from 0 to 2π?",
+          "number": 0,
+          "hint": "One hump is above the axis, and one below.",
+          "why": "Both are equally large, so the integral is 0, and the average is too."
+        },
+        {
+          "ask": "What is the average of $2x + 1$ from 0 to 4?",
+          "number": 5,
+          "hint": "The graph is a straight line from 1 up to 9.",
+          "why": "The integral is $16 + 4 = 20$, and 20 ÷ 4 = 5. For a straight line that is the middle of 1 and 9."
+        },
+        {
+          "ask": "The integral of $\\sin x$ from 0 to π is 2. What is the average there? Round to 2 decimals.",
+          "number": 0.64, "within": 0.006,
+          "hint": "The width is π ≈ 3.14.",
+          "why": "$\\frac{2}{\\pi} \\approx 0.64$."
+        },
+        {
+          "ask": "A curve is moved up by 3 everywhere. What happens to its average?",
+          "options": ["It grows by 3", "It stays the same", "It grows by 3 times the width"],
+          "right": 0,
+          "why": ["The area grows by 3 times the width, and divided by the width that is 3.", "The flat level moves up with the curve.", "That is how much the integral grows, not the average."]
+        },
+        {
+          "ask": "A solar panel gives 2400 Wh in a day of 24 hours. What is its average power over the whole day?",
+          "number": 100, "unit": "W",
+          "hint": "The energy is the integral of the power over the time.",
+          "why": "2400 Wh ÷ 24 h = 100 W. At noon it gives more, and at night nothing."
+        }
+      ],
+      "keep": "The average of a curve is its area divided by its width.",
+      "sources": ["OpenStax, Calculus Volume 1, section 5.2: The Definite Integral"]
+    }
+  ]
+}
