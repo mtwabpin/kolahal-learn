@@ -24,7 +24,7 @@ test('every link leads to a file', () => {
     const canonical = /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1];
     for (const link of [...values(html, 'href'), ...values(html, 'src'), ...values(html, 'data-next'), ...[...html.matchAll(/url=([^"]+)"/g)].map((m) => m[1])]) {
       if (link === canonical || link.startsWith('#') && ids.get(f).has(link.slice(1))) continue;
-      if (link.startsWith(REPORT)) continue;
+      if (link.startsWith(REPORT) || link.startsWith('data:image/')) continue; // a picture that is in the page itself leads nowhere
       const to = new URL(link, URL_ + f.replace(/index\.html$/, ''));
       is.ok(to.href.startsWith(URL_), `${f}: ${link} leaves the site`);
       let path = decodeURIComponent(to.pathname.slice(new URL(URL_).pathname.length));
