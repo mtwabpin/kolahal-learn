@@ -1,0 +1,271 @@
+{
+  "id": "trees-forests",
+  "title": "Trees and forests",
+  "about": "Yes or no, one question after another",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "tree-questions",
+      "title": "One question at a time",
+      "about": "How a tree decides, and why its map has boxes",
+      "plain": "Decision tree",
+      "also": ["decision trees", "classification tree", "if then rules", "flowchart", "leaf node", "root node", "explainable", "tabular data"],
+      "needs": ["ml-neighbors"],
+      "minutes": 5,
+      "guess": {
+        "ask": "A program decides with a tree of yes-or-no questions. It knows ten measures of each case. Which of them does it look at for one case?",
+        "options": ["Those its questions ask for", "Always all ten of them", "The one that matters most"],
+        "right": 0,
+        "then": "Each answer says which question comes next. What no question on the way asks for plays no part in this case."
+      },
+      "move": {
+        "visual": "learning-machines-tree-questions",
+        "say": "A program learned from 32 made-up days when a kite [a:flies] and when it [b:stays down]. Pull the [e:day] over the map and follow its way through the tree.",
+        "tasks": [
+          { "check": "flies", "ask": "Find a day on which the kite [a:flies].", "done": "Three questions, one after another, and each looks at one number only. The blue box on the map is the end that was reached." },
+          { "check": "rain", "ask": "Find a day for which the tree asks exactly two questions.", "done": "Too much rain: here the answer is settled, and nothing more is asked. Within this box you can pull the day about as you like, and the answer stays the same." },
+          { "check": "storm", "ask": "Now find a day with little rain and much wind, on which the kite stays down all the same.", "done": "The tree asks for the wind twice. So more wind first turns a no into a yes, and even more wind turns it back into a no." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **decision tree**. It starts at the top with the **root**. Each answer leads to another question or to an end, which is called a **leaf** and holds the answer.",
+          "Each question compares one measure with one number. On the map that is a cut, straight up or straight across. So every leaf is a [e:box], and all days in a box get the same answer.",
+          "At a cut the answer jumps: 11.9 and 12.1 km/h are nearly the same wind, and the tree can say two different things. Inside a box even large changes do nothing."
+        ],
+        "terms": [["Root", "The first question, which every case has to answer"], ["Leaf", "An end of the tree, with the answer for all cases that arrive there"]],
+        "more": [
+          "The days are made up. Nobody wrote the questions down: a program found them in the 32 days. How it does that is shown in \"[[tree-best-cut]]\".",
+          "Real trees can have many measures and many more questions. Then there is no map to draw, but the tree can still be read from top to bottom. A leaf can also hold a number, such as a price, in place of a yes or no."
+        ]
+      },
+      "questions": [
+        { "ask": "A tree asks: \"Wind under 12?\" If yes, the kite stays down. If no: \"Rain under 2?\" If no, it stays down. If yes: \"Wind under 41?\" How many questions does it ask for a day with wind 30 and rain 3?", "number": 2, "hint": "Go through the tree and stop where an answer is given.", "why": "The wind isn't under 12, so the rain is asked for. It isn't under 2, and there the answer is settled." },
+        { "ask": "Two parcels are alike, but one weighs 4.9 kg and the other 5.1 kg. A tree with the question \"under 5 kg?\" sorts them. What can happen?", "options": ["They get quite different answers", "They get the same answer, as they are so alike", "They get an answer halfway between"], "right": 0, "why": ["They go different ways from that question on, and nothing in the tree knows that it was close.", "For a tree only the side of the cut counts, not how near it is.", "There is nothing between yes and no in such a tree."] },
+        { "ask": "A tree for apples asks for the weight first. For light apples it gives its answer at once. What does the color of a light apple change?", "options": ["Nothing", "A little, as it was measured too", "It decides if the weight is close to the limit"], "right": 0, "why": ["No question on its way asks for the color.", "What isn't asked for doesn't count, whether it was measured or not.", "Close to the limit, too, only the weight is compared."] },
+        { "ask": "A tree has 7 leaves. Each question can be answered with yes or no. How many questions are in the tree?", "number": 6, "hint": "Without any question there is one leaf. What does each question add?", "why": "Each question makes two ends out of one, so there is always one leaf more than there are questions." }
+      ],
+      "practice": [
+        { "ask": "In a tree of yes-or-no questions every way from the top has 5 questions. How many leaves does it have?", "number": 32, "hint": "Each further question doubles the number of ends.", "why": "$2^5 = 32$." },
+        { "ask": "A tree has 12 yes-or-no questions in all. How many leaves does it have?", "number": 13, "hint": "One question has two leaves. What does the next one add?", "why": "There is one leaf at the start, and each of the 12 questions adds one." },
+        { "ask": "A tree for fish asks: \"Longer than 30 cm?\" If no: kind A. If yes: \"Heavier than 2 kg?\" If yes: kind B. If no: \"Longer than 50 cm?\" How many questions does it ask for a fish of 45 cm and 1.5 kg?", "number": 3, "hint": "Follow the answers: yes, then …", "why": "Longer than 30: yes. Heavier than 2: no. So the third question comes too." },
+        { "ask": "Trees are drawn on a map with the length to the right and the weight upward. Which line belongs to the question \"is the weight under 3?\"", "options": ["One straight across", "One straight up", "A slanting one"], "right": 0, "why": ["The question doesn't depend on the length, so the line has the weight 3 at every length.", "That would be a question about the length.", "A slanting one would need both measures in one question."] },
+        { "ask": "A tree refuses someone a library card. What can the person be told that is hard to say of a large neural network?", "options": ["Which questions led to the answer, one by one", "That the answer is certainly right", "That no data were used"], "right": 0, "why": ["The way through the tree is short and can be read. In a large network very many numbers work together.", "A tree that can be read can still be wrong.", "The questions were learned from data."] },
+        { "ask": "A new plant ends in a leaf of a tree. Of the examples that ended there, 8 were ill and 2 healthy. What does the tree usually answer?", "options": ["Ill", "Healthy, as it isn't sure", "Nothing, as the leaf is mixed"], "right": 0, "why": ["The more frequent kind in the leaf is the answer. The 8 of 10 can be given along with it.", "The healthy ones are fewer here.", "Leaves are often mixed, and the majority counts."] }
+      ],
+      "keep": "A tree asks for one thing at a time, and each answer decides what it asks next.",
+      "sources": ["G. James et al., An Introduction to Statistical Learning, chapter \"Tree-Based Methods\"", "scikit-learn, User Guide, section 1.10: Decision Trees"]
+    },
+    {
+      "id": "tree-best-cut",
+      "title": "Which question is best?",
+      "about": "Measure the disorder on both sides of a cut",
+      "plain": "Gini impurity",
+      "also": ["gini", "information gain", "entropy", "impurity", "split criterion", "cart", "greedy algorithm", "how are decision trees made"],
+      "needs": ["tree-questions"],
+      "minutes": 6,
+      "guess": {
+        "ask": "20 melons, half of them ripe. One question sets a single unripe melon apart, for sure. Another one makes two heaps of 10, each with 9 of one kind. Which question is better to start with?",
+        "options": ["The one with the two heaps", "The one that is sure", "Both are equally good"],
+        "right": 0,
+        "then": "The sure one leaves 19 melons nearly as mixed as before. After the other one, 18 of 20 lie with their own kind."
+      },
+      "move": {
+        "visual": "learning-machines-tree-best-cut",
+        "say": "20 made-up melons, [a:ripe] and [b:unripe], stand in a row by weight. Pull the [e:cut]. Each side becomes a square, and the more mixed it is, the more [c:red] is in it.",
+        "tasks": [
+          { "check": "pure", "ask": "Pull the cut so that one of the squares has no red at all.", "done": "One side has a single kind now. But it holds only one or two melons, and the large square is almost as mixed as before. Together there is still 44% red or more, and without a cut it is 50%." },
+          { "check": "weight", "ask": "Find the cut with the least red in both squares together.", "done": "37.4% is the least that the weight can do, at 2.9 kg or at 3.2 kg. Neither side is pure, but both are a little tidier. A computer finds it by trying all 19 gaps." },
+          { "check": "tone", "ask": "Ask for the tone instead, and find its best cut.", "done": "Only 9.1% is left. Ripe melons sound deeper here. So the tree asks for the tone first, and the weight has to wait." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The [c:red] has a meaning: draw a melon from one side, put it back and draw again. The red part of the square is the chance that the two are of different kinds. It is called **Gini impurity**.",
+          "If a side has the share $p$ of ripe ones, the red part has two rectangles, each $p$ wide and $1 - p$ high. In a pure heap it is 0. With half of each kind it is 0.5, the most there is with two kinds.",
+          "Each side counts by its number of melons. The program tries every gap of every measure and takes the cut with the least red in all. Then it does the same again on each side."
+        ],
+        "formula": ["\\c{\\text{red}} = 2 \\cdot p \\cdot (1 - p)", "\\text{together} = \\frac{n_1}{n} \\c{\\text{red}_1} + \\frac{n_2}{n} \\c{\\text{red}_2}"],
+        "terms": [["$p$", "The share of one kind in a heap"], ["$n_1$, $n_2$", "How many melons are on each side, $n$ of them in all"]],
+        "more": [
+          "The melons and their tones are made up, so that both measures can be compared. Other measures of disorder are in use too, such as the entropy. They often choose the same cut.",
+          "Only the next question is chosen in this way, without looking further ahead. Two questions that are weak alone can be strong together, and then the tree that comes out isn't the best possible one."
+        ]
+      },
+      "questions": [
+        { "ask": "A heap has 3 ripe melons and 1 unripe one. You draw one, put it back and draw again. What is the chance that the two are of different kinds, from 0 to 1?", "number": 0.375, "within": 0.005, "hint": "Ripe then unripe, or unripe then ripe: 2 · p · (1 − p).", "why": "2 · 0.75 · 0.25 = 0.375." },
+        { "ask": "A cut puts 10 melons on the left, with a Gini impurity of 0.2, and 30 on the right, with 0.4. How large is it for both sides together, each counted by its number?", "number": 0.35, "hint": "Multiply each value by its number of melons, add, and divide by all 40.", "why": "(10 · 0.2 + 30 · 0.4) ÷ 40 = 14 ÷ 40 = 0.35." },
+        { "ask": "Without a cut, the Gini impurity of a heap is 0.5. Which cut does a tree take?", "options": ["The one after which 0.2 is left in both parts together", "The one after which one part has 0, and both parts together have 0.45", "The one that makes the two parts equally large"], "right": 0, "why": ["What counts is how much is left in all.", "One pure part is worth little if it is so small that most of the disorder stays.", "Equal parts can be as mixed as the whole."] },
+        { "ask": "A heap holds only ripe melons. How large is its Gini impurity?", "options": ["0", "0.5", "1"], "right": 0, "why": ["Whichever two are drawn, they are of the same kind.", "That is a heap with half of each kind.", "With two kinds it is never more than 0.5."], "fixed": true }
+      ],
+      "practice": [
+        { "ask": "A heap has 9 red and 1 green pepper. How large is its Gini impurity, 2 · p · (1 − p)?", "number": 0.18, "hint": "The share of red ones is 0.9.", "why": "2 · 0.9 · 0.1 = 0.18." },
+        { "ask": "20 examples have 20 different weights. At how many places could a tree cut them in two, if only the gaps between neighbors count?", "number": 19, "hint": "Think of 3 examples in a row first: they have 2 gaps.", "why": "Between 20 in a row there are 19 gaps." },
+        { "ask": "A cut leaves 8 examples with a Gini impurity of 0 on the left and 12 with 0.5 on the right. How large is it for both together, each side counted by its number?", "number": 0.3, "hint": "Only the right side adds something: 12 of 20 examples.", "why": "(8 · 0 + 12 · 0.5) ÷ 20 = 6 ÷ 20 = 0.3." },
+        { "ask": "A tree takes the best question at each step, without looking ahead. Is the whole tree sure to be the best possible one?", "options": ["No, a weaker first question can lead to a better tree", "Yes, as the best parts make the best whole", "Yes, if every gap was tried"], "right": 0, "why": ["Two questions can be strong together though each is weak alone, and then the first one isn't taken.", "The choice at one step changes what is possible later.", "Every gap is tried for this step only, not for all steps together."] },
+        { "ask": "Two kinds of marbles are in a bag. When is the disorder in it largest, as a tree measures it?", "options": ["When there are equally many of both", "When one kind is rare", "When there are very many marbles"], "right": 0, "why": ["Then it is hardest to say what comes out: the Gini impurity is 0.5.", "Then most draws give the same kind, and the disorder is small.", "Only the shares count, not the number."] },
+        { "ask": "Somebody adds a column with a number rolled by dice to the data for a tree. What does the program do with it?", "options": ["It tries its cuts like all others, and may take one that separates a few examples by chance", "It notices that the numbers are random and leaves them out", "It stops with an error"], "right": 0, "why": ["It only sees what separates the examples it has. With few examples chance can look like a good question.", "Nothing tells it where the numbers come from.", "To the program it is a column of numbers like any other."] }
+      ],
+      "keep": "A good question is the one that leaves the least disorder in both heaps together, not the one that makes a small heap pure.",
+      "sources": ["G. James et al., An Introduction to Statistical Learning, chapter \"Tree-Based Methods\"", "scikit-learn, User Guide, section 1.10.7: Mathematical formulation of decision trees"]
+    },
+    {
+      "id": "tree-by-heart",
+      "title": "A box for a single frog",
+      "about": "What a tree does when it may ask too much",
+      "plain": "Overfitting and pruning",
+      "also": ["overfitting", "pruning", "tree depth", "minimum samples per leaf", "noise in data", "outlier", "wrong label", "memorizing"],
+      "needs": ["tree-best-cut", "ml-by-heart"],
+      "minutes": 6,
+      "guess": {
+        "ask": "A tree may ask as many questions as it likes, until it gets every example right. One example has a wrong name by mistake. What does the tree do?",
+        "options": ["It makes a little box for it and learns the mistake", "It leaves it out as an exception", "It can't be finished"],
+        "right": 0,
+        "then": "It goes on asking until each box holds one kind only. A mistake is an example like any other."
+      },
+      "move": {
+        "visual": "learning-machines-tree-by-heart",
+        "say": "Made-up frogs of two kinds, [a:blue] and [b:yellow], and the boxes of a tree that gets all of them right. The [e:ringed] blue frog is an odd one among the yellow. Pull it elsewhere.",
+        "tasks": [
+          { "check": "follows", "ask": "Leave all questions on, and pull it to another place among the yellow frogs, a good way off.", "done": "Blue ground goes with it, wherever you pull it. The tree bends its questions for one single frog." },
+          { "check": "fewer", "ask": "Leave it among the yellow frogs, and allow fewer questions, until it stands on yellow ground.", "done": "The tree says yellow here now, as for the frogs around. For this one frog that is wrong. For a new frog at this place it is mostly right." },
+          { "check": "fresh", "ask": "Show the new frogs, which the tree has never seen. Red rings mark mistakes. How many questions are best for them?", "done": "No other number is better for these new frogs. Two questions are enough for the rule here: long, and deep. With all questions no known frog is wrong, but more of the new ones are." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A tree can get all its examples right, unless two with the same measures have different names: it asks until each box holds only one kind. The last questions are then about single frogs, and about the chance that put them there. This is **overfitting**.",
+          "So a tree needs a limit. One can allow a certain number of questions, or ask for at least, say, 10 examples in each leaf. Or one lets it grow and then takes away the questions that help little, which is called **pruning**.",
+          "Which limit is right, the known examples can't say: for them more questions are never worse. Examples that were kept apart can."
+        ],
+        "terms": [["Overfitting", "Learning the chance in the examples along with the rule"], ["Pruning", "Cutting back a tree that has grown too large"]],
+        "more": [
+          "The frogs are made up. Long ones with a deep voice are mostly yellow, and 1 in 10 is of the other kind than its place says. No tree can know those. Of many random draws, two were picked that show this well.",
+          "The question that takes away the most disorder comes next, wherever it is in the tree. With only 40 new frogs, a difference of one or two mistakes can be chance. With other frogs, or when you pull the odd one about, another number can be best. And once they have been used to choose, they no longer are a fair test: see \"[[model-worn-test]]\"."
+        ]
+      },
+      "questions": [
+        { "ask": "Tree A has no mistake with 500 known examples and 90 with 500 new ones. Tree B has 40 and 50. Which one do you take?", "options": ["B", "A", "Both are equally good, as A has 90 in all and B has 90 too"], "right": 0, "why": ["It will be used for new cases, and there it makes fewer mistakes.", "Its 0 only says that it knows its examples by heart.", "The mistakes with known examples don't count for new cases."] },
+        { "ask": "A tree names 90 of 500 new examples wrongly. What percentage is that?", "number": 18, "unit": "%", "hint": "How many would it be of 100?", "why": "90 ÷ 5 = 18." },
+        { "ask": "Which rule keeps a tree from learning single examples by heart?", "options": ["Each leaf needs at least 10 examples", "Ask until every leaf is pure", "Use each question only once"], "right": 0, "why": ["Then no box can be made for one example alone.", "That is what makes it learn them by heart.", "It could still cut off single examples, with a new question each time."] },
+        { "ask": "With more and more questions a tree makes fewer mistakes with its own examples. What does that say about new cases?", "options": ["Nothing for certain", "They get better too", "They get worse at once"], "right": 0, "why": ["The first questions usually help new cases as well, the last ones often harm.", "Only as long as the questions are about the rule and not about chance.", "The first questions mostly help with new cases."] }
+      ],
+      "practice": [
+        { "ask": "200 examples, all different, and a tree that has grown until each leaf holds a single example. How many yes-or-no questions does it have?", "number": 199, "hint": "There is one leaf more than there are questions.", "why": "200 leaves need 199 questions." },
+        { "ask": "A tree with 3 questions names 6 of 50 new frogs wrongly, one with 20 questions 9 of 50. By how many percentage points is the larger tree worse?", "number": 6, "hint": "Turn both into percent first.", "why": "9 of 50 is 18% and 6 of 50 is 12%. The difference is 6 points." },
+        { "ask": "Mistakes with new examples: 14 for a tree with 2 questions, 9 with 4, 10 with 8, 13 with 16 and 15 with 32. How many questions should the tree have?", "number": 4, "hint": "Look for the fewest mistakes.", "why": "The mistakes fall up to 4 questions and rise after that." },
+        { "ask": "In a table for a tree, 5% of the names are wrong because of typing mistakes, and no two rows have the same measures. The tree grows until all leaves are pure. How many mistakes does it make with this same table?", "options": ["None", "About 5%", "More than 5%"], "right": 0, "why": ["It has learned the wrong names as well, each in a box of its own.", "That would be if it had seen through the mistakes.", "Pure leaves mean that every row gets the name it has in the table."], "fixed": true },
+        { "ask": "Somebody tried 15 sizes of a tree and took the one with the fewest mistakes on 40 examples kept apart. What is needed for an honest number of mistakes?", "options": ["Other examples that weren't used so far", "The same 40 again", "The examples the tree learned from"], "right": 0, "why": ["The 40 helped to choose, so the winner looks a little better on them than it is.", "The result would be the same number.", "The tree knows those."] },
+        { "ask": "What does pruning do to a decision tree?", "options": ["It takes questions away that help little", "It removes examples with mistakes", "It adds questions for odd cases"], "right": 0, "why": ["The tree gets smaller, and its boxes larger.", "The examples stay, only the tree is changed.", "That is what it is meant to undo."] }
+      ],
+      "keep": "A tree that may ask without end learns each example by heart, the odd ones too. It needs a limit, and only new examples can tell where.",
+      "sources": ["G. James et al., An Introduction to Statistical Learning, chapter \"Tree-Based Methods\"", "scikit-learn, User Guide, sections 1.10 and 1.10.9: Decision Trees, Minimal Cost-Complexity Pruning"]
+    },
+    {
+      "id": "tree-votes",
+      "title": "Sixty trees vote",
+      "about": "Why many different trees are better than one",
+      "plain": "Random forest",
+      "also": ["random forests", "bagging", "bootstrap", "ensemble", "majority vote", "wisdom of the crowd", "condorcet", "leo breiman"],
+      "needs": ["tree-by-heart"],
+      "minutes": 6,
+      "guess": {
+        "ask": "One tree makes mistakes. You make 60 exact copies of it and let them vote. What happens to the mistakes?",
+        "options": ["They stay as they were", "There are far fewer", "There are 60 times as many"],
+        "right": 0,
+        "then": "Copies all make the same mistake at the same place. A vote only helps if those who vote err at different places."
+      },
+      "move": {
+        "visual": "learning-machines-tree-votes",
+        "say": "Each tree has learned made-up frogs by heart, each from a draw of its own. The ground shows how they vote. Pull the [e:frog], and let more trees vote.",
+        "tasks": [
+          { "check": "all", "ask": "Let all 60 trees vote.", "done": "The hard edges are soft now. One tree is wrong for 23% of new frogs on average, all together for 15%. Even the best possible rule is wrong for about 14%, as the kinds mix." },
+          { "check": "split", "ask": "Pull the frog to a place where the trees can't agree: neither kind has more than 36 of the 60 votes.", "done": "The ground has hardly any color here: nearly half and half. So a close vote also says that the answer isn't sure." },
+          { "check": "same", "ask": "Now let all 60 trees learn from the same draw.", "done": "All say the same, wherever the frog is. Sixty equal votes are one vote, and the mistakes are those of one tree." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **random forest**. Each tree gets its own examples: 60 frogs are drawn from the 60, and each is put back before the next draw. So some come twice or more, and others are missing.",
+          "Each question may also look only at a few measures, picked by chance. Here it is one of the two. So the trees become different, and each learns other odd frogs by heart.",
+          "In the vote, what is odd about single trees cancels out, and what most have in common is left. That works as long as the trees are better than guessing and don't all err at the same places."
+        ],
+        "formula": "\\text{answer} = \\text{the kind with most votes}",
+        "terms": [["Random forest", "Many trees, made different by chance, that vote"], ["Bootstrap", "Drawing a new set from the examples, each put back before the next draw"]],
+        "more": [
+          "The frogs are made up: the longer and deeper, the more often yellow. Each mistake rate comes from 1000 further frogs, and a tie counts as half a mistake. The random draws were picked because they show the point well. With 30 others, one tree was wrong for 21% to 30% on average and the forest for 15% to 22%, and the forest was better each time.",
+          "The trees here grow without a limit. Alone, that would be bad, as \"[[tree-by-heart]]\" shows. In the vote it does little harm. In practice a forest often has hundreds of trees. What is lost: nobody can read hundreds of trees one by one."
+        ]
+      },
+      "questions": [
+        { "ask": "Three trees are each right in 80% of cases, and their mistakes have nothing to do with each other. The majority counts. In what percentage of cases is it right? Round to a whole number.", "number": 90, "unit": "%", "hint": "All three are right, or exactly two of them, in three ways.", "why": "0.8³ + 3 · 0.8² · 0.2 = 0.512 + 0.384 = 0.896." },
+        { "ask": "Why does each tree in a random forest get a draw of its own?", "options": ["So that the trees make different mistakes", "So that each tree has less work", "So that each tree is better than one that sees everything"], "right": 0, "why": ["Only mistakes at different places can be outvoted.", "Each draw is usually as large as the whole set.", "Alone, each is rather a little worse. Together they are better."] },
+        { "ask": "39 of 60 trees in a forest say \"yellow\". What percentage of the votes is that?", "number": 65, "unit": "%", "hint": "Divide by 60, then multiply by 100.", "why": "39 ÷ 60 = 0.65." },
+        { "ask": "A tree is right in 75% of cases. 100 exact copies of it vote. In what percentage of cases is the vote right?", "number": 75, "unit": "%", "hint": "Can two copies ever disagree?", "why": "All 100 say the same each time, so the vote is right when the one tree is." }
+      ],
+      "practice": [
+        { "ask": "101 trees vote between two kinds. How many votes does a kind need to be sure to win?", "number": 51, "hint": "More than half of 101.", "why": "Half of 101 is 50.5, so 51 votes are enough." },
+        { "ask": "Three people guess the weather, each right in 60% of cases and independent of the others. In what percentage of cases is the majority right? Round to a whole number.", "number": 65, "unit": "%", "hint": "All three right: 0.6³. Exactly two right: 3 · 0.6² · 0.4.", "why": "0.216 + 0.432 = 0.648." },
+        { "ask": "A forest forecasts a number: each tree says one, and the answer is their mean. Five trees say 12, 14, 10, 15 and 14 minutes. What does the forest say, in minutes?", "number": 13, "hint": "Add the five and divide.", "why": "65 ÷ 5 = 13." },
+        { "ask": "Between two kinds, many independent trees are each right in only 40% of cases. What does a vote of very many of them do?", "options": ["It makes things worse than one tree alone", "It lifts them above 50%", "It stays at 40%"], "right": 0, "why": ["The majority then mostly has the wrong answer, and the more trees vote, the surer that is.", "A vote makes the more frequent answer win, and here that is the wrong one.", "That would be so for exact copies, not for independent ones."] },
+        { "ask": "All trees of a forest learned from frogs of one pond. In another pond the frogs are longer. What do more trees from the first pond help there?", "options": ["Nothing, they can all be wrong together", "They make up for the difference", "They help if there are more than a hundred"], "right": 0, "why": ["What is missing in all examples is missing in all draws from them.", "None of them has seen such frogs.", "The number doesn't change what they have seen."] },
+        { "ask": "You draw 10 times from 10 different cards, and put each back before the next draw. What do you mostly get?", "options": ["Some cards twice, some never", "Each card exactly once", "The same card ten times"], "right": 0, "why": ["This is how each tree in a forest gets examples of its own.", "That is possible, but very rare: about 4 times in 10 000.", "That is possible, but almost never happens."] }
+      ],
+      "keep": "Many trees are better than one if they make their mistakes at different places. Then the vote takes them out.",
+      "sources": ["scikit-learn, User Guide, section 1.11.2: Random forests and other randomized tree ensembles", "L. Breiman, Random Forests, Machine Learning 45, 2001", "G. James et al., An Introduction to Statistical Learning, chapter \"Tree-Based Methods\""]
+    },
+    {
+      "id": "tree-corrects",
+      "title": "Each tree corrects the last",
+      "about": "Small trees that learn from what is left over",
+      "plain": "Boosting",
+      "also": ["gradient boosting", "boosted trees", "residual", "learning rate", "weak learner", "decision stump", "regression tree", "additive model"],
+      "needs": ["tree-questions"],
+      "minutes": 6,
+      "guess": {
+        "ask": "A first small tree forecasts the visitors of a pool and is often far off. From what does the second tree learn, if it is to help the first one?",
+        "options": ["From what the first one got wrong", "From the same numbers, all over again", "From the answers of the first one"],
+        "right": 0,
+        "then": "The same numbers would give the same tree again. What is left over shows where something is missing, and how much."
+      },
+      "move": {
+        "visual": "learning-machines-tree-corrects",
+        "say": "The [a:visitors] of a made-up pool, hour by hour. The [e:line] is the forecast, at first the mean. Below is what is [c:left over]. Pull the [b:cut]: a tree with one question lifts one side and lowers the other.",
+        "tasks": [
+          { "check": "one", "ask": "Put the cut where the red bars change sides, and add the tree.", "done": "The forecast has a step there now. What it got right is gone from below. The next tree sees only what is left." },
+          { "check": "four", "ask": "Cut where it helps most, and add trees until the forecast is off by 12 or less on average.", "done": "Each of these trees knows only \"before\" and \"after\". Their sum already follows the day." },
+          { "check": "all", "ask": "Let the computer choose the cuts, until it is off by less than 1.", "done": "Now the line is close to every point. That doesn't mean it knows tomorrow: it has learned the chance of this one day too." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is **boosting**. The trees stand in a row and not side by side as in \"[[tree-votes]]\". Each learns from what is [c:left over] after all before it, and is added to them.",
+          "With its one question, a tree here has two answers: the mean of what is [c:left over] before the cut, and the mean after it. The best cut is the one after which the least is left.",
+          "So nobody votes: the parts are added up. Each part alone is poor, and the order matters."
+        ],
+        "formula": ["\\c{\\text{left over}} = \\a{\\text{true}} - \\e{\\text{forecast}}", "\\e{\\text{new forecast}} = \\e{\\text{forecast}} + \\b{\\text{tree}}"],
+        "terms": [["Boosting", "Many weak models in a row, each correcting those before it"], ["Left over", "True value minus forecast, also called residual"]],
+        "more": [
+          "\"Least is left\" means the smallest sum of squares here. In practice only a part of each tree is added, often a tenth or less. This part is called the learning rate. It takes more trees then, but the result for new data is often better.",
+          "The trees in use often have several questions instead of one. Too many trees learn by heart, as in \"[[tree-by-heart]]\". So one stops when the forecast for new data no longer gets better. The visitors are made up."
+        ]
+      },
+      "questions": [
+        { "ask": "At 3 pm there were 70 visitors. The trees so far say 55. Which number does the next tree get to learn for this hour?", "number": 15, "hint": "True value minus forecast.", "why": "70 − 55 = 15 are left over." },
+        { "ask": "A forecast starts with the mean, 50. For noon the first tree adds −8 and the second +3. What is the forecast for noon?", "number": 45, "hint": "It is a sum.", "why": "50 − 8 + 3 = 45." },
+        { "ask": "The trees of a random forest can all be made at the same time. Can those of boosting?", "options": ["No, each needs what those before it left over", "Yes, if there are enough computers", "Yes, as they are smaller"], "right": 0, "why": ["Before the first tree is done, nobody knows what the second one has to learn.", "The second one would have to wait all the same.", "The size doesn't change what each of them needs."] },
+        { "ask": "After 50 trees a boosted forecast gets new days best. Somebody goes on to 5000 trees, all added in full. What is likely?", "options": ["Known days get better still, new ones worse", "Both get better and better", "Nothing changes after the 50th tree"], "right": 0, "why": ["The later trees learn what was chance in the known days.", "For the known ones, yes. New days don't have the same chance in them.", "As long as something is left over, each tree changes something."] }
+      ],
+      "practice": [
+        { "ask": "Before a cut, 6, 9 and 3 visitors are left over. What does a tree with this one question say for this side?", "number": 6, "hint": "Take the mean.", "why": "(6 + 9 + 3) ÷ 3 = 6." },
+        { "ask": "A tree says +20, and a tenth of it is added to the forecast. By how much does the forecast rise?", "number": 2, "hint": "A tenth of 20.", "why": "20 · 0.1 = 2. Many small steps instead of one large." },
+        { "ask": "A forecast says 42 visitors, and 30 came. How much is left over, as true minus forecast?", "number": -12, "hint": "The forecast was too high, so what is left is below zero.", "why": "30 − 42 = −12." },
+        { "ask": "80 are left over for one hour, and each further tree takes away half of what is left there. How much is left after 3 trees?", "number": 10, "hint": "Halve three times.", "why": "80, 40, 20, 10." },
+        { "ask": "When should one stop adding trees in boosting?", "options": ["When new examples no longer get better", "When nothing is left over for the known examples", "After as many trees as there are examples"], "right": 0, "why": ["They show when the trees begin to learn chance.", "Then the chance in them has been learned as well.", "The right number depends on the data and on how much of each tree is added."] },
+        { "ask": "What is the difference between boosting and a random forest?", "options": ["In boosting each tree adds to those before it", "In boosting the trees are larger", "In boosting the trees vote, in a forest they don't"], "right": 0, "why": ["In a forest all trees stand alone and vote.", "They are mostly smaller than those of a forest.", "It is the other way round: a forest votes, and boosting adds up."] }
+      ],
+      "keep": "In boosting each small tree learns only what those before it got wrong, and the answer is the sum of all.",
+      "sources": ["scikit-learn, User Guide, section 1.11.1: Gradient-boosted trees", "G. James et al., An Introduction to Statistical Learning, chapter \"Tree-Based Methods\""]
+    }
+  ]
+}
