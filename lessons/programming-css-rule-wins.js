@@ -39,8 +39,6 @@ visual('programming-css-rule-wins', (stage) => {
   function target(attributes, act) {
     const e = taps.add('rect', { class: 'plain', role: 'button', tabindex: 0, rx: 8, style: 'pointer-events:all;cursor:pointer', ...attributes });
     e.addEventListener('click', act);
-    // A finger or a mouse leaves no focus ring behind. Only a keyboard needs it.
-    e.addEventListener('mousedown', (m) => m.preventDefault());
     e.addEventListener('keydown', (k) => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); act(); } });
     return e;
   }

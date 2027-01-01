@@ -19,7 +19,8 @@ visual('programming-db-once', (stage) => {
     if (who === 'Kim') once = pull === 1 && news > 0;
   }
   const svg = stage.svg(W, H, 'A table of loans in which a phone number stands several times, and which can be pulled apart into two tables');
-  const shapes = svg.group(), foot = TOP + LOANS.length * ROW;
+  // The point is far enough under the last row that a tap on a number there doesn't meet it.
+  const shapes = svg.group(), grip = TOP + LOANS.length * ROW + 27;
   const text = (x, y, words, c = '', more = '') => shapes.add('text', { x, y, class: c, style: `stroke:none;${c ? '' : 'fill:var(--text);'}${more}` }, words);
   const left = () => X[1] + WIDE[1] + 4 + GAP * pull, key = () => (WIDE[1] + 4) * pull; // where the right part begins, and how wide its own column of names is
   const rowOf = (i) => { const k = pairs().findIndex((p) => p.rows.includes(i)); return i + (k - i) * pull; };
@@ -47,9 +48,9 @@ visual('programming-db-once', (stage) => {
       text(L + K + 10, y2 + 21, phones[i], '', kim ? 'font-weight:700' : '');
     });
     const x = L + (K + WIDE[2]) / 2;
-    shapes.add('path', { d: `M${x - 28} ${foot + 18}h-10m5 -5l-5 5l5 5M${x + 28} ${foot + 18}h10m-5 -5l5 5l-5 5`, class: 'e' });
-    shapes.add('circle', { cx: x, cy: foot + 18, r: 14, class: 'e halo' });
-    shapes.add('circle', { cx: x, cy: foot + 18, r: 8, class: 'e grip' });
+    shapes.add('path', { d: `M${x - 28} ${grip}h-10m5 -5l-5 5l5 5M${x + 28} ${grip}h10m-5 -5l5 5l-5 5`, class: 'e' });
+    shapes.add('circle', { cx: x, cy: grip, r: 14, class: 'e halo' });
+    shapes.add('circle', { cx: x, cy: grip, r: 8, class: 'e grip' });
   });
   // A tap on a number writes the new one there. Apart, the row stands for all loans of that reader.
   const rowsAt = (r) => (pull ? pairs()[r]?.rows : LOANS[r] && [r]);
@@ -71,7 +72,7 @@ visual('programming-db-once', (stage) => {
   });
   const FAR = GAP + (WIDE[1] + 4) / 2, HOME = X[1] + WIDE[1] + 4 + WIDE[2] / 2;
   stage.handle({
-    at: () => [HOME + FAR * pull, foot + 18], way: 'sideways', to: (x) => { pull = limit((x - HOME) / FAR, 0, 1); said = ''; },
+    at: () => [HOME + FAR * pull, grip], way: 'sideways', to: (x) => { pull = limit((x - HOME) / FAR, 0, 1); said = ''; },
     axes: [{ label: 'Pull the table apart', min: 0, max: 1, step: 1, get: () => pull, set: (v) => { pull = v; said = ''; }, say: (v) => (v ? 'two tables' : 'one table') }],
   });
   stage.numbers(() => said || (numbers() > 1 ? `[c:Kim has ${numbers()} different numbers here]` : `Kim's number stands in **${pull ? 1 : 3}** ${pull ? 'place' : 'places'}`));

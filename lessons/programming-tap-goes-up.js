@@ -42,8 +42,6 @@ visual('programming-tap-goes-up', (stage) => {
   const shapes = svg.group(), taps = svg.group(), over = svg.group();
   for (const k of NAMES) {
     const b = BOXES[k], e = taps.add('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 12, class: 'plain', role: 'button', tabindex: 0, 'aria-label': `Tap the ${k}`, style: 'pointer-events:all' });
-    // A finger or a mouse leaves no focus ring behind. Only a keyboard needs it.
-    e.addEventListener('mousedown', (m) => m.preventDefault());
     e.addEventListener('keydown', (key) => { if (key.key === 'Enter' || key.key === ' ') { key.preventDefault(); tap(k); } });
   }
   stage.tap((x, y) => { const box = hit(x, y); if (box) tap(box); });
@@ -100,11 +98,22 @@ visual('programming-tap-goes-up', (stage) => {
     if (!path.length) return 'Nothing runs until there is a tap';
     return `Tap: ${path.slice(0, step).join(' → ')} | Ran: ${ran().map((n) => `[${n === 'like' ? 'c' : 'b'}:${n}]`).join(', ') || 'nothing'}`;
   });
-  RUNS.forEach(({ name }, i) => stage.handle({
-    at: () => seat(i),
-    to: (x, y) => { pulled = { i, x: limit(x, 30, W - 30), y: limit(y, 18, 206) }; },
-    axes: [{ label: `Box that ${name} is tied to: 0 body, 1 card, 2 photo, 3 heart`, min: 0, max: 3, step: 1, get: () => NAMES.indexOf(tied[i]), set: (v) => tie(i, NAMES[v]) }],
-  }));
+  RUNS.forEach(({ name }, i) => {
+    stage.handle({
+      at: () => seat(i),
+      to: (x, y) => { pulled = { i, x: limit(x, 30, W - 30), y: limit(y, 18, 206) }; },
+      axes: [{ label: `Box that ${name} is tied to: 0 body, 1 card, 2 photo, 3 heart`, min: 0, max: 3, step: 1, get: () => NAMES.indexOf(tied[i]), set: (v) => tie(i, NAMES[v]) }],
+    });
+    // The name lies on a box, and its handle takes the tap: so a short touch there, without a pull, is a tap on the box.
+    const knob = stage.parts.at(-1).box;
+    let touched = null;
+    knob.addEventListener('pointerdown', (e) => { touched = [e.clientX, e.clientY, e.timeStamp]; });
+    knob.addEventListener('pointerup', (e) => {
+      const box = touched && Math.hypot(e.clientX - touched[0], e.clientY - touched[1]) < 6 && e.timeStamp - touched[2] < 400 ? hit(...stage.place(e)) : null;
+      touched = null;
+      if (box) tap(box);
+    });
+  });
   const middle = { photo: [145, 122], heart: [270, 98] };
   const set = (boxes, ...tapped) => () => { boxes.forEach((b, i) => tie(i, b)); for (const t of tapped) tap(t, true); };
   /** For the film: a function is pulled onto a box, then the boxes are tapped. */

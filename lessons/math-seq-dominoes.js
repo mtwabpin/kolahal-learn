@@ -113,8 +113,8 @@ visual('math-seq-dominoes', (stage) => {
     extra = next;
   }
   stage.buttons([['Stand them up', stand]]);
-  // Let go before the first tile reached the second: it falls back.
-  stage.again.push(() => { if (!pushed && !stage.held && lean) { lean = 0; draw(); } });
+  // Let go before the first tile reached the second: it falls back. First in the list, so that the place to hold it goes back too.
+  stage.again.unshift(() => { if (!pushed && !stage.held && lean) { lean = 0; draw(); } });
   const finish = () => { push(); while (!over) advance(3); run.rest(); stage.update(); };
   return {
     checks: { all: () => over && front === COUNT, stuck: () => over && front === BREAK, still: () => !pushed && !extra },
