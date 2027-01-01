@@ -1,0 +1,823 @@
+{
+  "id": "fourier",
+  "title": "Fourier series",
+  "about": "Waves of any shape made from sines, and the sines found again",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "fourier-any-shape",
+      "title": "Any shape from sines",
+      "about": "Hang turning arrows on each other until they draw a square",
+      "minutes": 6,
+      "guess": {
+        "ask": "A square wave has flat tops and steps. Can smooth sine waves add up to it?",
+        "options": [
+          "No, smooth stays smooth",
+          "Yes, with enough of the right ones",
+          "Only if all swing equally fast"
+        ],
+        "right": 1,
+        "then": "The more sines there are in a sum, the steeper and the flatter it can get."
+      },
+      "move": {
+        "visual": "engineering-math-fourier-arrows",
+        "say": "The [e:height] of the last tip is drawn at the right. Turn the [a:blue arrow] with a finger. The [b:others] turn whole times as fast. The dashed line is the goal.",
+        "tasks": [
+          {
+            "check": "turn",
+            "ask": "Turn the arrow once around.",
+            "done": "The height of its tip is a sine wave."
+          },
+          {
+            "check": "square",
+            "ask": "Add arrows, up to 6.",
+            "done": "They turn 1, 3, 5 … times, and are 1, ⅓, ⅕ … as long."
+          },
+          {
+            "check": "saw",
+            "ask": "Build the sawtooth with 6 arrows.",
+            "done": "Another recipe: 1, 2, 3 … turns, and 1, ½, ⅓ … as long."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A function that repeats after the period $2L$ can be written as a sum of sines and cosines that fit into the period a whole number of times. This is its **Fourier series**.",
+          "The slowest wave is the **fundamental**, the others are its **harmonics**. In the drawing $L$ is 180°, or $\\pi$, and the square wave is the last line."
+        ],
+        "formula": [
+          "f(x) = \\frac{a_0}{2} + \\sum_{n=1}^{\\infty} a_n \\cos\\frac{n\\pi x}{L}",
+          "\\quad \\quad + \\sum_{n=1}^{\\infty} b_n \\sin\\frac{n\\pi x}{L}",
+          "\\frac{4}{\\pi} \\left( \\sin x + \\frac{\\sin 3x}{3} + \\frac{\\sin 5x}{5} + … \\right)"
+        ],
+        "terms": [
+          [
+            "$a_n$, $b_n$",
+            "The **Fourier coefficients**: how much of each cosine and sine is in it"
+          ],
+          [
+            "$\\frac{a_0}{2}$",
+            "The average of the function. Some books write $a_0$ for it, without the 2"
+          ]
+        ],
+        "more": [
+          "In this chapter it is always $2L$ and $a_0/2$. The series works for functions with a finite number of jumps, tops and dips in a period, and finite values (the conditions of Dirichlet). At a jump it gives the middle between the two sides. \"Why a flute isn't a violin\" has the same for sound."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A square wave jumps between +5 V and −5 V. How high is its fundamental sine? Round to one decimal.",
+          "number": 6.4,
+          "within": 0.05,
+          "unit": "V",
+          "hint": "For a square wave between 1 and −1 it is $\\frac{4}{\\pi}$.",
+          "why": "$5 \\cdot \\frac{4}{\\pi} = 6.4$ V. It is higher than the square wave itself. The harmonics take away from its top."
+        },
+        {
+          "ask": "A square wave repeats 50 times a second, and its two halves are equally long. Which sines are in it?",
+          "options": [
+            "50 Hz, 150 Hz, 250 Hz and so on",
+            "50 Hz, 100 Hz, 150 Hz and so on",
+            "All frequencies from 50 Hz up"
+          ],
+          "right": 0,
+          "why": [
+            "The harmonics with 1, 3, 5 … swings in each period.",
+            "That is the recipe of the sawtooth. In this square wave the even ones are missing.",
+            "Only whole multiples of 50 Hz fit into the period."
+          ]
+        },
+        {
+          "ask": "At $x = \\pi/2$ the square wave is 1. Put that into its series. What is $1 - \\frac{1}{3} + \\frac{1}{5} - \\frac{1}{7} + …$?",
+          "options": [
+            "$\\pi/4$",
+            "1",
+            "0"
+          ],
+          "right": 0,
+          "why": [
+            "$1 = \\frac{4}{\\pi} \\cdot (\\text{this sum})$, so the sum is $\\frac{\\pi}{4} \\approx 0.785$.",
+            "The factor $\\frac{4}{\\pi}$ in front of the sum is missing then.",
+            "The terms get smaller, but the first ones are left: after 1 − ⅓ = 0.67 the sum stays between 0.67 and 0.87."
+          ]
+        },
+        {
+          "ask": "A square wave between −1 and 1 jumps up at $x = 0$. What does its Fourier series give exactly at $x = 0$?",
+          "options": [
+            "0",
+            "1",
+            "−1"
+          ],
+          "right": 0,
+          "why": [
+            "Every $\\sin(nx)$ is 0 there. That is the middle of the jump.",
+            "Near 0 on the right the sum is about 1. At 0 itself every sine is 0.",
+            "Near 0 on the left the sum is about −1. At 0 itself every sine is 0."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A simple inverter gives a square wave between +325 V and −325 V. How high is the 50 Hz sine in it? Round to a whole number.",
+          "number": 414,
+          "within": 1,
+          "unit": "V",
+          "hint": "$\\frac{4}{\\pi}$ times the height of the square wave.",
+          "why": "$325 \\cdot 1.273 = 414$ V."
+        },
+        {
+          "ask": "In a square wave, how high is the fifth harmonic in percent of the fundamental?",
+          "number": 20,
+          "unit": "%",
+          "hint": "The sine with $n$ swings has the factor $\\frac{1}{n}$.",
+          "why": "$\\frac{1}{5}$ of it, so 20%."
+        },
+        {
+          "ask": "A sawtooth between 1 and −1 is $\\frac{2}{\\pi} \\left( \\sin x + \\frac{\\sin 2x}{2} + \\frac{\\sin 3x}{3} + … \\right)$. How high is its third harmonic? Round to two decimals.",
+          "number": 0.21,
+          "within": 0.005,
+          "hint": "$\\frac{2}{\\pi} \\cdot \\frac{1}{3}$",
+          "why": "$0.637 \\div 3 = 0.21$."
+        },
+        {
+          "ask": "A 200 Hz sine and a 300 Hz sine are added. How often does the sum repeat in a second?",
+          "number": 100,
+          "unit": "Hz",
+          "hint": "Which is the largest frequency that fits into both a whole number of times?",
+          "why": "After 1/100 s the first has made 2 swings and the second 3. So it is a series with the fundamental 100 Hz, which has no part of its own."
+        },
+        {
+          "ask": "The harmonics of a triangle wave fall as $\\frac{1}{n^2}$, those of a square wave as $\\frac{1}{n}$. Which one needs fewer sines for a good picture?",
+          "options": [
+            "The triangle wave",
+            "The square wave",
+            "Both the same"
+          ],
+          "right": 0,
+          "why": [
+            "Its ninth harmonic has only 1.2% of the fundamental, that of the square wave 11%. Without jumps the coefficients fall faster.",
+            "Its harmonics fall slowly, because it has jumps.",
+            "The faster the coefficients fall, the sooner the rest can be left out."
+          ]
+        },
+        {
+          "ask": "Which of these repeats itself and so has a Fourier series with a fundamental?",
+          "options": [
+            "$\\sin 2x + \\sin 3x$",
+            "$\\sin x + \\sin(\\sqrt{2} \\, x)$",
+            "$e^{-x} \\sin x$"
+          ],
+          "right": 0,
+          "why": [
+            "After $2\\pi$ the first has made 2 swings and the second 3.",
+            "There is no time after which both have made a whole number of swings, because √2 is no fraction.",
+            "It gets smaller and smaller, so it never repeats."
+          ]
+        }
+      ],
+      "keep": "Every wave that repeats is a sum of sines and cosines that fit into its period.",
+      "sources": [
+        "Erwin Kreyszig, Advanced Engineering Mathematics, chapter on Fourier analysis, Fourier series",
+        "Mary L. Boas, Mathematical Methods in the Physical Sciences, chapter on Fourier series and transforms"
+      ]
+    },
+    {
+      "id": "fourier-how-much",
+      "title": "How much of each",
+      "about": "Find the sines hidden in a signal by multiplying",
+      "minutes": 7,
+      "guess": {
+        "ask": "A signal is made of a few sines. How do you find out how much of sin 3x is in it?",
+        "options": [
+          "Look how high it is at one place",
+          "Multiply it by sin 3x and average",
+          "Take the others away one by one"
+        ],
+        "right": 1,
+        "then": "Different sines cancel out in the average. Only sin 3x itself is left."
+      },
+      "move": {
+        "visual": "engineering-math-fourier-test",
+        "say": "The [a:signal] is multiplied by the [b:test wave] at each place. Pull the [b:point] to another test wave. Each leaves a bar: twice the average.",
+        "tasks": [
+          {
+            "check": "none",
+            "ask": "Test the signal with sin 2x.",
+            "done": "As much [d:above] zero as [c:below]: no sin 2x in it."
+          },
+          {
+            "check": "minus",
+            "ask": "Find the one with an average below zero.",
+            "done": "Twice −0.5 is −1: sin 3x is in it, upside down."
+          },
+          {
+            "check": "all",
+            "ask": "Test the rest, up to sin 6x.",
+            "done": "Two bars: the signal is 2 sin x − sin 3x."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Over a period the average of $\\sin(mx) \\sin(nx)$ is 0 if $m$ and $n$ are different whole numbers. The sines are called **orthogonal**, as for vectors whose dot product is 0. So each coefficient can be found alone.",
+          "With itself the average of $\\sin^2$ is $\\frac{1}{2}$. That is why the amount is **twice the average**. \"The average of a curve\" is the integral divided by the width $2L$, and $2 \\cdot \\frac{1}{2L} = \\frac{1}{L}$."
+        ],
+        "formula": [
+          "\\e{b_n} = \\frac{1}{L} \\int_{-L}^{L} \\a{f(x)} \\, \\b{\\sin\\frac{n\\pi x}{L}} \\, dx",
+          "a_n = \\frac{1}{L} \\int_{-L}^{L} f(x) \\, \\cos\\frac{n\\pi x}{L} \\, dx"
+        ],
+        "terms": [
+          [
+            "$a_0$",
+            "The same with $\\cos 0 = 1$: twice the average of $f$. So the average is $\\frac{a_0}{2}$"
+          ]
+        ],
+        "more": [
+          "Any stretch of the length $2L$ will do for the integral, such as from 0 to $2L$ in the drawing. A sine and a cosine are orthogonal too, also with the same $n$."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Over one period the average of $f(x) \\cdot \\sin 3x$ is 0.4. What is $b_3$?",
+          "number": 0.8,
+          "hint": "The amount is twice the average.",
+          "why": "$2 \\cdot 0.4 = 0.8$."
+        },
+        {
+          "ask": "What is $\\int_{-\\pi}^{\\pi} \\sin 2x \\cdot \\sin 5x \\, dx$?",
+          "options": [
+            "0",
+            "$\\pi$",
+            "1"
+          ],
+          "right": 0,
+          "why": [
+            "Two different sines that fit into the period: orthogonal.",
+            "That would be $\\int \\sin^2 2x \\, dx$, a sine with itself.",
+            "The product is as much above zero as below it, so nothing is left."
+          ]
+        },
+        {
+          "ask": "A switched voltage is 6 V for half of each period and 0 V for the other half. What is the constant part $a_0/2$ of its series?",
+          "number": 3,
+          "unit": "V",
+          "hint": "$\\frac{a_0}{2}$ is the average.",
+          "why": "Half of the time 6 V, half of the time 0 V: 3 V on average. A DC voltmeter shows this value."
+        },
+        {
+          "ask": "The signal is $5 + 2 \\sin x$. What is the average of the signal times $\\sin 4x$ over a period?",
+          "options": [
+            "0",
+            "1",
+            "2.5"
+          ],
+          "right": 0,
+          "why": [
+            "There is no $\\sin 4x$ in it. The constant 5 gives nothing either, since a sine is as much above zero as below.",
+            "That is what the test with $\\sin x$ gives: half of 2.",
+            "The 5 is multiplied by $\\sin 4x$, whose average is 0."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$f(x) = 3 \\sin 2x$. Work out $\\int_{-\\pi}^{\\pi} f(x) \\sin 2x \\, dx$. Round to one decimal.",
+          "number": 9.4,
+          "within": 0.05,
+          "hint": "The average of $\\sin^2$ is $\\frac{1}{2}$, and the width is $2\\pi$.",
+          "why": "$3 \\cdot \\frac{1}{2} \\cdot 2\\pi = 3\\pi = 9.4$."
+        },
+        {
+          "ask": "A voltage is 6 V for $0 < x < \\pi$ and 0 for $-\\pi < x < 0$. What is $b_1$? Round to one decimal.",
+          "number": 3.8,
+          "within": 0.05,
+          "unit": "V",
+          "hint": "$b_1 = \\frac{1}{\\pi} \\int_0^{\\pi} 6 \\sin x \\, dx$",
+          "why": "$\\int_0^{\\pi} \\sin x \\, dx = 2$, so $b_1 = \\frac{12}{\\pi} = 3.8$ V."
+        },
+        {
+          "ask": "For $f(x) = x$ between $-\\pi$ and $\\pi$ you need $\\int_{-\\pi}^{\\pi} x \\sin 4x \\, dx = -\\frac{\\pi}{2}$. What is $b_4$?",
+          "number": -0.5,
+          "hint": "$L = \\pi$, so divide by $\\pi$.",
+          "why": "$\\frac{1}{\\pi} \\cdot \\left( -\\frac{\\pi}{2} \\right) = -0.5$. In general $b_n$ is $\\frac{2}{n}$ here, with the sign changing each time."
+        },
+        {
+          "ask": "A signal is measured at four places of a period, $x = 0°, 90°, 180°, 270°$: 1, 3, 1, −1. The average of these values times $\\sin x$ stands for the integral. What is $b_1$?",
+          "number": 2,
+          "hint": "The sines are 0, 1, 0, −1. Take the average of the four products, and double it.",
+          "why": "0 + 3 + 0 + 1 = 4, divided by 4 is 1, and twice that is 2. The signal is $1 + 2 \\sin x$. Computers find series in this way."
+        },
+        {
+          "ask": "A signal has the period 0.02 s, so L = 0.01 s. What is the frequency of $\\sin\\frac{3\\pi t}{L}$?",
+          "number": 150,
+          "unit": "Hz",
+          "hint": "How many swings does $n = 3$ make in one period?",
+          "why": "3 swings in 0.02 s are 150 in a second."
+        },
+        {
+          "ask": "Why does the formula for $b_n$ have $1/L$ in front, and not $1/(2L)$ as for an average?",
+          "options": [
+            "Because the average of a squared sine is ½",
+            "Because only half of the period is used",
+            "Because $f$ is made of sines and cosines"
+          ],
+          "right": 0,
+          "why": [
+            "A pure $\\sin$ with the amount 1 gives the average ½. Doubled, it is 1 again.",
+            "The integral goes over the whole period $2L$.",
+            "The cosines add nothing to a test with a sine, so they have no part in it."
+          ]
+        }
+      ],
+      "keep": "Multiply by the wave you look for and take the average: all other waves cancel out.",
+      "sources": [
+        "Erwin Kreyszig, Advanced Engineering Mathematics, chapter on Fourier analysis, on the Euler formulas and orthogonality",
+        "MIT OpenCourseWare 18.03SC, Differential Equations, unit on Fourier series and the Laplace transform"
+      ]
+    },
+    {
+      "id": "fourier-gibbs-peak",
+      "title": "The corner that never gets better",
+      "about": "Pull the overshoot at a jump away, if you can",
+      "minutes": 6,
+      "guess": {
+        "ask": "With a few sines, the sum shoots over the top of a square wave next to the jump. What happens to this peak with 1000 sines?",
+        "options": [
+          "It gets lower and lower, down to nothing",
+          "It stays as high, but gets narrower",
+          "It gets higher with each sine"
+        ],
+        "right": 1,
+        "then": "It moves toward the jump and gets thin, but about 9% of the jump always shoots over."
+      },
+      "move": {
+        "visual": "engineering-math-fourier-gibbs",
+        "say": "Pull the [c:peak] of the sum toward the jump at $x = 0$. That takes more sines. Below is the small frame, magnified.",
+        "tasks": [
+          {
+            "check": "close",
+            "ask": "Pull the [c:peak] to the jump, until 20 sines or more are added.",
+            "done": "Everything else came closer to the square. The peak is still 1.18 high, and looks the same in the magnifier."
+          },
+          {
+            "check": "soft",
+            "ask": "Now add the upper sines more weakly.",
+            "done": "The peak is gone. The price: the step is less steep than before."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Near a jump the partial sums shoot over. For many terms the overshoot comes to about **9% of the jump**, on both sides, and never goes away. This is the **Gibbs phenomenon**. Here the jump is from −1 to 1, and 9% of 2 is 0.18.",
+          "And yet the series is right. At each fixed $x$ beside the jump, the peak passes by on its way to the jump, and from then on the sum comes to $f(x)$. Only there is no number of terms that is enough for all $x$ at once."
+        ],
+        "formula": [
+          "x_\\text{peak} = \\frac{\\pi}{2m} \\quad \\text{for } m \\text{ sines}",
+          "\\frac{2}{\\pi} \\int_0^{\\pi} \\frac{\\sin t}{t} \\, dt \\approx 1.179"
+        ],
+        "terms": [
+          [
+            "Partial sum",
+            "The series cut off after some terms"
+          ],
+          [
+            "Window",
+            "Factors that make the upper terms weaker, to get rid of the overshoot"
+          ]
+        ],
+        "more": [
+          "The weaker sines here have the factors of Fejér: $1 - \\frac{n}{2m}$ for the sine with $n$ swings. The area between the sum and the square wave does go to 0. A function without a jump, such as a triangle wave, has no such peak."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A signal jumps from 0 V to 10 V. It is made from a great many of its sines and cosines. What is the highest voltage beside the jump, about? Round to one decimal.",
+          "number": 10.9,
+          "within": 0.06,
+          "unit": "V",
+          "hint": "The overshoot is about 9% of the jump.",
+          "why": "9% of 10 V is 0.9 V, so 10.9 V."
+        },
+        {
+          "ask": "A partial sum of a square wave has 10 sines. Now it gets 100. What becomes of the peak next to the jump?",
+          "options": [
+            "As high, and about 10 times as narrow",
+            "A tenth as high, and as wide",
+            "A tenth as high and a tenth as wide"
+          ],
+          "right": 0,
+          "why": [
+            "Its place is $\\frac{\\pi}{2m}$, and its height comes to 1.18.",
+            "The height doesn't go down. The width does.",
+            "Only the width goes down."
+          ]
+        },
+        {
+          "ask": "Which wave can be made from a few sines without any overshoot that stays?",
+          "options": [
+            "A triangle wave",
+            "A sawtooth",
+            "A square wave"
+          ],
+          "right": 0,
+          "why": [
+            "It has corners but no jumps, so its sum comes close everywhere at once.",
+            "It jumps once in each period, and overshoots there.",
+            "It jumps twice in each period, and overshoots at both."
+          ]
+        },
+        {
+          "ask": "A square wave jumps at $x = 0$. You look only at $x = 0.5$ and add more and more sines. What does the sum do there?",
+          "options": [
+            "It comes as close to 1 as you want",
+            "It stays 9% too high",
+            "It jumps to and fro without end"
+          ],
+          "right": 0,
+          "why": [
+            "The peak is at 0.5 with 3 sines. With more it has passed by, and the ripples behind it get small.",
+            "That holds for the peak. But the peak moves on, toward the jump.",
+            "It goes to and fro, but by less and less."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A signal jumps from −2 to 3. How high is the peak of a long partial sum? Round to two decimals, with an overshoot of 9% of the jump.",
+          "number": 3.45,
+          "within": 0.01,
+          "hint": "The jump is 5.",
+          "why": "$3 + 0.09 \\cdot 5 = 3.45$."
+        },
+        {
+          "ask": "A square wave jumps at $x = 0$. Its partial sum has 50 sines. Where is its first peak? Round to three decimals.",
+          "number": 0.031,
+          "within": 0.0006,
+          "hint": "$x = \\frac{\\pi}{2m}$",
+          "why": "$\\frac{3.1416}{100} = 0.031$."
+        },
+        {
+          "ask": "A brightness jumps from 0 to 200. With an overshoot of 9% of the jump on both sides, what is the lowest value that a long partial sum takes?",
+          "number": -18,
+          "within": 0.3,
+          "hint": "The sum shoots over below the lower side too.",
+          "why": "9% of 200 is 18, so it goes down to −18. A screen can't show less than 0, so such a picture has to be cut off there."
+        },
+        {
+          "ask": "A signal jumps from 2 to 8 at some place. What does its Fourier series give exactly at that place?",
+          "number": 5,
+          "hint": "It is the middle of the two sides.",
+          "why": "$\\frac{2 + 8}{2} = 5$."
+        },
+        {
+          "ask": "A picture was saved strongly compressed, as cosines with few fine ones. Around black letters on white there are faint ripples. Why?",
+          "options": [
+            "A sharp edge needs the fine cosines that were left out",
+            "The letters were drawn too thick",
+            "The colors were mixed up"
+          ],
+          "right": 0,
+          "why": [
+            "An edge is a jump. A sum without its upper terms ripples beside it. JPEG, for example, stores the fine cosines only roughly, or not at all.",
+            "Ripples come beside thin letters too. What counts is the sharp edge.",
+            "Black and white have the ripples without any color."
+          ]
+        },
+        {
+          "ask": "A filter should let no overshoot through. So its designer makes the upper terms weaker, little by little. What is the price?",
+          "options": [
+            "A step gets less steep",
+            "The average of the signal changes",
+            "The period gets longer"
+          ],
+          "right": 0,
+          "why": [
+            "Steep steps are made from the upper terms.",
+            "The average is the term $\\frac{a_0}{2}$, and that stays as it is.",
+            "The fundamental stays, and with it the period."
+          ]
+        }
+      ],
+      "keep": "At a jump, a cut Fourier series shoots over by about 9% of the jump. More terms make the peak thinner, but it stays.",
+      "sources": [
+        "Erwin Kreyszig, Advanced Engineering Mathematics, chapter on Fourier analysis",
+        "Edwin Hewitt and Robert E. Hewitt, The Gibbs-Wilbraham phenomenon: An episode in Fourier analysis, Archive for History of Exact Sciences 21 (1979)"
+      ]
+    },
+    {
+      "id": "fourier-even-odd",
+      "title": "Even, odd, and half of the work",
+      "about": "Pull a wave into a shape without sines",
+      "minutes": 7,
+      "guess": {
+        "ask": "The left half of a wave is the mirror image of the right. Which waves are in its series?",
+        "options": [
+          "Only sines",
+          "Only cosines",
+          "Always both"
+        ],
+        "right": 1,
+        "then": "A cosine is its own mirror image, a sine isn't."
+      },
+      "move": {
+        "visual": "engineering-math-fourier-mirror",
+        "say": "Pull the four points. The bars show how much of each [b:cosine] and each [a:sine] is in the wave. It repeats to the left and right.",
+        "tasks": [
+          {
+            "check": "even",
+            "ask": "Pull the left points until no [a:sine] is left.",
+            "done": "The left mirrors the right. This is called even."
+          },
+          {
+            "check": "odd",
+            "ask": "Now until no [b:cosine] is left.",
+            "done": "The left is the right, turned by half a turn. This is called odd."
+          },
+          {
+            "check": "half",
+            "ask": "Pull the left points, so that the left half is the right half moved over and turned upside down.",
+            "done": "The mean is 0, and all bars with n = 2 and 4 are gone."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "**Even**: $f(-x) = f(x)$, as $\\cos x$ or $x^2$. All $b_n$ are 0. **Odd**: $f(-x) = -f(x)$, as $\\sin x$ or $x^3$. All $a_n$ are 0.",
+          "Why? Even times odd is odd, and the integral of an odd function from $-L$ to $L$ is 0. Even times even, or odd times odd, is even. So half of the way is enough, and it counts twice.",
+          "**Half-wave symmetry**: after half a period comes the same with a minus. Then only odd $n$ are left."
+        ],
+        "formula": [
+          "\\text{even:} \\quad \\b{a_n} = \\frac{2}{L} \\int_0^L f(x) \\cos\\frac{n\\pi x}{L} \\, dx",
+          "\\text{odd:} \\quad \\a{b_n} = \\frac{2}{L} \\int_0^L f(x) \\sin\\frac{n\\pi x}{L} \\, dx",
+          "f(x + L) = -f(x)"
+        ],
+        "more": [
+          "A function that is given only from 0 to $L$, such as the shape of a plucked string, can be continued to the left either way. That gives a pure cosine series or a pure sine series. In the drawing, \"mean\" is $a_0/2$. The sine with $n = 3$ is 0 at all corners, so it is missing there in any case."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "$f(x) = x \\cos x$ between $-\\pi$ and $\\pi$, repeated. Which terms does its series have?",
+          "options": [
+            "Only sines",
+            "Only cosines",
+            "Both"
+          ],
+          "right": 0,
+          "why": [
+            "x is odd and cos x is even, so the product is odd.",
+            "Test it: $f(-x) = -x \\cos(-x) = -x \\cos x$. The sign changes, so it isn't even.",
+            "Both are needed only without a symmetry. This one is odd."
+          ]
+        },
+        {
+          "ask": "$f(x) = |x|$ between $-\\pi$ and $\\pi$, repeated. What is its average $\\frac{a_0}{2}$? Round to two decimals.",
+          "number": 1.57,
+          "within": 0.005,
+          "hint": "It is even, so look only at 0 to $\\pi$.",
+          "why": "From 0 to $\\pi$ it rises evenly, so its average is $\\frac{\\pi}{2} = 1.57$."
+        },
+        {
+          "ask": "A temperature is given only for $0 < x < L$. You want a series with cosines only. How do you continue it to the left?",
+          "options": [
+            "As a mirror image at the y axis",
+            "Turned by half a turn about the origin",
+            "With 0 everywhere"
+          ],
+          "right": 0,
+          "why": [
+            "That makes it even, and an even function has only cosines.",
+            "That makes it odd and gives only sines.",
+            "That has no symmetry, so it gives both."
+          ]
+        },
+        {
+          "ask": "What is $\\int_{-2}^{2} (x^3 + 3) \\, dx$?",
+          "number": 12,
+          "hint": "One of the two parts is odd.",
+          "why": "$x^3$ is odd and gives 0. The constant 3 gives $3 \\cdot 4 = 12$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A rectifier turns a sine voltage of 10 V height into $10 \\cdot |\\sin x|$. What is its average? Round to one decimal.",
+          "number": 6.4,
+          "within": 0.05,
+          "unit": "V",
+          "hint": "It is the same as the average of $10 \\sin x$ from 0 to $\\pi$.",
+          "why": "$\\frac{1}{\\pi} \\int_0^{\\pi} 10 \\sin x \\, dx = \\frac{20}{\\pi} = 6.4$ V."
+        },
+        {
+          "ask": "$f(x) = x^2$ between −1 and 1, repeated, so L = 1. What is $\\frac{a_0}{2}$? Round to two decimals.",
+          "number": 0.33,
+          "within": 0.005,
+          "hint": "$\\frac{a_0}{2} = \\int_0^1 x^2 \\, dx$",
+          "why": "$\\frac{1}{3} = 0.33$. Because $f$ is even, half of the way is enough."
+        },
+        {
+          "ask": "$f(x) = |x|$ between $-\\pi$ and $\\pi$. Given $\\int_0^{\\pi} x \\cos x \\, dx = -2$, what is $a_1$? Round to two decimals.",
+          "number": -1.27,
+          "within": 0.005,
+          "hint": "For an even function $a_1 = \\frac{2}{L} \\int_0^L f(x) \\cos x \\, dx$, here with $L = \\pi$.",
+          "why": "$\\frac{2}{\\pi} \\cdot (-2) = -\\frac{4}{\\pi} = -1.27$."
+        },
+        {
+          "ask": "$f$ is odd, with L = 2, and $\\int_0^2 f(x) \\sin\\frac{\\pi x}{2} \\, dx = 3$. What is $b_1$?",
+          "number": 3,
+          "hint": "$b_1 = \\frac{2}{L} \\cdot$ (the integral from 0 to $L$)",
+          "why": "$\\frac{2}{2} \\cdot 3 = 3$."
+        },
+        {
+          "ask": "The current of a lamp driver isn't a sine, but its two half swings are alike except for the sign. Which harmonics of 50 Hz does it put into the mains?",
+          "options": [
+            "150 Hz, 250 Hz, 350 Hz and so on",
+            "100 Hz, 200 Hz, 300 Hz and so on",
+            "All multiples of 50 Hz"
+          ],
+          "right": 0,
+          "why": [
+            "Half-wave symmetry leaves only the odd ones. That is why the even harmonics in the mains are usually small.",
+            "The even ones cancel when the second half is the first with a minus.",
+            "For all of them the two half swings would have to differ."
+          ]
+        },
+        {
+          "ask": "$f$ is even and $g$ is odd. What is $\\int_{-L}^{L} f(x) \\, g(x) \\, dx$?",
+          "options": [
+            "0",
+            "$2 \\int_0^L f(x) \\, g(x) \\, dx$",
+            "That depends on $f$ and $g$"
+          ],
+          "right": 0,
+          "why": [
+            "The product is odd. What it has on the right, it has on the left with a minus.",
+            "That holds for an even product, such as even times even.",
+            "The symmetry alone decides it, whatever the two look like."
+          ]
+        }
+      ],
+      "keep": "Even functions need only cosines, odd ones only sines. Look for a symmetry before you integrate.",
+      "sources": [
+        "Erwin Kreyszig, Advanced Engineering Mathematics, chapter on Fourier analysis, on even and odd functions and half-range expansions",
+        "Mary L. Boas, Mathematical Methods in the Physical Sciences, chapter on Fourier series and transforms, on even and odd functions"
+      ]
+    },
+    {
+      "id": "fourier-to-spectrum",
+      "title": "From series to spectrum",
+      "about": "Pull pulses apart and see their lines move together",
+      "minutes": 7,
+      "guess": {
+        "ask": "A pulse every 2 ms has a line every 500 Hz in its series. What if it comes only every 8 ms?",
+        "options": [
+          "The lines lie closer together",
+          "The lines move farther apart",
+          "The lines stay, but get fewer"
+        ],
+        "right": 0,
+        "then": "The lines are one over the period apart: now 125 Hz."
+      },
+      "move": {
+        "visual": "engineering-math-fourier-lines",
+        "say": "Pull the [e:next pulse] farther away. Below are the [a:lines] of its series. The [b:filter] lets only the lines on its left side through. They make the wave above.",
+        "tasks": [
+          {
+            "check": "far",
+            "ask": "Pull the [e:next pulse] to 8 ms or more.",
+            "done": "Lines close together, under the same dashed curve. It belongs to the single pulse."
+          },
+          {
+            "check": "round",
+            "ask": "Pull the [b:filter] down to about 1000 Hz.",
+            "done": "Soft hills. Steep edges need the high frequencies."
+          },
+          {
+            "check": "mean",
+            "ask": "Pull the [b:filter] all the way down.",
+            "done": "Only the line at 0 is left: the average."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "With $e^{i\\theta} = \\cos\\theta + i \\sin\\theta$, a cosine and a sine fit into one number $c_n = \\frac{1}{2}(a_n - i \\, b_n)$. Its frequency is $\\frac{n}{T}$, where $T = 2L$ is the period in time.",
+          "When the period grows, the lines move together. In the limit, for one pulse alone, they become a smooth curve. It is the **Fourier transform** $\\hat{u}(f)$, the **spectrum** of the pulse. The lines of the series are its values at $\\frac{n}{T}$, divided by $T$."
+        ],
+        "formula": [
+          "\\hat{u}(f) = \\int_{-\\infty}^{\\infty} u(t) \\, e^{-i 2\\pi f t} \\, dt",
+          "u(t) = \\int_{-\\infty}^{\\infty} \\hat{u}(f) \\, e^{i 2\\pi f t} \\, df",
+          "c_n = \\frac{1}{T} \\, \\hat{u}\\left( \\frac{n}{T} \\right)"
+        ],
+        "terms": [
+          [
+            "Low-pass filter",
+            "Lets low frequencies through and holds back high ones"
+          ]
+        ],
+        "more": [
+          "The pulse is 1 ms long, and its spectrum is 0 at 1000 Hz, 2000 Hz and so on. The drawing shows $T \\cdot c_n$, and leaves out the same lines at negative frequencies. Its filter cuts off sharply. A real one does so little by little. Some books put the $2\\pi$ elsewhere."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Pulses repeat every 5 ms. How far apart are the lines of their spectrum?",
+          "number": 200,
+          "unit": "Hz",
+          "hint": "$\\frac{1}{T}$, with $T$ in seconds.",
+          "why": "$\\frac{1}{0.005 \\text{ s}} = 200$ Hz."
+        },
+        {
+          "ask": "A pulse is made half as long. What becomes of its spectrum?",
+          "options": [
+            "It gets twice as wide",
+            "It gets half as wide",
+            "It stays as wide, but gets lower"
+          ],
+          "right": 0,
+          "why": [
+            "Its first zero lies at one over the length. Short pulses need high frequencies.",
+            "It is the other way around: short in time is wide in frequency.",
+            "It gets lower, since the area of the pulse is smaller. But its width changes too."
+          ]
+        },
+        {
+          "ask": "A square wave of 100 Hz, with two equal halves, goes through a filter that passes everything up to 400 Hz. How many sines come out?",
+          "number": 2,
+          "hint": "Such a square wave has only the odd multiples of 100 Hz.",
+          "why": "100 Hz and 300 Hz. 500 Hz and all above is held back."
+        },
+        {
+          "ask": "One single clap, which never repeats, is taken apart into frequencies. What does its spectrum look like?",
+          "options": [
+            "A smooth curve over all frequencies",
+            "Lines at the multiples of one frequency",
+            "One single line"
+          ],
+          "right": 0,
+          "why": [
+            "Without a period there is no step from line to line.",
+            "Lines belong to something that repeats.",
+            "One line is a sine wave that goes on forever."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A pulse is 2 ms long. At which frequency does its spectrum have its first zero?",
+          "number": 500,
+          "unit": "Hz",
+          "hint": "At one over the length of the pulse.",
+          "why": "$\\frac{1}{0.002 \\text{ s}} = 500$ Hz. A wave of 500 Hz fits into the pulse once, and its average there is 0."
+        },
+        {
+          "ask": "Pulses of 12 V are 1 ms long and come every 4 ms. What is the constant part of their series?",
+          "number": 3,
+          "unit": "V",
+          "hint": "It is the average.",
+          "why": "For a quarter of the time 12 V: 3 V. Dimmers and motor controllers work in this way."
+        },
+        {
+          "ask": "The spectrum of a hum has lines at 50 Hz, 100 Hz, 150 Hz and so on. What is its period in milliseconds?",
+          "number": 20,
+          "unit": "ms",
+          "hint": "The lines are one over the period apart.",
+          "why": "$\\frac{1}{50 \\text{ Hz}} = 0.020$ s = 20 ms."
+        },
+        {
+          "ask": "A square wave between 1 V and −1 V repeats 1000 times a second. A filter passes everything up to 1500 Hz. How high is the wave behind it? Round to two decimals.",
+          "number": 1.27,
+          "within": 0.005,
+          "unit": "V",
+          "hint": "Only the fundamental comes through. Its height is $\\frac{4}{\\pi}$.",
+          "why": "The next sine would be at 3000 Hz. What is left is one sine of 1.27 V."
+        },
+        {
+          "ask": "A single pulse is 3 V high and 2 ms long. What is its spectrum at the frequency 0, $\\hat{u}(0)$, in V · ms?",
+          "number": 6,
+          "unit": "V · ms",
+          "hint": "At $f = 0$ the factor $e^{-i 2\\pi f t}$ is 1.",
+          "why": "What is left is the integral of the pulse, its area: 3 V · 2 ms = 6 V · ms."
+        },
+        {
+          "ask": "A cable holds back high frequencies. What does it do to short pulses that are sent through it?",
+          "options": [
+            "It rounds them and makes them wider",
+            "It makes them shorter and steeper",
+            "It changes how often they come"
+          ],
+          "right": 0,
+          "why": [
+            "The steep edges are made of high frequencies. Without them the pulses run into each other, which limits how many can be sent in a second.",
+            "For steeper edges it would have to add high frequencies.",
+            "The fundamental stays where it is, and with it the period."
+          ]
+        }
+      ],
+      "keep": "What repeats has a spectrum of lines, one over the period apart. What happens once has a smooth one.",
+      "sources": [
+        "Erwin Kreyszig, Advanced Engineering Mathematics, chapter on Fourier analysis, on the Fourier integral and the Fourier transform",
+        "Alan V. Oppenheim, Alan S. Willsky, Signals and Systems, chapters on the Fourier series and the continuous-time Fourier transform"
+      ]
+    }
+  ]
+}
