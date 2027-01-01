@@ -238,7 +238,7 @@ function tex(source, block = false) {
 /** Words with **strong** parts, $formulas$, `code` and [a:colored] parts, as nodes. */
 function rich(text) {
   // A number stays on one line with its unit.
-  text = String(text).replace(/(\d) (?=(?:[kcdmµnMG]?(?:m|g|s|N|J|W|V|A|Ω|Hz|Pa|L|l|mol|K|Wh|eV)|°C|min|h|u)(?:[²³\/·]|\b))/g, '$1\u00a0');
+  text = String(text).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\d) (?=(?:[kcdmµnMG]?(?:m|g|s|N|J|W|V|A|Ω|Hz|Pa|L|l|mol|K|Wh|eV)|°C|min|h|u)(?:[²³\/·]|\b))/g, '$1\u00a0');
   const out = document.createDocumentFragment(), marks = /\$([^$]+)\$|\*\*([^*]+)\*\*|\[([a-f]):([^\]]+)\]|`([^`]+)`/g;
   let from = 0;
   for (const m of String(text).matchAll(marks)) {
