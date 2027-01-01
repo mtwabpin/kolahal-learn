@@ -1,18 +1,18 @@
-// learn.js: lessons in math, physics, chemistry, biology and programming, with drawings to move. No network, no permissions.
+// learn.js: lessons in math, physics, chemistry, biology, programming and engineering physics, with drawings to move. No network, no permissions.
 // @command
-// @desc Lessons in math, physics, chemistry, biology and programming for grades 6 to 12, each with a drawing to move and questions that come back
+// @desc Lessons in math, physics, chemistry, biology, programming and engineering physics, each with a drawing to move and questions that come back
 // @usage [<words to find>|review]
 // @title Learn
 // @icon school
 // @author Kolahal
-// @version 1.1
+// @version 1.2
 // @widget list 4x2
 // @page
 // @modules progress
 // @web lesson.html
 // @data subjects.json
 // @setup
-// @tags learn, school, math, physics, chemistry, biology, programming, science, lesson, course, study, students, kids
+// @tags learn, school, math, physics, chemistry, biology, programming, engineering, files, science, lesson, course, study, students, kids
 // @requires 1.28.0
 //
 // Usage:

@@ -81,7 +81,7 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
     made.push(path);
   };
   const key = TRY.find((k) => data[k]) ?? list.find((l) => !l.solid)?.key, first = key && { key, url: data[key].url, lesson: lessons(all).find((x) => x.key === key).lesson };
-  page('', { kind: 'home', title: pages.NAME, about: 'Short lessons with drawings that you move, in math, physics, chemistry, biology and programming. Free, without an account.', main: pages.home({ courses: all, pictures, first }) });
+  page('', { kind: 'home', title: pages.NAME, about: 'Short lessons with drawings that you move, in math, physics, chemistry, biology, programming and engineering physics. Free, without an account.', main: pages.home({ courses: all, pictures, first }) });
   for (const course of all) {
     page(`${course.id}/`, { kind: 'subject', title: course.title, about: `${course.about}. Lessons of a few minutes, each with a drawing to move.`, main: pages.subject({ course, pictures }) });
     for (const chapter of course.chapters) {

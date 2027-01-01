@@ -1,6 +1,6 @@
 # Learn
 
-Lessons in math, physics, chemistry, biology and programming, for grades 6 to 12. Each takes some minutes: a guess, a drawing you move
+Lessons in math, physics, chemistry, biology and programming for grades 6 to 12, and in engineering physics for the first year of a degree. Each takes some minutes: a guess, a drawing you move
 with a finger, what it is called, and a few questions. The questions come back in Review until you know them.
 
 - `gui learn` opens the subjects, `gui learn physics` one of them, `gui learn review` the questions for today.
