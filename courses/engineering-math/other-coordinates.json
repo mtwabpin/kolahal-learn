@@ -1,0 +1,880 @@
+{
+  "id": "other-coordinates",
+  "title": "Integrals in other coordinates",
+  "about": "Tiles, blocks, maps and rays, for areas and bodies that aren't square",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "coord-wider-tile",
+      "title": "A tile that gets wider outside",
+      "about": "Where the r in polar coordinates comes from",
+      "minutes": 4,
+      "plain": "Area element in polar coordinates",
+      "also": [
+        "r dr dtheta",
+        "r dr dphi",
+        "da in polar coordinates",
+        "polar double integral",
+        "why is there an extra r",
+        "area of a ring",
+        "polar grid"
+      ],
+      "needs": [
+        "curve-polar-distance",
+        "many-double-integral"
+      ],
+      "guess": {
+        "ask": "A round lawn has a radius of 10 m. What share of its grass grows more than 5 m from the middle?",
+        "options": [
+          "Half",
+          "Two thirds",
+          "Three quarters"
+        ],
+        "right": 2,
+        "then": "The inner disk has half the radius, and so a quarter of the area. The same step outward covers more ground far out."
+      },
+      "move": {
+        "visual": "engineering-math-coord-tile",
+        "say": "Pull the [b:tile] over the polar grid. It is always 0.5 m [a:deep], and it covers the angle that is set below. Its [c:width] is measured along its middle.",
+        "tasks": [
+          {
+            "check": "out",
+            "ask": "Leave the angle at 0.3 rad, and pull the tile out to $r = 3$ m.",
+            "done": "Three times as far out, the tile is three times as wide. Its area is three times that at 1 m: 0.45 m² and not 0.15 m²."
+          },
+          {
+            "check": "narrow",
+            "ask": "Leave it at 3 m. Change its angle until it has the area 0.15 m².",
+            "done": "A third of the angle at three times the distance: the same width as at 1 m with 0.3 rad."
+          },
+          {
+            "check": "square",
+            "ask": "Make a tile that is as wide as it is deep: 0.5 m.",
+            "done": "The width is $r \\, d\\phi$. So a larger distance needs a smaller angle."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "In polar coordinates a small patch goes from $r$ to $r + dr$ and from $\\phi$ to $\\phi + d\\phi$. Its [a:depth] is a length, $dr$. But $d\\phi$ is an angle. The [c:width] is the arc that belongs to it: $r \\, d\\phi$, with the angle in radians.",
+          "So the [b:area] of a tile is not $dr \\, d\\phi$. The $r$ says that the same angle covers more ground farther out.",
+          "With it, rings add up to the right disk. All tiles of one ring together are $2 \\pi r$ long and $dr$ deep."
+        ],
+        "formula": [
+          "\\b{dA} = \\a{dr} \\cdot \\c{r \\, d\\phi}",
+          "\\int_0^{2\\pi} \\int_0^R r \\, dr \\, d\\phi = \\pi R^2"
+        ],
+        "more": [
+          "In the drawing $r$ is the distance of the middle of the tile. With that, depth times width is its exact area, even for a large tile. Measured at the inner edge it would be a little too small, and the difference goes to 0 for tiny tiles.",
+          "Some books write $\\theta$ for this angle."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A tile of a polar grid is 0.5 m deep and covers an angle of 0.2 rad. Its middle is 4 m from the center. What is its area in m²?",
+          "number": 0.4,
+          "unit": "m²",
+          "hint": "Depth times $r \\, d\\phi$.",
+          "why": "0.5 · 4 · 0.2 = 0.4 m²."
+        },
+        {
+          "ask": "$r$ is measured in meters, $\\phi$ in radians. What is the unit of $dr \\, d\\phi$, without an $r$?",
+          "options": [
+            "m",
+            "m²",
+            "m³"
+          ],
+          "right": 0,
+          "why": [
+            "A radian is a length divided by a length, so it has no unit. The missing meter comes with the $r$.",
+            "That is the unit of $r \\, dr \\, d\\phi$.",
+            "Only one length is in it."
+          ]
+        },
+        {
+          "ask": "Somebody forgets the $r$ and integrates $dr \\, d\\phi$ over a disk with radius 3. What comes out? Round to two decimals.",
+          "number": 18.85,
+          "within": 0.011,
+          "hint": "$\\int_0^{2\\pi} \\int_0^3 dr \\, d\\phi$.",
+          "why": "$2\\pi \\cdot 3 = 18.85$. The real area is $\\pi \\cdot 9 = 28.27$."
+        },
+        {
+          "ask": "What is the integral of $r$ over the area of a disk with radius 3? Round to two decimals.",
+          "number": 56.55,
+          "within": 0.011,
+          "hint": "There is one $r$ from the function and one from the patch.",
+          "why": "$\\int_0^{2\\pi} \\int_0^3 r \\cdot r \\, dr \\, d\\phi$ $= 2\\pi \\cdot 9 = 56.55$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A quarter of a ring lies between the radii 1 m and 3 m. What is its area in m²? Round to two decimals.",
+          "number": 6.28,
+          "within": 0.011,
+          "unit": "m²",
+          "hint": "The angle goes from 0 to $\\frac{\\pi}{2}$.",
+          "why": "$\\frac{\\pi}{2} \\int_1^3 r \\, dr$ $= \\frac{\\pi}{2} \\cdot 4 = 6.28$ m²."
+        },
+        {
+          "ask": "A round plate with radius 1 m is thicker outside: each square meter at the distance $r$ has a mass of $2r$ kg. What is the mass of the plate in kg? Round to two decimals.",
+          "number": 4.19,
+          "within": 0.011,
+          "unit": "kg",
+          "hint": "Multiply $2r$ by the area $r \\, dr \\, d\\phi$ of a tile, and add up.",
+          "why": "$2\\pi \\int_0^1 2r \\cdot r \\, dr$ $= \\frac{4\\pi}{3} = 4.19$ kg."
+        },
+        {
+          "ask": "How far are the points of a disk with radius 3 m from its middle, on average, in m?",
+          "number": 2,
+          "unit": "m",
+          "hint": "The integral of $r$ over the disk, divided by the area of the disk.",
+          "why": "$2\\pi \\int_0^3 r^2 \\, dr = 18\\pi$, divided by the area $9\\pi$, is 2 m. More points lie far out than near the middle."
+        },
+        {
+          "ask": "The arm of a sprinkler turns evenly. Along the arm, every meter gives the same amount of water. Where does the ground get the least water for each square meter?",
+          "options": [
+            "Near the middle",
+            "At the outer end",
+            "The same everywhere"
+          ],
+          "right": 1,
+          "why": [
+            "There the water of one meter of the arm falls on a small ring.",
+            "The ring for one meter of the arm has the largest area there, so the same water is spread thinnest.",
+            "It would be so if each ring had the same area, but rings grow with $r$."
+          ]
+        },
+        {
+          "ask": "A polar tile is made half as deep, and its angle is halved as well. The distance of its middle stays. What happens to its area?",
+          "options": [
+            "It is halved",
+            "It is a quarter",
+            "It is an eighth"
+          ],
+          "right": 1,
+          "why": [
+            "Only one of the two changes would do that.",
+            "Half the depth times half the width.",
+            "That would need a third length that is halved too."
+          ]
+        },
+        {
+          "ask": "Two tiles of a polar grid are equally deep and cover the same angle. The middle of one is 1 m from the center, and its area is 0.2 m². The middle of the other is 2.5 m from the center. What is its area in m²?",
+          "number": 0.5,
+          "unit": "m²",
+          "hint": "Only the width changes, and it grows with $r$.",
+          "why": "2.5 times as wide and as deep as before: 0.2 · 2.5 = 0.5 m²."
+        }
+      ],
+      "keep": "The same angle covers more ground farther out. So in polar coordinates a small area is r dr dφ.",
+      "sources": [
+        "OpenStax, Calculus Volume 3, section 5.3: Double Integrals in Polar Coordinates",
+        "Paul's Online Notes, Calculus III: Double Integrals in Polar Coordinates"
+      ]
+    },
+    {
+      "id": "coord-ball-cylinder",
+      "title": "Balls and cylinders",
+      "about": "A small block, and its three edges",
+      "minutes": 5,
+      "plain": "Spherical and cylindrical coordinates",
+      "also": [
+        "volume element",
+        "r squared sin theta",
+        "triple integral",
+        "dv in spherical coordinates",
+        "volume of a sphere",
+        "polar angle",
+        "azimuth",
+        "3d polar coordinates"
+      ],
+      "needs": [
+        "coord-wider-tile"
+      ],
+      "guess": {
+        "ask": "On a globe, lines are drawn every 10°, from pole to pole and around. How wide, from west to east, is a field at 60° north, next to one at the equator?",
+        "options": [
+          "As wide",
+          "About half as wide",
+          "About a third narrower"
+        ],
+        "right": 1,
+        "then": "The circle at 60° north is half as long as the equator, as $\\cos 60° = 0.5$. It has the same 36 fields."
+      },
+      "move": {
+        "visual": "engineering-math-coord-block",
+        "say": "Pull the [b:block] through the ball. It is 0.4 m [a:deep], and it covers 0.4 rad [d:from top to bottom] and 0.4 rad [c:around the axis]. $\\theta$ is the angle from the top.",
+        "tasks": [
+          {
+            "check": "out",
+            "ask": "Stay at $\\theta = 90°$, the equator, and pull the block out to $r = 2$ m.",
+            "done": "Two of its edges have doubled and the third hasn't. So the volume is 4 times that at 1 m."
+          },
+          {
+            "check": "pole",
+            "ask": "Stay at 2 m, and move the block toward a pole until it has half the volume: $\\theta = 30°$ or 150°.",
+            "done": "It is as tall as before. But its circle around the axis is half as long, as $\\sin \\theta = 0.5$."
+          },
+          {
+            "check": "tube",
+            "ask": "Take the cylinder. Move the block to $r = 2$ m, and 1.5 m or more up or down.",
+            "done": "Here only one edge grows with $r$. Up and down, nothing changes."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "In a **ball**, a place is given by its distance $r$ from the middle, the angle $\\theta$ from the axis and the angle $\\phi$ around it. Both angles become lengths: [d:down], the arc has the radius $r$. [c:Around the axis], the circle has only the radius $r \\sin \\theta$, and at the poles it shrinks to a point.",
+          "In a **cylinder**, $r$ is the distance from the axis, and $z$ is a length already. So only the [c:edge around the axis] needs a factor.",
+          "Take the coordinates in which the edge of the body is simple: a ball is $r$ from 0 to $R$, with no roots."
+        ],
+        "formula": [
+          "\\text{ball:} \\; dV = \\a{dr} \\cdot \\d{r \\, d\\theta} \\cdot \\c{r \\sin \\theta \\, d\\phi}",
+          "\\text{cylinder:} \\; dV = \\a{dr} \\cdot \\d{dz} \\cdot \\c{r \\, d\\phi}"
+        ],
+        "terms": [
+          [
+            "Polar angle",
+            "$\\theta$, from the axis: 0 at the top, $\\pi$ at the bottom"
+          ],
+          [
+            "Azimuth",
+            "$\\phi$, around the axis: from 0 to $2\\pi$"
+          ]
+        ],
+        "more": [
+          "The names of the angles are those of the standard ISO 80000-2, as in most physics. Many books on calculus swap them: there $\\phi$ is the angle from the axis, and the factor is $\\rho^2 \\sin \\phi$. Look at the first drawing in a book before you use its formulas.",
+          "The block is large, so that it can be seen. Its volume from the three edges is rounded; for this block it is off by less than 8%, and the smaller the block, the smaller the error."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A small block in a ball lies at $r = 3$ m and $\\theta = 30°$. $dr$ is 0.1 m, $d\\theta$ and $d\\phi$ are 0.1 rad each. About how large is its volume, in liters?",
+          "number": 4.5,
+          "unit": "L",
+          "hint": "$r^2 \\sin \\theta \\, dr \\, d\\theta \\, d\\phi$ in m³, and 1 m³ is 1000 liters.",
+          "why": "$3^2 \\cdot 0.5 \\cdot 0.001 = 0.0045$ m³, and that is 4.5 liters."
+        },
+        {
+          "ask": "For the whole ball, $\\theta$ goes from 0 to $\\pi$. What is $\\int_0^{\\pi} \\sin \\theta \\, d\\theta$?",
+          "number": 2,
+          "hint": "The antiderivative is $-\\cos \\theta$.",
+          "why": "$-\\cos \\pi + \\cos 0 = 1 + 1 = 2$. With $2\\pi$ from $\\phi$ and $\\frac{R^3}{3}$ from $r$ it gives $\\frac{4}{3} \\pi R^3$."
+        },
+        {
+          "ask": "Which integral gives the volume of a cylinder with radius $R$ and the height $h$?",
+          "options": [
+            "$\\int_0^h \\int_0^{2\\pi} \\int_0^R r \\, dr \\, d\\phi \\, dz$",
+            "$\\int_0^h \\int_0^{2\\pi} \\int_0^R dr \\, d\\phi \\, dz$",
+            "$\\int_0^h \\int_0^{2\\pi} \\int_0^R r^2 \\, dr \\, d\\phi \\, dz$"
+          ],
+          "right": 0,
+          "why": [
+            "It gives $\\frac{R^2}{2} \\cdot 2\\pi \\cdot h = \\pi R^2 h$.",
+            "Without the $r$ it is $2 \\pi R h$: an area, no volume.",
+            "It gives $\\frac{2}{3} \\pi R^3 h$, and that has the wrong unit."
+          ]
+        },
+        {
+          "ask": "In a ball with radius 1, the density at each place is as large as the distance $r$ from the middle. What is the mass? Round to two decimals.",
+          "number": 3.14,
+          "within": 0.006,
+          "hint": "Both angles together give $4\\pi$.",
+          "why": "The angles give $4\\pi$, and $\\int_0^1 r \\cdot r^2 \\, dr = \\frac{1}{4}$. So it is $\\pi$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A hollow ball lies between the radii 1 and 2. What is the volume of its wall? Round to one decimal.",
+          "number": 29.3,
+          "within": 0.051,
+          "hint": "$4\\pi \\int_1^2 r^2 \\, dr$.",
+          "why": "$4\\pi \\int_1^2 r^2 \\, dr = 4\\pi \\cdot \\frac{7}{3} = 29.3$."
+        },
+        {
+          "ask": "Water turns in a bucket with radius 1. Its surface is $z = r^2$ above the lowest point. What is the volume between the plane $z = 0$ and this surface? Round to two decimals.",
+          "number": 1.57,
+          "within": 0.006,
+          "hint": "In a cylinder, each ring has the area $2\\pi r \\, dr$ and the height $r^2$.",
+          "why": "$2\\pi \\int_0^1 r^2 \\cdot r \\, dr = \\frac{2\\pi}{4} = 1.57$."
+        },
+        {
+          "ask": "What percentage of a ball lies within 60° of the upper half of its axis, seen from its middle?",
+          "number": 25,
+          "unit": "%",
+          "hint": "Compare $\\int \\sin \\theta \\, d\\theta$ up to 60° with the 2 for the whole ball.",
+          "why": "$\\int_0^{60°} \\sin \\theta \\, d\\theta$ $= 1 - 0.5 = 0.5$, out of 2 for the whole ball."
+        },
+        {
+          "ask": "$\\theta$ is the angle from the upper end of the axis. What are its ends for the upper half of a ball?",
+          "options": [
+            "0 to $\\frac{\\pi}{2}$",
+            "0 to $\\pi$",
+            "$-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$"
+          ],
+          "right": 0,
+          "why": [
+            "From the top to the equator.",
+            "That is the whole ball.",
+            "An angle from the axis is never below 0. The other side is reached with $\\phi$."
+          ]
+        },
+        {
+          "ask": "In a book, $\\theta$ goes around the axis and $\\phi$ is measured from the axis. What is the volume of a small block there?",
+          "options": [
+            "$\\rho^2 \\sin \\phi \\, d\\rho \\, d\\phi \\, d\\theta$",
+            "$\\rho^2 \\sin \\theta \\, d\\rho \\, d\\phi \\, d\\theta$",
+            "$\\rho^2 \\, d\\rho \\, d\\phi \\, d\\theta$"
+          ],
+          "right": 0,
+          "why": [
+            "The sine belongs to the angle from the axis, whatever it is called.",
+            "That is right where $\\theta$ is the angle from the axis.",
+            "Without a sine, a block at the pole would be as wide as one at the equator."
+          ]
+        },
+        {
+          "ask": "You integrate the heat in the wall of a long round pipe. Which coordinates fit best?",
+          "options": [
+            "Those of a cylinder",
+            "Those of a ball",
+            "$x$, $y$ and $z$"
+          ],
+          "right": 0,
+          "why": [
+            "Both faces of the wall are $r$ = constant, and its ends $z$ = constant.",
+            "There the straight wall would be a curve with a sine in it.",
+            "It works, but the round faces bring roots into the ends."
+          ]
+        }
+      ],
+      "keep": "An angle becomes a length only with its radius: r for the arc from pole to pole, r sin θ for the circle around the axis.",
+      "sources": [
+        "OpenStax, Calculus Volume 3, section 5.5: Triple Integrals in Cylindrical and Spherical Coordinates",
+        "OpenStax, Calculus Volume 3, section 2.7: Cylindrical and Spherical Coordinates",
+        "ISO 80000-2:2019, Quantities and units, Part 2: Mathematics, item 2-17.3"
+      ]
+    },
+    {
+      "id": "coord-stretch-factor",
+      "title": "The factor that stretches",
+      "about": "How a map of the plane changes areas",
+      "minutes": 5,
+      "plain": "Jacobian determinant",
+      "also": [
+        "jacobian",
+        "change of variables",
+        "substitution in double integrals",
+        "functional determinant",
+        "dx dy to du dv",
+        "area scale factor",
+        "transformation of coordinates",
+        "orientation"
+      ],
+      "needs": [
+        "matrix-determinant-area",
+        "many-tangent-plane"
+      ],
+      "guess": {
+        "ask": "A picture on a sheet of rubber is pulled to twice its width and three times its height. By what factor does the area of a small spot in it grow?",
+        "options": [
+          "5",
+          "6",
+          "It depends on the shape of the spot"
+        ],
+        "right": 1,
+        "then": "Each tiny square of the spot becomes 2 wide and 3 tall, so each grows by 6, and the whole spot too."
+      },
+      "move": {
+        "visual": "engineering-math-coord-map",
+        "say": "Move the [e:square] on the left. On the right is its image under the map $x = u$, $y = v \\, (1 + u)$. The [a:blue] and the [b:yellow] edge are the same two edges in both.",
+        "tasks": [
+          {
+            "check": "double",
+            "ask": "Find a place where the image has twice the area of the square.",
+            "done": "At $u = 1$ the factor is 2. Up or down, the image only leans: that doesn't change its area."
+          },
+          {
+            "check": "none",
+            "ask": "Find a place where the two halves of the image cancel: the factor is 0.",
+            "done": "Two triangles of equal area: one half keeps its side up and the other is turned over. The line $u = -1$ itself is squeezed into one point."
+          },
+          {
+            "check": "turned",
+            "ask": "Find a place where the factor is −1.",
+            "done": "As large as the square, but turned over: the yellow edge points down now. An area takes the factor without its sign."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "New coordinates are a map from a plane $(u, v)$ to the plane $(x, y)$. It can stretch, lean and turn over, at each place differently. But a tiny square always becomes nearly a parallelogram.",
+          "Its two edges are the derivatives: the [a:blue] one says where a step in $u$ leads, the [b:yellow] one where a step in $v$ leads. The area between them is the [[matrix-determinant-area|determinant]], called the **Jacobian** here.",
+          "So in an integral, $dx \\, dy$ becomes the size of $J$ times $du \\, dv$. For polar coordinates it gives $r$, the factor of [[coord-wider-tile|the polar tile]]."
+        ],
+        "formula": [
+          "J = \\grid{\\a{\\frac{\\partial x}{\\partial u}} & \\b{\\frac{\\partial x}{\\partial v}} \\\\ \\a{\\frac{\\partial y}{\\partial u}} & \\b{\\frac{\\partial y}{\\partial v}}} = \\grid{\\a{1} & \\b{0} \\\\ \\a{v} & \\b{1 + u}} = 1 + u",
+          "dx \\, dy = |J| \\, du \\, dv"
+        ],
+        "more": [
+          "The square is large, so that it can be seen. In this map the factor grows evenly with $u$, so the value in the middle of the square fits all of it. In others it is only nearly right, and better the smaller the square.",
+          "Where the square lies over $u = -1$, its image is two triangles, one of them turned over. There the drawing shows both areas, and the image counts as the larger less the smaller one. For an integral, the map must not cover a place twice, so you would take one side of $u = -1$ alone."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A map is $x = 3u + v$ and $y = u + 2v$. By what factor does it change areas?",
+          "number": 5,
+          "hint": "The determinant of the numbers 3, 1, 1, 2.",
+          "why": "$3 \\cdot 2 - 1 \\cdot 1 = 5$, the same everywhere."
+        },
+        {
+          "ask": "For polar coordinates, $x = r \\cos \\phi$ and $y = r \\sin \\phi$. What is the determinant of the four derivatives?",
+          "options": [
+            "$r$",
+            "1",
+            "$r^2$"
+          ],
+          "right": 0,
+          "why": [
+            "$\\cos \\phi \\cdot r \\cos \\phi + \\sin \\phi \\cdot r \\sin \\phi = r$, as the squares add up to 1.",
+            "Without the $r$, the columns would be those of a turn, which keeps areas.",
+            "Only one of the two columns has an $r$."
+          ]
+        },
+        {
+          "ask": "The map $x = 5u$, $y = 2v$ takes the disk with radius 1 to an ellipse. What is the area of the ellipse? Round to one decimal.",
+          "number": 31.4,
+          "within": 0.051,
+          "hint": "The factor is the same everywhere, and the disk has the area $\\pi$.",
+          "why": "$5 \\cdot 2 \\cdot \\pi = 31.4$."
+        },
+        {
+          "ask": "At one place the determinant of a map is −4. What becomes of a tiny triangle there?",
+          "options": [
+            "4 times the area, turned over as in a mirror",
+            "4 times the area, moved to the left",
+            "A quarter of the area, turned over as in a mirror"
+          ],
+          "right": 0,
+          "why": [
+            "The size of the number is the factor for the area, and the minus says that left and right are swapped.",
+            "The sign says nothing about where the image lies.",
+            "That would be −0.25."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A map is $x = u^2$, $y = v$. What is its factor for areas at $u = 3$?",
+          "number": 6,
+          "hint": "The derivatives are $2u$ and 1, and the other two are 0.",
+          "why": "$\\frac{\\partial x}{\\partial u} = 2u = 6$, and $\\frac{\\partial y}{\\partial v} = 1$."
+        },
+        {
+          "ask": "A map is $x = u^2$, $y = v^2$. What is its factor for areas at $u = 1$, $v = 2$?",
+          "number": 8,
+          "hint": "$2u$ times $2v$.",
+          "why": "$2u \\cdot 2v = 2 \\cdot 4 = 8$."
+        },
+        {
+          "ask": "A map from $(u, v)$ to $(x, y)$ has the factor 5 everywhere. What is the factor of the way back?",
+          "number": 0.2,
+          "hint": "There and back together change nothing.",
+          "why": "What was made 5 times as large has to become a fifth again."
+        },
+        {
+          "ask": "The map $x = u + 3v$, $y = v$ makes a leaning parallelogram out of a square. What is its area?",
+          "options": [
+            "The same as that of the square",
+            "3 times that of the square",
+            "$\\sqrt{10}$ times that of the square"
+          ],
+          "right": 0,
+          "why": [
+            "The determinant is $1 \\cdot 1 - 3 \\cdot 0 = 1$. Base and height stay.",
+            "The 3 says how far it leans.",
+            "That is how much longer the leaning edge is, not the area."
+          ]
+        },
+        {
+          "ask": "A map has the factor 3 everywhere. A function has the value 4 on all of the image of a square with sides of 2. What is its integral over the image?",
+          "number": 48,
+          "hint": "First the area of the image.",
+          "why": "The image has the area $3 \\cdot 4 = 12$, and $4 \\cdot 12 = 48$."
+        },
+        {
+          "ask": "Why does the rule use tiny squares and not the whole area at once?",
+          "options": [
+            "The factor can differ from place to place",
+            "A large square can't be mapped",
+            "Small numbers are more exact"
+          ],
+          "right": 0,
+          "why": [
+            "In one tiny square it hardly changes. So each gets its own factor, and the integral adds them up.",
+            "It can, but its image is often bent, and one factor doesn't fit all of it.",
+            "Small squares are not about rounding, but about a factor that changes."
+          ]
+        }
+      ],
+      "keep": "Each change of coordinates stretches areas by its own factor at each place: the size of the Jacobian determinant.",
+      "sources": [
+        "OpenStax, Calculus Volume 3, section 5.7: Change of Variables in Multiple Integrals",
+        "Paul's Online Notes, Calculus III: Change of Variables"
+      ]
+    },
+    {
+      "id": "coord-ray-ends",
+      "title": "Where a ray goes in and out",
+      "about": "Find the ends of an integral by sweeping",
+      "minutes": 5,
+      "plain": "Limits of polar integrals",
+      "also": [
+        "bounds of integration",
+        "limits of integration",
+        "order of integration in polar coordinates",
+        "polar region",
+        "circular segment area",
+        "r inner or theta inner",
+        "region between curves"
+      ],
+      "needs": [
+        "coord-wider-tile"
+      ],
+      "guess": {
+        "ask": "You stand in the middle of a round lawn with a radius of 2 m. A straight path, 1 m from you at its nearest point, crosses the lawn. Where is the path farthest from you while still on the lawn?",
+        "options": [
+          "At the edge of the lawn",
+          "Straight ahead of you",
+          "It is 1 m away everywhere"
+        ],
+        "right": 0,
+        "then": "Straight ahead it is 1 m away. In any other direction it is farther, and it leaves the lawn 2 m from you."
+      },
+      "move": {
+        "visual": "engineering-math-coord-sweep",
+        "say": "The [b:yellow piece] lies in the circle and to the right of the line $x = 1$. Turn the [e:ray] over it. The [c:red part] is what lies inside.",
+        "tasks": [
+          {
+            "check": "first",
+            "ask": "Turn the ray up from below until it reaches the piece, at its lower corner.",
+            "done": "−60°: here the line $x = 1$ meets the circle, as $2 \\cos 60° = 1$. Below that, no ray meets the piece."
+          },
+          {
+            "check": "all",
+            "ask": "Turn it on until it has swept all of the piece.",
+            "done": "The angles go from −60° to 60°. On each ray, $r$ goes from the line to the circle."
+          },
+          {
+            "check": "quarter",
+            "ask": "Choose the arc. Pull it out until a quarter turn of it lies inside: from −45° to 45°.",
+            "done": "At $r = \\sqrt{2}$. The ends are angles now, and they depend on $r$."
+          },
+          {
+            "check": "grown",
+            "ask": "Pull the arc on until it has swept all of the piece.",
+            "done": "The same area of about 2.46. But the ends on the arcs are harder to write down."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "To find the ends of an integral, also called its **limits**, let a [e:ray] turn over the area. Where it **goes in** and where it **comes out** are the ends of the inner integral. They may depend on the angle. The first and the last ray are the ends of the outer one, and these are numbers.",
+          "The line $x = 1$ is $r \\cos \\phi = 1$ in polar coordinates, so the ray goes in at $r = \\frac{1}{\\cos \\phi}$.",
+          "Or let an [e:arc] grow. Then the ends of the inner integral are two angles that depend on $r$. Both ways give the same area: take the one whose ends you can write down."
+        ],
+        "formula": [
+          "\\b{A} = \\int_{-\\pi/3}^{\\pi/3} \\c{\\int_{1/\\cos \\phi}^{2} r \\, dr} \\, d\\phi",
+          "= \\frac{4\\pi}{3} - \\sqrt{3} \\approx 2.46"
+        ],
+        "more": [
+          "With arcs it is $\\int_1^2 2 r \\arccos \\frac{1}{r} \\, dr$, with the same value.",
+          "If a ray goes in and out more than once, the area has to be cut into pieces first."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What is the line $x = 3$ in polar coordinates?",
+          "options": [
+            "$r = \\frac{3}{\\cos \\phi}$",
+            "$r = 3 \\cos \\phi$",
+            "$r = 3$"
+          ],
+          "right": 0,
+          "why": [
+            "From $x = r \\cos \\phi = 3$.",
+            "That is a circle through the center, with the diameter 3.",
+            "That is a circle around the center."
+          ]
+        },
+        {
+          "ask": "A ray from the origin at 60° meets the line $x = 1$. How far from the origin?",
+          "number": 2,
+          "hint": "$r \\cos \\phi = 1$.",
+          "why": "$r = \\frac{1}{\\cos 60°} = \\frac{1}{0.5} = 2$."
+        },
+        {
+          "ask": "A region is given in polar coordinates, and the inner integral goes over $r$. What may its ends depend on?",
+          "options": [
+            "On $\\phi$",
+            "On $r$",
+            "On nothing: they have to be numbers"
+          ],
+          "right": 0,
+          "why": [
+            "Each ray goes in and comes out at its own distances.",
+            "$r$ is what runs there, so it can't be in its own ends.",
+            "That holds for the outer integral."
+          ]
+        },
+        {
+          "ask": "In the first quadrant, a region lies between the circles $r = 1$ and $r = 3$. What is the integral of $\\frac{1}{r}$ over it? Round to two decimals.",
+          "number": 3.14,
+          "within": 0.006,
+          "hint": "The $r$ of the patch cancels $\\frac{1}{r}$.",
+          "why": "$\\int_0^{\\pi/2} \\int_1^3 \\frac{1}{r} \\cdot r \\, dr \\, d\\phi$ $= \\frac{\\pi}{2} \\cdot 2 = 3.14$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A region is the triangle between $y = 0$, $x = 1$ and $y = x$. How long is the ray at 45° in it? Round to two decimals.",
+          "number": 1.41,
+          "within": 0.006,
+          "hint": "The ray begins in the corner $(0, 0)$ and ends on $x = 1$.",
+          "why": "It ends at the corner $(1, 1)$: $\\frac{1}{\\cos 45°} = \\sqrt{2} = 1.41$."
+        },
+        {
+          "ask": "A circle is given by $r = 2 \\cos \\phi$. It touches the $y$ axis at the origin and lies to its right. What are the ends for $\\phi$?",
+          "options": [
+            "$-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$",
+            "0 to $2\\pi$",
+            "0 to $\\frac{\\pi}{2}$"
+          ],
+          "right": 0,
+          "why": [
+            "All rays to the right meet it, from straight down to straight up.",
+            "Rays to the left don't meet it. There $2 \\cos \\phi$ is below 0.",
+            "That is only its upper half."
+          ]
+        },
+        {
+          "ask": "A circle is given by $r = 2 \\cos \\phi$. How far from the origin does a ray at 60° leave it?",
+          "number": 1,
+          "hint": "$\\cos 60° = 0.5$.",
+          "why": "$2 \\cdot 0.5 = 1$."
+        },
+        {
+          "ask": "The line $x = \\sqrt{3}$ cuts a piece off the circle $r = 2$. At what angle in degrees, above 0, does the last ray meet the piece?",
+          "number": 30,
+          "unit": "°",
+          "hint": "At the corner both hold: $r = 2$ and $r \\cos \\phi = \\sqrt{3}$.",
+          "why": "$2 \\cos \\phi = \\sqrt{3}$, so $\\cos \\phi = 0.866$ and $\\phi = 30°$."
+        },
+        {
+          "ask": "The order is changed, so that the inner integral goes over $\\phi$. What do you look at to find its ends?",
+          "options": [
+            "An arc with a fixed $r$",
+            "A ray with a fixed $\\phi$",
+            "A line with a fixed $x$"
+          ],
+          "right": 0,
+          "why": [
+            "Along it only the angle changes. Where it goes into the area and out of it are the ends.",
+            "Along a ray $r$ changes: that is for the other order.",
+            "That is for an integral over $y$."
+          ]
+        },
+        {
+          "ask": "A region is a ring around the origin, from $r = 1$ to $r = 2$. Which order is right?",
+          "options": [
+            "Both, and the ends are numbers in both",
+            "Only $r$ first",
+            "Only $\\phi$ first"
+          ],
+          "right": 0,
+          "why": [
+            "Each ray goes in at 1 and out at 2, and each arc is a whole circle.",
+            "$\\phi$ first works too: from 0 to $2\\pi$ on each circle.",
+            "$r$ first works too: from 1 to 2 on each ray."
+          ]
+        }
+      ],
+      "keep": "Where a ray goes in and comes out are the inner ends. The first and the last ray are the outer ones.",
+      "sources": [
+        "OpenStax, Calculus Volume 3, section 5.3: Double Integrals in Polar Coordinates",
+        "Paul's Online Notes, Calculus III: Double Integrals in Polar Coordinates"
+      ]
+    },
+    {
+      "id": "coord-under-bell",
+      "title": "The area under the bell",
+      "about": "An integral that is found by squaring it",
+      "minutes": 5,
+      "plain": "Gaussian integral",
+      "also": [
+        "e to the minus x squared",
+        "integral of e^-x^2",
+        "square root of pi",
+        "normal distribution constant",
+        "poisson integral",
+        "error function",
+        "bell curve area"
+      ],
+      "needs": [
+        "coord-wider-tile",
+        "integral-without-end"
+      ],
+      "guess": {
+        "ask": "The curve $y = e^{-x^2}$ never reaches the $x$ axis, however far you go. How large is the area under all of it?",
+        "options": [
+          "Infinite",
+          "Finite",
+          "It can't be known"
+        ],
+        "right": 1,
+        "then": "It falls so fast that far out hardly anything is added. Altogether it is $\\sqrt{\\pi}$, about 1.77."
+      },
+      "move": {
+        "visual": "engineering-math-coord-bell",
+        "say": "A round hill seen from above, with the height $e^{-r^2}$. Pull the corner of the [e:square]. The numbers are the volumes of the hill over the two disks and the square.",
+        "tasks": [
+          {
+            "check": "half",
+            "ask": "Make the [d:small disk] hold 1.57, half of $\\pi$.",
+            "done": "At $r \\approx 0.83$, where the hill is half as high as in the middle. The square holds more, the [c:large disk] most."
+          },
+          {
+            "check": "same",
+            "ask": "Pull the corner out until all three volumes are 3.14.",
+            "done": "The square is caught between the two disks. So the whole hill holds $\\pi$, and the strip below comes to 1.77: its square is $\\pi$."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "$e^{-x^2}$ has no antiderivative made of the usual functions. But the area $\\b{A}$ under it can be found with a trick: **square it**. One factor goes over $x$, the other over $y$, and together they are the volume under a hill.",
+          "As $x^2 + y^2 = r^2$, the hill is round. So it can be added up in rings. A ring is $2\\pi r$ long, and with this $r$ there is an antiderivative: $-\\pi e^{-r^2}$.",
+          "In the drawing the volume over the [e:square] is $A^2$, for the area as far as the square goes. It always lies between those over the [d:small] and the [c:large] disk, and both go to $\\pi$."
+        ],
+        "formula": [
+          "\\b{A}^2 = \\int \\int e^{-x^2} e^{-y^2} \\, dx \\, dy",
+          "= \\int_0^{\\infty} e^{-r^2} \\, 2\\pi r \\, dr = \\pi",
+          "\\b{A} = \\int_{-\\infty}^{\\infty} e^{-x^2} \\, dx = \\sqrt{\\pi}"
+        ],
+        "more": [
+          "The curve below is the hill cut through its middle, and the strip under it is as wide as the square. The volume over a disk with radius $R$ is $\\pi (1 - e^{-R^2})$. The large disk has a radius that is $\\sqrt{2}$ times that of the small one.",
+          "From this comes the $\\sqrt{2\\pi}$ in the formula of [[stats-bell|the bell curve]] in statistics: it makes the area 1."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Why does $e^{-r^2}$ over a disk have a simple integral, and $e^{-x^2}$ over a line not?",
+          "options": [
+            "The patch brings the factor $r$ that is missing",
+            "A disk is smaller than a line, which has no end",
+            "$r$ is never below 0, and $x$ can be"
+          ],
+          "right": 0,
+          "why": [
+            "The derivative of $e^{-r^2}$ is $-2r \\, e^{-r^2}$. The $r$ that is needed comes from $r \\, dr \\, d\\phi$.",
+            "One is an area and the other a length. They can't be compared like that.",
+            "That is true, but $e^{-x^2}$ from 0 on has no simple antiderivative either."
+          ]
+        },
+        {
+          "ask": "What is $\\int_0^{\\infty} e^{-x^2} \\, dx$? Round to two decimals.",
+          "number": 0.89,
+          "within": 0.006,
+          "hint": "The curve is the same to the left and to the right of 0.",
+          "why": "Half of $\\sqrt{\\pi} = 1.772$, as both sides of the curve are equal."
+        },
+        {
+          "ask": "What is $\\int_{-\\infty}^{\\infty} e^{-x^2/2} \\, dx$? Round to two decimals.",
+          "number": 2.51,
+          "within": 0.006,
+          "hint": "Put $x = \\sqrt{2} \\, t$, so that $\\frac{x^2}{2} = t^2$.",
+          "why": "With $x = \\sqrt{2} \\, t$ it becomes $\\sqrt{2} \\cdot \\sqrt{\\pi}$ $= \\sqrt{2\\pi} = 2.51$."
+        },
+        {
+          "ask": "The hill $e^{-r^2}$ holds $\\pi$ in all. What percentage of it lies outside the circle $r = 1$? Round to a whole number.",
+          "number": 37,
+          "within": 0.5,
+          "unit": "%",
+          "hint": "Over the disk with radius 1 it is $\\pi (1 - e^{-1})$.",
+          "why": "$e^{-1} = 0.368$, so 37%."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "By what number must $e^{-x^2}$ be multiplied, so that the whole area under it is 1? Round to two decimals.",
+          "number": 0.56,
+          "within": 0.006,
+          "hint": "The area is $\\sqrt{\\pi}$.",
+          "why": "$\\frac{1}{\\sqrt{\\pi}} = \\frac{1}{1.772} = 0.56$."
+        },
+        {
+          "ask": "What is $\\int_{-\\infty}^{\\infty} e^{-4x^2} \\, dx$? Round to two decimals.",
+          "number": 0.89,
+          "within": 0.006,
+          "hint": "Put $t = 2x$. Then $dx = \\frac{1}{2} \\, dt$.",
+          "why": "With $t = 2x$ it is $\\frac{1}{2} \\sqrt{\\pi} = 0.89$."
+        },
+        {
+          "ask": "What is the integral of $e^{-x^2 - y^2 - z^2}$ over all of space? Round to two decimals.",
+          "number": 5.57,
+          "within": 0.011,
+          "hint": "$e^{-x^2} \\cdot e^{-y^2} \\cdot e^{-z^2}$.",
+          "why": "It is the product of three equal integrals: $(\\sqrt{\\pi})^3 = 5.57$."
+        },
+        {
+          "ask": "Why is $\\int e^{-x^2} \\, dx$ times $\\int e^{-y^2} \\, dy$ an integral over an area?",
+          "options": [
+            "Each part of one meets each part of the other",
+            "The two curves cross at a right angle",
+            "$x$ and $y$ always have the same value"
+          ],
+          "right": 0,
+          "why": [
+            "Each pair of a $dx$ and a $dy$ is a small patch, and the product of both heights stands on it.",
+            "The curves are the same, each over its own axis. Nothing is said about a crossing.",
+            "They are independent of each other. That is why all pairs occur."
+          ]
+        },
+        {
+          "ask": "A square lies between its inner and its outer circle. With growing size, the volumes over both disks go to $\\pi$. What about the volume over the square?",
+          "options": [
+            "It goes to $\\pi$ too",
+            "It goes to something between $\\pi$ and $4$",
+            "That can't be determined"
+          ],
+          "right": 0,
+          "why": [
+            "It is never below the one and never above the other, so nothing else is left.",
+            "Between two numbers that both go to $\\pi$ there is no room.",
+            "The two disks say it, without the square being calculated."
+          ]
+        },
+        {
+          "ask": "Does the same trick give the area under $e^{-x^2}$ from 0 to 1?",
+          "options": [
+            "No, a square isn't round",
+            "Yes, with $r$ from 0 to 1",
+            "Yes, it is $\\frac{\\sqrt{\\pi}}{4}$"
+          ],
+          "right": 0,
+          "why": [
+            "Over the square with $x$ and $y$ from 0 to 1, the ends for $r$ depend on the angle, and no simple integral is left. It is calculated numerically.",
+            "That is the volume over a quarter of a disk, which leaves out a corner of the square.",
+            "The curve isn't level, so a part of the width isn't the same part of the area."
+          ]
+        }
+      ],
+      "keep": "Squared, the area under the bell becomes a round hill, and rings can add that up: the area is √π.",
+      "sources": [
+        "Wikipedia: Gaussian integral (the squeeze between two disks)",
+        "OpenStax, Calculus Volume 3, section 5.3: Double Integrals in Polar Coordinates"
+      ]
+    }
+  ]
+}
