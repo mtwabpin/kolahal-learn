@@ -1,0 +1,533 @@
+{
+  "id": "mechanisms",
+  "title": "Mechanisms",
+  "about": "Bars, cams and robot arms: how a motion is built, and where it ends",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "mechanisms-freedom",
+      "title": "How many ways can it move?",
+      "about": "Pull at bars on pins, and count before you pull",
+      "minutes": 5,
+      "plain": "Degrees of freedom of a linkage",
+      "also": ["gruebler", "grübler", "kutzbach", "mobility", "degrees of freedom", "dof", "linkage", "kinematic chain", "overconstrained", "parallelogram linkage"],
+      "needs": ["standing-triangle"],
+      "guess": {
+        "ask": "Five bars are joined to a closed loop with a pin at each corner, and one of them is bolted to the ground. One motor turns one bar. Where are all the other bars then?",
+        "options": ["Their places are fixed by the motor", "They can still move, so a second motor is needed", "The loop is stiff and no motor can turn it"],
+        "right": 1,
+        "then": "With one bar held at an angle, four bars are left that can move as a loop of their own. It takes a second angle to fix them."
+      },
+      "move": {
+        "visual": "engineering-mechanisms-freedom",
+        "say": "Pull at the [e:pin]. Then choose other bars below, and pull again. The small triangles stand on the ground, which counts as a bar.",
+        "tasks": [
+          { "check": "four", "ask": "Take 4 bars, and bring the free pin into the [d:ring].", "done": "You pulled one pin, and the others had to follow. The free pin can only go along the dashed line." },
+          { "check": "five", "ask": "Take 5 bars, and bring the middle pin into the ring.", "done": "It took two pins to place it, one on each side. The middle pin can go anywhere within an area, not only along a line." },
+          { "check": "three", "ask": "Take the 3 cranks. By the count they can't move. Lean them over by 20° or more.", "done": "They move. The [b:middle crank] is as long as the others and parallel to them, so it forbids nothing that wasn't forbidden before." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A loose bar in a plane can move in 3 ways: to the side, up, and around. A pin between two bars takes away 2 of them and leaves the turning.",
+          "So for $n$ bars, with the ground as one of them, and $j$ pins the count is $F$, the **degrees of freedom**. It says how many motors, or fingers, it takes to set everything. At 0 it holds, as the triangle does.",
+          "The count knows nothing of lengths. If some lengths are special, as in a parallelogram, a bar may add no new condition. Then more motion is possible than $F$ says."
+        ],
+        "formula": "F = 3 (n - 1) - 2 j",
+        "terms": [
+          ["Crank", "A bar with one end on a pin in the ground"],
+          ["Pin", "Joins two bars. Where three bars meet on one pin, it counts twice"]
+        ],
+        "more": [
+          "This is Grübler's formula for a plane, with pins only. A slide that moves along a straight guide counts as a pin does. In the set of three cranks, the long bar on top is one single bar with three pins. Real parallel cranks have to be made exactly, or they jam."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A plane mechanism has 6 bars, the ground is one of them, and 7 pins that each join two bars. Its lengths are nothing special. How many degrees of freedom does it have?",
+          "number": 1,
+          "hint": "$3 (n - 1) - 2 j$",
+          "why": "$3 \\cdot 5 - 2 \\cdot 7 = 15 - 14 = 1$. One motor is enough."
+        },
+        {
+          "ask": "A drawing robot is a closed loop of five bars, and the ground is one of them. Its pen sits at the pin farthest from the ground. How many motors does it need to draw any small picture?",
+          "options": ["One", "Two", "Five"],
+          "right": 1,
+          "why": ["With one the pen could only follow one line.", "$F = 3 \\cdot 4 - 2 \\cdot 5 = 2$: one for each direction in the plane.", "Three of them would only work against the others."]
+        },
+        {
+          "ask": "The count gives −1 for a frame of bars and pins. What does this mean, if its lengths are nothing special?",
+          "options": ["It holds, with more than it needs for that", "It moves, but only backward", "It has one free motion"],
+          "right": 0,
+          "why": ["Such a frame is stiff, and a bar that is a little too long has to be forced in.", "A count has no direction. It says how many motions are left.", "That would be +1."]
+        },
+        {
+          "ask": "How many degrees of freedom does a single bar have on a table, if it isn't joined to anything and stays flat on it?",
+          "number": 3,
+          "hint": "To push it, and to turn it.",
+          "why": "Two ways to push it, and one way to turn it."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A loop of 4 bars with 4 pins, the ground is one of the bars. Work out $3 (n - 1) - 2 j$.",
+          "number": 1,
+          "hint": "$3 \\cdot 3 - 2 \\cdot 4$",
+          "why": "$9 - 8 = 1$."
+        },
+        {
+          "ask": "A chain of 3 bars hangs from a pin in a wall. The bars are joined with pins, and the last end is free. How many degrees of freedom does it have in its plane?",
+          "number": 3,
+          "hint": "4 bars with the wall, and 3 pins.",
+          "why": "$3 \\cdot 3 - 2 \\cdot 3 = 3$: one angle for each bar."
+        },
+        {
+          "ask": "Three bars with three pins form a triangle, and one bar is fixed to the ground. How many degrees of freedom does the count give?",
+          "number": 0,
+          "hint": "$n = 3$ and $j = 3$.",
+          "why": "$3 \\cdot 2 - 2 \\cdot 3 = 0$. A triangle holds its shape."
+        },
+        {
+          "ask": "How many ways to move does a pin take from two bars in a plane that were free before?",
+          "options": ["1", "2", "3"],
+          "right": 1, "fixed": true,
+          "why": ["A pin in a slot does that: it can still slide and turn.", "The bars can't part to the side or up, and can only turn against each other.", "Then they would be welded."]
+        },
+        {
+          "ask": "The tray of a toolbox sits on three equally long, parallel bars. Why can it swing open, though the count of bars and pins says 0?",
+          "options": ["A bar that is equal and parallel adds no new condition", "Its pins are loose", "The formula holds for three bars only"],
+          "right": 0,
+          "why": ["It only repeats what the others already demand.", "It opens with exact pins too, if the lengths are exact.", "It holds for any number of bars, but it doesn't see special lengths."]
+        },
+        {
+          "ask": "A mechanism has two degrees of freedom, and only one motor is running. The second angle isn't held by anything. What happens?",
+          "options": ["Its bars aren't all in a fixed place", "It moves exactly as if the second motor were there", "It can't move"],
+          "right": 0,
+          "why": ["Weight or a push decides where the rest goes.", "The second angle is open.", "It has even more ways to move than one motor uses."]
+        }
+      ],
+      "keep": "Count 3 for each moving bar and take away 2 for each pin: that many motors it needs, unless its lengths are special.",
+      "sources": ["K. M. Lynch and F. C. Park, Modern Robotics, Cambridge University Press, 2017, section 2.2.2: Grübler's Formula, with the five-bar linkage and the parallelogram of example 2.6", "Y. Zhang, S. Finger, S. Behrens, Introduction to Mechanisms, Carnegie Mellon University, section 4.4.1"]
+    },
+    {
+      "id": "mechanisms-four-bars",
+      "title": "Four bars, many curves",
+      "about": "Move a pen on a linkage until it draws a straight line",
+      "minutes": 5,
+      "plain": "Coupler curve of a four-bar linkage",
+      "also": ["four bar linkage", "four-bar", "coupler curve", "straight line mechanism", "hoecken", "hoeken", "chebyshev lambda", "grashof", "walking machine", "crank rocker"],
+      "needs": ["mechanisms-freedom"],
+      "guess": {
+        "ask": "All bars of a machine only turn on pins, and nothing in it slides. Can a point of it run along a line that is very nearly straight?",
+        "options": ["No, each point runs on a circle", "Yes, for a point on the bar between two others", "Only if the bars are endlessly long"],
+        "right": 1,
+        "then": "Points on a bar that is pinned to the ground run on circles. The bar in between turns and travels at once, and its points draw many other curves."
+      },
+      "move": {
+        "visual": "engineering-mechanisms-curves",
+        "say": "The [e:crank] turns. A plate is fixed to the [a:middle bar], with a [c:pen] on it. The curve is what the pen draws in one turn. Turn the crank, and pull the pen to other places.",
+        "tasks": [
+          { "check": "turn", "ask": "Turn the crank to 230° or more.", "done": "The pen runs along its curve. The crank can go all the way round, while the gray bar on the right only swings to and fro." },
+          { "check": "cross", "ask": "Pull the pen to a place where its curve crosses itself.", "done": "Each place on the plate has a curve of its own, and some of them look like a bent eight." },
+          { "check": "straight", "ask": "Now find a pen whose curve is nearly straight for half a turn. Try far out, in line with the middle bar.", "done": "Near twice the length of the middle bar. For half a turn the pen runs along the [d:green] part, and then returns in a high bow." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Four bars in a loop, one of them the ground: that is the **four-bar linkage**. Its middle bar is the **coupler**. It is pinned to no fixed point. Its two pins run on circles, and its other points draw **coupler curves**.",
+          "Here the [e:crank] has the length 1, the ground 2, the two others 2.5. With the pen at 5 along the coupler, it runs nearly straight. Such a pen can carry a foot of a walking machine, or anything that has to go straight and come back.",
+          "The shortest bar can turn all the way round if it and the longest bar together aren't longer than the two others together. Here the shortest one is the crank."
+        ],
+        "formula": "s + l \\le p + q",
+        "terms": [
+          ["$s$, $l$, $p$, $q$", "The shortest bar, the longest bar, and the two others. This is Grashof's condition"],
+          ["Coupler", "The bar that joins the two bars on the ground"]
+        ],
+        "more": [
+          "Nearly straight means here: over half a turn the curve is less than 1.2% as wide as it is long. With the pen at 5 it is about 0.2%. These proportions are known as Hoecken's linkage and as Chebyshev's lambda linkage. If the shortest bar is the coupler, it can still go around, but the two bars on the ground only swing."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A loop of four bars has the lengths 3, 5, 6 and 7 cm. Can one of its bars turn all the way round against the others?",
+          "options": ["Yes", "No", "Only if it is the longest"],
+          "right": 0,
+          "why": ["$3 + 7 = 10$ isn't more than $5 + 6 = 11$.", "Add the shortest and the longest, and compare with the other two.", "It is the shortest that goes around."]
+        },
+        {
+          "ask": "In a four-bar linkage a lamp is fixed to the bar that swings on a pin in the ground. What line does the lamp follow?",
+          "options": ["A part of a circle", "A straight line", "A curve that can look like an eight"],
+          "right": 0,
+          "why": ["Its distance to the fixed pin never changes.", "For that it would have to be on the coupler, at a good place.", "Only points of the coupler draw such curves."]
+        },
+        {
+          "ask": "Three bars of a four-bar linkage are 4, 7 and 9 cm long. The fourth is the longest. How long may it be at most, so that the shortest can go all the way round?",
+          "number": 12, "unit": "cm",
+          "hint": "$4 + l \\le 7 + 9$",
+          "why": "$7 + 9 - 4 = 12$ cm."
+        },
+        {
+          "ask": "The pen of a four-bar linkage is moved to another place on the coupler. The bars stay as they are. What changes?",
+          "options": ["The curve that the pen draws", "How far the swinging bar swings", "Whether the crank can turn all the way round"],
+          "right": 0,
+          "why": ["Each point of the coupler has its own curve.", "That depends on the lengths of the bars only.", "That depends on the lengths of the bars only."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A four-bar linkage has the lengths 10, 20, 25 and 25 cm. By how much is the sum of the two middle lengths larger than the shortest and the longest together?",
+          "number": 10, "unit": "cm",
+          "hint": "The shortest is 10, the longest 25.",
+          "why": "$20 + 25 = 45$ and $10 + 25 = 35$, so 10 cm. The shortest bar can turn all the way round."
+        },
+        {
+          "ask": "Four bars of 2, 6, 7 and 12 cm form a loop. Can one of them turn all the way round?",
+          "options": ["No, all three moving bars only swing", "Yes, the shortest", "Yes, all of them"],
+          "right": 0,
+          "why": ["$2 + 12 = 14$ is more than $6 + 7 = 13$.", "For that 2 + 12 would have to be 13 at most.", "The sum of shortest and longest is too large for any."]
+        },
+        {
+          "ask": "What is the bar in a four-bar linkage called that isn't joined to the ground?",
+          "options": ["Coupler", "Crank", "Rocker"],
+          "right": 0,
+          "why": ["It couples the two bars that turn on the ground.", "The crank has a pin in the ground and goes all the way round.", "The rocker has a pin in the ground and swings."]
+        },
+        {
+          "ask": "A linkage has a crank of 4 cm, and all its lengths keep the ratio 1 to 2 to 2.5 to 2.5. How long is its ground bar?",
+          "number": 8, "unit": "cm",
+          "hint": "The crank is the 1, the ground the 2.",
+          "why": "$2 \\cdot 4 = 8$ cm. A linkage that is larger in all lengths draws the same curves, only larger."
+        },
+        {
+          "ask": "A linkage has one degree of freedom. Its crank is turned evenly. How many curves does one fixed pen on its coupler draw in many turns?",
+          "number": 1,
+          "hint": "Where is the pen after a full turn?",
+          "why": "After each turn all bars are where they were, so the pen draws the same closed curve again."
+        },
+        {
+          "ask": "Why would one build a straight motion from bars on pins, and not with a slide?",
+          "options": ["Pins are easier to keep clean and oiled than a long slide", "The line is then exactly straight", "It needs no motor"],
+          "right": 0,
+          "why": ["A pin stays closed, while a slide lies open along its way.", "With four bars it is only nearly straight.", "Something still has to turn the crank."]
+        }
+      ],
+      "keep": "In a four-bar linkage, each point of the middle bar draws its own curve, and with good lengths a part of one is nearly straight.",
+      "sources": ["Wikipedia, Chebyshev lambda linkage: the lengths 1, 2, 2.5 and 2.5 + 2.5, nearly straight for over half of the cycle. The curves here are calculated", "Y. Zhang, S. Finger, S. Behrens, Introduction to Mechanisms, Carnegie Mellon University, section 5.2.3: Grashof's theorem"]
+    },
+    {
+      "id": "mechanisms-cam-wish",
+      "title": "A cam made to order",
+      "about": "Draw the lift you want, and see the cam that gives it",
+      "minutes": 5,
+      "plain": "Cam design",
+      "also": ["cam", "follower", "cam profile", "displacement diagram", "dwell", "cycloidal motion", "jerk", "rise dwell fall", "cam lobe"],
+      "needs": ["engine-valves", "speed-as-slope"],
+      "guess": {
+        "ask": "A cam lifts a roller by 10 mm in a quarter of its turn. Now it has to do it in an eighth of a turn, at the same speed of turning. How does the largest acceleration of the roller change, if it rises in the same manner?",
+        "options": ["It stays the same", "It gets twice as large", "It gets four times as large"],
+        "right": 2, "fixed": true,
+        "then": "The roller has to be twice as fast, and has half the time to get that fast. Two times two is four."
+      },
+      "move": {
+        "visual": "engineering-mechanisms-cam",
+        "say": "Above is the lift you want over one turn. Pull its two [a:points]: where the roller has arrived at the top, and where it leaves. The [b:cam] below is cut to fit. Turn it with the lower slider.",
+        "tasks": [
+          { "check": "rest", "ask": "Let the roller rest at the top for 120° or more.", "done": "While the roller rests, it rolls on a part of the cam that is a piece of a circle about its center." },
+          { "check": "smooth", "ask": "Let it rise smoothly in place of straight, and keep the rest of 120°.", "done": "The corners in the lift are gone. At a corner the speed jumps, and that means a knock at every turn." },
+          { "check": "soft", "ask": "Keep 120° of rest, and give rise and fall 115° or more each.", "done": "Now the acceleration is nearly as small as it can be. What one of them gains in time, the other loses, and the shorter one has the larger acceleration." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **cam** turns an even turning into a motion of your choice. Choose the lift for each angle, let a cutter of the roller's size go around the disk in this way, and what is left is the cam.",
+          "Where the roller waits, its lift is level: a **dwell**. In between, the rise must not only be steady. Its speed must not jump either, so the curve starts and ends level.",
+          "With the [a:cycloid] as the smooth curve, the largest acceleration grows with the square of the speed of turning, and falls with the square of the angle $\\beta$ that the rise is given."
+        ],
+        "formula": ["s = h \\left( \\frac{\\theta}{\\beta} - \\frac{1}{2\\pi} \\sin \\frac{2\\pi\\theta}{\\beta} \\right)", "a_{\\text{max}} = \\frac{2\\pi h \\omega^2}{\\beta^2}"],
+        "terms": [
+          ["$h$, $\\theta$, $\\beta$", "The lift in all, the angle turned so far, and the angle for the whole rise"],
+          ["$\\omega$", "The angle the cam turns each second, in radians"]
+        ],
+        "more": [
+          "The roller rises by 10 mm here, and the cam turns 600 times a minute, both chosen for this drawing. A spring, which isn't drawn, has to keep the roller on the cam. Real parts bend a little, so a jump of the speed doesn't make an endless force, but a loud and hard knock. Other smooth curves are in use too, each with its own strong side."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A cam turns evenly and lifts its roller smoothly with 50 m/s² at most. It is made to turn twice as fast. How large is the largest acceleration now?",
+          "number": 200, "unit": "m/s²",
+          "hint": "It grows with the square of the speed of turning.",
+          "why": "$2^2 = 4$, and $4 \\cdot 50 = 200$ m/s²."
+        },
+        {
+          "ask": "A cam has a part that is a piece of a circle about its own center. What does the roller do while it is on this part?",
+          "options": ["It rests", "It rises evenly", "It knocks"],
+          "right": 0,
+          "why": ["Its distance to the center stays the same.", "For that the distance would have to grow.", "A knock comes where the speed jumps."]
+        },
+        {
+          "ask": "A roller has to rise, wait for 90° and fall again within one turn of the cam, by the same smooth curve both ways, with no wait at the bottom. How many degrees should the rise get, so that the largest acceleration is as small as possible?",
+          "number": 135, "unit": "°",
+          "hint": "Rise and fall share what is left of 360°.",
+          "why": "$360 - 90 = 270$, and equal parts are best: 135° each. A shorter part would have the larger acceleration."
+        },
+        {
+          "ask": "In a drawing of the lift over the angle, the rise is a straight slanted line between two level ones. What is bad about this cam at high speed?",
+          "options": ["At both corners the speed of the roller jumps", "The roller moves too slowly in the middle", "The roller can't rest at the top"],
+          "right": 0,
+          "why": ["A jump of the speed takes a very large force for a moment.", "Its speed in the middle is the smallest that the rise allows.", "It can: the level part is the rest."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A cam lifts a roller in 60° and lets it down in 60°. It doesn't move the roller otherwise. For how many degrees does the roller rest in one turn?",
+          "number": 240, "unit": "°",
+          "hint": "A turn has 360°.",
+          "why": "$360 - 60 - 60 = 240$°."
+        },
+        {
+          "ask": "A cam turns 10 times a second. Its rise takes a quarter of a turn. How long does the rise last, in milliseconds?",
+          "number": 25, "unit": "ms",
+          "hint": "One turn takes 100 ms.",
+          "why": "$\\frac{100}{4} = 25$ ms."
+        },
+        {
+          "ask": "The rise of a cam is given 120° in place of 40°, with the same smooth curve, lift and speed. The largest acceleration was 90 m/s². How large is it now?",
+          "number": 10, "unit": "m/s²",
+          "hint": "Three times the angle.",
+          "why": "$3^2 = 9$, and $\\frac{90}{9} = 10$ m/s²."
+        },
+        {
+          "ask": "What is the rest of a cam's roller at a fixed height called?",
+          "options": ["Dwell", "Rise", "Stroke"],
+          "right": 0,
+          "why": ["The lift is level there.", "That is the way up.", "That is how far it moves in all."]
+        },
+        {
+          "ask": "A cam lifts a bar that a spring presses on it. At high speed the bar leaves the cam for a moment after the steepest part. Why?",
+          "options": ["The spring is too weak to slow it in time", "The cam turns unevenly at high speed", "The bar has become lighter"],
+          "right": 0,
+          "why": ["The bar flies on until the spring has stopped it. A stronger spring or a gentler curve helps.", "It happens with an even turn as well.", "Its mass doesn't change with the speed."]
+        },
+        {
+          "ask": "How is the shape of a cam found from a wanted motion of its roller?",
+          "options": ["By letting a circle of the roller's size follow the motion around the disk", "By drawing the lift over the angle and cutting it out", "By trying disks until one fits"],
+          "right": 0,
+          "why": ["What this circle leaves of the disk touches the roller at each angle.", "That picture is the lift over a straight axis, not yet wound around a center.", "It can be calculated at once."]
+        }
+      ],
+      "keep": "A cam can give almost any lift you wish for. But give it time: half the angle for the rise means four times the acceleration.",
+      "sources": ["Y. Zhang, S. Finger, S. Behrens, Introduction to Mechanisms, Carnegie Mellon University, chapter 6: Cams, section 6.4 on rise, dwell and return, and on the jump of the speed in a straight rise", "Wikipedia, Cam (mechanism): displacement diagram and pitch curve. The acceleration of the cycloid was worked out by taking the derivative twice"]
+    },
+    {
+      "id": "mechanisms-arm-reach",
+      "title": "Where a robot arm can reach",
+      "about": "Three cups, one arm, and a hole in the middle",
+      "minutes": 5,
+      "plain": "Workspace of a two-part arm",
+      "also": ["workspace", "robot arm", "reach", "2r arm", "scara", "robotics", "annulus", "link lengths", "robot placement"],
+      "needs": ["trig-any-triangle"],
+      "guess": {
+        "ask": "A robot arm has an upper arm of 70 cm and a forearm of 30 cm, and its elbow bends as far as you like. Which places can its hand not reach?",
+        "options": ["Only those farther than 100 cm from the shoulder", "Those farther than 100 cm and those nearer than 40 cm", "Only those nearer than 70 cm"],
+        "right": 1,
+        "then": "Stretched, it reaches 70 + 30. Folded, the hand is still 70 − 30 away from the shoulder."
+      },
+      "move": {
+        "visual": "engineering-mechanisms-reach",
+        "say": "You see a robot from above. Pull its [e:hand]. It can reach all of the [d:green] area. Its elbow bends by 150° at most.",
+        "tasks": [
+          { "check": "far", "ask": "Bring the hand to cup 1.", "done": "The farther out the hand is, the straighter the elbow. At the outer edge of the area it is straight." },
+          { "check": "near", "ask": "Cup 2 is too near. Make the upper arm shorter until the hand gets there.", "done": "The more equal the two parts, the smaller the hole around the shoulder. The outer edge is still 100 cm from the shoulder." },
+          { "check": "all", "ask": "Move the robot along its rail until all three cups are in the green area.", "done": "All three rings are green. Where a robot stands matters as much as how long its arm is." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The shoulder can turn all the way round. So what counts is only how far the hand is from it, and that depends on the elbow alone.",
+          "Straight, the arm reaches $\\a{l_1} + \\b{l_2}$. Folded flat, the longer part minus the shorter one is left. Between these two circles lies the **workspace**, a ring. With equal parts the hole would close.",
+          "Real elbows stop before they are folded flat. With the elbow bent by $\\beta$, the rule of cosines gives the distance $r$, and the largest $\\beta$ gives the hole."
+        ],
+        "formula": "r^2 = \\a{l_1}^2 + \\b{l_2}^2 + 2 \\a{l_1} \\b{l_2} \\cos \\beta",
+        "terms": [
+          ["Workspace", "All places that the hand can reach"],
+          ["$\\beta$", "The angle the elbow is bent by: 0° when the arm is straight"]
+        ],
+        "more": [
+          "The arm is 100 cm long in all, in a plane, like robots that sort things on a table. The thickness of its parts is left out, and so is the direction in which the hand points. That takes a third joint."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A robot arm has parts of 50 cm and 35 cm, and its elbow can fold flat. How large is the radius of the hole that the hand can't reach around the shoulder?",
+          "number": 15, "unit": "cm",
+          "hint": "Fold it flat.",
+          "why": "$50 - 35 = 15$ cm."
+        },
+        {
+          "ask": "An arm of 100 cm in all is built from two equal parts, or from one of 80 and one of 20 cm. The elbow can fold flat. Which one reaches the larger area?",
+          "options": ["The one with equal parts", "The one with 80 and 20 cm", "Both the same"],
+          "right": 0,
+          "why": ["Its area has no hole. The outer circle is the same.", "It has a hole with a radius of 60 cm.", "Only the outer circle is the same."]
+        },
+        {
+          "ask": "The elbow of an arm with two parts is held, and only the shoulder turns. What line does the hand draw?",
+          "options": ["A circle about the shoulder", "A circle about the elbow", "A straight line"],
+          "right": 0,
+          "why": ["Its distance to the shoulder stays the same.", "For that the elbow would have to turn.", "For that both joints have to turn together."]
+        },
+        {
+          "ask": "An arm has an upper arm of 40 cm and a forearm of 30 cm. Its elbow is bent by 90°. How far is the hand from the shoulder?",
+          "number": 50, "unit": "cm",
+          "hint": "The two parts and the distance form a triangle with a right angle.",
+          "why": "$40^2 + 30^2 = 2500$, and $\\sqrt{2500} = 50$ cm."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A robot arm has parts of 60 cm and 45 cm. How far does its hand reach at most?",
+          "number": 105, "unit": "cm",
+          "hint": "Stretch it.",
+          "why": "$60 + 45 = 105$ cm."
+        },
+        {
+          "ask": "An arm with two parts reaches places between 20 cm and 80 cm from its shoulder, and its elbow folds flat. How long is its longer part?",
+          "number": 50, "unit": "cm",
+          "hint": "The sum is 80 and the difference 20.",
+          "why": "$\\frac{80 + 20}{2} = 50$ cm, and the shorter one is 30 cm."
+        },
+        {
+          "ask": "An arm has two parts of 50 cm. Its elbow is bent by 120°, which makes an angle of 60° between the parts. How far is the hand from the shoulder?",
+          "number": 50, "unit": "cm",
+          "hint": "What kind of triangle has two equal sides and 60° between them?",
+          "why": "All three sides are equal, so 50 cm."
+        },
+        {
+          "ask": "A box stands too close to the shoulder of a robot arm whose two parts are of different length. What helps, if the arm itself isn't rebuilt?",
+          "options": ["Move the robot and the box apart", "Turn the shoulder farther", "Stretch the elbow"],
+          "right": 0,
+          "why": ["Then the box gets out of the hole and into the ring.", "The hole is the same on all sides.", "That moves the hand away from the shoulder."]
+        },
+        {
+          "ask": "What decides how far the hand of an arm with two parts is from the shoulder?",
+          "options": ["The angle at the elbow", "The angle at the shoulder", "Both angles equally"],
+          "right": 0,
+          "why": ["It sets the third side of the triangle.", "It only turns the whole arm.", "The shoulder turns the arm without changing its shape."]
+        },
+        {
+          "ask": "The elbow of a robot stops before it can fold flat. What does this do to the places it can reach?",
+          "options": ["The hole around the shoulder gets larger", "The outer circle gets smaller", "Nothing changes"],
+          "right": 0,
+          "why": ["The nearest places need the elbow bent the most.", "There the elbow is straight, and no stop is in the way.", "The places that need more bending are lost."]
+        }
+      ],
+      "keep": "The hand of a two-part arm reaches a ring: out to the sum of both lengths, and in to their difference or to where the elbow stops.",
+      "sources": ["K. M. Lynch and F. C. Park, Modern Robotics, Cambridge University Press, 2017, chapter 6: the workspace of a planar arm with two joints", "The hole with a stop at the elbow was worked out with the rule of cosines"]
+    },
+    {
+      "id": "mechanisms-two-elbows",
+      "title": "The two elbows of a robot",
+      "about": "Reach around a post, and watch both answers on a map",
+      "minutes": 5,
+      "plain": "Inverse kinematics",
+      "also": ["inverse kinematics", "elbow up", "elbow down", "configuration space", "c-space", "singularity", "path planning", "joint angles", "2r arm"],
+      "needs": ["mechanisms-arm-reach", "trig-any-triangle"],
+      "guess": {
+        "ask": "You know exactly where the hand of a robot arm with two parts is, and where its shoulder is. Do you know where its elbow is?",
+        "options": ["Yes, there is only one place for it", "No, as a rule there are two places", "No, it can be anywhere on a circle"],
+        "right": 1,
+        "then": "Two circles, one around the shoulder and one around the hand, meet in two points as a rule. In a plane the elbow can be at either."
+      },
+      "move": {
+        "visual": "engineering-mechanisms-elbows",
+        "say": "Pull the [e:hand] of the robot, seen from above. The thin dashed arm is the other way to get there. In the map below, each point is one pair of joint angles, and the [c:red] areas hit the post.",
+        "tasks": [
+          { "check": "above", "ask": "Bring the hand to A, with the arm bent so that it doesn't touch the [c:post]. The buttons change the elbow.", "done": "The same place, two pairs of angles: one is in the red area, the other is free." },
+          { "check": "below", "ask": "Now bring it to B, and again the arm must not touch the post.", "done": "Here it takes the other elbow. Neither of the two is good for all places." },
+          { "check": "one", "ask": "Find a place where both arms become one.", "done": "At the edge of the reach the arm is straight. In the map the two points have met on the line for an elbow of 0°." }
+        ]
+      },
+      "name": {
+        "text": [
+          "From the angles to the hand there is one answer. The way back, **inverse kinematics**, has two as a rule: the elbow on one side of the line from shoulder to hand, or on the other.",
+          "A planner works in the map of the angles, the **configuration space**. There the whole arm is a single point, and the post becomes an area to go around.",
+          "At the edge of the reach both answers meet. This is a **singular** place: no turn of the joints moves the hand farther out, and near it a small way in or out takes a large turn of the elbow."
+        ],
+        "formula": "\\cos \\theta_2 = \\frac{r^2 - l_1^2 - l_2^2}{2\\, l_1 l_2}",
+        "terms": [
+          ["$\\theta_2$, $r$", "The angle at the elbow, 0° when straight; and how far the hand is from the shoulder"],
+          ["Two answers", "The cosine is the same for $\\theta_2$ and for $-\\theta_2$"]
+        ],
+        "more": [
+          "Both parts are equally long, and the drawing keeps the hand to the right of the shoulder and a little away from it. The arm may pass over the post on its way here; only the place where it stops counts. The map has no edges: 180° and −180° are the same angle, so what leaves on the right comes in on the left. Robots with more joints can have more than two answers."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A robot arm with two parts reaches a screw with its elbow on the left, but hits a wall with it. What should be tried first, if the robot can't be moved?",
+          "options": ["The same place with the elbow on the right", "The same angles, but slower", "A longer way for the hand to the same pair of angles"],
+          "right": 0,
+          "why": ["The second pair of angles puts the elbow somewhere else.", "The wall is where it is.", "The arm would hit the wall at the end all the same."]
+        },
+        {
+          "ask": "How many pairs of joint angles are there for an arm with two parts when its hand is exactly at the outer edge of its reach?",
+          "number": 1,
+          "hint": "How does the arm look there?",
+          "why": "It is straight, and there is only one direction for it."
+        },
+        {
+          "ask": "An arm has two parts of 50 cm, and its hand is 50 cm from the shoulder. How large is the angle between the two parts at the elbow?",
+          "number": 60, "unit": "°",
+          "hint": "All three sides of the triangle are equal.",
+          "why": "In a triangle with equal sides each angle is 60°. The elbow is bent by $180 - 60 = 120$°, to one side or to the other."
+        },
+        {
+          "ask": "In the map of the joint angles, what does a single point stand for?",
+          "options": ["A whole pose of the arm", "A place of the hand on the table", "A corner of an obstacle"],
+          "right": 0,
+          "why": ["Two angles fix where every part of the arm is.", "A place of the hand belongs to two points of the map, as a rule.", "An obstacle becomes an area there: all poses that hit it."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "An arm with two parts can reach a place with its elbow bent by +70°. What is the other angle of the elbow for the same place, in degrees? (To the other side is minus.)",
+          "number": -70, "unit": "°",
+          "hint": "The triangle is mirrored.",
+          "why": "The same bend to the other side: −70°. The shoulder has another angle as well."
+        },
+        {
+          "ask": "A hand should reach a place 120 cm from the shoulder. The arm has parts of 60 cm and 50 cm. How many ways are there to bend it so that it gets there?",
+          "number": 0,
+          "hint": "How far does it reach at most?",
+          "why": "$60 + 50 = 110$ cm, and that is less than 120 cm."
+        },
+        {
+          "ask": "An arm has parts of 40 cm and 30 cm, and the hand is 50 cm from the shoulder. How large is the cosine of the angle the elbow is bent by, $\\frac{r^2 - l_1^2 - l_2^2}{2 l_1 l_2}$?",
+          "number": 0,
+          "hint": "$50^2 = 2500$",
+          "why": "$2500 - 1600 - 900 = 0$, so the elbow is bent by 90°."
+        },
+        {
+          "ask": "Why do robot programs avoid places near the edge of the reach?",
+          "options": ["Small ways of the hand can take large turns of the joints there", "The arm weighs more there", "There are too many answers for the angles"],
+          "right": 0,
+          "why": ["Near the straight arm the elbow has to turn a lot for a little way in or out.", "Its weight is the same everywhere.", "There they become one."]
+        },
+        {
+          "ask": "An arm with two parts works in a plane. How does it get from one elbow side to the other, if its elbow can't fold flat?",
+          "options": ["Through the straight arm", "By turning the shoulder once around", "It can't change sides"],
+          "right": 0,
+          "why": ["Between a bend to the left and one to the right lies 0°.", "That turns the whole arm, and the elbow stays bent to the same side.", "It can, where there is room to stretch."]
+        },
+        {
+          "ask": "You know both joint angles of a robot arm and the lengths of its parts. How many places are there where its hand can be?",
+          "number": 1,
+          "hint": "Lay the parts one after the other.",
+          "why": "From the angles to the hand there is one answer. Only the way back has two."
+        }
+      ],
+      "keep": "In a plane, a two-part arm reaches most places in two ways, with its elbow to either side. Fully stretched, there is only one.",
+      "sources": ["K. M. Lynch and F. C. Park, Modern Robotics, Cambridge University Press, 2017, chapter 6 (two solutions for an arm with two joints) and section 10.2.1 (obstacles in the configuration space)"]
+    }
+  ]
+}
