@@ -70,6 +70,16 @@ const WANTED = {
   'earth/star-life': 'star-made-of-it', 'earth/other-worlds': 'worlds-dip',
   'programming/small-video': 'video-goes-blocky', 'programming/digital-sound': 'sound-how-often', 'programming/triangles': 'tri-depth', 'programming/curves-letters': 'curve-four', 'programming/graph-walks': 'graph-narrow-cut', 'programming/remembering': 'remember-way-back', 'programming/clean-memory': 'clean-marking',
   'programming/repair-codes': 'repair-line', 'programming/balanced': 'balanced-turn', 'programming/hash-inside': 'hash-too-full', 'programming/pattern-machines': 'pattern-takes-forever', 'programming/query-run': 'query-two-columns', 'programming/no-machine': 'limits-same', 'programming/maybe-sets': 'maybe-bits',
+  'programming/near-things': 'near-quadtree',
+  'math/nearest': 'nearest-cells',
+  'computers/small-computer': 'small-bus',
+  'computers/memory-cells': 'cells-blocks',
+  'engineering/open-channels': 'channel-jump',
+  'engineering/lift-drag': 'lift-loop',
+  'people/attention': 'attention-not-seen',
+  'people/how-to-learn': 'learn-spread-out',
+  'biology/counting-nature': 'counting-tape',
+  'biology/gene-pools': 'pool-riders',
 };
 /** A shader's picture can't be taken as shapes: these are drawn by hand, and stay. */
 const HAND = ['shader-pixel', 'shape-distance', 'space-march'];
