@@ -1,0 +1,939 @@
+{
+  "id": "motion",
+  "title": "Motion that feels right",
+  "about": "Easing, springs, legs and key pictures, for things that move on a screen",
+  "level": "Grades 10 and up, programmers",
+  "lessons": [
+    {
+      "id": "motion-ease",
+      "title": "In and out softly",
+      "about": "Bend the curve that moves a card",
+      "minutes": 5,
+      "plain": "Easing curve, cubic-bezier",
+      "also": [
+        "ease in out",
+        "ease-out",
+        "css transition",
+        "timing function",
+        "animation curve",
+        "interpolator",
+        "smoothstep",
+        "overshoot"
+      ],
+      "needs": [
+        "easing-birds",
+        "curve-four"
+      ],
+      "guess": {
+        "ask": "A lift goes from the first floor to the ninth. How does its speed change as it goes up?",
+        "options": [
+          "It is the same from start to end",
+          "Slow at first, fast in between, slow at the end",
+          "It gets faster and faster, and stops at the top at once"
+        ],
+        "right": 1,
+        "then": "A heavy thing can't have its full speed at once, and can't lose it at once. Movement on a screen that does the same often looks more natural to us."
+      },
+      "move": {
+        "visual": "programming-motion-ease",
+        "say": "The card slides to its goal in 0.8 seconds. Pull the points [a:a] and [b:b] to bend the curve of its way. The dots on the line are ten equal steps of time.",
+        "tasks": [
+          {
+            "check": "soft",
+            "ask": "Make the card start slowly and stop slowly: the curve has to be flat at both ends. Keep [b:b] at the height of the goal.",
+            "done": "The dots crowd together at both ends, and lie far apart in the middle. Where the curve is flat, little way is made in the same time."
+          },
+          {
+            "check": "out",
+            "ask": "Now let it set off at once, and still stop softly. Pull [a:a] up.",
+            "done": "Steep at the start, flat at the goal. Something that answers a finger often moves like this, as it sets off without a delay."
+          },
+          {
+            "check": "over",
+            "ask": "Let the card slide past its goal and come back.",
+            "done": "The curve rises above the line of the goal and comes down to it. Time never runs back, but the way may."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "An **easing curve** gives for each moment how much of the way is done. Time runs from 0 to 1, and so does the way. A straight line is one constant speed. The steeper the curve, the faster the card.",
+          "Web pages and apps often write it as a [[curve-four|Bézier curve]] from (0, 0) to (1, 1), with two points between: `cubic-bezier(x1, y1, x2, y2)`. At the start the curve heads for [a:a], and at the end it comes from [b:b].",
+          "The curve is drawn with a number s, which isn't the time. So a program first looks for the s that belongs to the time, and then takes the way there."
+        ],
+        "code": [
+          "s = find(s where x(s) == time)",
+          "way = y(s)"
+        ],
+        "formula": "x(s) = 3(1-s)^2 s \\, \\a{x_1} + 3(1-s)s^2 \\, \\b{x_2} + s^3",
+        "terms": [
+          [
+            "Ease in",
+            "A slow start"
+          ],
+          [
+            "Ease out",
+            "A slow stop"
+          ]
+        ],
+        "more": [
+          "The same formula with y in place of x gives the way. Both x must be from 0 to 1, so that there is one place for each moment. Here [a:a] stays in the left part and [b:b] in the right, so that a finger can always tell them apart. On web pages they may be anywhere between."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A card is drawn at equal steps of time. Its places are 0, 2, 10, 30, 50, 58, 60. How does it move?",
+          "options": [
+            "Soft start, soft stop",
+            "Soft start, sudden stop",
+            "At one constant speed"
+          ],
+          "right": 0,
+          "why": [
+            "The steps are 2, 8, 20, 20, 8 and 2: small at both ends.",
+            "The last steps are 8 and 2, so it is slow before it stops.",
+            "Then all steps would be equally long."
+          ]
+        },
+        {
+          "ask": "An easing curve of a card rises to 1.1 and then falls to 1. The card's way is 200 pixels long. How many pixels past its goal does it get?",
+          "number": 20,
+          "hint": "1 is the whole way. How much is 0.1 of it?",
+          "why": "0.1 × 200 = 20.",
+          "unit": "pixels"
+        },
+        {
+          "ask": "A card goes 200 pixels in 0.4 s. At its steepest place, its easing curve is 1.5 times as steep as a straight line from start to goal. What is the card's highest speed, in pixels per second?",
+          "number": 750,
+          "hint": "First work out the speed for a straight line.",
+          "why": "200 ÷ 0.4 = 500 pixels per second, and 1.5 × 500 = 750."
+        },
+        {
+          "ask": "In `cubic-bezier(x1, y1, x2, y2)`, why must x1 and x2 be from 0 to 1, while y1 and y2 may be larger?",
+          "options": [
+            "x is the time, and time can't run back",
+            "x is the width of the screen",
+            "The card may not go past its goal"
+          ],
+          "right": 0,
+          "why": [
+            "With points outside, the curve could run back in time. The way may go past the goal and back.",
+            "x has no pixels. It is the part of the time that is over.",
+            "It may: that is what a y above 1 is for."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "An easing curve of a menu starts at (0, 0) and heads for its first point (0.1, 0.6). How many times as fast as on a straight line from (0, 0) to (1, 1) does the menu set off?",
+          "number": 6,
+          "hint": "How far up does it go for each step to the right?",
+          "why": "0.6 ÷ 0.1 = 6, and the straight line has 1."
+        },
+        {
+          "ask": "A picture moves 300 pixels in 0.5 s at one constant speed. How many pixels does it move in each frame, at 60 frames in a second?",
+          "number": 10,
+          "hint": "How many frames are there in half a second?",
+          "why": "30 frames, and 300 ÷ 30 = 10.",
+          "unit": "pixels"
+        },
+        {
+          "ask": "A sheet slides up by 400 pixels. At half of its time, its easing curve is at 0.8. How many pixels are still missing then?",
+          "number": 80,
+          "hint": "How much of the way is left?",
+          "why": "0.2 of the way is left: 0.2 × 400 = 80.",
+          "unit": "pixels"
+        },
+        {
+          "ask": "A note slides out of the screen and isn't seen any more. Which easing lets it leave without seeming to brake before the edge?",
+          "options": [
+            "A slow start, then faster and faster",
+            "A fast start, then slower and slower",
+            "A curve that goes past 1 and comes back"
+          ],
+          "right": 0,
+          "why": [
+            "It is at its fastest at the edge, as if it went on behind it.",
+            "It is slowest at the edge, as if it were going to stop there.",
+            "It would leave and come back a little."
+          ]
+        },
+        {
+          "ask": "The easing curve of a card is a straight line from (0, 0) to (1, 1). What is seen?",
+          "options": [
+            "The card starts and stops suddenly",
+            "The card doesn't move",
+            "The card starts softly"
+          ],
+          "right": 0,
+          "why": [
+            "It has one constant speed from the first moment to the last.",
+            "A level line would mean that. This one rises to 1.",
+            "For a soft start the curve has to begin flat."
+          ]
+        },
+        {
+          "ask": "Two dots of a card at equal steps of time lie far apart. What does that say about the easing curve there?",
+          "options": [
+            "It is steep",
+            "It is flat",
+            "It is at its end"
+          ],
+          "right": 0,
+          "why": [
+            "Much way in a short time: that is a steep curve.",
+            "Where it is flat, the dots lie close together.",
+            "The dots can lie far apart at any part of the way, depending on the curve."
+          ]
+        }
+      ],
+      "keep": "An easing curve says how much of the way is done at each moment. Flat is slow, steep is fast.",
+      "sources": [
+        "W3C, CSS Easing Functions Level 1, section 2.2: cubic-bezier()",
+        "Android Developers, Customize animations: Easing"
+      ]
+    },
+    {
+      "id": "motion-spring",
+      "title": "A spring instead of a time",
+      "about": "A map of springs: some swing, some creep",
+      "minutes": 5,
+      "plain": "Spring animation, damping ratio",
+      "also": [
+        "stiffness",
+        "spring physics",
+        "bouncy animation",
+        "critical damping",
+        "dampingratio",
+        "swiftui spring",
+        "mass spring damper"
+      ],
+      "needs": [
+        "motion-ease",
+        "spring-swing"
+      ],
+      "guess": {
+        "ask": "A door closes by a spring. A damper slows it, so that it doesn't slam. The damper is set much too strong. What happens?",
+        "options": [
+          "The door swings to and fro",
+          "The door creeps, and takes very long",
+          "The door closes as quickly as it can"
+        ],
+        "right": 1,
+        "then": "Damping takes speed away. Too little lets it swing, too much makes it creep. Between them lies the setting with which it is quick and doesn't swing."
+      },
+      "move": {
+        "visual": "programming-motion-spring",
+        "say": "A spring pulls the card to its [d:goal]. Each place on the map below is a different spring. Pull the point, let go, and see the card's way over time.",
+        "tasks": [
+          {
+            "check": "swing",
+            "ask": "Find a spring with which the card shoots past its goal by 25% of its way or more.",
+            "done": "Lower in the map the damping is weaker. The card is still fast at its goal, so it goes past, and the spring pulls it back."
+          },
+          {
+            "check": "edge",
+            "ask": "Put the point on the line between [a:swings] and [b:creeps].",
+            "done": "Here there is as little damping as possible without swinging past. With the same stiffness and more damping, the card takes longer."
+          },
+          {
+            "check": "quick",
+            "ask": "Let the card be there after 0.35 s or sooner, and go past its goal by 1% at most.",
+            "done": "A stiffer spring pulls harder and is quicker. It needs more damping too, or it would swing."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A spring has no fixed time. In each frame two forces act on the card. The spring pulls, more the farther away the goal is: its **stiffness** k says how much. The **damping** c brakes, more the faster the card is.",
+          "How the two go together is the **damping ratio**. Below 1, a card that starts at rest swings past its goal. At 1 it comes to rest without swinging. Above 1 it creeps."
+        ],
+        "code": [
+          "pull = k * (goal - x)",
+          "brake = c * v",
+          "v = v + (pull - brake) * dt",
+          "x = x + v * dt"
+        ],
+        "formula": "\\text{damping ratio} = \\frac{c}{2\\sqrt{k}}",
+        "terms": [
+          [
+            "`v`",
+            "The speed of the card. It is kept from frame to frame"
+          ],
+          [
+            "`dt`",
+            "The time since the last frame, in seconds"
+          ]
+        ],
+        "more": [
+          "The mass is 1 here. With a mass m it is $2\\sqrt{k m}$ under the line. \"There\" means: within 2% of the way from the goal, for good. In exact math the card never comes quite to rest, so a program ends the movement when place and speed are close enough.",
+          "Some tools ask for a time and a bounce instead, and work out stiffness and damping from them. The drawing uses the exact solution. The four lines of the program come close to it when dt is small. See also \"[[damping-door-closer]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A card with a mass of 1 is pulled by a spring with the stiffness k = 100. Which damping c gives the damping ratio 1? The ratio is $\\frac{c}{2\\sqrt{k}}$.",
+          "number": 20,
+          "hint": "What is the root of 100?",
+          "why": "2 × √100 = 2 × 10 = 20."
+        },
+        {
+          "ask": "A card on a spring swings past its goal, and that is unwanted. What helps?",
+          "options": [
+            "More damping",
+            "More stiffness, with the same damping",
+            "Less damping"
+          ],
+          "right": 0,
+          "why": [
+            "The damping takes the speed away before the goal.",
+            "That makes the ratio smaller, and the card swings more.",
+            "Then even less holds it back."
+          ]
+        },
+        {
+          "ask": "A spring has k = 50, and the card is at rest, 0.4 away from its goal. The damping is c = 10. How large is the force on the card?",
+          "number": 20,
+          "hint": "How fast is the card, and how much does the damping do then?",
+          "why": "The speed is 0, so the damping does nothing yet. 50 × 0.4 = 20."
+        },
+        {
+          "ask": "A program moves a card by a spring. What is `x` after these lines?",
+          "number": 2,
+          "hint": "First work out the new v, and then x with it.",
+          "why": "v = 0 + (100 × 2 − 0) × 0.1 = 20, and x = 0 + 20 × 0.1 = 2.",
+          "code": [
+            "x = 0",
+            "v = 0",
+            "dt = 0.1",
+            "v = v + (100 * (2 - x) - 5 * v) * dt",
+            "x = x + v * dt"
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A spring has k = 400 and c = 20, the mass is 1. What is its damping ratio, $\\frac{c}{2\\sqrt{k}}$?",
+          "number": 0.5,
+          "hint": "What is the root of 400?",
+          "why": "20 ÷ (2 × 20) = 0.5. It swings past its goal."
+        },
+        {
+          "ask": "A card on a spring has the damping ratio 1. The stiffness becomes 4 times as large. How many times as much damping is needed for the ratio to stay 1? The ratio is $\\frac{c}{2\\sqrt{k}}$.",
+          "number": 2,
+          "hint": "What happens to the root when k becomes 4 times as large?",
+          "why": "The root of 4 is 2, so twice the damping."
+        },
+        {
+          "ask": "A card's spring has k = 200. The card is 0.1 from its goal and moves toward it with a speed of 1. The damping is c = 15. What is the pull of the spring minus the brake?",
+          "number": 5,
+          "hint": "The pull is k times the distance, the brake is c times the speed.",
+          "why": "200 × 0.1 = 20, and 15 × 1 = 15. 20 − 15 = 5."
+        },
+        {
+          "ask": "A card on a spring creeps slowly to its goal, without swinging. It should be quicker and still not swing. What is a good first step?",
+          "options": [
+            "Less damping, until the ratio is near 1",
+            "More damping",
+            "A shorter time"
+          ],
+          "right": 0,
+          "why": [
+            "Above 1 the damping only slows it. Near 1 it is quick and doesn't swing.",
+            "Then it creeps even more.",
+            "Here no time is set: it follows from stiffness and damping."
+          ]
+        },
+        {
+          "ask": "What does a spring have that an easing curve with a fixed time doesn't have?",
+          "options": [
+            "A speed that is kept from frame to frame",
+            "A goal",
+            "A start"
+          ],
+          "right": 0,
+          "why": [
+            "The next frame is worked out from place and speed. So it can take a new goal at any moment.",
+            "Both have a goal.",
+            "Both have a start."
+          ]
+        },
+        {
+          "ask": "A spring has the damping ratio 0.2. How does the card come to its goal?",
+          "options": [
+            "It swings past it several times, less each time",
+            "It creeps and never passes it",
+            "It stops there at once"
+          ],
+          "right": 0,
+          "why": [
+            "0.2 is far below 1: the damping takes away only a part of the swing each time.",
+            "That is so for ratios of 1 and above, if it starts at rest.",
+            "No spring does that. The card has speed when it gets there."
+          ]
+        }
+      ],
+      "keep": "A spring pulls and its damping brakes. A damping ratio of 1 is the edge between swinging and creeping.",
+      "sources": [
+        "Wikipedia, Damping: damping ratio, critical damping and overshoot",
+        "Android Developers, Customize animations: spring"
+      ]
+    },
+    {
+      "id": "motion-caught",
+      "title": "Caught half way",
+      "about": "Send a card back while it is still moving",
+      "minutes": 4,
+      "plain": "Interrupted animation, velocity",
+      "also": [
+        "interruptible animation",
+        "velocity handoff",
+        "animation jumps",
+        "jank",
+        "gesture animation",
+        "fling",
+        "swipe back"
+      ],
+      "needs": [
+        "motion-spring"
+      ],
+      "guess": {
+        "ask": "You run through a room, and somebody calls you back. What do your legs do first?",
+        "options": [
+          "They stand still at once, then you run back",
+          "They brake: you go on a little, and then turn",
+          "You run back at full speed at once"
+        ],
+        "right": 1,
+        "then": "Your body keeps its speed until something takes it away. A card that is turned back looks right when it does the same."
+      },
+      "move": {
+        "visual": "programming-motion-caught",
+        "say": "A card slides to the right. At the [e:point] a finger sends it back. Pull the point to another place. Below is the card's speed, to the right above the line and to the left below it.",
+        "tasks": [
+          {
+            "check": "most",
+            "ask": "Leave \"Start again\" on. Find the place where the speed makes its largest [c:jump].",
+            "done": "In the middle the card is fastest, 18 cm/s. In the next moment it is 0, and the card starts again from rest. That is seen as a jerk."
+          },
+          {
+            "check": "least",
+            "ask": "Find a place where it jumps by less than 10 cm/s.",
+            "done": "Close to its start and its end the card is slow, so less speed is lost. If you only try it there, you may miss the fault."
+          },
+          {
+            "check": "keep",
+            "ask": "Choose \"Keep the speed\", and pull the point to the middle again.",
+            "done": "The speed has no jump now. The card goes on a little, slows down and turns. So the first [b:dots] after the point still go to the right."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A movement has a place and a speed at each moment. When an easing curve with a soft start is started again, it has the right **place**, but a **speed** of 0. The speed that the card had is lost from one frame to the next.",
+          "So the new movement must take over both. A [[motion-spring|spring]] does that by itself: it keeps the speed `v`, and only the goal changes. The same holds when a finger lets go of a card: the finger's speed is the first speed of the spring."
+        ],
+        "code": [
+          "# start again",
+          "start = x",
+          "time = 0",
+          "",
+          "# keep the speed",
+          "goal = 0",
+          "# x and v stay as they are"
+        ],
+        "terms": [
+          [
+            "Interrupted",
+            "Given a new goal before the old one is reached"
+          ]
+        ],
+        "more": [
+          "The way is 6 cm long and takes 0.5 s, with the curve $3u^2 - 2u^3$. \"Start again\" uses that curve for the way back too. \"Keep the speed\" uses a spring with a damping ratio of 1. Play shows it a little slower than it is.",
+          "An easing curve that sets off at once makes a jump too: to the speed it starts with. There are also curves with a fixed time that can begin with a given speed."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A menu opens and closes by an easing curve that starts slowly and stops slowly. Half way it is closed again, and the program starts the curve anew from where the menu is. What is wrong?",
+          "options": [
+            "The place jumps",
+            "The speed jumps to 0",
+            "Nothing, place and speed fit"
+          ],
+          "right": 1,
+          "why": [
+            "The new curve begins where the menu is, so the place is right.",
+            "This curve begins at rest, but the menu was moving.",
+            "Only the place fits."
+          ]
+        },
+        {
+          "ask": "A card goes 8 cm in 0.4 s. With its easing curve, the highest speed is 1.5 times the average. How fast is it at most, in cm/s?",
+          "number": 30,
+          "hint": "The average is the way divided by the time.",
+          "why": "8 ÷ 0.4 = 20 cm/s, and 1.5 × 20 = 30 cm/s.",
+          "unit": "cm/s"
+        },
+        {
+          "ask": "A card on a spring moves to the right with v = 12 cm/s. In this moment its goal is changed to the far left. What is v in the next instant, in cm/s?",
+          "number": 12,
+          "hint": "What does a change of the goal do to v?",
+          "why": "The goal changes only the pull. The speed then changes bit by bit, starting from 12.",
+          "unit": "cm/s"
+        },
+        {
+          "ask": "A finger pushes a card and lets go of it while moving. What speed should the card begin with?",
+          "options": [
+            "0",
+            "The speed of the finger",
+            "Always the same one"
+          ],
+          "right": 1,
+          "why": [
+            "Then it stops for a moment under the finger.",
+            "The card moved with the finger, so it goes on as it was.",
+            "That would be a jump, except when the finger happened to have this speed."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A finger pulls a card 3 cm in 0.15 s, evenly, and lets go. At what speed should the card go on, in cm/s?",
+          "number": 20,
+          "hint": "The way divided by the time.",
+          "why": "3 ÷ 0.15 = 20 cm/s.",
+          "unit": "cm/s"
+        },
+        {
+          "ask": "A card slides to the right at 18 cm/s, and is sent back by a program that starts a new curve from rest. By how many cm/s does its speed jump?",
+          "number": 18,
+          "hint": "What is the speed before it is sent back, and right after?",
+          "why": "From 18 to 0: a jump of 18 cm/s.",
+          "unit": "cm/s"
+        },
+        {
+          "ask": "A speed curve over time shows a sheet that is sent back. How do you see that no speed was lost?",
+          "options": [
+            "It has no step at that moment",
+            "It is at 0 at that moment",
+            "It ends at that moment"
+          ],
+          "right": 0,
+          "why": [
+            "The speed changes bit by bit, down through 0 and below.",
+            "That is the sign of a start from rest.",
+            "The movement goes on, only the other way."
+          ]
+        },
+        {
+          "ask": "Somebody tests a menu by opening it, waiting, and closing it. All looks well. Why should they also tap twice quickly?",
+          "options": [
+            "Then the menu is turned back while it moves",
+            "Then the menu opens twice",
+            "Then the phone is slower"
+          ],
+          "right": 0,
+          "why": [
+            "A jump of the speed is seen when a movement is interrupted, not when it may run to its end.",
+            "The second tap closes it again.",
+            "Two taps are little work for a phone."
+          ]
+        },
+        {
+          "ask": "A card on a spring is sent back while it moves to the right. What does it do first?",
+          "options": [
+            "It goes on to the right a little",
+            "It stands still for a moment",
+            "It jumps to the left"
+          ],
+          "right": 0,
+          "why": [
+            "It keeps its speed, and the spring has to brake it first.",
+            "It passes through a speed of 0, but only after it has been braked.",
+            "Its place has no jump."
+          ]
+        },
+        {
+          "ask": "A card is at x = 5 cm and has the speed 10 cm/s to the right. Nothing brakes it yet. Where is it 0.02 s later, in cm?",
+          "number": 5.2,
+          "hint": "How far does it get in 0.02 s?",
+          "why": "10 × 0.02 = 0.2 cm, and 5 + 0.2 = 5.2 cm.",
+          "unit": "cm"
+        }
+      ],
+      "keep": "When a movement gets a new goal, it has to take over the place and the speed.",
+      "sources": [
+        "Android Developers, Customize animations: spring and interruptions",
+        "W3C, CSS Easing Functions Level 1, section 2: easing functions"
+      ]
+    },
+    {
+      "id": "motion-legs",
+      "title": "Legs that find the ground",
+      "about": "Two bones, one triangle, any stair",
+      "minutes": 5,
+      "plain": "Inverse kinematics with two bones",
+      "also": [
+        "ik",
+        "two bone ik",
+        "foot placement",
+        "character animation",
+        "robot arm",
+        "law of cosines",
+        "procedural animation",
+        "knee angle"
+      ],
+      "needs": [
+        "trig-any-triangle"
+      ],
+      "guess": {
+        "ask": "A game character stands with one foot on a step. The game knows where the hip is, and where the foot has to be. How does it find the angle of the knee?",
+        "options": [
+          "Somebody drew a picture for each step",
+          "It calculates it from the three sides of a triangle",
+          "It tries random angles"
+        ],
+        "right": 1,
+        "then": "Thigh and shin have fixed lengths, and the distance from hip to foot is known. Three sides fix all angles of a triangle."
+      },
+      "move": {
+        "visual": "programming-motion-legs",
+        "say": "A creature on stairs. Pull it by the [e:point] on its back: the feet look for the ground, and the knees follow. The dashed line from hip to foot is d.",
+        "tasks": [
+          {
+            "check": "square",
+            "ask": "On the flat ground at the left, lower the body until both knees have about 90°.",
+            "done": "Each bone is 50 long. At 90° the distance d is about 71, as in half a square with sides of 50."
+          },
+          {
+            "check": "stairs",
+            "ask": "Now pull it to where its feet stand at different heights, and both reach the ground.",
+            "done": "The foot on the higher ground is nearer to the hip. Its d is smaller, so its knee is bent more."
+          },
+          {
+            "check": "reach",
+            "ask": "Lift the body until a foot can't reach its place.",
+            "done": "Two bones of 50 reach 100 at most, and then the leg is straight. A game could lower the body now."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Hip, knee and foot are a triangle. Two sides are the bones, a and b, and the third is the distance d from the hip to where the foot should be. The **law of cosines** gives the angle of the knee.",
+          "To go from the place of the foot back to the angles is called **inverse kinematics**. The other way round, from the angles to the foot, is forward kinematics.",
+          "There are two answers: the knee can bend forward or back, with the same d. The switch shows both. A program has to choose one and stay with it, or the knee snaps to and fro."
+        ],
+        "formula": "\\cos(\\text{knee}) = \\frac{a^2 + b^2 - d^2}{2ab}",
+        "terms": [
+          [
+            "Out of reach",
+            "d is larger than a + b, or smaller than the difference of a and b"
+          ]
+        ],
+        "more": [
+          "The drawing is flat. In space the knee can also turn around the line from hip to foot, so a program is told a direction for it. A leg of a robot or an arm with two bones works the same. With more joints there can be endlessly many answers. The rule itself is in \"[[trig-any-triangle]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A leg has two bones of 40 and 30. How far from the hip can its foot be, at most?",
+          "number": 70,
+          "hint": "The leg is straight then.",
+          "why": "40 + 30 = 70."
+        },
+        {
+          "ask": "A robot's leg has bones of 30 and 40. Its foot is 50 from the hip. What is the angle of the knee, in degrees? $\\cos(\\text{knee}) = \\frac{a^2 + b^2 - d^2}{2ab}$",
+          "number": 90,
+          "hint": "Work out 30² + 40² − 50² first.",
+          "why": "900 + 1600 − 2500 = 0, and the angle with the cosine 0 is 90°.",
+          "unit": "°"
+        },
+        {
+          "ask": "A character walks up a slope. Its front foot stands higher than its back foot, and both are equally far from the hip to the side. Which knee is bent more?",
+          "options": [
+            "The front one",
+            "The back one",
+            "Both the same"
+          ],
+          "right": 0,
+          "why": [
+            "Its foot is nearer to the hip, so d is smaller.",
+            "Its foot is lower and farther from the hip, so this leg is straighter.",
+            "That is so on flat ground."
+          ]
+        },
+        {
+          "ask": "From one frame to the next, a character's knee snaps from front to back, though the foot hardly moved. What happened?",
+          "options": [
+            "The bones have changed their length",
+            "The program took the other one of two answers",
+            "The foot is out of reach"
+          ],
+          "right": 1,
+          "why": [
+            "The lengths are fixed.",
+            "Both fit the same distance. The program must stay with one side.",
+            "Then the leg would be straight."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Both bones of a leg are 50 long, and the foot is 50 from the hip. What is the angle of the knee, in degrees?",
+          "number": 60,
+          "hint": "What kind of triangle has three equal sides?",
+          "why": "All three sides are 50, so each angle is 60°.",
+          "unit": "°"
+        },
+        {
+          "ask": "The arm of a robot has parts of 40 and 30. How near to its shoulder can its hand get, at the nearest?",
+          "number": 10,
+          "hint": "It folds up completely.",
+          "why": "40 − 30 = 10."
+        },
+        {
+          "ask": "Both bones of a leg are 50 long, and the knee has 180°. How far is the foot from the hip?",
+          "number": 100,
+          "hint": "180° is a straight leg.",
+          "why": "50 + 50 = 100."
+        },
+        {
+          "ask": "A leg with two bones of 50 has to reach a stone that is 120 away from the hip. What can the program do?",
+          "options": [
+            "Bend the knee more",
+            "Move the body nearer",
+            "Take the other side for the knee"
+          ],
+          "right": 1,
+          "why": [
+            "That makes the leg shorter.",
+            "100 is the most the leg can reach, so the hip has to come nearer.",
+            "Both sides reach equally far."
+          ]
+        },
+        {
+          "ask": "What is given and what is looked for in inverse kinematics?",
+          "options": [
+            "Given the angles, looked for is the foot's place",
+            "Given the foot's place, looked for are the angles",
+            "Given the speed, looked for is the way"
+          ],
+          "right": 1,
+          "why": [
+            "That is forward kinematics.",
+            "You say where the foot should be, and the angles are worked out.",
+            "That has nothing to do with joints."
+          ]
+        },
+        {
+          "ask": "A character lowers its hip, and its feet stay where they are. What happens to the angles of its knees?",
+          "options": [
+            "They get smaller",
+            "They get larger",
+            "They stay the same"
+          ],
+          "right": 0,
+          "why": [
+            "d gets smaller, so the bones fold up more.",
+            "The legs get straighter only when the hip goes up.",
+            "The bones keep their length, so the angle has to change."
+          ]
+        }
+      ],
+      "keep": "The hip, the knee and the foot make a triangle. Its three sides give the angle of the knee.",
+      "sources": [
+        "Ryan Juckett, Analytic Two-Bone IK in 2D",
+        "Wikipedia, Inverse kinematics"
+      ]
+    },
+    {
+      "id": "motion-keys",
+      "title": "Between the key pictures",
+      "about": "Five heights for a drone, and what lies between",
+      "minutes": 5,
+      "plain": "Keyframes and splines",
+      "also": [
+        "keyframe",
+        "catmull-rom",
+        "hermite spline",
+        "interpolation",
+        "tweening",
+        "camera path",
+        "graph editor",
+        "monotone cubic"
+      ],
+      "needs": [
+        "motion-ease",
+        "curve-join"
+      ],
+      "guess": {
+        "ask": "A drone should be at 2 m, then twice at 0 m, then at 2 m. A program draws a smooth curve through these heights. At each one the curve runs as steeply as a line from the height before to the height after. Where is the drone between the two zeros?",
+        "options": [
+          "On the ground",
+          "A little above the ground",
+          "Below the ground"
+        ],
+        "right": 2,
+        "then": "The curve comes down to the first zero and leaves the second one upward. So between them it swings through below."
+      },
+      "move": {
+        "visual": "programming-motion-keys",
+        "say": "The heights of a drone are set at five moments, the [a:keys]. All between them is filled in by a rule. Pull the keys up and down, and press Play.",
+        "tasks": [
+          {
+            "check": "smooth",
+            "ask": "With straight lines the speed jumps at each key. Choose \"Smooth\".",
+            "done": "The corners are gone. At each key between, the curve runs as steeply as a line from the key before to the key after."
+          },
+          {
+            "check": "dip",
+            "ask": "Let the drone land: pull the keys at 2 s and at 3 s down to the ground. Leave the others up.",
+            "done": "Both keys are at 0, and yet the drone goes below the ground between them. The curve goes through the keys, but nobody told it to stay above 0."
+          },
+          {
+            "check": "held",
+            "ask": "Keep it on the ground: choose \"Stay within\".",
+            "done": "Now the curve is level in keys where it turns or rests. So it never leaves the heights of the two keys beside it."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **key** says where a thing is at one moment. What lies between is calculated. The curve needs a place and a slope in each key, and then a cubic curve fits from one to the next.",
+          "A common rule for the slope, **Catmull-Rom**, looks at the neighbors: the key after minus the key before, divided by the time between those two. It is smooth, but can swing past the keys.",
+          "The cure is to change only the slopes: level in each key where the heights turn or rest, and nowhere too steep. Then the curve stays between its keys."
+        ],
+        "formula": "\\text{slope}_k = \\frac{h_{k+1} - h_{k-1}}{2}",
+        "terms": [
+          [
+            "Key, keyframe",
+            "A moment for which the place is set by hand"
+          ],
+          [
+            "Spline",
+            "A smooth curve put together from pieces"
+          ]
+        ],
+        "more": [
+          "The keys are 1 s apart, so the slope is in meters per second. In the first and the last key the curve has the slope of the straight line there. \"Stay within\" takes 0 where the lines before and after don't both rise or both fall, and else a mean (the harmonic one) that stays near the smaller slope. The price: the curve can turn only in a key, and there the speed changes more suddenly."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The keys of a lamp are 1 s apart: 1 m, 2 m, 5 m. Which slope does the Catmull-Rom rule give in the middle key, in m/s?",
+          "number": 2,
+          "hint": "The key after minus the key before. How much time is between them?",
+          "why": "(5 − 1) ÷ 2 = 2 m/s.",
+          "unit": "m/s"
+        },
+        {
+          "ask": "A camera rests for a while: two keys have the same place. In the film it drifts a little between them, though it should stand still. What helps?",
+          "options": [
+            "Make the curve level in these two keys",
+            "Put the two keys farther apart",
+            "Play the film more slowly"
+          ],
+          "right": 0,
+          "why": [
+            "With slope 0 in both, and the same place, the curve between is a level line.",
+            "Then it drifts for longer.",
+            "It drifts all the same, only more slowly."
+          ]
+        },
+        {
+          "ask": "Between two keys at 0 m, a smooth curve has the slopes −2 m/s at the first and 2 m/s at the second, 1 s later. Half way, the height is (first slope − second slope) ÷ 8. How many centimeters is it above (+) or below (−) 0?",
+          "number": -50,
+          "hint": "What is −2 − 2?",
+          "why": "−4 ÷ 8 = −0.5 m, so −50 cm: below 0.",
+          "unit": "cm"
+        },
+        {
+          "ask": "What is the fault of straight lines from key to key?",
+          "options": [
+            "They miss the keys",
+            "The speed jumps at the keys",
+            "They go past the keys"
+          ],
+          "right": 1,
+          "why": [
+            "They go exactly through them.",
+            "The slope is the speed, and it changes at once in a corner.",
+            "A straight line stays between its two ends."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A boat is keyed at 0 m, 4 m and 6 m, each 1 s apart. Which slope does Catmull-Rom give in the middle, in m/s?",
+          "number": 3,
+          "hint": "It looks at the key before and the key after.",
+          "why": "(6 − 0) ÷ 2 = 3 m/s.",
+          "unit": "m/s"
+        },
+        {
+          "ask": "A kite is keyed at 3 m, 5 m and 3 m, each 1 s apart. Which slope does Catmull-Rom give in the middle key, in m/s?",
+          "number": 0,
+          "hint": "The key after minus the key before.",
+          "why": "(3 − 3) ÷ 2 = 0. The curve is level at the top.",
+          "unit": "m/s"
+        },
+        {
+          "ask": "A lamp goes along straight lines from 2 m at 1 s to 5 m at 2 s. How high is it at 1.5 s, in meters?",
+          "number": 3.5,
+          "hint": "It is half way in time.",
+          "why": "Half way between 2 and 5 is 3.5 m.",
+          "unit": "m"
+        },
+        {
+          "ask": "The brightness of a lamp is keyed: 0%, 100%, 100%, 0%. A smooth curve has in each key the slope of a line from the key before to the key after. It goes up to 112.5% between the two middle keys. Why?",
+          "options": [
+            "It is still rising at the first 100%",
+            "One of the keys was set wrongly",
+            "The computer rounds the numbers"
+          ],
+          "right": 0,
+          "why": [
+            "A line from 0% to the second 100% rises. So the curve goes past 100% and turns in between.",
+            "All four keys are met exactly.",
+            "Rounding makes far smaller errors."
+          ]
+        },
+        {
+          "ask": "When is a smooth curve that swings a little past its keys no fault?",
+          "options": [
+            "When the thing could really swing there",
+            "When a wall is there",
+            "When the value is a part of a whole, from 0% to 100%"
+          ],
+          "right": 0,
+          "why": [
+            "An arm or a branch may go a little farther and come back.",
+            "Then the thing goes into the wall.",
+            "Less than 0% or more than 100% doesn't exist there."
+          ]
+        },
+        {
+          "ask": "Why does a person set only some keys, and not each frame?",
+          "options": [
+            "Few keys are quick to change, and the rest follows",
+            "A screen shows only the keys",
+            "The keys have to be equally far apart"
+          ],
+          "right": 0,
+          "why": [
+            "Move one key, and the frames around it are calculated again.",
+            "It shows the frames between as well.",
+            "They can be at any moments."
+          ]
+        }
+      ],
+      "keep": "Keys say where a thing is, and their slopes say how it gets there. A smooth curve can swing past its keys.",
+      "sources": [
+        "Wikipedia, Cubic Hermite spline: Catmull-Rom spline",
+        "Wikipedia, Monotone cubic interpolation",
+        "SciPy documentation, PchipInterpolator: slopes as a harmonic mean, after Fritsch and Butland (1984)"
+      ]
+    }
+  ]
+}
