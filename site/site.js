@@ -33,6 +33,7 @@ const mixed = (list) => { const l = [...list]; for (let i = l.length - 1; i > 0;
 //   kolahal-learn:<id>        what one has done: { done: { lesson: day }, states: { "lesson:0": { step, due } }, days: [day], last, at }
 //                             last is the lesson done last, and at the one that was begun
 //   kolahal-learn:theme       light or dark. Without it, the system's
+//   kolahal-learn:questions   "off" when nothing is asked: no questions at the end of a lesson, no review. Without it, on
 //   kolahal-learn:voice       there when lessons for small children are read aloud
 //   kolahal-learn:back        there when the learner has done or begun something: the first page looks at it before it is drawn
 
@@ -58,6 +59,21 @@ function flag() {
   const on = began(record());
   if (on) kept.set('back', '1'); else kept.drop('back');
   root.classList.toggle('back', on);
+}
+/** Opened by a link with ?read: no questions for this visit, whatever is kept. */
+let reading = false;
+const visited = () => { if (/[?&]read\b/.test(location.search)) reading = true; };
+visited();
+/** Whether there are questions. asking(true) and asking(false) turn them on and off. */
+function asking(to) {
+  if (to !== undefined) {
+    reading = false;
+    if (to) kept.drop('questions'); else kept.set('questions', 'off');
+    if (/[?&]read\b/.test(location.search)) history.replaceState(history.state, '', location.pathname);
+  }
+  const on = !reading && kept.get('questions') !== 'off';
+  root.classList.toggle('no-questions', !on);
+  return on;
 }
 const nameOf = (person) => person.name || 'No name yet';
 
@@ -120,7 +136,8 @@ function hook() {
     if (top < 0) scrollBy(0, top);
   };
   Object.defineProperties(host, { canSpeak: { get: () => voice.can }, reading: { get: () => !!kept.get('voice'), set(on) { if (on) kept.set('voice', '1'); else kept.drop('voice'); } } });
-  Object.assign(host, { speak: voice.speak, hush: voice.hush });
+  Object.defineProperty(host, 'questions', { get: () => asking() });
+  Object.assign(host, { speak: voice.speak, hush: voice.hush, whole: true, noQuestions: () => { asking(false); asks(); mark(); }, switch: 'Questions are off. The switch is on the page You.' });
 }
 /** What of the kit is still running ends with its page. */
 function leave() {
@@ -148,8 +165,8 @@ async function mark() {
     const mine = all.filter((l) => l.key.startsWith(e.dataset.count)), done = mine.filter((l) => l.id in r.done).length;
     e.textContent = done === 0 ? many(mine.length, 'lesson') : done === mine.length ? `${mine.length === 1 ? '1 lesson' : `All ${mine.length} lessons`} done` : `${done} of ${mine.length} lessons done`;
   }
-  const due = dueOf(all, r).length, pill = $('.nav [data-for=review] .pill');
-  $('.due', pill)?.remove();
+  const due = asking() ? dueOf(all, r).length : 0, pill = $('.nav [data-for=review] .pill');
+  for (const e of $$('.due, .said', pill)) e.remove();
   if (due) pill.append(el('span', { class: 'due' }, String(due)), el('span', { class: 'said' }, ` ${many(due, 'question')} today`));
 }
 
@@ -180,7 +197,7 @@ const PAGES = {
     if (!began(record())) tryOut($('.try', main)).catch(() => {});
     const all = await lessons(), r = record(), box = $('.again', main);
     if (page !== main || !began(r)) return;
-    const next = nextOf(all, r), due = dueOf(all, r).length, row = streak(r.days, today());
+    const next = nextOf(all, r), due = asking() ? dueOf(all, r).length : 0, row = streak(r.days, today());
     box.replaceChildren();
     if (next) {
       const picture = el('div', { class: 'picture stage', 'aria-hidden': 'true' });
@@ -217,11 +234,8 @@ const PAGES = {
     }
     if (page !== main) return;
     let saved = false;
-    answered = (_, right, got) => {
-      if (saved || got.length < data.questions.length) return;
-      saved = true;
+    host.finished = () => {
       change((r) => {
-        for (const { id: q, ...s } of learned(data, got, r.states, today())) r.states[q] = s;
         r.done[id] ??= today();
         r.last = id;
         if (r.at === id) delete r.at;
@@ -229,9 +243,19 @@ const PAGES = {
       });
       mark();
     };
-    host.later = id in record().done ? 'They come back in Review.' : 'They come back tomorrow, in Review.';
+    answered = (_, right, got) => {
+      if (saved || got.length < data.questions.length) return;
+      saved = true;
+      change((r) => { for (const { id: q, ...s } of learned(data, got, r.states, today())) r.states[q] = s; });
+      mark();
+    };
+    host.later = Object.keys(record().states).some((q) => q.startsWith(`${id}:`)) ? 'They come back in Review.' : 'They come back tomorrow, in Review.';
     host.done = (_, results, then) => go(then === 'next' && next ? new URL(next, location.href).href : at(`${up[0]}/#${up[1]}`));
     $('#lesson').addEventListener('click', () => { if (!(id in record().done)) change((r) => { r.at = id; }); }, { once: true });
+    // The way to the switch that is on every lesson. It shows this one again, as it is then.
+    const b = $('#asking', main);
+    asks();
+    b.addEventListener('click', () => { asking(!asking()); saved = false; asks(); mark(); lesson(data); scrollTo(0, 0); });
     lesson(data);
     // The next one is there before it is asked for.
     if (next) idle(async () => { const to = new URL(next, location.href).href, doc = await fetched(to); const m = $('#main', doc); const d = await get(m.dataset.url); await scripts(d.files); });
@@ -241,6 +265,11 @@ const PAGES = {
     const page = main, state = $('#state', main), sheet = $('.sheet', main), rest = $('#rest', main);
     sheet.hidden = true;
     rest.replaceChildren();
+    if (!asking()) {
+      state.textContent = 'Questions are off, so nothing comes back here.';
+      rest.append(el('p', {}, el('button', { type: 'button', class: 'tonal', onclick: () => { asking(true); mark(); PAGES.review(); } }, 'Turn questions on')));
+      return;
+    }
     let all, list = [], missing = 0;
     try { all = await lessons(); } catch { state.textContent = 'The lessons can\'t be loaded. Try again with a connection.'; return; }
     const r = record(), due = dueOf(all, r);
@@ -289,6 +318,8 @@ const PAGES = {
 
   you() {
     learners();
+    for (const b of $$('[data-asking-is]', main)) b.addEventListener('click', () => { asking(b.dataset.askingIs === 'on'); asks(); mark(); });
+    asks();
     for (const b of $$('[data-theme-is]', main)) b.addEventListener('click', () => theme(b.dataset.themeIs));
     theme();
     $('#export', main).addEventListener('click', () => {
@@ -304,6 +335,12 @@ const PAGES = {
     file.addEventListener('change', async () => { const f = file.files[0]; file.value = ''; if (f) told(take(await f.text())); });
   },
 };
+/** What the page has for turning questions on and off, as it is now. */
+function asks() {
+  const on = asking(), b = $('#asking', main);
+  if (b) { b.textContent = on ? "Don't show questions" : 'Show questions'; b.hidden = false; }
+  for (const x of $$('[data-asking-is]', main)) x.setAttribute('aria-pressed', String((x.dataset.askingIs === 'on') === on));
+}
 const been = (r) => { if (!r.days.includes(today())) r.days.push(today()); };
 const idle = (act) => setTimeout(() => act().catch(() => {}), 1500);
 
@@ -422,14 +459,14 @@ function learners() {
   function edit(one) {
     dialog(one.name ? 'Edit' : 'Add a name', one.name, names((p, name) => { p.list.find((x) => x.id === one.id).name = name; }), people().list.length === 1 && !one.name && !began(record(one.id)) ? null : () => {
       const r = record(one.id), count = Object.keys(r.done).length;
-      sure(`Delete ${one.name || 'this learner'}?`, `${count ? `${many(count, 'lesson')} and the review go` : 'Everything of this learner goes'} from this device. This can't be undone.`, () => {
+      sure(`Delete ${one.name || 'this learner'}?`, `${count ? `${many(count, 'lesson')} ${asking() ? 'and the review go' : count === 1 ? 'goes' : 'go'}` : 'Everything of this learner goes'} from this device. This can't be undone.`, () => {
         kept.drop(one.id);
         names((p) => { p.list = p.list.filter((x) => x.id !== one.id); if (!p.list.length) p.list = [{ id: fresh(p), name: '' }]; p.now = p.list[0].id; })();
       });
     });
   }
 }
-const fresh = (p) => { let id; do id = Math.random().toString(36).slice(2, 8); while (!id || /^(people|theme|back|voice)$/.test(id) || p.list.some((x) => x.id === id)); return id; };
+const fresh = (p) => { let id; do id = Math.random().toString(36).slice(2, 8); while (!id || /^(people|theme|back|voice|questions)$/.test(id) || p.list.some((x) => x.id === id)); return id; };
 function open(box) {
   document.body.append(box);
   box.addEventListener('close', () => box.remove());
@@ -549,10 +586,12 @@ addEventListener('popstate', () => {
 addEventListener('pagehide', () => { voice.hush(); history.replaceState({ ...history.state, n: place, y: scrollY }, ''); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) voice.hush(); });
 // Another tab changed what is kept.
-addEventListener('storage', (e) => { if (!e.key || e.key.startsWith(KEY)) { flag(); mark().catch(() => {}); if (root.dataset.page === 'you') learners(); } });
+addEventListener('storage', (e) => { if (!e.key || e.key.startsWith(KEY)) { flag(); asks(); mark().catch(() => {}); if (root.dataset.page === 'you') learners(); } });
 
 function start() {
   path = location.pathname;
+  visited();
+  asking();
   mark().catch(() => {});
   Promise.resolve(PAGES[root.dataset.page]?.()).catch((e) => console.error(e));
 }

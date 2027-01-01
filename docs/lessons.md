@@ -2,30 +2,39 @@
 
 A lesson takes three to five minutes and teaches one idea. It is two things:
 
-- **Words**, in `courses/<subject>/<chapter>.json`: the question at the start, the tasks, the explanation, the questions.
+- **Words**, in `courses/<subject>/<chapter>.json`: the tasks, the explanation, the questions.
 - **One drawing**, in `lessons/<subject>-<lesson>.js`: something a finger moves, that shows the idea.
 
 The same files make the plugin for Kolahal and the website. `lessons/kit.js` draws the steps, the questions, the
 formulas, sliders and axes, so a lesson has none of that. `courses/chemistry/atoms.json` and
 `lessons/chemistry-build-an-atom.js` are the example to copy. Lessons for grades 1 and 2 have another form: see "For small children".
 
-## The five steps
+## The steps
 
-1. **Guess.** A question about something the person has seen, before anything is explained. A wrong guess is fine: it
-   makes the answer worth finding. The options are what people really think, so the most common mistake is one of them.
-2. **Try it.** The drawing, one sentence that says what to do, and 1 to 4 tasks, each a little further than the last. A task is
+A lesson teaches first and asks last. Nobody has to answer anything to get through it.
+
+1. **Try it.** The drawing, one sentence that says what to do, and 1 to 4 tasks, each a little further than the last. A task is
    something to reach ("make the area as large as you can"), not something to read. What `done` says is what the person
    should notice in what they made.
-3. **What it is called.** The words and the formula for what was seen, in the same colors as in the drawing. Nothing comes
+2. **What it is.** The words and the formula for what was seen, in the same colors as in the drawing. Nothing comes
    up here that the drawing didn't show.
-4. **Questions.** 3 to 5. They ask for the idea in a new case, not for a sentence from the step before. At least one is
-   worked out as a number where the subject has numbers. A wrong answer gets the reason it is wrong.
-5. **Remember.** One sentence that is worth knowing in ten years.
+3. **Remember.** One sentence that is worth knowing in ten years, and the sources. Here the lesson is done.
+
+After that it offers **Check yourself**: the question in `guess`, then those in `questions`.
+
+- `guess` is about something everyone has seen. The options are what people really think, so the most common mistake is one of them, and `then`
+  says why the right one is right. It is asked after the lesson, so `then` doesn't promise that something will be shown later.
+- `questions`, 3 to 5, ask for the idea in a new case, not for a sentence from the step before. At least one is
+  worked out as a number where the subject has numbers. A wrong answer gets the reason it is wrong.
+
+A person can turn all questions off. Then a lesson is one page on the website: the drawing, what it is, Remember, the terms, the small print and the
+sources. So no text of the lesson says "as you answered" or counts on a question, and the words in `name` make sense right below the drawing.
+In Kolahal it keeps its three steps, since a card there has a greatest height.
 
 ## Words
 
 - Write for the grade the chapter is for, and for someone who learns alone. Short sentences. A technical word is explained where it first comes up, and then used.
-- What is true, no more. If a drawing leaves something out or isn't to scale, say so in step 3 (`more`).
+- What is true, no more. If a drawing leaves something out or isn't to scale, say so in `more`.
 - No "simply", "just", "obviously" or "easy", no exclamation marks, no praise, no jokes that need explaining, no emoji.
 - No long dashes. A minus sign is `−` in words and `-` in a formula. A space between number and unit: 5 m, 20 °C, but 20%.
 - SI units. Everyday things that are known everywhere.
@@ -90,7 +99,7 @@ visual('physics-lever', (stage, options) => {
 - Change your own variables, then call `stage.update()`. The controls call it by themselves. Everything is drawn from the variables in one function, given to `stage.drawn(draw)`.
 - Keep the numbers (the physics, the counting) in functions of their own, apart from the drawing.
 - A step is at most 1190 px tall on a phone 328 px wide, drawing and texts together: `look.mjs` says when it is more. That is about three short
-  paragraphs and two or three formulas in step 3.
+  paragraphs and two or three formulas in "What it is".
 - The drawing is about 360 units wide and at most 330 tall. It is shown 300 to 450 px wide, so texts (13 units, `strong` 15) stay
   readable, and so few are needed: a letter or a value by the thing it belongs to. Texts never lie on each other or go outside.
 - It looks complete before it is touched, and also when nothing moves (`stage.calm`: the phone's animations are off).
@@ -135,12 +144,14 @@ still for that many seconds, and site/film/frame.js says what else there is.
 
 The subject `first` is for grades 1 and 2, for children who don't read yet or read slowly. Its lessons have `"young": true`, and a form of their own: one
 short sentence at a time, which a voice can read aloud, and everything else is a picture. `courses/first/clock.json` and `lessons/first-clock.js` are
-the example to copy. There is no guess, no formula and no practice, and nothing comes back for review. The steps:
+the example to copy. There is no `guess`, no formula and no practice, and nothing comes back for review. The steps:
 
 1. **Move.** 1 to 3 tasks with the drawing. The first one shows where to pull.
 2. **Name.** One sentence that says what was seen, with a drawing.
-3. **Questions.** 2 or 3. The first has 2 pictures to choose from, the others 2 or 3, or something to move. After a wrong picture the right one is shown at once.
-4. **Keep.** One sentence with a picture, and a few words for the grown-up.
+3. **Keep.** One sentence with a picture, and a few words for the grown-up. Here the lesson is done.
+
+After that come its **questions**, for a child who wants them, unless questions are turned off. 2 or 3: the first has 2 pictures to choose from, the others 2 or 3, or something to
+move. After a wrong picture the right one is shown at once.
 
 ```json
 {
@@ -217,6 +228,6 @@ pictures as a child who can't read: is it clear what to do without the sentence?
 tools/run.sh look.mjs physics/forces --out /tmp/pics        # a chapter, or physics/forces/lever for one lesson
 ```
 
-It goes through each lesson as a person would, in light and dark, at two widths. It says what is wrong (texts on each other, buttons too small,
+It goes through each lesson as a person would, in light and dark, at two widths. With `--off` it does so with questions turned off. It says what is wrong (texts on each other, buttons too small,
 tasks that aren't reached, answers that aren't taken) and makes one picture with all steps of each lesson. **Look at every
 picture.** It needs Chrome or Chromium, and Node.

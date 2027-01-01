@@ -10,18 +10,27 @@ const load = (file) => loaded[file] ??= new Promise((good, bad) => {
   document.head.append(s);
 });
 let data = null, shown = '', answers = [];
-/** Answers are kept as they are given: the plugin reads them in its next run, also when a person leaves with Back. */
+/** What was done is kept at once: the plugin reads it in its next run, also when a person leaves with Back. A lesson without results is done, and nothing of it comes back. */
 const keep = () => kolahal.set('answers', JSON.stringify({ learner: data.learner, at: Date.now(), lesson: data.lesson?.id, results: answers }));
 Object.assign(host, {
   contents: false, // Back leads there
+  finished: async () => {
+    // Shown again before the plugin read the answers of the first time: these stay.
+    const had = JSON.parse(await kolahal.get('answers').catch(() => null));
+    if (had?.lesson === data.lesson.id && had.learner === data.learner && had.results.length) return;
+    answers = [];
+    keep();
+  },
   answered: (q, right, results) => {
     answers = [...answers.slice(0, results.length - 1), [q.id ?? results.length - 1, right]];
-    // A lesson counts once its last question is answered, a review from its first one.
+    // The answers of a lesson count once its last question is answered, those of a review from the first one.
     if (!data.lesson || results.length === data.lesson.questions.length) keep();
   },
   done: () => kolahal.run(data.nextId ? `lesson ${data.nextId}` : `subject ${data.subject}`),
   practiced: () => kolahal.run(data.what),
   hush: () => kolahal.hush?.(),
+  noQuestions: () => { host.questions = false; kolahal.set('questions', 'off'); },
+  switch: 'Questions are off. The switch is on the first page of Learn.',
 });
 /** The voice, from Kolahal 1.29.0: before it there is no button for it. Whether it is on is kept in the plugin's store. */
 async function voice() {
@@ -29,8 +38,12 @@ async function voice() {
   let on = (await kolahal.get('voice')) === '1';
   Object.defineProperty(host, 'reading', { get: () => on, set: (to) => { on = to; kolahal.set('voice', on ? '1' : null); } });
   host.canSpeak = true;
-  // One that was stopped gives false. An error is no voice, or a call: then the button goes, until the page is opened again.
-  host.speak = (text) => kolahal.speak(text, 'en').catch(() => { host.canSpeak = false; voiceChanged(); });
+  // One that was stopped gives false. Where the phone has nothing to speak with, the button goes. After any other error (a call, no touch yet) it stays.
+  host.speak = (text) => kolahal.speak(text, 'en').catch((e) => {
+    if (!/\bno (text to speech|(offline )?voice)\b/i.test(e?.message ?? e)) throw e;
+    host.canSpeak = false;
+    voiceChanged();
+  });
 }
 async function show(it) {
   if (!it || JSON.stringify(it) === shown) return;
@@ -38,6 +51,8 @@ async function show(it) {
   [data, answers] = [it, []];
   if (it.questions) return practice(it);
   host.later = it.later;
+  // From the store, not from the data: the page may be an old one, and the switch is on another.
+  host.questions = (await kolahal.get('questions').catch(() => null)) !== 'off';
   if (it.lesson.young) await Promise.all([load('young.js'), ready]);
   if (it.solid) await load('solid.js');
   await load(it.file);

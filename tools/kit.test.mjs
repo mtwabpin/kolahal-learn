@@ -58,3 +58,22 @@ test('sentences are read only with a voice, when it is on, and after a touch', a
   aloud.read();
   is.deepEqual(said, ['Two.', 'Three.', '-']);
 });
+test('after a sentence that could not be read the button tries again, and then turns the voice off', async () => {
+  const { aloud, host } = kit, tried = [], made = [], wait = () => new Promise((r) => { setTimeout(r, 1); });
+  Object.assign(kit, { document: { createElementNS: () => ({ setAttribute() {}, append() {} }), createElement: () => { const e = { classList: { toggle() {} }, append() {}, setAttribute() {}, addEventListener(type, f) { if (type === 'click') made.push(f); } }; return e; } } });
+  let busy = true;
+  Object.assign(host, { canSpeak: true, reading: false, hush: () => tried.push('-'), speak: (t) => { tried.push(t); return busy ? Promise.reject(new Error("Can't speak during a call")) : Promise.resolve(true); } });
+  aloud.touched = true;
+  aloud.button();
+  const tap = () => made.at(-1)({ timeStamp: 1e4 });
+  aloud.now = 'One.';
+  tap();
+  await wait();
+  busy = false;
+  tap();
+  await wait();
+  is.equal(host.reading, true);
+  tap();
+  is.equal(host.reading, false);
+  is.deepEqual(tried, ['One.', 'One.', '-']);
+});

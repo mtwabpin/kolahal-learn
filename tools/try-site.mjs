@@ -47,11 +47,13 @@ async function answer(q, right = true) {
   if (!right) { await type(987654); await b.js(`for (let i = 0; i < 6; i++) document.querySelector('.keys [aria-label=Delete]').click()`); }
   await type(q.number);
 }
-/** From the first step of a lesson to its last. wrong is the place of a question to get wrong. */
-async function through(key, wrong = -1) {
+/** What asks something and can be seen, as the page is now: empty before a lesson is done, and everywhere once questions are turned off. */
+const asking = () => b.js(`[...document.querySelectorAll('.options, .keys, .offer, .check, #lesson .quiet, [data-question], .pick, .due, .asks, a[href$="review/"]')].filter((e) => e.checkVisibility()).map((e) => e.className || e.localName).join(', ')`);
+/** Opens a page, and waits until it is as a person sees it. */
+const opened = async (url, ready) => { await b.open(url); await until(ready); await sleep(150); };
+/** From the first step of a lesson to what to remember, and with [questions] on through these and back. wrong is the place of one to get wrong. */
+async function through(key, wrong = -1, questions = true) {
   const l = data[key];
-  await click('.options button:first-child');
-  await click('.foot button:last-child');
   for (const [i, t] of l.move.tasks.entries()) {
     await until('!!window.learn?.drawn');
     await b.js(`void learn.drawn.solve[${JSON.stringify(t.check)}]()`);
@@ -59,8 +61,12 @@ async function through(key, wrong = -1) {
     if (i + 1 < l.move.tasks.length) await click('.task button');
   }
   await click('.foot button:last-child');
+  is('nothing was asked before the lesson is done', !await b.js(`document.querySelectorAll('.options, .keys, .offer').length`));
   await click('.foot button:last-child');
-  for (const [i, q] of l.questions.entries()) { await answer(q, i !== wrong); await click('.foot button:last-child'); }
+  await until(`!!document.querySelector('.keep')`);
+  if (!questions) return;
+  await click('.offer .tonal');
+  for (const [i, q] of [...(l.guess ? [l.guess] : []), ...l.questions].entries()) { await answer(q, i !== wrong + (l.guess ? 1 : 0)); await click('.foot button:last-child'); }
   await until(`!!document.querySelector('.keep')`);
 }
 /** Whether the page is still the one that was loaded: a link that loads all again makes a new one. */
@@ -101,8 +107,8 @@ async function tap(selector) {
   await b.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await sleep(150);
 }
-/** From the first step of a lesson for small children to its last, with a wrong answer first. */
-async function throughSmall(l) {
+/** From the first step of a lesson for small children to what to keep, and with [questions] on through these and back, with a wrong answer first. */
+async function throughSmall(l, questions = true) {
   for (const t of l.move.tasks) {
     await until('!!window.learn?.drawn');
     await b.js(`void learn.drawn.solve[${JSON.stringify(t.check)}]()`);
@@ -110,6 +116,9 @@ async function throughSmall(l) {
     await click('.foot button:last-child');
   }
   await click('.foot button:last-child');
+  await until(`!!document.querySelector('.young .more')`);
+  if (!questions) return;
+  await click('.foot .check');
   for (const q of l.questions) {
     if (q.options) { await click(`.options button[data-option="${q.right ? 0 : 1}"]`); await click(`.options button[data-option="${q.right}"]`); } else { await b.js('void learn.drawn.solve.right()'); await click('.foot button:last-child'); }
     await until(`document.querySelector('.task').classList.contains('right')`);
@@ -138,25 +147,31 @@ try {
     await b.js('window.here = 1');
     await until(`!!document.querySelector('.try .task:not([hidden])') && document.querySelector('.try .stage svg, .try .stage canvas') !== null`);
     is('the first page has a drawing that works', await b.js(`document.querySelectorAll('.try .controls > *').length + document.querySelectorAll('.try .handle').length > 0`));
-    is('it asks for nothing but a guess', await b.js(`!localStorage.length`));
+    is('it keeps nothing of someone who only looks', await b.js(`!localStorage.length`));
     await click(`a.subject[href$="${subject}/"]`);
     await heading(first.subject);
     is('home → subject without loading again', await same());
     is('the first chapter is open', await b.js(`document.querySelector('.chapter').open`));
     await click(`[data-lesson="${first.id}"]`);
     await heading(first.title);
-    await until(`!!document.querySelector('#lesson .options')`);
+    await until('!!window.learn?.drawn');
     is('subject → lesson without loading again', await same());
+    is('a lesson begins with its drawing, and asks nothing', await b.js(`!!document.querySelector('#lesson .stage svg, #lesson .stage canvas') && !document.querySelector('#lesson :is(.options, .keys, .offer)')`));
     is('the title of the page follows', (await b.js('document.title')).startsWith(first.title));
+    await through(first.key, 0, false);
+    const read = await own();
+    is('the lesson is done without an answer, and nothing of it comes back', read?.done[first.id] > 20000 && !Object.keys(read.states).length);
+    is('the main button leads on, and the questions are beside it', /^Next/.test(await words('.foot button:last-child')) && (await words('.offer .tonal')) === 'Check yourself');
+    await b.js('running.go("try")');
     await through(first.key, 0);
     const r = await own();
-    is('the lesson is kept before its last button', r?.done[first.id] > 20000);
+    is('what was asked first counts, and nothing of it is kept', /^\d+ of (\d+)/.exec(await words('.words .small'))?.[1] === String(data[first.key].questions.length + 1), await words('.words .small'));
     is('its questions are kept', Object.keys(r.states).length === first.questions, JSON.stringify(r.states));
     await sleep(1800);
     const before = site.asked.length;
     await click('.foot button:last-child');
     await heading(second.title);
-    await until(`!!document.querySelector('#lesson .options')`);
+    await until(`!!document.querySelector('#lesson .stage svg, #lesson .stage canvas')`);
     is('lesson → next without loading again', await same());
     is('the next one was there before it was asked for', !site.asked.slice(before).some((p) => p.endsWith('/') || p.endsWith('.js')), site.asked.slice(before).join(' '));
     is('the answers are kept once', JSON.stringify((await own()).states) === JSON.stringify(r.states));
@@ -272,7 +287,7 @@ try {
       const none = await inject(`Object.defineProperty(window, 'speechSynthesis', { value: undefined })`);
       await b.open(page);
       await until('!!window.learn?.drawn');
-      is('first steps have four steps, and no button without a voice', await b.js(`document.querySelectorAll('#steps button').length === 4 && document.querySelector('.speaker').getBoundingClientRect().width === 0`));
+      is('first steps have three steps, and no button without a voice', await b.js(`document.querySelectorAll('#steps button').length === 3 && document.querySelector('.speaker').getBoundingClientRect().width === 0`));
       await throughSmall(l);
       await until(`document.querySelector('#steps .now') === document.querySelector('#steps').lastElementChild`);
       is('the last step has the words for grown-ups', !l.more || (await words('.more')).includes(l.more));
@@ -315,31 +330,118 @@ try {
       is('a voice that comes late brings the button', early);
       await away(late);
 
-      // The same lesson in the plugin, with a stand-in for what Kolahal gives a page.
+      // Lessons in the plugin, with a stand-in for what Kolahal gives a page.
       const { to } = plugin(join(dir, 'plugin')), file = pathToFileURL(join(to, 'web/lesson.html')).href;
-      const kolahal = (more) => `window.SAID = []; window.STORE = {}; window.kolahal = { data: ${JSON.stringify({ lesson: l, file: `${small.key.split('/').slice(0, 2).join('-')}.js`, solid: false, subject: 'first', learner: 1 }).replace(/</g, '\\u003c')}, get: async (k) => STORE[k] ?? null, set: async (k, v) => { STORE[k] = v; }, run(a) { SAID.push('run ' + a); } ${more} }`;
+      const kolahal = (more, { key } = small, kept = {}) => `window.SAID = []; window.STORE = ${JSON.stringify(kept)}; window.kolahal = { data: ${JSON.stringify({ lesson: data[key], file: `${key.split('/').slice(0, 2).join('-')}.js`, solid: false, subject: key.split('/')[0], learner: 1 }).replace(/</g, '\\u003c')}, get: async (k) => STORE[k] ?? null, set: async (k, v) => { STORE[k] = v; }, run(a) { SAID.push('run ' + a); } ${more} }`;
       const speaker = `document.querySelector('.speaker')?.getBoundingClientRect().width > 0`;
       const old = await inject(kolahal(''));
       await b.open(file);
       await until('!!window.learn?.drawn');
       is('in Kolahal 1.28.0 there is no button', !await b.js(speaker));
+      await throughSmall(l, false);
+      is('the lesson is done without an answer', JSON.parse(await b.js('STORE.answers')).lesson === small.id && !JSON.parse(await b.js('STORE.answers')).results.length);
+      await b.js('running.go("try")');
       await throughSmall(l);
+      await b.js('running.stop(); lesson(data.lesson)');
+      await throughSmall(l, false);
+      await sleep(100);
+      is('a lesson shown again keeps the answers that the plugin has not read yet', JSON.parse(await b.js('STORE.answers')).results.length === l.questions.length);
       await click('.foot button:last-child');
       is('and the lesson goes to its end', (await SAID()).at(-1) === 'run subject first' && JSON.parse(await b.js('STORE.answers')).results.length === l.questions.length);
       await away(old);
-      const newer = await inject(kolahal(`, speak: async (t, lang) => { SAID.push(lang + ' ' + t); if (window.BUSY) throw new Error('no voice'); return true; }, hush() { SAID.push('-'); }`));
+      const newer = await inject(kolahal(`, speak: async (t, lang) => { SAID.push(lang + ' ' + t); if (window.BUSY) throw new Error(BUSY); return true; }, hush() { SAID.push('-'); }`));
       await b.open(file);
       await until(speaker);
       await tap('.speaker');
       is('from 1.29.0 it reads, and keeps that it is on', (await SAID()).at(-1) === `en ${plain(l.move.tasks[0].ask)}` && await b.js('STORE.voice') === '1', (await SAID()).join(' | '));
-      await b.js(`BUSY = true; void learn.drawn.solve[${JSON.stringify(l.move.tasks[0].check)}]()`);
+      await b.js(`BUSY = "Can't speak during a call"; void learn.drawn.solve[${JSON.stringify(l.move.tasks[0].check)}]()`);
       await sleep(150);
-      is('an error ends in silence, and the button goes', !await b.js(speaker) && await b.js('STORE.voice') === '1' && b.errors.length === 0, b.errors.join(' '));
+      is('a call ends in silence, and the button stays on', await b.js(speaker) && await b.js('STORE.voice') === '1' && b.errors.length === 0, b.errors.join(' '));
+      await b.js('BUSY = null; SAID.length = 0');
+      await tap('.speaker');
+      is('the next tap tries again', (await SAID()).join() === `en ${plain(l.move.tasks[0].done)}` && await b.js('STORE.voice') === '1', (await SAID()).join(' | '));
+      await b.js('BUSY = "This phone has no offline voice for English"');
+      await tap('.task');
+      is('without a voice the button goes', !await b.js(speaker) && await b.js('STORE.voice') === '1' && b.errors.length === 0, b.errors.join(' '));
       await click('.foot button:last-child');
       await away(newer);
+
+      // Questions off in the plugin: the control in a lesson, and then every lesson.
+      const school = await inject(kolahal('', first));
+      await b.open(file);
+      await until('!!window.learn?.drawn');
+      await through(first.key, -1, false);
+      await click('.offer .quiet');
+      is('a lesson in the plugin can turn questions off', await b.js('STORE.questions') === 'off' && !await asking() && /Questions are off/.test(await words('#lesson')), await asking());
+      await away(school);
+      for (const one of [first, small]) {
+        const without = await inject(kolahal('', one, { questions: 'off' }));
+        await b.open(file);
+        await until('!!window.learn?.drawn');
+        let asks = await asking();
+        if (one === small) await throughSmall(data[one.key], false); else await through(one.key, -1, false);
+        asks += await asking();
+        is(`with questions off ${one.id} asks nothing in the plugin, and is done`, !asks && JSON.parse(await b.js('STORE.answers')).lesson === one.id, asks);
+        await away(without);
+      }
       await b.open(`${site.url}about/`);
       await b.js(`localStorage.clear()`);
     }
+
+    // Questions turned off: from the end of a lesson, and then nowhere.
+    await days(0);
+    await b.open(`${site.url}about/`);
+    await b.js(`localStorage.clear()`);
+    await opened(`${site.url}${first.key}/`, '!!window.learn?.drawn');
+    await through(first.key);
+    await days(2);
+    await opened(site.url, `!!document.querySelector('.go .title')`);
+    is('the first page has questions of two days ago', /for today/.test(await words('.again')) && !!await asking());
+    await opened(`${site.url}${first.key}/`, '!!window.learn?.drawn');
+    await through(first.key, -1, false);
+    await click('.offer .quiet');
+    is('the control at the end of a lesson turns them off', await b.js(`localStorage['kolahal-learn:questions']`) === 'off' && !await asking() && /switch is on the page You/.test(await words('#lesson')), await asking());
+    const PLACES = { home: ['', `!!document.querySelector('.go .title')`], subject: [`${subject}/`, `!!document.querySelector('.is-done')`], search: [`search/?q=${encodeURIComponent(first.title)}`, `!!document.querySelector('.found a')`], review: ['review/', `/Questions are off/.test(document.querySelector('#state').innerText)`], about: ['about/', '!!document.querySelector("h1")'], you: ['you/', `!!document.querySelector('.person')`] };
+    for (const [name, [path, ready]] of Object.entries(PLACES)) {
+      await opened(site.url + path, ready);
+      const asks = await asking(), said = name === 'you' ? '' : /.*\b(questions? (for|today)|check yourself|guess).*/i.exec(await words('body'))?.[0] ?? '';
+      is(`with questions off nothing asks: ${name}`, !asks && !said, asks || said);
+    }
+    await opened(`${site.url}${first.key}/`, '!!window.learn?.drawn');
+    const whole = await words('#lesson'), named = data[first.key];
+    is('a lesson is one page then: the drawing, what it is, what to remember and the sources', !await b.js(`document.querySelectorAll('#steps').length`) && !await asking() && /Remember/.test(whole) && /Sources/.test(whole) && (named.name.terms ?? []).every(([t]) => !/^[\w ]+$/.test(t) || whole.includes(t)), await asking());
+    await b.js(`void learn.drawn.solve[${JSON.stringify(named.move.tasks[0].check)}]()`);
+    await until(`document.querySelector('.task').classList.contains('right')`);
+    is('and its drawing works', true);
+    await b.js('window.here = 1');
+    await click('.foot button:last-child');
+    await heading(second.title);
+    await until(`!!document.querySelector('#lesson .stage svg, #lesson .stage canvas')`);
+    is('the next one is a page too', await same() && !await b.js(`document.querySelectorAll('#steps').length`));
+    if (small) {
+      await opened(`${site.url}${small.key}/`, '!!window.learn?.drawn');
+      const asks = await asking();
+      await throughSmall(data[small.key], false);
+      is('a lesson for small children keeps its steps, and asks nothing', !asks && !await asking() && await b.js(`document.querySelectorAll('#steps button').length`) === 3, asks || await asking());
+    }
+    const states = JSON.stringify((await own()).states);
+    await opened(`${site.url}you/`, `!!document.querySelector('[data-asking-is=off][aria-pressed=true]')`);
+    await click('[data-asking-is=on]');
+    is('the switch on You turns them on again, with all that was learned', await b.js(`!localStorage['kolahal-learn:questions'] && !document.documentElement.classList.contains('no-questions')`) && JSON.stringify((await own()).states) === states && states !== '{}' && !!await b.js(`document.querySelector('.nav .due')`).catch(() => true));
+    await b.js(`localStorage['kolahal-learn:questions'] = 'off'`);
+    await opened(`${site.url}review/`, `!!document.querySelector('#rest button')`);
+    await click('#rest button');
+    await until(`!!document.querySelector('#lesson .big')`);
+    is('so does the button on Review, and its questions are there at once', await b.js(`!localStorage['kolahal-learn:questions'] && document.querySelector('.nav a[href$="review/"]').checkVisibility()`));
+    await opened(`${site.url}${first.key}/?read`, '!!window.learn?.drawn');
+    is('a link with ?read opens a lesson as a page', !await b.js(`document.querySelectorAll('#steps').length`) && !await asking() && !await b.js(`localStorage['kolahal-learn:questions'] ?? ''`));
+    await click('#asking');
+    is('and its control shows the questions again', await b.js(`document.querySelectorAll('#steps button').length === 3 && !/read/.test(location.search)`) && (await words('#asking')) === "Don't show questions");
+    await opened(`${site.url}${first.key}/`, '!!window.learn?.drawn');
+    is('without ?read it has its steps', await b.js(`document.querySelectorAll('#steps button').length`) === 3);
+    await days(0);
+    await b.open(`${site.url}about/`);
+    await b.js(`localStorage.clear()`);
 
     // By keyboard.
     await b.open(site.url);
@@ -369,7 +471,7 @@ try {
     // Without a connection.
     await b.open(`${site.url}${second.key}/`);
     await until('!!navigator.serviceWorker.controller');
-    await until(`!!document.querySelector('#lesson .options')`);
+    await until('!!window.learn?.drawn');
     await sleep(2500);
     await b.open(`${site.url}${subject}/`);
     await sleep(300);
@@ -397,23 +499,26 @@ try {
     await b.send('Page.addScriptToEvaluateOnNewDocument', { source: VOICE(false) });
     const today = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), done = made.lessons.filter((_, i) => i % 3 !== 2).slice(0, 9);
     const some = { done: Object.fromEntries(done.map((l) => [l.id, today - 2])), last: done.at(-1).id, days: [today - 2, today - 1, today], states: Object.fromEntries(done.flatMap((l, k) => Array.from({ length: 3 }, (_, i) => [`${l.id}:${i}`, { step: 1, due: today + k - 1 }]))) };
-    const PAGES = { home: '', 'home-back': '', subject: `${subject}/`, 'lesson-1': `${first.key}/`, 'lesson-2': `${first.key}/`, 'lesson-3': `${first.key}/`, 'lesson-4': `${first.key}/`, ...(small ? { 'small-subject': `${small.key.split('/')[0]}/`, 'small-lesson': `${small.key}/` } : {}), review: 'review/', 'review-later': 'review/', search: 'search/?q=ch', you: 'you/', about: 'about/', lost: '404.html' };
+    const PAGES = { home: '', 'home-back': '', subject: `${subject}/`, 'lesson-1': `${first.key}/`, 'lesson-2': `${first.key}/`, 'lesson-3': `${first.key}/`, 'lesson-4': `${first.key}/`, ...(small ? { 'small-subject': `${small.key.split('/')[0]}/`, 'small-lesson': `${small.key}/`, 'small-end': `${small.key}/` } : {}), 'off-home': '', 'off-lesson': `${first.key}/`, 'off-you': 'you/', 'off-review': 'review/', review: 'review/', 'review-later': 'review/', search: 'search/?q=ch', you: 'you/', about: 'about/', lost: '404.html' };
     for (const [name, path] of Object.entries(PAGES).filter(([n]) => !only || n.startsWith(only))) for (const theme of ['light', 'dark']) for (const width of [380, 1200]) {
       await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
       await b.size(width, width > 500 ? 860 : 780, 1);
       await b.open(`${site.url}about/`);
       await b.js(`localStorage.clear()`);
-      if (/back|subject|review|you|search|lesson/.test(name)) {
+      if (/back|subject|review|you|search|lesson|off|end/.test(name)) {
         const s = structuredClone(some);
         if (name === 'review-later') for (const x of Object.values(s.states)) x.due = Math.max(x.due, today + 1);
+        if (/^off/.test(name)) await b.js(`localStorage['kolahal-learn:questions'] = 'off'`);
         await b.js(`localStorage['kolahal-learn:a'] = ${JSON.stringify(JSON.stringify(s))}; localStorage['kolahal-learn:back'] = '1'; localStorage['kolahal-learn:people'] = '{"now":"a","list":[{"id":"a","name":"Ada"},{"id":"b","name":"Ben"}]}'`);
       }
       await b.open(`${site.url}${path}`);
       await sleep(500);
       if (name === 'small-lesson' && theme === 'dark') await b.js(`host.reading = true; voiceChanged()`);
-      const step = Number(/lesson-(\d)/.exec(name)?.[1] ?? 0);
-      if (step > 1) { await click('.options button:first-child'); await click('.foot button:last-child'); }
-      if (step > 2) for (let i = 2; i < step; i++) { await click('.foot button:last-child'); }
+      // The steps of a lesson, and the first of its questions after them.
+      const step = Number(/^lesson-(\d)/.exec(name)?.[1] ?? 0);
+      if (name === 'small-end') await b.js('running.go("keep")');
+      for (let i = 1; i < Math.min(step, 3); i++) await click('.foot button:last-child');
+      if (step > 3) await click('.offer .tonal');
       await sleep(step ? 300 : 100);
       for (const line of await b.js(SEEN)) is(`${name} ${theme} ${width}: ${line}`, false);
       const tall = Math.min(3000, await b.js('document.documentElement.scrollHeight'));

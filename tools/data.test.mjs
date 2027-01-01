@@ -57,6 +57,7 @@ test('its page can be read without JavaScript', () => {
   is.match(html, /The short hand shows the hour/);
   is.match(html, /For grown-ups/);
   is.doesNotMatch(html, /undefined|Guess|\[e:/);
+  is.ok(html.indexOf('<section class="asks">') > html.indexOf('For grown-ups'), 'its questions come last');
 });
 test('the example in docs/lessons.md is right', () => {
   const doc = readFileSync(join(ROOT, 'docs/lessons.md'), 'utf8'), l = JSON.parse(/## For small children[^]*?```json\n([^]*?)```/.exec(doc)[1]);

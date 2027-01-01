@@ -80,7 +80,7 @@ let bad = 0;
 try {
   for (const l of list) {
     writeFileSync(file, `<!doctype html><meta charset="utf-8"><base href="${pathToFileURL(join(ROOT, 'lessons'))}/"><style>${css()}</style><link rel="stylesheet" href="kit.css"><div id="lesson"></div>
-<script src="kit.js"></script>${l.young ? '<script src="young.js"></script>' : ''}<script src="${l.move.visual}.js"></script><script>lesson(${JSON.stringify(l).replace(/</g, '\\u003c')}).go(${l.young ? 0 : 1})</script>`);
+<script src="kit.js"></script>${l.young ? '<script src="young.js"></script>' : ''}<script src="${l.move.visual}.js"></script><script>lesson(${JSON.stringify(l).replace(/</g, '\\u003c')})</script>`);
     try {
       b.errors.length = 0;
       await b.size(400, 800, 1);

@@ -1,7 +1,8 @@
 # kolahal-learn
 
-Lessons in math, physics, chemistry, biology and programming for grades 6 to 12, and in engineering for the first year of a degree. A lesson takes some minutes: a guess, a drawing you move
-with a finger, what it is called, and a few questions. The questions come back days later until you know them.
+Lessons in math, physics, chemistry, biology and programming for grades 6 to 12, and in engineering for the first year of a degree. A lesson takes some minutes: a drawing you move
+with a finger, what it is, and one sentence to remember. Questions are an offer after that, and come back days later until you know them.
+One switch turns them all off: then the lessons are pages to look things up in, and nothing asks you anything.
 
 For grades 1 and 2 there are first steps: shorter lessons with pictures and one sentence at a time, which a voice on the device can read aloud.
 
@@ -20,7 +21,7 @@ No accounts, no ads and nothing sent anywhere: what someone has learned stays on
 
 | | |
 |---|---|
-| `courses/<subject>/<chapter>.json` | the words of the lessons: guesses, tasks, explanations, questions |
+| `courses/<subject>/<chapter>.json` | the words of the lessons: tasks, explanations, questions |
 | `lessons/<name>.js` | the drawings, one for each lesson, `kit.js`, which draws everything else of a lesson, and `young.js`, which the drawings for small children share |
 | `shared/progress.js` | when a question comes back, for the website and the plugin |
 | `site/` | the website's pages, and `site/film/` the film mode |

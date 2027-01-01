@@ -23,8 +23,8 @@ const ICONS = {
 };
 export const icon = (name) => draw(ICONS[name]);
 
-/** The first thing a page does, before anything is drawn: the person's theme, and whether they were here before. Its text is in the page's policy. */
-export const FIRST = `(()=>{const e=document.documentElement;e.classList.add('js');try{const t=localStorage['kolahal-learn:theme'];if(t)e.dataset.theme=t;if(localStorage['kolahal-learn:back'])e.classList.add('back')}catch{}})()`;
+/** The first thing a page does, before anything is drawn: the person's theme, whether they were here before, and whether they want questions: without them nothing with the class "asks" is shown. Its text is in the page's policy. */
+export const FIRST = `(()=>{const e=document.documentElement;e.classList.add('js');try{const t=localStorage['kolahal-learn:theme'];if(t)e.dataset.theme=t;if(localStorage['kolahal-learn:back'])e.classList.add('back');if(localStorage['kolahal-learn:questions']==='off')e.classList.add('no-questions')}catch{}if(/[?&]read\\b/.test(location.search))e.classList.add('no-questions')})()`;
 
 const NAV = [['home', '', 'Lessons', 'lessons'], ['review', 'review/', 'Review', 'review'], ['search', 'search/', 'Search', 'search'], ['you', 'you/', 'You', 'you']];
 
@@ -54,7 +54,7 @@ ${(page.load ?? []).map((f) => `<link rel="preload" href="${up}${f}" as="${/\.js
 <a class="skip" href="#main">To the content</a>
 <div class="top">
 <header><a class="brand" href="${up || './'}">${LOGO}<span>${NAME}</span></a></header>
-<nav class="nav" aria-label="Main">${NAV.map(([k, to, name, i]) => `<a href="${up}${to || (up ? '' : './')}" data-for="${k}"${k === at ? ' aria-current="page"' : ''}><span class="pill">${icon(i)}</span><span class="label">${name}</span></a>`).join('')}</nav>
+<nav class="nav" aria-label="Main">${NAV.map(([k, to, name, i]) => `<a${k === 'review' ? ' class="asks"' : ''} href="${up}${to || (up ? '' : './')}" data-for="${k}"${k === at ? ' aria-current="page"' : ''}><span class="pill">${icon(i)}</span><span class="label">${name}</span></a>`).join('')}</nav>
 </div>
 <main id="main" class="is-${kind}"${Object.entries(page.data ?? {}).map(([k, v]) => ` data-${k}="${escape(v)}"`).join('')}>
 ${page.main}
@@ -78,7 +78,7 @@ export function home({ courses, pictures, first }) {
   return `<div class="hello">
 <div class="intro">
 <h1>Lessons in ${list(names)}</h1>
-<p class="lead">Each takes a few minutes: you guess, move a drawing, and answer some questions. It is free, and there is no account.${young ? ` For grades 1 and 2 there are first steps, with pictures and few words.` : ''}</p>
+<p class="lead">Each takes a few minutes: you move a drawing, and read what it shows. <span class="asks">Questions are there for those who want them. </span>It is free, and there is no account.${young ? ` For grades 1 and 2 there are first steps, with pictures and few words.` : ''}</p>
 </div>
 <section class="again" aria-label="Where you were"></section>
 ${first ? `<section class="try" data-key="${first.key}" data-url="${first.url}">
@@ -119,7 +119,7 @@ export function lesson({ course, chapter, lesson: l, key, film }) {
 <nav aria-labelledby="in-chapter"><h2 id="in-chapter">In this chapter</h2>
 ${items(chapter, '../', l)}</nav>
 <div class="foot-note">
-<details><summary>Sources${icon('more')}</summary><ul>${(l.sources ?? []).map((s) => `<li>${escape(bare(s))}</li>`).join('')}</ul></details>
+<p><button type="button" class="quiet" id="asking" hidden></button></p>
 ${film ? `<a class="quiet" href="../../../film/#${key}" data-whole>${icon('film')}Make a video</a>` : ''}
 </div>
 </div>`;
@@ -139,6 +139,7 @@ ${SCRIPT}
 
 export const you = () => `<div class="page-head"><h1>You</h1><p class="lead">What you have done is kept in this browser, and sent nowhere.</p></div>
 ${SCRIPT}
+<section class="card part" aria-labelledby="ask"><h2 id="ask">Questions</h2><p class="dim">Off: lessons are pages to read and try, and nothing asks you anything.</p><div class="segments" role="group" aria-labelledby="ask"><button type="button" data-asking-is="on">On</button><button type="button" data-asking-is="off">Off</button></div></section>
 <section class="card part" id="learners" aria-labelledby="who"><h2 id="who">Learners</h2><p class="dim">Several people can use this device, each with their own progress.</p><div class="people"></div></section>
 <section class="card part" aria-labelledby="look"><h2 id="look">Theme</h2><div class="segments" role="group" aria-labelledby="look"><button type="button" data-theme-is="light">Light</button><button type="button" data-theme-is="dark">Dark</button><button type="button" data-theme-is="">System</button></div></section>
 <section class="card part" aria-labelledby="move"><h2 id="move">Move to another device</h2><p class="dim">Export saves your progress as a file. Import reads it on the other device.</p><div class="pair"><button type="button" class="tonal" id="export">${icon('save')}Export</button><button type="button" class="tonal" id="import">${icon('open')}Import</button><input type="file" id="file" accept=".json,application/json" hidden></div><p id="told" role="status"></p></section>
@@ -147,10 +148,11 @@ ${SCRIPT}
 export const about = ({ courses }) => `<div class="page-head"><h1>About</h1></div>
 <div class="card part prose">
 <h2>How a lesson works</h2>
-<p>A lesson has five steps. You guess an answer. You move a drawing until something happens. Then you read what it is called, answer a few questions, and keep one sentence.</p>
-<p>First steps, for grades 1 and 2, are shorter: a child moves a drawing, and answers by choosing a picture or by moving something. Each step is one sentence. Where the browser has a voice for it, a button with a speaker reads the sentences aloud.</p>
-<h2>How the review works</h2>
-<p>A question from a lesson comes back a day later. When your first answer is right, it comes back after 3 days, then after 7, 16, 35 and 90. After a wrong answer it starts again with the next day. A review has 10 questions at most. First steps don't come back.</p>
+<p>A lesson has three steps. You move a drawing until something happens. Then you read what it is, and keep one sentence. That is all of it.</p>
+<p><span class="asks">After that you can check yourself with a few questions, if you like. </span>You can turn questions off for all lessons, <a href="../you/">on the page You</a>: then a lesson is one page to look things up in. A link to a lesson with <code>?read</code> at its end opens it like that.</p>
+<p>First steps, for grades 1 and 2, are shorter: a child moves a drawing, and each step is one sentence. The questions after it are answered by choosing a picture or by moving something. Where the browser has a voice for it, a button with a speaker reads the sentences aloud.</p>
+<section class="asks"><h2>How the review works</h2>
+<p>A question you have answered in a lesson comes back a day later. When your first answer is right, it comes back after 3 days, then after 7, 16, 35 and 90. After a wrong answer it starts again with the next day. A review has 10 questions at most. First steps don't come back.</p></section>
 <h2>What is kept</h2>
 <p>Your progress is stored in this browser, and nowhere else. This website has no accounts, no cookies and no tracking, and its pages load nothing from other websites. Sentences are read aloud only by a voice that the browser says is on your device, so they aren't sent anywhere. When you clear the browser's data, your progress is gone too. You can <a href="../you/">export it as a file</a> before.</p>
 <h2>Without a connection</h2>

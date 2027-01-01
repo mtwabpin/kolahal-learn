@@ -7,6 +7,7 @@
 //   --light, --dark     one theme only. Without it, both
 //   --out <folder>      where the pictures go: <lesson>-<theme>.png, all steps side by side. Without it, no pictures
 //   --quick             no pictures, one width
+//   --off               with questions turned off: first step by step, as in Kolahal, then as one page, as on the website. It says how tall that is
 //   --say               what a voice reads in lessons for small children, in order: read it aloud yourself
 //
 // Exit status: 0 when every lesson is fine, 1 when one isn't.
@@ -30,15 +31,19 @@ const THEMES = {
 // As Kolahal's own style of a web card (WebPage.kt).
 const BASE = `--font:system-ui,sans-serif;--mono:monospace;--text-size:16px}html{background:var(--card);color:var(--text);accent-color:var(--accent);font:var(--text-size)/1.5 var(--font);overflow:hidden}
 body{margin:0;padding:16px;overflow-wrap:break-word}h1,h2,h3{font-weight:500}img,svg,canvas{max-width:100%}button{background:var(--accent);color:var(--on-accent);border:0;border-radius:24px;font:inherit;min-height:48px;padding:0 20px}input[type=range]{width:100%;min-height:48px;margin:0}`;
+const off = flag('--off'), pages = [];
 const page = (theme, data, file, is3d) => `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${pathToFileURL(join(ROOT, 'lessons'))}/">
 <style>:root{${Object.entries(THEMES[theme]).map(([k, v]) => `--${k}:${v}`).join(';')};color-scheme:${theme};${BASE}</style><link rel="stylesheet" href="kit.css"><div id="lesson"></div>
 <script src="kit.js"></script>${data.young ? '<script src="young.js"></script>' : ''}${is3d ? '<script src="solid.js"></script>' : ''}<script src="${file}.js"></script><script>const DATA=${JSON.stringify(data).replace(/</g, '\\u003c')};
-${data.young ? `const SAID=[];Object.assign(host,{canSpeak:true,reading:${theme === 'dark'},speak:(t)=>SAID.push(t)});aloud.touched=true;` : ''}lesson(DATA)</script>`;
+${data.young ? `const SAID=[];Object.assign(host,{canSpeak:true,reading:${theme === 'dark'},speak:(t)=>SAID.push(t)});aloud.touched=true;` : ''}host.questions=${!off};lesson(DATA)</script>`;
+
+/** What asks something on the page as it is now. Nothing does before a lesson is done, and nothing at all with questions turned off. */
+const ASKING = `[...document.querySelectorAll('.options, .keys, .offer, .check, .quiet, [data-question]')].map((e) => e.className || e.localName).join(', ')`;
 
 /** What can be seen to be wrong on the page as it is now: a list of lines. */
 const LOOK = `(() => {
   const out = [], tall = document.body.getBoundingClientRect().height, wide = document.documentElement.scrollWidth;
-  if (tall > 1190) out.push('is ' + Math.round(tall) + ' px tall: a card shows 1200');
+  if (tall > 1190 && !host.whole) out.push('is ' + Math.round(tall) + ' px tall: a card shows 1200');
   if (/\\[object /.test(document.getElementById('lesson').innerText)) out.push('shows something that is no text: ' + /.*\\[object .*/.exec(document.getElementById('lesson').innerText)[0].slice(0, 60));
   if (wide > innerWidth + 1) out.push('is wider than the page by ' + (wide - innerWidth) + ' px');
   for (const stage of document.querySelectorAll('.stage')) {
@@ -100,16 +105,11 @@ try {
       writeFileSync(file, page(theme, data, lesson.move.visual, solid(lesson)));
       try {
         await b.open(pathToFileURL(file).href);
-        // A lesson for small children begins with the drawing.
-        const move = lesson.young ? 'step 1' : 'step 2';
-        if (!lesson.young) await look('step 1');
+        const move = 'Try it', quiet = async (where) => { const asks = await b.js(ASKING); if (asks) wrong(where, `asks something: ${asks}`); };
         if (width < 340) for (const line of await b.js(WORDS)) wrong('words', line);
-        if (!lesson.young) {
-          await click('.options button:first-child');
-          await click('.foot button:last-child');
-        }
         await sleep(solid(lesson) ? 500 : 120);
         await look(move);
+        await quiet(move);
         for (const [i, t] of lesson.move.tasks.entries()) {
           const can = await b.js(`[typeof learn.drawn.checks?.[${JSON.stringify(t.check)}], typeof learn.drawn.solve?.[${JSON.stringify(t.check)}]].join()`);
           if (can !== 'function,function') { wrong(move, `the drawing needs checks.${t.check} and solve.${t.check}`); continue; }
@@ -122,9 +122,37 @@ try {
           if (lesson.young) { if (i + 1 < lesson.move.tasks.length) { await click('.foot button:last-child'); await look(`${move}, task ${i + 2}`); } } else if (i + 1 < lesson.move.tasks.length && await b.js(`!!document.querySelector('.task button')`)) await click('.task button');
         }
         await click('.foot button:last-child');
-        await look(lesson.young ? 'step 2' : 'step 3');
+        await look('What it is');
+        await quiet('What it is');
         await click('.foot button:last-child');
-        for (const [i, q] of lesson.questions.entries()) {
+        await look('Remember');
+        if (off) {
+          await quiet('Remember');
+          if (!lesson.young) {
+            await b.js('host.whole = true; void lesson(DATA)');
+            await sleep(solid(lesson) ? 500 : 120);
+            await look('one page');
+            for (const t of lesson.move.tasks) {
+              await b.js(`void learn.drawn.solve[${JSON.stringify(t.check)}]()`);
+              await sleep(solid(lesson) ? 200 : 60);
+              if (!await b.js(`document.querySelector('.task').classList.contains('right')`)) wrong('one page', `solve.${t.check}() doesn't do its task`);
+              if (await b.js(`!!document.querySelector('.task button')`)) await click('.task button');
+            }
+            await look('one page, all tasks done');
+            await quiet('one page');
+            if (await b.js(`document.getElementById('steps') !== null`)) wrong('one page', 'has steps');
+            pages.push({ key, width, tall: Math.round(await b.js('document.body.getBoundingClientRect().height')) });
+          }
+        } else await click(lesson.young ? '.foot .check' : '.offer .tonal');
+        if (!off && lesson.guess) {
+          await look('the first question');
+          await click(`.options button[data-option="${lesson.guess.right ? 0 : 1}"]`);
+          await click(`.options button[data-option="${lesson.guess.right}"]`);
+          if (!await b.js(`document.querySelector('.verdict b')?.textContent.startsWith('Right')`)) wrong('the first question', 'the right answer is not taken as right');
+          await look('the first question, answered');
+          await click('.foot button:last-child');
+        }
+        for (const [i, q] of off ? [] : lesson.questions.entries()) {
           if (i === 0 || i === 1 || lesson.young) await look(`question ${i + 1}`);
           if (lesson.young) {
             // First a wrong one, to see what a child is told then.
@@ -155,13 +183,16 @@ try {
           if (i === 0) await look(`question ${i + 1}, answered`);
           await click('.foot button:last-child');
         }
-        await look(lesson.young ? 'step 4' : 'step 5');
+        if (!off) {
+          await look('Remember, with the answers');
+          if (!await b.js(`!!document.querySelector('.keep, .young .more')`)) wrong('the end', 'the questions don\'t lead back to what to remember');
+        }
         if (lesson.young && theme === 'dark') {
           const said = await b.js('SAID');
           for (const t of said) if (/[^\p{L}\p{N}\s.,:?'’-]/u.test(t)) wrong('voice', `can't say "${t}"`);
           if (flag('--say')) console.log(`\n${lesson.title}\n  ${said.join('\n  ')}`);
         }
-        if (!lesson.young) {
+        if (!lesson.young && !off) {
         // The questions for practice, for their formulas and their height.
         await b.js(`void practice({ questions: DATA.practice })`);
         for (const q of lesson.practice) {
@@ -193,5 +224,9 @@ try {
   }
 } finally { await b.close(); }
 for (const line of [...new Set(bad)]) console.log(`  ${line}`);
+if (pages.length) for (const width of [380, 328]) {
+  const all = pages.filter((p) => p.width === width).sort((x, y) => y.tall - x.tall);
+  if (all.length) console.log(`one page at ${width} px: ${all.filter((p) => p.tall <= 1190).length} of ${all.length} are at most 1190 px tall, the tallest is ${all[0].tall} px (${all[0].key})`);
+}
 for (const s of sheets) console.log(s);
 process.exit(bad.length ? 1 : 0);

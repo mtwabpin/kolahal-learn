@@ -1,6 +1,6 @@
 // learn.js: lessons in math, physics, chemistry, biology, programming and engineering, with drawings to move. No network, no permissions.
 // @command
-// @desc Lessons in math, physics, chemistry, biology, programming and engineering, each with a drawing to move and questions that come back
+// @desc Lessons in math, physics, chemistry, biology, programming and engineering, each with a drawing to move. Questions are optional
 // @usage [<words to find>|review]
 // @title Learn
 // @icon school
@@ -23,9 +23,10 @@
 //   learn                     how far you are, in the log
 //   learn pendulum            lessons about something, in the log
 //
-// There are first steps for grades 1 and 2 too: pictures in place of words, no guess, and nothing that comes back. From Kolahal
-// 1.29.0 a voice reads them. Every other lesson takes some minutes: a guess, a drawing to move, what it is called, and questions. They come back in
-// Review a day later, then after 3, 7, 16, 35 and 90 days, as long as they are answered right (modules/progress.js).
+// A lesson takes some minutes: a drawing to move, what it is, and one sentence to remember. Then it is done. After that it offers a few
+// questions. Those that were answered come back in Review a day later, then after 3, 7, 16, 35 and 90 days, as long as they are answered
+// right (modules/progress.js). The switch "Questions" on the first page turns all of that off: then nothing is asked anywhere.
+// There are first steps for grades 1 and 2 too: pictures in place of words, and nothing that comes back. From Kolahal 1.29.0 a voice reads them.
 // More than one person can learn on a phone: each learner has their own place and their own review.
 //
 // This file, the lessons and the drawings are made from https://github.com/mtwabpin/kolahal-learn by its tools/plugin.mjs, which
@@ -34,12 +35,15 @@
 // What is where:
 // - data/*.json: the lessons. The setup puts them in the database `data`, one row each.
 // - web/: the page of a lesson (lesson.html, with kit.js, kit.css, solid.js and young.js), and a file with the drawings of each chapter.
+// - the plugin's store: who learns now, each one's last lesson, and "questions", which is "off" when nothing is asked. A lesson reads and sets that too.
 // - the plugin's own database: learners, what each has done, and when each question comes back.
 // A lesson needs Android 11: it is a web card.
 
 const { after, review, asked, learned, streak, dayOf } = require("progress");
 
 const WEEK = 604800; // a lesson doesn't get old
+/** Whether anything is asked: questions after a lesson, practice, the review. */
+const asking = () => store.get("questions") !== "off";
 const today = dayOf(new Date());
 const many = (n, one, more = one + "s") => `${n} ${n === 1 ? one : more}`;
 
@@ -88,7 +92,8 @@ function keep() {
   if (lesson) {
     const l = read(lesson);
     if (!l) return;
-    list.push(...learned(l, results.map(([, right]) => right), states(asked(l).map((q) => q.id)), day));
+    // Without answers it was read, and nothing of it comes back.
+    if (results.length) list.push(...learned(l, results.map(([, right]) => right), states(asked(l).map((q) => q.id)), day));
     db.exec("INSERT OR IGNORE INTO done VALUES (?, ?, ?)", [learner, lesson, day]);
     store.set(`last ${learner}`, lesson);
   } else {
@@ -118,7 +123,7 @@ function next(subject, last) {
 }
 /** Questions whose lesson is no longer there are left alone. */
 const states = () => db.query("SELECT q.id, q.step, q.due FROM states q WHERE q.learner = ? AND substr(q.id, 1, instr(q.id, ':') - 1) IN (SELECT id FROM data.lessons)", [me.id]);
-const waiting = () => states().filter((s) => s.due <= today);
+const waiting = () => (asking() ? states().filter((s) => s.due <= today) : []);
 const inARow = () => streak(db.query("SELECT day FROM days WHERE learner = ?", [me.id]).map((d) => d.day), today);
 
 // ---- Pages ----
@@ -149,6 +154,11 @@ function home() {
     items: subjects.map((s) => ({ icon: s.icon, title: s.title, detail: s.done ? `${s.done} of ${many(s.lessons, "lesson")} done` : `${s.about}, ${many(s.lessons, "lesson")}`, tap: open(`subject ${s.id}`, `Open ${s.title}`) })),
   }];
   if (rows.length) cards.unshift({ kind: "list", title: "Go on", items: rows });
+  cards.push({
+    kind: "toggles", staleAfter: WEEK,
+    items: [{ label: "Questions", icon: "quiz", on: asking(), tap: { args: asking() ? "questions off" : "questions on" } }],
+    footer: "Off: lessons to read and try, and nothing asks you anything",
+  });
   show({
     subtitle: [all.length > 1 ? nameOf(me) : "", row > 1 ? `${row} days in a row` : ""].filter(Boolean).join(" · ") || undefined,
     cards,
@@ -168,7 +178,7 @@ function subject(id) {
     sections[sections.length - 1].items.push({ title: l.title, detail: `${l.about}, ${l.minutes}\u00a0min`, done: l.done ? true : 0, now: l.id === at?.id || undefined, tap: open(`lesson ${l.id}`, "Open the lesson") });
   }
   // First steps leave no questions for later.
-  const done = list.filter((l) => l.done).length, asks = done && asked(read(list[0].id)).length;
+  const done = list.filter((l) => l.done).length, asks = asking() && done && asked(read(list[0].id)).length;
   show({
     title: list[0].subject,
     subtitle: `${done} of ${many(list.length, "lesson")} done`,
@@ -179,6 +189,7 @@ function subject(id) {
 }
 
 function lesson(id) {
+  const before = db.query("SELECT 1 FROM states WHERE learner = ? AND id = ?", [me.id, `${id}:0`]).length;
   const l = lessons("l.id = ?", [id])[0];
   if (!l) return log("This lesson isn't there any more. Open the contents again");
   const chapter = lessons("c.id = ?", [l.chapter_id]), subject = lessons("s.id = ?", [l.subject_id]);
@@ -188,7 +199,7 @@ function lesson(id) {
     subtitle: `${l.chapter}, ${chapter.findIndex((x) => x.id === id) + 1} of ${chapter.length}`,
     cards: [{
       kind: "web", file: "lesson.html",
-      data: { lesson: read(id), file: `${l.chapter_id.replace("/", "-")}.js`, solid: !!l.solid, next: after?.title, nextId: after?.id, subject: l.subject_id, learner: me.id, later: l.done ? "They come back in Review." : "They come back tomorrow, in Review." },
+      data: { lesson: read(id), file: `${l.chapter_id.replace("/", "-")}.js`, solid: !!l.solid, next: after?.title, nextId: after?.id, subject: l.subject_id, learner: me.id, later: before ? "They come back in Review." : "They come back tomorrow, in Review." },
       alt: `A lesson: ${l.title}. ${l.about}`.slice(0, 200),
     }],
   }, `${l.title}: ${l.about}\n${gui(`lesson ${id}`, "it")}`);
@@ -201,7 +212,15 @@ const quiz = (title, subtitle, questions, end, what) => show({
 }, `${title}: ${subtitle}\n${gui(what, "it")}`);
 const question = (id) => { const l = read(id.split(":")[0]); return l && asked(l).find((q) => q.id === id); };
 
+/** In place of questions, when they are off. */
+const noQuestions = (title) => show({
+  title,
+  cards: [{ kind: "text", text: "Questions are off. The switch is on the first page of Learn." }],
+  buttons: [{ label: "First page", icon: "home", args: "", page: "plugin" }],
+}, "Questions are off\n'gui learn' has the switch");
+
 function toReview() {
+  if (!asking()) return noQuestions("Review");
   const due = waiting(), list = review(due, today).map((s) => question(s.id)).filter(Boolean);
   if (list.length) return quiz("Review", due.length > list.length ? `${list.length} of ${many(due.length, "question")} for today` : `${many(list.length, "question")} for today`, list, "The right ones come back in some days, the others tomorrow.", "review");
   const later = states(), first = Math.min(...later.map((s) => s.due));
@@ -212,6 +231,7 @@ function toReview() {
 
 /** Some questions from the lessons of a subject that are done, in no order. */
 function practice(id) {
+  if (!asking()) return noQuestions("Practice");
   const from = lessons("s.id = ? AND d.day IS NOT NULL", [id]);
   const list = mixed(from).slice(0, 8).flatMap((l) => mixed(asked(read(l.id))).slice(0, from.length < 4 ? 3 : 1)).slice(0, 8);
   if (!list.length) return log(from.length ? "These lessons have no questions for later" : "Do a lesson first");
@@ -250,7 +270,7 @@ function toLearners() {
           ...(list.length > 1 ? [{ label: "Delete", args: `delete ${l.id}`, danger: true, form: { title: `Delete ${nameOf(l)}?`.slice(0, 40), button: "Delete", fields: [] } }] : []),
         ],
       })),
-      footer: "Each has their own lessons and review",
+      footer: asking() ? "Each has their own lessons and review" : "Each has their own lessons",
     }],
     buttons: [{ label: "Add a learner", icon: "person_add", args: "add", form: { title: "Add a learner", button: "Add", fields: name() } }],
   }, `Learners: ${list.map(nameOf).join(", ")}`);
@@ -279,6 +299,7 @@ switch (what) {
   case "lesson": lesson(id); break;
   case "review": toReview(); break;
   case "practice": practice(id); break;
+  case "questions": store.set("questions", id === "off" ? "off" : null); home(); break;
   case "find": find(event?.values?.words ?? args.slice(1).join(" ")); break;
   case "learners": toLearners(); break;
   case "learner": store.set("learner", id); me = all.find((l) => String(l.id) === id) ?? me; toLearners(); break;

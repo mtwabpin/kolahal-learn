@@ -96,3 +96,21 @@ test('first steps come first, and the home page is about the school subjects', (
   is.doesNotMatch(/<h1>([^<]*)/.exec(html)[1], /first steps/i);
   is.match(html, /grades 1 and 2/);
 });
+test('a page teaches first: its questions are at the very end, and nothing before them asks', () => {
+  for (const { key, lesson } of lessons()) {
+    const html = words(lesson), at = html.indexOf('<section class="asks">');
+    is.ok(at > 0 && html.endsWith('</section>'), key);
+    is.ok(!/<details|<h2>Questions/.test(html.slice(0, at)), key);
+    is.ok(html.slice(0, at).includes('<h2>Remember</h2>') && html.slice(0, at).includes('<h2>Sources</h2>'), key);
+    if (lesson.guess) is.ok(!html.slice(0, at).includes(words({ ...lesson, name: { text: [lesson.guess.ask] }, guess: undefined, questions: [] }).split('\n')[0]), `${key}: the first question`);
+    is.equal((html.match(/<details>/g) ?? []).length, lesson.questions.length + (lesson.guess ? 1 : 0), key);
+  }
+});
+test('the switch for questions is near the top of You, and what belongs to them can be hidden', () => {
+  const read = (f) => readFileSync(join(out, f), 'utf8'), you = read('you/index.html'), css = all.filter((f) => /^app\/site\..*css$/.test(f)).map(read).join('');
+  is.ok(you.indexOf('data-asking-is="off"') > 0 && you.indexOf('data-asking-is="off"') < you.indexOf('id="learners"'));
+  is.match(you, /Off: lessons are pages to read and try, and nothing asks you anything/);
+  is.match(css, /\.no-questions \.asks \{ display: none/);
+  for (const { f, html } of pages.filter(({ html }) => html.includes('class="nav"'))) is.match(html, /<a class="asks"[^>]*data-for="review"/, f);
+  for (const f of ['index.html', 'about/index.html']) is.doesNotMatch(read(f).replace(/<script>.*?<\/script>/g, ''), /\b(guess|test)\b/i, f);
+});

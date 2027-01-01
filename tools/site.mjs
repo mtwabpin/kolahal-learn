@@ -13,7 +13,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join, resolve } from 'node:path';
 import { THEMES, css as colors } from '../site/colors.mjs';
 import * as pages from '../site/pages.mjs';
-import { asks, bare, readable } from '../site/words.mjs';
+import { bare, readable } from '../site/words.mjs';
 import { ROOT, courses, lessons, solid, unread } from './data.mjs';
 
 const hash = (...texts) => createHash('sha256').update(texts.join('\0')).digest('hex').slice(0, 10);
@@ -88,13 +88,13 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
       put(`${course.id}/${chapter.id}/index.html`, pages.lead(bare(chapter.title), bare(chapter.about), chapter.id));
       chapter.lessons.forEach((lesson, i) => {
         const key = `${course.id}/${chapter.id}/${lesson.id}`, next = chapter.lessons[i + 1];
-        page(`${key}/`, { kind: 'lesson', title: bare(lesson.title), about: `${bare(lesson.about)}. ${bare(asks(lesson))}`, load: [data[key].url, ...data[key].files], data: { key, url: data[key].url, ...(next ? { next: `../${next.id}/` } : {}) }, main: pages.lesson({ course, chapter, lesson, key, film }) });
+        page(`${key}/`, { kind: 'lesson', title: bare(lesson.title), about: `${bare(lesson.about)}. ${bare(lesson.keep)}`, load: [data[key].url, ...data[key].files], data: { key, url: data[key].url, ...(next ? { next: `../${next.id}/` } : {}) }, main: pages.lesson({ course, chapter, lesson, key, film }) });
       });
     }
   }
   page('review/', { kind: 'review', title: 'Review', about: 'The questions of your lessons come back here, after a day and then after more and more days.', main: pages.review() });
   page('search/', { kind: 'search', title: 'Search', about: 'Find a lesson by its title, or by a word it explains.', main: pages.search() });
-  page('you/', { kind: 'you', title: 'You', about: 'Learners on this device, the theme, and your progress as a file.', main: pages.you() });
+  page('you/', { kind: 'you', title: 'You', about: 'Questions on or off, learners on this device, the theme, and your progress as a file.', main: pages.you() });
   page('about/', { kind: 'about', title: 'About', about: 'How the lessons and the review work, what is kept in your browser, sources and license.', main: pages.about({ courses: all }) });
   const top = url ? new URL(url).pathname : './';
   put('404.html', pages.whole({ kind: 'lost', title: "This page isn't here", about: 'There is no page at this address.', up: url ? top : '', path: '', main: pages.lost({ top }) }, site));

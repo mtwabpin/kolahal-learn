@@ -10,7 +10,7 @@ Node 22 or later, no packages. `tools/run.sh <tool> …` runs one with a limit o
 | `node --test tools/*.test.mjs` | the rules of the review, what the check says about lessons for small children, the voice, every page of the website, and the plugin's files |
 | `tools/run.sh try-site.mjs` | goes through the website in a browser. `--out <folder>` makes pictures of the pages |
 | `tools/run.sh pictures.mjs` | makes `site/pictures/`, a small picture for each chapter that has none. `--all` makes them again, `--sheet <file>` shows them |
-| `tools/run.sh look.mjs <chapter>` | goes through lessons, see `docs/lessons.md`. `--say` writes what the voice reads in those for small children |
+| `tools/run.sh look.mjs <chapter>` | goes through lessons, see `docs/lessons.md`. `--off` goes through them with questions turned off, `--say` writes what the voice reads in those for small children |
 | `node tools/check.mjs` | what is wrong with the data of the lessons |
 | `node tools/icons.mjs` | the PNG icons, after `site/icon.svg` changed |
 | `data.mjs`, `chrome.mjs` | what the others use |
