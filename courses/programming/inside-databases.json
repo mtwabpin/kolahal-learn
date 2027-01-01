@@ -1,0 +1,841 @@
+{
+  "id": "inside-databases",
+  "title": "Inside a database",
+  "about": "How data stays whole with power cuts, many users and millions of rows",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "inside-log",
+      "title": "All of it, or none of it",
+      "about": "Tear a log in two, and see which transfers count",
+      "minutes": 5,
+      "guess": {
+        "ask": "A bank's database takes 30 euros from Ana. Before it gives them to Ben, the power goes out. What should be there afterwards?",
+        "options": [
+          "Ana has 30 less, and Ben gets his later",
+          "Everything as before the transfer",
+          "30 euros in a list of lost money"
+        ],
+        "right": 1,
+        "then": "Half a transfer must never count, and the database has to see to that by itself."
+      },
+      "move": {
+        "visual": "programming-inside-log",
+        "say": "Two transfers write to one log: [a:1] moves 30 from Ana to Ben, [b:2] moves 10 from Cem to Ana. Pull up the [c:tear], where the power goes out.",
+        "tasks": [
+          {
+            "check": "none",
+            "ask": "Let the power go out right before the COMMIT of transfer [a:1].",
+            "done": "Both of its new values are in the log, and yet they don't count."
+          },
+          {
+            "check": "first",
+            "ask": "Let one more line into the log.",
+            "done": "Now transfer 1 counts, in full. Transfer 2 has no COMMIT and is skipped."
+          },
+          {
+            "check": "lost",
+            "ask": "Choose **Every line**. Find where 30 euros are missing.",
+            "done": "Ana has paid, and Ben got nothing. Waiting for the COMMIT prevents this."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **transaction** is a group of changes that belong together. It happens in full or not at all. A program says `BEGIN`, makes its changes and ends with `COMMIT`.",
+          "Each change is first added to the end of a log, the **write-ahead log** (WAL). Several transactions can be mixed there, so each line says whose it is. A transaction counts [d:once its COMMIT is in the log] and safely on the disk.",
+          "After a power cut the database reads the log. What has a COMMIT is made good in the tables, and the rest has no effect. `ROLLBACK` gives up a transaction on purpose."
+        ],
+        "code": [
+          "BEGIN;",
+          "UPDATE bank SET euros = euros - 30",
+          "  WHERE name = 'Ana';",
+          "UPDATE bank SET euros = euros + 30",
+          "  WHERE name = 'Ben';",
+          "COMMIT;"
+        ],
+        "more": [
+          "We tried it with SQLite: after the first UPDATE the program itself read 70 for Ana. Then it was killed, and at the next start Ana had 100 again. It is the idea of \"A diary before the work\", for many users at once.",
+          "PostgreSQL carries out all lines at a restart, and readers then ignore values without a COMMIT. SQLite has one writer at a time, so nothing is mixed there."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The log has, in this order: 1: Ana has 70. 1: Ben has 50. 2: Cem has 40. 2: COMMIT. Then the power went out. Who has a new value after the start?",
+          "options": [
+            "Ana and Ben",
+            "Only Cem",
+            "All three"
+          ],
+          "right": 1,
+          "why": [
+            "Transaction 1 has no COMMIT. Both of its lines are skipped.",
+            "Only transaction 2 is complete.",
+            "Without its COMMIT, transaction 1 doesn't count."
+          ]
+        },
+        {
+          "ask": "Ana has 100 euros, Ben 20 and Cem 50. Transfers between the three run all day, and the power goes out three times. How many euros do they have together at the end?",
+          "number": 170,
+          "unit": "euros",
+          "hint": "What does a whole transfer do to the sum? And one that doesn't count?",
+          "why": "100 + 20 + 50 = 170. A whole transfer doesn't change the sum, and half ones never count."
+        },
+        {
+          "ask": "When may the database tell a customer \"your payment is done\"?",
+          "options": [
+            "When its COMMIT is safely on the disk",
+            "When the payment was sent to the database",
+            "When the first change is in the log"
+          ],
+          "right": 0,
+          "why": [
+            "From then on a power cut can't undo it, even if the tables aren't up to date yet.",
+            "It may still fail.",
+            "Without the COMMIT it would be skipped after a power cut."
+          ]
+        },
+        {
+          "ask": "A program books a seat and then takes the money. Both are in one transaction. The card is refused, and the program sends `ROLLBACK`. What about the seat?",
+          "options": [
+            "It is free again",
+            "It stays booked",
+            "It is booked until the next start"
+          ],
+          "right": 0,
+          "why": [
+            "The booking was a part of the transaction, and none of it counts.",
+            "Then half of the transaction would have counted.",
+            "A ROLLBACK holds at once."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Ana has 100 and Ben 20. In one transaction 30 go from Ana to Ben. In the next one 15 go back from Ben to Ana. The log ends right before the second COMMIT. How many euros does Ana have after the start?",
+          "number": 70,
+          "unit": "euros",
+          "hint": "Which of the two has its COMMIT?",
+          "why": "Only the first counts: 100 − 30 = 70."
+        },
+        {
+          "ask": "To get a log onto the disk for sure takes 5 ms, however many lines it has. 40 transfers come at the same time. Instead of doing this 40 times one after another, the database does it once for all. How many ms are saved?",
+          "number": 195,
+          "unit": "ms",
+          "hint": "40 times 5 ms against once.",
+          "why": "200 − 5 = 195 ms. Databases do this. It is called group commit."
+        },
+        {
+          "ask": "Why does the database write to the log first, and not right into the tables?",
+          "options": [
+            "After a power cut the log says what counts",
+            "The log takes less room than the tables",
+            "Tables can only be written at night"
+          ],
+          "right": 0,
+          "why": [
+            "If it wrote into the tables first, half a change could be there, with nobody to tell.",
+            "The room isn't the reason. The change is written twice because of it.",
+            "They are written all the time, a little later than the log."
+          ]
+        },
+        {
+          "ask": "A log has 12 lines: 3 transactions, each with 3 changes and a COMMIT, one after the other and not mixed. It is torn after line 7. How many changes count?",
+          "number": 3,
+          "hint": "How many COMMITs are in the first 7 lines?",
+          "why": "Lines 1 to 4 are the first transaction, whole. Of the second, 3 changes are there and no COMMIT."
+        },
+        {
+          "ask": "An order has one row in `orders` and three rows in `items`. What is a good transaction?",
+          "options": [
+            "All four rows in one",
+            "Each row in one of its own",
+            "Only the row in `orders`"
+          ],
+          "right": 0,
+          "why": [
+            "Then there is never an order with half of its items.",
+            "A fault in between would leave an order with too few items.",
+            "Then the items could be missing."
+          ]
+        },
+        {
+          "ask": "In a log, 5 transactions have started. 3 have their COMMIT, and one of the other two has a ROLLBACK. Then the power goes out. How many of them count after the start?",
+          "number": 3,
+          "hint": "What does it take to count?",
+          "why": "Only those with a COMMIT. One that was given up and one that was cut off both have no effect."
+        }
+      ],
+      "keep": "Changes that belong together get one COMMIT. Before it none counts, after it all do.",
+      "sources": [
+        "PostgreSQL documentation: Transactions, and Write-Ahead Logging (WAL)",
+        "SQLite documentation: Write-Ahead Logging"
+      ]
+    },
+    {
+      "id": "inside-versions",
+      "title": "Reading while somebody writes",
+      "about": "A report that runs while money moves",
+      "minutes": 6,
+      "guess": {
+        "ask": "A report adds up all accounts of a bank for an hour. Meanwhile money is moved. Can the sum be right?",
+        "options": [
+          "Only if all transfers stop",
+          "Yes, if old values are kept for a while",
+          "No, it is always a little wrong"
+        ],
+        "right": 1,
+        "then": "The report is shown every account as it was when it began."
+      },
+      "move": {
+        "visual": "programming-inside-versions",
+        "say": "Time goes to the right. The [e:report] reads Ana when it starts and Ben when it ends. Pull both ends. Together they have 120 at any time.",
+        "tasks": [
+          {
+            "check": "wrong",
+            "ask": "Pull the ends so that the report says 170.",
+            "done": "Ana was read before the transfers, Ben after them. 50 euros were counted twice."
+          },
+          {
+            "check": "right",
+            "ask": "Leave the ends where they are, and choose **Keep old versions**.",
+            "done": "120, and right. The report gets Ben's [e:old version]."
+          },
+          {
+            "check": "fewer",
+            "ask": "[b:4 old versions] are kept for the report. Pull its start to the right, past the first transfer (30 to Ben).",
+            "done": "Now only 2 are kept. What had ended before the report began, nobody needs."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Instead of writing over a row, the database adds a **new version** of it. The old one stays for a while. Each version says which transaction made it, and which one ended it.",
+          "Whoever reads gets a **snapshot**: of every row the version that counted when the reading began. So readers and writers don't have to wait for each other.",
+          "An old version may be cleaned up when no reader is left who began before it ended."
+        ],
+        "terms": [
+          [
+            "MVCC",
+            "Multiversion concurrency control: several versions of a row"
+          ],
+          [
+            "VACUUM",
+            "What PostgreSQL calls cleaning up old versions"
+          ]
+        ],
+        "more": [
+          "In PostgreSQL each single query gets a snapshot of its own. A report of several queries is only right in a transaction with `REPEATABLE READ`, which has one snapshot for all of them. Of two that change the same row, the second still waits for the first.",
+          "We tried it with SQLite in WAL mode: a reader that had begun still saw 100 and 20, while another program already saw 70 and 50. SQLite keeps old pages for this, not rows."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A report began at 10:00. At 10:05 a row was changed from 8 to 9, with its COMMIT. At 10:10 the report reads this row, from its snapshot. What does it get?",
+          "options": [
+            "8",
+            "9",
+            "An error"
+          ],
+          "right": 0,
+          "why": [
+            "8 was the value when the report began, and its snapshot doesn't change.",
+            "That version began after the report did.",
+            "It is given the old version, without waiting."
+          ]
+        },
+        {
+          "ask": "A row is changed 5 times, each with its COMMIT, while a long report runs. How many old versions of this row does a database such as PostgreSQL have to keep until the report is over?",
+          "number": 5,
+          "hint": "With each change one version becomes old.",
+          "why": "Each of the 5 changes ended one version after the report began, so none of them may be cleaned yet."
+        },
+        {
+          "ask": "A table has few rows, but takes more and more room on the disk. Days ago, a program began a transaction with one snapshot for all its queries. It has read in it and never ended it. What is the connection?",
+          "options": [
+            "Old versions can't be cleaned because of it",
+            "The transaction writes secretly",
+            "There is none"
+          ],
+          "right": 0,
+          "why": [
+            "Its snapshot is days old. All that was changed since then has to stay.",
+            "It does nothing at all. That is enough.",
+            "As long as it is open, it might still ask for the old rows."
+          ]
+        },
+        {
+          "ask": "Two transactions want to change the **same** row at the same time. Do versions help, so that neither waits?",
+          "options": [
+            "Yes, each makes its own version",
+            "No, the second has to wait for the first"
+          ],
+          "right": 1,
+          "why": [
+            "Then one of the two changes would be lost, as with two threads and one number.",
+            "Reading and writing go side by side. Two writers of one row still go one after another."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A table has 1000 rows. Each is changed 3 times, and nothing is cleaned up in between. How many versions of rows are in the table then?",
+          "number": 4000,
+          "hint": "The one that counts is there too.",
+          "why": "3000 old ones and the 1000 that count now."
+        },
+        {
+          "ask": "Ana has 200 and Ben 100. A report reads Ana. Then 60 go from Ana to Ben, and then the report reads Ben. The database writes over old values and has no snapshot. What sum does the report give?",
+          "number": 360,
+          "unit": "euros",
+          "hint": "What does Ben have when he is read?",
+          "why": "200 + 160 = 360. The 60 euros were counted twice. In truth there are 300."
+        },
+        {
+          "ask": "The same accounts: Ana has 200 and Ben 100. Now the report reads Ben first. Then 60 go from Ana to Ben, and then it reads Ana. Again there is no snapshot. What sum does it give?",
+          "number": 240,
+          "unit": "euros",
+          "hint": "Ben is read before he gets the money.",
+          "why": "100 + 140 = 240. This time 60 euros are missing."
+        },
+        {
+          "ask": "What does a snapshot cost, compared with writing over old values?",
+          "options": [
+            "Room for old versions, and work to clean them up",
+            "Nothing",
+            "Every reader has to wait for the writers"
+          ],
+          "right": 0,
+          "why": [
+            "That is the trade: room against waiting.",
+            "The old versions have to be somewhere.",
+            "Not having to wait is the gain."
+          ]
+        },
+        {
+          "ask": "In a transaction you ask for the sum of an account twice, in two queries. In between, somebody else has changed it, with COMMIT. Each query has its own snapshot. What do you see?",
+          "options": [
+            "The same sum twice",
+            "Two different sums"
+          ],
+          "right": 1,
+          "why": [
+            "That takes one snapshot for the whole transaction, such as with `REPEATABLE READ`.",
+            "The second query begins later, so it sees the newer version."
+          ]
+        },
+        {
+          "ask": "Versions of a row ended at minute 3, minute 6 and minute 11. The only report that is open began at minute 5. It is minute 12. How many of these old versions can be cleaned up?",
+          "number": 1,
+          "hint": "Which ones had ended before the report began?",
+          "why": "Only the one that ended at minute 3. The report might need the next one, and PostgreSQL also keeps the one after it."
+        }
+      ],
+      "keep": "Keep the old version until nobody needs it. Then a reader sees one single moment.",
+      "sources": [
+        "PostgreSQL documentation: Concurrency Control (MVCC, Transaction Isolation), and Routine Vacuuming",
+        "SQLite documentation: Write-Ahead Logging, Isolation In SQLite"
+      ]
+    },
+    {
+      "id": "inside-btree",
+      "title": "A tree that grows at the top",
+      "about": "Put numbers into pages until they split",
+      "minutes": 5,
+      "guess": {
+        "ask": "A sorted list fills thousands of pages on a disk. A new number belongs in the middle. How many pages have to be written?",
+        "options": [
+          "All after it",
+          "A few",
+          "None, it waits at the end"
+        ],
+        "right": 1,
+        "then": "Pages have some free room. A full one is split in two, and nothing else moves."
+      },
+      "move": {
+        "visual": "programming-inside-btree",
+        "say": "Put the [b:next number] into the page at the bottom where it belongs. A number higher up means: from here on, go right.",
+        "tasks": [
+          {
+            "check": "room",
+            "ask": "Pull 55 into its page.",
+            "done": "There was room, and only this page was written."
+          },
+          {
+            "check": "split",
+            "ask": "Now the next one, 25.",
+            "done": "The page was full, so it became [d:two]. The page above got a 25 too."
+          },
+          {
+            "check": "root",
+            "ask": "And 70.",
+            "done": "Now the root was full as well. It was split too, and the tree has one more level."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **B-tree**, the tree behind the index in \"Why an index is fast\". A [a:page] is a piece of fixed size that is read and written as a whole. The [e:pages above] only show the way.",
+          "A full page is **split**: half of its numbers go to a new page, and the page above gets one more entry. If that one is full, the same happens there.",
+          "So the tree grows **at the top**, and each number is equally many pages away from the root. With 100 entries on each page, 3 levels are enough for a million:"
+        ],
+        "formula": "100 \\cdot 100 \\cdot 100 = 1\\,000\\,000",
+        "terms": [
+          [
+            "Page",
+            "A piece of the file, often 4 or 8 KB"
+          ],
+          [
+            "Split",
+            "One full page becomes two that are about half full"
+          ]
+        ],
+        "more": [
+          "Real pages hold many more than 3 numbers. We filled a table in SQLite with a million rows, `row 1`, `row 2` and so on: 4634 pages of 4096 bytes, and 3 levels. A search by its key reads 3 pages and not thousands.",
+          "In this kind, called B+ tree, all numbers are in the lowest pages. When numbers come in order, databases split at the end instead of in the middle, so that the pages get fuller. PostgreSQL also links neighbors on a level, to read a range without going up again."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The pages above say 40 and 60. Where does 40 belong?",
+          "options": [
+            "In the page left of 40",
+            "In the page from 40 to 60",
+            "In the page right of 60"
+          ],
+          "right": 1,
+          "why": [
+            "There are numbers smaller than 40.",
+            "\"From here on, go right\" holds for 40 itself too.",
+            "There it starts with 60."
+          ]
+        },
+        {
+          "ask": "A page is full and is split. The page above has room for one more entry. How many pages are written by this, with the new one?",
+          "number": 3,
+          "hint": "Which pages look different than before?",
+          "why": "The old page, the new one and the page above."
+        },
+        {
+          "ask": "Each page above leads to 200 others. The tree has 3 levels, and each of the lowest pages holds 100 rows. How many rows can it hold?",
+          "number": 4000000,
+          "hint": "200 pages, each of which leads to 200.",
+          "why": "200 · 200 = 40 000 lowest pages, and 40 000 · 100 = 4 000 000 rows."
+        },
+        {
+          "ask": "When does a B-tree get one more level?",
+          "options": [
+            "When a page at the bottom is split",
+            "When the root is split",
+            "After every 1000 numbers"
+          ],
+          "right": 1,
+          "why": [
+            "Mostly the page above has room, and then the split ends there.",
+            "Then a new root is needed above the two halves, and all ways get longer by one.",
+            "It depends on how full the pages are."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A page holds at most 99 numbers and is full. One more comes, and the page is split into two equal halves. How many numbers are in each?",
+          "number": 50,
+          "hint": "How many are there with the new one?",
+          "why": "100 numbers in two pages."
+        },
+        {
+          "ask": "A tree has one root, 4 pages below it, and 30 lowest pages for each of these 4. How many pages does it have?",
+          "number": 125,
+          "hint": "Count level by level.",
+          "why": "1 + 4 + 120 = 125."
+        },
+        {
+          "ask": "In a tree with 4 levels, the root and the level below it are always in memory. Each other page has to be read from the disk. How many pages are read from the disk for one search?",
+          "number": 2,
+          "hint": "One page on each level.",
+          "why": "4 − 2 = 2. That is why the top of the tree is kept in memory."
+        },
+        {
+          "ask": "Why do databases use pages with hundreds of entries, and not a tree with 2 ways at each point?",
+          "options": [
+            "Reading a page from a disk takes long, so there should be few",
+            "It takes less room on paper",
+            "A tree with 2 ways can't be sorted"
+          ],
+          "right": 0,
+          "why": [
+            "With 2 ways, a million entries need about 20 steps. With hundreds of ways it is about 3.",
+            "How it is drawn doesn't matter.",
+            "It can. In memory such trees are common."
+          ]
+        },
+        {
+          "ask": "A tree has 3 levels, and all numbers are in the lowest pages. How many pages are read for the smallest number, and how many for the largest?",
+          "options": [
+            "3 for both",
+            "1 and 3",
+            "It depends on the order they came in"
+          ],
+          "right": 0,
+          "why": [
+            "All of the lowest pages are on the same level, and each split keeps that so.",
+            "The smallest isn't nearer to the root. It is at the left, but as deep.",
+            "In some other trees it does. Here the order changes only how full the pages are."
+          ]
+        },
+        {
+          "ask": "A lowest page can hold 100 rows, but on average it is 70% full. How many lowest pages does a table with 1 400 000 rows need?",
+          "number": 20000,
+          "hint": "How many rows are on a page, on average?",
+          "why": "1 400 000 ÷ 70 = 20 000."
+        }
+      ],
+      "keep": "A full page splits, and the split goes up. So the tree grows at the top.",
+      "sources": [
+        "SQLite documentation: Database File Format, B-tree Pages",
+        "PostgreSQL documentation: B-Tree Indexes, Implementation",
+        "T. H. Cormen and others, Introduction to Algorithms, chapter B-Trees"
+      ]
+    },
+    {
+      "id": "inside-merge",
+      "title": "A diary that is sorted later",
+      "about": "Write new files only, and merge them",
+      "minutes": 6,
+      "guess": {
+        "ask": "Some databases never change a file that is written. So how does somebody delete an entry?",
+        "options": [
+          "They write down that it is deleted",
+          "It can't be deleted",
+          "The file is unlocked for a moment"
+        ],
+        "right": 0,
+        "then": "A new entry says: this one is gone. The old one disappears later."
+      },
+      "move": {
+        "visual": "programming-inside-merge",
+        "say": "A shop writes down its stock. New entries [a:wait in memory], older ones are [d:on the disk]. × means deleted. Somebody is looking for [e:fig]: the newest one counts.",
+        "tasks": [
+          {
+            "check": "flush",
+            "ask": "Pull the four entries from memory to the disk.",
+            "done": "Written in one go, as a sorted file. But to find fig, 3 places are read now: the memory and two files."
+          },
+          {
+            "check": "two",
+            "ask": "Pull the newest file onto its neighbor.",
+            "done": "plum is there once now, with the newer 6. The × has to stay: an older file still says kiwi 8."
+          },
+          {
+            "check": "one",
+            "ask": "Merge the last two as well.",
+            "done": "Of 12 entries 7 are left. kiwi and its × are both gone."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **log-structured merge tree**, short **LSM**. New entries are collected [a:in memory] and sorted there. When enough have come, they go to the disk as [d:one sorted file]. No file is ever changed after that.",
+          "Whoever looks for something begins with the newest. The [e:first hit counts], as all older ones are out of date.",
+          "In the background, files are **merged**: of each key only the newest value stays. This makes room, and there are fewer places to look."
+        ],
+        "terms": [
+          [
+            "SSTable",
+            "Sorted string table: a file of entries in order that never changes"
+          ],
+          [
+            "Tombstone",
+            "A mark that says: this key is deleted"
+          ],
+          [
+            "Compaction",
+            "Merging files into new ones"
+          ]
+        ],
+        "more": [
+          "LevelDB and RocksDB work this way. Entries in memory would be lost in a power cut, so each one is also added to a log at once. LevelDB waits until the log is safely on the disk only if it is told to. Otherwise the last few can be lost. LevelDB writes a file to the disk when about 4 MB have come together.",
+          "A small filter for each file, a Bloom filter, often says at once that a key is not in it. Then the file needn't be read. The files are merged in levels, each about ten times as large as the one before."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The newest file says plum 6, an older one plum 1. Somebody asks for plum. What is the answer?",
+          "options": [
+            "6",
+            "1",
+            "7"
+          ],
+          "right": 0,
+          "why": [
+            "Reading begins with the newest file and ends with the first hit.",
+            "That value is out of date. It only hasn't been cleaned up yet.",
+            "Values aren't added up. The newer one takes the place of the older."
+          ]
+        },
+        {
+          "ask": "Two files have 1000 entries each. 300 keys are in both. They are merged, and there are no deleted ones. How many entries does the new file have?",
+          "number": 1700,
+          "hint": "Each key stays once.",
+          "why": "2000 − 300 = 1700. Of the 300, only the newer values stay."
+        },
+        {
+          "ask": "Why may a mark for \"deleted\" not be thrown away while an older file still has the key?",
+          "options": [
+            "The old value would be found again",
+            "The file would no longer be sorted",
+            "It wouldn't matter"
+          ],
+          "right": 0,
+          "why": [
+            "Without the mark, the search goes on to the older file and finds what was deleted long ago.",
+            "Leaving something out keeps the order.",
+            "The deleted entry would be back."
+          ]
+        },
+        {
+          "ask": "A weather service saves 100 000 values each second, in no order, and looks things up rarely. What speaks for an LSM store?",
+          "options": [
+            "It writes many entries in one go, one after another",
+            "It never takes more room than needed",
+            "Each value is found with a single read"
+          ],
+          "right": 0,
+          "why": [
+            "A tree of pages would have to change pages all over the disk.",
+            "Old values stay until they are merged, so it takes more for a while.",
+            "Several files may have to be looked at."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A store collects 64 MB in memory before it writes a file. 1280 MB of new entries arrive. How many files is that, before anything is merged?",
+          "number": 20,
+          "hint": "How many times do 64 MB fit?",
+          "why": "1280 ÷ 64 = 20."
+        },
+        {
+          "ask": "A store has entries in memory and 7 files on the disk. Somebody looks for a key that doesn't exist. Without any filters, how many places have to be looked at?",
+          "number": 8,
+          "hint": "The search ends early only with a hit.",
+          "why": "The memory and all 7 files. Filters for each file avoid most of this."
+        },
+        {
+          "ask": "Each entry is written once from memory to a file, and on average 6 more times as files are merged. How many GB are written to the disk for 5 GB of new entries, without the log?",
+          "number": 35,
+          "unit": "GB",
+          "hint": "Once plus 6 times.",
+          "why": "5 · 7 = 35 GB. This is called write amplification."
+        },
+        {
+          "ask": "Why can two sorted files be merged without having both in memory?",
+          "options": [
+            "One always takes the smaller of the next two keys",
+            "One file is added to the end of the other",
+            "Only one of the two has to be sorted"
+          ],
+          "right": 0,
+          "why": [
+            "Only the next entry of each is needed. \"Faster sorting\" merges sorted lists in the same way.",
+            "Then the result wouldn't be sorted.",
+            "Both have to be. Otherwise the next key of a file might not be its smallest."
+          ]
+        },
+        {
+          "ask": "Three files are merged into one. They have 40, 30 and 50 entries, and 15 keys are in exactly two of them. The rest are in one only. Nothing is deleted. How many entries does the new file have?",
+          "number": 105,
+          "hint": "How many entries are left out?",
+          "why": "120 − 15 = 105. For each of the 15 keys, one old value is dropped."
+        },
+        {
+          "ask": "The power goes out while 3 MB of entries are only in memory. What saves them?",
+          "options": [
+            "The log they were also written to",
+            "The newest file on the disk",
+            "Nothing, they are always lost"
+          ],
+          "right": 0,
+          "why": [
+            "Each entry is also added to the end of the log. At the start the memory is filled again from it. This holds for all that had safely reached the disk.",
+            "They weren't written there yet.",
+            "That would be so without the log."
+          ]
+        }
+      ],
+      "keep": "Never change a file: write new entries beside it, let the newest count, and merge later.",
+      "sources": [
+        "LevelDB documentation: Implementation notes (doc/impl.md)",
+        "RocksDB wiki: RocksDB Overview, Leveled Compaction",
+        "P. O'Neil and others, The Log-Structured Merge-Tree, Acta Informatica, 1996"
+      ]
+    },
+    {
+      "id": "inside-copy",
+      "title": "A copy on another computer",
+      "about": "How far behind it is, and what a failure costs",
+      "minutes": 5,
+      "guess": {
+        "ask": "A database sends every change to a copy in another city. The main computer burns down. Is anything missing in the copy?",
+        "options": [
+          "Nothing, the copy has it all",
+          "Perhaps the last moments",
+          "All since the last backup"
+        ],
+        "right": 1,
+        "then": "A change is on its way for a while. What hadn't arrived is missing."
+      },
+      "move": {
+        "visual": "programming-inside-copy",
+        "say": "Each dot is a save. It travels from the [a:main computer] down to the [d:copy]. Pull the copy farther away, and pull [c:the failure] to another time.",
+        "tasks": [
+          {
+            "check": "three",
+            "ask": "Make the failure cost 3 saves of which people were told \"saved\".",
+            "done": "They were still on their way."
+          },
+          {
+            "check": "none",
+            "ask": "Choose **Wait for the copy**.",
+            "done": "None is lost. \"Saved\" comes only when the copy has answered."
+          },
+          {
+            "check": "near",
+            "ask": "Pull the copy to where \"saved\" comes after 100 ms.",
+            "done": "50 ms there and 50 ms back. Each save now waits for the distance."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "**Replication** means: a copy on another computer carries out the same changes, mostly from the same log. How far it is behind is called the **lag**.",
+          "**Asynchronous**: the main computer says \"saved\" at once. That is quick, but in a failure [c:the last saves] can be missing.",
+          "**Synchronous**: it waits until the copy has answered. No save that was confirmed is lost if one of the two fails. In return each one takes at least a [d:trip there and back]."
+        ],
+        "formula": [
+          "\\text{missing} \\approx \\text{lag} \\cdot \\text{saves per second}",
+          "\\text{wait} \\ge 2 \\cdot \\text{one way}"
+        ],
+        "terms": [
+          [
+            "Failover",
+            "The copy takes over as the main computer"
+          ]
+        ],
+        "more": [
+          "PostgreSQL is asynchronous unless it is set up otherwise. Its documentation says the lag is typically under one second. In the drawing the line fails with the main computer, so what was under way never arrives.",
+          "If the main computer comes back after a failover, it must not go on as before: two of them would take saves that differ. And a copy is no backup, as a deleted row is deleted there as well."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A copy is 2 seconds behind. The shop takes 300 orders each second. The main computer fails, and the copy takes over. About how many confirmed orders are missing?",
+          "number": 600,
+          "hint": "What hasn't arrived are the orders of 2 seconds.",
+          "why": "2 · 300 = 600."
+        },
+        {
+          "ask": "A message to the copy takes 6 ms, and the answer 6 ms. The database waits for the copy. How many ms does each save take longer at least?",
+          "number": 12,
+          "unit": "ms",
+          "hint": "There and back.",
+          "why": "6 + 6 = 12 ms. Writing it to the copy's disk comes on top."
+        },
+        {
+          "ask": "You write a comment, load the page again, and the comment is missing. A second later it is there. The page is read from a copy. What happened?",
+          "options": [
+            "The copy was behind by a moment",
+            "The comment was lost and written again",
+            "Two people wrote at the same time"
+          ],
+          "right": 0,
+          "why": [
+            "Writing goes to the main computer, reading came from a copy that hadn't got it yet.",
+            "Nobody wrote it a second time. It was on its way.",
+            "That has nothing to do with it."
+          ]
+        },
+        {
+          "ask": "Somebody deletes the table of customers by mistake. There is a copy that is 1 second behind. Does it help?",
+          "options": [
+            "Yes, the table is still there",
+            "No, it is deleted there as well a second later"
+          ],
+          "right": 1,
+          "why": [
+            "Only for one second, and nobody is that quick.",
+            "The copy carries out every change, mistakes too. Against that only a backup helps."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Light in glass fiber needs about 5 ms for 1000 km. A copy is 3000 km away by cable. The database waits for its answer. How many ms does each save take longer at least?",
+          "number": 30,
+          "unit": "ms",
+          "hint": "How long is one way?",
+          "why": "3 · 5 = 15 ms one way, 30 ms there and back."
+        },
+        {
+          "ask": "A program saves one entry after another and always waits for \"saved\". With the copy, each save takes 20 ms. How many entries can it save in one second?",
+          "number": 50,
+          "hint": "How many times do 20 ms fit into a second?",
+          "why": "1000 ÷ 20 = 50. Several programs side by side can still save more together."
+        },
+        {
+          "ask": "A database waits for its one and only copy. The copy fails, and the main computer runs on. What happens with new saves?",
+          "options": [
+            "They have to wait",
+            "They are saved twice on the main computer",
+            "Nothing, all goes on as before"
+          ],
+          "right": 0,
+          "why": [
+            "No answer comes, so none is confirmed. With two copies, of which one answer is enough, it goes on.",
+            "That doesn't replace the copy.",
+            "It would if it didn't wait for the copy."
+          ]
+        },
+        {
+          "ask": "The main computer was cut off from the network, and the copy has taken over. Now the old one is back and takes saves too. What is the danger?",
+          "options": [
+            "Two databases with different content",
+            "Everything becomes twice as fast",
+            "The copy deletes itself"
+          ],
+          "right": 0,
+          "why": [
+            "Each has saves that the other doesn't know. Nobody can put them together for certain. This is called split brain.",
+            "Each of them has only a part of the new saves.",
+            "It knows nothing of the other one and goes on."
+          ]
+        },
+        {
+          "ask": "A shop saves 50 orders each second. It wants to lose 20 orders at most in a failure, and doesn't wait for the copy. How many seconds may the lag be at most?",
+          "number": 0.4,
+          "unit": "s",
+          "hint": "How long does it take until 20 orders come in?",
+          "why": "20 ÷ 50 = 0.4 s."
+        },
+        {
+          "ask": "For which of these would you accept that the copy is a few seconds behind?",
+          "options": [
+            "The number of views of a film",
+            "The transfer of a salary"
+          ],
+          "right": 0,
+          "why": [
+            "If a few views are missing after a failure, nobody is harmed.",
+            "Whoever was told that the money has arrived must be able to rely on it."
+          ]
+        }
+      ],
+      "keep": "Without waiting for the copy, the last moments can be missing. With waiting, each save takes longer.",
+      "sources": [
+        "PostgreSQL documentation: High Availability, Log-Shipping Standby Servers (Streaming Replication, Synchronous Replication)",
+        "M. Kleppmann, Designing Data-Intensive Applications, chapter Replication"
+      ]
+    }
+  ]
+}
