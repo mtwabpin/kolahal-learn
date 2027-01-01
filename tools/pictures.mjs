@@ -17,6 +17,8 @@ import { ROOT, courses, solid } from './data.mjs';
 const WANTED = {
   'math/algebra': 'equation-as-balance', 'math/trigonometry': 'trig-sine-wave', 'math/derivatives': 'growing-square', 'math/integrals': 'area-between',
   'physics/forces': 'friction-crate', 'biology/cells': 'cell-parts', 'programming/basics': 'loop-turtle',
+  'engineering-physics/damping': 'damping-two-pendulums', 'engineering-physics/interference': 'interference-newtons-rings',
+  'engineering-physics/quantum-waves': 'schrodinger-bending', 'engineering-physics/electrons': 'electrons-hall',
 };
 const DIR = join(ROOT, 'site/pictures'), args = process.argv.slice(2), sheet = args.includes('--sheet') && resolve(args[args.indexOf('--sheet') + 1]);
 const source = (l) => { try { return readFileSync(join(ROOT, 'lessons', `${l.move.visual}.js`), 'utf8'); } catch { return ''; } };
