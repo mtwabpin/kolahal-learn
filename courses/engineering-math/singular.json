@@ -1,0 +1,886 @@
+{
+  "id": "singular",
+  "title": "Singular values",
+  "about": "What a matrix does, in its simplest parts",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "singular-three-parts",
+      "title": "Every matrix turns, stretches, turns",
+      "about": "Work a disc through three parts until it fits",
+      "minutes": 5,
+      "plain": "Singular value decomposition (SVD)",
+      "also": [
+        "svd",
+        "u sigma v transpose",
+        "matrix factorization",
+        "decompose a matrix",
+        "rotation and scaling",
+        "orthogonal matrix",
+        "singular vectors",
+        "linear algebra"
+      ],
+      "needs": [
+        "matrix-known-moves",
+        "matrix-order-of-moves"
+      ],
+      "guess": {
+        "ask": "A matrix pushes a picture over to one side and stretches it. Can the same be done with turns and one stretch along the axes?",
+        "options": [
+          "No, a push to the side is a move of its own",
+          "Yes: turn, stretch, turn",
+          "Only if the picture is a circle"
+        ],
+        "right": 1,
+        "then": "Every matrix of real numbers comes apart in this way. Sometimes a mirror takes the place of a turn."
+      },
+      "move": {
+        "visual": "engineering-math-singular-parts",
+        "say": "A disc is turned, stretched along the axes, and turned again. Pull the points of pictures 2, 3 and 4. The dashed [d:goal] is what a matrix makes of the disc in one go.",
+        "tasks": [
+          {
+            "check": "outline",
+            "ask": "With pictures 3 and 4, bring the edge of the disc onto the edge of the [d:goal]. The letter F doesn't count yet.",
+            "done": "The stretch sets the two widths of the ellipse, and the second turn its direction. The first turn can't be seen at the edge: a turned disc is the same disc."
+          },
+          {
+            "check": "letter",
+            "ask": "Now bring the F onto its goal too, with picture 2.",
+            "done": "Every point is where the matrix A takes it. Turn, stretch, turn: A does no more than that."
+          },
+          {
+            "check": "mirror",
+            "ask": "Choose matrix B, and fit its goal in the same way.",
+            "done": "Here the second turn takes back the first one. B is symmetric, and its two stretched directions are its eigenvectors."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is the **singular value decomposition**, SVD for short. $V^T$ is the first turn, $\\Sigma$ the stretch and $U$ the second turn. They stand from right to left, in the order in which they act.",
+          "The factors [a:2] and [b:0.5] are the **singular values**, $\\sigma_1$ and $\\sigma_2$. They are never below 0, and the larger one is written first.",
+          "The arrows [a:a] and [b:b] in picture 1 stand at a right angle, and so do their images in picture 4. Once the F fits its goal, they are the columns of $V$, and the directions of their images are the columns of $U$."
+        ],
+        "formula": [
+          "A = U \\, \\Sigma \\, V^T",
+          "\\matrix{1.2 & 0.4 \\\\ 1.1 & 1.2} =",
+          "\\matrix{0.6 & -0.8 \\\\ 0.8 & 0.6} \\matrix{\\a{2} & 0 \\\\ 0 & \\b{0.5}} \\matrix{0.8 & 0.6 \\\\ -0.6 & 0.8}"
+        ],
+        "terms": [
+          [
+            "Singular value",
+            "How much the matrix stretches one of its own directions"
+          ],
+          [
+            "Singular vectors",
+            "The columns of V, and those of U"
+          ]
+        ],
+        "more": [
+          "If the determinant is negative, one of the two turns has to be a mirror, because a singular value is never negative. If it is 0, $\\sigma_2$ is 0, and two turns are enough. Every real matrix has an SVD, also one that isn't square or has no inverse. That the turns cancel, as for B, holds for symmetric matrices without negative eigenvalues. Other turns can give the same matrix: here, half a turn more in both."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A 2 by 2 matrix has the singular values 2 and 0.5. By what factor does it change the size of an area?",
+          "number": 1,
+          "hint": "Turns leave areas as they are. Only the stretch counts.",
+          "why": "2 · 0.5 = 1. One direction gets twice as long, the other half as long."
+        },
+        {
+          "ask": "What are the singular values of a turn by 30°?",
+          "options": [
+            "1 and 1",
+            "30 and 30",
+            "$\\cos 30\\degree$ and $\\sin 30\\degree$"
+          ],
+          "right": 0,
+          "why": [
+            "A turn changes no length, so there is nothing to stretch.",
+            "The angle is part of the turns. Singular values are factors for lengths.",
+            "These stand in the matrix of the turn, but no arrow gets shorter."
+          ]
+        },
+        {
+          "ask": "What are the singular values of $\\matrix{3 & 0 \\\\ 0 & -2}$?",
+          "options": [
+            "3 and 2",
+            "3 and −2",
+            "9 and 4"
+          ],
+          "right": 0,
+          "why": [
+            "Arrows along the axes become 3 and 2 times as long. The minus sign is a mirror, and it goes into $U$ or $V$.",
+            "These are the eigenvalues. A singular value is never negative.",
+            "These are the eigenvalues of $A^T A$. The singular values are their roots."
+          ]
+        },
+        {
+          "ask": "A disc around the origin is turned, stretched along the axes, and turned again. Only the first turn is changed. What changes in the result?",
+          "options": [
+            "Where its points land, not its outline",
+            "Its outline, not its size",
+            "Nothing at all"
+          ],
+          "right": 0,
+          "why": [
+            "The edge of a turned disc is the same circle, so the outline stays. A letter on the disc would land somewhere else.",
+            "The outline comes from the stretch and the second turn alone.",
+            "The outline stays, but single points of the disc go to other places."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A matrix has the singular values 3 and 2. It makes an ellipse of a circle with radius 1. How long is this ellipse from end to end, where it is longest?",
+          "number": 6,
+          "hint": "The radius 1 becomes 3 in that direction.",
+          "why": "3 to each side of the middle, so 6."
+        },
+        {
+          "ask": "A 2 by 2 matrix has the determinant −12, and its larger singular value is 6. What is the smaller one?",
+          "number": 2,
+          "hint": "Multiplied, the singular values give the size of the determinant, without its sign.",
+          "why": "12 ÷ 6 = 2. The minus sign says that there is a mirror in it."
+        },
+        {
+          "ask": "What is the larger singular value of $\\matrix{0 & 3 \\\\ 0 & 0}$?",
+          "number": 3,
+          "hint": "Where do (1, 0) and (0, 1) go?",
+          "why": "(1, 0) goes to (0, 0), and (0, 1) to (3, 0). So the singular values are 3 and 0."
+        },
+        {
+          "ask": "$A = U \\Sigma V^T$ is used on an arrow $\\vec{x}$. Which part acts first?",
+          "options": [
+            "$U$",
+            "$\\Sigma$",
+            "$V^T$"
+          ],
+          "right": 2,
+          "why": [
+            "It stands on the left, so it acts last.",
+            "It acts second, between the two turns.",
+            "In $U \\Sigma V^T \\vec{x}$ it stands next to $\\vec{x}$."
+          ]
+        },
+        {
+          "ask": "Which matrices of real numbers have a singular value decomposition?",
+          "options": [
+            "All of them",
+            "Only square ones",
+            "Only those with an inverse"
+          ],
+          "right": 0,
+          "why": [
+            "Also those with more rows than columns, and those that flatten everything.",
+            "A matrix with 3 rows and 2 columns makes a flat ellipse in space of a disc. It has an SVD too.",
+            "Without an inverse at least one singular value is 0, and that is allowed."
+          ]
+        },
+        {
+          "ask": "In $A = U \\Sigma V^T$, which part changes the length of arrows?",
+          "options": [
+            "Only $\\Sigma$",
+            "Only $U$",
+            "All three"
+          ],
+          "right": 0,
+          "why": [
+            "$U$ and $V^T$ turn or mirror, and that keeps every length.",
+            "$U$ turns or mirrors, and that keeps every length.",
+            "$U$ and $V^T$ turn or mirror. Neither makes an arrow longer."
+          ]
+        }
+      ],
+      "keep": "Every real matrix is a turn, a stretch along the axes, and a turn, where a turn may also be a mirror.",
+      "sources": [
+        "G. Strang, Linear Algebra 18.06, MIT OpenCourseWare, lecture 29: Singular value decomposition",
+        "Wikipedia, Singular value decomposition"
+      ]
+    },
+    {
+      "id": "singular-longest-direction",
+      "title": "The longest direction",
+      "about": "Turn two arrows until their images stand square",
+      "minutes": 5,
+      "plain": "Norm of a matrix",
+      "also": [
+        "operator norm",
+        "spectral norm",
+        "matrix norm",
+        "largest singular value",
+        "singular value vs eigenvalue",
+        "a transpose a",
+        "right singular vector",
+        "maximum stretch",
+        "manipulability"
+      ],
+      "needs": [
+        "eigen-direction",
+        "singular-three-parts"
+      ],
+      "guess": {
+        "ask": "A matrix has the eigenvalues 3 and 5. What is the most that it can stretch an arrow?",
+        "options": [
+          "5 times, the larger eigenvalue",
+          "It can be more than 5 times",
+          "3 + 5 = 8 times"
+        ],
+        "right": 1,
+        "then": "An eigenvalue only tells about arrows that keep their line. An arrow that is turned can get longer still."
+      },
+      "move": {
+        "visual": "engineering-math-singular-cross",
+        "say": "Two arrows [a:a] and [b:b] stand at a right angle. On the right are their images under the matrix, drawn smaller. Turn [a:a] by its tip.",
+        "tasks": [
+          {
+            "check": "up",
+            "ask": "Turn [a:a] until it points straight up or straight down.",
+            "done": "The image of [a:a] lies on the same line and is 5 times as long: an eigenvector, with the larger eigenvalue of A. Is that the longest image?"
+          },
+          {
+            "check": "crushed",
+            "ask": "Choose matrix B, and turn [a:a] until its image is a single point.",
+            "done": "B flattens the plane onto a line. The arrow [b:b], at a right angle to the lost direction, has the longest image: 5."
+          },
+          {
+            "check": "longest",
+            "ask": "Take matrix A. Turn [a:a] until its image is as long as it can get.",
+            "done": "About 6.71, more than 5. And now the image of [b:b] stands at a right angle to it. It is the shortest there is, about 2.24."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The largest singular value $\\sigma_1$ is the longest image of an arrow of length 1. It is also called the **norm** of the matrix: no arrow gets longer by more than this factor. For a 2 by 2 matrix, $\\sigma_2$ is the shortest image.",
+          "To calculate them, take the length squared: $|A\\vec{x}|^2 = \\vec{x}^T (A^T A) \\, \\vec{x}$. $A^T A$ is symmetric. Its eigenvectors are the directions looked for, and its eigenvalues are the squares of the singular values.",
+          "The eigenvalues of $A$ are 3 and 5. Both pairs give 15 when multiplied, the size of the determinant."
+        ],
+        "formula": [
+          "A^T A = \\matrix{3 & 4 \\\\ 0 & 5} \\matrix{3 & 0 \\\\ 4 & 5} = \\matrix{25 & 20 \\\\ 20 & 25}",
+          "\\lambda = 45, \\, 5 \\Rightarrow \\a{\\sigma_1} = \\sqrt{45} \\approx 6.71",
+          "\\b{\\sigma_2} = \\sqrt{5} \\approx 2.24"
+        ],
+        "more": [
+          "The dashed circle on the right is the circle with radius 1 at the scale of the images. The number of singular values that aren't 0 is the rank, as in \"[[spaces-flattened]]\". In computers, singular values are usually not calculated by way of $A^T A$: squaring loses digits of the small ones."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "How long can the image of an arrow of length 1 get under $\\matrix{3 & 4 \\\\ 0 & 0}$?",
+          "number": 5,
+          "hint": "The image is $3x + 4y$ long, along the $x$ axis. It is largest when $(x, y)$ points along (3, 4).",
+          "why": "The arrow is (0.6, 0.8), and 3 · 0.6 + 4 · 0.8 = 5."
+        },
+        {
+          "ask": "Both eigenvalues of $\\matrix{0.5 & 2 \\\\ 0 & 0.5}$ are 0.5. Can this matrix make an arrow longer?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "right": 0,
+          "why": [
+            "(0, 1) becomes (2, 0.5), which is about twice as long.",
+            "0.5 only holds for the eigenvectors, along the $x$ axis. (0, 1) becomes (2, 0.5)."
+          ],
+          "fixed": true
+        },
+        {
+          "ask": "$\\vec{v}_1$ is the direction that a 2 by 2 matrix with an inverse stretches most, $\\vec{v}_2$ the one it stretches least. The two factors differ. What is the angle between the images of $\\vec{v}_1$ and $\\vec{v}_2$, in degrees?",
+          "number": 90,
+          "hint": "In $A = U \\Sigma V^T$ the images are multiples of the columns of $U$.",
+          "why": "The columns of $U$ stand at a right angle, like those of $V$.",
+          "unit": "°"
+        },
+        {
+          "ask": "The eigenvalues of $A^T A$ are 49 and 9. What is the smaller singular value of $A$?",
+          "number": 3,
+          "hint": "The singular values are the roots.",
+          "why": "$\\sqrt{9} = 3$, and the larger one is $\\sqrt{49} = 7$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A matrix has the singular values 5 and 2. An arrow is 3 long. How long can its image be at most?",
+          "number": 15,
+          "hint": "The largest factor is the largest singular value.",
+          "why": "5 · 3 = 15, if the arrow points in the direction that is stretched most."
+        },
+        {
+          "ask": "The eigenvalues of $A^T A$ are 16 and 1. What is the largest singular value of $A$?",
+          "number": 4,
+          "hint": "Take the root.",
+          "why": "$\\sqrt{16} = 4$."
+        },
+        {
+          "ask": "A 3 by 3 matrix has the singular values 10, 2 and 0. What is its rank?",
+          "number": 2,
+          "hint": "Count those that aren't 0.",
+          "why": "Two directions are left, and one is crushed to a point."
+        },
+        {
+          "ask": "Both singular values of a 2 by 2 matrix are 4. What does it make of a circle with radius 1 around the origin?",
+          "options": [
+            "A circle with radius 4",
+            "A line of length 4",
+            "An ellipse that is 4 times as long as it is wide"
+          ],
+          "right": 0,
+          "why": [
+            "Every direction is stretched by the same factor.",
+            "A line needs a singular value of 0.",
+            "For that, one singular value would have to be 4 times the other."
+          ]
+        },
+        {
+          "ask": "For which square matrices are the singular values the same numbers as the eigenvalues?",
+          "options": [
+            "For symmetric ones without negative eigenvalues",
+            "For all of them",
+            "For all that have an inverse"
+          ],
+          "right": 0,
+          "why": [
+            "Then $A^T A = A^2$, and the roots of its eigenvalues are those of $A$.",
+            "$\\matrix{3 & 0 \\\\ 4 & 5}$ has the eigenvalues 3 and 5, and the singular values are about 6.71 and 2.24.",
+            "$\\matrix{3 & 0 \\\\ 4 & 5}$ has an inverse, and still they differ."
+          ]
+        },
+        {
+          "ask": "In a robot arm, a matrix turns the speeds of two joints into the speed of the hand. In one position its smaller singular value is nearly 0, the other isn't. What does this mean?",
+          "options": [
+            "In one direction the hand can hardly move",
+            "The hand can't move at all",
+            "The hand is equally fast in all directions"
+          ],
+          "right": 0,
+          "why": [
+            "Whatever the joints do at a limited speed, hardly anything comes out in that direction. An arm that is stretched out straight is such a position.",
+            "Along the other direction it still moves.",
+            "For that, the two singular values would have to be equal."
+          ]
+        }
+      ],
+      "keep": "The largest singular value is the most that a matrix can stretch an arrow. That can be more than its largest eigenvalue.",
+      "sources": [
+        "G. Strang, Linear Algebra 18.06, MIT OpenCourseWare, lecture 29: Singular value decomposition",
+        "Wikipedia, Singular value decomposition"
+      ]
+    },
+    {
+      "id": "singular-picture",
+      "title": "A picture from ten patterns",
+      "about": "Keep the strongest patterns and see a cat appear",
+      "minutes": 5,
+      "plain": "Low-rank approximation",
+      "also": [
+        "image compression",
+        "truncated svd",
+        "eckart-young",
+        "rank one matrix",
+        "rank of a picture",
+        "outer product",
+        "data compression",
+        "recommender system",
+        "matrix approximation"
+      ],
+      "needs": [
+        "singular-three-parts",
+        "spaces-flattened"
+      ],
+      "guess": {
+        "ask": "Which of these pictures on squared paper can be written down with the fewest numbers, as a sum of \"column times row\"?",
+        "options": [
+          "A single thin line from corner to corner",
+          "A cloth with vertical and horizontal stripes",
+          "A cat"
+        ],
+        "right": 1,
+        "then": "Two patterns are enough for the cloth. The line from corner to corner needs one for each row."
+      },
+      "move": {
+        "visual": "engineering-math-singular-picture",
+        "say": "This picture is made of 3 patterns so far. Pull the [e:point] to keep more or fewer. The bars say how strong each pattern is.",
+        "tasks": [
+          {
+            "check": "cat",
+            "ask": "Keep as few patterns as you can, with the picture off by less than 9%.",
+            "done": "10 of 32. That is 650 numbers in place of 1024, and the cat can be recognized. Another picture, or another limit than 9%, needs more or fewer."
+          },
+          {
+            "check": "cloth",
+            "ask": "Choose \"Cloth\". Keep as few patterns as you can, with the picture exact.",
+            "done": "2 are enough: a picture of vertical and horizontal stripes like these has rank 2. All other bars are 0."
+          },
+          {
+            "check": "line",
+            "ask": "Choose \"Line\". Here too, get it off by less than 9% with as few as you can.",
+            "done": "All 32 are needed. Each one is as strong as the next, so none can be left out."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The gray values of a picture are a matrix. The SVD writes it as a sum: each **pattern** is a column $\\vec{u}$ times a row $\\vec{v}^T$, and its [e:singular value] says how strong it is.",
+          "Cut the sum off after the $k$ strongest, and you have the best matrix of rank $k$: no other of this rank is closer, measured by the squares of the differences in all cells. This is the **Eckart-Young theorem**.",
+          "It pays if the [e:singular values] fall off quickly. Large tables of measurements often do that, when a few causes are behind all of their columns."
+        ],
+        "formula": [
+          "A = \\e{\\sigma_1} \\vec{u}_1 \\vec{v}_1^T + \\e{\\sigma_2} \\vec{u}_2 \\vec{v}_2^T + …",
+          "\\text{error}^2 = \\e{\\sigma_{k+1}}^2 + \\e{\\sigma_{k+2}}^2 + …"
+        ],
+        "more": [
+          "The cat is made up. Here a pattern takes 32 + 32 + 1 = 65 numbers, so from 16 patterns on nothing is saved. The percentage compares the error with the whole picture, both as the root of the sum of squares. The bars are on a scale of roots, so that small ones can be seen. Photos are usually saved differently: in \"[[jpeg-blocks]]\" the patterns are the same for every picture, and needn't be saved."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A picture has 100 by 100 cells. How many numbers do 5 patterns take, each a column, a row and its strength?",
+          "number": 1005,
+          "hint": "One pattern takes 100 + 100 + 1.",
+          "why": "5 · 201 = 1005, in place of 10 000."
+        },
+        {
+          "ask": "A table has only two singular values that aren't 0: 4 and 3. You keep the first pattern alone. What percentage is the error of the whole, both as the root of the sum of squares?",
+          "number": 60,
+          "hint": "The whole is $\\sqrt{4^2 + 3^2}$, and what is missing is 3.",
+          "why": "3 ÷ 5 = 0.6, so 60%.",
+          "unit": "%"
+        },
+        {
+          "ask": "Which picture is a single pattern, a column times a row?",
+          "options": [
+            "Vertical stripes from top to bottom",
+            "A thin line from corner to corner",
+            "A ring"
+          ],
+          "right": 0,
+          "why": [
+            "Every row is the same, so one row is enough, and a column of ones.",
+            "Every row is different, and none can be made from the others.",
+            "Its rows change from top to bottom, and not only in strength."
+          ]
+        },
+        {
+          "ask": "The singular values of a large table of measurements are 100, 60, 2, 1, 1, 1. What does this say?",
+          "options": [
+            "Two patterns hold nearly everything",
+            "All six patterns matter about equally",
+            "The table has rank 2"
+          ],
+          "right": 0,
+          "why": [
+            "The other four add very little: in squares 7 of about 13 600.",
+            "The first is 100 times as strong as the last.",
+            "Nearly, but not exactly. All six differ from 0, so the rank is 6."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A picture has 300 rows and 200 columns. How many numbers do 20 patterns take, each a column, a row and its strength?",
+          "number": 10020,
+          "hint": "One pattern takes 300 + 200 + 1.",
+          "why": "20 · 501 = 10 020, in place of 60 000."
+        },
+        {
+          "ask": "A pattern has the strength 10. In one row its column has the value 0.5, and in one column its row has the value 0.2. What does the pattern add to the cell where they meet?",
+          "number": 1,
+          "hint": "Multiply all three.",
+          "why": "10 · 0.5 · 0.2 = 1."
+        },
+        {
+          "ask": "A matrix has the singular values 12, 4 and 3. You keep only the first pattern. What is the root of the sum of the squares of all differences?",
+          "number": 5,
+          "hint": "The singular values that were left out give the error, in squares.",
+          "why": "$\\sqrt{4^2 + 3^2} = 5$."
+        },
+        {
+          "ask": "A matrix has rank 3. How many patterns, each a column times a row, give it exactly, at the least?",
+          "number": 3,
+          "hint": "A sum of k patterns has at most rank k.",
+          "why": "The SVD needs one for each singular value that isn't 0, and with fewer the rank would be less than 3."
+        },
+        {
+          "ask": "A picture shows only its 10 strongest patterns and is saved. Can the full picture be calculated from that?",
+          "options": [
+            "No, what was left out is gone",
+            "Yes, with the inverse matrix",
+            "Yes, if it is saved with more digits"
+          ],
+          "right": 0,
+          "why": [
+            "Many pictures have the same first 10 patterns and differ in the others.",
+            "A matrix of rank 10 with more rows than that has no inverse.",
+            "More digits make the 10 patterns more exact. The others are still missing."
+          ]
+        },
+        {
+          "ask": "When does it save much to keep only the strongest patterns of a large matrix?",
+          "options": [
+            "When the singular values fall off quickly",
+            "When all singular values are equal",
+            "When the matrix has an inverse"
+          ],
+          "right": 0,
+          "why": [
+            "Then a few patterns hold nearly everything.",
+            "Then every pattern counts as much as the next.",
+            "That says only that no singular value is 0. They can still all be equal."
+          ]
+        }
+      ],
+      "keep": "The strongest patterns of the SVD give the best picture that so few patterns can give.",
+      "sources": [
+        "Wikipedia, Singular value decomposition",
+        "G. Strang, Linear Algebra 18.06, MIT OpenCourseWare, lecture 31: Change of basis; image compression"
+      ]
+    },
+    {
+      "id": "singular-zero-point",
+      "title": "Where a cloud is measured from",
+      "about": "Pull the zero of a table and see its main direction turn",
+      "minutes": 5,
+      "plain": "Centering data",
+      "also": [
+        "mean centering",
+        "subtract the mean",
+        "pca without centering",
+        "principal components",
+        "data matrix",
+        "total least squares",
+        "orthogonal regression",
+        "line of best fit",
+        "scatter plot"
+      ],
+      "needs": [
+        "singular-longest-direction",
+        "cluster-shadow"
+      ],
+      "guess": {
+        "ask": "A table says of each apple how sweet and how sour it is. Its first singular direction is worked out. Does that show in which direction the cloud of points is long?",
+        "options": [
+          "Yes, always",
+          "Only if the zero is in the right place",
+          "No, never"
+        ],
+        "right": 1,
+        "then": "As long as the cloud is far from zero, the first direction mostly says where the cloud is. So the mean is taken off first."
+      },
+      "move": {
+        "visual": "engineering-math-singular-zero",
+        "say": "Each [d:point] is an apple. The [a:long arrow] starts at zero and shows the first singular direction of the table. Pull [e:zero].",
+        "tasks": [
+          {
+            "check": "middle",
+            "ask": "Pull [e:zero] into the middle of the cloud, until the [a:arrow] runs along it.",
+            "done": "Zero is at the mean now. The [a:direction] says what it should: among these apples, the sweeter ones are mostly less sour."
+          },
+          {
+            "check": "along",
+            "ask": "Find another place for [e:zero], well away from the middle, where the [a:arrow] keeps this direction.",
+            "done": "It lies on the long axis of the cloud, or close to it. Seen from here, \"where the cloud is\" and \"how it lies\" are the same direction."
+          },
+          {
+            "check": "across",
+            "ask": "Now find a place where the [a:arrow] stands square to that direction.",
+            "done": "The same 14 apples, and quite another answer. From here the [a:first direction] says only where the cloud is."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each row of the table $X$ is a point. The [a:first direction] is the one for which the sum of the squared lengths along it is largest. Those lengths are measured from zero. If the cloud is far away, all of them are long toward the cloud, whatever its shape.",
+          "So **center** the table first: from each column, take off its mean. Then the singular directions are the **principal components** of the cloud, as in \"[[cluster-shadow]]\".",
+          "The sum of the squared [c:distances] to the line is $\\sigma_2^2$. It is about 61 from the zero of the table, and about 2.1 from the mean. No other line has less."
+        ],
+        "formula": [
+          "x_i - \\bar{x}, \\quad y_i - \\bar{y}",
+          "\\a{\\sigma_1}^2 + \\b{\\sigma_2}^2 = \\text{sum of } |\\text{point} - \\text{zero}|^2"
+        ],
+        "more": [
+          "The apples are invented. The [c:distances] are measured square to the line. A least squares line, as in \"[[least-line]]\", measures them vertically, and is generally a different line. Both directions also depend on the units of the columns: \"[[cluster-units]]\". If zero has a meaning of its own, as in \"[[singular-picture]]\", it may be right not to center."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Height in centimeters and mass in kilograms of 500 adults: a program takes the first singular direction of the table as it is. What does that mostly show?",
+          "options": [
+            "Where the average adult is, seen from (0, 0)",
+            "How mass changes with height among them",
+            "Which adult is the tallest"
+          ],
+          "right": 0,
+          "why": [
+            "All points are far from zero, in about the same direction.",
+            "For that, the means have to be taken off first.",
+            "The direction belongs to all points together, not to one."
+          ]
+        },
+        {
+          "ask": "A column has the values 2, 4 and 9. It is centered. What is the largest value then?",
+          "number": 4,
+          "hint": "Take off the mean.",
+          "why": "The mean is 15 ÷ 3 = 5, and 9 − 5 = 4."
+        },
+        {
+          "ask": "A column is centered: its mean was taken off each value. What is the sum of the column now?",
+          "number": 0,
+          "hint": "What is above the mean and what is below it cancel out.",
+          "why": "The mean of the new values is 0, so their sum is 0."
+        },
+        {
+          "ask": "A table with two columns has the singular values 8 and 3. What is the sum of the squared distances of its points from the line through zero along the first direction?",
+          "number": 9,
+          "hint": "The distances lie in the second direction.",
+          "why": "It is $\\sigma_2^2 = 3^2 = 9$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A centered table with two columns has the singular values 4 and 3. What percentage of all squared distances from the middle lies along the first direction?",
+          "number": 64,
+          "hint": "Compare $4^2$ with $4^2 + 3^2$.",
+          "why": "16 ÷ 25 = 0.64.",
+          "unit": "%"
+        },
+        {
+          "ask": "All points of a centered table with two columns lie exactly on one line. What is the second singular value?",
+          "number": 0,
+          "hint": "How far are the points from that line?",
+          "why": "The line goes through the middle, and no point is off it."
+        },
+        {
+          "ask": "Three points are (1, 2), (3, 7) and (5, 3). The table is centered. What is the second coordinate of the second point then?",
+          "number": 3,
+          "hint": "The mean of 2, 7 and 3 is 4.",
+          "why": "7 − 4 = 3."
+        },
+        {
+          "ask": "The points of a table fill a long ellipse evenly. For which places of zero is the first singular direction always the long direction of this cloud?",
+          "options": [
+            "For places on the long axis",
+            "For places far away from the cloud",
+            "For every place"
+          ],
+          "right": 0,
+          "why": [
+            "From there, the way to the cloud and its long direction are the same.",
+            "From far away to the side, the direction only points to the cloud.",
+            "Far to the side of the cloud the direction is different."
+          ]
+        },
+        {
+          "ask": "What is the difference between the line along the first principal component and a least squares line for y?",
+          "options": [
+            "How the distances are measured: square to the line, or vertically",
+            "The first is a curve",
+            "There is none, both are always the same line"
+          ],
+          "right": 0,
+          "why": [
+            "A least squares line for y looks only at errors in y.",
+            "Both are straight lines.",
+            "They are the same only in special cases, such as points that all lie on one line."
+          ]
+        },
+        {
+          "ask": "A program finds the main directions of a table without taking off the means. When does this give the right result all the same?",
+          "options": [
+            "When the means are 0 already",
+            "When the table has many rows",
+            "When all values are positive"
+          ],
+          "right": 0,
+          "why": [
+            "Then there is nothing to take off.",
+            "More rows don't bring the cloud any nearer to zero.",
+            "Then the cloud isn't around zero, and the first direction leans toward its mean."
+          ]
+        }
+      ],
+      "keep": "Take off the means first. Otherwise the first singular direction may show where a cloud is, and not how it lies.",
+      "sources": [
+        "Wikipedia, Principal component analysis",
+        "Wikipedia, Singular value decomposition"
+      ]
+    },
+    {
+      "id": "singular-small-error",
+      "title": "When a small error grows large",
+      "about": "Cross two lines at a small angle and lose the point",
+      "minutes": 5,
+      "plain": "Condition number",
+      "also": [
+        "ill-conditioned",
+        "well-conditioned",
+        "kappa",
+        "error propagation",
+        "sensitivity",
+        "nearly singular matrix",
+        "dilution of precision",
+        "triangulation",
+        "inverse problem",
+        "regularization"
+      ],
+      "needs": [
+        "singular-longest-direction",
+        "matrix-way-back"
+      ],
+      "guess": {
+        "ask": "You find a point from two measured lines. Each is measured to a millimeter. How exactly do you know the point?",
+        "options": [
+          "To about a millimeter",
+          "That depends on the angle at which the lines cross",
+          "To half a millimeter, since there are two"
+        ],
+        "right": 1,
+        "then": "If the lines cross at a small angle, a millimeter in one of them moves the crossing by many millimeters."
+      },
+      "move": {
+        "visual": "engineering-math-singular-bands",
+        "say": "Each measurement says: the point is in this band. The [e:dots] are results from measurements with small errors. Turn line [b:b] by its end.",
+        "tasks": [
+          {
+            "check": "flat",
+            "ask": "Turn [b:b] until the point can be off by more than 10 mm. Don't make the lines parallel.",
+            "done": "Each measurement is still good to 1 mm. But both say nearly the same, so along the lines the point is hardly known. Across them it is still known well."
+          },
+          {
+            "check": "third",
+            "ask": "Leave [b:b] as it is. Choose \"Three\", and turn the new line [c:c] until the point is off by 1.5 mm at most.",
+            "done": "Line [c:c] measures in the direction that was missing. No calculation with the first two could have done that."
+          },
+          {
+            "check": "best",
+            "ask": "Take \"Two measurements\". Turn [b:b] until the [e:dots] lie as close together as they can.",
+            "done": "The bands cross at a right angle, or nearly. The point is known to about 1.4 mm in the worst case."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each line is one equation, so the two lines are $A\\vec{x} = \\vec{b}$. An error in $\\vec{b}$ goes through the inverse. Where $A$ stretches by only $\\sigma_2$, the inverse stretches by $\\frac{1}{\\sigma_2}$, which is large.",
+          "The ratio of the largest to the smallest singular value is the **condition number** $\\kappa$. At worst, the error of $\\vec{x}$, as a part of $\\vec{x}$, is $\\kappa$ times that of $\\vec{b}$, as a part of $\\vec{b}$. With $\\kappa \\approx 1000$ up to 3 digits can be lost.",
+          "If $\\sigma_2$ is 0, the lines are parallel, and what the matrix crushed can't be brought back."
+        ],
+        "formula": [
+          "\\kappa = \\frac{\\sigma_1}{\\sigma_2}",
+          "\\frac{\\left|\\Delta\\vec{x}\\right|}{\\left|\\vec{x}\\right|} \\le \\kappa \\, \\frac{\\left|\\Delta\\vec{b}\\right|}{\\left|\\vec{b}\\right|}"
+        ],
+        "more": [
+          "The errors of the 90 [e:dots] are drawn by chance, between −1 and 1 mm. With three lines, the point is the least squares solution. For two such lines, $\\kappa = 1 \\div \\tan(\\theta \\div 2)$ with the angle $\\theta$ between them, up to 90°. With a large $\\kappa$ a matrix is called ill-conditioned. You can leave out the weak direction: then its noise goes, and so does what was known about it."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A matrix has the singular values 10 and 0.1. What is its condition number?",
+          "number": 100,
+          "hint": "Divide the largest by the smallest.",
+          "why": "10 ÷ 0.1 = 100."
+        },
+        {
+          "ask": "A point is found from two lines that cross at 2°, and the result is poor. What helps?",
+          "options": [
+            "A third line from quite another direction",
+            "Writing both equations in millimeters in place of meters",
+            "Solving the two equations with more digits"
+          ],
+          "right": 0,
+          "why": [
+            "It measures in the direction about which the two lines say hardly anything.",
+            "Both rows get the same factor, and so do both singular values. Their ratio stays.",
+            "The error comes from the measurements. More digits calculate the same poor point more exactly."
+          ]
+        },
+        {
+          "ask": "$\\sigma_2 = 0.05$ is the smaller singular value of a 2 by 2 matrix $A$. An error of 0.01 in $\\vec{b}$ lies in the worst direction. How far off is the solution of $A\\vec{x} = \\vec{b}$?",
+          "number": 0.2,
+          "hint": "The inverse stretches this direction by $\\frac{1}{\\sigma_2}$.",
+          "why": "0.01 ÷ 0.05 = 0.2, so 20 times the error."
+        },
+        {
+          "ask": "The determinant of $\\matrix{0.01 & 0 \\\\ 0 & 0.01}$ is 0.0001, nearly 0. Is this matrix ill-conditioned?",
+          "options": [
+            "Yes, since its determinant is so small",
+            "No"
+          ],
+          "right": 1,
+          "why": [
+            "The determinant says how areas shrink. It doesn't say whether one direction is much weaker than another.",
+            "Both singular values are 0.01, so $\\kappa = 1$: the best there is."
+          ],
+          "fixed": true
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the condition number of $\\matrix{6 & 0 \\\\ 0 & -2}$?",
+          "number": 3,
+          "hint": "The singular values are never negative.",
+          "why": "They are 6 and 2, and 6 ÷ 2 = 3."
+        },
+        {
+          "ask": "A matrix has the condition number 20, and $\\vec{b}$ is known to 1%. How large can the error of the solution of $A\\vec{x} = \\vec{b}$ be at most, in percent?",
+          "number": 20,
+          "hint": "At worst, the error is multiplied by the condition number.",
+          "why": "20 · 1% = 20%. Mostly it is less.",
+          "unit": "%"
+        },
+        {
+          "ask": "The condition number of a matrix is 10 000. How many digits can be lost when a system with it is solved, at most, by the rule of thumb?",
+          "number": 4,
+          "hint": "10 000 is a power of 10.",
+          "why": "It is $10^4$, so 4 digits."
+        },
+        {
+          "ask": "From a boat you take the directions to two towers on the shore, to find your place on the map. Which two are best, if all are about equally far away?",
+          "options": [
+            "Two that stand about at a right angle, seen from the boat",
+            "Two that stand close together, seen from the boat",
+            "Two that stand in exactly opposite directions, seen from the boat"
+          ],
+          "right": 0,
+          "why": [
+            "Then the two lines on the map cross squarely, and a small error in a direction moves the crossing little.",
+            "The lines cross at a small angle, and a small error moves the crossing far.",
+            "Then both lines on the map are the same line, and there is no crossing."
+          ]
+        },
+        {
+          "ask": "What is the smallest condition number that a matrix can have?",
+          "options": [
+            "0",
+            "1",
+            "There is none, it can be as small as one likes"
+          ],
+          "right": 1,
+          "why": [
+            "The largest singular value can't be less than the smallest.",
+            "It is 1 when all singular values are equal, as for a turn.",
+            "The largest singular value is never less than the smallest, so the ratio is never below 1."
+          ]
+        },
+        {
+          "ask": "A photo was blurred by a known rule. Some fine detail was weakened to a thousandth, and then the photo was saved with small errors. Undoing the rule exactly gives a picture full of grain. Why?",
+          "options": [
+            "Its errors are multiplied by 1000 as well",
+            "The rule has no inverse",
+            "The calculation takes too long"
+          ],
+          "right": 0,
+          "why": [
+            "To bring the detail back, it is made 1000 times as strong, and the errors in it with it.",
+            "It has one: what was weakened to a thousandth can be multiplied by 1000.",
+            "Time isn't the matter. The grain comes from the small errors that were saved."
+          ]
+        }
+      ],
+      "keep": "If a matrix hardly stretches some direction, going back makes small errors in it large. A measurement in that direction helps.",
+      "sources": [
+        "Wikipedia, Condition number",
+        "T. A. Driscoll, R. J. Braun, Fundamentals of Numerical Computation, section 2.8: Conditioning of linear systems"
+      ]
+    }
+  ]
+}
