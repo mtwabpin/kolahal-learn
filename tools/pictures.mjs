@@ -16,7 +16,7 @@ import { ROOT, courses, solid } from './data.mjs';
 
 const WANTED = {
   'math/algebra': 'equation-as-balance', 'math/trigonometry': 'trig-sine-wave', 'math/derivatives': 'growing-square', 'math/integrals': 'area-between',
-  'physics/forces': 'friction-crate', 'biology/cells': 'cell-parts', 'programming/basics': 'loop-turtle',
+  'physics/forces': 'friction-crate', 'biology/cells': 'cell-parts', 'programming/basics': 'loop-turtle', 'programming/copy-on-write': 'cow-tree',
   'engineering-physics/damping': 'damping-two-pendulums', 'engineering-physics/interference': 'interference-newtons-rings',
   'engineering-physics/quantum-waves': 'schrodinger-bending', 'engineering-physics/electrons': 'electrons-hall',
 };
