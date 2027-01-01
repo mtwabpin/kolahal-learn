@@ -1,0 +1,874 @@
+{
+  "id": "convolution",
+  "title": "Convolution",
+  "about": "How a system turns what goes in into what comes out, by sliding, multiplying and adding",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "convolution-push",
+      "title": "When one push tells everything",
+      "about": "Three boxes, and which of them one push describes",
+      "minutes": 5,
+      "plain": "Linear time-invariant systems",
+      "also": [
+        "lti system",
+        "lti",
+        "impulse response",
+        "superposition",
+        "linearity",
+        "time invariance",
+        "clipping",
+        "saturation",
+        "unit sample"
+      ],
+      "guess": {
+        "ask": "You clap once in a hall and record the echo. Can you calculate from it how any music would sound there?",
+        "options": [
+          "No, each piece has to be played there",
+          "Yes, if the hall answers each sound in the same way",
+          "Only if the clap is as loud as the music"
+        ],
+        "right": 1,
+        "then": "A sound is a row of short pushes. If each gets the same answer, scaled and moved, the answers only have to be added."
+      },
+      "move": {
+        "visual": "engineering-convolution-push",
+        "say": "Two short [b:pushes] go into a box. [a:Bars] show what comes out. The [e:lines] show what should come if the second push is answered as the first one is. Pull the second push.",
+        "tasks": [
+          {
+            "check": "two",
+            "ask": "Box A: pull the second push until the highest bar is exactly 2.",
+            "done": "The bars are where the lines are. Each push gets the same answer, moved to its time and scaled by its strength, and the answers add up."
+          },
+          {
+            "check": "cut",
+            "ask": "Box B: find a second push whose answer isn't as expected.",
+            "done": "This box gives 1.5 at most, like a loudspeaker at its limit. With small pushes far apart, nothing is seen of that."
+          },
+          {
+            "check": "late",
+            "ask": "Box C: find a time for the second push at which all bars are as expected.",
+            "done": "Only at time 0. Each later push gets a weaker answer, so this box changes with time."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A system is **linear** if answers add up as their inputs do, and grow by the same factor. Box B isn't.",
+          "It is **time-invariant** if an input that comes later gets the same answer, only later. Box C isn't.",
+          "If a system is both, as box A is, its answer $h$ to one short push of the size 1 tells its answer to **every** input. To add up these answers is called **convolution**."
+        ],
+        "formula": [
+          "\\a{y_n} = \\sum_k \\b{x_k} \\cdot h_{n-k}"
+        ],
+        "terms": [
+          [
+            "$x$, $y$",
+            "What goes in, and what comes out"
+          ],
+          [
+            "$h$",
+            "The impulse response: the answer to one push of the size 1 at time 0"
+          ]
+        ],
+        "more": [
+          "One test can't show that a system is linear. Box B looks so until the bars get too high. Real systems are linear only up to some strength, and time-invariant only for some time.",
+          "The case of an input without gaps is in \"[[laplace-push-answer]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A linear, time-invariant system answers a push of 1 at time 0 with 3, 2, 1 at the times 0, 1, 2. Now it gets a push of 1 at time 0 and one of 2 at time 1. What comes out at time 1?",
+          "number": 8,
+          "hint": "From the first push comes 2. What does the second one bring right away?",
+          "why": "1 · 2 + 2 · 3 = 8."
+        },
+        {
+          "ask": "A box gives out its input plus 3, so $y = x + 3$. Is it linear?",
+          "options": [
+            "Yes, as its graph is a straight line",
+            "No, as twice the input doesn't give twice the output",
+            "No, as it changes with time"
+          ],
+          "right": 1,
+          "why": [
+            "A straight graph isn't enough here. It has to go through 0.",
+            "An input of 1 gives 4, and an input of 2 gives 5, not 8.",
+            "It does the same at all times. What it lacks is something else."
+          ]
+        },
+        {
+          "ask": "At time $n$, a box multiplies its input by $n$. What is it?",
+          "options": [
+            "Linear, but not time-invariant",
+            "Time-invariant, but not linear",
+            "Both"
+          ],
+          "right": 0,
+          "why": [
+            "Twice the input gives twice the output. But the same push gets a stronger answer when it comes later.",
+            "Here it is the other way round.",
+            "The same push at time 5 gets another answer than at time 2."
+          ]
+        },
+        {
+          "ask": "A box squares its input. Its answer to a push of 1 is 1. What does it answer to a push of 3?",
+          "number": 9,
+          "hint": "Work it out from what the box does, not from the answer to 1.",
+          "why": "$3^2 = 9$. By scaling one would expect 3, so this box isn't linear."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In a linear, time-invariant system, a push of 1 gives a peak of 0.4 V. What peak does a push of 5 give, in V?",
+          "number": 2,
+          "unit": "V",
+          "hint": "The answer grows by the same factor.",
+          "why": "5 · 0.4 = 2 V."
+        },
+        {
+          "ask": "A linear, time-invariant system answers a push of 1 at time 0 with 2 at time 0 and 1 at time 1. It gets pushes of 3 at the times 0 and 1. What comes out at time 1?",
+          "number": 9,
+          "hint": "3 · 1 from the first, and 3 · 2 from the second.",
+          "why": "3 + 6 = 9."
+        },
+        {
+          "ask": "In a time-invariant system, a push at 0 s has its peak at 1.5 s. When is the peak for the same push at 4 s, in s?",
+          "number": 5.5,
+          "unit": "s",
+          "hint": "It is as late as the push.",
+          "why": "4 + 1.5 = 5.5 s."
+        },
+        {
+          "ask": "Each output of a box is the average of the last three inputs. What is this box?",
+          "options": [
+            "Linear and time-invariant",
+            "Linear, but not time-invariant",
+            "Not linear"
+          ],
+          "right": 0,
+          "why": [
+            "Averages add up and grow with their inputs, and the rule is the same at all times.",
+            "\"The last three\" moves along with time, so the rule stays the same.",
+            "Twice the inputs give twice the average, and averages of sums are sums of averages."
+          ]
+        },
+        {
+          "ask": "You tested an amplifier with one quiet tone, and it did as expected. What do you know about loud tones?",
+          "options": [
+            "They come out as expected too",
+            "Nothing for sure, it may be cut off there",
+            "They are always cut off"
+          ],
+          "right": 1,
+          "why": [
+            "That holds if it is linear up to there. One quiet tone doesn't show that.",
+            "An amplifier has a highest voltage. Above it, it is no longer linear.",
+            "That depends on the amplifier and on how loud they are."
+          ]
+        },
+        {
+          "ask": "Somebody claps twice in a hall, equally loud. In between, a large door is opened. Why does the second echo sound different?",
+          "options": [
+            "The hall isn't linear",
+            "The hall has changed between the claps",
+            "Sounds can't be added in air"
+          ],
+          "right": 1,
+          "why": [
+            "Both claps were equally loud, so strength isn't the reason.",
+            "The system wasn't time-invariant: the same clap got another answer later.",
+            "At usual loudness they add up very well."
+          ]
+        }
+      ],
+      "keep": "If a system is linear and doesn't change with time, its answer to one short push tells its answer to everything.",
+      "sources": [
+        "Steven W. Smith, The Scientist and Engineer's Guide to Digital Signal Processing, chapter 5: Linear Systems, chapter 6: Convolution",
+        "Julius O. Smith III, Introduction to Digital Filters, Linear Time-Invariant Digital Filters"
+      ]
+    },
+    {
+      "id": "convolution-slide",
+      "title": "Turn it round and slide",
+      "about": "The overlap of two shapes draws the answer",
+      "minutes": 6,
+      "plain": "Convolution integral",
+      "also": [
+        "flip and slide",
+        "flip and shift",
+        "graphical convolution",
+        "overlap integral",
+        "cross-correlation",
+        "convolve two rectangles",
+        "triangle from two boxes",
+        "faltung"
+      ],
+      "needs": [
+        "convolution-push",
+        "integral-strips"
+      ],
+      "guess": {
+        "ask": "A rectangle slides over another one of the same size. How does the area of their overlap change?",
+        "options": [
+          "It jumps to its full size and back",
+          "It grows evenly, then shrinks evenly",
+          "It follows a round curve like a bell"
+        ],
+        "right": 1,
+        "then": "With each step of the slide, the same amount of overlap is added, and later taken away. Drawn over time that is a triangle."
+      },
+      "move": {
+        "visual": "engineering-convolution-slide",
+        "say": "Pull [b:h] over the [a:input x]. Below, the [d:area] where both overlap is drawn at the place of its front edge, $t$.",
+        "tasks": [
+          {
+            "check": "through",
+            "ask": "Slide the box all the way through.",
+            "done": "Two equal boxes give a triangle. It is 4 long: as long as both together."
+          },
+          {
+            "check": "part",
+            "ask": "Take the ramp. It slides turned round. Stop where the area is 0.75 and still growing.",
+            "done": "The high half of the ramp overlaps now. It is 1 wide, and its height goes from 0.5 to 1, so 0.75 on average."
+          },
+          {
+            "check": "wrong",
+            "ask": "Now slide the ramp unturned, to 2 or further.",
+            "done": "The area starts slowly now. But the small $h$ at the top right shows that it is strongest right after a push. So the answer must start fast, and that takes the turn."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "At the time $t$, a piece of the input from the earlier time $\\tau$ is $t - \\tau$ old. So it counts with $\\b{h(t - \\tau)}$. All pieces together make an integral, the **convolution** $x ∗ h$.",
+          "Seen as a shape over $\\tau$, $h(t - \\tau)$ is $h$ **turned round**, with its front edge at $t$. What came in last has the age 0 and meets the start of $h$.",
+          "So for each $t$: turn, slide to $t$, multiply, take the area."
+        ],
+        "formula": [
+          "\\d{y(t)} = \\int_{-\\infty}^{\\infty} \\a{x(\\tau)} \\cdot \\b{h(t - \\tau)} \\, d\\tau"
+        ],
+        "more": [
+          "Here $x$ is 1 from 0 to 2, and so is the box. The ramp is $h(t) = 1 - \\frac{t}{2}$ from 0 to 2. As $x$ is 1, the product is the piece of $h$ that lies over it.",
+          "It doesn't matter which of the two is turned: $x ∗ h = h ∗ x$. The area under the result is the area of $x$ times that of $h$.",
+          "Sliding without the turn has its own use. It is called correlation, and it finds where a shape appears in a signal. \"Unturned\" shows it, but drawn at the front edge $t$. Books usually draw it at the place where $h$ begins, and that is 2 further left."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "One pulse lasts 2 ms, and the answer of a system to a very short push lasts 3 ms. How long does its answer to the pulse last, in ms?",
+          "number": 5,
+          "unit": "ms",
+          "hint": "From the first touch of the two shapes to the last.",
+          "why": "2 + 3 = 5 ms. The end of the pulse still gets its full answer."
+        },
+        {
+          "ask": "Two boxes are each 1 high. One is 2 long, the other 3. What is the largest value of their convolution?",
+          "number": 2,
+          "hint": "How large can the overlap get?",
+          "why": "The shorter one lies fully over the longer one: 2 · 1 = 2."
+        },
+        {
+          "ask": "Why is $h$ turned round in a convolution?",
+          "options": [
+            "So that the newest input meets the start of $h$",
+            "So that the area can't be negative",
+            "Because time runs backward in the system"
+          ],
+          "right": 0,
+          "why": [
+            "What came in last has the age 0, and $h$ at 0 tells what it does.",
+            "It can be negative, if $x$ or $h$ is.",
+            "Nothing runs backward. Older inputs are further on in their answer."
+          ]
+        },
+        {
+          "ask": "A box 3 high lasts from 0 to 1. It is convolved with a box 1 high from 0 to 4. What is the result at $t = 2$?",
+          "number": 3,
+          "hint": "The short box lies fully within the other.",
+          "why": "3 · 1 · 1 = 3. It stays so from $t = 1$ to $t = 4$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Two boxes, each 1 high and from 0 to 1, are convolved. What is the result at $t = 1.5$?",
+          "number": 0.5,
+          "hint": "The sliding box covers 0.5 to 1.5.",
+          "why": "The overlap goes from 0.5 to 1."
+        },
+        {
+          "ask": "A signal has the area 6, and $h$ has the area 5. What is the area under their convolution?",
+          "number": 30,
+          "hint": "The areas are multiplied.",
+          "why": "6 · 5 = 30."
+        },
+        {
+          "ask": "$x$ is 1 from 0 to 2, and $h(t) = 1 - \\frac{t}{2}$ from 0 to 2. What is $x ∗ h$ at $t = 2$?",
+          "number": 1,
+          "hint": "There the whole of $h$ overlaps with $x$.",
+          "why": "It is the area of the triangle $h$: $\\frac{2 \\cdot 1}{2} = 1$."
+        },
+        {
+          "ask": "Two boxes of different length are convolved. What is the shape of the result?",
+          "options": [
+            "A triangle with its tip in the middle",
+            "A flat top between two slopes",
+            "A box with upright sides"
+          ],
+          "right": 1,
+          "why": [
+            "That comes from two boxes of the same length.",
+            "While the short one is fully inside the long one, the overlap stays the same.",
+            "The overlap can't jump, as a box slides in bit by bit."
+          ]
+        },
+        {
+          "ask": "Somebody turns $x$ round and slides it over $h$, instead of the other way. What comes out?",
+          "options": [
+            "The same result",
+            "The result turned round",
+            "A result that comes later"
+          ],
+          "right": 0,
+          "why": [
+            "$x ∗ h = h ∗ x$.",
+            "Both ways give the same function of $t$.",
+            "Both ways give the same function of $t$."
+          ]
+        },
+        {
+          "ask": "Which $h$ has the same convolution with a signal, whether it is turned round about 0 or not?",
+          "options": [
+            "One that looks alike on both sides",
+            "One that starts at 0 and then falls",
+            "None"
+          ],
+          "right": 0,
+          "why": [
+            "Turning such a shape round changes nothing.",
+            "Turned round, it would end at 0 and rise. That is another shape.",
+            "A bell around 0 is an example."
+          ]
+        }
+      ],
+      "keep": "Turn one shape round, slide it along, and take the area of the product: that is the convolution.",
+      "sources": [
+        "Wikipedia, Convolution",
+        "Steven W. Smith, The Scientist and Engineer's Guide to Digital Signal Processing, chapter 7: Properties of Convolution, chapter 13: Continuous Signal Processing"
+      ]
+    },
+    {
+      "id": "convolution-table",
+      "title": "Products on a slant",
+      "about": "Convolve two lists with a table of products",
+      "minutes": 6,
+      "plain": "Discrete convolution",
+      "also": [
+        "convolution sum",
+        "cauchy product",
+        "convolution by hand",
+        "multiply polynomials",
+        "numpy convolve",
+        "deconvolution",
+        "length n + m - 1",
+        "tabular method"
+      ],
+      "needs": [
+        "convolution-push"
+      ],
+      "guess": {
+        "ask": "123 · 201 = 24 723. What do its digits have to do with convolution?",
+        "options": [
+          "Nothing",
+          "They are the convolution of 1, 2, 3 with 2, 0, 1",
+          "They are the products 1 · 2, 2 · 0 and 3 · 1"
+        ],
+        "right": 1,
+        "then": "On paper, each digit of the result is a sum of products whose places add up to the same number. With no carry, that is a convolution."
+      },
+      "move": {
+        "visual": "engineering-convolution-table",
+        "say": "Every [a:upper number] is multiplied by every [b:left one]. Each [d:result] is the sum along one slant. Pull the point below, and then the upper numbers.",
+        "tasks": [
+          {
+            "check": "middle",
+            "ask": "Pull the lower point to the result in the middle.",
+            "done": "Three products belong to it. In each of them, the places of both numbers add up to 2, counted from 0."
+          },
+          {
+            "check": "back",
+            "ask": "Pull the upper numbers until the results are 4, 2, 2, 1, 0.",
+            "done": "It goes from the left: 2 · 2 = 4, so the first is 2. Each next result has only one new number in it. To find an input in this way is called deconvolution."
+          },
+          {
+            "check": "one",
+            "ask": "Make the upper list of one 1 and two zeros.",
+            "done": "The left list comes back unchanged, moved by as many places as the 1 is from the start. A single 1 is the push that only asks for $h$."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "For lists, convolution is a sum. In $x_k \\cdot h_{n-k}$ the two places always add up to $n$. In the table these products lie on one slant.",
+          "A list of $N$ numbers and one of $M$ give $N + M - 1$ results: the slants of the table.",
+          "The same happens with **powers of x**: $x^2$ comes from $1 \\cdot x^2$, $x \\cdot x$ and $x^2 \\cdot 1$. So to multiply two polynomials is to convolve their lists of factors."
+        ],
+        "formula": [
+          "\\d{y_n} = \\sum_k \\a{x_k} \\cdot \\b{h_{n-k}}",
+          "(1 + 2x + 3x^2)(2 + x^2)",
+          "= 2 + 4x + 7x^2 + 2x^3 + 3x^4"
+        ],
+        "more": [
+          "Numbers with digits work in the same way, as they are sums of powers of 10. If a slant adds up to 10 or more, its tens are carried to the next place, and then the digits are no longer the convolution.",
+          "Deconvolution from the left needs a first number of $h$ other than 0. With measured data, small errors can grow from step to step."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What is the middle one of the three results when 1, 2 is convolved with 3, 1?",
+          "number": 7,
+          "hint": "1 · 1 and 2 · 3.",
+          "why": "1 + 6 = 7. All three are 3, 7, 2."
+        },
+        {
+          "ask": "A signal of 50 readings is convolved with an $h$ of 8 readings. How many results are there?",
+          "number": 57,
+          "hint": "$N + M - 1$",
+          "why": "50 + 8 − 1 = 57."
+        },
+        {
+          "ask": "What does the convolution with the list 0, 0, 1 do to a signal?",
+          "options": [
+            "It makes it 0",
+            "It moves it by two places",
+            "It keeps every third number"
+          ],
+          "right": 1,
+          "why": [
+            "The 1 lets everything through.",
+            "Each number comes out with the factor 1, two places later.",
+            "All numbers come through."
+          ]
+        },
+        {
+          "ask": "What is the factor of $x^2$ in $(1 + 3x)(2 + x + 4x^2)$?",
+          "number": 7,
+          "hint": "$1 \\cdot 4x^2$ and $3x \\cdot x$.",
+          "why": "4 + 3 = 7."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "1, 1, 1 is convolved with 1, 1, 1. What is the largest of the results?",
+          "number": 3,
+          "hint": "How many products are on the longest slant?",
+          "why": "The results are 1, 2, 3, 2, 1."
+        },
+        {
+          "ask": "The ways to get each sum with two dice are the convolution of 1, 1, 1, 1, 1, 1 with itself. How many ways are there for a sum of 9?",
+          "number": 4,
+          "unit": "ways",
+          "hint": "3 + 6, 4 + 5 and so on.",
+          "why": "3 + 6, 4 + 5, 5 + 4 and 6 + 3."
+        },
+        {
+          "ask": "An $h$ starts with 2, and the results of a convolution start with 6. What is the first number of the input?",
+          "number": 3,
+          "hint": "Only one product belongs to the first result.",
+          "why": "6 ÷ 2 = 3."
+        },
+        {
+          "ask": "What does the convolution of a list with 1, −1 give, apart from its two ends?",
+          "options": [
+            "The change from each number to the next",
+            "The sum of each two neighbors",
+            "The list turned round"
+          ],
+          "right": 0,
+          "why": [
+            "Each result is a number minus the one before it.",
+            "For that it would have to be 1, 1.",
+            "Nothing is put in another order."
+          ]
+        },
+        {
+          "ask": "1, 1 is convolved with 1, 2, 1. What comes out?",
+          "options": [
+            "1, 3, 3, 1",
+            "1, 2, 1, 1",
+            "2, 3, 2"
+          ],
+          "right": 0,
+          "why": [
+            "Each result is the sum of two neighbors in 0, 1, 2, 1, 0. It is the next row of Pascal's triangle.",
+            "The second result is 1 · 2 + 1 · 1 = 3.",
+            "Two and three numbers give 2 + 3 − 1 = 4 results."
+          ]
+        },
+        {
+          "ask": "15 · 15 = 225, but 1, 5 convolved with 1, 5 gives 1, 10, 25. Why are the digits different?",
+          "options": [
+            "Results of 10 and more are carried",
+            "Convolution can't be used for the same number twice",
+            "The lists have to be turned round first"
+          ],
+          "right": 0,
+          "why": [
+            "25 leaves 5 and carries 2, 10 + 2 = 12 leaves 2 and carries 1, and 1 + 1 = 2.",
+            "It can. 100 + 10 · 10 + 25 is 225.",
+            "The turn is already in the slant."
+          ]
+        }
+      ],
+      "keep": "In the convolution of two lists, each result adds up the products whose places have the same sum.",
+      "sources": [
+        "Wikipedia, Convolution",
+        "Steven W. Smith, The Scientist and Engineer's Guide to Digital Signal Processing, chapter 6: Convolution"
+      ]
+    },
+    {
+      "id": "convolution-average",
+      "title": "A window that takes out a hum",
+      "about": "A moving average: what it removes, and what it costs",
+      "minutes": 6,
+      "plain": "Moving average filter",
+      "also": [
+        "moving average",
+        "rolling average",
+        "smoothing",
+        "mains hum",
+        "50 hz",
+        "noise reduction",
+        "boxcar filter",
+        "low-pass",
+        "running mean"
+      ],
+      "needs": [
+        "convolution-slide"
+      ],
+      "guess": {
+        "ask": "A measured voltage shakes with the 50 Hz of the mains. Over which time should it be averaged, so that the hum is gone?",
+        "options": [
+          "As short a time as possible",
+          "20 ms, one whole wave",
+          "The longer the better, no time is special"
+        ],
+        "right": 1,
+        "then": "Over one whole wave, high and low cancel. Over a little more or less, some of it is left."
+      },
+      "move": {
+        "visual": "engineering-convolution-average",
+        "say": "The [a:signal] has a step, a hum of 50 Hz and some noise. The [e:curve] is the average of all readings in the [b:window], written at its middle. Pull its right edge, and slide it by the point below.",
+        "tasks": [
+          {
+            "check": "half",
+            "ask": "Widen the window until less than half of the hum is left.",
+            "done": "The curve is calmer. But the step isn't a jump now: while the window lies over it, the average is in between."
+          },
+          {
+            "check": "gone",
+            "ask": "Find the narrowest window in which nothing of the hum is left.",
+            "done": "20 ms, one wave of 50 Hz. For each reading that is too high there is one as much too low."
+          },
+          {
+            "check": "again",
+            "ask": "A wider one lets some hum back in. Find the next one that has none.",
+            "done": "40 ms, two waves. The noise is smaller too, but the step now takes twice as long."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **moving average** is a convolution with a box: $h$ is $\\frac{1}{N}$ for $N$ readings, and 0 otherwise.",
+          "A wave is gone when a whole number of its periods fits into the window. Slow changes come through nearly as they are.",
+          "It has a price. A step is spread over the width of the window. Random **noise** gets smaller only by the factor $\\sqrt{N}$: a quarter of the noise takes 16 times the readings."
+        ],
+        "formula": [
+          "\\e{y_n} = \\frac{1}{\\b{N}} \\sum_{k=0}^{N-1} \\a{x_{n-k}}",
+          "\\b{\\text{window}} = \\frac{m}{f}, \\quad m = 1, 2, 3, \\dots"
+        ],
+        "more": [
+          "The formula takes the last $N$ readings, as a device has to that doesn't know the future. So its curve comes late, by half a window. In the drawing it is written at the middle.",
+          "The signal is made up, with 500 readings a second. Its noise comes from a fixed draw. The root holds for noise that is independent from reading to reading.",
+          "Where the mains have 60 Hz, one wave is 16.7 ms. A window of 100 ms takes out both: 5 waves of the one, 6 of the other."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A sensor is read 1000 times a second and has a hum of 50 Hz. What is the smallest number of readings to average so that the hum is gone?",
+          "number": 20,
+          "unit": "readings",
+          "hint": "One wave takes 20 ms.",
+          "why": "In 20 ms there are 20 readings."
+        },
+        {
+          "ask": "The random noise of single readings is 10 mV. What is it after averaging 25 independent ones, in mV?",
+          "number": 2,
+          "unit": "mV",
+          "hint": "Divide by $\\sqrt{25}$.",
+          "why": "10 ÷ 5 = 2 mV."
+        },
+        {
+          "ask": "A hum is exactly gone with a window of 20 ms. What happens at 25 ms?",
+          "options": [
+            "Some of the hum comes back",
+            "It stays away, as more is averaged",
+            "The hum is stronger than without a window"
+          ],
+          "right": 0,
+          "why": [
+            "A quarter of a wave is left over, and nothing cancels it.",
+            "More readings help against noise, but here it has to be whole waves.",
+            "An average of a wave is never higher than the wave itself."
+          ]
+        },
+        {
+          "ask": "A temperature jumps from 20 °C to 80 °C. What does a moving average over 10 s show at the moment when a fifth of its window is past the jump, in °C?",
+          "number": 32,
+          "unit": "°C",
+          "hint": "$\\frac{4}{5}$ of 20 and $\\frac{1}{5}$ of 80.",
+          "why": "16 + 16 = 32 °C."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The mains have 60 Hz, and a device takes 600 readings a second. How many readings are in one wave of the hum?",
+          "number": 10,
+          "unit": "readings",
+          "hint": "600 ÷ 60",
+          "why": "10 readings. An average over 10 of them takes out this hum."
+        },
+        {
+          "ask": "The readings are 2, 2, 8, 8. What is the average of the last three?",
+          "number": 6,
+          "hint": "2 + 8 + 8",
+          "why": "18 ÷ 3 = 6."
+        },
+        {
+          "ask": "Noise should fall to a tenth by averaging independent readings. How many does it take?",
+          "number": 100,
+          "unit": "readings",
+          "hint": "Its square root has to be 10.",
+          "why": "$\\sqrt{100} = 10$."
+        },
+        {
+          "ask": "Why does a display that averages the last 10 s lag behind?",
+          "options": [
+            "Its average belongs to the middle of these 10 s",
+            "Calculating the average takes 10 s",
+            "It shows the reading from 10 s ago"
+          ],
+          "right": 0,
+          "why": [
+            "So with an even rise it shows what was there 5 s ago.",
+            "Adding up takes far less time.",
+            "It shows a mixture of all readings since then, not the oldest one alone."
+          ]
+        },
+        {
+          "ask": "You want to see exactly when a machine switches on. What window is best, if noise is no problem?",
+          "options": [
+            "A narrow one",
+            "A wide one",
+            "One whole wave of the mains"
+          ],
+          "right": 0,
+          "why": [
+            "A step is spread over the width of the window.",
+            "It spreads the step over a longer time.",
+            "That helps against a hum, and nothing is said of one here."
+          ]
+        },
+        {
+          "ask": "A signal goes through the same moving average twice. Which single window does the same?",
+          "options": [
+            "A box of twice the width",
+            "A triangle of about twice the width",
+            "A box of the same width"
+          ],
+          "right": 1,
+          "why": [
+            "It is as wide, but it weighs its edges as much as its middle.",
+            "A box convolved with a box is a triangle. Its middle counts most.",
+            "The second pass smooths further."
+          ]
+        }
+      ],
+      "keep": "Average over whole waves, and the hum is gone. A wider window means less noise, but a slower step.",
+      "sources": [
+        "Steven W. Smith, The Scientist and Engineer's Guide to Digital Signal Processing, chapter 15: Moving Average Filters"
+      ]
+    },
+    {
+      "id": "convolution-multiply",
+      "title": "Multiply instead of sliding",
+      "about": "Wave by wave, a convolution is one multiplication",
+      "minutes": 6,
+      "plain": "Convolution theorem",
+      "also": [
+        "frequency response",
+        "transfer function",
+        "fft convolution",
+        "fast convolution",
+        "circular convolution",
+        "equalizer",
+        "discrete fourier transform",
+        "filter in the frequency domain"
+      ],
+      "needs": [
+        "convolution-average",
+        "fourier-how-much"
+      ],
+      "guess": {
+        "ask": "A pure tone goes through a linear system that doesn't change with time. What can come out?",
+        "options": [
+          "A tone of another pitch",
+          "The same tone, louder, quieter or later",
+          "A mixture of several tones"
+        ],
+        "right": 1,
+        "then": "Each pure tone keeps its frequency. The system only gives it a factor and a delay."
+      },
+      "move": {
+        "visual": "engineering-convolution-multiply",
+        "say": "A [a:signal] is a sum of waves. The lower [a:bars] say how much there is of each. Pull the [b:factors]. Each makes its [e:bar] smaller, and on top you see the [b:h] that does the same by sliding.",
+        "tasks": [
+          {
+            "check": "fast",
+            "ask": "Take out wave number 4 alone: pull its factor to 0.",
+            "done": "The [e:result] has lost its fast wiggles. The curve is made from the lower bars. The dots on it come from sliding [b:h] over the signal. Both ways agree."
+          },
+          {
+            "check": "mean",
+            "ask": "Now let only number 0 through, with the factor 1.",
+            "done": "Now [b:h] is the same at all 11 places, $\\frac{1}{11}$. It is a moving average over everything, and only the mean is left."
+          },
+          {
+            "check": "wave",
+            "ask": "Let only number 1 through, with the factor 0.5.",
+            "done": "A single wave, as often as before and half as high. It isn't bent and isn't mixed with others."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **convolution theorem**: if $x$ is convolved with $h$, then each wave in $x$ is multiplied by one number, $H_k$, which comes from $h$ alone.",
+          "These numbers are the **frequency response** of the system. The one of number 0 is the sum of $h$.",
+          "Two lists of a million numbers take $10^{12}$ products by sliding. It is far quicker to split them into waves with the **fast Fourier transform**, multiply, and put them together again."
+        ],
+        "formula": [
+          "y = x ∗ \\b{h} \\Rightarrow \\e{Y_k} = \\a{X_k} \\cdot \\b{H_k}",
+          "\\b{H_0} = \\sum_n h_n"
+        ],
+        "more": [
+          "The drawing has 11 readings in a circle: after the last comes the first again. The theorem for such lists is about sliding in a circle. For a signal with a start and an end, zeros are put behind it first, so that nothing runs around: at least $N + M - 1$ places in all.",
+          "The factors here are between 0 and 1, and $h$ is the same to both sides, so no wave is delayed. In general each $H_k$ is a complex number. Its length scales the wave, its angle moves it.",
+          "It holds the other way round too: to multiply two signals is to convolve their spectra, apart from a constant factor."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A tone goes in with a height of 6 V. At its frequency the system has a factor of 0.25. How high does it come out, in V?",
+          "number": 1.5,
+          "unit": "V",
+          "hint": "One multiplication.",
+          "why": "6 · 0.25 = 1.5 V."
+        },
+        {
+          "ask": "Two linear, time-invariant filters follow one another. At 1 kHz their factors are 0.5 and 0.4. What is the factor of both together at 1 kHz?",
+          "number": 0.2,
+          "hint": "The second one gets what the first lets through.",
+          "why": "0.5 · 0.4 = 0.2."
+        },
+        {
+          "ask": "200 Hz and 300 Hz go into an amplifier, and 500 Hz comes out as well. What follows?",
+          "options": [
+            "The amplifier isn't both linear and time-invariant",
+            "Its factor at 500 Hz is above 1",
+            "That is normal, as the tones are added"
+          ],
+          "right": 0,
+          "why": [
+            "A system that is both only scales and delays the waves that are there.",
+            "A factor times nothing is nothing.",
+            "Added tones are still two tones. There is no 500 Hz in their sum."
+          ]
+        },
+        {
+          "ask": "$h$ is 0.2, 0.5, 0.2. By what factor does this filter change a constant signal?",
+          "number": 0.9,
+          "hint": "Each output is 0.2 + 0.5 + 0.2 times the constant.",
+          "why": "The sum of $h$ is 0.9."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A list of 8 numbers should be convolved with one of 5 by way of their waves. How many places are needed at least, so that nothing runs around?",
+          "number": 12,
+          "unit": "places",
+          "hint": "As many as there are results: $N + M - 1$.",
+          "why": "8 + 5 − 1 = 12."
+        },
+        {
+          "ask": "A moving average over 20 ms is used on a tone of 50 Hz. What is its factor for this tone?",
+          "number": 0,
+          "hint": "How many waves fit into 20 ms?",
+          "why": "Exactly one wave fits in, and its average is 0."
+        },
+        {
+          "ask": "Two lists of 1000 numbers each are convolved by multiplying every number with every other. How many products is that?",
+          "number": 1000000,
+          "hint": "1000 · 1000",
+          "why": "One million. That is why longer lists are convolved by way of their waves."
+        },
+        {
+          "ask": "A blur gives one wave in a picture the factor 0. Can this wave be brought back by dividing by the factor?",
+          "options": [
+            "No, it is lost",
+            "Yes, every blur can be undone so",
+            "Yes, with a longer calculation"
+          ],
+          "right": 0,
+          "why": [
+            "0 divided by 0 tells nothing. Whatever was there has become 0.",
+            "Only waves with a factor other than 0 can be, and noise grows with them if the factor is small.",
+            "The result holds nothing of this wave, so no calculation finds it."
+          ]
+        },
+        {
+          "ask": "All factors of a filter are 1, without a delay. What is its $h$?",
+          "options": [
+            "A single 1 at time 0",
+            "The same value at all places",
+            "0 at all places"
+          ],
+          "right": 0,
+          "why": [
+            "Nothing is changed, and that is what a single push of 1 does in a convolution.",
+            "That lets only the mean through.",
+            "That lets nothing through."
+          ]
+        },
+        {
+          "ask": "What does a multiplication of two signals in time do to their spectra?",
+          "options": [
+            "They are multiplied",
+            "They are convolved",
+            "They are added"
+          ],
+          "right": 1,
+          "why": [
+            "That belongs to a convolution in time.",
+            "The theorem holds in both directions.",
+            "That belongs to an addition in time."
+          ]
+        }
+      ],
+      "keep": "To convolve in time is to multiply wave by wave: a pure tone only gets a factor and a delay.",
+      "sources": [
+        "Julius O. Smith III, Mathematics of the Discrete Fourier Transform, Convolution Theorem",
+        "Steven W. Smith, The Scientist and Engineer's Guide to Digital Signal Processing, chapter 18: FFT Convolution"
+      ]
+    }
+  ]
+}
