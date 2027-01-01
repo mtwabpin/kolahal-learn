@@ -42,6 +42,8 @@ visual('programming-tap-goes-up', (stage) => {
   const shapes = svg.group(), taps = svg.group(), over = svg.group();
   for (const k of NAMES) {
     const b = BOXES[k], e = taps.add('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 12, class: 'plain', role: 'button', tabindex: 0, 'aria-label': `Tap the ${k}`, style: 'pointer-events:all' });
+    // A finger or a mouse leaves no focus ring behind. Only a keyboard needs it.
+    e.addEventListener('mousedown', (m) => m.preventDefault());
     e.addEventListener('keydown', (key) => { if (key.key === 'Enter' || key.key === ' ') { key.preventDefault(); tap(k); } });
   }
   stage.tap((x, y) => { const box = hit(x, y); if (box) tap(box); });

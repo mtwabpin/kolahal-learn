@@ -23,10 +23,10 @@ visual('programming-page-two-widths', (stage) => {
     });
     for (const v of [0, 200, 400, 600, 800, 1000]) shapes.add('line', { x1: X(v), x2: X(v), y1: RULER + 6, y2: RULER + 11, class: 'f' });
     [[two, 'a'], [three, 'd']].forEach(([v, c], k) => {
-      const x = X(v);
+      const x = X(v), later = Math.min(X(three) - 8, W - 56);
       over.add('circle', { cx: x, cy: RULER, r: 14, class: `${c} halo` });
       over.add('circle', { cx: x, cy: RULER, r: 9, class: `${c} grip` });
-      over.add('text', { x: k ? Math.min(x - 8, W - 82) : x + 8, y: 20, class: `${c} ${k ? '' : 'end'}`, style: 'stroke:none;font-weight:600' }, `${v} px`);
+      over.add('text', { x: k ? later : Math.min(x + 8, later - 7), y: 20, class: `${c} ${k ? '' : 'end'}`, style: 'stroke:none;font-weight:600' }, `${v} px`);
     });
     // The window, as wide as it is pulled, and the cards in it.
     svg.set(hole, { width: Math.max(edge - L, 1) });
@@ -59,7 +59,8 @@ visual('programming-page-two-widths', (stage) => {
   stage.drawn(draw);
   stage.numbers(() => `Window [e:${wide} px] | ${columns()} ${columns() === 1 ? 'column' : 'columns'} | cards ${card() >= NEED ? `${exact(card(), 0) ? '' : '≈ '}${say(card(), 0)} px` : `[c:${exact(card(), 0) ? '' : '≈ '}${say(card(), 0)} px, too narrow]`}`);
   const axis = (label, min, max, get, set) => [{ label, min, max, step: 20, get, set }];
-  const setTwo = (v) => { two = limit(v, 400, three - APART); }, setThree = (v) => { three = limit(v, two + APART, WIDEST); }, setWide = (v) => { wide = limit(v, LEAST, WIDEST); };
+  // The flag for two columns pushes the other one along, so that it never stops without a reason to be seen.
+  const setTwo = (v) => { two = limit(v, 400, WIDEST - APART); three = Math.max(three, two + APART); }, setThree = (v) => { three = limit(v, two + APART, WIDEST); }, setWide = (v) => { wide = limit(v, LEAST, WIDEST); };
   const px = (x) => snap((x - L) / SCALE, 20);
   stage.handle({ at: () => [X(two), RULER], way: 'sideways', to: (x) => setTwo(px(x)), axes: axis('Two columns from this width on', 400, WIDEST - APART, () => two, setTwo) });
   stage.handle({ at: () => [X(three), RULER], way: 'sideways', to: (x) => setThree(px(x)), axes: axis('Three columns from this width on', 400 + APART, WIDEST, () => three, setThree) });
@@ -73,7 +74,7 @@ visual('programming-page-two-widths', (stage) => {
     },
     solve: { phone: set(360, 400, 600), fit: set(720, 480, 720), tablet: set(800, 480, 900) },
     film: {
-      // The later flag goes first, so that the other has room.
+      // The later flag goes first, so that the other doesn't push it.
       fit: async (film) => { await film.set(1, 720); await film.set(0, 480); await film.set(2, 720); },
     },
   };

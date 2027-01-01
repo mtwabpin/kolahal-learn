@@ -1,6 +1,6 @@
 // Boxes in boxes: seven lines of HTML beside the page they make. A line is dragged up or down; what stands between <section> and </section> is in the card.
 visual('programming-html-nesting', (stage) => {
-  const W = 360, H = 300, TOP = 26, ROW = 41, WIDE = 206, LEFT = 214;
+  const W = 360, H = 330, TOP = 26, ROW = 46, WIDE = 206, LEFT = 214;
   const MONO = 'font-family:var(--mono);font-variant-ligatures:none;stroke:none;font-size:13px;white-space:pre';
   const LINES = { h1: '<h1>Lost cat</h1>', open: '<section>', close: '</section>', img: '<img src="miso.jpg">', p: '<p>White paws</p>', button: '<button>Call</button>' };
   const TALL = { h1: 24, img: 64, p: 20, button: 32 };
