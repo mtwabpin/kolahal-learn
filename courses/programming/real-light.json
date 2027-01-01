@@ -1,0 +1,948 @@
+{
+  "id": "real-light",
+  "title": "Light that is right",
+  "about": "How a program works out what light does, and why its pictures have grains",
+  "level": "Grades 11 and up, programmers",
+  "lessons": [
+    {
+      "id": "light-glancing",
+      "title": "Flat and glancing",
+      "about": "Look at water from above and along it",
+      "minutes": 5,
+      "plain": "Fresnel reflection",
+      "also": [
+        "fresnel",
+        "fresnel equations",
+        "schlick",
+        "reflectance",
+        "why is water a mirror",
+        "reflection on a lake",
+        "f0",
+        "metalness"
+      ],
+      "needs": [
+        "space-normal",
+        "refraction-snell"
+      ],
+      "guess": {
+        "ask": "You stand in a clear, calm lake. At your feet you see the stones on the ground, and far out you see the sky in the water. Why?",
+        "options": [
+          "The water is deeper far out",
+          "You look more flatly at it far out",
+          "The far water is smoother"
+        ],
+        "right": 1,
+        "then": "The flatter you look along water, the more of the light is mirrored. Right at your feet it is only about 2%."
+      },
+      "move": {
+        "visual": "programming-light-glancing",
+        "say": "An [e:eye] looks at one spot. Some of the light comes [b:mirrored] from the sky, some [a:from below]. Lead the eye around the spot, and watch the round picture.",
+        "tasks": [
+          {
+            "check": "above",
+            "ask": "Look at the water from straight above, or nearly so.",
+            "done": "Water mirrors only about 2% of the light here. Nearly all that you see comes from the stones below."
+          },
+          {
+            "check": "half",
+            "ask": "Go down until about half of the light is mirrored.",
+            "done": "That takes a very flat look: more than 80° from straight above. Sky and stones are mixed in equal parts, more or less."
+          },
+          {
+            "check": "gold",
+            "ask": "Choose gold, and look from high above.",
+            "done": "Gold mirrors strongly from above too, and it keeps back much of the blue. So what it mirrors is yellow."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Where light meets a smooth surface, a part is [b:mirrored], and the rest goes in. How large the part is depends on the angle: small from straight above, and close to all of it when the light only grazes the surface. This is the **Fresnel effect**.",
+          "The exact equations are long. Programs often take a short formula that is close to them. $\\theta$ is the angle from straight above, and $R_0$ is the part mirrored there: about 0.02 for water and 0.04 for glass.",
+          "**Metals** are different. Their $R_0$ is large, mostly above 0.5, and can be different for red, green and blue. What goes in is swallowed, so a clean metal has no color but that of its mirror."
+        ],
+        "formula": [
+          "\\b{R} \\approx R_0 + (1 - R_0) \\cdot (1 - \\cos \\theta)^5"
+        ],
+        "terms": [
+          [
+            "$R_0$",
+            "The part of the light that is mirrored when it comes from straight above"
+          ],
+          [
+            "$\\theta$ (theta)",
+            "The angle between the light and the line that stands straight on the surface"
+          ]
+        ],
+        "more": [
+          "For water and glass the drawing uses Fresnel's own equations, for light that isn't polarized, with n = 1.33 and 1.5. For gold it uses the short formula, which is named after Christophe Schlick, with 1.00, 0.71 and 0.29 for red, green and blue.",
+          "The water is calm and clear, and the sky and the stones are taken to be equally bright. In reality the sky is often far brighter, so it can hide the ground even where only a small part is mirrored. Glass is shown as a thick block over stones."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The part that is mirrored from straight above is ((n − 1) ÷ (n + 1))². For glass, n = 1.5, and 0.5 ÷ 2.5 = 0.2. What percentage is mirrored?",
+          "number": 4,
+          "unit": "%",
+          "hint": "0.2 · 0.2, then as a percentage.",
+          "why": "0.2² = 0.04, which is 4%."
+        },
+        {
+          "ask": "A wooden floor with a shiny coat looks dull at your feet and mirrors a window far away. What is the main reason?",
+          "options": [
+            "You look at the far part more flatly",
+            "The far part has been polished more",
+            "Light gets stronger on a long way"
+          ],
+          "right": 0,
+          "why": [
+            "The flatter the look, the more the coat mirrors, as water does.",
+            "That may happen, but the effect is there on an evenly coated floor too.",
+            "Light doesn't get stronger on its way."
+          ]
+        },
+        {
+          "ask": "What gives gold its color?",
+          "options": [
+            "A thin yellow coat on top",
+            "It mirrors less blue than red and green",
+            "It glows a little by itself"
+          ],
+          "right": 1,
+          "why": [
+            "Pure gold has no coat and is yellow all through.",
+            "What is missing in blue leaves a yellow mirror.",
+            "At room temperature it gives off no light that can be seen."
+          ]
+        },
+        {
+          "ask": "From straight above, water mirrors 2% of the light. What percentage goes into the water?",
+          "number": 98,
+          "unit": "%",
+          "hint": "The two parts together are 100%.",
+          "why": "100% − 2% = 98%."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A clear stone has n = 3, so (n − 1) ÷ (n + 1) = 0.5. What percentage of the light does it mirror from straight above? Take the square.",
+          "number": 25,
+          "unit": "%",
+          "hint": "0.5 · 0.5.",
+          "why": "0.5² = 0.25, which is 25%."
+        },
+        {
+          "ask": "A glass pane mirrors about 4% at its front and about 4% at its back. About what percentage is mirrored in all, from straight above?",
+          "number": 8,
+          "unit": "%",
+          "within": 0.5,
+          "hint": "Add the two.",
+          "why": "4% + 4% = 8%. The exact value is slightly less, since less light gets to the back."
+        },
+        {
+          "ask": "For a surface with R₀ = 0.5, the part mirrored is R₀ + (1 − R₀) · (1 − cos θ)⁵. What is it at θ = 90°, where cos θ = 0?",
+          "number": 1,
+          "hint": "(1 − 0)⁵ is 1.",
+          "why": "0.5 + 0.5 · 1 = 1. All of it is mirrored at the flattest angle."
+        },
+        {
+          "ask": "A photographer wants to see the fish in a calm pond, not the sky. From where should the picture be taken?",
+          "options": [
+            "From far away, close to the water",
+            "From as high above the fish as possible",
+            "From the other side of the pond, low down"
+          ],
+          "right": 1,
+          "why": [
+            "There the water mirrors the most.",
+            "Looking steeply down, only a small part of the light is mirrored.",
+            "It is as flat a look from there."
+          ]
+        },
+        {
+          "ask": "In a program, a clean metal gets no color of its own besides its mirror. Why?",
+          "options": [
+            "Light that goes into a metal is swallowed",
+            "Metals are always gray",
+            "Metals let light through"
+          ],
+          "right": 0,
+          "why": [
+            "So nothing comes back out from inside, as it does from wood or plastic.",
+            "Gold and copper aren't gray.",
+            "Only extremely thin layers do. A piece of metal doesn't."
+          ]
+        },
+        {
+          "ask": "A glass rod stands in a clear oil that has the same n as the glass. How well is the rod seen?",
+          "options": [
+            "Very well, as a bright mirror",
+            "Only from above",
+            "Hardly at all"
+          ],
+          "right": 2,
+          "why": [
+            "There is a mirror only where n changes.",
+            "The angle doesn't matter when n is the same on both sides.",
+            "With the same n on both sides nothing is mirrored or bent at the edge."
+          ]
+        }
+      ],
+      "keep": "The flatter you look along a smooth surface, the more it mirrors. Water does so weakly from above, and metals strongly.",
+      "sources": [
+        "Wikipedia: Fresnel equations",
+        "LearnOpenGL: PBR, Theory (Fresnel equation, F0)"
+      ]
+    },
+    {
+      "id": "light-rough-smooth",
+      "title": "Rough and smooth",
+      "about": "Pull a mirror rough, and see its highlight spread",
+      "minutes": 5,
+      "plain": "Microfacets and roughness",
+      "also": [
+        "microfacet",
+        "ggx",
+        "trowbridge-reitz",
+        "roughness map",
+        "specular highlight",
+        "pbr",
+        "physically based rendering",
+        "cook-torrance",
+        "brdf"
+      ],
+      "needs": [
+        "light-glancing",
+        "space-normal"
+      ],
+      "guess": {
+        "ask": "A polished steel ball shows a lamp as a small, very bright spot. The ball is rubbed with sandpaper. What becomes of the spot?",
+        "options": [
+          "It gets smaller",
+          "It gets wider and dimmer",
+          "It stays, only the color changes"
+        ],
+        "right": 1,
+        "then": "The scratches send the light apart. About the same light is spread over a larger spot, so each place gets less."
+      },
+      "move": {
+        "visual": "programming-light-rough",
+        "say": "Under a strong lens, a metal is a landscape of tiny mirrors. Pull the [e:tip] up or down. The [b:rays] show where the mirrors send the light of a far lamp.",
+        "tasks": [
+          {
+            "check": "smooth",
+            "ask": "Pull the tip down as far as it goes.",
+            "done": "The mirrors lie almost level, and most of the rays leave in nearly the same direction. The ball has a small, bright spot."
+          },
+          {
+            "check": "quarter",
+            "ask": "Make the surface rougher, until the brightest direction gets only about a quarter of that.",
+            "done": "The roughness is about twice as large now. Twice as rough, and a quarter as bright: the light is spread over a spot that is wider both ways."
+          },
+          {
+            "check": "chalk",
+            "ask": "Pull the tip up as far as it goes.",
+            "done": "The mirrors point all ways. The spot is gone, and the lit side is gray without any sharp light."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each tiny mirror, a **microfacet**, is too small to be seen. It throws light on at the same angle as it came. What counts is how many of them stand at the right angle to send the lamp's light to your eye: those whose [d:normal] points halfway between lamp and eye.",
+          "A program doesn't draw them one by one. One number, the **roughness** $\\alpha$, says how far their normals spread, and a formula gives the share for each direction. A widely used one is called **GGX**.",
+          "In the direction that gets the most, it gives $1 \\div (\\pi \\alpha^2)$. So twice the roughness means a quarter of the brightness there, and a wider spot."
+        ],
+        "formula": [
+          "D_{\\text{most}} = \\frac{1}{\\pi \\cdot \\e{\\alpha}^2}"
+        ],
+        "terms": [
+          [
+            "$\\e{\\alpha}$ (alpha)",
+            "The roughness: close to 0 for a mirror, 1 for very rough"
+          ],
+          [
+            "GGX",
+            "A formula for how many microfacets point each way"
+          ]
+        ],
+        "more": [
+          "The ball is worked out with GGX and a lamp like a point, without a room around it and without the [[light-glancing|Fresnel effect]]. The 14 mirrors on the left have slopes spread in the same way. \"100%\" is the brightest direction at the smoothest setting here, α = 0.1, which isn't a perfect mirror yet.",
+          "Light that hits a second mirror is left out, so rough metal comes out a little too dark here. Chalk and paper are dull for another reason as well: light goes in, and comes out again all over."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The brightest direction of a surface gets 1 ÷ (π · α²). The roughness α goes from 0.2 to 0.4. What percentage of the brightness before is left there?",
+          "number": 25,
+          "unit": "%",
+          "hint": "Twice as rough. What is 2²?",
+          "why": "Twice α makes α² four times as large, so a quarter is left."
+        },
+        {
+          "ask": "Wind makes small waves on a calm lake. What happens to the image of the Moon in the water?",
+          "options": [
+            "It becomes a small, sharp disc",
+            "It is drawn out into a wide, glittering patch",
+            "It goes out"
+          ],
+          "right": 1,
+          "why": [
+            "That is how it looks without wind.",
+            "Many small slopes stand right to send the Moon to your eye, over a wide area.",
+            "Most of the light is still mirrored, only in more directions."
+          ]
+        },
+        {
+          "ask": "A metal is rubbed rough. Why does its highlight get dimmer?",
+          "options": [
+            "The same light is spread over more directions",
+            "The metal swallows nearly all light now",
+            "The lamp seems farther away"
+          ],
+          "right": 0,
+          "why": [
+            "So each direction gets less.",
+            "It can swallow a little more, but that isn't the main reason.",
+            "The lamp hasn't moved, and the surface doesn't change its distance."
+          ]
+        },
+        {
+          "ask": "Lamp and eye are fixed. Which of the tiny mirrors send the lamp's light to the eye?",
+          "options": [
+            "Those that face the lamp directly",
+            "Those that face the eye directly",
+            "Those that face halfway between lamp and eye"
+          ],
+          "right": 2,
+          "why": [
+            "They send the light back to the lamp.",
+            "They would send the eye its own image.",
+            "A mirror sends light on at the same angle as it came, so it has to face the middle."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The roughness α goes from 0.1 to 0.5, five times as much. How many times smaller is 1 ÷ (π · α²) then?",
+          "number": 25,
+          "hint": "The square of 5.",
+          "why": "5² = 25 times smaller."
+        },
+        {
+          "ask": "The brightest direction of a surface gets 1 ÷ (π · α²). A metal is polished until α is a third of what it was. How many times as bright is that direction?",
+          "number": 9,
+          "hint": "α² gets how many times smaller?",
+          "why": "3² = 9 times."
+        },
+        {
+          "ask": "Light falls on a tiny mirror at 30° from its normal. At how many degrees from the normal does it leave?",
+          "number": 30,
+          "unit": "°",
+          "hint": "A mirror sends light on at the same angle as it came.",
+          "why": "30°, on the other side of the normal."
+        },
+        {
+          "ask": "A clear glass pane is rubbed with fine sand on one side. Why does it turn milky?",
+          "options": [
+            "The glass turns white inside",
+            "Many tiny slopes send the light all ways",
+            "Sand grains stick in it"
+          ],
+          "right": 1,
+          "why": [
+            "The inside doesn't change.",
+            "Light still gets through, but no longer side by side, so there is no clear image.",
+            "Washed clean, it is still milky."
+          ]
+        },
+        {
+          "ask": "Why does a program use a formula for the microfacets in place of drawing each one?",
+          "options": [
+            "They are far too many and too small",
+            "They all point the same way",
+            "They move all the time"
+          ],
+          "right": 0,
+          "why": [
+            "Only their share in each direction counts for the picture.",
+            "Then it would be a mirror, and no formula for the spread was needed.",
+            "They stay where they are."
+          ]
+        },
+        {
+          "ask": "A scratched spoon is polished. What changes in its highlight?",
+          "options": [
+            "It gets wider and dimmer",
+            "It gets smaller and brighter",
+            "It turns yellow"
+          ],
+          "right": 1,
+          "why": [
+            "That is what scratching does.",
+            "The tiny slopes point more alike, so the light stays together.",
+            "Polishing doesn't change the color of steel in this way."
+          ]
+        }
+      ],
+      "keep": "A rough surface is many tiny mirrors. The rougher it is, the wider and dimmer its highlight.",
+      "sources": [
+        "Pharr, Jakob, Humphreys: Physically Based Rendering, 4th edition (Roughness Using Microfacet Theory)",
+        "LearnOpenGL: PBR, Theory"
+      ]
+    },
+    {
+      "id": "light-bounces-on",
+      "title": "Light that bounces on",
+      "about": "Light a room by one spot on its ceiling",
+      "minutes": 5,
+      "plain": "Global illumination",
+      "also": [
+        "global illumination",
+        "indirect light",
+        "radiosity",
+        "color bleeding",
+        "ambient light",
+        "cornell box",
+        "rendering equation",
+        "integrating sphere"
+      ],
+      "needs": [
+        "space-shadow",
+        "light-rough-smooth"
+      ],
+      "guess": {
+        "ask": "In a closed white room, a lamp shines only at a spot on the ceiling. What do you see of the floor?",
+        "options": [
+          "Nothing, no ray of the lamp gets there",
+          "Only what lies right under the spot",
+          "The whole floor, in soft light"
+        ],
+        "right": 2,
+        "then": "The ceiling throws the light back in all directions, and the other walls do the same with what they get."
+      },
+      "move": {
+        "visual": "programming-light-bounces",
+        "say": "A lamp makes a round spot, and the picture counts only what comes right from it. The wall on the left is red. Pull the spot, and let the light bounce on.",
+        "tasks": [
+          {
+            "check": "one",
+            "ask": "Let the light bounce once.",
+            "done": "Now walls are seen that the lamp itself doesn't reach. Each gets light from the spot."
+          },
+          {
+            "check": "red",
+            "ask": "Show all bounces, and pull the spot onto the red wall.",
+            "done": "The white walls turn reddish. The red wall keeps most of the green and blue, and sends on mostly red."
+          },
+          {
+            "check": "bright",
+            "ask": "Pull the spot back to a white wall, and let the walls throw back 90%.",
+            "done": "Now about 6 to 7.5 times the lamp's own light falls on the walls, depending on where the spot is. If the red wall were white too, it would be 10 times."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A wall that isn't a mirror throws light back in all directions, and what it throws back lights the other walls. So most things in a room get light that has already been somewhere else. In pictures this is called **global illumination**.",
+          "If all walls of a closed room throw back the share $\\rho$, each bounce has $\\rho$ times the light of the one before. Added up without end, that is a fixed number: with 80%, 5 times what the lamp gives by itself.",
+          "Color goes along: light from a red wall is red, and it tints what stands next to it. A program that leaves the bounces out shows black where a room has soft light."
+        ],
+        "formula": [
+          "1 + \\rho + \\rho^2 + \\dots = \\frac{1}{1 - \\rho}"
+        ],
+        "terms": [
+          [
+            "$\\rho$ (rho)",
+            "The share of the light that a wall throws back, from 0 to 1"
+          ],
+          [
+            "Indirect light",
+            "Light that comes from a wall or a thing, and not straight from a lamp"
+          ]
+        ],
+        "more": [
+          "The room is cut into 294 pieces, and the program works out how much light goes from each one to each other. This way is called radiosity, and it is for dull walls only. The wall behind you is white too. For \"All\", nine bounces are worked out one by one, and the rest is added as one sum.",
+          "The red wall throws back only a fifth of that share in green, and less in blue. So the number under the picture, the mean of the three colors, is smaller than 1 ÷ (1 − ρ)."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "All walls of a closed room throw back 75% of the light. How many times the lamp's own light falls on the walls in all? Work out 1 ÷ (1 − 0.75).",
+          "number": 4,
+          "hint": "1 − 0.75 = 0.25.",
+          "why": "1 ÷ 0.25 = 4 times."
+        },
+        {
+          "ask": "The walls of a room throw back 50%. The lamp's light counts as 1. How much light falls on the walls with the lamp and two bounces together?",
+          "number": 1.75,
+          "hint": "1 + 0.5 + …",
+          "why": "1 + 0.5 + 0.25 = 1.75. All bounces together would make 2."
+        },
+        {
+          "ask": "A white vase stands close to a red curtain in the sun. Why does one side of it look reddish?",
+          "options": [
+            "The curtain loses some of its dye",
+            "Light from the curtain falls on the vase",
+            "White turns red in the sun"
+          ],
+          "right": 1,
+          "why": [
+            "Nothing comes off. Take the curtain away, and the vase is white at once.",
+            "The curtain throws back mostly red light, and the vase throws it on to you.",
+            "White throws back all colors about equally."
+          ]
+        },
+        {
+          "ask": "Old games added the same small amount of light everywhere. What did that stand for?",
+          "options": [
+            "For the lamp itself",
+            "For light from the eye",
+            "For light that has bounced"
+          ],
+          "right": 2,
+          "why": [
+            "That was worked out on its own, with a direction.",
+            "The eye gives off no light.",
+            "It was a rough stand-in: no color from nearby walls, and no darker corners."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The walls of a closed room throw back 90% of the light. How many times the lamp's own light falls on the walls in all? 1 ÷ (1 − 0.9).",
+          "number": 10,
+          "hint": "1 − 0.9 = 0.1.",
+          "why": "1 ÷ 0.1 = 10 times."
+        },
+        {
+          "ask": "Walls throw back 80%. What percentage of the lamp's light is still there after two bounces?",
+          "number": 64,
+          "unit": "%",
+          "hint": "0.8 · 0.8.",
+          "why": "0.8 · 0.8 = 0.64, so 64%."
+        },
+        {
+          "ask": "All walls of a closed room throw back half of the light. How many times the lamp's own light falls on them in all? 1 ÷ (1 − 0.5).",
+          "number": 2,
+          "hint": "1 ÷ 0.5.",
+          "why": "1 ÷ 0.5 = 2 times."
+        },
+        {
+          "ask": "A room is painted from white to black, and the lamp stays the same. Why does it get so much darker, also where the lamp shines?",
+          "options": [
+            "Black walls send hardly any light on",
+            "The lamp gives less light",
+            "Black paint cools the lamp"
+          ],
+          "right": 0,
+          "why": [
+            "The bounces are missing, and even the lit spot throws little back.",
+            "The lamp gives as much as before.",
+            "That has nothing to do with how bright the room is."
+          ]
+        },
+        {
+          "ask": "Which place in a white room gets no light from bounces?",
+          "options": [
+            "A corner behind a cupboard",
+            "None that is open to the room",
+            "The ceiling"
+          ],
+          "right": 1,
+          "why": [
+            "It gets little, but some.",
+            "If some lit wall can be seen from a place, light gets there.",
+            "It gets light from the floor and the walls."
+          ]
+        },
+        {
+          "ask": "A shaded yard is brighter when the house opposite is white. Where does the extra light come from?",
+          "options": [
+            "From the sky, which gets brighter",
+            "From inside the house",
+            "From the sun, by way of the white wall"
+          ],
+          "right": 2,
+          "why": [
+            "The sky doesn't change with a wall.",
+            "Its windows give hardly any light by day.",
+            "The wall throws much of the light back into the yard."
+          ]
+        }
+      ],
+      "keep": "Light goes on from wall to wall. In a closed room that throws back 80%, the walls get 5 times the lamp's light.",
+      "sources": [
+        "Wikipedia: Radiosity (computer graphics)",
+        "Wikipedia: Integrating sphere",
+        "Wikipedia: Global illumination"
+      ]
+    },
+    {
+      "id": "light-many-rays",
+      "title": "One ray, a thousand rays",
+      "about": "Ask the sky from under a bridge, by chance",
+      "minutes": 5,
+      "plain": "Monte Carlo ray tracing",
+      "also": [
+        "path tracing",
+        "ray tracing",
+        "monte carlo",
+        "samples per pixel",
+        "spp",
+        "ambient occlusion",
+        "soft shadow",
+        "kajiya",
+        "raytracing"
+      ],
+      "needs": [
+        "space-ray",
+        "random-pond"
+      ],
+      "guess": {
+        "ask": "For each pixel, a program sends one ray in a random direction, and asks if it gets to the sky. What does the picture look like?",
+        "options": [
+          "Full of black and white dots",
+          "Smooth, but too dark",
+          "Like a drawing of outlines only"
+        ],
+        "right": 0,
+        "then": "One ray can only say yes or no. So each pixel is either full of light or black, by chance."
+      },
+      "move": {
+        "visual": "programming-light-rays",
+        "say": "The ground gets light from a gray sky, and a bridge is in the way. The [e:place] sends out rays in random directions. Those in [b:yellow] get to the sky. Below is the ground as these rays paint it.",
+        "tasks": [
+          {
+            "check": "under",
+            "ask": "With 16 rays, pull the place under the middle of the bridge.",
+            "done": "The bridge hides most of the sky. Exactly, a little over a third of its light gets here. 16 random rays come only roughly near that."
+          },
+          {
+            "check": "one",
+            "ask": "Take only 1 ray for each place.",
+            "done": "Each place says all or nothing. Where the light is half, about every other place is white."
+          },
+          {
+            "check": "many",
+            "ask": "Take 4096 rays for each place.",
+            "done": "Now the strip is smooth, and hard to tell from the exact one. The edge of the shadow is soft, as it should be."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "How bright a place is depends on the light from **all** directions. That is a sum without end. A program asks a few random directions and takes the **mean**: 12 of 16 rays to the sky are 75% of its light.",
+          "The mean is right on average from the first ray on, but it scatters. That is why such pictures have grains. With 16 times as many rays, it is off by about a quarter as much.",
+          "Where a ray meets a wall, a new ray goes on from there, again by chance, until it finds a lamp or is given up. This is **path tracing**. It gives soft shadows and [[light-bounces-on|bounces]] from one rule."
+        ],
+        "formula": [
+          "\\text{light} \\approx \\frac{\\b{\\text{rays to the sky}}}{\\text{all rays}}"
+        ],
+        "terms": [
+          [
+            "Path tracing",
+            "Following light backward from the eye, from thing to thing, with random directions"
+          ],
+          [
+            "Sample",
+            "One such try. \"Samples per pixel\" says how many each pixel gets"
+          ]
+        ],
+        "more": [
+          "The drawing is flat, and the sky is equally bright all over. Flat light counts less on level ground than light from above, so directions near the ground are picked less often. At most 64 are drawn. The \"%\" is how far the strip is from the exact one, on average over all places, with the sky's full light as 100%.",
+          "Following light backward gives the same result as forward, and no ray is lost that never gets to the eye. James Kajiya described path tracing in 1986."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A place on the ground sends out 20 rays in random directions, and 13 get to an evenly gray sky. What percentage of the sky's full light does the program give it?",
+          "number": 65,
+          "unit": "%",
+          "hint": "13 ÷ 20.",
+          "why": "13 ÷ 20 = 0.65, which is 65%."
+        },
+        {
+          "ask": "With 16 rays for each pixel, a picture is off by 8%. The error shrinks with the square root of the number of rays. By what percentage is it off with 64 rays?",
+          "number": 4,
+          "unit": "%",
+          "hint": "4 times as many rays. What is the root of 4?",
+          "why": "√4 = 2, so the error is half: 4%."
+        },
+        {
+          "ask": "With one ray for each pixel, a shadow's soft edge becomes dots. What is true about the dots?",
+          "options": [
+            "On average over many pixels they have the right brightness",
+            "They are too bright everywhere",
+            "They come from a mistake in the program"
+          ],
+          "right": 0,
+          "why": [
+            "Where the light is 30%, about 30 of 100 pixels are white.",
+            "Some are too bright, others are too dark.",
+            "A correct program makes them too. It has asked too few directions."
+          ]
+        },
+        {
+          "ask": "Why does a program follow light backward, from the eye to the lamp?",
+          "options": [
+            "Light really goes that way",
+            "Most rays from a lamp never get to the eye",
+            "Lamps are harder to draw than eyes"
+          ],
+          "right": 1,
+          "why": [
+            "Light goes from the lamp to the eye.",
+            "Following them all would be wasted work.",
+            "That isn't why: a lamp is a shape like others."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A place sends out 50 rays, and 10 get to an evenly gray sky. What percentage of the sky's full light is that?",
+          "number": 20,
+          "unit": "%",
+          "hint": "10 ÷ 50.",
+          "why": "10 ÷ 50 = 0.2, which is 20%."
+        },
+        {
+          "ask": "A picture is off by 6% with 100 rays for each pixel. How many rays does each pixel need, so that it is off by 3%?",
+          "number": 400,
+          "hint": "For half the error, how many times as many?",
+          "why": "Half the error takes 4 times as many: 400."
+        },
+        {
+          "ask": "A picture has 2 million pixels, and each sends out 500 rays. How many billion rays is that? A billion is 1000 million.",
+          "number": 1,
+          "hint": "2 million · 500 in millions first.",
+          "why": "2 · 500 = 1000 million, which is 1 billion."
+        },
+        {
+          "ask": "Exactly one quarter of the sky is open above a place, counted by how much light it gives. 80 rays go out in random directions. How many of them get to the sky on average?",
+          "number": 20,
+          "hint": "A quarter of 80.",
+          "why": "80 ÷ 4 = 20. In one try it may be 16 or 24."
+        },
+        {
+          "ask": "All pixels of a picture use the same 8 directions in place of random ones. What is seen at a soft shadow's edge?",
+          "options": [
+            "Steps, like stripes",
+            "A perfectly smooth edge",
+            "No shadow"
+          ],
+          "right": 0,
+          "why": [
+            "Whole groups of neighbors make the same mistake. With chance it turns into grains.",
+            "8 directions can only give 9 shades of light.",
+            "The directions still find what is in the way."
+          ]
+        },
+        {
+          "ask": "What does path tracing do when a ray meets a white wall?",
+          "options": [
+            "It stops, and the pixel is white",
+            "It goes straight on through",
+            "It sends a new ray on from there, by chance"
+          ],
+          "right": 2,
+          "why": [
+            "White is only how much the wall throws back. How much light it gets has to be found out first.",
+            "A wall lets no light through.",
+            "It asks where the wall gets its light from, and so on."
+          ]
+        }
+      ],
+      "keep": "A pixel asks the light from a few random directions and takes the mean. Few rays give grains, many make it smooth.",
+      "sources": [
+        "Pharr, Jakob, Humphreys: Physically Based Rendering, 4th edition (Monte Carlo: Basics)",
+        "Wikipedia: Path tracing"
+      ]
+    },
+    {
+      "id": "light-noise-away",
+      "title": "How noise goes away",
+      "about": "Make a lamp small, and send the rays where it is",
+      "minutes": 5,
+      "plain": "Sampling the light directly",
+      "also": [
+        "importance sampling",
+        "next event estimation",
+        "light sampling",
+        "denoising",
+        "denoiser",
+        "variance reduction",
+        "fireflies",
+        "grainy render"
+      ],
+      "needs": [
+        "light-many-rays"
+      ],
+      "guess": {
+        "ask": "A picture made with random rays has strong grains. They should be half as strong. How many times as many rays does that take?",
+        "options": [
+          "2 times",
+          "4 times",
+          "10 times"
+        ],
+        "right": 1,
+        "then": "The grains shrink with the square root of the number of rays. The root of 4 is 2."
+      },
+      "move": {
+        "visual": "programming-light-noise",
+        "say": "A ball under a square lamp. Each pixel sends out 16 random rays. Pull the [e:corner] of the lamp to make it smaller. It always gives the same light in all.",
+        "tasks": [
+          {
+            "check": "small",
+            "ask": "Make the lamp as small as it gets, with rays that go anywhere.",
+            "done": "Hardly any ray hits the small lamp. Almost all pixels stay black, and the few that hit are far too bright."
+          },
+          {
+            "check": "aim",
+            "ask": "Keep the small lamp, and send the rays at the lamp.",
+            "done": "As many rays as before, and nearly all grains are gone. What is in the shadow is still found."
+          },
+          {
+            "check": "more",
+            "ask": "Now take 64 rays for each pixel, all at the lamp.",
+            "done": "4 times as many rays as with 16, and the noise that was left is about half as strong."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "More rays help, but slowly: for half the noise, 4 times as many. It is better to ask where the answer is. If a program knows where the lamp is, it picks a place **on the lamp** by chance, and looks only whether something is in the way.",
+          "That alone would make the lamp too strong, since every ray goes there. So each ray is counted less, the smaller the lamp looks from that place. Then the mean is the same as before, with far less scatter.",
+          "To pick more rays where much light comes from, and count each one less for it, is called **importance sampling**."
+        ],
+        "formula": [
+          "\\text{noise} = \\frac{\\text{noise with 1 ray}}{\\sqrt{\\text{rays}}}"
+        ],
+        "terms": [
+          [
+            "Noise",
+            "How far the pixels are off by chance"
+          ],
+          [
+            "Importance sampling",
+            "Asking more often where more is to be found, and counting each answer less"
+          ]
+        ],
+        "more": [
+          "Only light straight from the lamp is shown, without [[light-bounces-on|bounces]]. At 100% noise, a pixel is typically off by as much as the mean light. Path tracing aims at a lamp in the same way at each place where the light bounces. For a mirror aiming doesn't help: only one direction counts there.",
+          "The last grains are often smoothed away: each pixel takes the mean with those neighbors that lie on the same thing. Networks that learned from many pictures do this well, but fine patterns can get lost. Such a network is the subject of \"[[noise-best-guess]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A picture has 12% noise with 50 rays for each pixel. How many rays does each pixel need for 6%?",
+          "number": 200,
+          "hint": "Half the noise takes 4 times as many.",
+          "why": "4 · 50 = 200 rays."
+        },
+        {
+          "ask": "Seen from a place on the floor, a random ray hits a small lamp once in 100 tries. A pixel sends 200 rays. How many hit the lamp on average?",
+          "number": 2,
+          "hint": "200 ÷ 100.",
+          "why": "200 ÷ 100 = 2. In one pixel it is 0, in another 4, and that is the noise."
+        },
+        {
+          "ask": "Rays that go anywhere are exchanged for rays that are aimed at the lamp. What must the program change, so that the picture doesn't get too bright?",
+          "options": [
+            "It counts each ray less",
+            "It makes the lamp smaller",
+            "It leaves out every other pixel"
+          ],
+          "right": 0,
+          "why": [
+            "How much less depends on how large the lamp looks from that place.",
+            "That would be another scene.",
+            "Then there would be holes in the picture, and the rest would be too bright."
+          ]
+        },
+        {
+          "ask": "A lamp is a single point without any size. What happens with rays that go anywhere?",
+          "options": [
+            "They find it very quickly",
+            "They never hit it, and the picture stays black",
+            "They hit it every second time"
+          ],
+          "right": 1,
+          "why": [
+            "The smaller the lamp, the fewer hits.",
+            "A point has no area to hit. Only aiming finds it.",
+            "Even a large lamp is hit that often only from close by."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A picture has 20% noise with 10 rays for each pixel. What percentage of noise does it have with 40 rays?",
+          "number": 10,
+          "unit": "%",
+          "hint": "4 times as many rays.",
+          "why": "√4 = 2, so half: 10%."
+        },
+        {
+          "ask": "How many times as many rays does it take to make the noise 10 times weaker?",
+          "number": 100,
+          "hint": "The square of 10.",
+          "why": "10² = 100 times as many."
+        },
+        {
+          "ask": "A picture with 16 rays for each pixel takes 3 minutes. How many minutes does it take to halve the noise by rays alone, if each ray costs the same?",
+          "number": 12,
+          "unit": "min",
+          "hint": "4 times as many rays.",
+          "why": "4 · 3 = 12 minutes."
+        },
+        {
+          "ask": "A program smooths the grains by taking the mean of neighbors. What can get lost?",
+          "options": [
+            "The mean brightness",
+            "The threads of a cloth",
+            "The outline of the lamp"
+          ],
+          "right": 1,
+          "why": [
+            "A mean keeps the brightness on the whole.",
+            "Patterns this fine look like grains, and the mean wipes them out along with these.",
+            "It is large and bright, and it has a clear edge."
+          ]
+        },
+        {
+          "ask": "Why does a smaller lamp make more noise when the rays go anywhere?",
+          "options": [
+            "It gives less light",
+            "It casts no shadow",
+            "Fewer rays hit it, each counting more"
+          ],
+          "right": 2,
+          "why": [
+            "Here it gives the same light in all.",
+            "It does, and a sharper one.",
+            "Pixels with one hit more or less differ a lot then."
+          ]
+        },
+        {
+          "ask": "What does importance sampling mean for a room with one bright window?",
+          "options": [
+            "More rays go to it, and each counts less",
+            "Only the window is drawn",
+            "The window gets brighter"
+          ],
+          "right": 0,
+          "why": [
+            "So the rays go where most of the light comes from, and the mean stays right.",
+            "All of the picture is drawn, with fewer wasted rays.",
+            "The scene isn't changed, only the way of asking."
+          ]
+        }
+      ],
+      "keep": "For half the noise it takes 4 times as many rays. Aiming them at the lamp can save far more.",
+      "sources": [
+        "Pharr, Jakob, Humphreys: Physically Based Rendering, 4th edition (Monte Carlo: Basics; Improving Efficiency)",
+        "Wikipedia: Path tracing"
+      ]
+    }
+  ]
+}
