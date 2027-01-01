@@ -1,0 +1,1056 @@
+{
+  "id": "types",
+  "title": "Types",
+  "about": "What a program can know about its values before it runs",
+  "level": "Grades 10 and up",
+  "lessons": [
+    {
+      "id": "type-ends-fit",
+      "title": "Pieces with ends that fit",
+      "about": "Put functions in a row, and see where a value stops",
+      "minutes": 5,
+      "plain": "Types and type hints",
+      "also": [
+        "data type",
+        "type hint",
+        "type annotation",
+        "str and int",
+        "type checker",
+        "type error",
+        "function signature",
+        "strongly typed"
+      ],
+      "needs": [
+        "function-towers"
+      ],
+      "guess": {
+        "ask": "`len` takes a text and gives its number of letters. `double` takes a number and gives twice as much. In which order can a text go through both?",
+        "options": [
+          "First `len`, then `double`",
+          "First `double`, then `len`",
+          "In both orders"
+        ],
+        "right": 0,
+        "then": "`len` makes a number of the text, and `double` takes a number. The other way round, `double` would get a text."
+      },
+      "move": {
+        "visual": "programming-type-plugs",
+        "say": "Each piece is a function. Round ends are for a text ([a:str]), pointed ends for a whole number ([b:int]). Pull pieces into the chain, and the text \"tea\" goes through them.",
+        "tasks": [
+          {
+            "check": "number",
+            "ask": "Make a [b:number] come out at the end.",
+            "done": "Of these four pieces, only `len` turns a text into a number. \"tea\" has 3 letters."
+          },
+          {
+            "check": "wrong",
+            "ask": "Take the chain apart, and put `double` directly behind \"tea\".",
+            "done": "The checker stops here: `double` takes an int, and \"tea\" is a str. The round end doesn't fit into its pointed notch."
+          },
+          {
+            "check": "six",
+            "ask": "Make the text `\"6\"` come out.",
+            "done": "From text to number, number to number, number to text. Each piece takes what the one before it gives."
+          },
+          {
+            "check": "eight",
+            "ask": "Now make the number 8 come out.",
+            "done": "`shout` adds a sign, so `len` counts 4. Its ends fit in other places too, and then the result is different."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **type** says what kind of value something is, and so what can be done with it: a text is a [a:str], a whole number an [b:int].",
+          "A function can say which type it takes and which it gives. In Python this is a **type hint**: `n: int` and `-> int`. A **type checker** reads the program and compares the ends: what one function gives has to be what the next one takes.",
+          "That all ends fit doesn't mean that the result is the one you want. Two chains can fit and give different numbers."
+        ],
+        "code": [
+          "def double(n: int) -> int:",
+          "    return n * 2",
+          "",
+          "def shout(t: str) -> str:",
+          "    return t.upper() + \"!\"",
+          "",
+          "print(double(len(shout(\"tea\")))) # 8"
+        ],
+        "terms": [
+          [
+            "Type hint",
+            "A note in the program that says which type a value has"
+          ],
+          [
+            "Type checker",
+            "A program that reads another program and compares its types"
+          ]
+        ],
+        "more": [
+          "Python itself doesn't compare the hints while it runs. Without a checker, `double(\"tea\")` gives \"teatea\", since `*` repeats a text. In languages such as Java, Rust or Haskell the check is part of the compiler.",
+          "In the drawing each piece can be used once. The code reads from the inside out: `shout` comes first."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A function begins with `def stars(n: int) -> str:`. What does it take, and what does it give?",
+          "options": [
+            "It takes a text and gives a number",
+            "It takes a number and gives a text",
+            "It takes two things and gives nothing"
+          ],
+          "right": 1,
+          "why": [
+            "It is the other way round: what it takes is in the brackets.",
+            "`n: int` is what goes in, and `-> str` is what comes out.",
+            "There is one name in the brackets, and after the arrow stands what it gives."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "def double(n: int) -> int:",
+            "    return n * 2",
+            "",
+            "print(double(len(\"apple\")))"
+          ],
+          "number": 10,
+          "hint": "Begin in the innermost brackets.",
+          "why": "\"apple\" has 5 letters, and 5 · 2 = 10."
+        },
+        {
+          "ask": "`size` takes a str and gives an int. `half` takes an int and gives a float. Which call fits?",
+          "options": [
+            "`size(half(\"ab\"))`",
+            "`half(size(\"ab\"))`",
+            "`half(\"ab\")`"
+          ],
+          "right": 1,
+          "why": [
+            "`half` comes first here, and gets a text.",
+            "`size` makes an int of the text, and `half` takes an int.",
+            "`half` takes an int, and \"ab\" is a str."
+          ]
+        },
+        {
+          "ask": "A type checker finds no fault in a program. What do you know for sure?",
+          "options": [
+            "That the program gives the right results",
+            "That no test is needed any more",
+            "That the types fit wherever it looked"
+          ],
+          "right": 2,
+          "why": [
+            "A function that adds where it should multiply has fitting types too.",
+            "Types say what kind of value comes out. Whether it is the right value is for tests to show.",
+            "It compared kinds of values. It didn't compare the results with what you want."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "print(len(str(1234)))"
+          ],
+          "number": 4,
+          "hint": "`str(1234)` is the text \"1234\".",
+          "why": "The text \"1234\" has 4 characters, so `len` gives 4."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "def more(n: int) -> int:",
+            "    return n + 3",
+            "",
+            "print(more(len(\"kiwi\")))"
+          ],
+          "number": 7,
+          "hint": "First the letters are counted, then 3 is added.",
+          "why": "\"kiwi\" has 4 letters, and 4 + 3 = 7."
+        },
+        {
+          "ask": "A chain of functions goes str → int, int → int, and then one more. Which one can be the next?",
+          "options": [
+            "One that takes an int and gives a str",
+            "One that takes a str and gives an int",
+            "One that takes a str and gives a str"
+          ],
+          "right": 0,
+          "why": [
+            "The chain gives an int so far, and this one takes an int.",
+            "It takes a str, but an int comes out of the chain so far.",
+            "It takes a str, but an int comes out of the chain so far."
+          ]
+        },
+        {
+          "ask": "What does Python do with `def double(n: int) -> int:` when the program runs and somebody calls `double(\"ab\")`?",
+          "options": [
+            "It refuses the call because of the hint",
+            "It turns \"ab\" into a number first",
+            "It runs the function with \"ab\""
+          ],
+          "right": 2,
+          "why": [
+            "The hints are for people and for checkers. Python doesn't compare them in a call.",
+            "Python doesn't change a value to make it fit a hint.",
+            "The hint is a note. Whether a later line fails depends on what is done with the text."
+          ]
+        },
+        {
+          "ask": "`shout` gives a text in capital letters with one dot at its end, so \"ok\" becomes \"OK.\". What does `len(shout(shout(\"no\")))` give?",
+          "number": 4,
+          "hint": "How many signs does each `shout` add?",
+          "why": "\"no\" has 2 letters, and each of the two calls adds one sign: 2 + 1 + 1 = 4."
+        },
+        {
+          "ask": "Which of these functions has hints that don't fit what it does?",
+          "options": [
+            "`def a(t: str) -> int: return len(t)`",
+            "`def b(n: int) -> str: return n + 1`",
+            "`def c(n: int) -> str: return str(n)`"
+          ],
+          "right": 1,
+          "why": [
+            "`len` gives an int, as the hint says.",
+            "n + 1 is an int, and the hint promises a str.",
+            "`str(n)` is a text, as the hint says."
+          ]
+        }
+      ],
+      "keep": "A type says what goes in and what comes out. What one function gives has to be what the next one takes.",
+      "sources": [
+        "Python documentation, typing: Support for type hints (docs.python.org/3/library/typing.html)",
+        "mypy documentation, Getting started and Common issues (mypy.readthedocs.io)"
+      ]
+    },
+    {
+      "id": "type-all-ways",
+      "title": "All ways, without one run",
+      "about": "Find an age that breaks a program, or let a checker read it",
+      "minutes": 5,
+      "plain": "Static type checking",
+      "also": [
+        "static typing",
+        "dynamic typing",
+        "static vs dynamic",
+        "typescript",
+        "mypy",
+        "compile error",
+        "runtime error",
+        "type inference",
+        "works on my machine"
+      ],
+      "needs": [
+        "type-ends-fit",
+        "if-else-parcels"
+      ],
+      "guess": {
+        "ask": "You ran a program twenty times, and it never stopped with an error. What do you know now?",
+        "options": [
+          "It has no errors",
+          "These twenty runs went well",
+          "It will stop in the next run"
+        ],
+        "right": 1,
+        "then": "Each run goes one way through the program. A line that none of them reached is still untried."
+      },
+      "move": {
+        "visual": "programming-type-all-ways",
+        "say": "A ticket has a price for each age. Pull the [e:age] and let go: that is one run, and the line it ends in lights up. Each run leaves a dot.",
+        "tasks": [
+          {
+            "check": "stops",
+            "ask": "Find an age for which the program stops with an error.",
+            "done": "This run came to `return \"9\"`, a text. 2 and a text can't be added. Ages below 18 or above 25 never come to this line."
+          },
+          {
+            "check": "check",
+            "ask": "Press **Check the types**.",
+            "done": "No age was tried for this. The checker read all four lines with `return`, and one gives a str where the function promises an int."
+          },
+          {
+            "check": "fixed",
+            "ask": "Take the quotes away, and check again.",
+            "done": "Now all four ways give an int. Whether 9 is the right price, the checker can't know."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **run** goes one way through a program, and shows only what happens there. A fault in a line that is seldom reached can stay hidden for a long time.",
+          "A **type checker** runs nothing. It reads all the ways through the program that it can see, and asks one question everywhere: do the types fit? This is a **static** check. What is found only while the program runs is found **dynamically**.",
+          "So each can do what the other can't. The checker finds a wrong type on any way that it reads. A test finds a wrong number."
+        ],
+        "code": [
+          "def ticket(age: int) -> int:",
+          "    if age < 6: return 0",
+          "    if age < 18: return 6",
+          "    if age < 26: return \"9\"",
+          "    return 12",
+          "",
+          "# the checker, about line 4:",
+          "# got \"str\", expected \"int\""
+        ],
+        "terms": [
+          [
+            "Inference",
+            "A checker works out types that nobody wrote: after `n = len(t)` it knows that n is an int"
+          ]
+        ],
+        "more": [
+          "The ages from 18 to 25 are 8 of the 81 ages on the axis.",
+          "A checker may also complain about a program that would run well, since it doesn't know which values really come. And some checkers leave out functions without any hints: mypy, a checker for Python, does so unless it is told otherwise.",
+          "How to choose what to test is in [[test-border]]."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What does a static type checker do with a program?",
+          "options": [
+            "It runs it with many values",
+            "It reads it, and compares types",
+            "It makes it faster"
+          ],
+          "right": 1,
+          "why": [
+            "That is testing. A static check runs nothing.",
+            "It looks at all lines that it can read, whether a run would reach them or not.",
+            "It only reports. The program stays as it is."
+          ]
+        },
+        {
+          "ask": "A function has 5 ways through it, and each way has one `return`. Three runs went three different ways. How many of the returns are still untried?",
+          "number": 2,
+          "hint": "Each run reaches one return.",
+          "why": "Three returns were reached, and 5 − 3 = 2 were not."
+        },
+        {
+          "ask": "`def price(n: int) -> int:` should give n · 3, but somebody wrote `return n + 3`. What finds this fault?",
+          "options": [
+            "The type checker",
+            "A test that compares a result",
+            "Nothing can find it"
+          ],
+          "right": 1,
+          "why": [
+            "n + 3 is an int, as promised. The types fit.",
+            "`price(5)` has to be 15 and is 8. The test sees that.",
+            "A test with the number that should come out finds it."
+          ]
+        },
+        {
+          "ask": "What happens when this program runs?",
+          "code": [
+            "def ticket(age: int) -> int:",
+            "    if age < 10: return \"5\"",
+            "    return 10",
+            "",
+            "print(2 + ticket(40))"
+          ],
+          "options": [
+            "It prints 12",
+            "It stops at the last line",
+            "It doesn't start, because of the types"
+          ],
+          "right": 0,
+          "why": [
+            "age is 40, so the line with the text is never reached.",
+            "The last line gets the number 10, and 2 + 10 works.",
+            "Python doesn't check types before it starts. A checker is a program of its own."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A function stops with an error for the ages 18 to 25, both included. For how many whole ages does it stop?",
+          "number": 8,
+          "hint": "Count 18 and 25 too.",
+          "why": "25 − 18 + 1 = 8."
+        },
+        {
+          "ask": "A program asks three questions with yes or no, one after another, and for each row of answers it goes another way. How many ways are there?",
+          "number": 8,
+          "hint": "With each question the number of ways doubles.",
+          "why": "2 · 2 · 2 = 8. A checker reads them all, and a run takes one."
+        },
+        {
+          "ask": "A checker reports a wrong type in a line that no run has ever reached. What is this report worth?",
+          "options": [
+            "Nothing, since the line is never reached",
+            "Much: another input may reach the line",
+            "It proves that all other lines are right"
+          ],
+          "right": 1,
+          "why": [
+            "That it wasn't reached so far doesn't mean that it never will be.",
+            "The runs so far only had other inputs.",
+            "It says that the types there don't fit. About right results elsewhere it says nothing."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "def fee(age: int) -> int:",
+            "    if age < 10: return 1",
+            "    return 6",
+            "",
+            "print(2 + fee(30))"
+          ],
+          "number": 8,
+          "hint": "Which of the two lines with return is reached for 30?",
+          "why": "30 is not below 10, so 6 comes back, and 2 + 6 = 8."
+        },
+        {
+          "ask": "After the line `n = len(name)`, a checker knows the type of `n`, though nobody wrote it. How?",
+          "options": [
+            "It ran the line",
+            "It guessed from the letter n",
+            "It knows what `len` gives"
+          ],
+          "right": 2,
+          "why": [
+            "A static checker runs nothing.",
+            "The name of a variable says nothing to it.",
+            "`len` gives an int, and so n is an int. This is called inference."
+          ]
+        },
+        {
+          "ask": "Which mistake can a type checker find?",
+          "options": [
+            "A call `area(3, \"4\")`, where both should be numbers",
+            "A call `area(3, 4)`, where the sides should be 3 and 5",
+            "A name for a function that is hard to understand"
+          ],
+          "right": 0,
+          "why": [
+            "\"4\" is a str where an int is wanted.",
+            "Both are numbers, so the types fit. Which number is right, it can't know.",
+            "Names are for people. The checker doesn't judge them."
+          ]
+        }
+      ],
+      "keep": "A run tries one way. A type checker reads all ways it can see, and finds wrong kinds of values, not wrong numbers.",
+      "sources": [
+        "Python documentation, typing: Support for type hints",
+        "mypy documentation, Common issues and solutions: No errors reported for obviously wrong code (mypy.readthedocs.io)"
+      ]
+    },
+    {
+      "id": "type-maybe-nothing",
+      "title": "Maybe there is nothing",
+      "about": "Carry a name down a program until None stops it",
+      "minutes": 5,
+      "plain": "None, null and optional types",
+      "also": [
+        "null",
+        "none",
+        "null pointer exception",
+        "nonetype object has no attribute",
+        "optional",
+        "billion dollar mistake",
+        "undefined is not a function",
+        "option type",
+        "nullable"
+      ],
+      "needs": [
+        "type-ends-fit"
+      ],
+      "guess": {
+        "ask": "A program looks up the seat of a guest who has none, and gets \"nothing\". Three lines later it stops with an error. Where did the trouble begin?",
+        "options": [
+          "In the line that stopped",
+          "In the lookup",
+          "In the line before the error"
+        ],
+        "right": 1,
+        "then": "The \"nothing\" came from the lookup. The line that stopped was the first that needed a real seat."
+      },
+      "move": {
+        "visual": "programming-type-nothing",
+        "say": "Only Ben has a seat. Pull the [d:name] down through the lines of the program, and see what becomes of it.",
+        "tasks": [
+          {
+            "check": "ben",
+            "ask": "Bring [d:\"Ben\"] to the last line.",
+            "done": "The lookup gave \"B4\", and `lower` made it \"b4\". For Ben everything works."
+          },
+          {
+            "check": "zoe",
+            "ask": "Choose Zoe, and pull her name down as far as it goes.",
+            "done": "Line 2 gave None. Line 3 takes it, and line 4 stops: None has no `lower`."
+          },
+          {
+            "check": "both",
+            "ask": "Pull the question [e:if seat is None] to a place where it helps, and bring Zoe to the end.",
+            "done": "Now `seat` is a text before line 4 needs it, for Ben and for Zoe."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "**None** is Python's value for \"there is nothing here\". Many languages call it **null**. It goes through each line that only passes it on, and stops the program where a real value is needed. That can be far from where it came from.",
+          "A type can say that there may be nothing: [b:`str | None`] is a text or None. The checker then refuses `seat.lower()` until the program has asked.",
+          "After `if seat is None: seat = \"ANY\"` the checker knows that `seat` is a [a:str]. This is called **narrowing**."
+        ],
+        "code": [
+          "seats = {\"Ben\": \"B4\"}",
+          "seat = seats.get(\"Zoe\")  # None",
+          "",
+          "if seat is None:",
+          "    seat = \"ANY\"",
+          "print(seat.lower())      # any"
+        ],
+        "terms": [
+          [
+            "`seats.get(name)`",
+            "Looks a name up, and gives None if it isn't there"
+          ]
+        ],
+        "more": [
+          "Tony Hoare, who brought the null reference into the language ALGOL W in 1965, called it his \"billion-dollar mistake\" in 2009. In his language any reference could be null, and no type said so.",
+          "Some languages, such as Rust and Haskell, have no null for ordinary values. There \"maybe nothing\" is a type of its own, and you have to open it to get at the value.",
+          "An \"ANY\" in place of a seat isn't always the right answer. Sometimes the program should say that there is no seat, and end."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "`find(name)` gives `str | None`. Which line can go wrong if it stands directly after `s = find(\"Ann\")`?",
+          "options": [
+            "`print(s)`",
+            "`guests.append(s)`",
+            "`s.upper()`"
+          ],
+          "right": 2,
+          "why": [
+            "None can be printed: the screen shows None.",
+            "A list takes None like any other value.",
+            "None has no `upper`. If Ann wasn't found, the program stops here."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "points = {\"Ben\": 7}",
+            "p = points.get(\"Zoe\")",
+            "if p is None:",
+            "    p = 0",
+            "print(p)"
+          ],
+          "number": 0,
+          "hint": "What does `get` give for a name that isn't there?",
+          "why": "Zoe isn't there, so p is None and becomes 0."
+        },
+        {
+          "ask": "A program stops with \"NoneType object has no attribute lower\" in line 40. What should you look for first?",
+          "options": [
+            "A spelling mistake in `lower`",
+            "The line that the None came from",
+            "Another computer to run it on"
+          ],
+          "right": 1,
+          "why": [
+            "The message says that None has no `lower`. For a text the word is right.",
+            "Line 40 only was the first to need a text. The None was made earlier.",
+            "The same None would come there too."
+          ]
+        },
+        {
+          "ask": "What does the type `int | None` tell those who use the value?",
+          "options": [
+            "It is 0 if nothing is known",
+            "It is a number, rounded",
+            "It may be missing, so ask first"
+          ],
+          "right": 2,
+          "why": [
+            "0 is a number. None says that there is none.",
+            "The type says nothing about rounding.",
+            "The checker insists on it: no calculating before the question is asked."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "prices = {\"tea\": 4, \"cake\": 6}",
+            "p = prices.get(\"tea\")",
+            "if p is None:",
+            "    p = 10",
+            "print(p * 3)"
+          ],
+          "number": 12,
+          "hint": "Does `prices` have \"tea\" in it?",
+          "why": "\"tea\" is there with 4, so p isn't None. 4 · 3 = 12."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "prices = {\"tea\": 4, \"cake\": 6}",
+            "p = prices.get(\"jam\")",
+            "if p is None:",
+            "    p = 10",
+            "print(p * 3)"
+          ],
+          "number": 30,
+          "hint": "`prices` has no \"jam\" in it.",
+          "why": "`get` gives None for \"jam\", so p becomes 10, and 10 · 3 = 30."
+        },
+        {
+          "ask": "Why is it a bad idea to use −1 for \"age unknown\"?",
+          "options": [
+            "The program could take it for a real number and calculate with it",
+            "Computers can't keep numbers below zero",
+            "It needs more memory than None"
+          ],
+          "right": 0,
+          "why": [
+            "An average of ages then comes out too low, and no error is shown.",
+            "They can, and for most programs −1 is a number like any other.",
+            "Memory isn't the trouble here. The trouble is that −1 looks like an age."
+          ]
+        },
+        {
+          "ask": "Where should a program ask whether a looked-up value is None?",
+          "options": [
+            "After the first line that needs the value",
+            "Only at the end of the program",
+            "Before the first line that needs the value"
+          ],
+          "right": 2,
+          "why": [
+            "That line has stopped the program by then.",
+            "The program may not get that far.",
+            "Then each line below it can count on a real value."
+          ]
+        },
+        {
+          "ask": "A dictionary has the phone numbers of 18 of 25 guests. For how many guests does `get` give None?",
+          "number": 7,
+          "hint": "For whom is there nothing in the dictionary?",
+          "why": "25 − 18 = 7."
+        },
+        {
+          "ask": "`t` has the type `str | None`. What does a checker know about `t` inside `if t is not None:`?",
+          "options": [
+            "It is a str",
+            "It is None",
+            "Nothing more than before"
+          ],
+          "right": 0,
+          "why": [
+            "One of the two was ruled out, so the other one is left.",
+            "Inside this `if` that was ruled out.",
+            "The question narrows the type for the lines inside."
+          ]
+        }
+      ],
+      "keep": "None goes on until a line needs a real value. Say in the type that there may be nothing, and ask before you use it.",
+      "sources": [
+        "mypy documentation, Kinds of types: Optional types and the None type (mypy.readthedocs.io)",
+        "Python documentation, Built-in Types: dict.get",
+        "Wikipedia, Tony Hoare (the null reference, 1965 and 2009)"
+      ]
+    },
+    {
+      "id": "type-only-sense",
+      "title": "Only what makes sense can be built",
+      "about": "Eight parcels, and five of them are nonsense",
+      "minutes": 5,
+      "plain": "Union types, algebraic data types",
+      "also": [
+        "sum type",
+        "tagged union",
+        "enum",
+        "discriminated union",
+        "sealed class",
+        "make illegal states unrepresentable",
+        "pattern matching",
+        "match case",
+        "boolean flags"
+      ],
+      "needs": [
+        "type-maybe-nothing",
+        "object-cards"
+      ],
+      "guess": {
+        "ask": "A program describes a door with two values: open (yes or no) and locked (yes or no). Its rule: an open door is never locked. How many of the combinations break the rule?",
+        "options": [
+          "None",
+          "1",
+          "2"
+        ],
+        "right": 1,
+        "then": "There are 4 combinations, and one of them is open and locked. The program can store it all the same."
+      },
+      "move": {
+        "visual": "programming-type-impossible",
+        "say": "Three values describe a parcel: sent, arrived, and its time. In this shop each arrival is noted with its time. Pull the [e:frame] over the table: each place is a parcel that the program can store.",
+        "tasks": [
+          {
+            "check": "odd",
+            "ask": "Find a parcel that has arrived and was never sent.",
+            "done": "Nobody wants such a parcel, and the three values allow it. A mistake in one line of the program can make one."
+          },
+          {
+            "check": "three",
+            "ask": "Find all parcels that make sense.",
+            "done": "Three of eight: waiting, on its way, arrived with a time. The other five can only come from a mistake."
+          },
+          {
+            "check": "one",
+            "ask": "Choose **One of three**, and pull the frame to the parcel that has arrived.",
+            "done": "Only three places are left. And where a parcel has arrived, the time is part of it."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Values side by side **multiply**: two for sent, two for arrived, two for the time (there or not) give $2 \\cdot 2 \\cdot 2 = 8$ cases. If only three make sense, each line that uses a parcel has to be on guard against the other five.",
+          "A **union** says \"one of these\": `Waiting | OnTheWay | Arrived`. Its cases **add up**: $1 + 1 + 1 = 3$. Each kind has the values that belong to it, and no others. An `Arrived` without a time can't be built.",
+          "`match` does something for each kind, and a checker can say when one was forgotten."
+        ],
+        "code": [
+          "# each class is a @dataclass",
+          "class Waiting: pass",
+          "class OnTheWay: pass",
+          "class Arrived: time: str",
+          "",
+          "Parcel = (Waiting | OnTheWay",
+          "          | Arrived)",
+          "match parcel:",
+          "    case Arrived(time): print(time)"
+        ],
+        "terms": [
+          [
+            "Union type",
+            "One of several kinds"
+          ]
+        ],
+        "more": [
+          "The time counts as two cases here: there, or not. Which time it is isn't counted.",
+          "`match` can end with `case _`, for all that is left. A kind that is added later then falls into the rest, and nobody is told. If all kinds are written out, a checker can name the one that is missing.",
+          "A rule such as \"the time is later than the sending\" still has to be looked after by the program, as in [[object-door]]."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A program describes a lamp with four values that are each yes or no. How many combinations can it store?",
+          "number": 16,
+          "hint": "Each value doubles the number.",
+          "why": "2 · 2 · 2 · 2 = 16."
+        },
+        {
+          "ask": "A lamp is either off, or on with a brightness from 1 to 5. Written as a union `Off | On`, how many different lamps are there?",
+          "number": 6,
+          "hint": "Off is one case. How many are there for on?",
+          "why": "One for off and five for on: 1 + 5 = 6."
+        },
+        {
+          "ask": "A program stores two values side by side for a lamp: on (yes or no) and a brightness from 1 to 5. How many combinations can be stored?",
+          "number": 10,
+          "hint": "Side by side means: multiply.",
+          "why": "2 · 5 = 10. Five of them are lamps that are off and have a brightness."
+        },
+        {
+          "ask": "A game has the kinds `Playing`, `Paused` and `Over(winner)`. What is better about this than a winner stored beside the state?",
+          "options": [
+            "The game runs faster",
+            "A winner exists only when the game is over",
+            "The winner can be changed at any time"
+          ],
+          "right": 1,
+          "why": [
+            "That isn't the point. It is about what can be stored.",
+            "A game that is still being played has no place for a winner.",
+            "Rather the other way round: there are fewer things to change."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A form stores: has a car (yes or no), and the color of the car, one of 6 or none. How many combinations can it store?",
+          "number": 14,
+          "hint": "With \"none\", how many values can the color have?",
+          "why": "2 · 7 = 14."
+        },
+        {
+          "ask": "A form is written as a union: no car, or a car with one of 6 colors. How many cases are there?",
+          "number": 7,
+          "hint": "Add the two kinds.",
+          "why": "1 + 6 = 7. Each of them makes sense."
+        },
+        {
+          "ask": "A download is described by `loading` (yes or no), `data` (there or not) and `error` (there or not). Which combination makes no sense?",
+          "options": [
+            "loading, no data, no error",
+            "not loading, data, no error",
+            "loading, data and error at once"
+          ],
+          "right": 2,
+          "why": [
+            "It is on its way, and nothing has come yet.",
+            "It is done, and the data is there.",
+            "It can't be still loading, done and failed at the same time."
+          ]
+        },
+        {
+          "ask": "When should two values stand side by side, and not in a union?",
+          "options": [
+            "When each can go with each of the other",
+            "When only one of them can be there",
+            "When there are more than two"
+          ],
+          "right": 0,
+          "why": [
+            "A name and an age, for example: every combination makes sense.",
+            "That is the case for a union.",
+            "The number doesn't decide. What counts is which combinations make sense."
+          ]
+        },
+        {
+          "ask": "The kind `Lost` is added to a union of parcels. A function that promises a str writes out all three old kinds, each with a `return`. What can a type checker do?",
+          "options": [
+            "Write the missing case by itself",
+            "Name this function, since a case is missing",
+            "Nothing, since the program isn't running"
+          ],
+          "right": 1,
+          "why": [
+            "What is to happen with a lost parcel is for people to decide.",
+            "For `Lost` the function would end without a result, and the checker sees that.",
+            "It reads the program, and for that it needn't run."
+          ]
+        },
+        {
+          "ask": "A card in a game is a number card (1 to 9, in 4 colors) or one of 2 jokers without a color. How many different cards are there?",
+          "number": 38,
+          "hint": "Multiply within a kind, and add the kinds.",
+          "why": "9 · 4 = 36 number cards, and 36 + 2 = 38."
+        }
+      ],
+      "keep": "Values side by side multiply the cases, \"one of these\" adds them. Choose the type that leaves no room for nonsense.",
+      "sources": [
+        "mypy documentation, Kinds of types: Union types (mypy.readthedocs.io)",
+        "Python documentation, The Python Tutorial: 4.7 match Statements",
+        "Wikipedia, Algebraic data type"
+      ]
+    },
+    {
+      "id": "type-dogs-animals",
+      "title": "A list of dogs is no list of animals",
+      "about": "Get a cat in among the dogs, and ask them all to bark",
+      "minutes": 5,
+      "plain": "Generics and variance",
+      "also": [
+        "covariance",
+        "contravariance",
+        "invariant",
+        "covariant",
+        "generic types",
+        "subtype",
+        "list[dog] is not list[animal]",
+        "liskov",
+        "sequence vs list",
+        "incompatible types in assignment"
+      ],
+      "needs": [
+        "type-ends-fit",
+        "object-names",
+        "object-climb"
+      ],
+      "guess": {
+        "ask": "Every dog is an animal. A function wants a list into which it may put any animals. Can you safely give it your list of dogs?",
+        "options": [
+          "Yes, since dogs are animals",
+          "No, it could put a cat in",
+          "Only if the list is empty"
+        ],
+        "right": 1,
+        "then": "The function may put in any animal. Afterward your list of dogs could have a cat in it, and an empty list could too."
+      },
+      "move": {
+        "visual": "programming-type-stand-in",
+        "say": "One list with two names. By the name [a:dogs] it is a list of dogs, by the name [b:animals] a list of animals. Pull the dog or the cat to a name, to put it in by that name.",
+        "tasks": [
+          {
+            "check": "dogs",
+            "ask": "Try to put the cat in by the name [a:dogs].",
+            "done": "The checker refuses this line. `list[Dog]` promises that only dogs are in it."
+          },
+          {
+            "check": "bark",
+            "ask": "Put the cat in by the name [b:animals], and then press **All dogs: bark**.",
+            "done": "It is the same list. So there is a cat among the dogs now, and the loop stops at it. This is why the checker refuses `animals = dogs`."
+          },
+          {
+            "check": "look",
+            "ask": "Choose `Sequence[Animal]`, and try the cat by the name [b:animals].",
+            "done": "Refused. By this name the list can only be looked at, so no cat gets in."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "`list[Dog]` is a list with dogs in it. The type in the square brackets says what is inside. A type with such a place is called **generic**.",
+          "A Dog can stand in for an Animal: it can do all that an animal can. But a `list[Dog]` **can't** stand in for a `list[Animal]`. A list of animals takes cats, and a list of dogs mustn't.",
+          "If you may only look, it works. A `Sequence[Animal]` gives animals and takes none, and each dog that comes out is an animal. So the checker refuses line 2 below, and lets line 3 pass."
+        ],
+        "code": [
+          "dogs: list[Dog] = [Dog(), Dog()]",
+          "animals: list[Animal] = dogs",
+          "looks: Sequence[Animal] = dogs"
+        ],
+        "terms": [
+          [
+            "Covariant",
+            "Dogs for animals, and so a Sequence of dogs for a Sequence of animals"
+          ],
+          [
+            "Invariant",
+            "The type inside has to be the same, as with `list`"
+          ]
+        ],
+        "more": [
+          "Python doesn't look at these types while it runs: without a checker, the cat gets into the list by either name. The error comes when it is asked to bark.",
+          "`animals = dogs` copies nothing, as in [[object-names]]. With a copy, `list(dogs)`, the checker has no objection: the cat then goes into another list.",
+          "For what a function takes it is the other way round: a function that can feed any animal can stand in for one that feeds dogs. This is called contravariant."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "`def count(zoo: Sequence[Animal]) -> int:` only looks at the animals. `dogs` is a `list[Dog]`. Does `count(dogs)` fit?",
+          "options": [
+            "Yes",
+            "No, it needs a list of animals",
+            "Only without dogs in it"
+          ],
+          "right": 0,
+          "why": [
+            "Each dog that the function gets to see is an animal, and it can put nothing in.",
+            "Since it only looks, a list of dogs will do.",
+            "A dog is an animal, so dogs in it do no harm."
+          ]
+        },
+        {
+          "ask": "`def fill(zoo: list[Animal]):` puts a cat into the list. Why does the checker refuse `fill(dogs)` for a `list[Dog]`?",
+          "options": [
+            "Since a dog isn't an animal",
+            "Since there would be a cat in `dogs` afterward",
+            "Since the list would be too long"
+          ],
+          "right": 1,
+          "why": [
+            "It is one. A single dog can stand in for an animal.",
+            "The function gets the same list and not a copy.",
+            "A list has no greatest length in its type."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "dogs = [\"Rex\", \"Bo\"]",
+            "animals = dogs",
+            "animals.append(\"Tom the cat\")",
+            "print(len(dogs))"
+          ],
+          "number": 3,
+          "hint": "Are `dogs` and `animals` two lists or one?",
+          "why": "There is one list with two names. After `append` it has 3 animals."
+        },
+        {
+          "ask": "Somebody needs a function that can feed a dog. What can you give?",
+          "options": [
+            "Only a function that feeds cats",
+            "A function that feeds any animal",
+            "Only a function with the name Dog"
+          ],
+          "right": 1,
+          "why": [
+            "A dog would get what is meant for a cat.",
+            "It can feed any animal, and so dogs too.",
+            "The name of a function plays no part. What it takes does."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Each apple is a fruit. Which of these can safely stand in for the other?",
+          "options": [
+            "A list of apples for a list into which one may put any fruit",
+            "A basket of fruit for a basket that has to hold apples only",
+            "An apple for a fruit"
+          ],
+          "right": 2,
+          "why": [
+            "Somebody could put a pear among the apples.",
+            "There can be pears in it.",
+            "What can be done with any fruit can be done with an apple."
+          ]
+        },
+        {
+          "ask": "What does this program print? `list(dogs)` makes a copy.",
+          "code": [
+            "dogs = [\"Rex\", \"Bo\"]",
+            "animals = list(dogs)",
+            "animals.append(\"Tom the cat\")",
+            "print(len(dogs))"
+          ],
+          "number": 2,
+          "hint": "Which of the two lists gets longer?",
+          "why": "The third one goes into the copy. `dogs` still has 2."
+        },
+        {
+          "ask": "What does `list[int]` say?",
+          "options": [
+            "A list with whole numbers in it",
+            "A list with one number in it",
+            "A whole number made from a list"
+          ],
+          "right": 0,
+          "why": [
+            "The type in the square brackets is that of each thing in the list.",
+            "How many there are, the type doesn't say.",
+            "It is a list. `int` tells what is inside."
+          ]
+        },
+        {
+          "ask": "A list of dogs has 4 dogs. By another name two cats are put in behind the second dog. A loop asks each to bark, and stops at the first one that can't. How many bark?",
+          "number": 2,
+          "hint": "Who is the third in the list now?",
+          "why": "The first two are dogs. The third is a cat, and there the loop stops."
+        },
+        {
+          "ask": "Why may a `Sequence[Dog]` stand in for a `Sequence[Animal]`?",
+          "options": [
+            "A Sequence makes a copy each time",
+            "Animals can be taken out of it to look at, and none put in",
+            "A Sequence is always empty"
+          ],
+          "right": 1,
+          "why": [
+            "Nothing is copied. It is the same list, seen by a type that allows less.",
+            "What comes out is a dog, and so an animal. Nothing wrong can go in.",
+            "It can have any number of things in it."
+          ]
+        },
+        {
+          "ask": "`first` takes a `list[T]` and gives a T, for any type T. What does this program print? (Python 3.12 or later)",
+          "code": [
+            "def first[T](things: list[T]) -> T:",
+            "    return things[0]",
+            "",
+            "print(first([7, 5]) + 2)"
+          ],
+          "number": 9,
+          "hint": "What is the first number, and what is added?",
+          "why": "The first one is 7, an int, so the checker lets + 2 pass. 7 + 2 = 9."
+        }
+      ],
+      "keep": "A dog can stand in for an animal. A list of dogs can stand in for a list of animals only where nothing may be put in.",
+      "sources": [
+        "mypy documentation, Common issues and solutions: Invariance vs covariance (mypy.readthedocs.io)",
+        "Python documentation, typing: Generics"
+      ]
+    }
+  ]
+}
