@@ -9,9 +9,11 @@
 /** The fields of a lesson, and how much each counts. */
 const FIELDS = { title: 12, plain: 9.5, also: 8.5, term: 6, about: 4, chapter: 3 };
 /** Words that say nothing about what is looked for. They are left out of what was typed, unless there is nothing else. */
-const EMPTY = new Set('a an the of in on at to for from by and or is are was were be been do does did doing how what whats why when where which who can could should would will i you it its me my your we our they their this that these those there with thing things as if so vs versus about into out up not no have has had get gets make makes explain explained meaning mean means define definition formula lesson lessons'.split(' '));
+const EMPTY = new Set(('a an the of in on at to for from by and or is are was were be been do does did doing how what whats why when where which who can could should would will i you it its me my your we our they their this that these those '
+  + 'there with thing things as if so vs versus about into out up not no have has had get gets make makes explain explained meaning mean means define definition formula lesson lessons').split(' '));
 /** One spelling for the two that English has: these begin or are in a word. */
-const SPELLING = [[/sulph/, 'sulf'], [/aeroplan/, 'airplan'], [/^haem/, 'hem'], [/^oes/, 'es'], [/rrhoe/, 'rrhe'], [/^(cen|me|li|fi|thea)tre/, '$1ter'], [/aluminium/, 'aluminum'], [/(..)is(e|es|ed|er|ers|ing|ation|ations)$/, '$1iz$2'], [/(..[^aeiou])our/, '$1or'], [/([^aeiou])yse/, '$1yze'], [/ogue$/, 'og'], [/ll(ed|ing|er|ers)$/, 'l$1']];
+const SPELLING = [[/sulph/, 'sulf'], [/aeroplan/, 'airplan'], [/^haem/, 'hem'], [/^oes/, 'es'], [/rrhoe/, 'rrhe'], [/^(cen|me|li|fi|thea)tre/, '$1ter'], [/aluminium/, 'aluminum'],
+  [/(..)is(e|es|ed|er|ers|ing|ation|ations)$/, '$1iz$2'], [/(..[^aeiou])our/, '$1or'], [/([^aeiou])yse/, '$1yze'], [/ogue$/, 'og'], [/ll(ed|ing|er|ers)$/, 'l$1']];
 const stems = new Map();
 /** A word without its ending: waves, wave and waving are one. What comes out needn't be a word, as long as it is the same for all of them. */
 function stem(word) {

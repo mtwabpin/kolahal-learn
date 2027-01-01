@@ -37,6 +37,10 @@ test('a file of data is small enough for the setup, and there are 20 at most', (
   for (const [name, rows] of Object.entries(files)) assert.ok(JSON.stringify(rows).length < 8e6, `${name} is too large`);
 });
 
+test('its code can be read: the repositories of plugins take no line over 300 characters', () => {
+  for (const f of ['plugin/learn.js', 'shared/find.js', 'shared/progress.js']) readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').split('\n').forEach((l, i) => assert.ok(l.length <= 300, `${f}:${i + 1} has ${l.length}`));
+});
+
 test('every file that the plugin names is there', () => {
   const out = mkdtempSync(join(tmpdir(), 'learn-plugin-'));
   try {
