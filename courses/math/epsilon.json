@@ -1,0 +1,383 @@
+{
+  "id": "epsilon",
+  "title": "Epsilon and delta",
+  "about": "What \"as close as you like\" promises, and for how many places at once",
+  "level": "First year of university",
+  "lessons": [
+    {
+      "id": "epsilon-from-then-on",
+      "title": "From then on",
+      "about": "What it means that a sequence has a limit",
+      "minutes": 5,
+      "plain": "Limit of a sequence",
+      "also": ["epsilon n definition", "convergent sequence", "null sequence", "tail of a sequence", "for every epsilon there is an n", "divergent sequence", "almost all terms"],
+      "needs": ["limit-epsilon-band", "limit-far-away"],
+      "guess": {
+        "ask": "A lamp flashes in the seconds 1, 2, 4, 8, 16 and so on, always after twice the time. Is there a moment after which it stays dark for good?",
+        "options": ["Yes, at some point the pauses are long enough", "No, after each moment it flashes again", "Yes, as it is dark nearly all the time"],
+        "right": 1,
+        "then": "The pauses grow, but each one ends. A limit needs more than \"nearly always\": it needs a moment from which on nothing gets out."
+      },
+      "move": {
+        "visual": "math-epsilon-tail",
+        "say": "Each dot is a term of a sequence. On this axis each step from 1 to 10 to 100 is equally wide. Pull the [a:line N]: the dots from there on should all lie in the [b:band].",
+        "tasks": [
+          { "check": "half", "ask": "Keep ε = 0.5. Pull N until no dot from there on is red.", "done": "Before N, the dots may do what they like. From N on, all of them stay in the band." },
+          { "check": "fifth", "ask": "Choose ε = 0.2. Find an N again, but one of at most 200.", "done": "A narrower band, and a later start. Each ε gets an N of its own." },
+          { "check": "jumps", "ask": "Choose \"Rare jumps\" and pull N to 800 or more.", "done": "The dot at 1024 is still outside. After it come 2048, 4096 and so on. No N is late enough, though nearly all dots are at 0." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A sequence has the **limit** $L$ if for every [b:ε] above 0 there is a number [a:N] such that **all** terms from [a:N] on are less than [b:ε] away from $L$. The ε is given first, and N may depend on it.",
+          "The first sequence swings around 0 and has the limit 0. Its term number $n$ has the size $\\frac{2}{\\sqrt{n}}$. That is below ε as soon as $n$ is more than $\\frac{4}{\\epsilon^2}$.",
+          "The second one is 1.5 at 1, 2, 4, 8, … and 0 elsewhere. For ε = 0.5 no N works, so 0 isn't its limit, and no other number is. It **diverges**."
+        ],
+        "formula": ["n \\ge \\a{N} \\Rightarrow |a_n - L| < \\b{\\epsilon}", "a_n = (-1)^n \\frac{2}{\\sqrt{n}} \\to 0"],
+        "terms": [["Converges", "Has a limit that is a number"], ["Diverges", "Has no such limit"]],
+        "more": [
+          "\"Infinitely many terms are close to $L$\" is less than a limit asks. It is true for the rare jumps with $L = 0$, and with $L = 1.5$ as well.",
+          "The axis is logarithmic, so the dots crowd together to the right. It ends at 1100, the sequences don't. For functions, a distance δ takes the place of N, as in [[limit-epsilon-band|the game with two bands]]."
+        ]
+      },
+      "questions": [
+        { "ask": "$a_n = \\frac{1}{n}$ has the limit 0. For ε = 0.01, all terms from N on have to be less than 0.01. What is the smallest N?", "number": 101, "hint": "Is $\\frac{1}{100}$ less than 0.01?", "why": "$\\frac{1}{n} < 0.01$ means $n > 100$. The term number 100 is exactly 0.01, so 101 is the first that fits." },
+        { "ask": "$a_n = 5 + \\frac{3}{n}$ has the limit 5. What is the smallest N for ε = 0.1, when all terms from N on have to be off by less than ε?", "number": 31, "hint": "How far is $a_n$ from 5?", "why": "$\\frac{3}{n} < 0.1$ means $n > 30$, so 31 is the first." },
+        {
+          "ask": "Infinitely many terms of a sequence are less than 0.001 away from 7. Is 7 its limit?",
+          "options": ["Yes, infinitely many are enough", "That doesn't follow", "No, it can't be"],
+          "right": 1,
+          "why": ["Infinitely many others may be far away, as in 7, 0, 7, 0, …", "From some N on, all terms have to be close, and for every ε.", "It can be: if all terms are 7, the limit is 7."]
+        },
+        {
+          "ask": "In a sequence with the limit 3, the first million terms are replaced by 0. What is the limit now?",
+          "options": ["3", "0", "There is none"],
+          "right": 0,
+          "why": ["For each ε, take an N after the first million. What comes before N doesn't count.", "The zeros end after a million terms. The limit is about all terms from some N on.", "The terms after the first million are as they were, and they still get close to 3."]
+        }
+      ],
+      "practice": [
+        { "ask": "$a_n = \\frac{2}{\\sqrt{n}}$ has the limit 0. What is the smallest N for which all terms from N on are less than 0.1?", "number": 401, "hint": "$\\sqrt{n}$ has to be more than 20.", "why": "$\\sqrt{n} > 20$ means $n > 400$, so N = 401." },
+        { "ask": "$a_n = \\frac{2n + 1}{n}$ has the limit 2. What is the smallest N for ε = 0.04, when all terms from N on have to be off by less than ε?", "number": 26, "hint": "Write the fraction as 2 plus something.", "why": "$a_n = 2 + \\frac{1}{n}$, and $\\frac{1}{n} < 0.04$ means $n > 25$." },
+        { "ask": "$a_n = 0.5^n$ has the limit 0. What is the smallest N for which all terms from N on are less than 0.01?", "number": 7, "hint": "0.5, 0.25, 0.125, … Go on halving.", "why": "$0.5^6 \\approx 0.0156$ is too much, $0.5^7 \\approx 0.0078$ is less than 0.01, and the later ones are smaller still." },
+        {
+          "ask": "For a sequence, N = 50 works for ε = 0.2. Does N = 50 work for ε = 0.3 as well?",
+          "options": ["Yes", "No", "It depends on the sequence"],
+          "right": 0,
+          "why": ["What is off by less than 0.2 is off by less than 0.3 too.", "The wider band holds everything that the narrower one holds.", "It is true for each sequence: the wider band contains the narrower one."]
+        },
+        {
+          "ask": "The sequence −1, 1, −1, 1, … goes on like this. Someone says its limit is 0, the middle. Which ε shows that this is wrong?",
+          "options": ["ε = 2", "ε = 0.5", "None, 0 is the limit"],
+          "right": 1,
+          "why": ["All terms are within 2 of 0, so this ε shows nothing.", "No term is less than 0.5 away from 0, so there is no N.", "The mean is 0, but each term stays at the distance 1."]
+        },
+        {
+          "ask": "A sequence has the limit L if for every ε above 0 there is an N that works. Someone swaps the order: \"There is one N that works for every ε above 0.\" Which sequences are like this?",
+          "options": ["All that have a limit", "Only those that are equal to L from N on", "None at all"],
+          "right": 1,
+          "why": ["$\\frac{1}{n}$ has a limit, and a smaller ε needs a later N.", "If a term's distance from L is less than every ε above 0, the term is L itself.", "The sequence 4, 4, 4, … is one: N = 1 works for each ε."]
+        }
+      ],
+      "keep": "A sequence has the limit L if, for every ε above 0, all its terms from some N on are less than ε away from L.",
+      "sources": ["Jiří Lebl, Basic Analysis I, section 2.1: Sequences and limits", "OpenStax, Calculus Volume 2, section 5.1: Sequences"]
+    },
+    {
+      "id": "epsilon-proof-strips",
+      "title": "A delta you can prove",
+      "about": "Why δ = ε/7 is enough for x² at 3, if it is at most 1",
+      "minutes": 5,
+      "plain": "An epsilon-delta proof for x²",
+      "also": ["epsilon delta proof", "how to choose delta", "min(1, epsilon/7)", "prove x^2 is continuous", "bounding a factor", "estimate", "x squared"],
+      "needs": ["limit-epsilon-band", "square-of-a-sum"],
+      "guess": {
+        "ask": "A square tile has sides of 3 dm. You make it 0.1 dm longer and 0.1 dm wider. By about how much does its area grow?",
+        "options": ["0.01 dm²", "0.1 dm²", "0.6 dm²"],
+        "right": 2,
+        "then": "Two strips of 3 by 0.1 make 0.6 dm². The small corner adds only 0.01 dm². A proof about $x^2$ uses this: the strips count, and for the corner a rough estimate is enough."
+      },
+      "move": {
+        "visual": "math-epsilon-strips",
+        "say": "This square has grown by δ. Below, the [a:two strips] and the [b:corner] lie in a row that is 7 long. Pull the corner of the square.",
+        "tasks": [
+          { "check": "near", "ask": "ε = 3.5 is the area that may be added. Pull until the added area is between 2.4 and 3.5.", "done": "Most of it is in the two strips of length 3. The corner is small in both directions." },
+          { "check": "line", "ask": "Choose ε = 1.4, and make the row as high as the [d:dashed line].", "done": "With its whole slot, the row has the area $7 \\cdot 0.2 = 1.4$. The corner doesn't fill its slot, so the added area is less." },
+          { "check": "out", "ask": "Now pull δ well over 1, and look at the corner's slot.", "done": "The corner sticks out of its slot, and the added area is more than 7δ. So the proof has to ask for a δ of at most 1, too." }
+        ]
+      },
+      "name": {
+        "text": [
+          "To prove that $x^2$ goes to 9 as $x \\to 3$, you need a δ for **every** ε. Nobody asks for the largest one. So you can replace what is hard to handle by something a little larger and simpler.",
+          "If $x$ is off from 3 by less than δ, and δ is at most 1, then $|x + 3|$ is less than 7. In the picture: two strips of length 3, and a corner in a slot of length 1.",
+          "So $x^2$ is off by less than 7δ. Take $\\delta = \\frac{\\epsilon}{7}$, or 1 if that is smaller. This works for every ε, and the proof is done."
+        ],
+        "formula": ["|x^2 - 9| = |x - 3| \\cdot |x + 3| < 7 \\delta \\le \\epsilon", "\\delta = \\min \\left( 1, \\frac{\\epsilon}{7} \\right)"],
+        "terms": [["$\\min$", "The smaller one of the two numbers"]],
+        "more": [
+          "The picture shows $x$ above 3. Below 3 the square loses two strips that overlap in the corner: $6\\delta - \\delta^2$, which is less than 7δ as well.",
+          "The 1 is a choice. With 0.5 instead, $|x + 3|$ is less than 6.5, and $\\delta = \\min \\left( 0.5, \\frac{\\epsilon}{6.5} \\right)$ works too.",
+          "At another place $a$ above 0, the same steps give $2a + 1$ in place of 7."
+        ]
+      },
+      "questions": [
+        { "ask": "$x$ is less than 1 away from 5. Then $|x + 5|$ is less than which number? Give the smallest one that always works.", "number": 11, "hint": "How large can $x$ get?", "why": "$x$ is less than 6, so $x + 5$ is less than 11." },
+        { "ask": "If $x$ is less than 1 away from 5, and isn't 5, then $|x^2 - 25| < 11 \\cdot |x - 5|$. Which δ does this give for ε = 0.22?", "number": 0.02, "hint": "11δ may be at most ε.", "why": "$\\frac{0.22}{11} = 0.02$, and that is less than 1." },
+        {
+          "ask": "For $x^2$ at 3 someone takes $\\delta = \\frac{\\epsilon}{6}$, for the two strips of length 3. What is wrong for ε = 0.6?",
+          "options": ["Nothing, it fits", "The corner is missing, so some x give more than 0.6", "δ is smaller than it has to be"],
+          "right": 1,
+          "why": ["At x = 3.099 the square is already 0.604 more than 9.", "δ = 0.1 allows x close to 3.1, and $3.1^2 - 9 = 0.61$.", "It is too large, by a little. And a δ that is too small would do no harm."]
+        },
+        {
+          "ask": "In the proof that $x^2 \\to 9$ as $x \\to 3$: why does $\\delta = \\min \\left( 1, \\frac{\\epsilon}{7} \\right)$ have the 1?",
+          "options": ["Within 1 of 3, $|x + 3| < 7$ is certain", "δ has to be a whole number", "ε is never more than 7"],
+          "right": 0,
+          "why": ["With ε = 70, $\\frac{\\epsilon}{7}$ would be 10, and for x = 12 the factor x + 3 is 15.", "δ can be any number above 0, and for a small ε it is small.", "The ε is given, and it may be any number above 0."]
+        }
+      ],
+      "practice": [
+        { "ask": "$f(x) = 4x - 1$ goes to 7 as $x \\to 2$. What is the largest δ that fits for ε = 0.1?", "number": 0.025, "hint": "The value is off four times as much as $x$.", "why": "$|4x - 1 - 7| = 4 \\cdot |x - 2|$, and $\\frac{0.1}{4} = 0.025$." },
+        { "ask": "If $x$ is less than 1 away from 10, and isn't 10, then $|x^2 - 100|$ is less than a number times $|x - 10|$. What is the smallest such number?", "number": 21, "hint": "$x^2 - 100 = (x - 10)(x + 10)$.", "why": "$x$ is less than 11, so $x + 10$ is less than 21." },
+        { "ask": "$x$ is less than 1 away from 2. How large can $x^2 + 2x + 4$ get? Give the number that it always stays below and gets as close to as you like.", "number": 19, "hint": "$x$ is less than 3.", "why": "$9 + 6 + 4 = 19$. This is the factor for $x^3$ at 2, as $x^3 - 8 = (x - 2)(x^2 + 2x + 4)$." },
+        { "ask": "$f$ is off by less than 0.05 if $x$ is less than 0.03 away from $a$. $g$ is off by less than 0.05 if $x$ is less than 0.01 away from $a$. Which δ keeps $f + g$ off by less than 0.1? Give the largest that is certain.", "number": 0.01, "hint": "Both have to be close enough at the same time.", "why": "The smaller of the two keeps both promises, and the two errors add up to less than 0.1." },
+        {
+          "ask": "For some ε you found a δ that fits, but a friend found a larger one that fits too. What about your proof?",
+          "options": ["It is wrong", "It is right, as some δ above 0 is enough", "It is right only if you find the largest δ"],
+          "right": 1,
+          "why": ["Your δ fits. That is all the definition asks for.", "The definition says \"there is a δ\", not \"find the largest\".", "The largest is often hard to work out, and isn't needed."]
+        },
+        { "ask": "For $x^2$ at 3, you allow only a δ of at most 0.5. Then $|x + 3|$ is less than which number? Give the smallest one that always works.", "number": 6.5, "hint": "How large can $x$ get now?", "why": "$x$ is less than 3.5, so $x + 3$ is less than 6.5." }
+      ],
+      "keep": "An epsilon-delta proof finds, for each ε above 0, some δ above 0 that works. It needn't be the largest, so rough estimates are fine.",
+      "sources": ["Jiří Lebl, Basic Analysis I, section 3.2: Continuous functions", "OpenStax, Calculus Volume 1, section 2.5: The Precise Definition of a Limit"]
+    },
+    {
+      "id": "epsilon-one-for-all",
+      "title": "One delta for every place",
+      "about": "Carry a box along a curve, and see where it fits",
+      "minutes": 5,
+      "plain": "Uniform continuity",
+      "also": ["uniformly continuous", "heine-cantor theorem", "delta depends on epsilon only", "lipschitz", "1/x near 0", "continuous on a closed interval", "compact interval"],
+      "needs": ["epsilon-proof-strips", "continuity-join"],
+      "guess": {
+        "ask": "A road is nowhere steeper than 10 m up or down for each 100 m. How far can you go so that your height changes by at most 5 m, wherever you start?",
+        "options": ["50 m", "That depends on where you start", "500 m"],
+        "right": 0,
+        "then": "In 50 m it changes by 5 m at most, even at the steepest place. One distance is enough for the whole road, because the slope is never more than 10%."
+      },
+      "move": {
+        "visual": "math-epsilon-box",
+        "say": "The [b:box] is 2ε = 1 high, and [a:2δ] wide. The curve should leave it at the sides only. Carry it along the curve. The bar below says where it fits.",
+        "tasks": [
+          { "check": "out", "ask": "Keep δ = 0.9. Carry the box to a place where the curve runs out through its top or bottom.", "done": "The curve is steeper here. A box that fits further right is too wide at this place." },
+          { "check": "all", "ask": "Make δ so small that the box fits at every place.", "done": "The whole bar is green. One δ is enough for all places at once, even close to 0, where the curve is steepest." },
+          { "check": "never", "ask": "Choose $y = \\frac{1}{x}$. Make δ 0.1 or less, and find a place where the box still doesn't fit.", "done": "A narrower box only moves the red part to the left. Close enough to 0, each box is too wide." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Both curves are **continuous**: at each place, each ε has a δ. But that δ may differ from place to place.",
+          "A function is **uniformly continuous** if for each ε one δ works for all $x$ and $c$. $\\sqrt{x}$ is: two roots are never further apart than the root of the distance. So $\\delta = \\epsilon^2$ works everywhere, here 0.25.",
+          "$\\frac{1}{x}$ for $x > 0$ isn't. The closer to 0, the smaller δ has to be, and no δ above 0 is small enough for all.",
+          "On a **closed, bounded** interval, such as from 0.1 to 4 with both ends, each continuous function is uniformly continuous."
+        ],
+        "formula": ["|x - c| < \\a{\\delta} \\Rightarrow |f(x) - f(c)| < \\b{\\epsilon}", "|\\sqrt{x} - \\sqrt{c}| \\le \\sqrt{|x - c|}"],
+        "more": [
+          "A steep place alone isn't the problem: $\\sqrt{x}$ gets steeper without end toward 0. But from 0 to $\\epsilon^2$ it climbs by ε only, while $\\frac{1}{x}$ climbs without end.",
+          "The drawing shows $x$ up to 4. Further right both curves get flatter, so the box fits there too. Left of 0 there is no root, and that part of the box doesn't count."
+        ]
+      },
+      "questions": [
+        { "ask": "$f(x) = 3x$ for all numbers $x$. Which is the largest δ that works for ε = 0.6 at every place?", "number": 0.2, "hint": "The value changes three times as much as $x$.", "why": "$\\frac{0.6}{3} = 0.2$, and it is the same at each place, as the line is equally steep everywhere." },
+        { "ask": "For all $x$ and $c$ from 0 on, $|\\sqrt{x} - \\sqrt{c}| \\le \\sqrt{|x - c|}$. Which δ does this give for ε = 0.1, for all places at once?", "number": 0.01, "hint": "The root of δ may be at most 0.1.", "why": "$0.1^2 = 0.01$." },
+        {
+          "ask": "Where is $f(x) = \\frac{1}{x}$ uniformly continuous?",
+          "options": ["For all x with 0 < x < 1", "For 0.01 ≤ x ≤ 1", "For all x > 0"],
+          "right": 1,
+          "why": ["Close to 0 it climbs without end, and no δ is small enough for all.", "This interval is closed and bounded, and the function is continuous on it. The δ is small, but it is one for all.", "The places close to 0 are among these, and they spoil each δ."]
+        },
+        {
+          "ask": "Is $f(x) = x^2$ uniformly continuous on all numbers?",
+          "options": ["Yes, as it is continuous everywhere", "No, far out a step of one size changes it more and more", "Yes, as it has no gap and no jump"],
+          "right": 1,
+          "why": ["That gives each place a δ of its own, not one for all.", "For $x$ = 1000, a step of 0.01 already changes the value by about 20.", "That is continuity. Uniform asks for more."]
+        }
+      ],
+      "practice": [
+        { "ask": "For all $x$ and $c$, $|\\sin x - \\sin c| \\le |x - c|$. Which δ does this give for ε = 0.05, at every place?", "number": 0.05, "hint": "The sine never changes more than $x$ does.", "why": "If $x$ and $c$ are less than 0.05 apart, so are their sines. So δ = ε works." },
+        { "ask": "A function has a slope at each number $x$, and it is nowhere more than 4 in size. Which δ is certain to work for ε = 0.2, at every place?", "number": 0.05, "hint": "How much does the value change at most, when $x$ changes by δ?", "why": "It changes by at most 4δ, and $\\frac{0.2}{4} = 0.05$." },
+        { "ask": "$f(x) = \\frac{1}{x}$. How much do $f(0.005)$ and $f(0.01)$ differ?", "number": 100, "hint": "$\\frac{1}{0.01} = 100$.", "why": "200 − 100 = 100, though the two places are only 0.005 apart." },
+        {
+          "ask": "\"For every ε and every place c there is a δ.\" What does this describe?",
+          "options": ["Continuity at each place", "Uniform continuity", "Neither of these"],
+          "right": 0,
+          "why": ["The place comes before the δ, so δ may depend on it.", "There the place comes after the δ: one δ for all.", "With the condition on $f(x)$ and $f(c)$, it is the definition of continuity at each c."]
+        },
+        {
+          "ask": "A function is continuous on the interval from 2 to 9, with both ends. Is it uniformly continuous there?",
+          "options": ["Yes, always", "Only if it has a slope everywhere", "Only if it is a polynomial"],
+          "right": 0,
+          "why": ["The interval is closed and bounded, and that is enough.", "$\\sqrt{|x - 5|}$ has no slope at 5, and it is uniformly continuous all the same.", "Each continuous function will do, whatever its formula."]
+        },
+        {
+          "ask": "A function is uniformly continuous for 0 < x < 1. Can its values grow without end toward 0?",
+          "options": ["Yes, if they grow slowly", "No", "Yes, as 0 isn't in the interval"],
+          "right": 1,
+          "why": ["However slowly: with a fixed δ, a few steps reach each place.", "Take δ for ε = 1. Then a fixed number of steps shorter than δ leads anywhere, and each changes the value by less than 1.", "That makes it possible for a continuous function, such as $\\frac{1}{x}$, but not for a uniformly continuous one."]
+        }
+      ],
+      "keep": "Continuous: for each ε and each place there is a δ. Uniformly continuous: for each ε there is one δ for all places.",
+      "sources": ["Jiří Lebl, Basic Analysis I, section 3.4: Uniform continuity", "John K. Hunter, An Introduction to Real Analysis (University of California, Davis), section 7.3: Uniform continuity"]
+    },
+    {
+      "id": "epsilon-curves-together",
+      "title": "Curves that settle together",
+      "about": "Each place gets there, but all of them at once?",
+      "minutes": 5,
+      "plain": "Uniform convergence",
+      "also": ["pointwise convergence", "sequence of functions", "uniform norm", "sup norm", "epsilon tube", "x^n on [0,1]", "limit of continuous functions"],
+      "needs": ["epsilon-from-then-on", "epsilon-one-for-all"],
+      "guess": {
+        "ask": "Infinitely many runners are on a course. Each of them reaches the finish at some time. Must there be a moment at which all have arrived?",
+        "options": ["Yes, as each of them arrives", "No, each one may take longer than the one before", "Yes, if they started together"],
+        "right": 1,
+        "then": "If runner 1 takes 1 hour, runner 2 takes 2 hours and so on, each arrives, and at each moment some are still running. Places on a curve can be like this."
+      },
+      "move": {
+        "visual": "math-epsilon-tube",
+        "say": "The curve is $x^5$, and the gray ones are other powers. The [b:tube] is ε = 0.1 around 0. The curve should lie in it from 0 to [a:b]. Pull b.",
+        "tasks": [
+          { "check": "shorter", "ask": "Keep n = 5, and pull b to the left until the curve up to b is all in the tube.", "done": "Up to b the tube holds this curve. Each higher power lies lower there, so it holds all of those as well." },
+          { "check": "nine", "ask": "Put b at 0.9 or a little more, but below 1. Find an n that fits.", "done": "For this b too, all curves from some n on lie in the tube. It takes a larger n than before." },
+          { "check": "one", "ask": "Put b at 1, and n as high as it goes.", "done": "At $x = 1$ the value is 1 for each n. And close to 1 the curve is still outside: for $n = 100$, $0.99^{100}$ is about 0.37." },
+          { "check": "other", "ask": "Choose $x^n (1 - x)$ and keep b at 1. Find an n of at most 15 that fits.", "done": "The hump gets lower as n grows, and from n = 4 on all of it is in the tube. Here all places from 0 to 1 settle together." }
+        ]
+      },
+      "name": {
+        "text": [
+          "**Pointwise** convergence: at each place $x$ the values go to a limit, each at its own speed. $x^n$ goes to 0 for $0 \\le x < 1$, and to 1 for $x = 1$.",
+          "**Uniform** convergence: for each [b:ε], from some $n$ on, the **whole** curve lies in the tube around the limit. So its greatest distance from the limit goes to 0.",
+          "Up to $b = 0.9$, $x^n$ converges uniformly. Up to 1 it doesn't, and you can see it in the limit: it jumps. A uniform limit of continuous functions is always continuous."
+        ],
+        "formula": ["\\text{greatest } |f_n(x) - f(x)| \\to 0", "0 \\le x \\le b < 1: \\; \\text{greatest } x^n = b^n \\to 0"],
+        "more": [
+          "If the limit jumps, the convergence wasn't uniform. The other way around doesn't hold: for $0 \\le x < 1$, without the 1, $x^n$ has the smooth limit 0, and still isn't uniform.",
+          "The top of $x^n (1 - x)$ is at $\\frac{n}{n + 1}$ and lower than $\\frac{1}{n + 1}$. Without the end of an interval, as for $0 \\le x < 1$, there may be no greatest value. Books then take the least upper bound (supremum)."
+        ]
+      },
+      "questions": [
+        { "ask": "$f_n(x) = x^n$ for $0 \\le x \\le 0.5$. What is the smallest $n$ for which the whole curve is lower than 0.1?", "number": 4, "hint": "The curve is highest at 0.5.", "why": "$0.5^3 = 0.125$ is too high, $0.5^4 = 0.0625$ fits." },
+        { "ask": "$f_n(x) = \\frac{x}{n}$ for $0 \\le x \\le 10$ goes to 0. What is the smallest $n$ for which the whole line is lower than 0.1?", "number": 101, "hint": "Where is the line highest?", "why": "$\\frac{10}{n} < 0.1$ means $n > 100$." },
+        {
+          "ask": "Continuous functions converge at each place, and their limit has a jump. Was the convergence uniform?",
+          "options": ["No", "Yes", "That can't be known"],
+          "right": 0,
+          "why": ["A uniform limit of continuous functions is continuous. So a jump rules it out.", "Then the limit would be continuous.", "It can: uniform convergence would give a continuous limit."]
+        },
+        {
+          "ask": "$f_n(x) = x^n$ for $0 \\le x < 1$, without the 1. The limit is 0 at each place. Is the convergence uniform?",
+          "options": ["Yes, as the limit has no jump", "No, as each curve still gets close to 1", "Yes, as each place gets to 0"],
+          "right": 1,
+          "why": ["A continuous limit is needed for that, but it isn't enough.", "Near $x = 1$ each $x^n$ is as close to 1 as you like, so none fits into a narrow tube around 0.", "That is pointwise convergence. Each place may need another n."]
+        }
+      ],
+      "practice": [
+        { "ask": "$f_n(x) = \\frac{\\sin(nx)}{n}$ for all numbers $x$. What is the smallest $n$ for which the whole curve is less than 0.05 away from 0?", "number": 21, "hint": "The sine is at most 1 in size, and it reaches 1.", "why": "$\\frac{1}{n} < 0.05$ means $n > 20$." },
+        { "ask": "The greatest distance of $f_n$ from its limit is $\\frac{3}{n^2}$. What is the smallest $n$ for which it is less than 0.03?", "number": 11, "hint": "$n^2$ has to be more than 100.", "why": "For $n = 10$ it is exactly 0.03, so 11 is the first that fits." },
+        { "ask": "How high is the curve $y = x(1 - x)$ at its highest place from 0 to 1?", "number": 0.25, "hint": "It is the same on both sides of 0.5.", "why": "At 0.5 it is 0.5 · 0.5 = 0.25." },
+        {
+          "ask": "$f_n(x) = \\frac{x}{n}$ for all numbers $x$ goes to 0 at each place. Is the convergence uniform?",
+          "options": ["Yes, the line gets flatter and flatter", "No, far out each line is as high as you like", "Yes, 0 is continuous"],
+          "right": 1,
+          "why": ["It does, but far enough out even a flat line leaves the tube.", "At $x = n$ the value is 1, for each n. So no line fits into a tube with ε = 0.5.", "That is true, but it doesn't make the convergence uniform."]
+        },
+        {
+          "ask": "A sequence of functions converges uniformly to $f$. Does it converge to $f$ at each single place too?",
+          "options": ["Yes, always", "Only if $f$ is continuous", "Not always"],
+          "right": 0,
+          "why": ["If the whole curve is in the tube, each of its points is.", "That isn't needed: the tube can lie around any function.", "There is no case against it: each point of a curve in the tube is in the tube."]
+        },
+        {
+          "ask": "In $x^n$ for $0 \\le x \\le 1$, the place 0.5 is below 0.1 from $n = 4$ on. From which $n$ on is the place 0.99 below 0.1?",
+          "options": ["From the same n on", "From a much larger n on", "Never"],
+          "right": 1,
+          "why": ["$0.99^4$ is still about 0.96.", "It takes 230 factors of 0.99 to get below 0.1. Each place has its own speed.", "It does get there, as 0.99 is less than 1."]
+        }
+      ],
+      "keep": "Functions converge uniformly if, for each ε, from some n on the whole curve lies in the tube of ε around the limit.",
+      "sources": ["Jiří Lebl, Basic Analysis I, sections 6.1 and 6.2: Pointwise and uniform convergence, Interchange of limits", "John K. Hunter, An Introduction to Real Analysis (University of California, Davis), sections 9.2 and 9.4: Uniform convergence, Properties of uniform convergence"]
+    },
+    {
+      "id": "epsilon-area-stays",
+      "title": "The area that stays",
+      "about": "Every height goes to 0, and the area doesn't",
+      "minutes": 5,
+      "plain": "Interchanging limit and integral",
+      "also": ["swap limit and integral", "limit under the integral sign", "moving hump", "concentrating bump", "dominated convergence", "dirac delta", "escaping mass"],
+      "needs": ["epsilon-curves-together", "integral-strips"],
+      "guess": {
+        "ask": "You pour 1 liter of water into ever thinner and ever taller glasses. How much water is in the glass in the end?",
+        "options": ["Less and less, as it gets so thin", "1 liter each time", "More and more, as it gets so tall"],
+        "right": 1,
+        "then": "Width and height change, and the amount stays. The area under a curve can behave in the same way, even when each single height goes to 0."
+      },
+      "move": {
+        "visual": "math-epsilon-area",
+        "say": "This triangle always has the area 1. Pull its [a:top] along the dashed line. The [b:height at p] is read at one place.",
+        "tasks": [
+          { "check": "zero", "ask": "Leave p at 1. Pull the top until the height there is 0.", "done": "The triangle now ends at p or before it. If it gets narrower still, the height at p stays 0." },
+          { "check": "again", "ask": "Pull p to 0.5 or less, and get the height there to 0 as well.", "done": "This works for each place above 0. Each height ends at 0, and the area is still 1." },
+          { "check": "flat", "ask": "Now pull the top out to the right, until it is lower than 0.3.", "done": "All heights are small at once now. The area is 1 all the same: the triangle has grown wide." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Make the triangle narrower step by step: $f_n$ is as wide as $\\frac{2}{n}$ and as high as $n$. At each place the height goes to 0, so the limit function is 0, and **its** area is 0. But each $f_n$ has the area 1.",
+          "So the limit of the areas isn't always the area of the limit. You may swap the two if the curves converge [[epsilon-curves-together|uniformly]] **and** the interval is bounded.",
+          "Then the areas differ by at most ε times the length of the interval. The narrow triangles break the first condition, and the flat ones, on an endless axis, the second."
+        ],
+        "formula": ["\\lim_{n \\to \\infty} \\int_0^2 f_n(x) \\, dx = 1", "\\int_0^2 \\lim_{n \\to \\infty} f_n(x) \\, dx = 0", "\\left| \\int_a^b f_n - \\int_a^b f \\right| \\le \\epsilon \\cdot (b - a)"],
+        "more": [
+          "Uniform convergence is enough, but not needed. $x^n$ from 0 to 1 doesn't converge uniformly, and its area $\\frac{1}{n + 1}$ still goes to 0, the area of the limit.",
+          "The triangle stands from 0 to $2w$ and is $\\frac{1}{w}$ high. All tops lie on the dashed curve $y = \\frac{1}{x}$. In the drawing $w$ goes from 0.125 to 4. The formula for the swap holds for functions that have an integral."
+        ]
+      },
+      "questions": [
+        { "ask": "A triangle with the area 1 stands on a base of 0.1. How high is it?", "number": 20, "hint": "Half the base times the height is the area.", "why": "0.05 · 20 = 1." },
+        { "ask": "On the interval from 0 to 2, a curve is nowhere further from 0 than 0.01. How large can the area between it and the axis be at most?", "number": 0.02, "hint": "Think of a rectangle over the whole interval.", "why": "0.01 · 2 = 0.02. This is why uniform convergence on a bounded interval carries over to the areas." },
+        {
+          "ask": "At each place from 0 to 1, $f_n(x)$ goes to 0. What follows for the areas under $f_n$?",
+          "options": ["They go to 0", "They go to 1", "Nothing certain"],
+          "right": 2,
+          "why": ["Not if the curves get narrow and high, each with the same area.", "That is so in one example. In others they go to 0.", "Each place alone says nothing about how high the curve is elsewhere. It takes more, such as uniform convergence."]
+        },
+        {
+          "ask": "$f_n$ is $\\frac{1}{n}$ from 0 to $n$, and 0 further right. It converges uniformly to 0, but each area is 1. Why isn't this against the rule for swapping limit and area?",
+          "options": ["The rule needs one bounded interval", "$f_n$ isn't continuous", "The area of $f_n$ isn't really 1"],
+          "right": 0,
+          "why": ["Here the axis goes on without end, and the area escapes to the right.", "It isn't, at $n$, but that doesn't matter. Triangles do the same.", "It is a rectangle with the sides $n$ and $\\frac{1}{n}$, so the area is 1."]
+        }
+      ],
+      "practice": [
+        { "ask": "$f_n$ is $n^2$ for $0 < x \\le \\frac{1}{n}$ and 0 elsewhere. What is the area under $f_{20}$?", "number": 20, "hint": "It is a rectangle with the width $\\frac{1}{20}$.", "why": "$400 \\cdot \\frac{1}{20} = 20$. At each place the height goes to 0, and the area grows without end." },
+        { "ask": "$f_n(x) = n x^n$ from 0 to 1. What is the area under $f_9$?", "number": 0.9, "hint": "The area under $x^n$ from 0 to 1 is $\\frac{1}{n + 1}$.", "why": "$\\frac{9}{10} = 0.9$. The areas go to 1, though the height goes to 0 at each place below 1." },
+        { "ask": "On the interval from 0 to 5, $f_n$ is nowhere further from $f$ than $\\frac{3}{n}$. By how much can the areas differ at most for $n = 100$?", "number": 0.15, "hint": "Greatest distance times length.", "why": "0.03 · 5 = 0.15." },
+        { "ask": "A triangle stands on the axis from 0 to $2w$, and its area is 1. What is the largest $w$ for which its height at the place 0.5 is 0?", "number": 0.25, "hint": "It may reach as far as 0.5.", "why": "$2w = 0.5$ gives $w = 0.25$. At its end the height is 0." },
+        {
+          "ask": "$x^n$ from 0 to 1 doesn't converge uniformly. Its areas $\\frac{1}{n + 1}$ go to 0, and the area of the limit is 0. What does this show?",
+          "options": ["Swapping can be right without uniform convergence", "$x^n$ does converge uniformly", "The rule for uniform convergence is wrong"],
+          "right": 0,
+          "why": ["The rule says when a swap is certain. It doesn't say that it fails otherwise.", "Near 1 each curve is still close to 1, so it doesn't.", "The rule says nothing about cases where the convergence isn't uniform."]
+        },
+        {
+          "ask": "Curves converge uniformly to $f$ on the interval from 0 to 3, and all have areas. What is certain?",
+          "options": ["Their areas go to the area of $f$", "Their areas go to 0", "Their slopes go to the slope of $f$"],
+          "right": 0,
+          "why": ["They differ by at most ε · 3, and ε can be as small as you like.", "Only if the area of $f$ is 0.", "$\\frac{\\sin(nx)}{n}$ goes to 0 uniformly, but its slope $\\cos(nx)$ doesn't go to 0."]
+        }
+      ],
+      "keep": "The limit of areas is the area of the limit if the curves converge uniformly on a bounded interval. Otherwise it may not be.",
+      "sources": ["Jiří Lebl, Basic Analysis I, section 6.2: Interchange of limits", "John K. Hunter, An Introduction to Real Analysis (University of California, Davis), section 12.3: Integrals and sequences of functions"]
+    }
+  ]
+}
