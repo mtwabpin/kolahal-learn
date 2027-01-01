@@ -1,0 +1,955 @@
+{
+  "id": "agreeing",
+  "title": "Agreeing without a boss",
+  "about": "How several computers keep one list, though messages get lost and machines fail",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "agree-generals",
+      "title": "One more message",
+      "about": "Two want to meet, and messages get lost",
+      "minutes": 5,
+      "plain": "Two Generals' Problem",
+      "also": [
+        "two armies problem",
+        "coordinated attack",
+        "acknowledgement lost",
+        "ack",
+        "idempotent",
+        "retry",
+        "paid twice",
+        "timeout"
+      ],
+      "needs": [],
+      "guess": {
+        "ask": "Ana writes: \"At 6 at the hut?\" Ben answers: \"Yes.\" Any message can get lost on the way. When are both sure that the other will come?",
+        "options": [
+          "Once Ben's yes has arrived",
+          "Once Ana has confirmed the yes",
+          "Never, however many they send"
+        ],
+        "right": 2,
+        "then": "Whoever sent the last message can't know whether it arrived. One more message only makes another one the last."
+      },
+      "move": {
+        "visual": "computers-agree-generals",
+        "say": "[a:Ana] and [b:Ben] plan to meet at a hut. Each message answers the one before. Whoever gets all the messages meant for them goes. Pull the [c:storm]: below it nothing arrives.",
+        "tasks": [
+          {
+            "check": "alone",
+            "ask": "Put the storm where one of the two goes alone.",
+            "done": "The last message of the plan is lost. Whoever sent it got everything meant for them, and goes."
+          },
+          {
+            "check": "five",
+            "ask": "Plan 5 messages, so that they can be surer. Find the place of the storm where one goes alone again.",
+            "done": "It is the last message again. A longer plan has a last one too."
+          },
+          {
+            "check": "home",
+            "ask": "Let 3 messages or more arrive, and yet both stay at home.",
+            "done": "Nobody is alone, but they don't meet either, though both wanted to and both had written so."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A message can say that all those before it arrived. It can't say this about itself. So whoever sends the **last** one doesn't know whether it got there.",
+          "Is there a cleverer plan? Suppose some plans with a fixed number of messages worked, and take the shortest. It must also work when its last message is lost. Then that message wasn't needed, and the plan wasn't the shortest. And without any message, Ben doesn't even know the hour. So no plan works for sure.",
+          "Computers live with this. If no answer comes, was the request lost, or only the answer? They ask again, and make the request so that doing it twice is the same as doing it once. That is called **idempotent**."
+        ],
+        "terms": [
+          [
+            "Idempotent",
+            "Done twice, it has the same effect as done once: \"set it to 20 °C\", and not \"one degree warmer\""
+          ]
+        ],
+        "more": [
+          "The name comes from two generals who win only if they march together, and who have only messengers between them.",
+          "If messages are sent many times, it gets very likely that both go. It never gets certain. A plan where both stay at home whatever is said is safe, but nobody meets.",
+          "The standard for the web lets a program repeat idempotent requests automatically after a lost connection, as in \"[[http-twice]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A plan has 4 messages, sent in turns, and each answers the one before. Numbers 1 to 3 arrive, and number 4 is lost. Who doesn't know what happened to number 4?",
+          "options": [
+            "Whoever sent it",
+            "Whoever waited for it",
+            "Nobody, both know"
+          ],
+          "right": 0,
+          "why": [
+            "No message comes after it that could tell.",
+            "They were waiting for it, and it didn't come.",
+            "For the sender it looks the same as if it had arrived."
+          ]
+        },
+        {
+          "ask": "You pay in a web shop, and no answer comes. What do you know now?",
+          "options": [
+            "The payment failed",
+            "The payment went through",
+            "Only that no answer came"
+          ],
+          "right": 2,
+          "why": [
+            "Perhaps only the answer was lost.",
+            "Perhaps the request never arrived.",
+            "The request or the answer was lost, and from your side both look the same."
+          ]
+        },
+        {
+          "ask": "A shop gives each order a number. If a request with the same number comes again, it sends the old answer and does nothing else. What is that good for?",
+          "options": [
+            "You can ask again without paying twice",
+            "No request gets lost any more",
+            "The answer comes sooner"
+          ],
+          "right": 0,
+          "why": [
+            "The second request has no effect of its own. It is idempotent.",
+            "They get lost as before. But now it does no harm to repeat them.",
+            "The number doesn't change how long a message takes."
+          ]
+        },
+        {
+          "ask": "1 message in 10 is lost, each by chance and whatever happens to the others. Somebody sends the same message 3 times. In how many of 1000 such cases does none of the three arrive, on average?",
+          "number": 1,
+          "hint": "In 100 of 1000 the first is lost. In how many of those is the second lost too?",
+          "why": "1000 · 0.1 · 0.1 · 0.1 = 1. Repeating makes it unlikely, and not impossible."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Two people send 6 messages in turns, and each answers the one before. Whoever got all the messages meant for them goes. Which message, 1 to 6, has to be lost so that one of them goes alone?",
+          "number": 6,
+          "hint": "Whose loss does nobody hear of?",
+          "why": "If an earlier one is lost, no answer comes, and the plan stops for both. Only the loss of the last one goes unnoticed."
+        },
+        {
+          "ask": "9 of 10 messages arrive, each by chance. Out of 100 requests, how many get an answer, on average? The answer is a message too.",
+          "number": 81,
+          "hint": "How many requests arrive? And of the answers to those?",
+          "why": "90 requests arrive, and 9 of 10 answers to them: 81."
+        },
+        {
+          "ask": "Half of all messages are lost, each by chance. How many times must a message be sent at least, so that all of them are lost in less than 1 of 30 cases?",
+          "number": 5,
+          "unit": "times",
+          "hint": "1 of 2, 1 of 4, 1 of 8 …",
+          "why": "After 5 times it is 1 of 32. After 4 it was 1 of 16."
+        },
+        {
+          "ask": "Which request can be sent again without harm when no answer came?",
+          "options": [
+            "Set the heating to 20 °C",
+            "Make it 1 degree warmer",
+            "Add one more to the order"
+          ],
+          "right": 0,
+          "why": [
+            "Done twice, it is still 20 °C.",
+            "If the first one did arrive, it is now 2 degrees warmer.",
+            "If the first one did arrive, there are now two more."
+          ]
+        },
+        {
+          "ask": "Two friends each want to be sure that the other will come. Any message can get lost, so they repeat each one until an answer comes. Are both sure in the end?",
+          "options": [
+            "No, the last answer may be lost too",
+            "Yes, in the end every message arrives",
+            "Yes, if they name the hour each time"
+          ],
+          "right": 0,
+          "why": [
+            "Whoever sent it doesn't know. It gets likely, not certain.",
+            "Each try can fail. There is no number of tries that is surely enough.",
+            "That makes the hour clear, but not whether the last answer arrived."
+          ]
+        },
+        {
+          "ask": "A program saves a photo on a server. The connection breaks before the answer. What is a good way to go on?",
+          "options": [
+            "Send it again under the same name",
+            "Send it again under another name",
+            "Take it as saved"
+          ],
+          "right": 0,
+          "why": [
+            "If it was there already, it is written over by the same photo.",
+            "If the first one arrived, the photo is there twice.",
+            "The request may never have arrived."
+          ]
+        }
+      ],
+      "keep": "The sender of the last message never knows whether it arrived. So let it be safe to ask twice.",
+      "sources": [
+        "Gray: Notes on Data Base Operating Systems, 1978, section \"The Generals Paradox\"",
+        "Akkoyunlu, Ekanadham and Huber: Some Constraints and Tradeoffs in the Design of Network Communications, 1975",
+        "RFC 9110, HTTP Semantics, section 9.2.2: Idempotent Methods"
+      ]
+    },
+    {
+      "id": "agree-majority",
+      "title": "More than half",
+      "about": "Move five votes, and see when it is decided",
+      "minutes": 5,
+      "plain": "Majority vote",
+      "also": [
+        "majority quorum",
+        "consensus",
+        "odd number of nodes",
+        "how many nodes may fail",
+        "fault tolerance",
+        "plurality",
+        "paxos",
+        "tie",
+        "why three nodes"
+      ],
+      "needs": [],
+      "guess": {
+        "ask": "Five computers vote: shall a job run on Tuesday or on Friday? Two are for Tuesday and one is for Friday. The other two don't answer. Is Tuesday decided?",
+        "options": [
+          "Yes, it has the most votes",
+          "Yes, if the two stay silent for long",
+          "No, it isn't"
+        ],
+        "right": 2,
+        "then": "The two may have voted for Friday, and only their messages are missing. Then it would be 3 to 2 for Friday."
+      },
+      "move": {
+        "visual": "computers-agree-majority",
+        "say": "Each machine has one vote. Pull it up to [a:plan A] or down to [b:plan B], or leave it in the middle, without an answer. The [d:green mark] is at half of all.",
+        "tasks": [
+          {
+            "check": "ahead",
+            "ask": "Let plan A be ahead of plan B, and yet nothing is decided.",
+            "done": "It isn't more than half of all. The silent ones may be for plan B, and perhaps only their message is missing."
+          },
+          {
+            "check": "few",
+            "ask": "Let plan A be decided, with as few votes as it takes.",
+            "done": "More than half of all. Whatever the others do, plan B can't get as many any more."
+          },
+          {
+            "check": "half",
+            "ask": "Take 6 machines. Let all of them vote, and still nothing is decided.",
+            "done": "3 and 3. With an even number, both can have half. Then a new vote is needed."
+          },
+          {
+            "check": "silent",
+            "ask": "Still with 6: leave as many as you can without an answer, and let plan A be decided.",
+            "done": "2 may be silent. With 5 machines it is 2 as well, so the sixth doesn't help."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Two plans come up at the same time. Each machine has **one vote**. It gives it to one of them and doesn't change it.",
+          "A plan is decided once [d:more than half of all] are for it. To have the most votes so far isn't enough: a silent machine may be off, or its vote may still be on the way.",
+          "As nobody votes twice, [a:one plan] and [b:the other] can't both have more than half. And nobody has to wait for all: of 5 machines, 2 may fail."
+        ],
+        "formula": [
+          "\\text{votes} > \\frac{n}{2}",
+          "\\a{3} + \\b{3} > 5"
+        ],
+        "terms": [
+          [
+            "$n$",
+            "All machines of the group, including those that are off"
+          ],
+          [
+            "Majority",
+            "More than half of all"
+          ]
+        ],
+        "more": [
+          "Any two groups that are more than half share at least one machine. So whoever asks 3 of 5 later on meets one that knows what was decided. \"[[servers-copies]]\" makes use of this.",
+          "More than half of 6 is 4, and so only 2 of 6 may fail, as with 5. That is why an odd number of machines is usually recommended.",
+          "When votes are split, there has to be a new vote. \"[[agree-election]]\" shows how this is done without getting stuck."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "7 machines vote. 3 are for plan A, 2 are for plan B, and 2 don't answer. What is decided?",
+          "options": [
+            "Nothing yet",
+            "Plan A",
+            "Plan A, if the 2 are switched off"
+          ],
+          "right": 0,
+          "why": [
+            "It takes 4 of 7. The two silent ones could make it 4 for plan B.",
+            "3 is the most, but not more than half of 7.",
+            "The others can't know whether they are off. And more than half always means of all 7."
+          ]
+        },
+        {
+          "ask": "There are 9 machines. How many votes does a plan need at least?",
+          "number": 5,
+          "unit": "votes",
+          "hint": "More than half of 9.",
+          "why": "Half of 9 is 4.5, so 5 are more than half."
+        },
+        {
+          "ask": "Five machines are replaced by six. How many of the six may fail, while a vote can still be decided?",
+          "number": 2,
+          "unit": "machines",
+          "hint": "How many are more than half of 6?",
+          "why": "It takes 4 of 6, and 6 − 4 = 2. It is no more than with 5."
+        },
+        {
+          "ask": "Plan A has 3 of 5 votes. An hour later the two others wake up, and both vote for plan B. What is decided?",
+          "options": [
+            "Plan A, as before",
+            "Plan B, as it is newer",
+            "Nothing, they vote again"
+          ],
+          "right": 0,
+          "why": [
+            "Nobody changes a vote, so plan B can only have 2.",
+            "The time doesn't count. Plan B has 2 votes.",
+            "What is decided stays decided. That is what it is good for."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A group has 11 machines. How many may fail, while a vote can still be decided?",
+          "number": 5,
+          "unit": "machines",
+          "hint": "More than half of 11 is 6.",
+          "why": "11 − 6 = 5."
+        },
+        {
+          "ask": "7 machines vote. Plan A has 2 votes and plan B has 1. How many more votes does plan A need?",
+          "number": 2,
+          "unit": "votes",
+          "hint": "How many are more than half of 7?",
+          "why": "It takes 4, and 4 − 2 = 2."
+        },
+        {
+          "ask": "5 machines vote on three plans, and all have voted: 2, 2 and 1. Which plan is decided?",
+          "options": [
+            "None",
+            "The first of the two with 2",
+            "The one with 1"
+          ],
+          "right": 0,
+          "why": [
+            "None has 3. They have to vote again.",
+            "It has 2 of 5, and so has another one.",
+            "It has the fewest votes of all."
+          ]
+        },
+        {
+          "ask": "Machines decide by more than half of all votes. Why is a group of 3, 5 or 7 usually recommended, and not one of 4, 6 or 8?",
+          "options": [
+            "With one more, no more of them may fail",
+            "An even number can't have a majority",
+            "Odd numbers are quicker to count"
+          ],
+          "right": 0,
+          "why": [
+            "3 and 4 both survive one failure, 5 and 6 both survive two.",
+            "It can: 3 of 4.",
+            "That makes no difference."
+          ]
+        },
+        {
+          "ask": "On Monday 3 of 5 machines decided on a plan, and each of the 3 wrote it down. On Tuesday only 3 machines answer, and two of them weren't there on Monday. Can they find out the plan?",
+          "options": [
+            "Yes, one of them knows it",
+            "No, it has to be made again",
+            "Only when all 5 are back"
+          ],
+          "right": 0,
+          "why": [
+            "Only 2 weren't there on Monday. So the third was.",
+            "One of the three was there when it was decided.",
+            "3 are enough, as at least one of them was there."
+          ]
+        },
+        {
+          "ask": "100 machines vote, and all of them answer. How many votes can a plan have at most, and still not be decided?",
+          "number": 50,
+          "unit": "votes",
+          "hint": "What is half of them?",
+          "why": "50 is half, and not more than half. Then the others can have 50 too."
+        }
+      ],
+      "keep": "A plan is decided once more than half of all are for it. Two plans can't both have that.",
+      "sources": [
+        "Ongaro and Ousterhout: In Search of an Understandable Consensus Algorithm (Extended Version), 2014, sections 2 and 5.2",
+        "Lamport: Paxos Made Simple, 2001, section 2.2"
+      ]
+    },
+    {
+      "id": "agree-election",
+      "title": "Choosing a leader",
+      "about": "Set who waits how long, and see who gets three votes",
+      "minutes": 6,
+      "plain": "Leader election in Raft",
+      "also": [
+        "raft",
+        "paxos",
+        "consensus algorithm",
+        "election timeout",
+        "term",
+        "split vote",
+        "heartbeat",
+        "candidate and follower"
+      ],
+      "needs": [
+        "agree-majority"
+      ],
+      "guess": {
+        "ask": "Five computers work together, and one leads. It breaks down. The others should choose a new one, without a human. What is a good way to begin?",
+        "options": [
+          "All four ask for votes at once",
+          "Each waits a time of its own, then asks",
+          "The fastest computer takes over"
+        ],
+        "right": 1,
+        "then": "If all ask at once, each votes for itself and nobody gets enough. With waits by chance, one is usually first."
+      },
+      "move": {
+        "visual": "computers-agree-election",
+        "say": "Machine 3 led, and has failed. Each of the others waits, then asks for votes. Pull the four dots to set how long. Each line takes the color of the machine it votes for.",
+        "tasks": [
+          {
+            "check": "five",
+            "ask": "Let [e:machine 5] become the leader.",
+            "done": "It asked before it had heard from another, and got at least 3 of 5 votes."
+          },
+          {
+            "check": "split",
+            "ask": "Find waits with which nobody gets 3 votes.",
+            "done": "Several asked before they heard of each other, and the votes are split. Term 2 ends without a leader."
+          },
+          {
+            "check": "two",
+            "ask": "Let exactly two machines ask, and one of them still get 3 votes.",
+            "done": "Both asked, but one was first to reach two others. 3 of 5 is enough."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The leader sends a short message again and again, its **heartbeat**. A machine that hears none for a while votes for itself and asks the others, for a new **term**. Terms are numbered 1, 2, 3 and so on.",
+          "In each term a machine has **one vote**, and gives it to the first that asks. It takes 3 votes out of 5. Two can't both have 3, so **a term never has two leaders**.",
+          "It can have none, if several ask at nearly the same moment. Then each waits again, and term 3 begins. The waits are drawn **by chance**, so that they don't ask together every time. In the drawing about half of all random draws still end without a leader, as its messages are slow. In a real network they take far less time than the waits, and it is rare."
+        ],
+        "formula": "3 + 3 > 5",
+        "terms": [
+          [
+            "Term",
+            "A stretch of time with one leader or none. A machine that sees a higher number moves on to it"
+          ],
+          [
+            "Dashed line",
+            "A vote on its way back"
+          ]
+        ],
+        "more": [
+          "These are the rules of Raft, from 2014. Its authors give 150 to 300 ms as an example for the waits. A machine also gives no vote to one whose list is behind its own, as in \"[[agree-log]]\".",
+          "A message takes 20 to 80 ms in the drawing, so that you can see it. With 1 to 4 ms, by our calculation, only 3 or 4 of 100 random draws end without a leader.",
+          "A leader that comes back hears of the higher term and steps down."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "There are 7 machines, and 2 of them are switched off. How many votes does a new leader need?",
+          "number": 4,
+          "unit": "votes",
+          "hint": "More than half of all, not only of those that run.",
+          "why": "More than half of 7 is 4. Nobody knows for sure whether the other two are off or only out of reach."
+        },
+        {
+          "ask": "The leader of 5 machines has failed. Two machines ask for votes, and each gets 2. What happens?",
+          "options": [
+            "They wait again, and a new term begins",
+            "The one with the lower number wins",
+            "Both lead together"
+          ],
+          "right": 0,
+          "why": [
+            "Nobody has 3. The next term has new votes.",
+            "The numbers of the machines don't count. Only 3 votes do.",
+            "Then the two could decide different things."
+          ]
+        },
+        {
+          "ask": "Machine A got 3 of 5 votes in term 8. Can machine B also become the leader in term 8?",
+          "options": [
+            "No, only 2 votes are left",
+            "Yes, if A is slow",
+            "Yes, with the votes of those who voted for A"
+          ],
+          "right": 0,
+          "why": [
+            "Each machine has one vote in a term. B may try in term 9.",
+            "A slow leader can be replaced, but only in a later term.",
+            "They have given their one vote in term 8 already."
+          ]
+        },
+        {
+          "ask": "When a leader fails, each machine waits before it asks for votes. Why are these waits drawn by chance, and not the same for all?",
+          "options": [
+            "So that usually one asks before the others",
+            "So that the fastest machine wins",
+            "So that nobody can guess the leader"
+          ],
+          "right": 0,
+          "why": [
+            "If all asked at the same moment, each would only have its own vote, again and again.",
+            "Chance doesn't know which one is fast.",
+            "It isn't a secret. It is about not asking together."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A leader fails. The four others wait 180, 210, 260 and 290 ms after its last message, and then ask for votes. Every message takes 5 ms, and all four vote for the first that asks. After how many ms is there a leader?",
+          "number": 190,
+          "unit": "ms",
+          "hint": "The request goes there, and the vote comes back.",
+          "why": "180 + 5 + 5 = 190. At 185 the others have the request, long before they would ask themselves."
+        },
+        {
+          "ask": "5 machines have one vote each in a term, and one of them has got 3 votes. How many votes can another one have at most in the same term?",
+          "number": 2,
+          "unit": "votes",
+          "hint": "How many machines are left?",
+          "why": "5 − 3 = 2, which is less than 3."
+        },
+        {
+          "ask": "A leader sends a heartbeat, a short message, every 50 ms. Another machine asks for votes when it has heard none for 220 ms. How many heartbeats in a row have been missing by then?",
+          "number": 4,
+          "hint": "They were due 50, 100, … ms after the last one it heard.",
+          "why": "Those due after 50, 100, 150 and 200 ms. One lost message alone doesn't start an election."
+        },
+        {
+          "ask": "A leader of term 4 was cut off for a while. The others are in term 6 now. It comes back and gives an order. What happens?",
+          "options": [
+            "They refuse it, and it learns of term 6",
+            "They follow it, it was there first",
+            "Both lead from now on"
+          ],
+          "right": 0,
+          "why": [
+            "The higher term counts. The old leader becomes one of the others.",
+            "An order of an older term isn't followed any more.",
+            "In a group only the leader of the newest term is followed."
+          ]
+        },
+        {
+          "ask": "The leader of 5 machines fails. The others all wait exactly 200 ms before they ask for votes, and a message takes 5 ms. What happens?",
+          "options": [
+            "All four ask at once, and none gets 3 votes",
+            "The first in the list gets all votes",
+            "Nobody asks for votes"
+          ],
+          "right": 0,
+          "why": [
+            "Each has voted for itself before it hears of the others. And it goes on like this.",
+            "Each votes for itself before a request arrives.",
+            "They all do, at the same moment."
+          ]
+        },
+        {
+          "ask": "3 of 5 machines are switched off. One of the other two wants to become the leader. How many votes can it get at most, with its own?",
+          "number": 2,
+          "unit": "votes",
+          "hint": "Its own, and who else answers?",
+          "why": "Its own and one more. That isn't 3, so there is no leader until another one is back."
+        }
+      ],
+      "keep": "One vote for each machine in each term, and more than half to win: so a term never has two leaders.",
+      "sources": [
+        "Ongaro and Ousterhout: In Search of an Understandable Consensus Algorithm (Extended Version), 2014, sections 5.1, 5.2 and 9.3"
+      ]
+    },
+    {
+      "id": "agree-log",
+      "title": "The same list on five machines",
+      "about": "Pull up five stacks, and see what counts",
+      "minutes": 6,
+      "plain": "Replicated log",
+      "also": [
+        "raft log",
+        "commit index",
+        "committed entry",
+        "state machine replication",
+        "log replication",
+        "append entries",
+        "distributed database",
+        "median"
+      ],
+      "needs": [
+        "agree-election",
+        "inside-log"
+      ],
+      "guess": {
+        "ask": "A leader sends each new entry to four other machines. One of them is very slow. When may the leader say \"saved\"?",
+        "options": [
+          "When all five have it",
+          "When three of the five have it",
+          "When it has written it down itself"
+        ],
+        "right": 1,
+        "then": "An entry on three of five survives any two failures. The slow one gets it later, and nobody waits for it."
+      },
+      "move": {
+        "visual": "computers-agree-log",
+        "say": "Each stack is the list of one machine. The [e:leader] writes, the [a:others] copy. Pull the stacks up and down. What is [d:green] counts.",
+        "tasks": [
+          {
+            "check": "counts",
+            "ask": "Make entries 1 to 5 count, and no more.",
+            "done": "At least three stacks reach entry 5, the leader's among them, and fewer than three reach entry 6."
+          },
+          {
+            "check": "lost",
+            "ask": "Choose **Leader fails**. Let it have an entry that is lost with it.",
+            "done": "No other machine has it. It never counted, and nobody was told that it was saved."
+          },
+          {
+            "check": "two",
+            "ask": "With the leader failed, make entry 7 count, but let only two machines be able to lead.",
+            "done": "Only the two that have all entries that count can lead. So none of these is lost."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each change becomes an entry in a list, which has the same order on every machine. The leader writes it first and sends it to the others.",
+          "Once the leader that wrote an entry has it on [d:3 of 5] machines, its own included, it counts: it is **committed**. Only now does the person hear \"saved\". So the **third tallest** stack decides, and nobody waits for the two slowest.",
+          "If the leader fails, a new one needs 3 votes. Nobody votes for a machine whose list is behind its own. And of any 3 voters, at least one has every entry that counts. So the new leader has them all."
+        ],
+        "terms": [
+          [
+            "Committed",
+            "Brought to more than half of the machines by the leader that wrote it. It stays, whoever leads next"
+          ],
+          [
+            "Votes",
+            "In the drawing: all running machines whose list isn't longer"
+          ]
+        ],
+        "more": [
+          "All entries in the drawing are from one term. With several, a list whose last entry is from a later term is ahead, even if it is shorter. And a new leader doesn't count the copies of older entries: they count once an entry of its own term is on 3 machines.",
+          "An entry that doesn't count yet may be lost or may be kept. It depends on who leads next. What the new leader doesn't have is taken out of the old one's list when it comes back.",
+          "If all start the same and carry out the same entries in the same order, they all end the same."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A leader copies its entries to four other machines. The 5 lists now have 9, 9, 7, 6 and 4 entries, all written by this leader. Up to which entry does the list count?",
+          "number": 7,
+          "hint": "Which is the third longest?",
+          "why": "Three machines have entry 7. Entry 8 is only on two."
+        },
+        {
+          "ask": "5 machines have 9, 9, 7, 6 and 4 entries, all from one term. The first was the leader and fails. Nobody votes for a machine whose list is shorter than its own. Who can get 3 votes?",
+          "options": [
+            "The one with 9, or the one with 7",
+            "Only the one with 9",
+            "Any of the four"
+          ],
+          "right": 0,
+          "why": [
+            "7 gets its own vote and those of 6 and 4. Everything that counts is in its list.",
+            "The one with 7 gets 3 votes as well: its own, and those of 6 and 4.",
+            "The one with 6 gets only 2 votes, its own and that of the one with 4."
+          ]
+        },
+        {
+          "ask": "An entry was on 2 of 5 machines when the leader failed. What about it?",
+          "options": [
+            "It may be kept or lost",
+            "It is surely lost",
+            "It surely stays"
+          ],
+          "right": 0,
+          "why": [
+            "It depends on who leads next. Nobody had been told \"saved\" yet.",
+            "The other machine that has it may become the leader.",
+            "Another one without it may become the leader."
+          ]
+        },
+        {
+          "ask": "7 machines have 12, 12, 11, 10, 8, 8 and 3 entries, all written by the same leader. Up to which entry does the list count?",
+          "number": 10,
+          "hint": "How many machines are more than half of 7?",
+          "why": "4 machines are needed, so the fourth longest list decides."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A leader of 5 machines sends out an entry. The answers of the four others come after 4, 6, 30 and 80 ms. After how many ms does the entry count? Its own copy is written at once.",
+          "number": 6,
+          "unit": "ms",
+          "hint": "How many others does it need beside itself?",
+          "why": "With itself it needs two more. The second answer comes after 6 ms."
+        },
+        {
+          "ask": "A list is kept on 5 machines, and a leader says \"saved\" once 3 have the entry. One of the others is far behind. What does this do to the saving?",
+          "options": [
+            "It goes on, as 3 of 5 are enough",
+            "Everybody waits for it",
+            "Nothing can be saved any more"
+          ],
+          "right": 0,
+          "why": [
+            "The leader and the two quickest of the others make 3.",
+            "Nobody waits for it. It gets the missing entries later.",
+            "The other four are more than enough."
+          ]
+        },
+        {
+          "ask": "3 machines have 5, 4 and 2 entries, all written by the same leader. Up to which entry does the list count?",
+          "number": 4,
+          "hint": "More than half of 3 is 2.",
+          "why": "Two machines have entry 4, and only one has entry 5."
+        },
+        {
+          "ask": "The lists of 5 machines have 6, 6, 6, 2 and 2 entries, all from one term. The leader, with 6, fails. Can entry 6 get lost?",
+          "options": [
+            "No, the next leader has 6 entries",
+            "Yes, if one with 2 entries leads",
+            "Yes, as the leader is gone"
+          ],
+          "right": 0,
+          "why": [
+            "One with 2 entries gets only 2 votes, and it needs 3.",
+            "The two with 6 entries don't vote for it, so it gets only 2 votes.",
+            "Two more machines have the entry."
+          ]
+        },
+        {
+          "ask": "A group of 7 machines keeps the same list. On how many of them must its leader have a new entry before it counts?",
+          "number": 4,
+          "unit": "machines",
+          "hint": "More than half.",
+          "why": "4 of 7. Then 3 may fail, and one of those left still has it."
+        },
+        {
+          "ask": "A leader copies each entry to four other machines. Why doesn't it say \"saved\" as soon as it has written the entry itself?",
+          "options": [
+            "If it fails then, the entry may be gone",
+            "The others could refuse the entry",
+            "The person would get two answers"
+          ],
+          "right": 0,
+          "why": [
+            "No other machine has it yet. With 3 copies, any two may fail.",
+            "They copy what the leader of their term has written.",
+            "There would be one answer, but it might not be true."
+          ]
+        }
+      ],
+      "keep": "An entry counts once its leader has it on more than half. A machine without it can't become the next leader.",
+      "sources": [
+        "Ongaro and Ousterhout: In Search of an Understandable Consensus Algorithm (Extended Version), 2014, sections 5.3 and 5.4"
+      ]
+    },
+    {
+      "id": "agree-split",
+      "title": "When the network splits",
+      "about": "Cut five machines apart, and see who may go on",
+      "minutes": 5,
+      "plain": "Split brain",
+      "also": [
+        "network partition",
+        "split-brain",
+        "cap theorem",
+        "netsplit",
+        "two masters",
+        "two primaries",
+        "fencing",
+        "witness node",
+        "availability"
+      ],
+      "needs": [
+        "agree-log"
+      ],
+      "guess": {
+        "ask": "Two computers keep the same list. The cable between them breaks. Each sees that the other doesn't answer. What does it know?",
+        "options": [
+          "The other one is off",
+          "The cable is broken",
+          "Only that no answer comes"
+        ],
+        "right": 2,
+        "then": "Both look the same from where it is. So going on alone is a risk: perhaps the other one runs and does the same."
+      },
+      "move": {
+        "visual": "computers-agree-split",
+        "say": "Every machine has a cable to every other, and machine 1 leads. Pull the two ends of the [c:cut] through the network. Messages no longer cross it.",
+        "tasks": [
+          {
+            "check": "two",
+            "ask": "Cut off two machines, so that machine 1 and two others stay together.",
+            "done": "The three go on with their leader. The two can't get 3 votes, and take no changes."
+          },
+          {
+            "check": "small",
+            "ask": "Now put machine 1 on the smaller side.",
+            "done": "The larger side has chosen a leader for term 2. Machine 1 may still think it leads, but nothing it writes counts."
+          },
+          {
+            "check": "both",
+            "ask": "Cut the network, and choose **Each side**.",
+            "done": "Both sides write, each its own list. When the cut is mended, the two don't agree."
+          },
+          {
+            "check": "none",
+            "ask": "Back to **More than half**. Take 4 machines, and cut so that nobody goes on.",
+            "done": "2 and 2. Neither side has more than half, so the list waits. But it stays one list."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "When others don't answer, a machine can't tell whether they are off or out of reach. So it counts how many it can reach, out of **all** that belong to the group.",
+          "Only a side with [d:more than half of all] goes on. There can't be two such sides. The [c:others] take no changes. When the cut is mended, they copy what they have missed from the leader with the highest term.",
+          "If each side went on by itself, there would be two lists, and people on both sides would have been told \"saved\". That is called **split brain**."
+        ],
+        "terms": [
+          [
+            "Partition",
+            "The network falls into parts that can't reach each other"
+          ]
+        ],
+        "more": [
+          "Machines of the smaller side run and could answer, and yet they have to say no. While the network is cut, nobody can have both: always the newest list, and an answer from every machine. This is known as the CAP theorem.",
+          "Where an answer everywhere matters more, both sides go on, and the copies are brought together later. That is the chapter that begins with \"[[sync-last-wins]]\".",
+          "In the drawing the lowest number of a side becomes its leader, and each cut begins again with term 1. In truth the votes decide, as in \"[[agree-election]]\", and terms only go up."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A group has 9 machines, and only more than half of them may go on. The network falls into three parts with 4, 3 and 2 machines. How many machines can go on?",
+          "number": 0,
+          "unit": "machines",
+          "hint": "How many are more than half of 9?",
+          "why": "5 are needed, and no part has 5. The list waits until two parts are joined again."
+        },
+        {
+          "ask": "A group has 3 machines in one building and 2 in another, and only more than half of all may take changes. The first building has no power. What do the 2 do?",
+          "options": [
+            "They take no changes",
+            "They go on, as the others are off",
+            "They count as 2 of 2"
+          ],
+          "right": 0,
+          "why": [
+            "They can't know whether the three run on by themselves. 2 isn't more than half of 5.",
+            "They see only that no answer comes. The cable could be cut as well.",
+            "More than half means of all 5. Otherwise each side could count only itself."
+          ]
+        },
+        {
+          "ask": "Machine 1 led all 5, and is now cut off with one other. Somebody there gives it a change. When does it say \"saved\"?",
+          "options": [
+            "Not while it is cut off",
+            "At once, as it is the leader",
+            "When the other one has it too"
+          ],
+          "right": 0,
+          "why": [
+            "The change would have to be on 3 machines, and it reaches only 2.",
+            "A leader alone isn't enough. 3 machines must have it.",
+            "That is 2 of 5, which is not more than half."
+          ]
+        },
+        {
+          "ask": "A group has 11 machines, and only more than half of all may go on. How many can be cut off at most, while the rest goes on?",
+          "number": 5,
+          "unit": "machines",
+          "hint": "How many have to stay together?",
+          "why": "6 have to stay together, and 11 − 6 = 5."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A group of 5 machines goes on while more than half of them can reach each other. It should survive the loss of any one building. How can they be spread?",
+          "options": [
+            "2, 2 and 1 in three buildings",
+            "3 and 2 in two buildings",
+            "4 and 1 in two buildings"
+          ],
+          "right": 0,
+          "why": [
+            "Without any one of the buildings, at least 3 are left.",
+            "If the building with 3 fails, only 2 are left.",
+            "If the building with 4 fails, only 1 is left."
+          ]
+        },
+        {
+          "ask": "6 machines stand in two buildings, 3 in each, and only more than half of all may go on. The cable between the buildings breaks. How many machines go on?",
+          "number": 0,
+          "unit": "machines",
+          "hint": "What is more than half of 6?",
+          "why": "4 would be needed, and each side has 3."
+        },
+        {
+          "ask": "Machine 1 led term 1, was cut off, and wrote three entries that only it has. The others went on in term 2. The cut is mended. What happens to the three entries?",
+          "options": [
+            "They are taken out, they never counted",
+            "They go to the end of the list",
+            "All machines take them over"
+          ],
+          "right": 0,
+          "why": [
+            "They weren't on 3 machines, and nobody had been told \"saved\". The list of term 2 counts.",
+            "The leader of term 2 doesn't know them, and only leaders add entries.",
+            "Copies go from the leader of the newest term to the others, not the other way."
+          ]
+        },
+        {
+          "ask": "Only two machines keep a list. What lets one of them go on safely when the other fails?",
+          "options": [
+            "Add a third that votes",
+            "Let each go on alone",
+            "Use a second cable and nothing else"
+          ],
+          "right": 0,
+          "why": [
+            "Then 2 of 3 can go on, and never both sides.",
+            "If only the cable fails, both go on, and there are two lists.",
+            "It makes a cut less likely. But if one machine fails, the other still can't know it."
+          ]
+        },
+        {
+          "ask": "The network is cut in two, and a machine on the smaller side is asked for the newest entry of the list. What can it honestly say?",
+          "options": [
+            "The newest one that it knows of",
+            "The newest one there is",
+            "That there is none"
+          ],
+          "right": 0,
+          "why": [
+            "The other side may have gone on, and it can't hear of that.",
+            "It can't know this, as the other side may have written more.",
+            "It has a list, but that may be old."
+          ]
+        },
+        {
+          "ask": "A group of 5 machines takes changes only while more than half of all are running. One has been off for a week. How many more may fail, while the group still takes changes?",
+          "number": 1,
+          "unit": "machine",
+          "hint": "3 have to run. How many run now?",
+          "why": "4 run now, and 3 are needed: 4 − 3 = 1. With two more gone there would be only 2."
+        }
+      ],
+      "keep": "Only a side with more than half of all goes on. So there is never more than one list.",
+      "sources": [
+        "Ongaro and Ousterhout: In Search of an Understandable Consensus Algorithm (Extended Version), 2014, sections 2, 5.2 and 5.4",
+        "Gilbert and Lynch: Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services, 2002"
+      ]
+    }
+  ]
+}
