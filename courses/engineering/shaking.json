@@ -1,0 +1,641 @@
+{
+  "id": "shaking",
+  "title": "Buildings that shake",
+  "about": "How buildings sway, and what helps them through an earthquake",
+  "level": "Engineering, year 2",
+  "lessons": [
+    {
+      "id": "shaking-roof-spring",
+      "title": "A building is a mass on a spring",
+      "about": "Pull a heavy roof aside, and change how it swings",
+      "minutes": 5,
+      "plain": "Natural period of a building",
+      "also": ["natural period", "natural frequency", "single degree of freedom", "sdof", "lateral stiffness", "shear frame", "column stiffness", "12ei/h3"],
+      "needs": ["spring-and-circle", "strength-i-beam"],
+      "guess": {
+        "ask": "A house has one heavy roof on columns. You pull the roof aside by 1 cm and let go, and then by 2 cm. How long does one swing take the second time?",
+        "options": ["Twice as long", "As long as the first time", "Half as long"],
+        "right": 1,
+        "then": "From twice as far it is pulled back twice as hard, and so it is twice as fast. The time of a swing belongs to the house, not to the pull."
+      },
+      "move": {
+        "visual": "engineering-shaking-roof",
+        "say": "The [a:roof] is heavy, and the [b:columns] bend like springs. Pull the roof aside by its [e:point] and let go. The curve shows its swing, which gets smaller and smaller.",
+        "tasks": [
+          { "check": "free", "ask": "Pull the roof aside and let go.", "done": "It swings to and fro. Pull it less far or farther: the time T of a swing stays the same." },
+          {
+            "check": "heavy",
+            "ask": "With columns 20 cm thick, load the roof until a swing takes twice as long as with 40 t.",
+            "done": "160 t, four times the mass. The time grows with the square root of the mass."
+          },
+          {
+            "check": "stiff",
+            "ask": "Leave 160 t on it. Make the columns thicker until a swing takes less than half a second again.",
+            "done": "At 28 cm they are nearly four times as stiff as at 20 cm. Stiffness grows with the fourth power of the thickness."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Much of the mass of a building lies in its floors and its roof. The columns and walls push back when a floor is moved aside. So a house with one floor is a mass $\\a{m}$ on a spring with the stiffness $\\b{k}$.",
+          "Its **natural period** $T$ is the time of one swing. More mass makes it longer, stiffer columns make it shorter. How far it is pulled doesn't matter, as long as nothing yields.",
+          "A square column that is held at both ends has $I = b^4/12$. Twice as thick is 16 times as stiff; twice as high is 8 times as soft."
+        ],
+        "formula": ["T = 2\\pi \\sqrt{\\frac{\\a{m}}{\\b{k}}}", "\\b{k} = \\frac{12 E I}{h^3} \\text{ for each column}"],
+        "terms": [
+          ["Stiffness $\\b{k}$", "The force for each centimeter or meter that the roof is moved"],
+          ["$E$, $I$, $h$", "The stiffness of the material, the shape of the section, and the height of the column"]
+        ],
+        "more": [
+          "Four columns of concrete, 3 m high, with $E = 30$ GPa and a roof that doesn't bend. The movement is drawn about 26 times as large. The damping is 2% of critical, a chosen value. The mass of the columns is left out. The drawing is for understanding, and nobody builds by it."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A roof on columns needs 0.4 s for one swing. Its mass is made four times as large. How long does a swing take now?",
+          "number": 0.8,
+          "unit": "s",
+          "hint": "The time grows with the square root of the mass.",
+          "why": "$\\sqrt{4} = 2$, so twice 0.4 s."
+        },
+        {
+          "ask": "The columns of a house are made twice as thick, in both directions. By what factor does their stiffness against bending grow?",
+          "number": 16,
+          "hint": "$I = \\frac{b^4}{12}$",
+          "why": "$2^4 = 16$."
+        },
+        {
+          "ask": "Two houses have the same mass. In the same slow push one moves aside by 1 cm, the other by 4 cm. Which one has the longer natural period?",
+          "options": ["The one that moves 4 cm", "The one that moves 1 cm", "Both have the same"],
+          "right": 0,
+          "why": ["It is four times as soft, and its swing takes twice as long.", "It is stiffer, and is pulled back harder.", "The mass is the same, but the stiffness isn't."]
+        },
+        {
+          "ask": "A swimming pool is added on the roof of a house. What happens to its natural period?",
+          "options": ["It gets longer", "It gets shorter", "It stays the same"],
+          "right": 0,
+          "why": ["More mass on the same springs swings more slowly.", "Stiffer columns would do that.", "It depends on the mass."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A floor moves aside by 2 cm when it is pushed with 100 kN. How large is its stiffness?",
+          "number": 50,
+          "unit": "kN/cm",
+          "hint": "Force divided by way.",
+          "why": "$\\frac{100}{2} = 50$ kN for each centimeter."
+        },
+        {
+          "ask": "A building has a natural period of 1 s. It is stiffened to four times its stiffness, with the same mass. How long is its period now?",
+          "number": 0.5,
+          "unit": "s",
+          "hint": "The stiffness stands under a square root, and below the fraction line.",
+          "why": "$\\frac{1}{\\sqrt{4}} = 0.5$ s."
+        },
+        {
+          "ask": "A column is made twice as high. By what factor does it get softer against a push aside at its top, when both ends stay stiffly held?",
+          "number": 8,
+          "hint": "The height comes in with its third power.",
+          "why": "$2^3 = 8$."
+        },
+        {
+          "ask": "The roof of a house is pulled aside by 3 cm, and then by 1 cm. It is let go each time and nothing yields. What is the same both times?",
+          "options": ["The time of a swing", "The speed in the middle", "The force at the start"],
+          "right": 0,
+          "why": ["It depends on mass and stiffness only.", "From 3 cm it is three times as fast.", "From 3 cm the columns pull three times as hard."]
+        },
+        {
+          "ask": "What takes the part of the spring in a house that sways?",
+          "options": ["Columns and walls that bend", "The weight of the roof", "The air in the rooms"],
+          "right": 0,
+          "why": ["They push the floor back to where it was.", "The weight is the mass that swings.", "Air is far too soft."]
+        },
+        {
+          "ask": "A house swings 5 times in 2 s. How long is its natural period?",
+          "number": 0.4,
+          "unit": "s",
+          "hint": "Time divided by the number of swings.",
+          "why": "$\\frac{2}{5} = 0.4$ s."
+        }
+      ],
+      "keep": "A building has a time of its own for a swing: longer with more mass, shorter with more stiffness, whatever the pull.",
+      "sources": ["FEMA P-749, Earthquake-Resistant Design Concepts, 2010, section 2.4: the period of a structure", "MIT OpenCourseWare 2.003SC, Engineering Dynamics, 2011"]
+    },
+    {
+      "id": "shaking-three-ways",
+      "title": "Three floors, three ways to sway",
+      "about": "Pull each floor until the house sways in one way only",
+      "minutes": 6,
+      "plain": "Mode shapes",
+      "also": ["mode shapes", "eigenmodes", "modal analysis", "natural modes", "mode superposition", "multi degree of freedom", "mdof", "higher modes", "shear building"],
+      "needs": ["shaking-roof-spring", "damping-two-pendulums", "eigen-direction"],
+      "guess": {
+        "ask": "A tower with many floors sways. Does its top always go the farthest, with all floors leaning to the same side?",
+        "options": ["Yes, a tower can only lean as a whole", "No, it can also bend like an S", "Only if it is damaged"],
+        "right": 1,
+        "then": "Leaning as a whole is its slowest way. It has faster ones too, in which some floors go left while others go right."
+      },
+      "move": {
+        "visual": "engineering-shaking-ways",
+        "say": "Pull each floor aside by its [e:point], and then let go. The small houses show the three ways that are mixed in your pull, and the bars how much energy each has.",
+        "tasks": [
+          {
+            "check": "free",
+            "ask": "Let go of the house, and watch.",
+            "done": "It wobbles without a clear beat, since ways with different beats are added. Each small house keeps its own."
+          },
+          {
+            "check": "first",
+            "ask": "Pull the floors so that nearly all of the energy, 90% or more, is in the first way.",
+            "done": "All floors to the same side, each farther than the one below. This is the slowest way."
+          },
+          {
+            "check": "second",
+            "ask": "Now get nearly all of it into the second way.",
+            "done": "The top goes against the two floors below. This way is nearly three times as fast as the first."
+          },
+          {
+            "check": "third",
+            "ask": "And now into the third.",
+            "done": "Each floor goes against its neighbors. The columns bend most, so they pull back hardest: this is the fastest way."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A house whose three floors can only go left and right has three **modes**. In a mode all floors swing with the same beat and pass the middle at the same moment. Only the size of the swing differs from floor to floor.",
+          "Every pull is a sum of modes, and after you let go, each of them swings as if the others weren't there. So a large problem falls apart into small ones, each a mass on a spring.",
+          "The shapes $\\vec{\\varphi}$ are eigenvectors of the building, which has the stiffness $K$ and the mass $M$. The squares of their beats, $\\omega^2$, are the eigenvalues."
+        ],
+        "formula": ["K \\vec{\\varphi} = \\omega^2 M \\vec{\\varphi}", "\\vec{u} = q_1 \\a{\\vec{\\varphi}_1} + q_2 \\b{\\vec{\\varphi}_2} + q_3 \\c{\\vec{\\varphi}_3}"],
+        "terms": [
+          ["Mode", "A way to sway in which the shape stays and only its size changes"],
+          ["$q_1, q_2, q_3$", "How much of each mode is in the motion"],
+          ["$\\omega$", "$\\frac{2\\pi}{T}$, with the period $T$ of the mode"]
+        ],
+        "more": [
+          "Three equal floors on equal columns; 0.6 s for the slowest mode is a chosen value. Its shape is about 4, 8, 10. The movement is much enlarged and about 6 times slower than life. Bending upward of the floors, twisting and the ground itself are left out. The drawing is for understanding, and nobody builds by it."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A building is drawn as five floors that can each move sideways in one direction. How many modes does it have?",
+          "number": 5,
+          "hint": "As many as there are floors that can move.",
+          "why": "One mode for each way to move independently: 5."
+        },
+        {
+          "ask": "In which mode does a building with equal floors swing most slowly?",
+          "options": ["In the one where all floors go to the same side", "In the one where neighbors go against each other", "All its modes take the same time"],
+          "right": 0,
+          "why": ["The columns are bent least for a given sway, so little pulls back.", "There the columns are bent most, and it is the fastest.", "Each mode has a period of its own."]
+        },
+        {
+          "ask": "A building is let go and swings in one pure mode. What does its shape do over time?",
+          "options": ["It keeps its proportions and only grows and shrinks", "It wanders from one mode into the next", "It turns into the slowest mode at once"],
+          "right": 0,
+          "why": ["All floors pass the middle together.", "Without yielding, modes don't feed each other here.", "It is in this mode already if it was let go in it. If not, it stays in the other one."]
+        },
+        {
+          "ask": "In the second mode of a house, floor 1 is 10 cm to the right while the top is 8 cm to the left. A moment later floor 1 is 5 cm to the right. How far to the left is the top then?",
+          "number": 4,
+          "unit": "cm",
+          "hint": "A mode keeps its proportions.",
+          "why": "Half of 10 cm, so half of 8 cm: 4 cm."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The first mode of a tower takes 3 s, the second is 3 times as fast. How long does a swing of the second take?",
+          "number": 1,
+          "unit": "s",
+          "hint": "Three times as fast is a third of the time.",
+          "why": "$\\frac{3}{3} = 1$ s."
+        },
+        {
+          "ask": "Near a point of a tower that doesn't move in the second mode, a shaker pushes sideways with the beat of this mode. What happens?",
+          "options": ["The second mode is hardly excited", "The second mode grows more than anywhere else", "The tower gets a new mode"],
+          "right": 0,
+          "why": ["A push where nothing moves puts no energy in.", "For that it has to push where the mode moves most.", "Modes belong to the building, not to the shaker."]
+        },
+        {
+          "ask": "Why do engineers work out the modes of a building first?",
+          "options": ["Each mode can be treated as a single mass on a spring", "A building only ever moves in one mode", "The modes say how much the building weighs"],
+          "right": 0,
+          "why": ["The motions are added afterwards.", "Mostly several are mixed.", "They need the mass, they don't give it."]
+        },
+        {
+          "ask": "A pull on a house is a sum of two modes. The first moves the top 6 cm to the right, the second moves it 2 cm to the left. How many cm to the right is the top?",
+          "number": 4,
+          "unit": "cm",
+          "hint": "Add them, with their signs.",
+          "why": "$6 - 2 = 4$ cm."
+        },
+        {
+          "ask": "In a mode the floors of a house are moved by 4, 8 and 10 cm. Later the top is moved by 5 cm in the same mode. By how many cm is the lowest floor moved then?",
+          "number": 2,
+          "unit": "cm",
+          "hint": "The proportions stay.",
+          "why": "5 is half of 10, so half of 4: 2 cm."
+        },
+        {
+          "ask": "A building was let go in a mixture of modes. After some time only a slow sway is left. Why?",
+          "options": ["The faster modes swing more often and lose their energy sooner", "The faster modes turned into the slow one", "The building got softer"],
+          "right": 0,
+          "why": ["With a like loss in each swing, more swings in the same time lose more.", "Without yielding, each mode keeps to itself.", "Nothing in it has changed."]
+        }
+      ],
+      "keep": "However a building sways, it is a sum of a few ways, each with a shape and a beat of its own.",
+      "sources": ["MIT OpenCourseWare 2.003SC, Engineering Dynamics, 2011: vibration of systems with several degrees of freedom"]
+    },
+    {
+      "id": "shaking-ground-beat",
+      "title": "Which buildings shake most",
+      "about": "Change the ground's beat and see which house it pushes most",
+      "minutes": 6,
+      "plain": "Response spectrum",
+      "also": [
+        "response spectrum",
+        "resonance earthquake",
+        "base isolation",
+        "rubber bearings",
+        "soft soil",
+        "mexico city 1985",
+        "spectral acceleration",
+        "which buildings fall",
+        "seismic isolation"
+      ],
+      "needs": ["shaking-roof-spring", "damping-resonance-curve"],
+      "guess": {
+        "ask": "The same earthquake shakes a low house and a tower that stand side by side. Which of them is pushed harder?",
+        "options": ["Always the tower, as it is higher", "Always the low house, as it is stiffer", "It depends on the beat of the ground"],
+        "right": 2,
+        "then": "The building whose own beat is near to that of the ground is pushed hardest. Quick shaking pushes low houses most, slow shaking high ones."
+      },
+      "move": {
+        "visual": "engineering-shaking-beat",
+        "say": "Six houses, with their number of stories below. The ground shakes, and the curve says how hard each is pushed. Move the [e:beat of the ground].",
+        "tasks": [
+          {
+            "check": "ten",
+            "ask": "Find the beat at which the house of 10 stories is pushed hardest.",
+            "done": "Near 1 s, its own time for a swing. In step it is pushed about six times as hard as the ground. The houses of 1 and 40 stories aren't."
+          },
+          {
+            "check": "five",
+            "ask": "Now find the beat for the house of 5 stories.",
+            "done": "Near half a second. The high houses behind it hardly feel this shaking: they are too slow to follow."
+          },
+          {
+            "check": "rubber",
+            "ask": "Leave this beat, and set the house of 5 stories on rubber.",
+            "done": "On soft bearings its swing takes 2.5 s. It is out of step now, and the ground slides to and fro below it."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each building has its own natural period, roughly a tenth of a second for each story. The curve, the **response spectrum**, shows the largest push that a building of each period gets from the same shaking.",
+          "A very stiff house moves with the ground and is pushed as hard as the ground. Near the beat of the ground the push grows, as in \"[[damping-resonance-curve]]\". A much slower building stays behind, and gets little.",
+          "In 1985 a distant earthquake set the soft lake bed under Mexico City swinging once in 2 to 2.5 s, and buildings of 6 to 15 stories were damaged most. By the rule they are faster. But it is rough, and cracks make a building softer, so it swings more slowly."
+        ],
+        "formula": ["S_a(T) = \\text{most}\\, |\\, a(t)\\, |"],
+        "terms": [
+          ["$S_a(T)$", "Spectral acceleration: the largest one of a mass with the period $T$. In the curve it is divided by that of the ground"],
+          ["$a(t)$", "The acceleration of this mass during the shaking"],
+          ["Base isolation", "Soft bearings under a building that take its period far away from that of the ground"]
+        ],
+        "more": [
+          "The shaking is made up: nine waves near one beat, about 14 swings. A real record has many beats, so its curve is wider, with many peaks. Each house is one mass with 5% of critical damping. On soft ground with a slow beat, rubber can make things worse. The drawing is for understanding, and nobody builds by it."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The ground under a town sways slowly, once in 2 s. Which building is pushed hardest, by the rule of a tenth of a second for each story?",
+          "options": ["One of about 20 stories", "One of 2 stories", "All of them equally"],
+          "right": 0,
+          "why": ["Its own period is near 2 s.", "It needs about 0.2 s for a swing and moves along with the ground.", "Each answers by its own period."]
+        },
+        {
+          "ask": "A house stands on rubber bearings that make its swing take 2.5 s. Which ground would be dangerous for it?",
+          "options": ["Soft ground that sways about once in 2.5 s", "Rock that shakes five times a second", "Rock that shakes once in half a second"],
+          "right": 0,
+          "why": ["Then it is in step again. Bearings need a ground with a quicker beat.", "Much quicker than the house: it hardly follows.", "Still five times as quick as the house."]
+        },
+        {
+          "ask": "By the rule of a tenth of a second for each story, how long is the natural period of a building of 8 stories?",
+          "number": 0.8,
+          "unit": "s",
+          "hint": "Stories times 0.1 s.",
+          "why": "$8 \\cdot 0.1 = 0.8$ s."
+        },
+        {
+          "ask": "What does a response spectrum show?",
+          "options": ["The largest response of many different buildings to one shaking", "The motion of one building over time", "How often earthquakes happen at a place"],
+          "right": 0,
+          "why": ["Each point of the curve is a building with another period.", "That is a record. The spectrum keeps its largest value only.", "That is another kind of curve."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A building is very stiff, with a period far below that of the ground. How hard is it pushed?",
+          "options": ["About as hard as the ground", "Many times as hard as the ground", "Hardly at all"],
+          "right": 0,
+          "why": ["It moves along with the ground as one piece.", "That happens near the beat of the ground.", "This is so for a building that is much slower than the ground."]
+        },
+        {
+          "ask": "The ground is pushed with at most 2 m/s². The response spectrum shows a factor of 3 for a building. With how many m/s² is it pushed at most?",
+          "number": 6,
+          "unit": "m/s²",
+          "hint": "Factor times the push on the ground.",
+          "why": "$3 \\cdot 2 = 6$ m/s²."
+        },
+        {
+          "ask": "By the rule of a tenth of a second for each story, how many stories has the building that is in step with ground that sways once in 1.5 s?",
+          "number": 15,
+          "unit": "stories",
+          "hint": "Divide by 0.1 s.",
+          "why": "$\\frac{1.5}{0.1} = 15$."
+        },
+        {
+          "ask": "Rubber bearings are put under a stiff house. What gets larger in an earthquake on rock?",
+          "options": ["Its way to and fro over the ground", "The forces in its walls", "Its natural frequency"],
+          "right": 0,
+          "why": ["So a gap around the house is needed, and pipes that can bend.", "They get smaller: the house is out of step.", "The house gets slower, so the frequency falls."]
+        },
+        {
+          "ask": "Rubber bearings make the swing of a house 5 times as long, from 0.5 s to 2.5 s, with the same mass. By what factor is the house on its bearings softer than before?",
+          "number": 25,
+          "hint": "The period grows with one over the square root of the stiffness.",
+          "why": "$5^2 = 25$."
+        },
+        {
+          "ask": "Two equal buildings stand in one town, one on rock, one on deep, soft soil. Why can an earthquake damage only one of them?",
+          "options": ["The soft soil has a beat of its own and can be in step with the building", "Rock stops all earthquakes", "Soft soil always protects what stands on it"],
+          "right": 0,
+          "why": [
+            "Then the building answers strongly. On rock the beat is another one.",
+            "Rock shakes too, often more quickly.",
+            "It can cushion quick shaking and strengthen slow shaking."
+          ]
+        }
+      ],
+      "keep": "An earthquake pushes hardest on what swings with its beat. On most firm ground, soft bearings take a house out of step.",
+      "sources": [
+        "FEMA P-749, Earthquake-Resistant Design Concepts, 2010, section 2.4: response spectrum; section 4.3: seismic isolation",
+        "1985 Mexico City earthquake, Wikipedia: buildings of 6 to 15 stories, and a lake bed with 2.5 s",
+        "Seismic site effects, Wikipedia: about 2 s for the ground in Mexico City",
+        "Response spectrum, Wikipedia"
+      ]
+    },
+    {
+      "id": "shaking-two-tops",
+      "title": "One peak becomes two",
+      "about": "Tune a hanging weight until the tower sways far less",
+      "minutes": 6,
+      "plain": "Design of a tuned mass damper",
+      "also": ["tuned mass damper", "tmd", "vibration absorber", "dynamic absorber", "pendulum damper", "skyscraper pendulum", "den hartog", "frequency response"],
+      "needs": ["standing-tower-wind", "damping-resonance-curve", "shaking-three-ways"],
+      "guess": {
+        "ask": "A weight hangs in the top of a tower to calm it. It can be braked by oil pistons. How strong should the brake be?",
+        "options": ["As strong as possible", "There should be none", "Somewhere between"],
+        "right": 2,
+        "then": "Without a brake the tower gets two new beats at which it sways far. With a very strong one the weight is stuck, and only makes the tower heavier."
+      },
+      "move": {
+        "visual": "engineering-shaking-two-tops",
+        "say": "The dashed curve is the tower alone: it sways far in gusts that come every 5 s. The [a:blue] one has the [b:weight]. Set its rope, and its [c:brake].",
+        "tasks": [
+          {
+            "check": "still",
+            "ask": "Leave out the brake. Set the rope so that the tower hardly moves at its own beat of 5 s.",
+            "done": "The weight now swings against each gust and takes it. But there are two new peaks beside it, about as high as the old one."
+          },
+          {
+            "check": "best",
+            "ask": "Brake the weight, and search for rope and brake that bring both peaks down to 7 or less.",
+            "done": "Alone it was 50. The best are a rope of about 6.9 m, a little longer than before, and a brake of about 14%: then both peaks are a little below 6."
+          },
+          {
+            "check": "stuck",
+            "ask": "Leave the rope as it is, and brake with 50% or more.",
+            "done": "The two peaks have become one again, much higher than at the best setting. The weight moves along with the tower and takes little."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A tower with a weight hung in it can sway in two ways: with the weight, and against it. So its one peak becomes **two**, one in slower and one in quicker gusts. The same happens in \"[[damping-two-pendulums]]\".",
+          "Without a brake no energy is lost in the weight, and both peaks are high. The brake turns the swing of the weight into heat. Too much of it, and the weight can't swing any more.",
+          "The best setting makes both peaks equally low. The rope's beat is then a little slower than the tower's, by the mass ratio $\\b{\\mu}$."
+        ],
+        "formula": ["\\frac{T_\\text{weight}}{T_\\text{tower}} = 1 + \\b{\\mu}", "T_\\text{weight} = 2\\pi \\sqrt{\\frac{L}{g}}"],
+        "terms": [
+          ["$\\b{\\mu}$", "The mass of the weight, divided by the mass of the tower that moves: here 0.05"],
+          ["Critical", "The brake at which the weight alone would creep back without a swing"]
+        ],
+        "more": [
+          "The curve shows the steady sway in a wind that pushes with one beat, divided by the sway when the wind pushes as hard all the time. The tower alone loses 1% of critical damping. The formula for the best rope is Den Hartog's, for a tower without losses. Real wind has many beats at once. The motion is drawn for gusts every 5 s, and enlarged. The drawing is for understanding, and nobody builds by it."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A tower sways once in 6 s. A weight with $\\mu = 0.05$ is hung in it. At the best setting its swing takes $1 + \\mu$ times as long as the tower's. How long is that?",
+          "number": 6.3,
+          "unit": "s",
+          "hint": "A little longer than the tower, by the mass ratio.",
+          "why": "$6 \\cdot 1.05 = 6.3$ s."
+        },
+        {
+          "ask": "What happens when the weight in a tower is braked so strongly that it can't swing?",
+          "options": ["The tower sways as if the weight were a part of it", "The tower can't sway any more", "The tower breaks at the place of the brake"],
+          "right": 0,
+          "why": ["It is a little heavier, and has one high peak.", "The brake holds the weight to the tower, not the tower to the ground.", "The brake only holds the weight still against the tower. Nothing breaks by that."]
+        },
+        {
+          "ask": "A weight without a brake is tuned exactly to the beat of a machine that always runs at the same speed. Is this useful?",
+          "options": ["Yes, as long as the speed doesn't change", "No, a weight without a brake never helps", "Yes, at all speeds"],
+          "right": 0,
+          "why": ["At this one beat the weight takes the push. The new peaks lie beside it.", "At one fixed beat it helps very much.", "At two other speeds the shaking gets strong."]
+        },
+        {
+          "ask": "Where does the energy go that a tuned and braked weight takes from a tower?",
+          "options": ["Into heat in the brake", "Into the ground", "It stays in the weight, which swings farther and farther"],
+          "right": 0,
+          "why": ["The oil in the pistons gets warm.", "Some goes there even without the weight.", "The brake stops this."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A tower has a moving mass of 20 000 t. A weight with $\\mu = 0.02$ is to be hung in it. What is its mass?",
+          "number": 400,
+          "unit": "t",
+          "hint": "$\\mu$ times the mass of the tower.",
+          "why": "$0.02 \\cdot 20 000 = 400$ t."
+        },
+        {
+          "ask": "A tower had one high peak in its curve. A weight on a rope is hung in it, hardly braked. How many high peaks does the curve have now?",
+          "number": 2,
+          "hint": "Two things that can swing have two modes.",
+          "why": "One with the weight, one against it."
+        },
+        {
+          "ask": "Over the years a tower gets heavier, and its swing slower. What has to be done with the weight that hangs in it?",
+          "options": ["Its rope has to get longer", "Its rope has to get shorter", "Nothing, since the weight is still the same"],
+          "right": 0,
+          "why": ["The weight has to swing more slowly too.", "Then it would swing more quickly and be out of tune.", "Its mass is the same, but the beat no longer fits."]
+        },
+        {
+          "ask": "In which place does a weight against the slowest sway of a tower do most?",
+          "options": ["In the top", "At half the height", "At the foot"],
+          "right": 0,
+          "why": ["There the tower moves most.", "The tower moves less there.", "There it hardly moves, and the weight isn't shaken."]
+        },
+        {
+          "ask": "A tower sways 50 times as far in gusts of its own beat as under a steady wind. With a tuned weight it is 6 times. A steady wind moves the top by 2 cm. How far does it sway with the weight?",
+          "number": 12,
+          "unit": "cm",
+          "hint": "6 times 2 cm.",
+          "why": "$6 \\cdot 2 = 12$ cm. Without the weight it would be 100 cm."
+        },
+        {
+          "ask": "Why is a tuned weight of less use in a strong earthquake than in the wind?",
+          "options": [
+            "Once the building yields, its beat changes, and the weight is out of tune",
+            "Earthquakes don't make towers sway",
+            "The weight is too heavy to be moved by an earthquake"
+          ],
+          "right": 0,
+          "why": ["An earthquake also pushes at many beats, and it can be over before the weight swings fully.", "They do. Slow ones move towers strongly.", "A heavier weight would help more."]
+        }
+      ],
+      "keep": "A hung weight turns one high peak into two. The right rope and the right brake make both of them low.",
+      "sources": [
+        "Tuned mass damper, Wikipedia: the second mode and its two peaks",
+        "FEMA P-749, Earthquake-Resistant Design Concepts, 2010, section 4.3: energy dissipation and tuned mass dampers",
+        "MIT OpenCourseWare 2.003SC, Engineering Dynamics, 2011: vibration of systems with several degrees of freedom"
+      ]
+    },
+    {
+      "id": "shaking-bend-not-break",
+      "title": "Bending without breaking",
+      "about": "Push a steel frame to and fro and let it take the energy",
+      "minutes": 6,
+      "plain": "Ductility and hysteresis",
+      "also": ["ductility", "hysteresis loop", "energy dissipation", "plastic hinge", "capacity design", "ductile frame", "brittle failure", "strong column weak beam", "toughness"],
+      "needs": ["strength-steel-pull", "shaking-roof-spring"],
+      "guess": {
+        "ask": "Two frames stand in an earthquake. One is half as strong again as the other, but brittle. The weaker one bends and stays in one piece. Which one is more likely to stand at the end?",
+        "options": ["The stronger one", "The weaker one that bends", "Both are equally likely"],
+        "right": 1,
+        "then": "Shaking puts energy into a building. Steel that bends to and fro takes very much of it. A brittle frame takes little, and then it breaks."
+      },
+      "move": {
+        "visual": "engineering-shaking-give",
+        "say": "A jack pushes the roof of a frame. Pull its [e:point] to and fro: the curve draws the force over the way, and the [c:red bar] adds up the energy that the frame has taken.",
+        "tasks": [
+          {
+            "check": "bent",
+            "ask": "Push the tough frame aside until the force doesn't grow any more, 3 cm or farther. Then let go.",
+            "done": "It doesn't come back all the way. The frame is bent for good, and it still stands."
+          },
+          {
+            "check": "loop",
+            "ask": "Push it to and fro until it has taken 50 kJ.",
+            "done": "Each time round, the curve encloses an area. This area is the energy, and it has become heat in the steel."
+          },
+          {
+            "check": "brittle",
+            "ask": "Take the brittle frame, and push it until it breaks.",
+            "done": "It took 300 kN, more than the 200 kN of the tough one. But it broke at 3 cm, after only 4.5 kJ."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Up to the **yield point** a frame is a spring: it gives back all the energy. Beyond it the steel flows. The force stays about the same, and the work is turned into heat.",
+          "A frame that is pushed to and fro draws a **loop**. Its area is the energy taken in one round. **Ductility** $\\mu$ says how far a frame can go, compared with where it began to yield.",
+          "To build for the strongest earthquakes so that nothing bends would often cost too much. So chosen places may bend, and everything around them is made stronger. The aim is that the building stays up and people can get out. It may have to be torn down afterwards."
+        ],
+        "formula": ["\\mu = \\frac{u_\\text{most}}{u_\\text{yield}}", "\\c{W} = \\text{area of the loop}"],
+        "terms": [["Ductile", "It bends far before it breaks, like steel that is kept from buckling"], ["Brittle", "It breaks without warning, like a wall of bricks without steel"]],
+        "more": [
+          "Both frames are made up: 100 kN for the first centimeter, then yielding at 200 kN or breaking at 300 kN. Real steel gets somewhat stronger as it bends, and breaks after enough rounds, as in \"[[fatigue-turns]]\"; the drawing leaves this out. The bar counts what became heat. The drawing is for understanding, and nobody builds by it."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A frame begins to yield at 2 cm and can go to 10 cm before it breaks. How large is its ductility?",
+          "number": 5,
+          "hint": "How many times as far as at yielding?",
+          "why": "$\\frac{10}{2} = 5$."
+        },
+        {
+          "ask": "A frame yields at 200 kN. After it has begun to yield it is pushed on by 5 cm, at the same force. How much energy becomes heat?",
+          "number": 10,
+          "unit": "kJ",
+          "hint": "Force times way, with the way in meters.",
+          "why": "$200 \\cdot 0.05 = 10$ kJ."
+        },
+        {
+          "ask": "A steel frame was pushed past its yield point and let go. What is true now?",
+          "options": ["It is crooked, and can still carry load", "It is straight again, as if nothing had happened", "It has lost all its strength"],
+          "right": 0,
+          "why": ["Part of the way stays. The steel itself still holds.", "Only the elastic part of the way goes back.", "It can be pushed again with about the same force."]
+        },
+        {
+          "ask": "Walls of bricks without steel often fall in earthquakes. What do they lack most?",
+          "options": ["Bending without falling apart", "Weight", "Stiffness"],
+          "right": 0,
+          "why": ["They crack at a small movement and take little energy.", "They are heavy, and this makes it worse.", "They are stiff. That doesn't help after the first crack."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A loop of force over way is nearly a rectangle: 400 kN high and 10 cm wide. How much energy does one round take?",
+          "number": 40,
+          "unit": "kJ",
+          "hint": "The area, with the way in meters.",
+          "why": "$400 \\cdot 0.1 = 40$ kJ."
+        },
+        {
+          "ask": "A frame behaves like a spring up to 300 kN at 2 cm and then breaks. How much energy has it taken until then?",
+          "number": 3,
+          "unit": "kJ",
+          "hint": "The area under a straight line is a triangle.",
+          "why": "$\\frac{1}{2} \\cdot 300 \\cdot 0.02 = 3$ kJ."
+        },
+        {
+          "ask": "A frame yields at 1.5 cm. Its ductility is 4. How many cm can it go before it breaks?",
+          "number": 6,
+          "unit": "cm",
+          "hint": "Ductility times the way at yielding.",
+          "why": "$4 \\cdot 1.5 = 6$ cm."
+        },
+        {
+          "ask": "In many frames the beams are made to yield before the columns. Why?",
+          "options": ["Columns carry all the floors above, so they have to stay whole", "Columns are cheaper to repair", "Beams take no load in an earthquake"],
+          "right": 0,
+          "why": ["If the columns of one story give way, all above it can fall.", "They are the harder ones to repair.", "They are bent strongly. They are meant to take the energy."]
+        },
+        {
+          "ask": "A frame is pushed aside by 1 cm and let go. It yields only at 2 cm. How much of the energy stays in it as heat?",
+          "options": ["Practically none", "Half of it", "All of it"],
+          "right": 0,
+          "why": ["It behaved like a spring and gave it back.", "Nothing in it has yielded.", "That would need steel that flows."]
+        },
+        {
+          "ask": "What do steel bars in concrete do in an earthquake?",
+          "options": ["They stretch and hold the cracked concrete together", "They keep the concrete from getting any crack", "They make the building lighter"],
+          "right": 0,
+          "why": ["The steel yields and takes energy, and the part doesn't fall apart.", "Cracks come long before the steel yields.", "Steel is heavier than concrete."]
+        }
+      ],
+      "keep": "In a strong earthquake it isn't strength alone that counts: what bends and holds together takes the energy.",
+      "sources": [
+        "FEMA P-749, Earthquake-Resistant Design Concepts, 2010, section 2.1: what may be damaged, and why; section 3.6: ductility and toughness",
+        "Hysteresis, Wikipedia: the area of the loop is the energy lost"
+      ]
+    }
+  ]
+}
