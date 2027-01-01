@@ -1,0 +1,280 @@
+{
+  "id": "differences",
+  "title": "How a difference is found",
+  "about": "What a diff really compares, how it is found quickly, and how it is stored",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "diff-threads",
+      "title": "What stayed the same?",
+      "about": "Tie equal lines together, and the diff is what is left over",
+      "minutes": 5,
+      "plain": "Longest common subsequence",
+      "also": ["diff", "lcs", "compare two files", "git diff", "line diff", "moved lines", "difflib", "plus and minus lines"],
+      "needs": [],
+      "guess": {
+        "ask": "You move a function from the top of a file to the bottom, and change nothing else. What does a plain diff of the two versions show?",
+        "options": ["Nothing, as all lines are still there", "The function, marked as moved", "Its lines taken out at the top and put in at the bottom"],
+        "right": 2,
+        "then": "A plain diff knows only lines that stay, go or come. A move is both at once: the lines go here and come there."
+      },
+      "move": {
+        "visual": "programming-diff-threads",
+        "say": "A file before and after a change. Pull a [e:point] to the same line on the other side: a [a:thread] says that this line stayed. Threads may not cross. One that would cross others takes their place.",
+        "tasks": [
+          { "check": "moved", "ask": "Tie `log(\"start\")` to itself.", "done": "This line moved down. Its thread crosses the way of `sort(names)` and `drop(empty)`, so those two can't be tied as long as it is there." },
+          { "check": "most", "ask": "Now get as many threads as you can.", "done": "3 threads. `log(\"start\")` has none, so the diff shows it twice: [c:− out] at the old place and [d:+ in] at the new one." },
+          { "check": "turned", "ask": "Choose **Turned around**, and get as many threads as you can.", "done": "Any two threads cross here, so there is only one. The diff takes 4 lines out and puts 4 in, though every line was there before." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A diff program doesn't know what you did. It sees two files and looks for what stayed: lines that are in both **in the same order**. The longest such list is the **longest common subsequence**. Everything else in the old file is [c:taken out], everything else in the new one is [d:put in].",
+          "So a changed line is one line out and one in, and so is a moved one. Below its header, `git diff` says this about the two files of the drawing:"
+        ],
+        "code": [" read(file)", "-log(\"start\")", " sort(names)", " drop(empty)", "-show(10)", "+log(\"start\")", "+show(20)"],
+        "terms": [["Subsequence", "Some of the lines, in their order. There may be gaps between them"]],
+        "more": [
+          "For the file that is turned around, there are five equally good answers. Git keeps `show(10)` there, and Python's `difflib` keeps `read(file)`.",
+          "`git diff --color-moved` looks at the finished diff once more, and gives lines that were taken out and put in elsewhere another color."
+        ]
+      },
+      "questions": [
+        { "ask": "An old file has 10 lines, the new one 12. The longest common subsequence has 9 lines. How many lines does the diff mark with − or +?", "number": 4, "hint": "How many of the 10 are left over, and how many of the 12?", "why": "10 − 9 = 1 line goes and 12 − 9 = 3 lines come. 1 + 3 = 4." },
+        { "ask": "The old file has the lines A, B, C, D, the new one B, C, D, A. How many lines can be kept at most?", "number": 3, "hint": "Which line moved?", "why": "B, C and D are in the same order in both. A moved from the top to the end, so it goes and comes." },
+        { "ask": "A file has 100 lines. You correct one letter in line 50. What does a diff by lines show?", "options": ["One line out and one line in", "One letter changed", "All lines from 50 on"], "right": 0, "why": ["The whole line is a different one now. A diff by lines doesn't look inside.", "Some programs color the letter as well, in a second step. The diff itself has lines.", "The lines after it are the same as before, and in the same order."] },
+        { "ask": "In one diff, line 2 of the old file is kept as line 6 of the new one. Can line 5 of the old file be kept as line 4 of the new one?", "options": ["Yes, if the two lines are equal", "No, the order would be turned around"], "right": 1, "fixed": true, "why": ["Equal isn't enough. What is kept must be in the same order in both files.", "Old line 5 comes after old line 2, but new line 4 comes before new line 6. The threads would cross."] }
+      ],
+      "practice": [
+        { "ask": "A file had 20 lines. The diff has 5 lines with − and 8 lines with +. How many lines does the new file have?", "number": 23, "hint": "Take out 5, then put in 8.", "why": "20 − 5 + 8 = 23." },
+        { "ask": "The old file has 30 lines and the new one 25. The diff has 3 lines with +. How many lines have a −?", "number": 8, "hint": "How many lines of the new file were kept?", "why": "25 − 3 = 22 lines were kept. 30 − 22 = 8 are gone." },
+        { "ask": "A list of 50 different words is turned around, so that the last word comes first. How many of the 50 lines does a diff take out?", "number": 49, "hint": "How many lines can be kept in the same order?", "why": "Only one line can be kept. The other 49 go, and come back in the new order." },
+        { "ask": "The old file has the lines A, B, A. The new one has B, A, B. How many lines can be kept at most?", "number": 2, "hint": "Look for two lines that follow each other in both.", "why": "A, B or B, A. All three can't be kept, as the files differ." },
+        { "ask": "What can't be read from the diff of two versions?", "options": ["Which lines are gone", "How many lines were put in", "In which order the changes were typed"], "right": 2, "why": ["They have a −.", "They have a +, and can be counted.", "Only the two files are compared. What happened between them leaves no mark."] }
+      ],
+      "keep": "A diff is what is left over when the lines that stayed, in the same order, are taken away from both files.",
+      "sources": [
+        "E. W. Myers, An O(ND) Difference Algorithm and Its Variations, Algorithmica 1, 1986, pages 251 to 266: introduction",
+        "Git documentation, git-diff: --color-moved",
+        "Python documentation, difflib"
+      ]
+    },
+    {
+      "id": "diff-wave",
+      "title": "The fewest changes, found quickly",
+      "about": "How far do 1, 2 or 3 changes reach?",
+      "minutes": 5,
+      "plain": "Myers' diff algorithm",
+      "also": ["myers", "shortest edit script", "edit graph", "o(nd)", "why is diff fast", "greedy algorithm", "git diff algorithm"],
+      "needs": ["diff-threads", "edit-distance"],
+      "guess": {
+        "ask": "Two versions of a file have 10 000 lines each, and differ in 3 of them. Why does a diff take hardly any time?",
+        "options": ["It looks only at every tenth line", "Its work grows with the number of differences", "It was told which lines you edited"],
+        "right": 1,
+        "then": "It tries how far it gets with no change, with one, with two. After a few rounds it is at the end."
+      },
+      "move": {
+        "visual": "programming-diff-wave",
+        "say": "Each letter is a line. [c:Down] takes an old line out, [d:right] puts a new one in, and a dashed [a:slant] over two equal lines is free. A number says how many changes lead to a crossing. Pull the [e:ring].",
+        "tasks": [
+          { "check": "one", "ask": "1 change is allowed. Pull the ring as far to the lower right as it gets.", "done": "Line A is taken out, and then two slants are free. The ring has to stop where the next lines differ." },
+          { "check": "corner", "ask": "Allow as many changes as are needed to reach the lower right corner, and no more. Pull the ring there.", "done": "4 changes: 2 lines out and 2 lines in. With 3 changes, no way gets here." },
+          { "check": "little", "ask": "Choose **Little changed**, and do the same again.", "done": "2 changes are enough. Only 24 of the 64 crossings are within reach of them, and nobody has to look at the others." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Every way through the grid from corner to corner is a diff. The one with the fewest changes has the most free slants. It could be found by filling in the whole grid, as in \"[[edit-distance]]\", where a slanted step can also replace a letter. For two files of 10 000 lines, that would be 100 million crossings.",
+          "Eugene **Myers** found a shorter way in 1986. Go as far as you get with 0 changes, then with 1, then with 2, and always take every free slant. The first time the corner is reached, the number of changes is the smallest there is.",
+          "With $N$ lines in both files together and $D$ changes, the work is at most about:"
+        ],
+        "formula": "N \\cdot D",
+        "terms": [["$D$", "The fewest lines to take out and put in"], ["Edit graph", "The grid, with a free slant wherever two lines are equal"]],
+        "more": [
+          "The program doesn't keep all crossings that it can reach. On each slanted line of the grid, only the farthest one counts.",
+          "Git uses this way, but first sets aside lines that only one of the files has. When large files are very different, it also takes a shortcut, and the diff may be a little longer than needed. `git diff --minimal` spends the time. Python's `difflib` works differently, and doesn't promise the fewest changes either."
+        ]
+      },
+      "questions": [
+        { "ask": "Two versions of a file have 1000 lines each, so N = 2000. The fewest changes are D = 10. What is N · D?", "number": 20000, "hint": "Multiply the two.", "why": "2000 · 10 = 20 000. The whole grid would have about a million crossings." },
+        { "ask": "Four pairs of files have 5000 lines on each side. A program tries 0 changes, then 1, then 2, until it reaches the end. Which pair takes it longest?", "options": ["Two files with nothing in common", "Two files that differ in 20 lines", "Two files that are equal", "A file, and the same with its first 50 lines moved to the end"], "right": 0, "why": ["Then 10 000 changes are needed, and N · D is as large as it can get.", "20 lines changed are 40 changes. That is little.", "The corner is reached with 0 changes, on free slants only.", "50 lines out and 50 in are 100 changes, and that is little too."] },
+        { "ask": "In the grid, the old lines go down and the new ones to the right. A way has 3 steps down, 2 to the right and 40 slanted ones. How many lines does this diff put in?", "number": 2, "hint": "Which direction goes past a new line alone?", "why": "Each step to the right goes past a new line that has no partner. The 3 steps down are lines taken out." },
+        { "ask": "An old and a new file have 6 lines each. At most 4 lines can be kept in order. What is the smallest number of changes?", "number": 4, "hint": "How many are left over on each side?", "why": "6 − 4 = 2 lines out and 2 lines in." }
+      ],
+      "practice": [
+        { "ask": "The old file has 8 lines and the new one 5. All 5 are among the old ones, in the same order. How many changes does it take?", "number": 3, "hint": "Nothing has to be put in.", "why": "8 − 5 = 3 lines are taken out." },
+        { "ask": "With 2 changes the corner can't be reached, and with 3 it can. What is known then?", "options": ["3 is the smallest number of changes", "There may be a way with 1 change", "There is only one way with 3 changes"], "right": 0, "why": ["All ways with 2 or fewer were followed as far as they go.", "A way with 1 change would have been found in an earlier round.", "There can be several. They are equally short."] },
+        { "ask": "Why is a slanted step free?", "options": ["It is shorter than two steps", "It goes past a line that is kept", "It takes out one line and puts in another"], "right": 1, "why": ["Length on paper doesn't matter. Changes are counted.", "The line is in both files, so nothing has to be done.", "That would be a step down and one to the right: 2 changes."] },
+        { "ask": "The same two files are compared as before, but 1000 equal lines were added at the start of both. How many more changes does it take?", "number": 0, "hint": "What do equal lines cost?", "why": "They are 1000 free slants. The number of changes stays the same." }
+      ],
+      "keep": "A diff tries 0 changes, then 1, then 2, until it reaches the end. So it is quick when little has changed.",
+      "sources": [
+        "E. W. Myers, An O(ND) Difference Algorithm and Its Variations, Algorithmica 1, 1986",
+        "Git documentation, git-diff: --diff-algorithm and --minimal",
+        "Python documentation, difflib: SequenceMatcher"
+      ]
+    },
+    {
+      "id": "diff-slide",
+      "title": "Several right answers",
+      "about": "The same four lines at three places, and one reads best",
+      "minutes": 4,
+      "plain": "Diff sliders and the indent heuristic",
+      "also": ["diff looks wrong", "misaligned diff", "indent heuristic", "patience diff", "histogram diff", "diff readability", "code review"],
+      "needs": ["diff-threads"],
+      "guess": {
+        "ask": "You put a new function between two others. The diff marks the last lines of your function and the first line of the next one as new. What happened?",
+        "options": ["The diff is wrong", "You changed the next function by accident", "The diff is right, only badly placed"],
+        "right": 2,
+        "then": "If that first line is equal to the one your function begins with, either of the two can be called the new one. The result is the same file."
+      },
+      "move": {
+        "visual": "programming-diff-slide",
+        "say": "A test of 4 lines was put into a file. Pull the [d:green frame] over the lines that a diff could mark as new. At the right is what is left without them.",
+        "tasks": [
+          { "check": "first", "ask": "Pull the frame down to the first place where the old file is back.", "done": "Without lines 4 to 7, the rest is the old file. So this is a correct diff, though it begins with the empty line above the test." },
+          { "check": "whole", "ask": "Now to the place where the frame holds the new test from its `@test` on, and is still correct.", "done": "Lines 5 to 8: one whole test. Git shows this one." },
+          { "check": "low", "ask": "And now to the last place where the old file is back.", "done": "Lines 6 to 9 are correct too. But the frame begins without its `@test`, and ends with the `@test` of the next one." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A frame may **slide** down by a line if its first line is equal to the line right below it. The number of changes stays the same, and so does the result. So \"the fewest changes\" can't say which place is best.",
+          "Git slides the frame by a rule of thumb that looks at empty lines and at how far lines are indented. It's called the **indent heuristic**. With `--no-indent-heuristic`, Git showed the lowest place for the two files of the drawing:"
+        ],
+        "code": [" @test", "+def cuts():", "+    check(2)", "+", "+@test", " def ends():"],
+        "terms": [["Heuristic", "A rule of thumb: mostly good, without a promise"]],
+        "more": [
+          "Sometimes a diff with more lines is clearer than the shortest one. The short one may keep an empty line or a bracket in the middle of a part that was rewritten, and tear it apart. `git diff --patience` and `--histogram` look first for lines that are rare, and keep those.",
+          "None of this changes your files or what Git stores. A diff is worked out when somebody wants to see it."
+        ]
+      },
+      "questions": [
+        { "ask": "The old file has the lines A, B, B. One more B was put in: A, B, B, B. At how many places can a diff mark the one new line?", "number": 3, "hint": "Take away each B in turn. What is left?", "why": "Whichever B you take away, A, B, B is left. All 3 places are correct." },
+        { "ask": "Two programs compare the same two files. Both mark 4 lines as new, but not the same ones. Is one of them wrong?", "options": ["Yes, only one place can be right", "No, if both lead back to the old file"], "right": 1, "fixed": true, "why": ["Equal lines can't be told apart. Then there are several right places.", "Without its 4 lines, each must leave the old file. That is all a correct diff has to do."] },
+        { "ask": "In a diff, 5 lines are marked as new. The first of them is an empty line, and the line right below the 5 is empty too. What can be done?", "options": ["Slide the mark down by one line", "Leave out the empty line, and mark 4", "Nothing, the place is fixed"], "right": 0, "why": ["The upper empty line becomes an old one, and the lower one a new one. They are equal, so the file is the same.", "5 lines came in. With 4 marked, one is missing.", "It is fixed only if the two lines differ."] },
+        { "ask": "New file: X, Y, X, Y, Z. Old file: X, Y, Z. At how many places can a frame of 2 lines be put, so that the old file is left?", "number": 3, "hint": "Try lines 1 and 2, then 2 and 3, and so on.", "why": "Without lines 1 and 2, without 2 and 3, and without 3 and 4, X, Y, Z is left. Without 4 and 5 it is X, Y, X." }
+      ],
+      "practice": [
+        { "ask": "New file: P, Q, P, Q, P. Old file: P, Q, P. At how many places can a frame of 2 lines be put, so that the old file is left?", "number": 4, "hint": "There are only four places for 2 lines next to each other. Try each.", "why": "Each of the four leaves P, Q, P." },
+        { "ask": "When can a green frame slide up by one line?", "options": ["When the line above it is empty", "When its last line is equal to the line right above it", "When its first line is equal to its last line"], "right": 1, "why": ["Only if the last line in the frame is empty too.", "The line above becomes green, and the last one becomes an old line. As they are equal, nothing else changes.", "The line that leaves the frame must be equal to the one that comes in. This compares two others."] },
+        { "ask": "What does the indent heuristic change?", "options": ["Which of several correct places a diff shows", "How many lines are marked as new", "What Git stores in a commit"], "right": 0, "why": ["It slides the marks to where they are easier to read.", "The frame keeps its size when it slides.", "A commit stores the files. A diff is only shown."] },
+        { "ask": "New file: A, B, C, D. Old file: A, D. At how many places can a frame of 2 lines be put, so that the old file is left?", "number": 1, "hint": "No line comes twice here.", "why": "Only B and C can go. If all lines are different, a frame can't slide." }
+      ],
+      "keep": "When lines come more than once, several diffs can be right. The best one to show is the one that is easiest to read.",
+      "sources": [
+        "Git documentation, git-diff: --indent-heuristic, --patience, --histogram",
+        "Git source code, xdiff/xdiffi.c"
+      ]
+    },
+    {
+      "id": "diff-hunks",
+      "title": "The numbers above a change",
+      "about": "What @@ −16,7 +20,7 @@ says, and why lines stand around it",
+      "minutes": 5,
+      "plain": "Hunks of a unified diff",
+      "also": ["hunk header", "@@", "unified diff", "context lines", "patch file", "git apply", "read a diff", "diff -u"],
+      "needs": ["diff-threads"],
+      "guess": {
+        "ask": "A patch says that it changes line 19. Meanwhile, somebody put 10 lines in at the top of the file. What can a program do with the patch?",
+        "options": ["Change line 19 all the same", "Find the place by the unchanged lines around it", "Nothing, the patch is worthless"],
+        "right": 1,
+        "then": "A patch brings a few unchanged lines along. Where they are found in the file, the change belongs."
+      },
+      "move": {
+        "visual": "programming-diff-hunks",
+        "say": "A file of 24 lines as a strip. Lines were [d:put in] near the top, and one line below was changed from [c:red] to [d:green]. A diff shows the parts in the [b:frames], each with its numbers. Pull the lower change.",
+        "tasks": [
+          { "check": "lower", "ask": "Let the lower frame begin 4 lines later in the new file than in the old one.", "done": "4 lines were put in above. So everything below is 4 lines lower in the new file, though the lower change itself adds nothing." },
+          { "check": "joined", "ask": "Set Context to 3, and pull the lower change up until both are in one frame.", "done": "At most 6 unchanged lines are between the two now. Each change wants 3 of them, so the frames touch and become one." },
+          { "check": "apart", "ask": "Leave the change there, and make the context smaller until there are two frames again.", "done": "With less context, fewer unchanged lines are shown, and the two changes stand alone again." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A frame is called a **hunk**. In its first line, [c:−] is for the old file and [d:+] for the new one. The first number says where the hunk begins, the second how many lines it has there. Unchanged lines count in both.",
+          "The unchanged lines around a change are its **context**, 3 on each side unless you ask for another number. Readers see where they are, and a program finds the place again. Git was given this hunk for a file that had got 10 more lines at the top, and said: `succeeded at 26 (offset 10 lines)`."
+        ],
+        "code": ["@@ -16,7 +16,7 @@", " 16", " 17", " 18", "-19", "+changed", " 20", " 21", " 22"],
+        "terms": [["Patch", "A diff in a file, to be put into effect somewhere else"], ["`-U5`", "Asks `git diff` for 5 lines of context"]],
+        "more": [
+          "A count of 1 is left out: `@@ -19 +19 @@`. In `-4,0`, 4 is the line before the place. After the second `@@`, Git often adds the line that names the function.",
+          "If the lines around a change were changed as well, a patch no longer fits, and somebody has to look. With the version before both, more can be solved: \"[[git-conflict]]\"."
+        ]
+      },
+      "questions": [
+        { "ask": "A hunk begins with `@@ -40,6 +42,9 @@`. How many lines longer does this hunk make the file?", "number": 3, "hint": "Compare the two second numbers.", "why": "6 lines became 9, so 3 more came in than went out." },
+        { "ask": "One line in the middle of a long file is changed. The diff has 3 lines of context. How many lines of the old file does the hunk have?", "number": 7, "hint": "Count above, the line itself, and below.", "why": "3 + 1 + 3 = 7." },
+        { "ask": "A diff has two hunks. The first says `@@ -5,6 +5,8 @@`, and the second begins with `@@ -50,`. In which line of the new file does the second hunk begin?", "number": 52, "hint": "How many lines did the first hunk add?", "why": "The first hunk made the file 2 lines longer. So line 50 is line 52 now." },
+        { "ask": "A hunk begins with `@@ -10,7 +10,7 @@`. What is certain?", "options": ["Nothing was changed", "As many lines came in as went out", "Exactly one line was changed"], "right": 1, "why": ["Then there would be no hunk.", "Both sides have 7 lines. The unchanged ones are the same on both.", "It can be, with 3 lines of context. It may be two lines close together as well."] }
+      ],
+      "practice": [
+        { "ask": "A hunk has 6 lines of context, 2 lines with − and 5 lines with +. What is the second number behind the −?", "number": 8, "hint": "Which lines belong to the old file?", "why": "6 + 2 = 8. For the new file it is 6 + 5 = 11." },
+        { "ask": "Two changed lines have 8 unchanged lines between them. How many lines of context are needed, at least, to show both in one hunk?", "number": 4, "hint": "Each change takes its context from the lines between.", "why": "4 + 4 = 8. With 3, two lines stay between the hunks." },
+        { "ask": "What does `@@ -0,0 +1,20 @@` say?", "options": ["A file of 20 lines was taken out", "20 lines were changed", "20 lines came in where there were none"], "right": 2, "why": ["Then the 20 would be behind the −.", "Changed lines would be in the old file too, and it has 0.", "Nothing in the old file, and 20 lines from line 1 in the new one."] },
+        { "ask": "Why does a patch have unchanged lines in it?", "options": ["So that the place is found even if the line numbers moved", "So that the whole file can be made from it", "So that the patch has a fixed length"], "right": 0, "why": ["They are looked for in the file, near the place that the numbers name.", "Most lines of the file are left out.", "Its length depends on the changes."] },
+        { "ask": "A diff has three hunks. The first adds 4 lines, and the second takes out 1. The third begins in line 80 of the old file. In which line of the new one?", "number": 83, "hint": "Add up what comes before the third hunk.", "why": "80 + 4 − 1 = 83." }
+      ],
+      "keep": "A hunk says where it begins and how many lines it has, in the old file and in the new one.",
+      "sources": [
+        "Git documentation, git-diff: -U and --inter-hunk-context",
+        "Git documentation, git-apply"
+      ]
+    },
+    {
+      "id": "diff-pack",
+      "title": "Copy this, add that",
+      "about": "Store a text as a few steps that build it from another one",
+      "minutes": 5,
+      "plain": "Delta compression",
+      "also": ["packfile", "git pack", "git gc", "delta encoding", "binary diff", "store differences", "copy and insert"],
+      "needs": ["git-commit"],
+      "guess": {
+        "ask": "Git stores every version of a large file. 100 versions differ only a little. How can they take hardly more room than one?",
+        "options": ["It keeps only the newest version", "It describes one version by pieces of another", "It stores only the lines that you typed"],
+        "right": 1,
+        "then": "\"Copy 5000 characters from there\" is a short note, no matter how long the piece is."
+      },
+      "move": {
+        "visual": "programming-diff-pack",
+        "say": "Build the new text from the old one. Pull the [e:ring] over the old text: what fits from there lights up in [a:blue]. **Copy** takes it, and **Add 1 letter** writes one that you can't copy. A dot is a space.",
+        "tasks": [
+          { "check": "piece", "ask": "Find the place from which 14 characters fit, and copy them.", "done": "The note for it takes 3 bytes: that it is a copy, from which place, and how many." },
+          { "check": "whole", "ask": "Finish the new text, with 11 bytes or less. Back takes a step away.", "done": "Two copies and 3 letters of its own. The two halves changed places, and neither had to be written out." },
+          { "check": "again", "ask": "Choose **Repeated**, and build it with 11 bytes or less.", "done": "The same piece was copied three times, the last time only its beginning. The old text has it once." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A list of such instructions is a **delta**. There are only two kinds: [a:copy] a piece of the old text, and [d:add] some bytes that come along. A copy may take any piece, in any order and as often as needed. So a part that moved costs only a few copies more, where a diff by lines takes it out and puts it in again.",
+          "To you, Git shows each version as a whole. In its store it packs them: some are kept whole, and others as a delta against one that is similar. To read such a version, Git follows the instructions."
+        ],
+        "code": ["copy 14 from place 15", "copy 15 from place 0", "add \"run\""],
+        "terms": [["Delta", "What has to be done to get from one text to the other"], ["Pack", "A file in which Git keeps many versions together"]],
+        "more": [
+          "The bytes are counted as in Git's format. 2 of them, at the start, say how long both texts are. Places are counted from 0. A number that is 0 is left out, so a copy from place 0 takes only 2 bytes. Git itself looks for equal pieces by blocks of 16 bytes, so it wouldn't try with texts this short. But it reads these 11 bytes, and gives back the new text.",
+          "A delta can build on another delta. In practice, Git mostly keeps the newest version whole, so that it is read quickly, and older ones as deltas."
+        ]
+      },
+      "questions": [
+        { "ask": "A paragraph is moved from the end of a long text to its start. What does a delta of copies need?", "options": ["Two copies or a few more", "The whole paragraph, written out", "The whole text, written out"], "right": 0, "why": ["First the paragraph, then all that was before it. The place where to copy from is free.", "The paragraph is in the old text, so it can be copied.", "All of it is in the old text, only in another order."] },
+        { "ask": "An instruction to add letters takes 1 byte, and 1 more for each letter. How many bytes does it take to add `hello`?", "number": 6, "unit": "bytes", "hint": "Count the letters, and the byte before them.", "why": "1 + 5 = 6." },
+        { "ask": "Version D is stored as a delta against C, C against B, and B against A. A is stored whole. How many deltas have to be followed to read D?", "number": 3, "hint": "Begin at A.", "why": "From A to B, from B to C, and from C to D." },
+        { "ask": "In a long text, one word in the middle is replaced by a word that isn't in the old text. How many instructions does the delta need at least?", "number": 3, "hint": "What comes before the word, and what after it?", "why": "Copy the part before, add the word, copy the part after." }
+      ],
+      "practice": [
+        { "ask": "A new text is the old one with a few words added at its end. The words aren't in the old text. How many instructions are needed at least?", "number": 2, "hint": "What can be copied in one piece?", "why": "Copy all of the old text, then add the words." },
+        { "ask": "Two pictures have no piece in common. What would a delta from one to the other look like?", "options": ["Empty", "A little longer than the second picture", "Half as long as the second picture"], "right": 1, "why": ["Then there would be no second picture.", "All of it has to be added, and the instructions take some bytes as well. So it is better stored whole.", "Nothing can be copied, so nothing is saved."] },
+        { "ask": "A copy takes 3 bytes. A piece of 2 letters is in the old text. To add them takes 1 byte and 1 for each letter. What is shorter?", "options": ["To copy them", "To add them", "Both are the same"], "right": 2, "fixed": true, "why": ["A copy takes 3 bytes. How many does it take to add 2 letters?", "1 + 2 = 3 bytes. How many does a copy take?", "Both take 3 bytes. From 3 letters on, the copy is shorter."] },
+        { "ask": "Many stores keep the newest version whole and older ones as deltas. What is good about it?", "options": ["The newest version is read most, and needs no steps", "Older versions aren't needed any more", "A delta works in one direction only"], "right": 0, "why": ["No instruction has to be followed for it. An old version takes a little longer.", "They can be read, or nobody would keep them.", "A delta could be made from old to new as well. It is a choice."] },
+        { "ask": "Each of 100 versions of a file has 20 000 bytes. One is stored whole, and each of the other 99 as a delta of 100 bytes. How many bytes is that?", "number": 29900, "within": 0, "unit": "bytes", "hint": "99 deltas, and one whole file.", "why": "20 000 + 99 · 100 = 29 900. Stored whole, it would be 2 million." }
+      ],
+      "keep": "A text that is like another one can be stored as copies of its pieces and the few letters that are missing.",
+      "sources": [
+        "Git documentation, gitformat-pack: Deltified representation",
+        "Git documentation, pack-heuristics",
+        "Git source code, diff-delta.c"
+      ]
+    }
+  ]
+}
