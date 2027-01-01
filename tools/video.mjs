@@ -137,6 +137,8 @@ async function look(page, key, plan) {
     }
     if (task && (box[0] < safe[0] - 1 || box[1] < safe[1] - 1 || box[2] > safe[2] + 1 || box[3] > safe[3] + 1)) bad.push(`${t.toFixed(1)} s, the drawing is outside the safe area: ${box}`);
   }
+  const gone = await page.js(`['card', 'text', 'muted', 'accent', 'good', 'warn', 'bad', 'info', 'link'].filter((n) => !getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim())`);
+  if (gone.length) bad.push(`has no color for ${gone.join(', ')}: those things are black`);
   if (plan.size.wide < 300) bad.push(`the drawing is only ${Math.round(plan.size.wide * 2)} px wide`);
   if (plan.seconds > 60) bad.push(`takes ${Math.round(plan.seconds)} s`);
   return bad;

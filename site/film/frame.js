@@ -11,6 +11,8 @@ const THEMES = {
   light: { card: '#faf4ed', text: '#575279', muted: '#6a6685', accent: '#a5536b', 'on-accent': '#fffaf3', tile: '#57527914', line: '#dfdad9', good: '#4c6e54', warn: '#8a5408', bad: '#b4375c', info: '#30687f', link: '#7a5f9a' },
 };
 const root = document.getElementById('lesson'), finger = document.getElementById('finger'), style = document.documentElement.style;
+// A stylesheet, as in Kolahal: the lesson (readable() in kit.js) puts colors that can't be read right on :root's own style, and takes them away again.
+const theme = document.head.appendChild(document.createElement('style'));
 for (const [name, value] of [['left', SAFE.left / HALF], ['top', SAFE.top / HALF], ['end', SAFE.right / HALF], ['foot', SAFE.bottom / HALF], ['wide', WIDE], ['high', HIGH]]) style.setProperty(`--${name}`, `${value}px`);
 
 const ease = (p) => (p <= 0 ? 0 : p >= 1 ? 1 : p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2);
@@ -452,7 +454,7 @@ const film = {
     film.pause();
     trying = false;
     F?.now?.stage.stop();
-    for (const [k, v] of Object.entries(THEMES[options.theme ?? 'dark'])) style.setProperty(`--${k}`, v);
+    theme.textContent = `:root{${Object.entries(THEMES[options.theme ?? 'dark']).map(([k, v]) => `--${k}:${v}`).join(';')}}`;
     style.colorScheme = options.theme ?? 'dark';
     finger.style.opacity = 0;
     F = null;
