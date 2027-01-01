@@ -1,0 +1,305 @@
+{
+  "id": "amplifiers",
+  "title": "Transistor amplifiers",
+  "about": "Where to let a transistor work, what it gains there, and what that costs",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "amp-load-line",
+      "title": "The line of the load",
+      "about": "Find the voltage where one current suits both",
+      "minutes": 6,
+      "plain": "Load line and operating point",
+      "also": ["load line", "q point", "quiescent point", "drain resistor", "common source amplifier", "bias point", "graphical solution"],
+      "needs": ["fet-regions"],
+      "guess": {
+        "ask": "A resistor and a transistor lie in series on 10 V, and the transistor is on. What settles how many volts the transistor keeps?",
+        "options": ["Both together: the same current has to suit both", "The transistor alone, through its gate", "Nothing: each gets half, 5 V"],
+        "right": 0,
+        "then": "The same current runs through both. Each of them allows only certain pairs of voltage and current, and one pair suits both."
+      },
+      "move": {
+        "visual": "engineering-amp-load-line",
+        "say": "Pull the [e:point] to try a voltage for the transistor. The dots say which current the [a:transistor] and the [b:resistor] would then have. Only one current can run through both.",
+        "tasks": [
+          { "check": "meet", "ask": "Leave the gate at 3 V and the resistor at 2 kΩ. Find the voltage at which both have the same current.", "done": "6 V. The transistor keeps 6 V, the resistor takes the other 4 V, and 2 mA run through both." },
+          { "check": "more", "ask": "Raise the gate to 4 V, and find the voltage again.", "done": "2 V and 4 mA. A higher voltage at the gate gives a lower one at the transistor." },
+          { "check": "steep", "ask": "Go back to 3 V at the gate. Take 1 kΩ, and find the voltage.", "done": "8 V, though the current is 2 mA as with 2 kΩ. The line is steeper: in 1 kΩ, 2 mA use up only 2 V." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The [b:resistor] gets what the transistor leaves over. So its current is a straight line over the voltage of the transistor: the **load line**. It ends at 10 V, where no current flows, and at the current that would flow with nothing left for the transistor.",
+          "The [a:transistor] has its own curve for each voltage at the gate, as in \"[[fet-regions]]\". Where line and curve cross is the **operating point**, also called the working point.",
+          "Another gate voltage moves this point along the line. Another resistor tilts the line around its end at 10 V."
+        ],
+        "formula": ["\\b{I_D} = \\frac{V_{DD} - V_{DS}}{R_D}"],
+        "terms": [
+          ["$V_{DD}$", "Voltage of the supply, here 10 V"],
+          ["$V_{DS}$", "Voltage from drain to source: what the transistor keeps"],
+          ["$R_D$", "Resistor between supply and drain"]
+        ],
+        "more": [
+          "The transistor has a threshold of 1 V and $k$ = 1 mA/V². Its current is taken as constant in saturation, which is a model: in a real one it still rises a little.",
+          "The line works for anything in series with a resistor: a diode, a lamp, a bipolar transistor. If a next stage takes signal current too, the signal follows a second, steeper line through the same point."
+        ]
+      },
+      "questions": [
+        { "ask": "A transistor and a resistor of 3 kΩ lie in series on 12 V. At what current does the load line meet the current axis, in mA?", "number": 4, "unit": "mA", "hint": "There the transistor keeps 0 V.", "why": "12 V ÷ 3 kΩ = 4 mA." },
+        { "ask": "A transistor and a resistor of 2 kΩ lie in series on 12 V, and 2.5 mA run through both. How many volts does the transistor keep?", "number": 7, "unit": "V", "hint": "First the voltage over the resistor.", "why": "2.5 mA · 2 kΩ = 5 V over the resistor, and 12 V − 5 V = 7 V." },
+        { "ask": "An n-channel transistor has its source at 0 V and a resistor from its drain to the supply. The gate voltage rises, and more current flows. What does the voltage at the drain do?", "options": ["It falls", "It rises", "It stays as it is"], "right": 0, "why": ["More current takes more voltage over the resistor, and less is left at the drain.", "The supply is fixed. More current means a larger drop over the resistor, not a smaller one.", "That would need a resistor whose voltage doesn't depend on its current."] },
+        { "ask": "The resistor of a transistor stage is replaced by a larger one, with the same supply. What happens to the load line?", "options": ["It gets flatter and keeps its end on the voltage axis", "It gets steeper and keeps its end on the voltage axis", "It moves to the left and stays parallel"], "right": 0, "why": ["With no current the transistor still has the whole supply voltage. The other end sinks, since V ÷ R is smaller.", "A steeper line means more current for each volt: a smaller resistor.", "Parallel lines belong to the same resistor with different supplies."] }
+      ],
+      "practice": [
+        { "ask": "A transistor stage on 15 V should keep 6 V at the transistor with a current of 3 mA. What resistor is needed, in kΩ?", "number": 3, "unit": "kΩ", "hint": "The resistor gets the rest of the voltage.", "why": "15 V − 6 V = 9 V, and 9 V ÷ 3 mA = 3 kΩ." },
+        { "ask": "A transistor lies in series with 4.5 kΩ on 9 V. What current can't be exceeded, whatever the gate does? In mA.", "number": 2, "unit": "mA", "hint": "The transistor can keep 0 V at the least.", "why": "9 V ÷ 4.5 kΩ = 2 mA." },
+        { "ask": "A MOSFET has $k$ = 2 mA/V² and is 1.0 V above its threshold. It lies in series with 5 kΩ on 10 V. How many volts does it keep?", "number": 5, "unit": "V", "hint": "In saturation the current is $\\frac{k}{2} V_\\text{ov}^2$.", "why": "1 mA, so 5 V over the resistor and 5 V over the transistor. 5 V is more than 1.0 V, so it is in saturation, as assumed." },
+        { "ask": "The transistor of a stage on 12 V is switched off, and no current flows. How many volts lie between its drain and its source?", "number": 12, "unit": "V", "hint": "What does a resistor take without a current?", "why": "Without a current the resistor takes nothing, and all 12 V is left for the transistor." },
+        { "ask": "You guess a voltage for the drain. With it, 3 mA would come through the resistor from the supply, but the transistor would let only 2 mA through. Where is the true voltage?", "options": ["Higher than the guess", "Lower than the guess", "At the guess"], "right": 0, "why": ["More would arrive at the drain than leaves it, so its voltage rises. Then the resistor brings less, until both agree.", "At a lower voltage the resistor would bring even more than 3 mA, and the transistor wouldn't let more through than now.", "At the true voltage both currents are equal."] },
+        { "ask": "The supply of a transistor stage is raised from 10 V to 12 V, and the resistor stays. What does the load line do?", "options": ["It moves to the right and stays parallel", "It turns around its end at 10 V", "It stays, and only the curves of the transistor move"], "right": 0, "why": ["Its slope comes from the resistor alone. Its end on the voltage axis is the supply.", "It turns when the resistor changes.", "The curves belong to the transistor, which hasn't changed."] }
+      ],
+      "keep": "With a resistor in series, a transistor works where its curve crosses the load line: there one current suits both.",
+      "sources": ["Wikipedia, Load line (electronics)", "J. M. Fiore, Semiconductor Devices: Theory and Application, section 8.3: class A operation and load lines", "Wikipedia, MOSFET: modes of operation"]
+    },
+    {
+      "id": "amp-working-point",
+      "title": "A working point in the middle",
+      "about": "Pull the point until the wave is whole",
+      "minutes": 6,
+      "plain": "Bias, cutoff and clipping",
+      "also": ["biasing", "clipping", "distortion", "cutoff", "class a amplifier", "transfer characteristic", "overdrive", "why does it sound distorted"],
+      "needs": ["amp-load-line"],
+      "guess": {
+        "ask": "An amplifier is a resistor at the supply with an n-channel transistor below it. Its output wave is flat at the top, though the input wave is whole. What happened?",
+        "options": ["The transistor was off for a part of each wave", "The input wave was too small", "The transistor was fully on for a part of each wave"],
+        "right": 0,
+        "then": "With the transistor off no current flows, and the output stands at the voltage of the supply. It can't go higher."
+      },
+      "move": {
+        "visual": "engineering-amp-working-point",
+        "say": "The [b:wave at the gate] comes from below, meets the curve and leaves to the right as the [a:wave at the drain]. Pull the [e:working point] along the curve.",
+        "tasks": [
+          { "check": "whole", "ask": "The top of the wave is cut. Keep ± 0.2 V, and pull the point until nothing is cut.", "done": "Now the gate stays above the threshold of 1 V, and below about 2.06 V, where the curve turns flat." },
+          { "check": "low", "ask": "Pull the point on, until the bottom is cut.", "done": "The gate goes beyond 2.06 V. There the drain is down to about 1 V already and has hardly any room to fall." },
+          { "check": "large", "ask": "Make the input ± 0.4 V. Find a place where neither end is cut.", "done": "Between 1.4 V and 1.65 V both ends have room. The larger the signal, the smaller the choice." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Below the threshold the transistor is off: **cutoff**. The drain stands at 10 V, whatever the gate does. Far above it the transistor is in the triode region: the drain is near 0 V and hardly moves. Only between them does the output follow.",
+          "So a steady voltage is put on the gate, the **bias**, and the signal comes on top of it. The bias puts the [e:working point] where the signal has room to both sides. If it goes too far, its ends are cut off: **clipping**.",
+          "The wave comes out upside down: when the gate goes up, the drain goes down. And even a whole wave isn't a true copy here, since the curve is bent. What helps is in \"[[amp-small-signal]]\"."
+        ],
+        "formula": ["\\a{V_{DS}} = V_{DD} - R_D \\cdot \\frac{k}{2} \\left( \\b{V_{GS}} - V_\\text{th} \\right)^2"],
+        "terms": [
+          ["Bias", "The steady voltage or current without a signal"],
+          ["The formula", "Holds from the threshold on, as long as the transistor is in saturation"]
+        ],
+        "more": [
+          "Calculated for 10 V, a resistor of 2 kΩ, a threshold of 1 V and $k$ = 8 mA/V². In books on bipolar transistors, \"saturation\" is the name for the other end, where the transistor is fully on.",
+          "A working point in the middle costs a steady current, even in silence. Many power amplifiers therefore use two transistors that take turns, roughly one for each half of the wave."
+        ]
+      },
+      "questions": [
+        { "ask": "The output of an amplifier follows its input as long as the gate is between 1.0 V and 3.0 V. To what voltage do you set the bias, so that the largest wave gets through whole?", "number": 2, "unit": "V", "hint": "The same room to both sides.", "why": "In the middle, at 2.0 V. Then the wave may swing by 1.0 V to each side." },
+        { "ask": "An n-channel transistor with a threshold of 1.0 V has a resistor from drain to supply. Its gate is biased at 1.3 V, and the signal swings by ± 0.5 V. Up to 2.5 V at the gate the output follows. What does the wave at the drain look like?", "options": ["It is cut at the top", "It is cut at the bottom", "It is whole, only smaller"], "right": 0, "why": ["The gate goes down to 0.8 V. There the transistor is off, and the drain stands at the supply voltage.", "The bottom belongs to the highest gate voltage, 1.8 V, where the output still follows.", "Below the threshold the drain doesn't follow, so a part of the wave is missing."] },
+        { "ask": "A microphone gives a few millivolts, sometimes above zero and sometimes below. Why is a steady voltage added before this goes to the gate of an n-channel transistor with a threshold of 1 V?", "options": ["Around 0 V the transistor is off and wouldn't react", "The steady voltage makes the signal of the microphone larger", "The transistor would break with voltages below zero"], "right": 0, "why": ["With the bias the gate moves where the current follows it.", "It only shifts the signal. The gain comes from the transistor and its resistor.", "A few millivolts below zero do no harm. They only have no effect."] },
+        { "ask": "The output of an amplifier rests at 7 V. It can move between 2 V and 10 V. By how many volts may a wave swing to each side without being cut?", "number": 3, "unit": "V", "hint": "Look at the nearer end.", "why": "Up there are 3 V of room, down 5 V. The smaller one decides." }
+      ],
+      "practice": [
+        { "ask": "The output of an amplifier follows its input between 1.0 V and 3.0 V at the gate. The bias is 2.2 V. By how many volts may the input swing to each side?", "number": 0.8, "unit": "V", "hint": "The nearer end decides.", "why": "3.0 V − 2.2 V = 0.8 V. To the other side there would be 1.2 V." },
+        { "ask": "An n-channel transistor has a resistor from drain to supply. Its output wave is cut at the bottom only. Which change helps?", "options": ["A lower bias at the gate", "A higher bias at the gate", "A larger signal at the gate"], "right": 0, "why": ["The bottom is cut when the transistor is fully on. A lower bias keeps the gate away from there.", "That brings the gate even further to where the transistor is fully on.", "A larger signal goes further beyond both ends."] },
+        { "ask": "An n-channel transistor has a resistor from drain to supply, and a whole wave comes out. When is the voltage at the drain highest?", "options": ["When the voltage at the gate is lowest", "When the voltage at the gate is highest", "When the voltage at the gate passes its bias"], "right": 0, "why": ["Then the current is smallest and the resistor takes the least.", "Then the current is largest, and the drain is at its lowest.", "There the drain is at its value without a signal."] },
+        { "ask": "An amplifier has 10 V, a resistor of 2 kΩ, and a transistor with $k$ = 8 mA/V² that is 0.50 V above its threshold. At how many volts does the drain rest?", "number": 8, "unit": "V", "hint": "The current is $\\frac{k}{2} V_\\text{ov}^2$.", "why": "4 mA/V² · 0.25 V² = 1 mA. In 2 kΩ that takes 2 V, and 8 V is left." },
+        { "ask": "An amplifier is biased in the middle of its range, and both ends of its output wave are cut equally. What helps?", "options": ["A smaller input signal", "A higher bias", "A lower bias"], "right": 0, "why": ["The wave is larger than the whole range. Only a smaller one fits, or another supply.", "Then the bottom would be cut even more.", "Moving away from the middle takes room from one side."] },
+        { "ask": "The output of an amplifier follows its input between 1.0 V and 2.0 V at the gate. The input swings by ± 0.3 V. What is the highest bias at which nothing is cut?", "number": 1.7, "unit": "V", "hint": "The bias and the swing together may reach the upper end.", "why": "2.0 V − 0.3 V = 1.7 V. The lowest one is 1.0 V + 0.3 V = 1.3 V." }
+      ],
+      "keep": "The bias holds a transistor where the signal has room to both sides. Beyond its range the wave is cut off.",
+      "sources": [
+        "J. M. Fiore, Semiconductor Devices: Theory and Application, section 8.3: the point in the middle of the load line, and clipping at both ends",
+        "Wikipedia, Load line (electronics)",
+        "Wikipedia, MOSFET: modes of operation"
+      ]
+    },
+    {
+      "id": "amp-small-signal",
+      "title": "A small signal on a large one",
+      "about": "Magnify a curve until it is straight",
+      "minutes": 7,
+      "plain": "Transconductance and gain",
+      "also": ["small signal model", "transconductance", "gm", "voltage gain", "linearization", "common source gain", "small-signal analysis"],
+      "needs": ["amp-working-point"],
+      "guess": {
+        "ask": "The current of a transistor follows its gate along a bent curve. How can an amplifier still give a nearly true copy of a signal?",
+        "options": ["The signal is so small that its piece of the curve is nearly straight", "The resistor bends the curve back", "The signal is so large that the bend doesn't matter"],
+        "right": 0,
+        "then": "The smaller the piece of a smooth curve, the less it differs from its tangent."
+      },
+      "move": {
+        "visual": "engineering-amp-small-signal",
+        "say": "The square on the right magnifies the piece of the [a:curve] that the signal uses. The [c:dashed line] is its tangent. Make the signal smaller, and watch what comes [d:out] below.",
+        "tasks": [
+          { "check": "small", "ask": "Make the signal small enough that curve and tangent look the same: ± 20 mV or less.", "done": "For a signal this small, one number says what the transistor does: the slope of the line. The wave comes out in nearly its true shape." },
+          { "check": "twice", "ask": "Pull the [b:working point] until the gain is −16.", "done": "2.0 V. That is 1 V above the threshold, not 0.5 V as at the start. The slope has doubled, and the steady current is 4 mA, not 1 mA." },
+          { "check": "wide", "ask": "Stay there, and make the signal ± 500 mV.", "done": "At both ends the curve lies 1 mA above the line, and the line goes up or down by 4 mA there. So the change of the current is off by up to a quarter. On 10 V, the bottom of the wave is cut off as well." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The voltages are split into two parts: the large, steady one of the [b:working point], and the small one of the signal. For the small part the curve is replaced by its tangent.",
+          "The slope of the tangent is the **transconductance** $g_m$: how much the current changes for each volt at the gate. The resistor turns this change of current into a change of voltage. Together they give the [d:gain].",
+          "The minus says that the output goes down when the input goes up. The power of the larger signal comes from the supply: the transistor only steers it."
+        ],
+        "formula": ["\\c{g_m} = k \\cdot V_\\text{ov} = \\frac{2 I_D}{V_\\text{ov}}", "\\d{\\frac{v_\\text{out}}{v_\\text{in}}} = -\\c{g_m} \\cdot R_D"],
+        "terms": [
+          ["$V_\\text{ov}$", "Voltage of the gate above the threshold"],
+          ["$v_\\text{in}$, $v_\\text{out}$", "The small parts at gate and drain"]
+        ],
+        "more": [
+          "Here $k$ is 8 mA/V² and the resistor 2 kΩ. The magnified square shows the transistor's curve alone. The wave below it is that of the whole amplifier on 10 V, so a large signal can be cut off there, as in \"[[amp-working-point]]\". The input is always drawn equally high, and the output to the same scale.",
+          "Left out: a real transistor in saturation is no perfect current source, which makes the gain smaller. In a bipolar transistor the curve is steeper at the same current, and $g_m$ is the current divided by about 26 mV at room temperature."
+        ]
+      },
+      "questions": [
+        { "ask": "A transistor has $g_m$ = 5 mA/V, and a resistor of 4 kΩ from its drain to the supply. How many times as large as the input is the output? Without the sign.", "number": 20, "hint": "$g_m \\cdot R_D$", "why": "5 mA/V · 4 kΩ = 20." },
+        { "ask": "A MOSFET in saturation has $k$ = 4 mA/V² and is 0.50 V above its threshold. How large is $g_m$ in mA/V?", "number": 2, "unit": "mA/V", "hint": "$g_m = k \\cdot V_\\text{ov}$", "why": "4 mA/V² · 0.50 V = 2 mA/V." },
+        { "ask": "The signal behind an amplifier has more power than the one before it. Where does that power come from?", "options": ["From the supply", "From the transistor itself", "From the gate voltage of the working point"], "right": 0, "why": ["The transistor steers a current that the supply drives.", "A transistor has no store of energy. It turns some into heat.", "Into a MOSFET's gate no steady current flows, so that source gives no steady power."] },
+        { "ask": "Why does a transistor amplifier without any correction distort a large signal more than a small one?", "options": ["A large signal uses a longer, more bent piece of the curve", "A large signal changes the threshold of the transistor", "A large signal passes the transistor faster"], "right": 0, "why": ["The difference between curve and tangent grows with the square of the signal.", "In this model the threshold is fixed. The bend of the curve is enough to distort.", "Speed is a matter of frequency, not of size."] }
+      ],
+      "practice": [
+        { "ask": "A MOSFET in saturation carries 2 mA and is 0.40 V above its threshold. How large is $g_m$ in mA/V?", "number": 10, "unit": "mA/V", "hint": "$g_m = \\frac{2 I_D}{V_\\text{ov}}$", "why": "2 · 2 mA ÷ 0.40 V = 10 mA/V." },
+        { "ask": "An amplifier has a gain of −30. Its input swings by ± 5 mV. By how many millivolts does its output swing to each side?", "number": 150, "unit": "mV", "hint": "The minus says only that it is upside down.", "why": "30 · 5 mV = 150 mV." },
+        { "ask": "The current of a MOSFET in saturation is made 4 times as large by a higher gate voltage. By what factor does $g_m$ grow?", "number": 2, "hint": "The current goes with the square of $V_\\text{ov}$.", "why": "$V_\\text{ov}$ doubles, and $g_m = k \\cdot V_\\text{ov}$ doubles with it." },
+        { "ask": "A transistor has $g_m$ = 4 mA/V. What resistor at the drain gives a gain of −12, in kΩ?", "number": 3, "unit": "kΩ", "hint": "$g_m \\cdot R_D$ = 12", "why": "12 ÷ 4 mA/V = 3 kΩ." },
+        { "ask": "In a bipolar transistor $g_m$ is the current divided by 26 mV at room temperature. How large is $g_m$ at 2.6 mA, in mA/V?", "number": 100, "unit": "mA/V", "hint": "26 mV is 0.026 V.", "why": "2.6 mA ÷ 0.026 V = 100 mA/V." },
+        { "ask": "The gain of an amplifier is −10. The input rises by 3 mV. What does the output do?", "options": ["It falls by 30 mV", "It rises by 30 mV", "It falls to −30 mV"], "right": 0, "why": ["The gain is about changes: ten times as much, in the other direction.", "That would be a gain of +10.", "It changes by −30 mV from where it stood, for example from 5.00 V to 4.97 V."] }
+      ],
+      "keep": "For a small signal a transistor acts like a straight line. Its slope, times the resistor, is the gain.",
+      "sources": [
+        "J. M. Fiore, Semiconductor Devices: Theory and Application, section 13.2: MOSFET common source amplifiers, where k is half of the one used here",
+        "Wikipedia, Transconductance, and Common source",
+        "C. G. Fonstad, 6.012 Microelectronic Devices and Circuits, MIT OpenCourseWare, fall 2009, lecture 19: differential amplifiers, slide 5 with the gains of single stages"
+      ]
+    },
+    {
+      "id": "amp-miller",
+      "title": "A small capacitor that acts large",
+      "about": "Pull the pivot of a seesaw, and lose bandwidth",
+      "minutes": 7,
+      "plain": "Miller effect",
+      "also": ["miller capacitance", "bandwidth of an amplifier", "cascode", "gate drain capacitance", "high frequency response", "gain bandwidth", "corner frequency"],
+      "needs": ["amp-small-signal", "alternating-filter"],
+      "guess": {
+        "ask": "In an amplifier with a gain of −50, 2 pF lie between input and output. At the input they act like about 100 pF. Why?",
+        "options": ["Their other side moves 50 times as far, in the opposite direction", "The transistor makes its capacitors larger when it is on", "The current of the output runs back through the input"],
+        "right": 0,
+        "then": "For each millivolt at the input, the voltage over the capacitor changes by 51 mV. So it takes 51 times the charge."
+      },
+      "move": {
+        "visual": "engineering-amp-miller",
+        "say": "The [b:gate] goes up, and the [a:drain] goes down. Pull the [e:pivot] to the left for more gain. In red: the voltage over the small capacitor between the two.",
+        "tasks": [
+          { "check": "two", "ask": "Pull the pivot until the gain is −2.", "done": "The gate goes up by 10 mV, the drain down by 20 mV: 30 mV between them. The capacitor takes 3 times the charge it would take if the drain stood still." },
+          { "check": "large", "ask": "Now pull it until the 2 pF act like 16 pF or more.", "done": "The [d:corner], from which on the gain falls, has gone below 0.8 MHz. All this charge has to come through the resistance before the gate." },
+          { "check": "best", "ask": "Find the largest gain with which the corner is still at 1 MHz or higher.", "done": "−4, with the corner at about 1.06 MHz. With −5 it would be at 0.94 MHz." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Between the gate and the drain of a transistor there is always a small capacitance $C_{gd}$. Its far side is at the output, which moves the other way. So its voltage changes by [c:1 + the gain] times the input, the gain taken without its sign.",
+          "That takes more charge, as if the capacitor were larger by this factor: the **Miller effect**.",
+          "This charge comes through the resistance of the source of the signal. Resistance and capacitance make a low-pass filter, as in \"[[alternating-filter]]\". More gain, a lower corner. The seesaw holds well below this corner: near it the drain swings less and lags behind.",
+          "A remedy is the **cascode**: a second transistor above the first holds its drain nearly still and passes the current on."
+        ],
+        "formula": ["\\c{C_M} = C_{gd} \\cdot \\left( 1 + \\left| A \\right| \\right)", "\\d{f} = \\frac{1}{2\\pi R \\left( C_{gs} + \\c{C_M} \\right)}"],
+        "terms": [
+          ["$A$", "Gain at low frequencies, here −1 to −9"],
+          ["$R$", "Resistance of the source of the signal, here 10 kΩ"],
+          ["$C_{gs}$", "Capacitance from gate to source, here 5 pF"]
+        ],
+        "more": [
+          "The formula for the corner is Miller's approximation. It leaves out what the capacitances do at the output, which sets a limit of its own."
+        ]
+      },
+      "questions": [
+        { "ask": "An amplifier has a gain of −19, and 3 pF between its input and its output. Like how many picofarads do they act at the input?", "number": 60, "unit": "pF", "hint": "1 + the gain without its sign.", "why": "3 pF · (1 + 19) = 60 pF." },
+        { "ask": "The gate of an amplifier rises by 5 mV, and its gain is −10. By how many millivolts does the voltage between gate and drain change?", "number": 55, "unit": "mV", "hint": "One side goes up, the other down.", "why": "5 mV up and 50 mV down: 55 mV." },
+        { "ask": "A source follower has a gain of nearly +1: its output moves along with its input. How does a capacitor between its input and its output act at the input?", "options": ["Nearly as if it weren't there", "As if it were twice as large", "As large as it is"], "right": 0, "why": ["Both sides move together, so its voltage hardly changes and it hardly needs any charge.", "That would be right for a gain of −1, where the other side moves the opposite way.", "That would be right if its other side stood still."] },
+        { "ask": "How does a cascode give an amplifier more bandwidth?", "options": ["It keeps the drain of the first transistor nearly still", "It removes the capacitance between gate and drain", "It gives the first transistor a larger gain of its own"], "right": 0, "why": ["The swing happens at the second transistor, whose gate is held at a steady voltage.", "The capacitance is still there. Only the voltage over it changes less.", "The first transistor alone has less voltage gain than before, and this is what helps."] }
+      ],
+      "practice": [
+        { "ask": "A signal comes through 1 kΩ to an input with 160 pF in all. At what frequency is the corner, in MHz? Round to one decimal place.", "number": 1, "within": 0.05, "unit": "MHz", "hint": "$f = \\frac{1}{2\\pi R C}$", "why": "1 ÷ (2π · 1000 Ω · 160 pF) ≈ 995 kHz, about 1.0 MHz." },
+        { "ask": "2 pF between input and output of an amplifier act like 50 pF at the input. The output is upside down. How large is the gain, without its sign?", "number": 24, "hint": "50 ÷ 2 is 1 + the gain.", "why": "50 ÷ 2 = 25, and 25 − 1 = 24." },
+        { "ask": "The corner of an amplifier is set by the resistance before its gate and the capacitance there. The resistance is halved. What does the corner do?", "options": ["It goes to twice the frequency", "It goes to half the frequency", "It stays, and the gain is halved"], "right": 0, "why": ["The same charge comes through half the resistance in half the time.", "Less resistance makes the input faster, not slower.", "The gain at low frequencies comes from the transistor and the resistor at its drain."] },
+        { "ask": "The gain of an amplifier is changed from −9 to −19. By what factor does the capacitance that its gate-drain capacitor adds at the input grow?", "number": 2, "hint": "1 + 9 and 1 + 19.", "why": "20 ÷ 10 = 2." },
+        { "ask": "2 pF between gate and drain act like 20 pF at the gate. What has changed in the capacitor itself?", "options": ["Nothing: only the voltage over it changes more", "Its plates have come closer", "It is charged to a higher steady voltage"], "right": 0, "why": ["Its capacitance is still 2 pF. It takes 10 times the charge because its voltage changes by 10 times the input.", "Nothing in the capacitor moves.", "A steady voltage needs no charge once it is there. What counts is the change with each wave."] },
+        { "ask": "The gain of an amplifier is −4. From its gate to its source there are 5 pF, from its gate to its drain 2 pF. Like how many picofarads do both together act at the gate?", "number": 15, "unit": "pF", "hint": "Only the one between gate and drain acts larger.", "why": "2 pF · (1 + 4) = 10 pF, and 10 pF + 5 pF = 15 pF." }
+      ],
+      "keep": "If the output swings against the input, a small capacitor between them acts larger by 1 + gain, and that costs bandwidth.",
+      "sources": [
+        "C. G. Fonstad, 6.012 Microelectronic Devices and Circuits, MIT OpenCourseWare, fall 2009, lecture 23: the Miller effect, slides 13 and 14, and the cascode",
+        "Wikipedia, Miller effect, and Common source"
+      ]
+    },
+    {
+      "id": "amp-pair",
+      "title": "Only the difference counts",
+      "about": "Two transistors that share one current",
+      "minutes": 7,
+      "plain": "Differential pair",
+      "also": ["differential amplifier", "long-tailed pair", "source-coupled pair", "common mode", "common-mode rejection", "cmrr", "tail current", "input stage of an op-amp"],
+      "needs": ["amp-small-signal"],
+      "guess": {
+        "ask": "Two wires side by side bring the signal of a sensor. On the way both pick up the same hum. How can an amplifier get rid of it?",
+        "options": ["By amplifying only the difference between the wires", "By amplifying the sum of both wires", "By amplifying each wire as much as it can"],
+        "right": 0,
+        "then": "In the difference, what is equal on both cancels. The signal, which is different on the two, is left."
+      },
+      "move": {
+        "visual": "engineering-amp-pair",
+        "say": "Pull gate [b:A] and gate [a:B] up and down. Both transistors share 2 mA. The bars that hang from the top show the voltage over each resistor: the wider, the more current.",
+        "tasks": [
+          { "check": "both", "ask": "Raise both gates from 3 V to 4 V, one after the other.", "done": "Each has 1 mA again, and the outputs stand where they stood. Only the [d:source] that they share has gone up with them, by 1 V." },
+          { "check": "all", "ask": "Pull A down, until B has the whole 2 mA.", "done": "From about 0.7 V of difference on, B has it all. The output of A is at 10 V, that of B at 4 V, and pulling further changes neither." },
+          { "check": "little", "ask": "Put A 0.2 V above B, at any height.", "done": "The outputs are about 2.4 V apart, about 12 times as much. How high the two gates stand makes no difference." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **differential pair**. The sources of both transistors are joined, and a circuit below them lets exactly 2 mA through: the **tail current**. What one gets, the other loses.",
+          "If both gates rise together, their [d:common source] rises with them. The voltage from gate to source stays, so nothing else changes. This is the **common mode**: hum on both wires, for example.",
+          "If one gate is higher, its transistor takes current from the other. Its own output falls, and the other one rises. For small differences that is a gain like the one in \"[[amp-small-signal]]\".",
+          "Most op-amps begin with such a pair: see \"[[supply-opamp-rules]]\"."
+        ],
+        "formula": ["V_\\text{out B} - V_\\text{out A} \\approx g_m R_D \\cdot \\left( \\b{V_A} - \\a{V_B} \\right)"],
+        "terms": [
+          ["Common mode", "The mean of both inputs: what they have in common"],
+          ["CMRR", "How many times stronger a difference comes through than the common part, usually given in decibels"]
+        ],
+        "more": [
+          "Here the supply is 10 V, each resistor 3 kΩ, the threshold 1 V and $k$ = 8 mA/V². In balance $g_m$ is 4 mA/V, so the gain is 12.",
+          "In a real pair the tail current changes a little with the height of the source, and the two halves aren't quite equal. So a trace of the common part gets through. And the gates can't go to any height: the tail and the transistors each need some voltage of their own."
+        ]
+      },
+      "questions": [
+        { "ask": "A differential pair has a tail current of 4 mA, and both inputs have the same voltage. How many milliamperes run through each transistor?", "number": 2, "unit": "mA", "hint": "Both halves are equal.", "why": "The 4 mA is shared equally, 2 mA each." },
+        { "ask": "A differential pair gives 40 times the difference of its inputs. They are at 2.505 V and 2.500 V. How far apart are the outputs, in millivolts?", "number": 200, "unit": "mV", "hint": "First the difference of the inputs.", "why": "5 mV · 40 = 200 mV. The 2.5 V that both have don't matter." },
+        { "ask": "Both inputs of an ideal differential pair rise by 0.3 V at the same time, within the range where it works. What do the outputs do?", "options": ["They stay where they are", "Both fall by the same amount", "One falls and the other rises"], "right": 0, "why": ["The common source rises by 0.3 V too, so each transistor keeps its current.", "For this both currents would have to grow, but their sum is fixed by the tail.", "That happens when the inputs differ."] },
+        { "ask": "An amplifier passes on a difference 1000 times larger, and the common part 0.1 times as large. How many decibels is its common-mode rejection?", "number": 80, "unit": "dB", "hint": "The ratio first, then $20 \\log_{10}$ of it.", "why": "1000 ÷ 0.1 = 10 000 = $10^4$, and 20 · 4 = 80 dB." }
+      ],
+      "practice": [
+        { "ask": "The inputs of a differential amplifier are at 3.002 V and 2.998 V. How large is the difference that it amplifies, in millivolts?", "number": 4, "unit": "mV", "hint": "Subtract.", "why": "3.002 V − 2.998 V = 0.004 V = 4 mV. Their common part is 3.000 V." },
+        { "ask": "A differential pair on 12 V has resistors of 4 kΩ and a tail current of 2 mA. One transistor has taken all the current. At how many volts is its output?", "number": 4, "unit": "V", "hint": "The whole 2 mA run through its resistor.", "why": "2 mA · 4 kΩ = 8 V, and 12 V − 8 V = 4 V." },
+        { "ask": "Why does a differential pair have a constant current below its sources, and not a wire to ground?", "options": ["So that one side can gain only what the other loses", "So that more current flows through both", "So that the gates need no voltage"], "right": 0, "why": ["With both sources on ground each transistor would work alone, and a common hum would be amplified as well.", "The constant current is a limit, not an addition.", "The gates still have to be above the threshold, measured from the source."] },
+        { "ask": "The tail of a differential pair is only a resistor to ground. Both inputs rise together. What happens?", "options": ["The total current grows a little, and both outputs fall", "The outputs move apart", "Nothing at all, as with a constant current"], "right": 0, "why": ["The common source rises, and more voltage over the resistor means more current. So a part of the common mode gets through.", "Both sides are equal, so both outputs move the same way.", "A resistor takes more current when its voltage rises. A constant current source doesn't."] },
+        { "ask": "A cable for a differential signal has its two wires twisted around each other. What is this good for?", "options": ["Both pick up nearly the same hum, and the difference cancels it", "The wires pick up no hum at all", "The signal becomes larger on the way"], "right": 0, "why": ["Each wire is as often near the source of the hum as the other one.", "They still pick it up. What matters is that they pick up the same.", "Twisting adds no energy to the signal."] },
+        { "ask": "A differential pair has a tail current of 3 mA. One of its transistors carries 1.8 mA. How many milliamperes does the other one carry?", "number": 1.2, "unit": "mA", "hint": "Together they carry the tail current.", "why": "3 mA − 1.8 mA = 1.2 mA. What one gets, the other loses." }
+      ],
+      "keep": "Two transistors that share a constant current answer to the difference of their inputs, hardly to what both have in common.",
+      "sources": [
+        "C. G. Fonstad, 6.012 Microelectronic Devices and Circuits, MIT OpenCourseWare, fall 2009, lecture 19: differential amplifiers, slides 7 to 9, with the formula for large signals that the drawing uses",
+        "Wikipedia, Differential amplifier"
+      ]
+    }
+  ]
+}
