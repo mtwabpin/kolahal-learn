@@ -1,0 +1,274 @@
+{
+  "id": "hard-disks",
+  "title": "Hard disks and tape",
+  "about": "Storage that moves: where the time goes, and how to lose less of it",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "disk-turn",
+      "title": "Waiting for the disk to come around",
+      "about": "Pull a block over a turning disk, and see what it costs",
+      "minutes": 5,
+      "plain": "Seek time and rotational latency",
+      "also": ["hdd", "hard drive", "7200 rpm", "access time", "iops", "why are hard disks slow", "random access", "sequential read", "hard disk vs ssd", "read head"],
+      "needs": ["file-blocks"],
+      "until": "2029",
+      "guess": {
+        "ask": "A hard disk reads one small block from a place where its head isn't yet. What takes up nearly all of the time?",
+        "options": ["Reading the block", "Moving the arm, and waiting until the block comes around", "Sending the block to the processor"],
+        "right": 1,
+        "then": "The arm and the disk have to move, and that takes milliseconds. The block itself passes under the head in a few hundredths of one."
+      },
+      "move": {
+        "visual": "computers-disk-turn",
+        "say": "Pull the [d:block] to another place on the disk. Its time has two parts: [a:moving the arm], and then [b:the turn] until the block is under the head. The disk turns counterclockwise.",
+        "tasks": [
+          { "check": "missed", "ask": "Put the block on another track, so that the turn takes more than 7 ms.", "done": "When the arm got there, the block had gone by a moment before. So it takes nearly a whole turn more." },
+          { "check": "intime", "ask": "Find a place on another track where the turn takes less than 1 ms.", "done": "The arm arrives shortly before the block. The [c:red line] is the border: a block a little further on in the turn has gone by already." },
+          { "check": "same", "ask": "Get the whole time below 1.5 ms.", "done": "On the same track, on its way to the head. This is how a long file is read: each block comes right after the last." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A hard disk stores bits on a turning disk. A head on an arm flies over it. To read a block, [a:the arm moves] to its track. Then the head [b:waits] until the disk brings the block around.",
+          "Many disks turn 7200 times a minute, so one turn takes 8.3 ms. On average the block is half a turn away. With about 9 ms for the arm, that is some 13 ms for each block somewhere on the disk.",
+          "For blocks one after another, both are needed only once. This is the great difference: small pieces all over the disk are slow, one long piece is fast."
+        ],
+        "formula": "\\frac{60\\,000 \\text{ ms}}{7200} \\approx 8.3 \\text{ ms}",
+        "terms": [["Seek", "The arm's move to another track"], ["Track", "One circle on the disk, on which the blocks lie"]],
+        "more": [
+          "The arm's time is a model here: $0.8 + 13.3 \\cdot \\sqrt{d}$ ms, where d is the distance as a share of the longest one. A third of it, which counts as the average, takes 8.5 ms. Usual desktop disks need about 9 ms. A real disk has tens of thousands of tracks or more, and often several disks above each other, with a head on each side.",
+          "A textbook works it out for a disk of this kind: 0.31 MB in a second for blocks of 4 KB all over the disk, and 105 MB for blocks one after another. An SSD has nothing that moves, and finds a block in about a tenth of a millisecond. All these numbers belong to their time."
+        ]
+      },
+      "questions": [
+        { "ask": "A disk turns 6000 times a minute. How many ms does one turn take?", "number": 10, "unit": "ms", "hint": "A minute has 60\u00a0000 ms.", "why": "60\u00a0000 ÷ 6000 = 10 ms. On average half of it, 5 ms, is spent waiting." },
+        { "ask": "A hard disk copies one video of 1 GB much faster than a folder with 100\u00a0000 small files of 1 GB together. Why?", "options": ["For each small file the arm moves and the head waits", "Small files have more bytes", "A video is stored on the faster side of the disk"], "right": 0, "why": ["100\u00a0000 times some milliseconds are minutes.", "Together they have as many.", "No side is the faster one. The video mostly lies in a few long pieces."] },
+        { "ask": "A block needs 9 ms for the arm and 4 ms for the turn. About how many such blocks can a disk read in one second, one after the other? Round to whole blocks.", "number": 77, "within": 1, "hint": "How many times does 13 go into 1000?", "why": "1000 ÷ 13 ≈ 77. With blocks of 4 KB that is only about 300 KB." },
+        { "ask": "A block lies on the track under the head, and went by a moment ago. What happens?", "options": ["The disk turns back a little", "The head waits nearly a whole turn", "The arm moves to another track and back"], "right": 1, "why": ["A disk always turns the same way, at the same speed.", "With 7200 turns in a minute this is about 8 ms.", "It is over the right track. Only the block is gone."] }
+      ],
+      "practice": [
+        { "ask": "A disk turns 5400 times a minute. How many ms does one turn take? Round to one place after the point.", "number": 11.1, "within": 0.05, "unit": "ms", "hint": "60\u00a0000 ÷ 5400", "why": "60\u00a0000 ÷ 5400 ≈ 11.1 ms." },
+        { "ask": "A disk turns 15\u00a0000 times a minute. How many ms does the head wait for a block on average?", "number": 2, "unit": "ms", "hint": "First one turn, then half of it.", "why": "60\u00a0000 ÷ 15\u00a0000 = 4 ms, and half of it is 2 ms." },
+        { "ask": "A disk delivers 200 MB in a second once the head is in place. To get there takes 15 ms. How many ms does it take to read 1 MB in one piece?", "number": 20, "unit": "ms", "hint": "1 MB at 200 MB in a second, and the 15 ms before.", "why": "1 ÷ 200 s = 5 ms for reading, and 15 + 5 = 20 ms." },
+        { "ask": "The same disk needs 15 ms to get to a place, and then reads 200 MB in a second. The 1 MB lies in 10 pieces all over the disk. How many ms does it take now?", "number": 155, "unit": "ms", "hint": "10 times to another place, and the reading stays.", "why": "10 · 15 + 5 = 155 ms, instead of 20." },
+        { "ask": "An SSD gains most over a hard disk with one kind of work. Which?", "options": ["Many small pieces all over the storage", "One long film, read from start to end", "Work that stays in the memory"], "right": 0, "why": ["Nothing has to move or turn, so each jump costs hardly anything.", "Here it is faster too, but a hard disk reads long pieces well.", "Then the storage isn't used at all."] },
+        { "ask": "Disk A turns twice as fast as disk B. Everything else is the same. What takes less time on disk A?", "options": ["Moving the arm", "Waiting for the block", "Both, half the time each"], "right": 1, "why": ["The arm moves as before.", "One turn takes half the time, and so does half a turn.", "The arm doesn't know how fast the disk turns."] }
+      ],
+      "keep": "A hard disk loses its time with moving: the arm to the track, then the turn to the block. Long pieces need this only once.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapter Hard Disk Drives, sections 37.2 to 37.4", "Wikipedia, Hard disk drive performance characteristics, on seek time and rotational latency"]
+    },
+    {
+      "id": "disk-queue",
+      "title": "In which order should the arm go?",
+      "about": "Sort six requests so that the arm travels less",
+      "minutes": 5,
+      "plain": "Disk scheduling",
+      "also": ["elevator algorithm", "scan", "c-scan", "sstf", "shortest seek first", "io scheduler", "ncq", "native command queuing", "starvation", "queue depth"],
+      "needs": ["disk-turn"],
+      "guess": {
+        "ask": "Many requests wait for a disk, and its arm always goes to the nearest one. What can go wrong?",
+        "options": ["Nothing, this is always the shortest travel", "A request far away may wait for a very long time", "The arm turns around after every request"],
+        "right": 1,
+        "then": "As long as new requests come in nearby, the far one is never the nearest. And even for a fixed list the travel isn't always the shortest."
+      },
+      "move": {
+        "visual": "computers-disk-queue",
+        "say": "Six [b:requests] wait, each for a track. The arm starts at track 39 and serves them from top to bottom. Pull a request up or down to change its turn.",
+        "tasks": [
+          { "check": "less", "ask": "The [a:arm travels] 213 tracks now. Get it below 130.", "done": "The same six requests in a different order. Each time the arm turns around, it crosses tracks again." },
+          { "check": "nearest", "ask": "Press **Nearest**: the arm always goes to the nearest request.", "done": "121 tracks. It began with 44, only 5 away, and left 30 behind. It has to come back for it at the end." },
+          { "check": "shortest", "ask": "Find the order with the shortest travel.", "done": "74 tracks: first to the nearer end, then all the way to the other. It turns around only once." }
+        ]
+      },
+      "name": {
+        "text": [
+          "When a disk has much to do, requests come faster than the arm can serve them. So they wait in a line. Nobody says that the first has to be served first.",
+          "**Back and forth** is a simple rule: go on in one direction and serve all on the way, then turn around. It is called the **elevator algorithm**, as in \"[[elevator-which-first]]\".",
+          "It looks clever to always go to the **nearest** request. But this may leave one behind, and if new ones keep coming nearby, one far away waits and waits. Back and forth, the arm comes past every track in the end."
+        ],
+        "terms": [["Starvation", "Waiting without an end, because others are always served first"]],
+        "more": [
+          "Distance isn't quite time. Short moves cost more than their share, and the turning of the disk counts as well. Only the disk itself knows where it is in its turn. So the computer hands it up to 32 requests at once with the usual connection for hard disks, SATA, and the disk chooses the order.",
+          "An SSD has no arm, so it has no travel to save. Programs that write can help too: if they collect small changes and write them together, there is less to put in order."
+        ]
+      },
+      "questions": [
+        { "ask": "The arm is at track 50. It serves the tracks 80, 20 and 60 in this order. How many tracks does it travel?", "number": 130, "hint": "50 to 80, 80 to 20, 20 to 60.", "why": "30 + 60 + 40 = 130." },
+        { "ask": "The arm is at track 50, and the tracks 80, 20 and 60 are wanted. How many tracks does the arm travel at least?", "number": 90, "hint": "To one end, then to the other.", "why": "50 to 80 past 60, then back to 20: 30 + 60 = 90. With 20 first it is 30 + 60 = 90 too." },
+        { "ask": "New requests near the middle come in all the time, and the arm always takes the nearest. One request waits at the rim. What happens to it?", "options": ["It is served next, as it waits longest", "It may wait without an end", "It is served after one round"], "right": 1, "why": ["This rule doesn't look at how long somebody waits.", "There is always one that is nearer. This is called starvation.", "There are no rounds with this rule. An arm that goes back and forth has them."] },
+        { "ask": "Why does a hard disk get more done in a second when many requests wait at once?", "options": ["It turns faster when it is busy", "It can choose an order with short moves", "It leaves out some of the requests"], "right": 1, "why": ["Its speed stays the same.", "With only one request there is nothing to choose. With 32 the next one is often near.", "Each one is served."] }
+      ],
+      "practice": [
+        { "ask": "The arm is at track 10. The tracks 90, 30 and 70 are wanted, and it goes upward. How many tracks does it travel until all are served?", "number": 80, "hint": "All three lie in one direction.", "why": "From 10 to 90, past 30 and 70: 80 tracks." },
+        { "ask": "The arm is at track 40, and the tracks 30, 52 and 66 are wanted. It always goes to the nearest. How many tracks does it travel?", "number": 46, "hint": "30 is 10 away, 52 is 12 away.", "why": "40 to 30 is 10, 30 to 52 is 22, 52 to 66 is 14: 46." },
+        { "ask": "The arm is at track 40, and the tracks 46, 30 and 90 are wanted. How many tracks less does the arm travel in the best order than when it always goes to the nearest?", "number": 12, "hint": "Nearest: 46, 30, 90. What if 30 comes first?", "why": "Nearest: 6 + 16 + 60 = 82. With 30 first: 10 + 60 = 70. That is 12 less." },
+        { "ask": "The arm of a disk goes back and forth, and serves the requests on its way. Which request has to wait longest?", "options": ["One that the arm passed a moment ago", "One right ahead of the arm", "The one that came first"], "right": 0, "why": ["The arm first goes on to the end of its direction, and then comes back. But it does come.", "It is served at once.", "How long somebody waits doesn't count here. Only the place does."] },
+        { "ask": "Why does an SSD not need to sort its requests by place?", "options": ["No part of it has to travel", "It has only one place for data", "It is never more than half full"], "right": 0, "why": ["Every block is reached about equally fast, wherever it lies.", "It has as many as a disk of the same size.", "It can get as full as any other storage."] },
+        { "ask": "A worker with a cart has to put 20 things into one long row of shelves. What saves the most walking?", "options": ["To sort the things by their place first", "To always take the heaviest thing next", "To bring each thing in the order it came"], "right": 0, "why": ["Then one walk along the row is enough.", "The weight says nothing about the place.", "Then the same piece of the way is walked again and again."] }
+      ],
+      "keep": "An arm that goes back and forth travels less, and leaves no request waiting forever.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapter Hard Disk Drives, section 37.5, Disk Scheduling", "Wikipedia, Native Command Queuing, on the 32 requests"]
+    },
+    {
+      "id": "disk-tiles",
+      "title": "Tracks that overlap like tiles",
+      "about": "Push tracks together, then write one of them again",
+      "minutes": 5,
+      "plain": "Shingled magnetic recording",
+      "also": ["smr", "smr vs cmr", "cmr", "shingled drive", "slow raid rebuild", "nas disk", "why is my hard drive slow when writing", "zoned storage", "archive disk"],
+      "needs": ["disk-turn"],
+      "until": "2029",
+      "guess": {
+        "ask": "Some hard disks read fast, and get very slow when many small changes are written for a long time. What can be the reason?",
+        "options": ["Their tracks overlap, so one change means rewriting others", "They write with less current to save energy", "They are fuller than the others"],
+        "right": 0,
+        "then": "The head that writes is wider than the strip of each track that stays free. So changing one track damages the next ones."
+      },
+      "move": {
+        "visual": "computers-disk-tiles",
+        "say": "A [d:head] writes tracks as wide as it is. Pull the [e:upper knob] to push them over each other, like tiles on a roof. Pull the [d:head] to write a track again.",
+        "tasks": [
+          { "check": "more", "ask": "Push the tracks together until at least 10 fit.", "done": "Each track covers a part of the one before. The strip that stays is enough for reading, as the reading head is narrower." },
+          { "check": "middle", "ask": "Leave them overlapped, and write track 4 again.", "done": "The head covers what comes after it, too. That must be written again, which covers the next ones, and so on to the end." },
+          { "check": "last", "ask": "Find the track that can be written again without harm to another.", "done": "The last one. At the end, something new can be added at any time. Only changes in the middle cost much." }
+        ]
+      },
+      "name": {
+        "text": [
+          "For a strong field a head that writes needs a certain width. For reading, a narrower strip is enough. So the tracks can overlap, and more of them fit on the same disk. This is called **SMR**, for shingled recording. Without overlap it is called **CMR**.",
+          "The price: changing one track [c:destroys] what comes after it. So the tracks lie in groups with a gap between them, and a change goes only to the end of its group. A group is filled from its start to its end.",
+          "SMR is good for files that are written once and then only read. For many changes, and for disks that work together as in a RAID, look for CMR in the data sheet."
+        ],
+        "terms": [["SMR", "Tracks that overlap, for more room"], ["CMR", "Tracks side by side, each can be changed alone"], ["Zone", "A group of overlapping tracks that is written from start to end"]],
+        "more": [
+          "The overlap is drawn much stronger than it is. In 2013 a maker spoke of about 25% more room. Real groups hold tens to hundreds of megabytes, many tracks each.",
+          "Many such disks hide this. They write changes to a separate place first, and sort them in when there is time. When that place is full, the disk has to do it at once, and gets slow. Filling a new disk in a RAID (\"[[raid-rebuild]]\") can be such a job."
+        ]
+      },
+      "questions": [
+        { "ask": "A group has 50 overlapping tracks. Track 30 is changed. How many others have to be written again?", "number": 20, "hint": "All that come after it.", "why": "The tracks 31 to 50 are 20 tracks." },
+        { "ask": "Why are there gaps between groups of overlapping tracks?", "options": ["So that a change stops at the end of its group", "So that the disk weighs less", "So that the reading head can rest there"], "right": 0, "why": ["Without a gap a change at the rim would go through the whole disk.", "The gaps are only places without data.", "It flies over the disk all the time."] },
+        { "ask": "For which use is a disk with overlapping tracks best?", "options": ["A database with many small changes", "An archive of films that are written once", "A group of disks that is often rebuilt"], "right": 1, "why": ["Each change would take others with it.", "Written from start to end, and then only read: the overlap does no harm.", "Hours of writing without a pause can be too much for it, and it gets slow."] },
+        { "ask": "Why can the tracks overlap at all, without their data getting lost?", "options": ["The head that reads is narrower than the one that writes", "The disk keeps two copies of everything", "The tracks lie on two sides of the disk"], "right": 0, "why": ["It needs only the strip that the next track leaves free.", "There is only one. A covered strip is gone.", "The overlap is on one and the same side."] }
+      ],
+      "practice": [
+        { "ask": "A group has 40 overlapping tracks. Each one holds 2 MB. Track 15 is changed. How many MB have to be written in all, with track 15 itself?", "number": 52, "unit": "MB", "hint": "Count the tracks from 15 to 40.", "why": "The tracks 15 to 40 are 26 tracks: 26 · 2 = 52 MB." },
+        { "ask": "A head writes 60 nm wide. Without overlap, 100 tracks fit in a strip. Now the tracks overlap, and only 40 nm of each stay uncovered. About how many fit?", "number": 150, "within": 2, "hint": "100 · 60 nm is the strip.", "why": "6000 ÷ 40 = 150. The last track needs its full width, which hardly counts here." },
+        { "ask": "Groups of 20 tracks overlap, and any one track is changed. How many others have to be written again at the most?", "number": 19, "hint": "Which track is the worst?", "why": "The first one: all 19 after it follow." },
+        { "ask": "A hidden SMR disk takes in new files fast for some minutes, and then gets slow. What has happened?", "options": ["The place where it puts changes first is full", "It is hot and turns more slowly", "The files have become larger"], "right": 0, "why": ["Now it has to sort them into the groups while new ones come in.", "A hard disk keeps its speed of turning.", "That isn't needed for it. Small files do it too."] },
+        { "ask": "New data is added at the end of a group that isn't full. What has to be written again?", "options": ["The whole group", "Nothing but the new data", "The tracks before it"], "right": 1, "why": ["Only what comes after is covered, and there is nothing yet.", "This is why such disks are filled from start to end.", "A track covers the next ones, not those before it."] },
+        { "ask": "What does a disk with tracks side by side (CMR) have to do for a change in the middle?", "options": ["Write only the changed part", "Write all up to the end of the disk", "Write the track before and the one after as well"], "right": 0, "why": ["Nothing else lies under the head.", "That would be so with overlapping tracks without any gaps.", "They have their own place, and the head doesn't touch them."] }
+      ],
+      "keep": "Overlapping tracks give more room, but a change in the middle has to be paid to the end of the group.",
+      "sources": ["Abutalib Aghayev and Peter Desnoyers, Skylight: A Window on Shingled Disk Operation, FAST 2015, section 2", "Zoned Storage documentation, Shingled Magnetic Recording", "Wikipedia, Shingled magnetic recording, on the 25% and the zones"]
+    },
+    {
+      "id": "disk-rim",
+      "title": "Fast at the rim, slow near the middle",
+      "about": "Fill a disk, and watch its speed",
+      "minutes": 4,
+      "plain": "Zone bit recording",
+      "also": ["zoned bit recording", "zbr", "hard disk gets slower when full", "outer tracks faster", "short stroking", "partition at the start", "transfer rate", "hard drive speed"],
+      "needs": ["disk-turn"],
+      "until": "2029",
+      "guess": {
+        "ask": "A hard disk fills up from its rim inward. How fast does it read files from the last part, compared to the first?",
+        "options": ["As fast, as it turns at the same speed", "About half as fast", "Faster, as the tracks are shorter"],
+        "right": 1,
+        "then": "Each turn takes the same time. But a track near the middle is only about half as long, so there is less on it."
+      },
+      "move": {
+        "visual": "computers-disk-rim",
+        "say": "The disk is [a:full] from the rim up to the head. Pull the [e:head] inward. Below, the [b:track] under the head is unrolled: one piece holds as much as another.",
+        "tasks": [
+          { "check": "half", "ask": "Fill half of the disk.", "done": "It still reads at more than three quarters of its first speed. The long tracks are outside, so they hold much of the data." },
+          { "check": "two", "ask": "Pull the head to the track at 30 mm.", "done": "30 mm is two thirds of 45 mm, and 150 MB in a second is two thirds of 225. Length of a track and speed go together." },
+          { "check": "end", "ask": "Fill it up to the end.", "done": "On this model disk, 100 instead of 225 MB in a second. It turns as fast as ever, and brings less with each turn." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Bits lie about equally close on the whole disk. So a long track at the rim holds more than a short one near the middle. All tracks take the same time for one turn.",
+          "So the [b:speed] depends on how far out the head is. It is the content of a track, divided by the time of a turn.",
+          "Hard disks are usually filled from the rim inward. A disk that is nearly full is therefore slower with its last files, without being broken."
+        ],
+        "formula": ["\\b{\\text{speed}} = \\frac{\\text{content of a track}}{\\text{time of a turn}}", "\\frac{\\b{\\text{speed inside}}}{\\b{\\text{speed outside}}} = \\frac{20 \\text{ mm}}{45 \\text{ mm}} \\approx 0.44"],
+        "more": [
+          "The measures and speeds are chosen so that they are like those of a large disk. In a real one the number of pieces doesn't change with each track but in steps: groups of tracks with equally many.",
+          "An SSD has no rim. It can get slow when it is almost full too, but for another reason: it needs free blocks for writing. And on any storage a new file gets torn into pieces when only small gaps are left, as in \"[[free-space-map]]\"."
+        ]
+      },
+      "questions": [
+        { "ask": "At 40 mm from the middle a disk reads 200 MB in a second. How many MB in a second does it read at 20 mm?", "number": 100, "unit": "MB", "hint": "How long is the track there?", "why": "Half as far from the middle, the track is half as long." },
+        { "ask": "Two tracks of the same disk: one at the rim, one near the middle. What is the same for both?", "options": ["How much they hold", "How long one turn takes", "How many MB are read in a second"], "right": 1, "why": ["The longer one holds more.", "The disk turns as a whole.", "More comes by at the rim in the same time."] },
+        { "ask": "A hard disk was fast when it was new. Now it is 95% full, and copying new films to it takes nearly twice as long. What is likely?", "options": ["It is worn out and will break soon", "The films go to the short tracks near the middle", "Full disks turn more slowly"], "right": 1, "why": ["This alone is no sign of it.", "The fast outer tracks were filled first.", "It always turns at the same speed."] },
+        { "ask": "A track holds 1.5 MB, and one turn takes 10 ms. How many MB in a second does the disk read there?", "number": 150, "unit": "MB", "hint": "How many turns are in a second?", "why": "100 turns in a second, 1.5 MB each: 150 MB." }
+      ],
+      "practice": [
+        { "ask": "A disk reads 240 MB in a second at the rim, at 48 mm. At how many mm from the middle does it read 120 MB in a second?", "number": 24, "unit": "mm", "hint": "Half the speed is half the track.", "why": "Speed and distance from the middle go together: half of 48 is 24." },
+        { "ask": "A disk turns 120 times in a second, and its outermost track holds 2 MB. How many MB in a second does it read there?", "number": 240, "unit": "MB", "hint": "2 MB for each turn.", "why": "120 · 2 = 240." },
+        { "ask": "A disk reads 250 MB in a second at the rim and 110 near the middle. Somebody fills it evenly from the rim to the middle. How does the speed change?", "options": ["It falls little by little", "It stays at 250 and then drops at once", "It rises"], "right": 0, "why": ["Each track inward is a bit shorter than the one before.", "The tracks get shorter step by step, not all at once.", "Inward, less comes by with each turn."] },
+        { "ask": "A server needs speed more than room. Which part of a hard disk would you use?", "options": ["Only the outer part", "Only the inner part", "Every second track"], "right": 0, "why": ["The tracks there hold most, and the arm has only short distances to go.", "There less comes by with each turn.", "Then the arm still has to go over the whole disk."] },
+        { "ask": "The data of a disk lie between 20 mm and 40 mm from the middle. The outer half of this width holds more than half of the data. What percent is it? Areas go with the square. Round to whole percent.", "number": 58, "within": 0.5, "unit": "%", "hint": "Compare 40² − 30² with 40² − 20².", "why": "(1600 − 900) ÷ (1600 − 400) = 700 ÷ 1200 ≈ 58%." },
+        { "ask": "Why can't a hard disk read equally fast everywhere, and put equally much on each track?", "options": ["It could, but the long tracks would be partly empty", "It can't, as all tracks are equally long already", "It can't, as the head can't read slowly enough"], "right": 0, "why": ["Early disks did it that way, and wasted room at the rim.", "The ones at the rim are longer.", "It reads what comes by, slowly or fast."] }
+      ],
+      "keep": "A hard disk is fastest at its rim: the tracks are longest there, and each turn takes the same time.",
+      "sources": ["Wikipedia, Zone bit recording", "Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapter Hard Disk Drives, section 37.3, on multi-zoned disks"]
+    },
+    {
+      "id": "disk-tape",
+      "title": "A kilometer of tape",
+      "about": "Pull a file along a tape, and race it against a disk",
+      "minutes": 5,
+      "plain": "Tape storage (LTO)",
+      "also": ["magnetic tape", "lto", "tape drive", "tape backup", "tape library", "cold storage", "archive", "serpentine recording", "is tape still used", "offline backup"],
+      "needs": ["disk-turn"],
+      "until": "2029",
+      "guess": {
+        "ask": "Magnetic tape is an old invention. Is it slower than a hard disk when it reads?",
+        "options": ["Yes, in every way", "Slow to find a file, but fast once it runs", "No, it is faster in every way"],
+        "right": 1,
+        "then": "It may have to wind for a minute or more to get to the file. Then it can deliver more in a second than a hard disk."
+      },
+      "move": {
+        "visual": "computers-disk-tape",
+        "say": "A tape is written back and forth, here in 4 passes. Pull the [d:file] to where it lies. [b:Winding] brings it to the head, and then it is [d:read].",
+        "tasks": [
+          { "check": "far", "ask": "Pull the photo to where it takes longest to get.", "done": "About 100 s of winding in this model, for a photo that is then read in a blink. The disk needs a small part of a second." },
+          { "check": "late", "ask": "Find a place for it in the last pass, and close to the start of the tape.", "done": "Nearly everything was written before it, and it is there within seconds. The last pass ends where the first began." },
+          { "check": "large", "ask": "Make the file so large that the tape is done before the disk.", "done": "Once it runs, the tape delivers twice as much in a second as this disk. With a large file, this makes up for the winding." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A tape has only one way to a file: [b:winding]. A jump that takes a disk a hundredth of a second takes a tape up to a minute or two. So a tape isn't for everyday work. It is for large amounts that are written and read in one go: backups and archives.",
+          "It is written in many passes, **back and forth**. At the end of a pass the head moves a little to the side, and the tape runs back. So the last files of a full tape can lie at its start.",
+          "A tape on a shelf needs no electricity, and no command from the network can delete it. This makes it a good copy elsewhere, as in \"[[backup-321]]\"."
+        ],
+        "formula": "\\text{time} = \\b{\\frac{\\text{distance}}{10 \\text{ m/s}}} + \\d{\\frac{\\text{size}}{400 \\text{ MB/s}}}",
+        "terms": [["Pass", "One run of the tape from end to end, in which a narrow strip of it is written"]],
+        "more": [
+          "The numbers are like those of a tape of the ninth LTO generation, from 2021: 18 TB, 400 MB in a second, about a kilometer long, and 280 passes. In each pass the head writes 32 tracks at once. Later generations hold more. Winding at 10 m in a second is chosen: such a drive takes about 45 s on average to get to a file. The disk, with 0.01 s to find a file and 200 MB in a second, is chosen too.",
+          "The second reel is part of the drive. Loading the tape isn't counted, nor is the turn at the end of a pass. The drive costs a lot at the start, and after that each further tape costs less than a further disk. So tape is worth it only for large amounts."
+        ]
+      },
+      "questions": [
+        { "ask": "A tape winds 10 m in a second. A file begins 600 m from where the head is. It has 4000 MB, and the tape reads 400 MB in a second. How many seconds does it take in all?", "number": 70, "unit": "s", "hint": "First the winding, then the reading.", "why": "600 ÷ 10 = 60 s, and 4000 ÷ 400 = 10 s. Together 70 s." },
+        { "ask": "Ten small files lie all over a tape, and all are needed. What helps most?", "options": ["To fetch them in the order of their places", "To fetch the smallest first", "To fetch each one and wind back to the start in between"], "right": 0, "why": ["Then the tape is wound through once, not back and forth ten times.", "Their size hardly counts, the winding does.", "Then there are ten ways there and ten ways back."] },
+        { "ask": "An attacker has got hold of all computers in a network and deletes everything. Which copy is left?", "options": ["The mirror on a second disk in the server", "The copy on a network drive that is always on", "The tape on a shelf"], "right": 2, "why": ["The mirror deletes along.", "It can be reached from the network, so it can be deleted too.", "Nobody can reach it without walking there."] },
+        { "ask": "A tape needs 60 s of winding and then reads 400 MB in a second. A disk reads 200 MB in a second, and at once. At how many GB are both done at the same time? 1 GB is 1000 MB.", "number": 24, "unit": "GB", "hint": "In 60 s the disk is 12 GB ahead. How much does the tape gain on it in each second?", "why": "Disk: 24\u00a0000 ÷ 200 = 120 s. Tape: 60 + 24\u00a0000 ÷ 400 = 120 s." }
+      ],
+      "practice": [
+        { "ask": "A tape reads 400 MB in a second. How many seconds does it take for 1 TB, which is 1\u00a0000\u00a0000 MB, without winding?", "number": 2500, "unit": "s", "hint": "1\u00a0000\u00a0000 ÷ 400", "why": "1\u00a0000\u00a0000 ÷ 400 = 2500 s, about 42 minutes." },
+        { "ask": "A tape of 1000 m is full after 200 passes. How many km does it run through the drive for that?", "number": 200, "unit": "km", "hint": "Each pass is 1 km.", "why": "200 passes of 1 km each are 200 km." },
+        { "ask": "A tape holds 18 TB and is written at 400 MB in a second. How many hours does it take to fill it? 1 TB is 1\u00a0000\u00a0000 MB. Round to half hours.", "number": 12.5, "unit": "hours", "hint": "18\u00a0000\u00a0000 ÷ 400 are the seconds. An hour has 3600.", "why": "45\u00a0000 s ÷ 3600 = 12.5 hours." },
+        { "ask": "A tape is written in 3 passes, back and forth. Where is the head at the end?", "options": ["At the start of the tape", "At the far end of the tape", "In the middle of the tape"], "right": 1, "why": ["That is so after an even number of passes.", "Out, back, out: after an odd number it is at the far end.", "Each pass goes from one end to the other."] },
+        { "ask": "For which of these is tape a good choice?", "options": ["The photos that an app shows all day", "The recordings of a film studio that have to be kept for years", "The system of a laptop"], "right": 1, "why": ["Each photo would take a minute of winding.", "A large amount, written once and hardly ever read.", "A system reads small files all over the place, all the time."] },
+        { "ask": "A backup sends its data more slowly than the tape runs. Why is this bad for the tape?", "options": ["It has to stop, wind back and start again", "It gets full sooner than it should", "The data on it gets older than it should"], "right": 0, "why": ["A tape can't stop on the spot. Many drives can also run more slowly, but only down to a limit.", "It holds as much as before.", "Its age has nothing to do with it."] }
+      ],
+      "keep": "A tape is slow to find and fast to read. So it is for large amounts that are seldom needed.",
+      "sources": ["Wikipedia, Linear Tape-Open, on capacity, speed, passes and serpentine recording", "IBM, TS4500 tape library documentation, performance of LTO drives", "Wikipedia, Magnetic-tape data storage, on the cost of drives and tapes"]
+    }
+  ]
+}
