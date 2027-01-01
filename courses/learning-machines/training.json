@@ -1,0 +1,404 @@
+{
+  "id": "training",
+  "title": "Training a network",
+  "about": "Slopes, steps and what goes wrong on the way down",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "train-blame",
+      "title": "Who is to blame?",
+      "about": "Pull four weights, and see what each does to the error",
+      "minutes": 5,
+      "plain": "Backpropagation",
+      "also": ["backprop", "chain rule", "gradient", "how does a neural network learn", "backward pass", "weights", "error signal"],
+      "needs": ["ml-downhill", "ml-network"],
+      "guess": {
+        "ask": "A network gives a wrong answer. It has a thousand weights. How does the training find out which of them to change?",
+        "options": ["It calculates backward from the error", "It tries out each weight in turn", "It changes all of them at random"],
+        "right": 0,
+        "then": "One pass back through the network gives the slope for all weights together. To try each of them out would take a thousand passes."
+      },
+      "move": {
+        "visual": "learning-machines-blame",
+        "say": "Each [a:weight] multiplies what comes in from the left. Where two lines meet, both are added. The [c:red number] under a weight is its slope: how fast the error grows when this weight grows.",
+        "tasks": [
+          { "check": "hit", "ask": "Pull one [a:weight] until the answer is 8.", "done": "The error is 0, and so are all slopes: there is nothing left to improve. Other settings of the weights give 8 as well." },
+          { "check": "free", "ask": "Make the answer wrong again, but so that the slope of [a:w₁] is 0.", "done": "With w₃ at 0, nothing of what w₁ does gets through to the answer. What has no effect gets no blame." },
+          { "check": "steps", "ask": "Press **Start again**. Then let all weights take steps until the error is below 0.1.", "done": "With each press all weights moved at the same time, each by its own slope: a large slope, a large change." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The way back is called **backpropagation**. It begins at the answer. At the start that is 5 and should be 8, so the slope of the squared error there is $2 \\cdot (5 - 8) = -6$.",
+          "From there it goes backward along the lines. The slope of a weight is a product: what comes in, times the weights that come after it, times the −6 from the end. For w₁ and w₃ at the start:",
+          "A slope below 0 means that the error falls if this weight grows. So each weight takes a step against its slope, as in [[ml-downhill]]."
+        ],
+        "formula": ["\\c{\\text{slope of }} \\a{w_1}: \\quad 1 \\cdot 3 \\cdot (-6) = -18", "\\c{\\text{slope of }} \\a{w_3}: \\quad 1 \\cdot (-6) = -6"],
+        "terms": [
+          ["Backpropagation", "Working out the slopes of all weights in one pass from the error back to the input"],
+          ["Chain rule", "If one thing acts on a second and that on a third, the slopes are multiplied"]
+        ],
+        "more": [
+          "The neurons here only multiply and add. In a real network each one also bends its result, for example by turning everything below 0 into 0. The slope of this bend is then one more factor in the product. One step here is 0.01 times the slope.",
+          "Blame is only a picture. The slope says what a small change of this weight does to the error. For a large change that can be different."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a small network the input is 2. It is multiplied by the weight 3, and the result by the weight 4. At the answer, the slope of the error is 5. What is the slope of the first weight, the 3?",
+          "number": 40,
+          "hint": "What comes in, times the weight after it, times the slope at the end.",
+          "why": "$2 \\cdot 4 \\cdot 5 = 40$. The weight itself isn't in the product."
+        },
+        {
+          "ask": "In training, the slope of a weight is −3. What should happen to this weight so that the error gets smaller?",
+          "options": ["It should grow a little", "It should shrink a little", "It should be set to 0"],
+          "right": 0,
+          "why": ["A slope below 0 says: when the weight grows, the error falls.", "Then the error would grow. The step goes against the slope, and minus a minus is plus.", "The slope says nothing about a change as large as that."]
+        },
+        {
+          "ask": "The input of a neuron is 0 for one example. What is the slope of the weight on this input, for this example?",
+          "options": ["0, because nothing came through this weight", "Very large, because the weight did nothing", "The same as that of all other weights"],
+          "right": 0,
+          "why": ["What comes in is a factor of the slope. With 0, the whole product is 0.", "Doing nothing means no influence on the error, and so no slope.", "Each weight has its own factors."]
+        },
+        {
+          "ask": "Why is backpropagation used, and not a trial with each single weight?",
+          "options": ["One pass back gives all slopes at once", "Trials give wrong slopes", "Weights can't be changed one by one"],
+          "right": 0,
+          "why": ["With a million weights, trials would need about a million passes for a single step.", "With a tiny change they give nearly the right slope. They only take far too long.", "They can. But with a million of them that takes far too long."]
+        }
+      ],
+      "practice": [
+        { "ask": "A weight is 2, its slope is −4, and the step size is 0.1. What is the weight after one step of training?", "number": 2.4, "within": 0.001, "hint": "New weight = weight − step size times slope.", "why": "$2 - 0.1 \\cdot (-4) = 2 + 0.4 = 2.4$." },
+        { "ask": "A network answers 7 and should answer 4. The error is the squared difference. What is the slope of the error at the answer, 2 times (answer − goal)?", "number": 6, "hint": "First the difference, then doubled.", "why": "$2 \\cdot (7 - 4) = 6$. It is above 0, so the error falls if the answer gets smaller." },
+        { "ask": "The number 5 goes into the last weight of a network, which is 2. At the answer, the slope of the error is −3. What is the slope of this last weight? It can be less than zero.", "number": -15, "hint": "Nothing comes after this weight. So only what comes in and the slope at the end count.", "why": "$5 \\cdot (-3) = -15$." },
+        { "ask": "A weight is followed by another weight that is exactly 0. What does backpropagation say about the first one?", "options": ["Its slope is 0", "Its slope is the largest of all", "It has to be removed"], "right": 0, "why": ["The 0 after it is a factor of its slope. At the moment it can't change the answer.", "The other way around: it has no influence at all.", "The weight after it can move away from 0 in the next step. Then the first one counts again."] },
+        { "ask": "In which direction does backpropagation work through the layers of a network?", "options": ["From the error back to the input", "From the input to the answer", "From the middle to both ends"], "right": 0, "why": ["Each layer needs the slope from the layer after it.", "That is how the answer is worked out, before.", "The error is known only at the end, so it starts there."] },
+        { "ask": "All slopes in a network are 0 for an example. What does that say?", "options": ["A tiny change of a weight hardly changes the error", "The answer is certainly right", "The network has no weights"], "right": 0, "why": ["That can be because the error is 0, but it needn't be.", "The error can also be large and still have no slope, for example if all weights are 0.", "Without weights there would be no slopes to speak of."] }
+      ],
+      "keep": "From the error, one pass backward tells each weight how much it counted. It is a chain of multiplications.",
+      "sources": [
+        "I. Goodfellow, Y. Bengio, A. Courville: Deep Learning, MIT Press 2016, section 6.5, Back-Propagation",
+        "D. Jurafsky, J. H. Martin: Speech and Language Processing, 3rd edition (draft of August 2026), section 6.6.4, Backward differentiation on computation graphs"
+      ]
+    },
+    {
+      "id": "train-step",
+      "title": "How long should a step be?",
+      "about": "One step to the bottom, or out of the valley",
+      "minutes": 5,
+      "plain": "Learning rate",
+      "also": ["step size", "gradient descent", "divergence", "overshooting", "loss goes up", "loss explodes", "linear regression by gradient descent", "hyperparameter"],
+      "needs": ["ml-downhill"],
+      "guess": {
+        "ask": "A training goes downhill on its error in small steps. Somebody makes the steps longer and longer. What happens in the end?",
+        "options": ["The error grows with each step", "The training gets faster and faster", "Nothing changes, only the direction counts"],
+        "right": 0,
+        "then": "Up to a limit, longer steps are faster. Beyond it each step lands further from the goal than the one before."
+      },
+      "move": {
+        "visual": "learning-machines-step",
+        "say": "Four purchases of mangoes, and a machine with one weight, [e:w]: what a kilogram costs. Pull the [e:line]. On the right is its error for each w, and the [b:ten steps] that training takes from there.",
+        "tasks": [
+          { "check": "level", "ask": "Do the training by hand: pull the [e:line] until the slope of the error is 0.", "done": "The bottom of the valley, at 2 coins for a kilogram. The line can't pass through all four points, but nowhere is the error smaller." },
+          { "check": "one", "ask": "Pull the line away again, by 0.5 or more. Then find the [b:step size] with which the first step lands at the bottom.", "done": "It is 0.1, wherever the line starts. Twice as far away the slope is twice as large, and so is the step." },
+          { "check": "out", "ask": "Now make the steps so long that each one leads further away.", "done": "Each step goes past the bottom and lands higher up on the other side. There it is steeper, so the next one is longer still." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **step size**, or learning rate, is multiplied by the slope. The valley here is a parabola, and its slope is 10 times the distance to the bottom. So each step changes the distance by the same factor:",
+          "With 0.02 the factor is 0.8, and the way gets shorter by a fifth each time. With 0.1 it is 0: there at once. With 0.2 it is −1, and the line jumps back and forth forever. Anything above leads out of the valley.",
+          "The 10 says how strongly the valley bends. In a network each direction has a bend of its own. The narrowest one sets the limit, and in the wide ones the same step is then a crawl."
+        ],
+        "formula": ["\\text{new distance} = \\text{factor} \\cdot \\text{old distance}", "\\text{factor} = 1 - 10 \\cdot \\b{\\text{step size}}"],
+        "terms": [
+          ["Learning rate", "The number that the slope is multiplied by to get the step. It is chosen by people, not learned"],
+          ["Diverge", "To get further and further away from the goal instead of closer"]
+        ],
+        "more": [
+          "The purchases are made up. The error is the mean of the squared red lines. For a real network nobody knows the bends in advance, and they change on the way. So the step size is found by trying, and it is often made smaller toward the end. Many methods give each weight a step size of its own."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "While a network is trained, its error gets larger with every step. What should be tried first?",
+          "options": ["A smaller step size", "A larger step size", "More steps of the same size"],
+          "right": 0,
+          "why": ["Steps that are too long land higher up on the other side of the valley each time.", "That makes it worse if the steps are too long already.", "With each further step it only gets further away."]
+        },
+        {
+          "ask": "The slope of an error is 4 times the distance to the bottom. The weight is 3 away from the bottom, and the step size is 0.1. How far away is it after one step?",
+          "number": 1.8,
+          "within": 0.001,
+          "hint": "The step is 0.1 times the slope, and the slope is 4 times 3.",
+          "why": "The slope is 12 and the step 1.2. What is left is $3 - 1.2 = 1.8$."
+        },
+        {
+          "ask": "An error is a parabola whose slope is 5 times the distance to the bottom. What step size makes one step land exactly at the bottom?",
+          "number": 0.2,
+          "within": 0.001,
+          "hint": "Step size times 5 times the distance has to be the distance.",
+          "why": "$\\frac{1}{5} = 0.2$, from any place."
+        },
+        {
+          "ask": "Training with a very small step size has one great disadvantage. Which?",
+          "options": ["It needs very many steps", "It jumps out of the valley", "It goes uphill"],
+          "right": 0,
+          "why": ["Each step is work for the computer. A way with a thousand times as many steps can take too long.", "That happens with steps that are too long.", "Small steps against the slope go down."]
+        }
+      ],
+      "practice": [
+        { "ask": "With each step of a training the distance to the bottom is multiplied by 0.5. It is 8 at first. What is it after 3 steps?", "number": 1, "hint": "Halve it three times.", "why": "8, 4, 2, 1." },
+        { "ask": "With each step of a training the distance to the bottom is multiplied by −2. It is 1 at first. How far from the bottom is the weight after 4 steps?", "number": 16, "hint": "The minus only changes the side.", "why": "1, −2, 4, −8, 16. It gets further away each time, and changes sides." },
+        { "ask": "A weight is at 6, the slope of the error there is 20, and the step size is 0.05. Where is the weight after one step?", "number": 5, "hint": "The step is step size times slope.", "why": "$6 - 0.05 \\cdot 20 = 6 - 1 = 5$." },
+        { "ask": "Training goes downhill in a round valley with a step size that never changes. Why do the steps get shorter all the same?", "options": ["Near the bottom the slope gets smaller", "The computer gets tired of it", "The weights get used up"], "right": 0, "why": ["The step is step size times slope, and at the bottom the slope is 0.", "A computer does the thousandth step like the first.", "Weights are numbers. They only change."] },
+        { "ask": "A valley of the error is narrow in one direction and wide in the other. What does one step size for both directions lead to?", "options": ["It has to suit the narrow one, and crawls along the wide one", "It is ideal in both", "It only works in the wide one, and stands still in the narrow one"], "right": 0, "why": ["If it were longer, it would jump out across the narrow direction.", "The ideal step is different for each bend.", "In the narrow direction the slopes are large, so there the steps are long, not zero."] },
+        { "ask": "Who or what sets the step size in an ordinary training with gradient descent?", "options": ["People choose it, often by trying", "It is one of the learned weights", "It is the same number for all networks"], "right": 0, "why": ["It is fixed from outside, often together with a plan to make it smaller later.", "The weights are changed with the help of the step size. It isn't one of them.", "What suits depends on the valley, and each network has its own."] }
+      ],
+      "keep": "Steps that are too short take forever, and steps that are too long lead away. The bend of the valley decides what is right.",
+      "sources": [
+        "G. Goh: Why Momentum Really Works, Distill, 2017, on the limits of the step size",
+        "I. Goodfellow, Y. Bengio, A. Courville: Deep Learning, MIT Press 2016, chapter 4, Numerical Computation"
+      ]
+    },
+    {
+      "id": "train-momentum",
+      "title": "A ball that keeps its swing",
+      "about": "Let it roll through a small hollow into the deep one",
+      "minutes": 5,
+      "plain": "Gradient descent with momentum",
+      "also": ["momentum", "heavy ball", "optimizer", "local minimum", "stuck in training", "velocity", "plateau"],
+      "needs": ["train-step"],
+      "guess": {
+        "ask": "A training that goes downhill has come into a small hollow. Further on there is a much deeper one. Does it get there?",
+        "options": ["Not if it only follows the slope", "Yes, downhill always leads to the deepest place", "Yes, if one waits long enough"],
+        "right": 0,
+        "then": "At the bottom of the small hollow the slope is 0, and so is each further step. It needs something that carries it on."
+      },
+      "move": {
+        "visual": "learning-machines-momentum",
+        "say": "Pull the [e:ring] to where the [b:ball] is let go. The height is the error, and sideways is a weight. The marks below show where the ball was after each of 150 steps.",
+        "tasks": [
+          { "check": "beyond", "ask": "Leave the momentum at 0. Find a start from which the ball gets to the **deep** hollow.", "done": "Without momentum it goes down the slope it starts on, and stops at its foot. Here the start decides everything." },
+          { "check": "through", "ask": "Now start high up on the left slope, before the **small** hollow. Find a momentum that takes the ball through it, to rest in the deep one.", "done": "It came into the small hollow with so much swing that it got out on the other side." },
+          { "check": "restless", "ask": "Give it so much momentum that it doesn't come to rest in 150 steps.", "done": "Nearly all of each step is kept for the next, so it hardly gets slower. It rolls past the bottom again and again." }
+        ]
+      },
+      "name": {
+        "text": [
+          "In plain gradient descent each step depends only on the slope right here. With **momentum**, a part of the last step is added to it. A momentum of 0.9 keeps 90% of it.",
+          "On a slope that stays the same, the steps add up. With 0.9 they grow to 10 times the length of a plain one, since $\\frac{1}{1 - 0.9} = 10$. So a long, gentle slope takes fewer steps, and small hollows can be crossed.",
+          "The price is that the ball doesn't stop at once where it should."
+        ],
+        "formula": ["\\text{step} = \\b{\\text{momentum}} \\cdot \\text{last step}", "{} - \\text{step size} \\cdot \\text{slope}"],
+        "terms": [
+          ["Momentum", "The share of the last step that is kept. Named after the momentum of a moving body"]
+        ],
+        "more": [
+          "The landscape is made up, and the step size is 0.05. Momentum doesn't promise the deepest hollow: the ball can get caught in a small one that is deep enough, and it can roll out of a good one too.",
+          "In networks with many weights it also helps in a different way. In a long, narrow valley plain steps jump from wall to wall. With momentum, the steps across largely cancel out, and those along the valley add up."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a training with momentum 0.5 the last step was 4. The slope here is 0. How long is the next step?",
+          "number": 2,
+          "hint": "The slope adds nothing. What is kept of the last step?",
+          "why": "$0.5 \\cdot 4 - 0 = 2$. Without momentum it would stand still here."
+        },
+        {
+          "ask": "What does momentum add to gradient descent?",
+          "options": ["A part of the last step", "A random push", "A look at the whole landscape"],
+          "right": 0,
+          "why": ["So it keeps going in a direction that it has been going in for a while.", "Chance can help too, but that is something else. Here everything follows from the start.", "It still knows only the slope where it is, and its last step."]
+        },
+        {
+          "ask": "A training with momentum 0.99 swings past the goal again and again. What helps?",
+          "options": ["Less momentum", "Even more momentum", "A start that is higher up"],
+          "right": 0,
+          "why": ["Then less is kept of each step, and the swinging dies down sooner.", "At 1 nothing would be lost, and it would never come to rest.", "Then it has even more swing."]
+        },
+        {
+          "ask": "The slope is the same everywhere, and a plain step is 1 long. With a momentum of 0.5, the first step is 1 and the second $0.5 \\cdot 1 + 1 = 1.5$. How long is the third?",
+          "number": 1.75,
+          "within": 0.001,
+          "hint": "Half of the last step, plus 1.",
+          "why": "$0.5 \\cdot 1.5 + 1 = 1.75$. The steps come closer and closer to 2."
+        }
+      ],
+      "practice": [
+        { "ask": "A training has the momentum 0.9. The last step was 10, the slope is 20 and the step size 0.1. How long is the next step: momentum times last step, minus step size times slope?", "number": 7, "hint": "Work out both products first.", "why": "$0.9 \\cdot 10 - 0.1 \\cdot 20 = 9 - 2 = 7$. It goes on in the old direction, although the slope is against it." },
+        { "ask": "On an even slope, momentum $m$ makes the steps grow to $\\frac{1}{1 - m}$ times a plain one. How many times as long do they get with $m = 0.75$?", "number": 4, "hint": "First work out 1 − 0.75.", "why": "$\\frac{1}{0.25} = 4$." },
+        { "ask": "A training with momentum 0.5 comes onto level ground, where the slope is 0. Its last step was 8. How long is its third step on the level ground?", "number": 1, "hint": "Each step is half of the one before.", "why": "4, 2, 1. On level ground it rolls on and gets slower." },
+        { "ask": "With a momentum of 0, what is gradient descent with momentum?", "options": ["Plain gradient descent", "A standstill", "A walk by chance"], "right": 0, "why": ["Nothing of the last step is kept, so only the slope here counts.", "The step from the slope is still there.", "Nothing in it is random."] },
+        { "ask": "Does momentum make sure that a training finds the deepest hollow of the error?", "options": ["No, it only carries over some hollows", "Yes, always", "Yes, if it is above 0.9"], "right": 0, "why": ["It depends on the start, on the depth of the hollows and on the swing. It can also roll out of a good place.", "It knows the slope where it is and its last step, and no more.", "Then it has more swing, but still doesn't know where the deepest place is."] },
+        { "ask": "A long valley has steep walls, and plain steps jump from one wall to the other. What does momentum do there?", "options": ["The jumps across cancel out, and the steps along the valley add up", "The jumps across get longer and longer", "It lifts the steps out of the valley"], "right": 0, "why": ["Steps back and forth have opposite signs. Along the valley all steps have the same sign.", "With a suitable step size the opposite happens: the steps back and forth cancel out.", "Nothing is lifted. Each step is still made of slopes and the last step."] }
+      ],
+      "keep": "With momentum a step remembers the one before. That carries training over level ground and small hollows, and sometimes past the goal.",
+      "sources": [
+        "G. Goh: Why Momentum Really Works, Distill, 2017",
+        "I. Goodfellow, Y. Bengio, A. Courville: Deep Learning, MIT Press 2016, section 8.3.2, Momentum"
+      ]
+    },
+    {
+      "id": "train-fading",
+      "title": "Slopes that fade on the way",
+      "about": "Ten layers, and what is left of the error at the first",
+      "minutes": 4,
+      "plain": "Vanishing and exploding gradients",
+      "also": ["vanishing gradient", "exploding gradient", "residual connection", "skip connection", "resnet", "deep learning", "why are deep networks hard to train"],
+      "needs": ["train-blame"],
+      "guess": {
+        "ask": "A network has many layers. After long training the last layers have learned a lot, and the first ones hardly anything. What is a common reason?",
+        "options": ["Hardly anything of the error arrives at them", "The first layers have less to do", "The examples reach them last"],
+        "right": 0,
+        "then": "The slope of the error is multiplied once more in each layer on the way back. Many small factors make next to nothing."
+      },
+      "move": {
+        "visual": "learning-machines-fading",
+        "say": "The slope of the error goes back from layer 10 to layer 1. In each layer it is multiplied by that layer's weight, here the same one in all. Pull the [e:ring] on the bar of layer 9.",
+        "tasks": [
+          { "check": "part", "ask": "Find a weight with which at least a quarter of the slope arrives at layer 1, and not more than all of it.", "done": "Only close to 1 is there much left after nine layers. With a weight of 0.5 only about 0.002 of it arrives, and the first layers learn next to nothing." },
+          { "check": "grows", "ask": "Now pull it up until more than 10 times the slope arrives at layer 1.", "done": "Not far above 1, and it grows from layer to layer. The steps at the first layers would be far too long." },
+          { "check": "past", "ask": "Switch to layers [d:with shortcuts]. Find a weight with which the slope at layer 1 is less than 2.", "done": "With the shortcuts a weight near 0 is what is needed. The slope takes the way past the layers, and nothing of it gets lost." }
+        ]
+      },
+      "name": {
+        "text": [
+          "What arrives at the first layer is a product with one factor for each layer on the way. Nine factors of 0.5 make about 0.002. This is the **vanishing gradient**. With factors above 1 it is the other way around: the **exploding gradient**.",
+          "A [d:shortcut] carries what comes into a layer around it, and adds it to what comes out: $y = x + w \\cdot x$. Then the factor is $1 + w$. The 1 stays, however small the weight is. So networks with a hundred layers and more can be trained."
+        ],
+        "formula": ["0.5^9 \\approx 0.002", "\\d{(1 + 0.05)}^9 \\approx 1.55"],
+        "terms": [
+          ["Gradient", "The slopes of all weights together"],
+          ["Residual connection", "The name for a shortcut that is added to the output of a layer"]
+        ],
+        "more": [
+          "Each layer here is a single neuron that only multiplies, and all have the same weight. In real networks the factors differ, they can be above or below 0, and the slope of each neuron's bend is in them too. The bends common in early networks level off at their ends, where their slope is close to 0. That made things worse.",
+          "Shortcuts aren't the whole cure: with large weights the slope grows even faster here. So the weights also start as small random numbers, and the numbers between the layers are often brought to a common scale."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "On the way back through a network, each layer multiplies the slope by 0.1. What is left of a slope of 1000 after 3 layers?",
+          "number": 1,
+          "hint": "Divide by 10 three times.",
+          "why": "1000, 100, 10, 1."
+        },
+        {
+          "ask": "Which layers of a deep network suffer most if the slopes fade on the way back?",
+          "options": ["The first ones, next to the input", "The last ones, next to the answer", "All of them equally"],
+          "right": 0,
+          "why": ["The error is worked out at the end. Until it is at the first layers, it has passed all others.", "They are next to the error, so their slope has hardly been multiplied.", "With each layer further back there is one more factor."]
+        },
+        {
+          "ask": "A layer with a shortcut adds its input to its output. Its own weight is 0. What does the layer multiply the slope by on the way back?",
+          "number": 1,
+          "hint": "The factor is 1 plus the weight.",
+          "why": "$1 + 0 = 1$: the slope goes through unchanged. Without the shortcut it would be 0."
+        },
+        {
+          "ask": "Each layer of a network multiplies the slope by 1.5, and there are 50 layers. What happens to the steps of the first layers?",
+          "options": ["They get far too large", "They get so small that nothing is learned", "They stay as they are"],
+          "right": 0,
+          "why": ["$1.5^{50}$ is more than 600 million.", "That happens with factors below 1.", "Only a factor of 1 leaves them as they are."]
+        }
+      ],
+      "practice": [
+        { "ask": "A slope of 1 goes back through 3 layers that each multiply it by 0.5. What is left of it, as a decimal?", "number": 0.125, "within": 0.0005, "hint": "Halve it three times.", "why": "$0.5 \\cdot 0.5 \\cdot 0.5 = 0.125$." },
+        { "ask": "Each layer multiplies the slope by 2 on the way back. By what factor has it grown after 5 layers?", "number": 32, "hint": "2, 4, 8 and so on.", "why": "$2^5 = 32$." },
+        { "ask": "A layer with a shortcut has the weight 0.2. Two such layers are passed on the way back, and each multiplies by 1 plus its weight. What is the factor of both together?", "number": 1.44, "within": 0.001, "hint": "Multiply the two factors.", "why": "$1.2 \\cdot 1.2 = 1.44$." },
+        { "ask": "What does a shortcut around a layer do?", "options": ["It adds the input of the layer to its output", "It leaves the layer out of the training", "It makes the computer skip every second layer"], "right": 0, "why": ["So the input gets on, and on the way back the slope does too.", "The layer is trained like the others. Only what goes around it is added.", "All layers are worked out."] },
+        { "ask": "Two networks have layers that each multiply the slope by 0.8 on the way back. One has 3 layers, the other 30. In which do the first layers learn less?", "options": ["In the one with 30", "In the one with 3", "In both the same"], "right": 0, "why": ["$0.8^{30}$ is about 0.001. After 3 layers there is still about half.", "$0.8^3$ is about 0.5, so there a good part arrives.", "The number of factors is the number of layers."] },
+        { "ask": "A slope is multiplied in two layers, by 0.5 in one and by 2 in the other. What arrives?", "options": ["As much as at the start", "Half of it", "Twice as much"], "right": 0, "why": ["$0.5 \\cdot 2 = 1$. What counts is the product of all factors.", "The second layer doubles it again.", "The first layer halves it."] }
+      ],
+      "keep": "Going back through many layers, a slope is multiplied again and again. It fades or explodes unless the factors stay near 1.",
+      "sources": [
+        "K. He, X. Zhang, S. Ren, J. Sun: Identity Mappings in Deep Residual Networks, 2016, arXiv 1603.05027",
+        "I. Goodfellow, Y. Bengio, A. Courville: Deep Learning, MIT Press 2016, chapter 8, Optimization for Training Deep Models",
+        "D. Jurafsky, J. H. Martin: Speech and Language Processing, 3rd edition (draft of August 2026), sections 6.1, 6.6.5 and 7.2.2"
+      ]
+    },
+    {
+      "id": "train-by-heart",
+      "title": "A rule, or by heart?",
+      "about": "Show two machines the same sums, and compare",
+      "minutes": 5,
+      "plain": "Memorizing and generalizing",
+      "also": ["generalization", "memorization", "overfitting", "parameters", "does ai only copy", "does a neural network understand the rule", "training data leak", "inductive bias"],
+      "needs": ["ml-by-heart"],
+      "guess": {
+        "ask": "A machine gets 12 sums with their answers and learns until it has all 12 right. Can it add now?",
+        "options": ["That can't be told from these 12", "Yes, all of them are right", "No, machines can only learn by heart"],
+        "right": 0,
+        "then": "A list with 12 answers gets them all right too. Only sums that it was never shown tell the two apart."
+      },
+      "move": {
+        "visual": "learning-machines-by-heart",
+        "say": "Each field is a sum, and in it is what the machine answers. A tap on a field shows the right answer to the machine, as an example with a frame. Then it is trained again, from 0.",
+        "tasks": [
+          { "check": "heart", "ask": "This machine has one number for each field. Show it more sums, until it has 12 or more.", "done": "It has as many right as it was shown, and no more. In the other fields the number is still at its start, 0." },
+          { "check": "rule", "ask": "Take the machine with **10 numbers**, one for each row and each column. Show it examples until all 25 are right, some of them without having been shown.", "done": "It was trained in the same way. But each of its numbers is used in five sums, so what it learns from one helps with others." },
+          { "check": "nine", "ask": "How few examples are enough? Get all 25 right with only 9.", "done": "Every row and every column comes up, and all examples are linked with each other along rows and columns. With 8 it can't be done." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Both machines make their error on the examples as good as 0. They differ on sums that they never saw. To be right there is called **generalizing**, and it is what training is for.",
+          "With 25 free numbers for 25 fields, nothing makes one field say anything about another. With 10 numbers the answers depend on each other. The [e:small numbers] at the edge are what it found:",
+          "It isn't 1 and 2, since only the sum was ever trained. Large networks have more than enough numbers to learn by heart, and they do some of both. So they can go wrong where a rule was needed, and repeat passages where only the meaning was wanted."
+        ],
+        "formula": "1 + 2: \\quad \\e{1.9} + \\e{1.1} = 3",
+        "terms": [
+          ["Generalize", "To be right about things that weren't among the examples"],
+          ["Memorize", "To store the answers to the examples, one by one"]
+        ],
+        "more": [
+          "The machine with 10 numbers finds the rule because it is built to add. On a times table it would fail, however long it was trained. The one with 25 numbers would learn that too. So the form of a machine is already a guess about the world.",
+          "Large networks were trained on pictures with labels drawn at random, and learned even these by heart. And some small networks on tables of calculations had only the examples right at first, and the rest much later."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "How can you find out if a model has learned a rule or only its examples?",
+          "options": ["By asking about things that weren't among the examples", "By asking about the examples once more", "By training it for longer"],
+          "right": 0,
+          "why": ["A list of answers has nothing to say there.", "Both would be right there.", "That shows nothing. A longer training can even lead to more learning by heart."]
+        },
+        {
+          "ask": "A table has 6 rows and 4 columns. A machine has one number for each row and each column, and adds the two. How many numbers does it have?",
+          "number": 10,
+          "hint": "Count the rows and the columns, not the fields.",
+          "why": "$6 + 4 = 10$. One number for each field would be 24."
+        },
+        {
+          "ask": "An additive machine for a table of sums has 3.5 for the row and 1.5 for the column. What does it answer?",
+          "number": 5,
+          "hint": "It adds its two numbers.",
+          "why": "$3.5 + 1.5 = 5$."
+        },
+        {
+          "ask": "A machine adds one number for the row and one for the column of a table. No example from the last row was ever shown to it. What about its answers in this row?",
+          "options": ["They are only right by luck", "They are right, it knows the rule", "It gives no answers there"],
+          "right": 0,
+          "why": ["The number of this row was never trained. It is where it was at the start.", "The rule says how to put the numbers together. But the number for this row is missing.", "It gives an answer all the same, and nothing about the answer shows that it has no basis."]
+        }
+      ],
+      "practice": [
+        { "ask": "A table of 10 rows and 10 columns is learned by heart, with one number for each field. 30 fields were shown in training, and all others still have their start, which is wrong everywhere. How many fields are right?", "number": 30, "hint": "What does one field tell about another here?", "why": "Only the 30 that were shown. Nothing carries over to the other 70." },
+        { "ask": "A model is right on 100 of 100 training examples, and on 55 of 100 new ones. By how many percentage points is it worse on the new ones?", "number": 45, "hint": "Compare the two percentages.", "why": "$100 - 55 = 45$. Such a large gap is a sign of learning by heart." },
+        { "ask": "A machine knows that row A plus column C gives 7, row A plus column D gives 9, and row B plus column C gives 10. It adds one number for the row and one for the column. What does it answer for row B plus column D?", "number": 12, "hint": "How much more is D than C?", "why": "D is 2 more than C, because $9 - 7 = 2$. So B and D give $10 + 2 = 12$, without ever having been shown." },
+        { "ask": "A text program repeats a long poem word for word. What does this show about its training?", "options": ["It has memorized some passages", "It has understood the poem", "It can't make new sentences"], "right": 0, "why": ["That happens most with texts that came up many times in the training.", "To repeat something isn't a test of that.", "One doesn't rule out the other. The same model can do both."] },
+        { "ask": "Large networks were trained with labels that had been drawn at random. They got all training examples right in the end. What follows?", "options": ["They can learn by heart where there is no rule", "There was a hidden rule in the labels", "Training with real labels doesn't work"], "right": 0, "why": ["So a small error on the training examples alone proves no rule.", "Labels drawn at random have no rule, so on new examples only chance is left.", "It does. With real labels they are also good on new examples."] },
+        { "ask": "Why can a machine with fewer free numbers do better on new examples than one with very many?", "options": ["It can't store each example by itself", "It is trained for longer", "Fewer numbers are always better"], "right": 0, "why": ["It has to find something that holds for many examples. If its form suits the thing, that is the rule.", "The length of the training has nothing to do with it.", "Too few, or the wrong form, and it can't even learn the examples."] }
+      ],
+      "keep": "Being right on the examples doesn't prove that a rule was learned. That only shows on things that were never among them.",
+      "sources": [
+        "C. Zhang and others: Understanding deep learning requires rethinking generalization, 2016, arXiv 1611.03530",
+        "A. Power and others: Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets, 2022, arXiv 2201.02177"
+      ]
+    }
+  ]
+}
