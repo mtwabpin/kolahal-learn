@@ -1,0 +1,532 @@
+{
+  "id": "caches",
+  "title": "Caches everywhere",
+  "about": "Keeping a copy near by: what it brings, and what can go wrong",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "cache-near",
+      "title": "Near and small, far and large",
+      "about": "Let data grow until it no longer fits near by",
+      "minutes": 5,
+      "plain": "Memory hierarchy",
+      "also": ["cpu cache", "l1 l2 l3", "ram vs ssd speed", "latency numbers", "nanoseconds", "how fast is memory", "cache size", "average memory access time"],
+      "guess": {
+        "ask": "A program reads at random places in 16 GB of data, which fills the whole memory. Now it gets a fifth more data. How much longer does a read take on average?",
+        "options": ["About a fifth longer", "About twice as long", "More than 100 times as long"],
+        "right": 2,
+        "then": "1 read in 6 has to go to the SSD now. That takes about 1000 times as long as the memory."
+      },
+      "move": {
+        "visual": "computers-cache-near",
+        "say": "A program reads at random places in its data. Pull the end of the gray band: how much data it has. The boxes on the left are near and quick, those on the right far and slow. Each step of the same width doubles the size.",
+        "tasks": [
+          { "check": "twice", "ask": "With 16 KB, a read takes 1 ns. Pull until it takes 2 ns or more.", "done": "The data no longer fits into the smallest box. What isn't there comes from one that is farther away." },
+          { "check": "memory", "ask": "Fill the memory: 16 GB of data.", "done": "About 100 ns. The near boxes hold so little of the data that nearly each read goes as far as the memory." },
+          { "check": "over", "ask": "Now pull a little further: more than 16 GB, but 27 GB at most.", "done": "More than 100 times as long as before, though most reads still find their data in the memory." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A computer keeps data in several places. Right beside each processor core lies a tiny, quick one: [d:L1]. Then come [a:L2], [e:L3], the [b:memory] and the [c:SSD], each larger and slower than the one before.",
+          "A small place near by that holds copies of what is needed now is a **cache**. L1, L2 and L3 are caches for the memory, and the memory can be one for the SSD.",
+          "As long as all data fits into a box, a read is as quick as that box. If it doesn't fit, the average soon follows the slow reads, even when they are few. With 19 GB, 84 of 100 reads are answered by the [b:memory] and 16 by the [c:SSD]. In ns, the average is:"
+        ],
+        "formula": "0.84 \\cdot \\b{100} + 0.16 \\cdot \\c{100\\,000} \\approx 16\\,000",
+        "terms": [
+          ["Cache", "A small, quick store for copies of data that is kept elsewhere"],
+          ["ns", "Nanosecond, a billionth of a second. In it light goes 30 cm"]
+        ],
+        "more": [
+          "Why not one large, quick box? In a large store the signals have a longer way to go. So what is quick has to be small and near.",
+          "The sizes and times are rounded values for a computer of the 2020s, and differ from one to another: for an SSD, sources give from 0.03 to 0.2 ms. Each box is taken to hold as much of the data as fits. Programs that read one place after the other are much quicker than this, as the processor then fetches ahead. What happens when programs need more memory than there is: \"[[memory-swap]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Half of the reads are answered by L2 in 4 ns, and the other half by L3 in 12 ns. How long does a read take on average?",
+          "number": 8, "unit": "ns",
+          "hint": "Half of 4, and half of 12.",
+          "why": "0.5 · 4 + 0.5 · 12 = 2 + 6 = 8 ns."
+        },
+        {
+          "ask": "99 of 100 reads take 100 ns, and one goes to the SSD and takes 100 000 ns. What is the average, rounded to 100 ns?",
+          "number": 1100, "within": 1, "unit": "ns",
+          "hint": "Add up all 100 times, then divide by 100.",
+          "why": "(9900 + 100 000) ÷ 100 = 1099 ns. One read in a hundred makes the average 11 times as long."
+        },
+        {
+          "ask": "Why doesn't a processor have an L1 cache of 16 GB, so that everything is quick?",
+          "options": ["Nobody needs so much quick memory", "A store that large couldn't be as quick", "L1 can only hold numbers"],
+          "right": 1,
+          "why": ["Many programs would be much quicker with it.", "The way to most of its places would be far too long for 1 ns.", "It holds all kinds of data, as the memory does."]
+        },
+        {
+          "ask": "The L1 cache holds 32 KB. A program works on a list of 30 KB, again and again, at random places. The list grows to 60 KB. What happens to the time of a read?",
+          "options": ["It hardly changes, as 60 KB is still little", "It gets clearly longer, as half of the list isn't in L1 any more", "It stays the same: the time depends on the processor only"],
+          "right": 1,
+          "why": ["Little for the memory, but more than L1 can hold.", "About half of the reads have to go to L2 now.", "It depends on where the data is found."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "If 1 ns were 1 second, a read from the SSD would take 100 000 seconds. How many hours is that? Round to a whole number.",
+          "number": 28, "within": 0.3, "unit": "h",
+          "hint": "An hour has 3600 seconds.",
+          "why": "100 000 ÷ 3600 ≈ 27.8. A read from L1 would take 1 second."
+        },
+        {
+          "ask": "90% of the reads take 1 ns, and the rest take 100 ns. What is the average?",
+          "number": 10.9, "within": 0.05, "unit": "ns",
+          "hint": "0.9 · 1 + 0.1 · 100",
+          "why": "0.9 + 10 = 10.9 ns. Nearly all of it comes from the 10% that are slow."
+        },
+        {
+          "ask": "Light goes 30 cm in a nanosecond. An answer has to be there and back within 1 ns. How many cm away can the data be at most?",
+          "number": 15, "unit": "cm",
+          "hint": "There and back.",
+          "why": "30 ÷ 2 = 15 cm. Signals on a chip are slower than light, so in truth it is much less."
+        },
+        {
+          "ask": "A list has 10 000 numbers of 4 bytes each. How many KB is that? Take 1 KB as 1000 bytes.",
+          "number": 40, "unit": "KB",
+          "hint": "10 000 · 4 bytes",
+          "why": "40 000 bytes are 40 KB. That is more than an L1 cache of 32 KB holds."
+        },
+        {
+          "ask": "A program works on 20 GB of data at random places. The computer has 16 GB of memory. What helps most?",
+          "options": ["More memory", "A processor that calculates twice as fast", "A larger L1 cache"],
+          "right": 0,
+          "why": ["Then no read has to go to the SSD, and that is where nearly all the time goes.", "It would wait for the SSD as before.", "A few KB more don't matter for 20 GB."]
+        },
+        {
+          "ask": "You are writing an essay with books. What is most like a cache?",
+          "options": ["The library in town", "The three open books on your desk", "The list of all books"],
+          "right": 1,
+          "why": ["It has everything, but it is far away. It is like the SSD.", "They are few and near, and are what you need at the moment.", "It says where things are, and doesn't hold them."]
+        }
+      ],
+      "keep": "What is quick is small and near. If the data doesn't fit there, a few slow reads decide the average.",
+      "sources": ["Wikipedia: Memory hierarchy, sizes and latencies of an example computer", "Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, sections 19.2 (why a quick cache has to be small), 22.1 (average time) and 44.4 (how long a read from flash takes)", "Ulrich Drepper, What Every Programmer Should Know About Memory (2007), section 6.3.1: Hardware Prefetching"]
+    },
+    {
+      "id": "cache-leave",
+      "title": "Who has to leave?",
+      "about": "You decide what a full cache throws out",
+      "minutes": 6,
+      "plain": "Cache replacement, LRU",
+      "also": ["least recently used", "eviction", "cache policy", "fifo", "belady", "optimal replacement", "cache full", "page replacement", "hit rate"],
+      "needs": ["cache-near"],
+      "guess": {
+        "ask": "A cache is full, and something new has to go in. You don't know what will be asked for next. What is a good thing to throw out?",
+        "options": ["What has been in there longest", "What hasn't been used for the longest time", "What was used a moment ago"],
+        "right": 1,
+        "then": "What was used recently is often used again soon. What came in first may still be used all the time."
+      },
+      "move": {
+        "visual": "computers-cache-leave",
+        "say": "16 requests come from left to right. The cache, a small store near by, has room for three letters. Whenever a fourth one is needed, tap the one that should leave.",
+        "tasks": [
+          { "check": "end", "ask": "Get to the end of the list. Throw out what you like.", "done": "A full [d:green] dot is a hit: the letter was there already. The others had to be fetched." },
+          { "check": "best", "ask": "Start again. Look at what comes next in the list, and get 7 hits or more.", "done": "What isn't needed for the longest time is best thrown out. You could see what comes. A computer mostly can't." },
+          { "check": "unused", "ask": "Start again. Don't look ahead: always throw out what hasn't been used for the longest time.", "done": "6 hits, without knowing anything about what comes. To throw out what came in first would give only 4." }
+        ]
+      },
+      "name": {
+        "text": [
+          "If what is asked for is in the cache, that is a **hit**, otherwise a **miss**. When the cache is full, each miss throws something out, and a good choice saves misses later.",
+          "The best choice is what will be needed last. For that one would have to know the future. So many caches look back, and throw out what hasn't been **used for the longest time**. This rule is called **LRU**.",
+          "To throw out what **came in first** is simpler, but it can hit things that are used all the time. With this list it gives 4 hits, LRU 6, and the best choice 8."
+        ],
+        "terms": [
+          ["Hit, miss", "The thing was in the cache, or it had to be fetched"],
+          ["LRU", "Least recently used: what wasn't used for the longest time leaves"],
+          ["FIFO", "First in, first out: what came in first leaves"]
+        ],
+        "more": [
+          "The list was picked so that the rules differ. With others they can be equal. No rule is good for all: if four letters come in turn, A B C D A B C D, and there is room for three, LRU throws out exactly the one that is needed next, and never has a hit.",
+          "The best choice is often named after László Bélády. It is used to judge the others. Many real caches only come near to LRU, as it takes time to note each use."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A cache has room for 2. What wasn't used for the longest time leaves. It is empty, and asked for A, B, A, C, A, B. How many hits are there?",
+          "number": 2,
+          "hint": "When C comes, which of A and B was used longer ago?",
+          "why": "A and B are fetched, then A is a hit. C throws out B. A is a hit again, and B has to be fetched: 2 hits."
+        },
+        {
+          "ask": "X came in an hour ago, and was used 2 minutes ago. Y came in 5 minutes ago, and hasn't been used since. Z came in 10 minutes ago, and was used 1 minute ago. What wasn't used for the longest time has to leave (LRU). Which one is it?",
+          "options": ["X", "Y", "Z"],
+          "right": 1,
+          "why": ["It has been there longest, but it was used 2 minutes ago.", "Its last use is 5 minutes ago, longer than for the others.", "It was used last of all."]
+        },
+        {
+          "ask": "A cache has room for 3, and what wasn't used for the longest time leaves (LRU). A, B, C, D are asked for in turn, again and again. How many hits are there in the first 20 requests?",
+          "number": 0,
+          "hint": "When D comes in, who leaves? And what comes next?",
+          "why": "D throws out A, and A comes next. It throws out B, and B comes next. So it goes on without a single hit."
+        },
+        {
+          "ask": "Why doesn't a computer throw out what will be needed last, if that is best?",
+          "options": ["It takes too much memory", "It mostly doesn't know what will be asked for", "It gives fewer hits in practice"],
+          "right": 1,
+          "why": ["Memory isn't what is missing.", "It would have to know the future. That is why it looks at the past.", "No rule gives more hits. But one can't follow it without knowing what comes."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A cache has room for 2. What came in first leaves. It is empty, and asked for A, B, A, C, A, B. How many hits are there?",
+          "number": 1,
+          "hint": "When C comes, A has been there longest.",
+          "why": "A and B are fetched, A is a hit. C throws out A, A throws out B, B throws out C: 1 hit."
+        },
+        {
+          "ask": "Of 16 requests, 12 are hits. What percentage is that?",
+          "number": 75, "unit": "%",
+          "hint": "12 of 16 is three quarters.",
+          "why": "12 ÷ 16 = 0.75."
+        },
+        {
+          "ask": "A, B, C, D are asked for in turn, again and again. The cache has room for 4. What percentage of the requests are hits after the first round?",
+          "number": 100, "unit": "%",
+          "hint": "Does anything have to leave?",
+          "why": "All four fit, so nothing ever leaves. With room for 3 and LRU it would be 0%."
+        },
+        {
+          "ask": "You scroll once through 1000 old photos. The phone keeps copies of the last 200 pictures it showed (LRU). What happens to the copies of the pictures you look at every day?",
+          "options": ["They stay, as they are used often", "They are thrown out", "They are kept twice"],
+          "right": 1,
+          "why": ["LRU only knows when something was last used, not how often.", "200 old photos that you may never look at again are newer, and take their places.", "A cache keeps each thing once."]
+        },
+        {
+          "ask": "A cache throws out what wasn't used for the longest time (LRU). It gets room for 4 things, where it was 3. The same list of requests comes. What can happen to the number of hits?",
+          "options": ["It can go up or stay the same", "It can only go up", "It can go down"],
+          "right": 0,
+          "why": ["What is in the small cache is in the large one too. But the list may not make use of the extra place.", "Not if all requests are for things that come only once.", "With LRU that can't happen. With first in, first out it can, oddly enough."]
+        },
+        {
+          "ask": "A cache throws out what was used least often since it was switched on. What is a weakness of this?",
+          "options": ["What was popular last month stays for a long time", "It needs to know the future", "It throws out what was used most"],
+          "right": 0,
+          "why": ["It has a high count, though nobody asks for it any more.", "Counting only looks at the past.", "It is the other way round: the highest count stays."]
+        }
+      ],
+      "keep": "When a cache is full, throw out what hasn't been used for the longest time: the past is a fair guess for the future.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, sections 22.2 to 22.8: optimal, FIFO, LRU, workload examples and approximating LRU", "Wikipedia: Cache replacement policies"]
+    },
+    {
+      "id": "cache-old",
+      "title": "When the copy is old",
+      "about": "How long may a copy be kept?",
+      "minutes": 5,
+      "plain": "Time to live (TTL), invalidation",
+      "also": ["ttl", "cache expiry", "stale cache", "max-age", "clear cache", "why do i see the old page", "cache invalidation", "purge", "cdn"],
+      "guess": {
+        "ask": "Copies of a page are kept for 10 minutes. The page changes. When does everyone see the new one?",
+        "options": ["At once", "After 10 minutes at the latest", "Only when they empty their cache"],
+        "right": 1,
+        "then": "A copy doesn't notice that the page has changed. But after 10 minutes at most it is thrown away and fetched anew."
+      },
+      "move": {
+        "visual": "computers-cache-old",
+        "say": "One hour, all the way round. Outside is a page that changes four times, inside its copy, which is asked for all the time. Pull how long a copy is [e:kept]. Each line across the inner ring is a fetch.",
+        "tasks": [
+          { "check": "seldom", "ask": "Save work: fetch the page 3 times in the hour or less.", "done": "Little to fetch. But now the copy is [c:out of date] for half of the hour or longer." },
+          { "check": "ten", "ask": "The page can change at any minute, not only at these four. Nobody should see the old one for more than 10 minutes. Fetch as seldom as that allows.", "done": "Kept for 10 minutes, fetched 6 times. A copy can be out of date for as long as it is kept, and no longer." },
+          { "check": "never", "ask": "Never out of date, and fetched 5 times or less: choose [e:Told of changes].", "done": "Now it is fetched at each change, and only then. So a copy may be kept for long." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A copy knows nothing of changes to the page. So it gets a lifetime, its **TTL**. When that is over, it is fetched anew.",
+          "A short lifetime means many fetches, a long one means that people see [c:old things] for longer. Which is right depends on how bad it is to be wrong: seconds for a score in a game, a day for a logo.",
+          "The other way is to tell the copies when something changes. This is called **invalidation**. It is exact, but one has to know where all the copies are, and no message may get lost. So copies often get a lifetime as well."
+        ],
+        "formula": "\\text{out of date for at most} = \\e{\\text{lifetime}}",
+        "terms": [
+          ["TTL", "Time to live: how long a copy may be used"],
+          ["Invalidation", "Telling a cache that a copy is no longer valid"]
+        ],
+        "more": [
+          "For how long the copy is wrong in one hour is also luck: it depends on whether a change comes right before a fetch or right after. On average a change is seen after half the lifetime, if somebody asks all the time.",
+          "On the web a page says `max-age=600` for 10 minutes: \"[[http-fresh]]\". A third way is to give a file a new name at each change, such as logo-7.png: then its copies never get old, and can be kept for a year. Names of computers have a lifetime too: \"[[name-to-address]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A copy is kept for 15 minutes. It is fetched at 12:00, and the page changes at 12:02. For how many minutes do people see the old page?",
+          "number": 13, "unit": "min",
+          "hint": "When is the copy fetched anew?",
+          "why": "At 12:15 it is fetched anew. From 12:02 to 12:15 that is 13 minutes."
+        },
+        {
+          "ask": "A page is asked for all the time, and its copy is kept for 5 minutes. How many times an hour is it fetched?",
+          "number": 12,
+          "hint": "60 minutes, 5 at a time.",
+          "why": "60 ÷ 5 = 12. It makes no difference whether 100 people ask or a million."
+        },
+        {
+          "ask": "You have changed your page, and see the new one. A friend still sees the old one. What is the most likely reason?",
+          "options": ["The friend's copy hasn't run out yet", "The change was lost on the server", "The page is different for each person"],
+          "right": 0,
+          "why": ["There can be a cache in the friend's browser, or on the way. It goes away by itself.", "Then you wouldn't see it either.", "That exists, but here it was the same page before the change."]
+        },
+        {
+          "ask": "A site gives each picture a new name whenever it changes. For how long may copies of a picture be kept?",
+          "options": ["As long as one likes", "Until the next change at most", "A few seconds"],
+          "right": 0,
+          "why": ["What has this name never changes. After a change, the page asks for another name.", "After a change the old name isn't asked for any more, so the old copy does no harm.", "There is no need: a picture with this name never gets old."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A copy is kept for 10 minutes and is asked for all the time. The page changes at some moment. After how many minutes do people see the change, on average?",
+          "number": 5, "unit": "min",
+          "hint": "At best at once, at worst after 10 minutes.",
+          "why": "All times from 0 to 10 minutes are equally likely, so 5 on average."
+        },
+        {
+          "ask": "100 people a second ask for a page, and a copy is kept for 1 second only. Of 100 requests, how many still have to go to the server, about?",
+          "number": 1,
+          "hint": "How many times a second is it fetched?",
+          "why": "It is fetched about once a second, and the other 99 get the copy. Even a very short lifetime can help a lot."
+        },
+        {
+          "ask": "A page changes once a day. Its copy is kept for 60 minutes. For how many minutes a day can people see an old page, at most?",
+          "number": 60, "unit": "min",
+          "hint": "Each change can be missed for one lifetime.",
+          "why": "One change a day, and each is seen after 60 minutes at the latest."
+        },
+        {
+          "ask": "Your phone keeps a copy for 10 minutes. It gets it from a store that keeps copies for 10 minutes as well, and neither says how old its copy is. For how many minutes can you see an old page, at most?",
+          "number": 20, "unit": "min",
+          "hint": "The phone may fetch a copy that is nearly 10 minutes old.",
+          "why": "10 + 10 = 20. That is why web caches say how old a copy is already."
+        },
+        {
+          "ask": "For which of these is a copy that is an hour old the worst?",
+          "options": ["The seats left in a cinema tonight", "The logo of a school", "The photos of last summer"],
+          "right": 0,
+          "why": ["In an hour they can all be gone, and people would pay for a seat that isn't free.", "It changes once in some years.", "They don't change any more."]
+        },
+        {
+          "ask": "A server tells all caches when a page changes. Why does it still give copies a lifetime?",
+          "options": ["So that copies take less room", "In case a message doesn't arrive", "So that the page is fetched more often"],
+          "right": 1,
+          "why": ["The size of a copy doesn't depend on its lifetime.", "Then the old copy is gone after this time at the latest.", "That is what one would like to avoid."]
+        }
+      ],
+      "keep": "A copy doesn't notice changes. How long it may be kept is how long it can be wrong.",
+      "sources": ["RFC 9111: HTTP Caching, sections 4.2 (Freshness), 4.4 (Invalidating Stored Responses) and 5.2.2.1 (max-age)"]
+    },
+    {
+      "id": "cache-rush",
+      "title": "Everybody asks at once",
+      "about": "The moment a popular copy runs out",
+      "minutes": 6,
+      "plain": "Cache stampede",
+      "also": ["thundering herd", "dogpile", "dog-piling", "request coalescing", "single flight", "stale-while-revalidate", "cache expired", "server crashes after restart", "lock"],
+      "needs": ["cache-old"],
+      "guess": {
+        "ask": "The copy of a page runs out. A server needs 1 second to make the page anew, and 4 people a second ask for it. Each one who finds no copy asks the server. How long until there is a new copy?",
+        "options": ["1 second", "About 4 seconds", "More than 7 seconds"],
+        "right": 2,
+        "then": "All of them are making the same page, and share the server. That makes each slower, and so still more come in the meantime."
+      },
+      "move": {
+        "visual": "computers-cache-rush",
+        "say": "At second 0 the copy runs out. Anyone who finds none asks the server, which needs 1 second to make the page. Each bar is one making of it. Pull the [e:dot] to bring the requests closer together.",
+        "tasks": [
+          { "check": "slow", "ask": "Pull until the new copy takes 5 seconds or longer.", "done": "They share the server, so each making gets slower. The slower it gets, the more requests come in before the first one is done ([d:green]). And each makes it slower still." },
+          { "check": "one", "ask": "Keep 3 requests a second or more, and let only [e:One] of them ask.", "done": "The page is made once, in 1 second. All the others [b:wait] for the same answer." },
+          { "check": "old", "ask": "Now nobody should have to wait: give them the [e:Old copy] in the meantime.", "done": "One makes the new page, and the others get the old one. For a moment it is a bit out of date." }
+        ]
+      },
+      "name": {
+        "text": [
+          "As long as there is a copy, the server has nothing to do with the page. So nobody notices how much it is asked for, until the copy runs out.",
+          "Then all who ask find nothing, and each starts [c:the same work]. This is a **cache stampede**. If the server gets slower by it, it can feed itself. In the drawing, with 3 requests a second the page is made 11 times, and with 4 already 31 times.",
+          "Two ways out are common. [e:One asks], and the others wait for its answer. Or they get the [e:old copy] while one fetches the new one: this is called **stale-while-revalidate**."
+        ],
+        "terms": [
+          ["Cache stampede", "Many requests find no copy at the same time, and all start the same work"],
+          ["Stale-while-revalidate", "Old copies may still be given out for some time, while a new one is fetched"]
+        ],
+        "more": [
+          "The model: requests come evenly, and all that are being worked on get the same share of one server. Real servers have several cores, so it begins later, but in the same way. What is left of the other bars is work for nothing.",
+          "The same can happen with many different pages. If all were put in the cache at the same moment, say after a restart, all run out at the same moment. That is why lifetimes are often made a little longer or shorter by chance."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A page takes 2 seconds to make, however many are being made. 30 requests a second come, and each one that finds no copy starts to make it. How many times is it made before the copy is there, about?",
+          "number": 60, "within": 1,
+          "hint": "How many come within 2 seconds?",
+          "why": "30 · 2 = 60 times, where once would do. If the server gets slower by it, it is even more."
+        },
+        {
+          "ask": "Only one asks, and the others wait for its answer. The page takes 2 seconds to make. You come half a second after the first one. How long do you wait?",
+          "number": 1.5, "unit": "s",
+          "hint": "When is the page ready?",
+          "why": "It is ready 2 seconds after the first one came, so 1.5 seconds after you did."
+        },
+        {
+          "ask": "After a restart, 1000 pages are put in a cache at once, each for 10 minutes. What is likely to happen 10 minutes later, and what helps?",
+          "options": ["All run out at once. Lifetimes that differ a little help", "Nothing, as each page is fetched only once", "The cache is full. A larger one helps"],
+          "right": 0,
+          "why": ["With lifetimes between 9 and 11 minutes, say, the work is spread over 2 minutes.", "Once each, but all 1000 at the same moment.", "The room isn't the trouble. They all fitted in before."]
+        },
+        {
+          "ask": "Why can a stampede go on for much longer than it takes to make the page once?",
+          "options": ["The requests share the server, so each making gets slower", "The page gets larger", "The cache deletes the new copy at once"],
+          "right": 0,
+          "why": ["And while it is slow, more come and share it too.", "It is the same page each time.", "Once the new copy is there, it is used, and it is over."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "4 requests start to make the same page at the same moment, and share one server evenly. Alone, one takes 2 seconds. After how many seconds are they done?",
+          "number": 8, "unit": "s",
+          "hint": "Each gets a quarter of the server.",
+          "why": "At a quarter of the speed it takes 4 times as long: 8 seconds. And for 3 of the 4 it was for nothing."
+        },
+        {
+          "ask": "40 requests a second come for a page. It takes half a second to make, however many are being made, and there is no copy. How many times is it made, about?",
+          "number": 20, "within": 1,
+          "hint": "How many come within half a second?",
+          "why": "40 · 0.5 = 20."
+        },
+        {
+          "ask": "Only one may ask, and all others wait for it. What has to be thought of?",
+          "options": ["What happens if this one never gets an answer", "That the cache gets too large", "That the page is made too often"],
+          "right": 0,
+          "why": ["After some time another one has to be allowed to ask, or all wait forever.", "There is one copy, as before.", "It is made once. That was the aim."]
+        },
+        {
+          "ask": "A page is asked for about once an hour. Does it need protection from a stampede?",
+          "options": ["Yes, every page does", "No, two hardly ever come at the same time", "Yes, as its copy is mostly gone"],
+          "right": 1,
+          "why": ["It takes many requests in the time that it takes to make the page.", "If one comes and finds no copy, it is made once.", "That is so, but then one request makes it, and no other one comes meanwhile."]
+        },
+        {
+          "ask": "A cache may give out an old copy for up to a minute while it fetches a new one. For what is this a bad idea?",
+          "options": ["A list of news", "A picture of the week", "The free seats, when you book one"],
+          "right": 2,
+          "why": ["News that is a minute older does no harm.", "It changes once a week.", "The seat may be gone. Here it is better to wait for the right answer."]
+        },
+        {
+          "ask": "A popular copy is kept for 10 minutes. What else prevents a stampede when it runs out?",
+          "options": ["One fetches a new copy a little before it runs out", "All copies are deleted more often", "The page is asked for more often"],
+          "right": 0,
+          "why": ["Then there is never a moment without a copy.", "Then there are more moments without a copy, not fewer.", "More requests make a stampede larger."]
+        }
+      ],
+      "keep": "When a popular copy runs out, let one fetch the new one. The others wait for it, or take the old one meanwhile.",
+      "sources": ["Wikipedia: Cache stampede", "RFC 5861: HTTP Cache-Control Extensions for Stale Content, section 3", "RFC 9111: HTTP Caching, section 4, on collapsing requests"]
+    },
+    {
+      "id": "cache-worth",
+      "title": "How much a hit is worth",
+      "about": "Put the most wanted files in the cache, one by one",
+      "minutes": 5,
+      "plain": "Hit ratio",
+      "also": ["cache hit rate", "miss rate", "how large should a cache be", "average access time", "zipf", "popular files", "offload", "diminishing returns"],
+      "needs": ["cache-leave"],
+      "guess": {
+        "ask": "98 of 100 requests are hits: the cache has the answer. You get that up to 99. What changes for the server behind the cache?",
+        "options": ["Hardly anything, it is 1% more", "It has half as much to do", "It has nothing to do any more"],
+        "right": 1,
+        "then": "The server only gets the misses, and these fall from 2 in 100 to 1 in 100."
+      },
+      "move": {
+        "visual": "computers-cache-worth",
+        "say": "100 files side by side. The more a file is asked for, the wider it is. It is as high as a request takes: [c:100 ms] from the server, [d:1 ms] from the cache. Pull how many files are in the cache.",
+        "tasks": [
+          { "check": "half", "ask": "Pull until the average is 50 ms or less, half of what it was without a cache.", "done": "8 of the 100 files are enough for that. A few files get half of all requests." },
+          { "check": "fifty", "ask": "Now put about half of the files in the cache: 48 to 52.", "done": "About 87% hits. The first 10 files brought 56%, and the 40 after them only about 30% more." },
+          { "check": "last", "ask": "Pull on until 99% are hits, or more.", "done": "At 90%, 100 of 1000 requests go to the server. Now it is 10 at most." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The area is the [e:average time]: how often, times how long. What the [d:cache] has, the **hits**, is so low that it hardly counts. Nearly all of the area belongs to what it doesn't have, the [c:misses].",
+          "So look at the misses, not at the hits. From 90% to 99% hits sounds like little more. But the misses fall from 10% to 1%, and the average from about 11 ms to 2 ms.",
+          "It gets harder, too. What is asked for most goes in first, and each further file brings less. At some point a larger cache isn't worth its price."
+        ],
+        "formula": "\\e{\\text{average}} = \\d{\\text{hits}} \\cdot 1 + \\c{\\text{misses}} \\cdot 100",
+        "terms": [["Hit ratio", "The share of the requests that the cache can answer"]],
+        "more": [
+          "In this model the second file is asked for half as often as the first, the third a third as often, and so on. This is Zipf's law. Measured requests for web pages come near to it, but are often spread more evenly, and then a cache needs more files for the same hits. The times 1 ms and 100 ms are chosen. The 100 ms include the look into the cache.",
+          "What is asked for most isn't known beforehand. A rule such as in \"[[cache-leave]]\" can find much of it by itself. And a server that lives behind a cache with 99% hits gets 100 times as much to do when the cache fails."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A hit takes 1 ms, a miss 100 ms. 90% are hits. How long does a request take on average?",
+          "number": 10.9, "within": 0.05, "unit": "ms",
+          "hint": "0.9 · 1 + 0.1 · 100",
+          "why": "0.9 + 10 = 10.9 ms. Of these, 10 come from the misses."
+        },
+        {
+          "ask": "2000 requests a second come, and 95% are hits. How many a second does the server behind the cache get?",
+          "number": 100,
+          "hint": "What percentage are misses?",
+          "why": "5% of 2000 = 100."
+        },
+        {
+          "ask": "A hit takes 1 ms, a miss 100 ms, and 90% are hits. What makes the average shorter?",
+          "options": ["A cache that is twice as quick", "95% hits", "Both the same"],
+          "right": 1,
+          "why": ["That saves about half a millisecond: from 10.9 to 10.45 ms.", "The misses are halved: from 10.9 to about 6 ms.", "One saves half a millisecond, the other 5."]
+        },
+        {
+          "ask": "Of 1000 files, each is asked for less than the one before it. A cache holds the first 10, and gets 40% hits. It is made twice as large, for the first 20. What can be said about the hits?",
+          "options": ["They double to 80%", "They go up, but by less than 40 points", "They stay at 40%"],
+          "right": 1,
+          "why": ["The next 10 files are asked for less than the first 10.", "Files 11 to 20 bring something, but each less than one of the first 10.", "They are asked for too, so they bring some hits."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A hit takes 2 ms, a miss 50 ms. 80% are hits. What is the average?",
+          "number": 11.6, "within": 0.05, "unit": "ms",
+          "hint": "0.8 · 2 + 0.2 · 50",
+          "why": "1.6 + 10 = 11.6 ms."
+        },
+        {
+          "ask": "A cache has 99% hits. One day it fails, and all requests go to the server behind it. How many times as many as before does the server get?",
+          "number": 100,
+          "hint": "Before, it got 1 in 100.",
+          "why": "From 1% to 100%. Many servers can't do that, so a cache has to be looked after well."
+        },
+        {
+          "ask": "100 files are asked for equally often. 30 of them are in the cache. What percentage of the requests are hits?",
+          "number": 30, "unit": "%",
+          "hint": "No file is more popular than another.",
+          "why": "30 of 100. A small cache helps much only if a few things are asked for far more than others."
+        },
+        {
+          "ask": "To look into a cache takes 5 ms. A miss takes these 5 ms, and then 20 ms at the server. Only 10% are hits. How long does a request take on average?",
+          "number": 23, "within": 0.05, "unit": "ms",
+          "hint": "All look into the cache, and 90% go on to the server.",
+          "why": "5 + 0.9 · 20 = 23 ms. Without a cache it would be 20 ms: this one does harm."
+        },
+        {
+          "ask": "In which step does the server behind a cache lose the largest share of its work?",
+          "options": ["From 50% to 60% hits", "From 80% to 85% hits", "From 98% to 99% hits"],
+          "right": 2,
+          "why": ["From 50 to 40 in 100: a fifth less.", "From 20 to 15 in 100: a quarter less.", "From 2 to 1 in 100: half as much, though it is the smallest step."]
+        },
+        {
+          "ask": "Without a cache, a request takes 100 ms. Half of the requests are hits. How short can the average get at best, even if a hit takes no time at all?",
+          "number": 50, "unit": "ms",
+          "hint": "The other half still takes 100 ms.",
+          "why": "0.5 · 0 + 0.5 · 100 = 50 ms. Only more hits can get below that."
+        }
+      ],
+      "keep": "Count the misses: they make up the time and the load. From 98% to 99% hits, the server gets half as much to do.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, section 22.1: Cache Management, on hit rate and average access time", "Lee Breslau and others, Web Caching and Zipf-like Distributions: Evidence and Implications, IEEE INFOCOM (1999)"]
+    }
+  ]
+}
