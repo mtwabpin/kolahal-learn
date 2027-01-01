@@ -14,9 +14,10 @@ const found = () => {
 
 /** Opens a browser and gives a page. calm: as if the person had animations off, so that pictures are always the same. Gives { send, js, open, errors, picture, close }. */
 export async function browser({ calm = true } = {}) {
+  // Its own folder for temporary files too: it leaves some behind, which go with the folder.
   const dir = mkdtempSync(join(tmpdir(), 'learn-'));
   const process_ = spawn(found(), ['--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-first-run', '--hide-scrollbars', '--disable-extensions',
-    '--disable-background-networking', '--allow-file-access-from-files', '--touch-events=enabled', ...(calm ? ['--force-prefers-reduced-motion'] : []), `--user-data-dir=${dir}`, '--remote-debugging-port=0', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+    '--disable-background-networking', '--disable-component-update', '--allow-file-access-from-files', '--touch-events=enabled', ...(calm ? ['--force-prefers-reduced-motion'] : []), `--user-data-dir=${dir}`, '--remote-debugging-port=0', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'], env: { ...process.env, TMPDIR: dir } });
   // Its window-less browser goes with the script, also when a time limit or Ctrl+C ends that.
   const gone = () => { try { process_.kill('SIGKILL'); rmSync(dir, { recursive: true, force: true, maxRetries: 3 }); } catch { /* it is gone */ } };
   process.once('exit', gone);
