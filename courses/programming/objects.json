@@ -1,0 +1,1119 @@
+{
+  "id": "objects",
+  "title": "Objects and classes",
+  "about": "One plan, many things made of it, and who keeps what",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "object-plan",
+      "title": "One plan, two houses",
+      "about": "Pull a house, then pull the plan",
+      "minutes": 5,
+      "plain": "Class and instance",
+      "also": [
+        "class",
+        "instance",
+        "object oriented programming",
+        "oop",
+        "constructor",
+        "__init__",
+        "self",
+        "method",
+        "attribute",
+        "what is a class"
+      ],
+      "needs": [
+        "object-cards",
+        "function-towers"
+      ],
+      "guess": {
+        "ask": "Two houses were made from the same class. In the program, one of them gets a fourth floor. What happens to the other?",
+        "options": [
+          "It gets a fourth floor too",
+          "Nothing",
+          "It has to be made again"
+        ],
+        "right": 1,
+        "then": "The class says that a house has floors. How many is kept in each house by itself."
+      },
+      "move": {
+        "visual": "programming-object-plan",
+        "say": "The [b:class] is the plan of a house. The houses [a:a] and [d:b] were made from it. Pull their corners, and the top of the floor in the plan.",
+        "tasks": [
+          {
+            "check": "own",
+            "ask": "Make house [a:a] 4 wide and 3 floors high.",
+            "done": "Width and floors belong to one house. Pulling a leaves b as it is, and the plan too."
+          },
+          {
+            "check": "plan",
+            "ask": "Now pull the floor in the [b:plan] up to 4 m.",
+            "done": "One number in the class, and both houses follow. Each works out its height with its own floors."
+          },
+          {
+            "check": "equal",
+            "ask": "Give [d:b] the same width and the same floors as [a:a].",
+            "done": "The values are equal, and there are still two houses. Pull one of them, and the other stays as it is."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **class** is a plan. What is made from it is an **object**, or an **instance** of the class. `House(3, 2)` makes one.",
+          "Each object keeps its own values: `a.width` and `b.width` are two places. What a house can do stands once in the class, as a **method**: a function that belongs to it.",
+          "In `a.height()` the method gets the object before the dot, under the name `self`."
+        ],
+        "code": [
+          "class House:",
+          "    def __init__(self, width,",
+          "                 floors):",
+          "        self.width = width",
+          "        self.floors = floors",
+          "    def height(self):",
+          "        return self.floors * 3",
+          "a = House(3, 2)",
+          "b = House(2, 3)",
+          "print(a.height())   # 6"
+        ],
+        "terms": [
+          [
+            "`__init__`",
+            "The method that runs when an object is made. It puts the first values into it"
+          ],
+          [
+            "`self`",
+            "The object that the method was called for"
+          ],
+          [
+            "Method",
+            "A function in a class, called with a dot"
+          ]
+        ],
+        "more": [
+          "The plan is drawn larger than the houses. In a real program, somebody changes the number in the text of the class and starts the program again. Then all houses are made again.",
+          "In [[object-cards]], `@dataclass` wrote the `__init__` for you. Here it is written out."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The class House is the one where a floor is 3 m high. What does this program print?",
+          "code": [
+            "a = House(5, 2)   # width, floors",
+            "b = House(3, 4)",
+            "print(b.height())"
+          ],
+          "number": 12,
+          "hint": "Which floors does `b.height()` take?",
+          "why": "b has 4 floors, and 4 · 3 = 12. The floors of a play no part."
+        },
+        {
+          "ask": "Two objects were made from one class. Where is the text of their method `height` kept?",
+          "options": [
+            "In each object, as a copy",
+            "In the object that was made first",
+            "Once, in the class"
+          ],
+          "right": 2,
+          "why": [
+            "The objects keep their values. The lines of the method are in the class.",
+            "No object is special. The method belongs to the class.",
+            "Both calls run the same lines, each with another self."
+          ]
+        },
+        {
+          "ask": "What does this program print? A House has a width and floors.",
+          "code": [
+            "a = House(2, 1)   # width, floors",
+            "b = House(2, 1)",
+            "a.width = 5",
+            "print(a.width + b.width)"
+          ],
+          "number": 7,
+          "hint": "Only one of the two gets a new width.",
+          "why": "a.width is 5 now, and b.width is still 2. 5 + 2 = 7."
+        },
+        {
+          "ask": "What does `self` mean inside a method of the class House?",
+          "options": [
+            "The house that was made last",
+            "The house that the method was called for",
+            "The class House"
+          ],
+          "right": 1,
+          "why": [
+            "The order in which they were made plays no part. The one before the dot counts.",
+            "In `b.height()` it is b, in `a.height()` it is a.",
+            "The class has no number of floors. Each house has one."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A program makes 20 objects of a class. Each keeps a name, a price and a number of pieces. How many values are kept in all?",
+          "number": 60,
+          "hint": "Each object has values of its own.",
+          "why": "20 · 3 = 60. The methods are not counted: they are in the class, once."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "class Box:",
+            "    def __init__(self, w, h):",
+            "        self.w = w",
+            "        self.h = h",
+            "    def area(self):",
+            "        return self.w * self.h",
+            "",
+            "a = Box(4, 5)",
+            "b = Box(2, 5)",
+            "print(a.area() + b.area())"
+          ],
+          "number": 30,
+          "hint": "Work out both areas, each with its own sides.",
+          "why": "4 · 5 = 20 and 2 · 5 = 10, together 30."
+        },
+        {
+          "ask": "There is a class Dog. Which line makes a new dog with the name \"Bo\"?",
+          "options": [
+            "`Dog = \"Bo\"`",
+            "`bo = Dog(\"Bo\")`",
+            "`bo = Dog.name(\"Bo\")`"
+          ],
+          "right": 1,
+          "why": [
+            "This gives the name Dog to a text. The class can't be reached by it any more.",
+            "The class is called like a function, and gives a new object.",
+            "This asks the class for something called name, and makes no dog."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "class Counter:",
+            "    def __init__(self):",
+            "        self.count = 0",
+            "    def press(self):",
+            "        self.count += 1",
+            "",
+            "a = Counter()",
+            "b = Counter()",
+            "a.press()",
+            "b.press()",
+            "a.press()",
+            "print(a.count + b.count)"
+          ],
+          "number": 3,
+          "hint": "Each call adds 1 to the count of one counter.",
+          "why": "a was pressed twice and b once. a.count is 2, b.count is 1, and 2 + 1 = 3."
+        },
+        {
+          "ask": "A class Ticket works out a price in its method `price`. The rule for the price changes. A program has 500 tickets. Where is the rule changed?",
+          "options": [
+            "In the class, once",
+            "In each of the 500 tickets",
+            "At each place where a ticket is made"
+          ],
+          "right": 0,
+          "why": [
+            "All tickets use the lines in the class.",
+            "A ticket keeps its values. The rule isn't among them.",
+            "There a ticket gets its first values. The rule is in the method."
+          ]
+        },
+        {
+          "ask": "A class Lamp puts `self.level = 0` in its `__init__`. Three lamps are made, and then one of them gets `level = 8`. What is the sum of the three levels?",
+          "number": 8,
+          "hint": "What do the other two have?",
+          "why": "8 + 0 + 0 = 8. Each lamp got its own 0 when it was made."
+        }
+      ],
+      "keep": "The class says what a thing has and can do. Each object made from it keeps its own values.",
+      "sources": [
+        "Python documentation, The Python Tutorial: 9. Classes, sections 9.3.2 to 9.3.5",
+        "Allen B. Downey, Think Python, 3rd edition (allendowney.github.io/ThinkPython), chapter 15: Classes and Methods"
+      ]
+    },
+    {
+      "id": "object-names",
+      "title": "Two names, one lamp",
+      "about": "Turn a name to another object, and nothing is copied",
+      "minutes": 5,
+      "plain": "References and aliasing",
+      "also": [
+        "reference",
+        "alias",
+        "copy an object",
+        "why did the other one change",
+        "is vs ==",
+        "shallow copy",
+        "call by reference",
+        "pointer",
+        "mutable"
+      ],
+      "needs": [
+        "object-plan"
+      ],
+      "guess": {
+        "ask": "`a` is a lamp with the level 2. A program runs `b = a`, and then `b.level = 5`. What is `a.level` now?",
+        "options": [
+          "2",
+          "5",
+          "7"
+        ],
+        "right": 1,
+        "then": "`b = a` makes no second lamp. Both names lead to the same one, so its new level is seen through both."
+      },
+      "move": {
+        "visual": "programming-object-names",
+        "say": "Each name leads to a lamp. Pull the dot of a name to another lamp, and make lamps brighter with the buttons.",
+        "tasks": [
+          {
+            "check": "same",
+            "ask": "Pull [d:b] to the lamp of [a:a]. Then press **b + 1**.",
+            "done": "The level is higher for a and for b. `b = a` copies nothing: both names lead to one lamp."
+          },
+          {
+            "check": "lost",
+            "ask": "Pull [b:c] to this lamp too.",
+            "done": "All three names lead to one lamp. The program can't reach a lamp without a name."
+          },
+          {
+            "check": "copy",
+            "ask": "Press **c = copy of a**, and then make [b:c] brighter.",
+            "done": "Now there is a second lamp. It began with the same level, and goes its own way."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "In Python a variable is a **name** that leads to an object. `b = a` lets b lead to where a leads. To have a second object, the program has to make one, for example with `copy`.",
+          "`a is b` asks whether it is **the same** object. Two objects can have equal values and still be two."
+        ],
+        "code": [
+          "import copy",
+          "a = Lamp(2)",
+          "b = a              # the same lamp",
+          "b.level += 1",
+          "print(a.level)     # 3",
+          "c = copy.copy(a)   # another lamp",
+          "c.level += 1",
+          "print(a.level)     # still 3",
+          "print(a is b, a is c)   # True False"
+        ],
+        "terms": [
+          [
+            "Alias",
+            "A second name for the same object"
+          ],
+          [
+            "`is`",
+            "Asks whether two names lead to the same object"
+          ]
+        ],
+        "more": [
+          "With numbers and texts you don't notice this: they can't be changed from inside. `x += 1` makes x lead to another number.",
+          "Lists behave like the lamp here. An object that is handed to a function isn't copied either, so the function can change it. In some languages, such as C++, `b = a` can copy the object.",
+          "`copy.copy` copies one object. If it has a list in it, both copies lead to the same list. `copy.deepcopy` copies what is inside too.",
+          "Memory that can't be reached any more is given back by Python: see [[clean-counting]]."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What does this program print? Lamp(3) makes a lamp with the level 3.",
+          "code": [
+            "a = Lamp(3)",
+            "b = a",
+            "b.level += 1",
+            "print(a.level)"
+          ],
+          "number": 4,
+          "hint": "How many lamps does this program make?",
+          "why": "There is one lamp. Its level went from 3 to 4, and a leads to it."
+        },
+        {
+          "ask": "What does this program print? Lamp(3) makes a lamp with the level 3.",
+          "code": [
+            "a = Lamp(3)",
+            "b = Lamp(3)",
+            "b.level += 1",
+            "print(a.level)"
+          ],
+          "number": 3,
+          "hint": "How many lamps does this program make?",
+          "why": "Here two lamps are made. Only b's became brighter."
+        },
+        {
+          "ask": "`a` and `b` lead to two lamps, both with the level 6. What does `a is b` give?",
+          "options": [
+            "False",
+            "True",
+            "6"
+          ],
+          "right": 0,
+          "why": [
+            "They have equal levels, but they are two lamps.",
+            "It would be True if both names led to one lamp. Here there are two.",
+            "`is` asks a question, and the answer is True or False."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "x = [5, 8]",
+            "y = x",
+            "y.append(1)",
+            "print(len(x))"
+          ],
+          "number": 3,
+          "hint": "Do `x` and `y` lead to one list or to two?",
+          "why": "It is one list with two names. After append it has 3 numbers."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many lamps does this program make?",
+          "code": [
+            "a = Lamp(1)",
+            "b = a",
+            "c = copy.copy(b)",
+            "d = c"
+          ],
+          "number": 2,
+          "hint": "Count what makes an object, not the names.",
+          "why": "`Lamp(…)` is called once and `copy.copy` once. `b = a` only gives a second name."
+        },
+        {
+          "ask": "What does this program print? Lamp(1) makes a lamp with the level 1.",
+          "code": [
+            "a = Lamp(5)",
+            "b = Lamp(1)",
+            "a = b",
+            "a.level += 10",
+            "print(b.level)"
+          ],
+          "number": 11,
+          "hint": "After line 3, which lamp does `a` lead to?",
+          "why": "a now leads to the lamp of b, so `a.level` is changed there: 1 + 10 = 11."
+        },
+        {
+          "ask": "A program hands its list to a function, and the function runs `nums.append(0)` on it. What has happened to the program's list afterward?",
+          "options": [
+            "It is empty",
+            "It has a 0 at its end",
+            "Nothing, since the function has a copy"
+          ],
+          "right": 1,
+          "why": [
+            "append puts one value in and takes none out.",
+            "The function's name leads to the same list.",
+            "A call makes no copy of a list. The function gets a name for the same one."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "x = 7",
+            "y = x",
+            "y = y + 1",
+            "print(x)"
+          ],
+          "number": 7,
+          "hint": "What does `y = y + 1` do to the name x?",
+          "why": "y leads to another number then, 8. x still leads to 7. A number itself can't be changed."
+        },
+        {
+          "ask": "You want to try out a change on a game board, and keep the old board as it is. `board` is an object with a few numbers. What do you need?",
+          "options": [
+            "A copy of it, with `copy.copy(board)`",
+            "A second name, with `trial = board`",
+            "The name `board` written in another file"
+          ],
+          "right": 0,
+          "why": [
+            "Then a change to the copy leaves the old board alone.",
+            "With a second name there is still one board, and each change is a change to it.",
+            "Where a name is written makes no second board."
+          ]
+        },
+        {
+          "ask": "What does this program print? Lamp(2) makes a lamp with the level 2.",
+          "code": [
+            "a = Lamp(2)",
+            "lamps = [a, a]",
+            "lamps[0].level = 9",
+            "print(lamps[1].level)"
+          ],
+          "number": 9,
+          "hint": "The list has the same lamp in it twice.",
+          "why": "Both places of the list lead to one lamp. So `lamps[1].level` is what was set through `lamps[0]`."
+        }
+      ],
+      "keep": "In Python, b = a copies no object. It gives one object a second name.",
+      "sources": [
+        "Python documentation, The Python Tutorial: 9. Classes, section 9.1: A Word About Names and Objects",
+        "Python documentation, Programming FAQ: Why did changing list 'y' also change list 'x'?"
+      ]
+    },
+    {
+      "id": "object-door",
+      "title": "Through the door, or past it",
+      "about": "Two values that have to fit together",
+      "minutes": 5,
+      "plain": "Encapsulation",
+      "also": [
+        "private",
+        "information hiding",
+        "getter setter",
+        "underscore",
+        "invariant",
+        "public and private",
+        "data hiding"
+      ],
+      "needs": [
+        "object-plan"
+      ],
+      "guess": {
+        "ask": "A playlist keeps its songs and, as a number of its own, how long they last. Somebody puts a song straight into the list of songs. What does the number say then?",
+        "options": [
+          "The new length",
+          "The old length",
+          "Zero"
+        ],
+        "right": 1,
+        "then": "The number changes only if a line of the program changes it."
+      },
+      "move": {
+        "visual": "programming-object-door",
+        "say": "A playlist keeps its songs, and their [d:total] in minutes. Pull a song to the [e:door] add, or straight into the list above it.",
+        "tasks": [
+          {
+            "check": "door",
+            "ask": "Pull a song to the [e:door].",
+            "done": "`add` put the song into the list, and its minutes onto the total."
+          },
+          {
+            "check": "past",
+            "ask": "Pull another song straight into the list.",
+            "done": "Now list and total don't agree, and Python gave no message."
+          },
+          {
+            "check": "agree",
+            "ask": "Put it right: pull that song out, or **Start again**. Then bring two songs in through the door.",
+            "done": "The total is right again. While songs only come in through `add`, nobody has to think of it."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Some values of an object have to fit together, such as the songs and their total. A rule like this, which is to hold after each change, is called an **invariant**.",
+          "If all changes go through the object's **methods**, the rule is looked after in one place. This is called **encapsulation**.",
+          "In Python a name with an underscore in front, such as `_songs`, says: not to be used from outside. It is an agreement, no lock."
+        ],
+        "code": [
+          "class Playlist:",
+          "    def __init__(self):",
+          "        self.songs = []",
+          "        self.total = 0",
+          "",
+          "    def add(self, song):",
+          "        self.songs.append(song)",
+          "        self.total += song.minutes",
+          "p.add(rain)            # both change",
+          "p.songs.append(hills)  # one changes"
+        ],
+        "terms": [
+          [
+            "Encapsulation",
+            "Values and the methods that look after them are kept together"
+          ],
+          [
+            "Invariant",
+            "What is to be true after each change"
+          ]
+        ],
+        "more": [
+          "Another way: keep no total, and add up the minutes each time somebody asks. Each question then takes a little longer.",
+          "A real playlist also needs a method that takes a song out. Here a song is pulled straight out of the list, and the total stays as it was.",
+          "Some languages, such as Java, have `private`: there the compiler refuses a program in which a class outside uses the value in the usual way."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The playlist adds a song's minutes to its total in `add`, and only there. What does this program print? Song(4) is a song of 4 minutes.",
+          "code": [
+            "p = Playlist()",
+            "p.add(Song(4))",
+            "p.songs.append(Song(3))",
+            "print(p.total)"
+          ],
+          "number": 4,
+          "hint": "Which of the two lines changes the total?",
+          "why": "Only `add` changes the total. The second song is in the list, but its 3 minutes were never added."
+        },
+        {
+          "ask": "A class Account changes its balance only in `pay_in` and `pay_out`. One day a balance is wrong. No other line of the program changes it. Where do you look first?",
+          "options": [
+            "At every line that has an account",
+            "In the accounts that are right",
+            "In these two methods"
+          ],
+          "right": 2,
+          "why": [
+            "That would be needed if every line could change the balance.",
+            "They show that it can work. The change that went wrong was made in a method.",
+            "If nothing else changes the balance, the mistake is there, or in what they were given."
+          ]
+        },
+        {
+          "ask": "What does the underscore in `self._songs` do in Python?",
+          "options": [
+            "It tells people not to use it from outside",
+            "It stops every program that uses it from outside",
+            "It makes the list empty at the end"
+          ],
+          "right": 0,
+          "why": [
+            "It is a custom that people keep to. Python doesn't enforce it.",
+            "`p._songs` still works from outside. It is an agreement, no lock.",
+            "The name of a value doesn't change what is in it."
+          ]
+        },
+        {
+          "ask": "A thermostat should never be set above 30. Its method is `set(value)`. Which version keeps this rule?",
+          "options": [
+            "`self.goal = max(value, 30)`",
+            "`self.goal = min(value, 30)`",
+            "`self.goal = value`"
+          ],
+          "right": 1,
+          "why": [
+            "max takes the larger one, so the goal would be 30 or more.",
+            "min takes the smaller one, so 30 is the most.",
+            "This takes any value, also 90."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A bus keeps `seats = 50`, and its method `board(n)` lets people in only up to the seats. 40 are in it. What is `on_board` after `board(15)`?",
+          "number": 50,
+          "hint": "How many seats are free?",
+          "why": "10 seats are free, so 10 of the 15 get in: 40 + 10 = 50."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "class Heater:",
+            "    def set(self, value):",
+            "        self.goal = min(value, 30)",
+            "",
+            "h = Heater()",
+            "h.set(45)",
+            "print(h.goal)"
+          ],
+          "number": 30,
+          "hint": "The method lets nothing above 30 through.",
+          "why": "The first call asks for 45, and min(45, 30) is 30."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "class Heater:",
+            "    def set(self, value):",
+            "        self.goal = min(value, 30)",
+            "",
+            "h = Heater()",
+            "h.set(20)",
+            "h.goal = 45",
+            "print(h.goal)"
+          ],
+          "number": 45,
+          "hint": "Does the last line but one go through the method?",
+          "why": "It sets the value directly, past the method, so nobody compares it with 30."
+        },
+        {
+          "ask": "A class Rectangle keeps width, height and area as three values. Which change breaks it?",
+          "options": [
+            "Reading the area twice",
+            "Making a second rectangle",
+            "Setting the width and leaving the area"
+          ],
+          "right": 2,
+          "why": [
+            "Reading changes nothing.",
+            "It has three values of its own and leaves the first one alone.",
+            "The area fits the old width then."
+          ]
+        },
+        {
+          "ask": "How can the class Rectangle be written so that the area always fits the sides, even if somebody sets the width directly?",
+          "options": [
+            "A method works the area out when it is asked for",
+            "The area is kept twice",
+            "The name of the area gets an underscore"
+          ],
+          "right": 0,
+          "why": [
+            "What isn't kept can't be out of date.",
+            "Then there are two numbers that can be wrong.",
+            "This asks others not to set the area. Setting the width still leaves it as it was."
+          ]
+        },
+        {
+          "ask": "A playlist has songs of 4, 3 and 5 minutes, all brought in with `add`, which also adds to the total. Then the song of 3 minutes is taken straight out of the list. How many minutes too many does the total say?",
+          "number": 3,
+          "hint": "Did anything change the total when the song went?",
+          "why": "The total still says 12, and the songs left last 9 minutes. 12 − 9 = 3."
+        }
+      ],
+      "keep": "If values must fit together, let only the object's own methods change them.",
+      "sources": [
+        "Python documentation, The Python Tutorial: 9. Classes, sections 9.4 and 9.6: Random Remarks, Private Variables",
+        "Wikipedia, Encapsulation (computer programming)"
+      ]
+    },
+    {
+      "id": "object-climb",
+      "title": "Same call, another answer",
+      "about": "Put a method into a tree of classes",
+      "minutes": 5,
+      "plain": "Inheritance and overriding",
+      "also": [
+        "inheritance",
+        "polymorphism",
+        "override",
+        "subclass",
+        "superclass",
+        "base class",
+        "derived class",
+        "method resolution",
+        "parent class",
+        "extends"
+      ],
+      "needs": [
+        "object-plan"
+      ],
+      "guess": {
+        "ask": "A program has the classes Animal and Bird, and a Bird is a kind of Animal. Both have a method `move`. A bird is asked to move. Which one runs?",
+        "options": [
+          "The one in Animal",
+          "The one in Bird",
+          "Both, one after the other"
+        ],
+        "right": 1,
+        "then": "The search begins at the object's own class. Bird has a `move`, so it stops there."
+      },
+      "move": {
+        "visual": "programming-object-climb",
+        "say": "rex is a [a:Dog], robin a [d:Bird], pip a [b:Penguin]. The same call goes to all three. Pull a method into a class and see who answers how.",
+        "tasks": [
+          {
+            "check": "fly",
+            "ask": "Pull one method so that robin and pip fly, and rex still walks.",
+            "done": "pip finds nothing in Penguin, so the search goes up until it meets one."
+          },
+          {
+            "check": "swim",
+            "ask": "Now let pip swim. robin still flies, and rex walks.",
+            "done": "pip finds the method in Penguin first. The one above is still there, for robin."
+          },
+          {
+            "check": "gone",
+            "ask": "Pull \"walks\" out of the classes, so that only rex finds no method.",
+            "done": "For rex the search ends at the top, with nothing found."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A class can be a kind of another one: `class Bird(Animal)`. It **inherits** the methods of Animal, so they needn't be written again.",
+          "For `pip.move()` Python looks in pip's own class first. If there is no `move`, it looks in the class above, and so on. **The first one found counts.** A class that has its own version **overrides** the one above.",
+          "So a list can hold all kinds of animals, and the loop says `a.move()` for each. This is **polymorphism**."
+        ],
+        "code": [
+          "class Animal:",
+          "    def move(self): return \"walks\"",
+          "class Dog(Animal): pass",
+          "class Bird(Animal):",
+          "    def move(self): return \"flies\"",
+          "class Penguin(Bird):",
+          "    def move(self): return \"swims\"",
+          "",
+          "for a in [Dog(), Bird(), Penguin()]:",
+          "    print(a.move())"
+        ],
+        "terms": [
+          [
+            "Base class",
+            "The class above, from which another one inherits"
+          ],
+          [
+            "`pass`",
+            "Nothing to add here"
+          ],
+          [
+            "`AttributeError`",
+            "What Python says when the search finds nothing: 'Dog' object has no attribute 'move'"
+          ]
+        ],
+        "more": [
+          "Normally a value or a method in the object itself comes before the classes. And a class can have several base classes: then there is a fixed order in which Python goes through them."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Cat is a kind of Animal. Animal has the method `eat`, and Cat has no `eat` of its own. What does `Cat().eat()` do?",
+          "options": [
+            "Nothing happens",
+            "It runs the one in Animal",
+            "It stops with an error"
+          ],
+          "right": 1,
+          "why": [
+            "A method is found, one step up, and it runs.",
+            "Nothing is found in Cat, so the search goes on in the class above.",
+            "An error comes only if no class on the way up has the method."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "class Cycle:",
+            "    def wheels(self): return 1",
+            "class Mono(Cycle): pass",
+            "class Trike(Cycle):",
+            "    def wheels(self): return 3",
+            "",
+            "print(Mono().wheels()",
+            "      + Trike().wheels())"
+          ],
+          "number": 4,
+          "hint": "Which method does each of the two find first?",
+          "why": "Trike has its own method, with 3. Mono has none and finds the 1 in Cycle. 1 + 3 = 4."
+        },
+        {
+          "ask": "Square is a kind of Shape. Shape and Square both have a method `area`. The `area` in Shape is changed. What does a square answer?",
+          "options": [
+            "The same as before",
+            "What the new one in Shape says",
+            "An error"
+          ],
+          "right": 0,
+          "why": [
+            "Its own class has the method, so the search never comes to Shape.",
+            "This would be so if Square had no `area` of its own.",
+            "Nothing is missing: the method in Square is still there."
+          ]
+        },
+        {
+          "ask": "A loop calls `draw()` on circles, squares and texts. Now a kind Star is added, with its own `draw()`. What has to change in the loop?",
+          "options": [
+            "The loop has to run twice",
+            "Nothing",
+            "A line `if` for stars"
+          ],
+          "right": 1,
+          "why": [
+            "A star is one more object in the list, and gets its turn like the others.",
+            "The loop calls `draw()`, and each object brings its own.",
+            "The loop doesn't ask for the kind. The call finds the right method by itself."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A is the top class, B a kind of A, C a kind of B, and D a kind of C. Only A has the method `go`. In how many classes does Python look for `D().go()`, counting A?",
+          "number": 4,
+          "hint": "The search starts at D and goes up.",
+          "why": "D, C, B and A: 4 classes. It finds the method in the last one."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "class Ticket:",
+            "    def price(self): return 30",
+            "class Adult(Ticket): pass",
+            "class Child(Ticket):",
+            "    def price(self): return 20",
+            "",
+            "print(Child().price()",
+            "      + Adult().price())"
+          ],
+          "number": 50,
+          "hint": "Which `price` does each of the two find?",
+          "why": "Child finds its own 20. Adult has none and finds 30 in Ticket. 20 + 30 = 50."
+        },
+        {
+          "ask": "What does \"override\" mean?",
+          "options": [
+            "Two methods run at the same time",
+            "A class has its own version of a method from above",
+            "A class deletes the method in the class above"
+          ],
+          "right": 1,
+          "why": [
+            "The search stops at the first one it finds, and that one runs.",
+            "Its objects find the version of their own class first.",
+            "The one above is still there, for other kinds."
+          ]
+        },
+        {
+          "ask": "Bird is a kind of Animal. A method `sing` is written in Bird only. What does `Animal().sing()` give?",
+          "options": [
+            "The song of the bird",
+            "An empty text",
+            "An error"
+          ],
+          "right": 2,
+          "why": [
+            "An Animal doesn't look in the classes below it.",
+            "Python doesn't invent an answer: it says that there is no such attribute.",
+            "The search starts at Animal and goes up, never down to Bird."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "class Shape:",
+            "    def sides(self): return 0",
+            "    def length(self):",
+            "        return self.sides() * 3",
+            "class Square(Shape):",
+            "    def sides(self): return 4",
+            "",
+            "print(Square().length())"
+          ],
+          "number": 12,
+          "hint": "`self.sides()` starts the search at the object's own class.",
+          "why": "In `length`, self is a Square. So `self.sides()` finds 4, and 4 · 3 = 12."
+        },
+        {
+          "ask": "Which line says that a Truck is a kind of Car?",
+          "options": [
+            "`truck = Car()`",
+            "`class Truck(Car):`",
+            "`class Car(Truck):`"
+          ],
+          "right": 1,
+          "why": [
+            "This makes one object of the class Car, and no class.",
+            "The class above stands in the brackets.",
+            "This says that a Car is a kind of Truck."
+          ]
+        }
+      ],
+      "keep": "A call looks in the object's own class first, then a step up, and takes the first method it finds.",
+      "sources": [
+        "Python documentation, The Python Tutorial: 9. Classes, section 9.5: Inheritance",
+        "Python documentation, Glossary: method resolution order"
+      ]
+    },
+    {
+      "id": "object-parts",
+      "title": "Has one, or is one?",
+      "about": "A robot with parts, and a class for each pair",
+      "minutes": 5,
+      "plain": "Composition and inheritance",
+      "also": [
+        "composition",
+        "is-a has-a",
+        "composition over inheritance",
+        "strategy pattern",
+        "class explosion",
+        "aggregation",
+        "object in an object",
+        "delegation"
+      ],
+      "needs": [
+        "object-climb"
+      ],
+      "guess": {
+        "ask": "You write classes for a car and for a motor. How do the two belong together?",
+        "options": [
+          "A car is a kind of motor",
+          "A car has a motor",
+          "A motor is a kind of car"
+        ],
+        "right": 1,
+        "then": "A motor is a part of the car. So the car keeps a motor object as one of its values."
+      },
+      "move": {
+        "visual": "programming-object-parts",
+        "say": "This robot has [a:feet] and a [b:tool]. They are objects of their own. Pull others from the edges of the grid onto the robot.",
+        "tasks": [
+          {
+            "check": "swap",
+            "ask": "Give the robot [a:legs] and a [b:brush].",
+            "done": "It is the same robot as before. Two of its values lead to other parts, and the parts say what it can do."
+          },
+          {
+            "check": "all",
+            "ask": "Try all four pairs of the grid.",
+            "done": "Four robots from four parts. With a class for each pair, this would have taken four classes too."
+          },
+          {
+            "check": "more",
+            "ask": "Go to 3 kinds of [a:feet] and 3 kinds of [b:tools].",
+            "done": "One more kind of each: 6 classes for parts now, but 9 pairs. A class for each pair would be 9 classes."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "There are two ways to build a class with the help of another. With **is a**, Penguin is a kind of Bird and inherits from it, as in [[object-climb]]. With **has a**, a robot has feet: it keeps another object and asks it. This is called **composition**.",
+          "If things differ in two ways at once, a class for each pair gives $m \\cdot n$ classes, and parts give $m + n$. Parts can also be changed while the program runs.",
+          "Inheriting has an advantage too: what is the same for all kinds is written once above, and needn't be passed on by hand. Many programs use both."
+        ],
+        "code": [
+          "class Robot:",
+          "    def __init__(self, feet, tool):",
+          "        self.feet = feet",
+          "        self.tool = tool",
+          "    def go(self):",
+          "        return self.feet.go()",
+          "",
+          "robot = Robot(Wheels(), Lamp())",
+          "robot.feet = Legs()    # other feet",
+          "print(robot.go())      # steps"
+        ],
+        "terms": [
+          [
+            "Composition",
+            "An object is put together from other objects, which it keeps as values"
+          ],
+          [
+            "Delegation",
+            "Passing a call on to a part, like `go` here"
+          ]
+        ],
+        "more": [
+          "In the drawing each pair of the grid that the robot has had is filled. The class Robot itself is counted in neither number.",
+          "A language with several base classes, such as Python, can also put a class together from two others. It still needs a class for each pair that is used."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A game has 5 kinds of armor and 6 kinds of weapons. Every pair occurs. How many classes does it take if each pair gets a class of its own?",
+          "number": 30,
+          "hint": "Each kind of armor goes with each kind of weapon.",
+          "why": "5 · 6 = 30."
+        },
+        {
+          "ask": "A game has 5 kinds of armor and 6 kinds of weapons. Now a player has armor and a weapon, as two parts. How many classes are needed for these parts?",
+          "number": 11,
+          "hint": "Each kind is written once.",
+          "why": "5 + 6 = 11. Every pair can be put together from them."
+        },
+        {
+          "ask": "Which of these is \"has a\", and not \"is a\"?",
+          "options": [
+            "A house and its door",
+            "A rose and a flower",
+            "A truck and a vehicle"
+          ],
+          "right": 0,
+          "why": [
+            "The door is a part of the house.",
+            "A rose is a kind of flower.",
+            "A truck is a kind of vehicle."
+          ]
+        },
+        {
+          "ask": "A robot has wheels as a part: `robot.feet = Wheels()`. While the program runs, `robot.feet = Legs()` follows. What happens?",
+          "options": [
+            "The class Robot is changed",
+            "The same robot now goes on legs",
+            "A second robot is made"
+          ],
+          "right": 1,
+          "why": [
+            "Only this one robot was changed. Others keep their feet.",
+            "One of its values leads to another part. The robot stays the same object.",
+            "Only a pair of legs is made. No line makes a robot."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Messages come in 4 kinds, and can go out in 3 ways. How many fewer classes are needed with parts than with a class for each pair?",
+          "number": 5,
+          "hint": "Work out both numbers, and then the difference.",
+          "why": "Pairs: 4 · 3 = 12. Parts: 4 + 3 = 7. 12 − 7 = 5."
+        },
+        {
+          "ask": "Each of 10 kinds of feet goes with each of 10 tools. Now an eleventh tool is added. How many more classes does it take if each pair has a class of its own?",
+          "number": 10,
+          "hint": "With which feet does the new tool go?",
+          "why": "The new tool makes a pair with each of the 10 feet. With parts it would be 1 more class."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "class Small:",
+            "    def power(self): return 80",
+            "class Large:",
+            "    def power(self): return 200",
+            "class Car:",
+            "    def __init__(self, m):",
+            "        self.m = m",
+            "    def power(self):",
+            "        return self.m.power()",
+            "car = Car(Small())",
+            "car.m = Large()",
+            "print(car.power())"
+          ],
+          "number": 200,
+          "hint": "Which motor does the car have when it is asked?",
+          "why": "The car asks its motor, and since the last line but one that is the large one."
+        },
+        {
+          "ask": "A program has the classes Library and Book. Which sentence fits?",
+          "options": [
+            "A book is a kind of library",
+            "A library is a kind of book",
+            "A library has books"
+          ],
+          "right": 2,
+          "why": [
+            "A book can't do what a library does, such as lend something.",
+            "A library isn't one book with something added. It keeps many.",
+            "The library keeps a list of book objects."
+          ]
+        },
+        {
+          "ask": "Ten kinds of accounts have 8 methods in common, and differ in one. What does inheriting save here?",
+          "options": [
+            "Writing the 8 methods again for each kind",
+            "Writing the one method that differs",
+            "Making objects"
+          ],
+          "right": 0,
+          "why": [
+            "They are written once, in the class above.",
+            "This one is different in each kind, so each has its own.",
+            "Each account is still an object that has to be made."
+          ]
+        },
+        {
+          "ask": "A robot has wheels as a part. Its method `go` is `return self.feet.go()`. What does this line do?",
+          "options": [
+            "It makes new wheels",
+            "It asks the part, and gives its answer",
+            "It calls itself without an end"
+          ],
+          "right": 1,
+          "why": [
+            "Nothing is made here. The feet are there already.",
+            "The `go` of the robot calls the `go` of its feet.",
+            "The object before the dot is another one: `self.feet`, not `self`."
+          ]
+        }
+      ],
+      "keep": "A penguin is a bird, and a robot has wheels. Is-a inherits from a class, has-a keeps another object as a part.",
+      "sources": [
+        "Wikipedia, Composition over inheritance",
+        "Python documentation, The Python Tutorial: 9. Classes, section 9.5: Inheritance"
+      ]
+    }
+  ]
+}
