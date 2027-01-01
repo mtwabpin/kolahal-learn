@@ -1,0 +1,274 @@
+{
+  "id": "good-model",
+  "title": "Is the model any good?",
+  "about": "What a score says, and what it hides",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "model-rare",
+      "title": "Right for 99%, and useless",
+      "about": "Found, missed, false alarm, let through",
+      "plain": "Confusion matrix, precision and recall",
+      "also": ["accuracy", "precision", "recall", "sensitivity", "class imbalance", "imbalanced data", "true positive", "false positive", "rare event"],
+      "needs": ["ml-neighbors"],
+      "minutes": 5,
+      "guess": {
+        "ask": "In 10 of 1000 parcels something is broken. A machine says \"whole\" for every single parcel. For what percentage of them is it right?",
+        "options": ["99%", "50%", "1%"],
+        "right": 0,
+        "then": "It is right for the 990 whole ones and has found none of the broken ones. With rare things a high share of right answers says very little."
+      },
+      "move": {
+        "visual": "learning-machines-model-rare",
+        "say": "1000 made-up parcels, 10 of them [c:broken] inside. The machine warns for each parcel in the [e:net]. Pull its corner, and watch the four numbers.",
+        "tasks": [
+          { "check": "silent", "ask": "Make the net so small that there is never a warning.", "done": "Right for 990 of 1000, which is 99%. And not one broken parcel is found." },
+          { "check": "eight", "ask": "Now find at least 8 of the 10 broken ones, with 40 false alarms at most.", "done": "The machine is right less often than one that never warns. And yet it is the one that helps: you open a few dozen parcels instead of 1000." },
+          { "check": "all", "ask": "Find all 10.", "done": "For the last ones the net has to be large, and that gives 62 false alarms at the least. At most 1 warning in 7 is right." }
+        ]
+      },
+      "name": {
+        "text": [
+          "There are two ways to be right and two to be wrong. Together they make a table, the **confusion matrix**: [d:found], [c:missed], [b:false alarm] and [d:let through].",
+          "The share of right answers is called **accuracy**. It adds up the two green fields. If nearly all parcels are whole, the field \"let through\" is so large that the others hardly count.",
+          "So ask two questions. How many of the broken ones were found? That is the **recall**. And how many of the warnings were right? That is the **precision**."
+        ],
+        "formula": ["\\text{recall} = \\frac{\\d{\\text{found}}}{\\d{\\text{found}} + \\c{\\text{missed}}}", "\\text{precision} = \\frac{\\d{\\text{found}}}{\\d{\\text{found}} + \\b{\\text{false alarms}}}"],
+        "terms": [["Accuracy", "The share of all cases for which the answer is right"], ["Recall", "The share of what there is to find that was found"], ["Precision", "The share of warnings that are right"]],
+        "more": [
+          "The parcels are made up by random draws, and one was picked that shows the point well. The scales for bump and rattle go from 0 to 10. A real model often looks at many more measures, but the table has the same four fields.",
+          "How much a warning is worth when something is rare is also the subject of \"[[bayes-thousand-people]]\"."
+        ]
+      },
+      "questions": [
+        { "ask": "5 of 1000 screws have a fault. A machine says \"fine\" for all of them. For what percentage of the screws is it right?", "number": 99.5, "unit": "%", "hint": "For how many of the 1000 is \"fine\" the truth?", "why": "995 of 1000 are fine, and that is 99.5%." },
+        { "ask": "A machine finds 8 broken parcels and gives 32 false alarms. What percentage of its warnings are right?", "number": 20, "unit": "%", "hint": "How many warnings are there in all?", "why": "8 of 40 warnings are right, which is 20%." },
+        { "ask": "There are fires on about 2 of 1000 days. Machine A is right on 99.8% of days, machine B on 97%. Which one is better at finding fires?", "options": ["These numbers don't say", "A", "B"], "right": 0, "why": ["A may be one that never warns. One has to know how many fires each of them found.", "A machine that never warns is also right on about 99.8% of days.", "It might find more fires, or only give more false alarms."] },
+        { "ask": "Of 50 spam messages a filter found 45. How large is its recall, in percent?", "number": 90, "unit": "%", "hint": "The recall asks only about what there was to find.", "why": "45 of 50 is 90%." }
+      ],
+      "practice": [
+        { "ask": "In 1000 cases a machine found 6 faults, missed 4, gave 20 false alarms and was right to let 970 through. How large is its accuracy, in percent?", "number": 97.6, "unit": "%", "hint": "Add up the two ways to be right.", "why": "6 + 970 = 976 of 1000." },
+        { "ask": "A machine was right in 960 of 1000 cases. It gave 30 false alarms. How many faults did it miss?", "number": 10, "hint": "How many mistakes were there in all?", "why": "40 mistakes, 30 of them false alarms, leave 10." },
+        { "ask": "Of 200 apples 10 are rotten. A machine warns of 7 of these and also of 14 good ones. What percentage of its warnings are right? Round to a whole number.", "number": 33, "unit": "%", "hint": "7 + 14 warnings in all.", "why": "7 ÷ 21 = 0.333." },
+        { "ask": "A machine for rare faults never warns. How large is its recall?", "options": ["0%", "50%", "99%"], "right": 0, "why": ["It finds none of the faults.", "It doesn't guess, it is always silent.", "That could be its accuracy."], "fixed": true },
+        { "ask": "Half of the photos show a cat, half a dog. A machine is right for 95%. Is that more than one gets by always giving the same answer?", "options": ["Yes, that would give 50%", "No, that would give 95% too", "No, that would give 99%"], "right": 0, "why": ["With two equally frequent kinds the same answer each time is right for half of them.", "Only if 95% of the photos were of one kind.", "Only if 99% were of one kind."] },
+        { "ask": "When are many false alarms the smaller evil?", "options": ["When a miss is bad and a second look is cheap", "When a miss does no harm", "When each alarm costs much"], "right": 0, "why": ["Then it is worth looking at many cases to overlook as few as possible.", "Then there is little reason to warn at all.", "Then false alarms are what one wants to avoid."] }
+      ],
+      "keep": "If something is rare, \"right for 99%\" says almost nothing. Ask how many were found, and how many warnings were right.",
+      "sources": ["scikit-learn, User Guide, section 3.4.4: accuracy, confusion matrix, precision and recall", "Wikipedia: Confusion matrix"]
+    },
+    {
+      "id": "model-threshold",
+      "title": "One model, many limits",
+      "about": "Steps up for each find, steps aside for each false alarm",
+      "plain": "ROC curve and AUC",
+      "also": ["roc", "auc", "area under the curve", "threshold", "cutoff", "receiver operating characteristic", "true positive rate", "cost of errors", "ranking"],
+      "needs": ["model-rare"],
+      "minutes": 6,
+      "guess": {
+        "ask": "A model gives each sound in the night points for \"owl\". Two people use the same model. One must not miss an owl, the other one hates false alarms. What should they do?",
+        "options": ["Each sets another limit", "Both take the limit at half of the points", "One of them needs another model"],
+        "right": 0,
+        "then": "The model only puts the sounds in order. Where to draw the line depends on what a mistake costs, and that differs from person to person."
+      },
+      "move": {
+        "visual": "learning-machines-model-threshold",
+        "say": "20 made-up sounds, in the order of their points for \"owl\", most points first. What lies left of the [e:limit] is called an owl. Pull it to the right: each [a:owl] is a step up, each [b:other sound] a step aside.",
+        "tasks": [
+          { "check": "seven", "ask": "Find exactly 7 of the 10 owls.", "done": "7 steps up and 2 aside. To get more owls you have to go on along the stairs, and some steps lead aside." },
+          { "check": "cheap", "ask": "Say that a missed owl is as bad as 3 false alarms. Find the limit with the least harm.", "done": "9 found, 4 false alarms, harm 7. With other costs another limit would be best, and the model would still be the same." },
+          { "check": "guess", "ask": "Now take a model that only guesses, and pull the limit to the very end.", "done": "Steps up and aside take turns, so the stairs stay near the diagonal, and about half of the squares lie below. The better a model is, the more its stairs go up first." }
+        ]
+      },
+      "name": {
+        "text": [
+          "These stairs are the **ROC curve**. It shows all limits at once: how many owls are found, and how many false alarms that costs. A limit is one point on it.",
+          "Each [a:square] under the stairs is a pair: one owl and one other sound, with the owl ahead. So their share, the **AUC**, is the chance that a random owl has more points than a random other sound.",
+          "It says how well the model puts things in order: 1 is perfect, 0.5 is guessing. Which limit is right it doesn't say. That depends on what each mistake costs."
+        ],
+        "formula": "\\text{AUC} = \\frac{\\a{77}}{10 \\cdot 10} = 0.77",
+        "terms": [["ROC curve", "Found against false alarms, for every limit. The letters stand for receiver operating characteristic, a name from radar"], ["AUC", "The area under this curve, as a share of the whole square"]],
+        "more": [
+          "The sounds and both orders are made up. The one of the guessing model is one of very many possible ones; on average guessing has 50 of 100 squares.",
+          "Usually both axes are in percent, and with many cases the stairs look like a curve. If something is very rare, a few percent of false alarms can still be far more than all the finds, and the curve doesn't show that.",
+          "What two kinds of mistakes mean for a test in statistics is in \"[[sample-alarm-limit]]\"."
+        ]
+      },
+      "questions": [
+        { "ask": "A missed owl counts as much as 3 false alarms. With one limit 8 of 10 owls are found, with 4 false alarms. How large is the harm, counted in false alarms?", "number": 10, "hint": "How many owls are missed?", "why": "2 missed owls count 6, and 4 false alarms make 10." },
+        { "ask": "You lower the limit for \"owl\", so that more sounds are called owls. What can't happen?", "options": ["Fewer owls are found", "More owls are found", "There are more false alarms"], "right": 0, "why": ["What was called an owl before still is.", "This is the reason to do it.", "This is the price one often pays."] },
+        { "ask": "Five sounds in the order of their points: owl, owl, other, owl, other. In how many of the 6 pairs of an owl and another sound is the owl ahead?", "number": 5, "hint": "Count for each owl how many other sounds come after it.", "why": "2 + 2 + 1 = 5." },
+        { "ask": "A model has an AUC of 0.5. What does that say?", "options": ["It orders no better than chance", "It is right in half of all cases, whatever the limit", "It finds half of what there is"], "right": 0, "why": ["A random pair is in the right order as often as not.", "How many are right depends on the limit and on how frequent the kinds are.", "How much is found depends on the limit."] }
+      ],
+      "practice": [
+        { "ask": "There are 4 recordings with an owl and 5 without. How many pairs of one with and one without are there?", "number": 20, "hint": "Each of the 4 goes with each of the 5.", "why": "4 · 5 = 20." },
+        { "ask": "A model has an AUC of 0.9. Somebody draws 200 random pairs of one owl and one other sound. In how many does the owl have more points, on average?", "number": 180, "hint": "The AUC is the chance for one pair.", "why": "200 · 0.9 = 180." },
+        { "ask": "A missed fault counts as much as 10 false alarms. Limit A: 1 missed, 12 false alarms. Limit B: 3 missed, 2 false alarms. How large is the harm of the better one, in false alarms?", "number": 22, "hint": "Work out both: 10 · missed + false alarms.", "why": "A: 10 + 12 = 22. B: 30 + 2 = 32." },
+        { "ask": "A model gives points to photos. Somebody doubles all the points. What happens to its ROC curve?", "options": ["Nothing", "It rises", "Its area doubles"], "right": 0, "why": ["Only the order counts, and that is the same.", "For this the order would have to get better.", "The area can't be more than 1, and here nothing changes."] },
+        { "ask": "The ROC curve of a model goes straight up into the corner at the top left, and then to the right. What does that mean?", "options": ["One limit finds all, with no false alarm", "With every limit the model finds nothing", "The model orders things only by chance"], "right": 0, "why": ["All steps up come first: each thing to find is ahead of all others.", "Then it would not go up.", "Then it would stay near the diagonal."] },
+        { "ask": "Who should choose the limit of a model that warns of ice on the road?", "options": ["Somebody who knows what each mistake does", "The model, as it knows the points", "Nobody, half of the points is always right"], "right": 0, "why": ["It is a question of what a miss and a false alarm cost.", "The points say how likely something looks, not how bad a mistake is.", "Half of the points has no special meaning for the costs."] }
+      ],
+      "keep": "A model puts things in order. Where to draw the line depends on what a miss and a false alarm cost.",
+      "sources": ["scikit-learn, User Guide, section 3.4.4.15: Receiver operating characteristic", "G. James et al., An Introduction to Statistical Learning, chapter \"Classification\"", "Wikipedia: Receiver operating characteristic"]
+    },
+    {
+      "id": "model-worn-test",
+      "title": "The best of sixty guessers",
+      "about": "A test that is used for choosing wears out",
+      "plain": "Test set and validation set",
+      "also": ["validation data", "holdout", "model selection", "leaderboard", "hyperparameter", "overfitting the test set", "selection bias", "winner's curse"],
+      "needs": ["ml-by-heart"],
+      "minutes": 5,
+      "guess": {
+        "ask": "60 machines take the same test with 20 yes-or-no questions. All of them only guess. What does the best one get?",
+        "options": ["About 75%", "Exactly 50%", "Less than 50%"],
+        "right": 0,
+        "then": "On average it is 50%, but luck differs, and somebody is always the luckiest. On other questions this machine is back at about 50%."
+      },
+      "move": {
+        "visual": "learning-machines-model-worn-test",
+        "say": "Each [a:dot] is a machine that only guesses, and its height is what it got right in the same test. Pull the [e:front] to try more of them. The line is the best so far. [d:Green]: the best one, on fresh cases.",
+        "tasks": [
+          { "check": "lucky", "ask": "Try machines until the best one is right for 70% or more.", "done": "It can't do anything, it only guesses. On fresh cases it is right for about half of them. Whoever tries often enough finds a lucky one." },
+          { "check": "large", "ask": "Put 500 cases in the test, and try all 60.", "done": "The dots lie close to 50% now. In a large test luck does less, but the best one still looks a little better than it is." },
+          { "check": "real", "ask": "Go back to 20 in the test. Now take machines of which some really are better, and try all 60.", "done": "The best one gets 85% in the test and about 64% on fresh cases. It really can do something, but less than the test says. A part of it was luck." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A test is honest once. If you try many models and keep the one with the best score, you choose the able ones and the lucky ones together. So the score of the winner is mostly too high.",
+          "That is why examples are often split in three. With the **training data** the models learn. With the **validation data** you choose among them. The **test data** stay locked away and are used once, at the very end.",
+          "The same happens without 60 machines: whoever changes one model again and again until the test likes it has chosen too."
+        ],
+        "terms": [["Validation data", "Examples for choosing among models. Their score is too kind to the winner"], ["Test data", "Examples that took part in nothing, neither in learning nor in choosing"]],
+        "more": [
+          "All machines are made up of random numbers. The ones shown are draws that were picked because they show well what happens often. The better ones are right in 50% to 70% of cases in the long run.",
+          "With 20 questions, a guesser gets 15 or more right with a chance of about 2%. Among 60 guessers at least one does so in about 7 of 10 tries.",
+          "The same trap in research is in \"[[p-value-many-tries]]\"."
+        ]
+      },
+      "questions": [
+        { "ask": "A machine guesses on 4 yes-or-no questions. What is the chance that it gets all of them right, in percent?", "number": 6.25, "unit": "%", "within": 0.05, "hint": "Halve 100% four times.", "why": "100 ÷ 16 = 6.25." },
+        { "ask": "64 machines guess on 6 yes-or-no questions each. How many of them get all 6 right, on average?", "number": 1, "hint": "For one machine the chance is 1/2, six times over.", "why": "$2^6 = 64$, so it is 1 of 64." },
+        { "ask": "A team tries 200 versions of a model and keeps the one that does best in the test, with 91%. What should it expect on fresh cases?", "options": ["Rather less than 91%", "Rather more than 91%", "Exactly 91%"], "right": 0, "why": ["The best of many has usually been lucky too.", "Luck in the test doesn't come back on purpose.", "The number was used for choosing, so it leans to the high side."] },
+        { "ask": "Which examples give an honest score for the model that was chosen in the end?", "options": ["Some that were used for nothing so far", "Those with which it was chosen", "Those from which it learned"], "right": 0, "why": ["Neither the model nor those who chose it know anything about them.", "It was chosen because it did well on them.", "It may know them by heart."] }
+      ],
+      "practice": [
+        { "ask": "Of 1000 examples 600 are for learning and 200 for choosing among the models. How many are left for the test at the end?", "number": 200, "hint": "Take both away from 1000.", "why": "1000 − 600 − 200 = 200." },
+        { "ask": "32 people guess how a coin falls, 5 times in a row. How many of them are right all 5 times, on average?", "number": 1, "hint": "How many ways are there for 5 throws?", "why": "$2^5 = 32$, so it is 1 of 32." },
+        { "ask": "The best of many models got 84% where it was chosen and 71% on fresh cases. By how many percentage points did the first number flatter it?", "number": 13, "hint": "Subtract.", "why": "84 − 71 = 13." },
+        { "ask": "What makes the score of the best of many models less flattering?", "options": ["More cases in the test", "More models to choose from", "Fewer cases in the test"], "right": 0, "why": ["In a large test luck averages out.", "More tries give more luck to choose from.", "In a small test luck counts more."] },
+        { "ask": "In a contest all entries see their score in one test every day. At the end a second, secret test decides. Why?", "options": ["The leader of the first may be there by luck", "The first test has too many questions", "So that the contest takes longer"], "right": 0, "why": ["With many entries and many tries somebody fits the first test by chance.", "With more questions luck counts less, so that is no reason.", "The second test only takes a moment."] },
+        { "ask": "One single model is tried once, on test data that were never used: 78%. Is this number flattered?", "options": ["No, but it can be off by chance, up or down", "Yes, every test score is too high", "No, it is exact"], "right": 0, "why": ["Nothing was chosen by it, so it leans to neither side.", "It is too high on average only if it was used for choosing or learning.", "With a limited number of cases there is always some chance in it."] }
+      ],
+      "keep": "Whoever chooses by a test uses it up. The honest score comes from cases that took part in nothing before.",
+      "sources": ["scikit-learn, User Guide, section 3.1: Cross-validation: evaluating estimator performance", "C. Dwork et al., Generalization in Adaptive Data Analysis and Holdout Reuse, 2015, arXiv:1506.02629"]
+    },
+    {
+      "id": "model-leak",
+      "title": "Answers that leak into the test",
+      "about": "Why a model gets 100% and then fails",
+      "plain": "Data leakage",
+      "also": ["leakage", "train test split", "group split", "duplicates", "shortcut", "too good to be true", "same patient in both", "background"],
+      "needs": ["ml-neighbors", "model-worn-test"],
+      "minutes": 5,
+      "guess": {
+        "ask": "You have 5 photos of each of 10 plants, ill and healthy ones. A machine learns from 3 photos of each plant and is tested with the other 2. It gets all right. What do you know about its eye for illness?",
+        "options": ["Not much", "It is perfect", "It is good, but not perfect"],
+        "right": 0,
+        "then": "It may only have recognized each plant by its place. For that it doesn't need to know anything about illness."
+      },
+      "move": {
+        "visual": "learning-machines-model-leak",
+        "say": "Ten made-up plants, five photos each. For a photo in the [e:test] the machine looks for the learned photo that is most like it, and says what that plant has. The lines show which one. Pull the [e:cut].",
+        "tasks": [
+          { "check": "photos", "ask": "Put 2 photos of each plant in the test.", "done": "20 of 20 right. But look at the lines: each leads to a photo of the same plant, at the same place on the same table." },
+          { "check": "one", "ask": "Leave only 1 photo of each plant to learn from.", "done": "Still all right. One photo is enough to know a plant again. For new plants it is only a little better than guessing." },
+          { "check": "plants", "ask": "Now cut between plants, and put 4 whole plants in the test.", "done": "13 of 20. Now there is no photo of the same plant to find, and the score falls. For 200 new plants it is 57%. That the two are so close is partly luck: a test with only 4 plants gives a rough score." }
+        ]
+      },
+      "name": {
+        "text": [
+          "If something gets into learning or testing that won't be there in real use, that is **data leakage**. Here the plant itself leaked: no photo was in both parts, but the plant was.",
+          "So a cut has to go where new cases will differ from known ones. Between plants, if it is to work for new plants. Between people, if it is for new people. Between past and future, if it is to forecast.",
+          "A column can leak as well. Someone who takes a medicine for an illness is known to be ill already. When the forecast is needed, nobody has given it yet."
+        ],
+        "terms": [["Data leakage", "The model gets to know something in training or in the test that it won't have when it is used"]],
+        "more": [
+          "The machine compares three numbers of each photo: how high the table is, where the pot stands and how much the leaves hang. Ill plants hang their leaves a bit more, but the place counts far more in the comparison. It is the way of \"[[ml-neighbors]]\" with one neighbor.",
+          "The plants are a random draw that was picked to show this well. The score for 200 further made-up plants moves between 54% and 63%, depending on what was learned. There are 210 ways to put 4 of these 10 plants in the test, and they give from 0 to all 20 right, 12 on average. So a fair cut isn't enough: a test also needs many plants, not only many photos.",
+          "A review of 2017 found the same mistake in almost half of the studies it looked at, which forecast illness from sensors worn by people."
+        ]
+      },
+      "questions": [
+        { "ask": "You have 300 pictures of the eyes of 60 people, 5 of each. The model is meant for new people. How do you choose the test pictures?", "options": ["All pictures of some of the people", "One picture of each person", "Any 60 pictures, drawn at random"], "right": 0, "why": ["Then nobody in the test is known to the model, as it will be in use.", "Then the model knows everybody in the test already.", "Then most people in the test have other pictures in training."] },
+        { "ask": "There are 12 plants with 5 photos each. All photos of a third of the plants are put aside for the test. How many photos are left to learn from?", "number": 40, "hint": "First work out how many plants are left.", "why": "12 − 4 = 8 plants, with 5 photos each." },
+        { "ask": "A model is to forecast who will get an illness next year. It is amazingly good, mainly because of the column \"medicine given for it\". What is wrong?", "options": ["The column is filled only after the illness is known", "Nothing, a good column is a good column", "The column has too few different values"], "right": 0, "why": ["On the day of the forecast it would still be empty. The answer has leaked in.", "It is only good because it gives the answer away.", "How many values it has doesn't matter here."] },
+        { "ask": "A model forecasts the temperature of a day. For the test somebody picks single days at random from ten years. Why is the score too good?", "options": ["The days next to them are in training", "Ten years are too long", "Temperature can't be forecast"], "right": 0, "why": ["Neighboring days are alike. In real use the day after isn't known.", "More years would rather help.", "It can, but a fair test uses days later than all the known ones."] }
+      ],
+      "practice": [
+        { "ask": "40 people gave 10 recordings each. All recordings of 8 people are in the test. How many recordings is that?", "number": 80, "hint": "8 people with 10 each.", "why": "8 · 10 = 80." },
+        { "ask": "A model is right for 47 of 50 photos in its test, but only for 29 of 50 photos of new plants. By how many percentage points did the test flatter it?", "number": 36, "hint": "Turn both into percent first.", "why": "94% − 58% = 36 points." },
+        { "ask": "12 of 100 rows in a test have an exact copy in the training data. The model is right for all 12 and for 66 of the other 88. What percentage is that, without the copies?", "number": 75, "unit": "%", "hint": "Leave the 12 out of both numbers.", "why": "66 ÷ 88 = 0.75." },
+        { "ask": "A model for a hard question gets 99.9% in the first test. What should you do first?", "options": ["Look for a leak", "Put it to use", "Collect more data"], "right": 0, "why": ["If something is too good to be true, the answer is often hidden somewhere in the data.", "If there is a leak, it will fail there.", "More data with the same leak give the same wrong score."] },
+        { "ask": "A model for dogs was trained in one park and is meant for other parks. Which test says most about that?", "options": ["Photos from parks it has never seen", "New photos from the same park", "The same photos, turned a little"], "right": 0, "why": ["The test should differ from training as real use will.", "The model may lean on trees and paths of this park.", "It knows these dogs and this background."] },
+        { "ask": "Before the split, somebody fills all gaps in a table with the mean of the whole table. Why is it better to split first?", "options": ["Else the test data leak into training", "Else the mean is worked out wrongly", "Else the table gets too large"], "right": 0, "why": ["The mean carries a little of them along. What is worked out from data should come from the training data alone.", "It is a correct mean, but of data that should have stayed unknown.", "Its size stays the same."] }
+      ],
+      "keep": "A test is fair only if its cases are as new to the model as those it will meet in use.",
+      "sources": ["scikit-learn, User Guide, sections 12.2 and 3.1.2.4: Data leakage, Cross-validation iterators for grouped data", "S. Saeb et al., The need to approximate the use-case in clinical machine learning, GigaScience 6, 2017"]
+    },
+    {
+      "id": "model-two-groups",
+      "title": "Equal in what?",
+      "about": "Two groups, one test, and equalities that exclude each other",
+      "plain": "Fairness criteria",
+      "also": ["algorithmic fairness", "bias", "equal error rates", "demographic parity", "equalized odds", "base rate", "discrimination", "calibration", "impossibility theorem"],
+      "needs": ["model-threshold"],
+      "minutes": 6,
+      "guess": {
+        "ask": "One town has a larger share of good swimmers than another. A test lets in 9 of 10 good swimmers and 1 of 10 others, in both towns alike. Do both towns get the same share of places in the course?",
+        "options": ["No", "Yes", "Only if the towns are equally large"],
+        "right": 0,
+        "then": "Where a larger share can swim well, a larger share passes. That the mistakes are equally frequent doesn't make up for it."
+      },
+      "move": {
+        "visual": "learning-machines-model-two-groups",
+        "say": "20 made-up people each from [a:Lake] and [b:Hill] took a swimming test. Full dots can really do it, as is known later. Right of the [e:limit] one gets a place in a course for lifeguards. Pull both.",
+        "tasks": [
+          { "check": "six", "ask": "Let people in from 6 points on, in both towns.", "done": "The two rows in the middle are equal: 75% and 12.5%. The others aren't: 50% of Lake get a place, and 25% of Hill." },
+          { "check": "other", "ask": "Try another limit, again the same for both towns.", "done": "The middle rows are equal again, and the shares of places still differ. Here that is so with each shared limit from 1 to 9." },
+          { "check": "share", "ask": "Now make the shares of places equal. At least one from each town gets in, and not everybody.", "done": "For this the limit is lower in Hill: some get in there with points that aren't enough in Lake. And the middle rows are no longer both equal." }
+        ]
+      },
+      "name": {
+        "text": [
+          "In Lake 12 of 20 can do it, in Hill 4 of 20. The places come from two sources: from those who can, and by mistake from those who can't.",
+          "If the rates for those who [d:can] and for those who [c:can't] are equal in both groups but $p$ differs, the shares of places differ too. The one way out is a test that lets in both kinds equally often, which is no better than drawing names at random.",
+          "This follows from the formula, so more data don't change it. Each of these equalities is called fair by some, with reasons. The calculation can't say which one should count."
+        ],
+        "formula": "\\text{places} = p \\cdot \\d{\\text{rate}} + (1 - p) \\cdot \\c{\\text{rate}}",
+        "terms": [["$p$", "The base rate: the share of a group who can do it"], ["Equal error rates", "Both rows in the middle are equal"], ["Equal shares", "The first row is equal"]],
+        "more": [
+          "People and points are made up, with the same spread of points in both towns for those who can, and for those who can't. With real tests even that is often not so. Why fewer can swim in Hill the numbers don't say: there may be no pool.",
+          "If the base rates differ, and some who can and some who can't get in, the last three rows can't all be equal either. If nobody gets in by mistake, they can. With equal base rates all four rows can be equal."
+        ]
+      },
+      "questions": [
+        { "ask": "In a group of 100 people 50 can do something. A test lets in 80% of those who can and 10% of those who can't. How many people get in?", "number": 45, "hint": "Work out both parts and add them.", "why": "40 + 5 = 45." },
+        { "ask": "In a group of 100 people only 20 can do something. A test lets in 80% of those who can and 10% of those who can't. How many get in?", "number": 24, "hint": "80 of them can't.", "why": "16 + 8 = 24. With 50 of 100 who can, the same rates give 45 places." },
+        { "ask": "A test makes mistakes, but is better than drawing names at random. It lets in those who can at the same rate in two groups, and those who can't too. When do both groups also get the same share of places?", "options": ["If the same share can do it in both groups", "If there are enough data", "If the limit is the same for both"], "right": 0, "why": ["Then nothing is left that could make the shares differ.", "More data make the numbers surer, but not equal.", "With one limit the shares still differ if the base rates do."] },
+        { "ask": "One person says: \"The test is fair, as its error rates are the same for both groups.\" Another one says: \"It is unfair, as the groups get different shares of places.\" Who has calculated wrongly?", "options": ["Nobody has to, both can be true at once", "The first one", "The second one"], "right": 0, "why": ["They measure different things. What they disagree on is which of them should count.", "Equal error rates are possible along with different shares.", "Different shares are possible along with equal error rates."] }
+      ],
+      "practice": [
+        { "ask": "A test lets in 40 people who can do it and 5 who can't. What percentage of those let in can do it? Round to a whole number.", "number": 89, "unit": "%", "hint": "How many got in altogether?", "why": "40 ÷ 45 = 0.889." },
+        { "ask": "A test lets in 16 people who can do it and 8 who can't. What percentage of those let in can do it? Round to a whole number.", "number": 67, "unit": "%", "hint": "How many got in altogether?", "why": "16 ÷ 24 = 0.667." },
+        { "ask": "Two groups have 100 people each. With one limit 45 get a place in the first and 24 in the second. How many more places does the second one need, so that the shares are equal and nobody loses one?", "number": 21, "hint": "It needs as many as the first one has.", "why": "45 − 24 = 21." },
+        { "ask": "A test makes no mistakes at all. In one group 60% can do it, in the other one 20%. What is different between the groups?", "options": ["The share who get a place", "The share of those who can and get in", "The share of those who can't and get in"], "right": 0, "why": ["It is 60% and 20%: exactly those who can.", "It is 100% in both.", "It is 0% in both."] },
+        { "ask": "Somebody deletes the column with the town from the data and uses one limit for all. Do both towns get the same share of places then?", "options": ["Usually not, if a larger share can do it in one of them", "Yes, as the program no longer knows the town", "Yes, as there is only one limit"], "right": 0, "why": ["The points still differ, and with them the shares.", "It doesn't need to know the town for the shares to differ.", "One limit treats equal points equally. It doesn't make shares equal."] },
+        { "ask": "Three ways to compare two groups can't all be equal at once. What can a calculation contribute to the choice between them?", "options": ["It shows what each choice costs elsewhere", "It proves which one is fair", "Nothing at all"], "right": 0, "why": ["What one gains in one row and loses in others can be worked out. What matters more is for people to decide and to say.", "It can only prove that they don't fit together.", "The consequences can be calculated, and that helps."] }
+      ],
+      "keep": "If more can do it in one of two groups, no test better than chance has equal error rates and equal shares. Say which one you mean.",
+      "sources": ["S. Barocas, M. Hardt, A. Narayanan, Fairness and Machine Learning, chapter \"Classification\"", "J. Kleinberg, S. Mullainathan, M. Raghavan, Inherent Trade-Offs in the Fair Determination of Risk Scores, 2016, arXiv:1609.05807", "A. Chouldechova, Fair prediction with disparate impact, 2017, arXiv:1703.00056"]
+    }
+  ]
+}
