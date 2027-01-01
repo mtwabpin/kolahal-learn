@@ -1,0 +1,308 @@
+{
+  "id": "damping",
+  "title": "Oscillations with losses",
+  "about": "How swings die away, what a resonance curve says, and the same equation in a circuit",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "damping-door-closer",
+      "title": "A swing that dies away",
+      "about": "Set a door closer so that the door shuts soonest",
+      "minutes": 6,
+      "guess": {
+        "ask": "The swing door of a kitchen should be shut again as soon as possible after each person. How strongly should its closer brake it?",
+        "options": [
+          "As little as it can, so that the door is quick",
+          "As strongly as it can, so that nothing swings",
+          "By a certain amount in between"
+        ],
+        "right": 2,
+        "then": "With too little braking the door swings through its frame again and again. With too much it creeps. There is one value between the two that is quickest."
+      },
+      "move": {
+        "visual": "engineering-physics-damping-door",
+        "say": "Pull the [e:door] open and let go. A spring pulls it shut, and a closer filled with oil brakes it. The gray curve is the run before.",
+        "tasks": [
+          { "check": "swings", "ask": "Pull the door open to 60° or more, let go, and watch the curve.", "done": "It goes past its frame and back, several times. Each swing is smaller than the one before by the same factor." },
+          { "check": "creeps", "ask": "Turn the damping up to 4 or more, and let it go from as far again.", "done": "It doesn't swing any more. But the oil now holds it back so much that it creeps toward its frame." },
+          { "check": "best", "ask": "Find the damping that shuts it soonest without going past the frame.", "done": "About 2 per second. That is as large as the angular frequency this door would swing with if nothing braked it." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The spring pulls back with $-kx$, the oil brakes with $-bx'$. Newton's law, divided by the mass $m$, is the first line below. In it $\\omega_0 = \\sqrt{k/m}$, and $\\b{\\gamma} = \\frac{b}{2m}$ is the **damping constant**.",
+          "Try $x = e^{st}$: $s = -\\b{\\gamma} \\pm \\sqrt{\\b{\\gamma}^2 - \\omega_0^2}$. What is under the root decides which of three things happens."
+        ],
+        "formula": [
+          "x'' + 2\\b{\\gamma} x' + \\omega_0^2 x = 0",
+          "x = A e^{-\\b{\\gamma} t} \\cos(\\omega_d t + \\varphi)",
+          "\\omega_d = \\sqrt{\\omega_0^2 - \\b{\\gamma}^2}"
+        ],
+        "terms": [
+          ["Underdamped", "$\\gamma < \\omega_0$: $s$ is complex, and the door swings as in the last two lines"],
+          ["Critically damped", "$\\gamma = \\omega_0$, so $b = 2\\sqrt{mk}$: the quickest way back without a swing"],
+          ["Overdamped", "$\\gamma > \\omega_0$: it creeps"]
+        ],
+        "more": [
+          "For a door $x$ is the angle, and the moment of inertia stands for $m$. In the drawing it counts as shut once it stays within 1° of the frame. Dry friction in the hinge is left out."
+        ]
+      },
+      "questions": [
+        { "ask": "After a bump the body of a car goes on bobbing up and down five or six times. What is wrong with its shock absorbers?", "options": ["They damp too little: the car is far underdamped", "They damp too much: the car is overdamped", "Nothing. Every car on springs does that"], "right": 0, "why": ["Many swings after one push mean that γ is much smaller than ω₀. Worn shock absorbers have lost their braking.", "An overdamped car would sink back slowly without bobbing at all.", "The springs alone would do that. The shock absorbers are there to end it within about one swing."] },
+        { "ask": "A mass of 2.0 kg hangs on a spring with k = 50 N/m. Which friction constant b makes it critically damped?", "number": 20, "unit": "kg/s", "hint": "$b = 2\\sqrt{mk}$", "why": "$\\sqrt{2.0 \\cdot 50} = 10$, and twice that is 20 kg/s." },
+        { "ask": "An oscillator has $\\omega_0 = 2.5$ per second and $\\gamma = 1.5$ per second. What is its angular frequency $\\omega_d$ with damping?", "number": 2, "unit": "per second", "hint": "$\\omega_d = \\sqrt{\\omega_0^2 - \\gamma^2}$", "why": "$\\sqrt{6.25 - 2.25} = \\sqrt{4} = 2$ per second." },
+        { "ask": "A pointer in a meter is critically damped. Someone fills in thicker oil, so that b is twice as large. What happens after the voltage changes?", "options": ["The pointer gets to its new value later", "The pointer gets to its new value sooner", "The pointer swings around its new value"], "right": 0, "why": ["It is overdamped now. One of its two exponentials falls more slowly than before, and that one decides.", "More braking helps only as long as there are swings to get rid of. There were none.", "Swings come with less damping than critical, not with more."] }
+      ],
+      "practice": [
+        { "ask": "The amplitude of a swing falls as $e^{-\\gamma t}$ with $\\gamma = 0.20$ per second. How many percent of it are left after 10 s? Round to one decimal.", "number": 13.5, "within": 0.15, "unit": "%", "hint": "$\\gamma t = 2$", "why": "$e^{-2} = 0.135$, so 13.5%." },
+        { "ask": "A pendulum has $\\gamma = 0.050$ per second. After how many seconds has its amplitude fallen to half? Round to one decimal.", "number": 13.9, "within": 0.1, "unit": "s", "hint": "$e^{-\\gamma t} = \\frac{1}{2}$, so $\\gamma t = \\ln 2 = 0.693$.", "why": "0.693 ÷ 0.050 per second = 13.9 s." },
+        { "ask": "A sensor has a moving mass of 0.25 kg on a spring with k = 100 N/m. Which friction constant b gives critical damping?", "number": 10, "unit": "kg/s", "hint": "$b = 2\\sqrt{mk}$", "why": "$2 \\cdot \\sqrt{0.25 \\cdot 100} = 2 \\cdot 5 = 10$ kg/s." },
+        { "ask": "Undamped, a weight would swing with $\\omega_0 = 10$ per second. Its damping constant is $\\gamma = 6$ per second. With which angular frequency does it swing?", "number": 8, "unit": "per second", "hint": "$\\omega_d = \\sqrt{\\omega_0^2 - \\gamma^2}$", "why": "$\\sqrt{100 - 36} = 8$ per second." },
+        { "ask": "Two swings in a row to the same side, 0.50 s apart, reach 8.0 cm and then 6.0 cm. What is the damping constant $\\gamma$? Round to two decimals.", "number": 0.58, "within": 0.01, "unit": "per second", "hint": "$\\frac{6.0}{8.0} = e^{-\\gamma T}$ with $T = 0.50$ s.", "why": "$\\ln \\frac{8.0}{6.0} = 0.288$, divided by 0.50 s: 0.58 per second. The logarithm is called the **logarithmic decrement**." },
+        { "ask": "An oscillator has $\\gamma = 3$ per second and $\\omega_0 = 2$ per second. It is pulled aside and let go at rest. What does it do?", "options": ["It creeps back and never passes its place of rest", "It swings with a falling amplitude", "It goes back as quickly as is possible without a swing"], "right": 0, "why": ["γ is larger than ω₀, so both solutions are falling exponentials.", "For that γ would have to be smaller than ω₀.", "That is critical damping, with γ equal to ω₀. Here the damping is larger."] }
+      ],
+      "keep": "Little damping swings, much damping creeps. In between, at critical damping, a thing comes to rest soonest.",
+      "sources": [
+        "OpenStax, University Physics Volume 1, chapter 15: Oscillations, on damped oscillations",
+        "Halliday, Resnick, Walker, Fundamentals of Physics, chapter on oscillations"
+      ]
+    },
+    {
+      "id": "damping-quality-factor",
+      "title": "How good an oscillator is",
+      "about": "Count the swings until the energy is gone",
+      "minutes": 6,
+      "guess": {
+        "ask": "A tuning fork hums for seconds, and a child's swing goes on for a minute after the last push. They swing at very different speeds. What is a fair way to compare how good they are as oscillators?",
+        "options": [
+          "By the seconds until it rests",
+          "By the number of swings until it rests",
+          "By how far it swings at the start"
+        ],
+        "right": 1,
+        "then": "In two seconds the fork makes hundreds of swings, the child's swing not even one. Counted in swings, the fork is by far the better oscillator."
+      },
+      "move": {
+        "visual": "engineering-physics-damping-quality",
+        "say": "Above are the [a:swings] of something that was pulled and let go, below the [d:energy] left after each. The [c:red] line looks at one of them. The [b:yellow] point pulls the edge of the swings.",
+        "tasks": [
+          { "check": "quarter", "ask": "Move the [c:red] line to where a quarter of the energy is left. How large is the amplitude there?", "done": "Half. The energy goes with the square of the amplitude: half times half is a quarter." },
+          { "check": "half", "ask": "Pull the [b:yellow] point until half of the energy is still there after 10 swings.", "done": "Q is about 90 now. Each swing takes only about 7% of what is there, always the same part." },
+          { "check": "poor", "ask": "Now make it a poor one: less than 1% of the energy left after 5 swings.", "done": "Q is 6 or less. After about Q swings, next to nothing is left of any oscillator." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The amplitude falls as $e^{-\\gamma t}$. The [d:energy] goes with its square, so as $e^{-2\\gamma t}$: by the same part in every swing.",
+          "The **quality factor** $Q$ compares $\\omega_0$ with the rate $2\\gamma$ at which the energy goes. In one swing the exponent grows by $2\\pi/Q$. For a large $Q$ that is the part of the energy lost in it. After $Q$ swings the amplitude is down to $e^{-\\pi}$, about 4%."
+        ],
+        "formula": [
+          "Q = \\frac{\\omega_0}{2\\gamma} = \\frac{\\sqrt{mk}}{b}",
+          "\\d{E} = \\d{E_0} \\cdot e^{-\\omega_0 t / Q}",
+          "\\frac{\\text{energy lost in a swing}}{\\text{energy there}} \\approx \\frac{2\\pi}{Q}"
+        ],
+        "terms": [
+          ["Typical $Q$", "Car on its springs: 1 to 2. Tuning fork: 1000 and more. Quartz in a watch: tens of thousands"]
+        ],
+        "more": [
+          "The last formula is for a $Q$ much larger than 6. Critical damping is $Q = \\frac{1}{2}$. The energy is meant as an average over a swing."
+        ]
+      },
+      "questions": [
+        { "ask": "The amplitude of a string is down to a third. How much of its energy is left?", "options": ["A ninth", "A third", "A sixth"], "right": 0, "why": ["The energy goes with the square of the amplitude: $\\left(\\frac{1}{3}\\right)^2 = \\frac{1}{9}$.", "That would be so if the energy went with the amplitude. It goes with its square.", "A third has to be multiplied by itself, not by 2."] },
+        { "ask": "A bell rings at 200 Hz, and its damping constant is $\\gamma = 2.0$ per second. What is its quality factor? Round to a whole number.", "number": 314, "within": 2, "hint": "$Q = \\frac{\\omega_0}{2\\gamma}$, and $\\omega_0 = 2\\pi f$.", "why": "$\\omega_0 = 2\\pi \\cdot 200 = 1257$ per second. Divided by $2 \\cdot 2.0$ that is 314." },
+        { "ask": "An oscillator has Q = 100. About how many percent of its energy does it lose in each swing? Round to a whole number.", "number": 6, "within": 0.4, "unit": "%", "hint": "The part lost is about $\\frac{2\\pi}{Q}$.", "why": "$\\frac{2\\pi}{100} = 0.063$, so about 6%." },
+        { "ask": "Two tuning forks have the same damping constant $\\gamma$. One swings at 400 Hz, the other at 800 Hz. What is true?", "options": ["The higher one has twice the Q", "Both have the same Q", "The lower one has twice the Q"], "right": 0, "why": ["Both lose half of their energy in the same time, and the higher one makes twice as many swings in it.", "They lose their energy equally fast in seconds. Q counts in swings.", "In $Q = \\frac{\\omega_0}{2\\gamma}$ the frequency is above the line, so it is the other way around."] }
+      ],
+      "practice": [
+        { "ask": "The quartz of a watch swings at 32 768 Hz with Q = 50 000. After how many seconds is its energy down to 1/e, if nothing drives it? Round to two decimals.", "number": 0.24, "within": 0.005, "unit": "s", "hint": "$E = E_0 \\cdot e^{-\\omega_0 t/Q}$, so the time is $\\frac{Q}{\\omega_0}$.", "why": "$\\frac{50\\,000}{2\\pi \\cdot 32\\,768 \\text{ Hz}} = 0.24$ s. In that time it makes about 8000 swings." },
+        { "ask": "A pendulum has Q = 60. After how many swings is half of its energy gone? Round to one decimal.", "number": 6.6, "within": 0.1, "unit": "swings", "hint": "After $n$ swings the energy is down to $e^{-2\\pi n/Q}$.", "why": "$\\frac{2\\pi n}{60} = \\ln 2 = 0.693$ gives $n = 6.6$." },
+        { "ask": "A mass of 0.20 kg hangs on a spring with k = 80 N/m, and its friction constant is b = 0.10 kg/s. What is its quality factor?", "number": 40, "hint": "$Q = \\frac{\\sqrt{mk}}{b}$", "why": "$\\sqrt{0.20 \\cdot 80} = 4.0$ kg/s, divided by 0.10 kg/s: 40." },
+        { "ask": "A weight on a spring starts with 5.0 J and has $\\gamma = 0.25$ per second. How much energy is left after 2.0 s, in joules? Round to two decimals.", "number": 1.84, "within": 0.02, "unit": "J", "hint": "The energy falls as $e^{-2\\gamma t}$.", "why": "$2\\gamma t = 1$, and $5.0 \\text{ J} \\cdot e^{-1} = 1.84$ J." },
+        { "ask": "Which of these should have a small quality factor?", "options": ["A car on its springs", "The quartz in a clock", "The string of a guitar"], "right": 0, "why": ["It should come to rest after a swing or two, so a Q of 1 to 2 is right.", "A clock needs a swing that is disturbed as little as possible. A large Q is what makes it exact.", "It should sound for a while after it was plucked, and that takes hundreds of swings."] },
+        { "ask": "An oscillator starts with an amplitude of 10 cm. It has made $Q$ swings. About how large is its amplitude now?", "options": ["0.4 cm", "5 cm", "3.7 cm"], "right": 0, "why": ["$Q$ swings bring the amplitude down to $e^{-\\pi}$, which is 4.3%.", "To half it is down after about $0.22 \\cdot Q$ swings already.", "That is $\\frac{1}{e}$ of it, which is reached after $\\frac{Q}{\\pi}$ swings."] }
+      ],
+      "keep": "The quality factor says about how many swings an oscillator makes until its energy is gone.",
+      "sources": [
+        "Halliday, Resnick, Walker, Fundamentals of Physics, chapter on oscillations",
+        "A. P. French, Vibrations and Waves, chapter on the free vibrations of physical systems"
+      ]
+    },
+    {
+      "id": "damping-resonance-curve",
+      "title": "The resonance curve",
+      "about": "Drive a weight through its own frequency",
+      "minutes": 7,
+      "guess": {
+        "ask": "A weight on a spring swings once a second by itself. A hand now moves the upper end of the spring up and down by 1 cm, once a second. How far does the weight swing after a long time?",
+        "options": [
+          "By 1 cm, as the hand does",
+          "Farther and farther, without an end",
+          "By an amount that depends on the friction"
+        ],
+        "right": 2,
+        "then": "Its swings grow until the friction takes as much energy in each swing as the hand gives. With little friction that is far."
+      },
+      "move": {
+        "visual": "engineering-physics-damping-resonance",
+        "say": "The [b:hand] moves 1 cm up and 1 cm down. Pull the [e:point] to make it faster or slower. The curve is drawn where you have been. It shows how far the [a:weight] swings once it has settled.",
+        "tasks": [
+          { "check": "peak", "ask": "In air, drive slowly to the right until the [a:weight] swings as far as it can.", "done": "10 cm, from 1 cm of the hand. So Q is 10 here. The weight is a quarter of a swing, 90°, behind the hand." },
+          { "check": "half", "ask": "Go on to the right until the amplitude is down to about 7 cm. Half of the energy is in it then.", "done": "At about 1.05 Hz. On the other side it is at about 0.95 Hz. Between the two lies the width of the curve, 0.1 Hz." },
+          { "check": "against", "ask": "Go on to 1.3 Hz or more, and compare the [b:hand] with the [a:weight].", "done": "They move against each other. The weight is too slow to follow: it swings about as far as the hand, and less the faster that goes." },
+          { "check": "oil", "ask": "Hang the weight in oil, and look for its largest swing once more.", "done": "Only 2 cm, and the curve is far wider. Its top lies a little below 1 Hz." }
+        ]
+      },
+      "name": {
+        "text": [
+          "\"Pushing at the right moment\" showed that a thing's own beat makes it swing far. Here is how far. The hand's motion $\\b{h} \\cos \\omega t$ comes in on the right side. In the **steady state** the weight swings with the hand's $\\omega$.",
+          "Near $\\omega_0$ the root below gets small. At $\\omega_0$ the weight gets $Q$ times as far as the hand. The **width** $\\Delta f$ is measured where the energy is half, which means 71% of the amplitude."
+        ],
+        "formula": [
+          "x'' + 2\\gamma x' + \\omega_0^2 x = \\omega_0^2 \\b{h} \\cos \\omega t",
+          "\\a{A} = \\frac{\\omega_0^2 \\cdot \\b{h}}{\\sqrt{(\\omega_0^2 - \\omega^2)^2 + 4\\gamma^2 \\omega^2}}",
+          "\\a{A}(\\omega_0) = Q \\b{h} \\quad \\Delta f = \\frac{f_0}{Q}"
+        ],
+        "more": [
+          "The top lies at $\\sqrt{\\omega_0^2 - 2\\gamma^2}$, a little under $\\omega_0$. The width is for a $Q$ of 5 or more. The drawing shows the steady state at once. In truth it takes about $Q$ swings. The $Q$ of each liquid is made up."
+        ]
+      },
+      "questions": [
+        { "ask": "A resonance lies at 100 Hz, and Q is 50. How wide is the curve where the energy is half?", "number": 2, "unit": "Hz", "hint": "$\\Delta f = \\frac{f_0}{Q}$", "why": "100 Hz ÷ 50 = 2 Hz, from about 99 Hz to 101 Hz." },
+        { "ask": "The energy of a driven tuning fork is greatest at 1000 Hz. At 995 Hz and at 1005 Hz it is half of that. What is the quality factor?", "number": 100, "hint": "How wide is the curve, in hertz?", "why": "The width is 10 Hz, and 1000 Hz ÷ 10 Hz = 100." },
+        { "ask": "A machine shakes its foundation at a frequency far above the foundation's own. How does the foundation move?", "options": ["Hardly at all, and against the push", "As far as the push, and with it", "Very far, a quarter of a swing behind the push"], "right": 0, "why": ["It is too heavy to follow in so short a time. So a soft mounting with a low frequency of its own keeps shaking away.", "That is so far below its own frequency, where there is time to follow.", "That is what happens at its own frequency."] },
+        { "ask": "A footbridge gets dampers, so that its Q falls from 100 to 20. What becomes of its resonance curve?", "options": ["A fifth as high and 5 times as wide", "A fifth as high and as wide as before", "As high as before, at a lower frequency"], "right": 0, "why": ["The height goes with $Q$, the width with $\\frac{1}{Q}$.", "The width changes too: it is the frequency divided by Q.", "Dampers take energy out in each swing, so the top gets lower. Its place hardly moves."] }
+      ],
+      "practice": [
+        { "ask": "A radio is tuned to 1.00 MHz. It should let through a band 10 kHz wide. Which quality factor does its circuit need?", "number": 100, "hint": "$Q = \\frac{f_0}{\\Delta f}$, with both in the same unit.", "why": "1000 kHz ÷ 10 kHz = 100." },
+        { "ask": "The upper end of a spring is moved up and down by 2.0 mm, at the natural frequency. Q is 25. By how many millimeters does the weight swing in the end?", "number": 50, "unit": "mm", "hint": "At $\\omega_0$ the amplitude is $Q \\cdot h$.", "why": "25 · 2.0 mm = 50 mm." },
+        { "ask": "A weight with very little damping is driven at half of its natural frequency, by 3.0 mm. What is its amplitude in millimeters? Leave the damping out: $A = \\frac{h}{1 - (f/f_0)^2}$.", "number": 4, "unit": "mm", "hint": "$(f/f_0)^2 = \\frac{1}{4}$", "why": "$\\frac{3.0}{1 - 0.25} = \\frac{3.0}{0.75} = 4.0$ mm." },
+        { "ask": "The same weight is driven at twice its natural frequency, by 3.0 mm. How large is its amplitude in millimeters, without its sign? $A = \\frac{h}{1 - (f/f_0)^2}$.", "number": 1, "unit": "mm", "hint": "$(f/f_0)^2 = 4$", "why": "$\\frac{3.0}{1 - 4} = -1.0$ mm. The minus says that it moves against the push." },
+        { "ask": "An oscillator has $\\omega_0 = 10$ per second and $\\gamma = 3.0$ per second. At which $\\omega$ is its amplitude greatest? Round to one decimal.", "number": 9.1, "within": 0.06, "unit": "per second", "hint": "$\\omega = \\sqrt{\\omega_0^2 - 2\\gamma^2}$", "why": "$\\sqrt{100 - 18} = \\sqrt{82} = 9.1$ per second." },
+        { "ask": "A weight on a spring is driven exactly at its natural frequency and has settled. When does the driving force change its sign?", "options": ["When the weight is at its farthest", "When the weight passes its place of rest", "At no fixed moment"], "right": 0, "why": ["It lags by 90°, a quarter of a swing. So the force always points the way the weight moves, and gives energy all the time.", "Then the force would work half of the time against the motion, and no energy would be gained.", "In the steady state the lag is always the same."] }
+      ],
+      "keep": "Driven at its own frequency, a weight swings Q times as far as its push. The less friction, the narrower the curve.",
+      "sources": [
+        "OpenStax, University Physics Volume 1, chapter 15: Oscillations, on forced oscillations",
+        "A. P. French, Vibrations and Waves, chapter on forced vibrations and resonance"
+      ]
+    },
+    {
+      "id": "damping-two-pendulums",
+      "title": "Two pendulums that share their energy",
+      "about": "Join them by a spring and see the energy wander",
+      "minutes": 6,
+      "guess": {
+        "ask": "Two equal pendulums hang side by side, joined by a weak spring. You pull only one of them aside and let go. What do you see after a while?",
+        "options": [
+          "Both swing, half as far as the first one did",
+          "The first stands still and the second swings as far as the first did",
+          "The second hardly moves, because the spring is weak"
+        ],
+        "right": 1,
+        "then": "The weak spring gives a little push in each swing, always at the right moment. So all of the energy goes over, and then back."
+      },
+      "move": {
+        "visual": "engineering-physics-damping-pendulums",
+        "say": "Pull the balls [a:A] and [b:B] to where they should start, then press \"Let go\". The bars show the energy of each. There is no friction here.",
+        "tasks": [
+          { "check": "over", "ask": "Pull [a:A] out by 6 cm or more, leave [b:B] at 0, and let go. Watch for 5 s.", "done": "After 5 s A stands still, and B swings as far as A did. After 10 s all of it is back." },
+          { "check": "keeps", "ask": "Find a start from which the energy of each stays as it is. Pull both by 3 cm or more.", "done": "Both started equally far out. Now neither gives the other anything, and both keep the same beat." },
+          { "check": "second", "ask": "There is a second start of this kind. Find it.", "done": "To the same side the spring is never stretched: 0.50 Hz. To opposite sides it helps to pull back: 0.60 Hz." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The two starts that keep their energy are the **normal modes**: all parts swing with one frequency. In the sum $x_A + x_B$ the spring cancels out, in the difference $x_A - x_B$ it counts twice. Each is a harmonic oscillation of its own.",
+          "Any other start is a mixture. Pull only A, and it is half of each. One mode is faster, so after a time they cancel at A and add at B. These are **beats**, as in \"Two tones almost the same\"."
+        ],
+        "formula": [
+          "\\omega_1 = \\sqrt{\\frac{g}{l}} \\quad \\omega_2 = \\sqrt{\\frac{g}{l} + \\frac{2k}{m}}",
+          "T_\\text{there and back} = \\frac{1}{f_2 - f_1}"
+        ],
+        "terms": [["$k$, $m$", "A spring from ball to ball, and the mass of one ball"]],
+        "more": [
+          "This is for small swings. In the drawing the spring sits higher, where it counts less than $2k/m$, and the bars leave out its own energy. Three joined balls have three normal modes, and a bridge has many."
+        ]
+      },
+      "questions": [
+        { "ask": "Two coupled pendulums have the normal modes 0.80 Hz and 0.85 Hz. Only the first is pulled. After how many seconds is all its energy back for the first time?", "number": 20, "unit": "s", "hint": "$T = \\frac{1}{f_2 - f_1}$", "why": "1 ÷ 0.05 Hz = 20 s. After 10 s the other one had it." },
+        { "ask": "The spring between two pendulums is replaced by a stiffer one. Which of the two normal modes changes its frequency?", "options": ["The one in which they swing against each other", "The one in which they swing the same way", "Both, by the same amount"], "right": 0, "why": ["Only in this one is the spring stretched and pressed.", "There the distance between them stays the same, so the spring does nothing.", "In one of them the spring keeps its length, so it can't count there."] },
+        { "ask": "For two pendulums $g/l = 9.0$ and $k/m = 3.5$, both in 1/s². What is the angular frequency $\\omega_2$ of the mode in which they swing against each other?", "number": 4, "unit": "per second", "hint": "$\\omega_2^2 = \\frac{g}{l} + \\frac{2k}{m}$", "why": "$9.0 + 7.0 = 16$, and the root is 4.0 per second." },
+        { "ask": "Ball A is pulled 6 cm to the right and B 2 cm to the right. Every start is a sum of both modes: how many centimeters of \"both the same way\" are in it?", "number": 4, "unit": "cm", "hint": "A = same + against, B = same − against.", "why": "(6 + 2) ÷ 2 = 4 cm the same way, and (6 − 2) ÷ 2 = 2 cm against each other. Together: 4 + 2 = 6 and 4 − 2 = 2." }
+      ],
+      "practice": [
+        { "ask": "The normal modes of two joined pendulums are 1.00 Hz and 1.04 Hz. Only A is pulled and let go. After how many seconds does A stand still for the first time?", "number": 12.5, "unit": "s", "hint": "There and back takes 1 ÷ (difference of the frequencies).", "why": "1 ÷ 0.04 Hz = 25 s for there and back. A stands still halfway, after 12.5 s." },
+        { "ask": "Two equal pendulums swing at 0.50 Hz when they swing the same way. When only one is pulled, all energy is back in it after 5.0 s. What is the frequency of the other normal mode, in hertz?", "number": 0.7, "unit": "Hz", "hint": "The difference of the two frequencies is 1 ÷ 5.0 s.", "why": "0.20 Hz more: 0.70 Hz. With the spring the pendulums swing faster against each other, never slower." },
+        { "ask": "Two pendulums of 0.50 m are joined by a spring. With which frequency do they swing the same way, in hertz? Take g = 9.81 m/s² and round to two decimals.", "number": 0.7, "within": 0.01, "unit": "Hz", "hint": "The spring does nothing then: $f = \\frac{1}{2\\pi} \\sqrt{\\frac{g}{l}}$.", "why": "$\\sqrt{9.81 \\div 0.50} = 4.43$ per second, divided by $2\\pi$: 0.70 Hz." },
+        { "ask": "Three balls in a row are joined by springs and can move only along the row, each on a pendulum of its own. How many normal modes are there?", "number": 3, "hint": "One ball has one, two balls have two.", "why": "As many as there are ways to move: one for each ball here, so 3." },
+        { "ask": "A weaker spring is put between two equal pendulums, and one of them is pulled. What changes?", "options": ["The energy needs longer to go over, but all of it still does", "Only a part of the energy goes over", "The energy goes over sooner"], "right": 0, "why": ["The two frequencies lie closer together, so they need longer to drift apart. Without friction all of it gets over in the end.", "For two equal pendulums all of it goes over, however weak the spring. Only a part does when they aren't equal.", "Each swing hands over less, so it takes longer."] },
+        { "ask": "Two joined pendulums are pulled out by 5 cm each, to opposite sides, and let go. What does the energy do?", "options": ["It stays equally shared all the time", "It goes from one to the other and back", "It collects in one of them"], "right": 0, "why": ["This is a normal mode: both keep their amplitude.", "That needs a mixture of both modes, and this is only one of them.", "Both are equal and start alike, so neither can get more."] }
+      ],
+      "keep": "Every motion of joined oscillators is a sum of normal modes, each with one frequency of its own.",
+      "sources": [
+        "A. P. French, Vibrations and Waves, chapter on coupled oscillators and normal modes",
+        "F. S. Crawford, Waves (Berkeley Physics Course, Volume 3), chapter on free oscillations of simple systems"
+      ]
+    },
+    {
+      "id": "damping-circuit-twin",
+      "title": "The same equation in a circuit",
+      "about": "Bring a circuit in step with a weight on a spring",
+      "minutes": 7,
+      "guess": {
+        "ask": "A charged capacitor is connected to a coil by wires with little resistance. What does the charge do?",
+        "options": [
+          "It flows off in one go, and then all is at rest",
+          "It flows back and forth, and that gets weaker",
+          "It stays, because a coil lets no current through"
+        ],
+        "right": 1,
+        "then": "When the capacitor is empty, the current in the coil is at its strongest and can't stop at once. It charges the capacitor the other way around."
+      },
+      "move": {
+        "visual": "engineering-physics-damping-circuit",
+        "say": "The [a:weight] was lifted and let go. In the circuit the capacitor was charged and let go. Below are the [a:height] and the [c:charge]. The circuit does all of it 1000 times as fast.",
+        "tasks": [
+          { "check": "heavy", "ask": "Take \"Heavy\": twice the mass. Change one part of the circuit to bring it in step again.", "done": "The coil is the mass. The same capacitor needs twice the inductance L, and the charge is as slow as the weight." },
+          { "check": "stiff", "ask": "Take \"Stiff\": a spring twice as stiff. Again change one part.", "done": "The capacitor is the spring, but upside down: with the same coil, half of C is a spring twice as stiff." },
+          { "check": "oil", "ask": "Now \"In oil\". Bring the circuit in step with this too.", "done": "The resistor is the friction. With this much of it, neither of them swings: both creep back." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Around the loop the voltages of coil, resistor and capacitor add up to zero: $L I' + R I + q/C = 0$. The current is how fast the charge changes, $I = q'$. That gives the equation of the [a:weight], with other letters.",
+          "So all you know of one is true of the other: frequency, $Q$, critical damping, resonance. The energy goes back and forth between the capacitor, $\\frac{1}{2} q^2/C$, and the coil, $\\frac{1}{2} L I^2$."
+        ],
+        "formula": [
+          "\\a{m} x'' + \\a{b} x' + \\a{k} x = 0",
+          "\\c{L} q'' + \\c{R} q' + \\frac{1}{\\c{C}} q = 0",
+          "\\omega_0 = \\frac{1}{\\sqrt{LC}} \\quad Q = \\frac{1}{R} \\sqrt{\\frac{L}{C}}"
+        ],
+        "terms": [["$L$", "Inductance of the coil, in henry, H"], ["$C$", "Capacitance, in farad, F"]],
+        "more": [
+          "Critical damping is at $R = 2\\sqrt{L/C}$. A real coil has a resistance too, which counts in $R$. A radio uses such a circuit to pick one station."
+        ]
+      },
+      "questions": [
+        { "ask": "Which part of the circuit does what the mass does in a swinging weight?", "options": ["The coil", "The capacitor", "The resistor"], "right": 0, "why": ["$L$ stands where $m$ stands. A coil resists a change of its current, as a mass resists a change of its speed.", "It pulls the charge back, as the spring does. $\\frac{1}{C}$ stands where $k$ stands.", "It takes energy out, as friction does. $R$ stands where $b$ stands."] },
+        { "ask": "A coil of 10 mH and a capacitor of 1.0 µF form a circuit. What is its natural frequency in kilohertz? Round to two decimals.", "number": 1.59, "within": 0.01, "unit": "kHz", "hint": "$f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$, and $LC = 10^{-2} \\cdot 10^{-6} = 10^{-8}$ s².", "why": "$\\sqrt{LC} = 10^{-4}$ s, so $\\omega_0 = 10^4$ per second. Divided by $2\\pi$ that is 1590 Hz." },
+        { "ask": "A circuit should swing half as fast as before. The coil stays. By which factor does the capacitance have to grow?", "number": 4, "hint": "$\\omega_0$ goes with $\\frac{1}{\\sqrt{C}}$.", "why": "Half the frequency needs 4 times the capacitance, as a weight needs 4 times the mass or a spring a quarter as stiff." },
+        { "ask": "A coil has 40 mH, a capacitor 1.0 µF. From which resistance on does the charge no longer swing?", "number": 400, "unit": "Ω", "hint": "$R = 2\\sqrt{\\frac{L}{C}}$", "why": "$\\frac{0.040}{1.0 \\cdot 10^{-6}} = 40\\,000$, its root is 200, and twice that is 400 Ω." }
+      ],
+      "practice": [
+        { "ask": "A radio circuit has a coil of 100 µH and should be tuned to 1.00 MHz. Which capacitance does it need, in picofarads? Round to a whole number.", "number": 253, "within": 2, "unit": "pF", "hint": "$C = \\frac{1}{\\omega_0^2 L}$ with $\\omega_0 = 2\\pi f_0$. 1 pF is $10^{-12}$ F.", "why": "$\\omega_0 = 6.28 \\cdot 10^6$ per second. $C = \\frac{1}{3.95 \\cdot 10^{13} \\cdot 10^{-4}} = 2.53 \\cdot 10^{-10}$ F, which is 253 pF." },
+        { "ask": "A circuit has L = 1.0 mH, C = 100 pF and R = 20 Ω. What is its quality factor? Round to a whole number.", "number": 158, "within": 1, "hint": "$Q = \\frac{1}{R} \\sqrt{\\frac{L}{C}}$", "why": "$\\frac{10^{-3}}{10^{-10}} = 10^7$, its root is 3162. Divided by 20 that is 158." },
+        { "ask": "A capacitor of 1.0 µF is charged to 10 V and connected to a coil. Resistance is left out. What is the greatest energy in the coil, in microjoules?", "number": 50, "unit": "µJ", "hint": "All of the energy that was in the capacitor, $\\frac{1}{2} C V^2$, gets to the coil.", "why": "$\\frac{1}{2} \\cdot 1.0 \\text{ µF} \\cdot (10 \\text{ V})^2 = 50$ µJ." },
+        { "ask": "In a circuit without resistance the charge swings between 10 µC and −10 µC, with $\\omega_0 = 10^4$ per second. What is the greatest current, in amperes?", "number": 0.1, "unit": "A", "hint": "As with a weight: the greatest speed is $\\omega_0$ times the amplitude.", "why": "$10^4 \\cdot 10 \\cdot 10^{-6} = 0.10$ A." },
+        { "ask": "In the comparison with a weight on a spring, what does the current match?", "options": ["The speed", "The distance from rest", "The force"], "right": 0, "why": ["Current is how fast the charge changes, speed is how fast the distance changes.", "That is the charge.", "That is the voltage."] },
+        { "ask": "A capacitor is replaced by one with a larger capacitance. Which change of a spring is that like?", "options": ["A softer spring", "A stiffer spring", "A longer pull at the start"], "right": 0, "why": ["$\\frac{1}{C}$ stands where $k$ stands, so a larger $C$ is a smaller $k$.", "It is the other way around: $k$ matches $\\frac{1}{C}$.", "That would be a larger charge at the start, not another capacitor."] }
+      ],
+      "keep": "A circuit of coil, capacitor and resistor obeys the equation of a weight on a spring. What is true of one is true of both.",
+      "sources": [
+        "OpenStax, University Physics Volume 2, chapter 14: Inductance, on RLC series circuits",
+        "Halliday, Resnick, Walker, Fundamentals of Physics, chapter on electromagnetic oscillations"
+      ]
+    }
+  ]
+}
