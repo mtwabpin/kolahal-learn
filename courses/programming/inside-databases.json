@@ -210,7 +210,7 @@
       },
       "name": {
         "text": [
-          "Instead of writing over a row, the database adds a **new version** of it. The old one stays for a while. Each version says which transaction made it, and which one ended it.",
+          "Instead of writing over a row, a database such as PostgreSQL adds a **new version** of it. The old one stays for a while. Each version says which transaction made it, and which one ended it.",
           "Whoever reads gets a **snapshot**: of every row the version that counted when the reading began. So readers and writers don't have to wait for each other.",
           "An old version may be cleaned up when no reader is left who began before it ended."
         ],
@@ -226,7 +226,7 @@
         ],
         "more": [
           "In PostgreSQL each single query gets a snapshot of its own. A report of several queries is only right in a transaction with `REPEATABLE READ`, which has one snapshot for all of them. Of two that change the same row, the second still waits for the first.",
-          "We tried it with SQLite in WAL mode: a reader that had begun still saw 100 and 20, while another program already saw 70 and 50. SQLite keeps old pages for this, not rows."
+          "We tried it with SQLite in WAL mode: a reader that had begun still saw 100 and 20, while another program already saw 70 and 50. SQLite keeps old pages for this, not rows. MySQL writes over the row, and notes in a log of its own how to get the old one back."
         ]
       },
       "questions": [
@@ -765,7 +765,7 @@
           "right": 1,
           "why": [
             "Only for one second, and nobody is that quick.",
-            "The copy carries out every change, mistakes too. Against that only a backup helps."
+            "The copy carries out every change, mistakes too. Against that a backup helps."
           ]
         }
       ],
