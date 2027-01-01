@@ -18,6 +18,7 @@ const WANTED = {
   'math/algebra': 'equation-as-balance', 'math/trigonometry': 'trig-sine-wave', 'math/derivatives': 'growing-square', 'math/integrals': 'area-between',
   'physics/forces': 'friction-crate', 'biology/cells': 'cell-parts', 'programming/basics': 'loop-turtle', 'programming/copy-on-write': 'cow-tree',
   'engineering-physics/damping': 'damping-two-pendulums', 'engineering-physics/interference': 'interference-newtons-rings',
+  'programming/nix-language': 'nix-lazy', 'programming/nix-store': 'store-ripple', 'programming/nix-building': 'build-sandbox', 'programming/nix-system': 'system-generations',
   'engineering-physics/quantum-waves': 'schrodinger-bending', 'engineering-physics/electrons': 'electrons-hall',
 };
 const DIR = join(ROOT, 'site/pictures'), args = process.argv.slice(2), sheet = args.includes('--sheet') && resolve(args[args.indexOf('--sheet') + 1]);
