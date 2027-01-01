@@ -1,0 +1,815 @@
+{
+  "id": "maxwell",
+  "title": "Fields and Maxwell's equations",
+  "about": "Gradient, divergence and curl as pictures, and the four equations of light",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "gradient-uphill",
+      "title": "Uphill everywhere: the gradient",
+      "about": "Find the steepest way on a map of two hills",
+      "minutes": 5,
+      "guess": {
+        "ask": "You stand on a slope in thick fog and have a map with contour lines. Which way is the steepest way up?",
+        "options": [
+          "Along the contour line",
+          "Straight at the highest summit on the map",
+          "At a right angle to the contour line"
+        ],
+        "right": 2,
+        "then": "The steepest way depends only on the ground under your feet. The summit may lie in another direction."
+      },
+      "move": {
+        "visual": "engineering-physics-gradient-map",
+        "say": "Drag the [e:hiker] over the map, and turn the [a:way ahead]. The [c:red arrow] is the gradient. Its shadow on your way is how steep that way is.",
+        "tasks": [
+          {
+            "check": "steepest",
+            "ask": "Turn the [a:way ahead] so that it climbs as steeply as it can here.",
+            "done": "It lies on the [c:red arrow], at a right angle to the contour lines. No other way is steeper."
+          },
+          {
+            "check": "level",
+            "ask": "Turn it until the way is level.",
+            "done": "Now it runs along the contour line, at a right angle to the red arrow. Its shadow has no length."
+          },
+          {
+            "check": "top",
+            "ask": "Carry the hiker to a place where the red arrow vanishes, on a summit.",
+            "done": "On the top no way goes up, so the gradient is 0. Close around it, the arrows come uphill from all sides."
+          },
+          {
+            "check": "pass",
+            "ask": "There is one more place without an arrow that is no summit. Find it.",
+            "done": "The pass between the hills. It goes up to both tops and down to both sides, and right here it is level."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Go only east, with $y$ fixed, and the slope of the height $h(x, y)$ is the **partial derivative** $\\frac{\\partial h}{\\partial x}$. Going only north gives $\\frac{\\partial h}{\\partial y}$.",
+          "Together they are the two parts of one arrow, the [c:gradient] $\\c{\\nabla h}$ (say: nabla h). It points the steepest way up, and its length is the slope there.",
+          "The slope of any [a:other way], at the angle $\\phi$ to it, is its dot product with an arrow $\\a{\\hat{u}}$ of length 1 along that way: the shadow in the drawing.",
+          "All that has a value at each place has a gradient: temperature, pressure, voltage. The electric field is that of the potential $V$ with a minus sign, because it points downhill."
+        ],
+        "formula": [
+          "\\c{\\nabla h} = \\matrix{\\partial h / \\partial x \\\\ \\partial h / \\partial y}",
+          "\\text{slope} = \\c{\\nabla h} \\cdot \\a{\\hat{u}} = |\\c{\\nabla h}| \\cos \\phi",
+          "\\vec{E} = -\\nabla V"
+        ],
+        "more": [
+          "In space there is a third part, for z, and surfaces of equal value take the place of the contour lines. The red arrow is drawn enlarged."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The temperature of a metal plate is $T = 3x^2 + 4y$, in °C, with $x$ and $y$ in cm. How large is $|\\nabla T|$ at $x = 0.5$, $y = 2$, in °C per cm?",
+          "number": 5,
+          "unit": "°C/cm",
+          "hint": "The parts are $6x$ and 4. Put in $x$, then use Pythagoras.",
+          "why": "$\\frac{\\partial T}{\\partial x} = 6x = 3$ and $\\frac{\\partial T}{\\partial y} = 4$. The length is $\\sqrt{3^2 + 4^2} = 5$ °C/cm."
+        },
+        {
+          "ask": "At a place, $|\\nabla h| = 0.40$. You walk 50 m, measured on the map, at an angle of 60° to the gradient, over ground that is the same all the way. How many meters do you climb?",
+          "number": 10,
+          "unit": "m",
+          "hint": "$\\cos 60° = 0.5$.",
+          "why": "The slope of your way is $0.40 \\cdot \\cos 60° = 0.20$. Over 50 m that is 10 m."
+        },
+        {
+          "ask": "On a weather map, the lines of equal pressure are close together in the north and far apart in the south. Where is the gradient of the pressure larger?",
+          "options": [
+            "In the north",
+            "In the south",
+            "It is the same, because the lines have the same steps"
+          ],
+          "right": 0,
+          "why": [
+            "Close lines: the pressure changes by one step over a short distance.",
+            "Far apart means that the pressure changes slowly with the distance.",
+            "The steps are the same, but the distance for one step is not."
+          ]
+        },
+        {
+          "ask": "Between two plates the potential rises evenly from left to right. Which way does the electric field point?",
+          "options": [
+            "To the left",
+            "To the right",
+            "Up",
+            "It is 0, because the potential rises evenly"
+          ],
+          "right": 0,
+          "why": [
+            "The gradient points to the right, toward higher potential, and the field has the minus sign.",
+            "That is the gradient of the potential. The field is its opposite.",
+            "Along the plates the potential doesn't change, so there is no part of the field that way.",
+            "An even rise has the same slope everywhere, and that slope isn't 0."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The potential is $V = 30x - 40y$, in volts, with $x$ and $y$ in meters. How strong is the electric field, in V/m?",
+          "number": 50,
+          "unit": "V/m",
+          "hint": "The field is as long as the gradient.",
+          "why": "The parts of the gradient are 30 and −40 V/m. $\\sqrt{30^2 + 40^2} = 50$ V/m."
+        },
+        {
+          "ask": "$f = x^2 y$. What is $\\frac{\\partial f}{\\partial x}$ at $x = 1$, $y = 3$?",
+          "number": 6,
+          "hint": "Keep $y$ fixed, as if it were a number.",
+          "why": "$\\frac{\\partial f}{\\partial x} = 2xy = 2 \\cdot 1 \\cdot 3 = 6$."
+        },
+        {
+          "ask": "The steepest slope at a place is 0.24. A road is to climb with a slope of 0.12 there. At which angle to the gradient must it run, in degrees?",
+          "number": 60,
+          "unit": "°",
+          "hint": "$0.24 \\cdot \\cos \\phi = 0.12$.",
+          "why": "$\\cos \\phi = 0.5$, so $\\phi = 60°$. Roads on steep hills run at an angle for this reason."
+        },
+        {
+          "ask": "Heat flows down the gradient of temperature: $q = -k \\, \\nabla T$. A window pane is 4 mm thick, 12 °C on one side and 10 °C on the other, with $k = 0.8$ W/(m K). How much heat flows through each square meter, in W?",
+          "number": 400,
+          "unit": "W",
+          "hint": "The gradient is 2 K in 0.004 m.",
+          "why": "$|\\nabla T| = 2 \\div 0.004 = 500$ K/m, and $0.8 \\cdot 500 = 400$ W for each m²."
+        },
+        {
+          "ask": "At a place, $\\frac{\\partial h}{\\partial x} = 0$ and $\\frac{\\partial h}{\\partial y} = 0.2$. What does that say?",
+          "options": [
+            "It is a summit",
+            "Going east or west is level there, going north climbs",
+            "Going north is level there, going east climbs"
+          ],
+          "right": 1,
+          "why": [
+            "On a summit both would be 0.",
+            "x goes east, and the slope that way is 0. y goes north, and the slope that way is 0.2.",
+            "It is the other way round: the slope to the north is 0.2."
+          ]
+        },
+        {
+          "ask": "The temperature in a room has its highest value at the lamp. What is the gradient of the temperature like, a little beside the lamp?",
+          "options": [
+            "It points away from the lamp",
+            "It points toward the lamp",
+            "It is 0"
+          ],
+          "right": 1,
+          "why": [
+            "That is the way the heat flows, down the gradient.",
+            "The gradient points the way in which the temperature rises fastest.",
+            "It is 0 only at the highest value itself."
+          ]
+        }
+      ],
+      "keep": "The gradient points the steepest way up, and its length says how steep that is.",
+      "sources": [
+        "D. J. Griffiths, Introduction to Electrodynamics, chapter 1: Vector Analysis",
+        "OpenStax, University Physics Volume 2, section 7.4: Determining Field from Potential"
+      ]
+    },
+    {
+      "id": "divergence-box",
+      "title": "Sources and sinks: the divergence",
+      "about": "A box that finds out what is inside it",
+      "minutes": 5,
+      "guess": {
+        "ask": "A closed box stands in an electric field. You may measure the field only on its outside walls. Can you find out whether there is charge in the box?",
+        "options": [
+          "No, you have to look inside",
+          "Only if the charge touches a wall",
+          "Yes: add up what goes out and take away what comes in"
+        ],
+        "right": 2,
+        "then": "Field that only passes through goes in on one side and out on the other. What is left over comes from inside."
+      },
+      "move": {
+        "visual": "engineering-physics-divergence-box",
+        "say": "Drag the [e:box] by its middle, and change its size at the corner. The numbers say how much field goes [c:out (+)] or [a:in (−)] through each side.",
+        "tasks": [
+          {
+            "check": "source",
+            "ask": "Put the whole box into the [c:positive] cloud.",
+            "done": "More goes out than comes in. Every square centimeter of this cloud makes field: 0.5 for each cm²."
+          },
+          {
+            "check": "small",
+            "ask": "Stay in the cloud, and make the box as small as it gets.",
+            "done": "The sum has become small with the area, but for each cm² it is still 0.5. That number belongs to the place, not to the box."
+          },
+          {
+            "check": "through",
+            "ask": "Pull the box out of both clouds.",
+            "done": "The field goes on through the box, but what comes in goes out again. The sum is 0."
+          },
+          {
+            "check": "both",
+            "ask": "Make the box so large that both whole clouds are in it.",
+            "done": "+9.82 from one and −6.28 from the other. The box counts only the sum of what it holds."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "What goes through a surface is the **flux**: the part of the field straight through it, times the area.",
+          "Let a box shrink to a point, and divide the flux out of it by its volume. That is the **divergence** $\\nabla \\cdot \\vec{E}$. Above 0 there is a [c:source], below 0 a [a:sink].",
+          "If $E_x$ grows along $x$, more goes out on the right than came in on the left. The same for $y$ and $z$.",
+          "Little boxes side by side make a large one. What leaves one enters the next, so only the outer surface counts. That gives **Gauss's law**, for the charge $Q$ inside and its density $\\rho$ (rho), with $\\epsilon_0 = 8.85 \\times 10^{-12}$ C/(V m)."
+        ],
+        "formula": [
+          "\\nabla \\cdot \\vec{E} = \\frac{\\partial E_x}{\\partial x} + \\frac{\\partial E_y}{\\partial y} + \\frac{\\partial E_z}{\\partial z}",
+          "\\nabla \\cdot \\vec{E} = \\frac{\\rho}{\\epsilon_0}",
+          "\\oint \\vec{E} \\cdot d\\vec{A} = \\frac{Q}{\\epsilon_0}"
+        ],
+        "more": [
+          "The drawing is a cut through two long charged rods, so an area takes the place of the volume. Its numbers have no unit."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Through five sides of a closed box, field goes out. Through the sixth comes in as much as goes out through all the others. What is the total charge in the box?",
+          "options": [
+            "0",
+            "Positive",
+            "Negative"
+          ],
+          "right": 0,
+          "why": [
+            "Out less in is 0. There may be charges inside, but then as much positive as negative.",
+            "Five sides against one doesn't count. The amounts are equal.",
+            "What comes in is as much as what goes out, not more."
+          ]
+        },
+        {
+          "ask": "A flow has the velocity $\\vec{v} = (2x, \\, 3y, \\, -z)$. What is its divergence?",
+          "number": 4,
+          "hint": "The derivative of each part along its own direction. Then add.",
+          "why": "$2 + 3 - 1 = 4$, the same everywhere."
+        },
+        {
+          "ask": "A charge of 17.7 nC is in a closed surface. How large is the electric flux out of it, in V m? Use $\\epsilon_0 = 8.85 \\times 10^{-12}$ C/(V m).",
+          "number": 2000,
+          "within": 5,
+          "unit": "V m",
+          "hint": "Divide the charge by the constant. 1 nC is 10⁻⁹ C.",
+          "why": "$17.7 \\times 10^{-9} \\div (8.85 \\times 10^{-12})$ $= 2000$ V m, whatever the shape of the surface."
+        },
+        {
+          "ask": "An empty box stands right beside a strongly charged ball. What holds for it?",
+          "options": [
+            "There is no field in it, and no flux out of it",
+            "There is field in it, and the flux out of it is large",
+            "There is field in it, but the flux out of it is 0"
+          ],
+          "right": 2,
+          "why": [
+            "The ball's field goes right through the box.",
+            "Much goes through it, but what goes in on one side comes out on the others.",
+            "No charge inside, so as much comes in as goes out."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A charge sits exactly in the middle of a cube. The flux out of the whole cube is 600 V m. How much goes through one of its faces, in V m?",
+          "number": 100,
+          "unit": "V m",
+          "hint": "The cube looks the same from all sides.",
+          "why": "All 6 faces are alike: 600 ÷ 6 = 100 V m."
+        },
+        {
+          "ask": "Water can't be squeezed, so its flow has the divergence 0. It flows with $\\vec{v} = (3x, \\, a \\, y, \\, 0)$. What is $a$?",
+          "number": -3,
+          "hint": "The sum of the derivatives must be 0.",
+          "why": "$3 + a = 0$, so $a = -3$. Where water gets faster along $x$, it has to come together along $y$."
+        },
+        {
+          "ask": "A large flat sheet has a charge of $1.77 \\times 10^{-9}$ C on each m². By Gauss's law the field beside it is $\\frac{\\sigma}{2 \\epsilon_0}$. How strong is it, in V/m? Use $\\epsilon_0 = 8.85 \\times 10^{-12}$ C/(V m).",
+          "number": 100,
+          "within": 0.5,
+          "unit": "V/m",
+          "hint": "$\\sigma$ is the charge on each m². Don't forget the 2.",
+          "why": "$1.77 \\times 10^{-9} \\div (1.77 \\times 10^{-11})$ $= 100$ V/m, near the sheet and further away alike."
+        },
+        {
+          "ask": "A ball with 2 nC hangs in air. How strong is the field 0.3 m from its middle, in V/m? By Gauss's law it is $k Q / r^2$, with $k = 9 \\times 10^9$ V m/C.",
+          "number": 200,
+          "within": 1,
+          "unit": "V/m",
+          "hint": "$k Q = 18$ V m.",
+          "why": "$9 \\times 10^9 \\cdot 2 \\times 10^{-9} = 18$ V m, and $18 \\div 0.09 = 200$ V/m."
+        },
+        {
+          "ask": "A ball around a charge is made twice as wide, with the same charge in its middle. What happens to the flux out of it?",
+          "options": [
+            "It stays the same",
+            "It gets half as large",
+            "It gets four times as large"
+          ],
+          "right": 0,
+          "why": [
+            "The surface is 4 times as large, and the field on it 4 times as weak.",
+            "The flux doesn't depend on the size, only on the charge inside.",
+            "The surface is 4 times as large, but the field there is weaker by the same factor."
+          ]
+        },
+        {
+          "ask": "$\\nabla \\cdot \\vec{B} = 0$ holds everywhere. What does it say about a bar magnet that is cut in the middle?",
+          "options": [
+            "One piece is a north pole alone, the other a south pole alone",
+            "Each piece has a north and a south pole",
+            "Both pieces lose their magnetic field"
+          ],
+          "right": 1,
+          "why": [
+            "A north pole alone would be a source of the field, with a divergence above 0.",
+            "There are no single poles. The lines go on through each piece and close.",
+            "The pieces are still magnets."
+          ]
+        }
+      ],
+      "keep": "The flux out of a closed surface tells what is inside it, and the divergence tells it for a point.",
+      "sources": [
+        "D. J. Griffiths, Introduction to Electrodynamics, chapters 1 and 2",
+        "OpenStax, University Physics Volume 2, section 6.2: Explaining Gauss's Law"
+      ]
+    },
+    {
+      "id": "curl-paddle-wheel",
+      "title": "A little wheel in a stream: the curl",
+      "about": "Where flowing water turns, and where it only goes around",
+      "minutes": 5,
+      "guess": {
+        "ask": "A river flows dead straight, fast in the middle and slowly at the banks. You hold a small paddle wheel in it, with its axle upright. Does it turn?",
+        "options": [
+          "No, the water flows straight",
+          "Yes, but not in the middle",
+          "Yes, and fastest in the middle"
+        ],
+        "right": 1,
+        "then": "Beside the middle, one side of the wheel is pushed harder than the other. Where the water is fastest, both sides get the same push."
+      },
+      "move": {
+        "visual": "engineering-physics-curl-wheel",
+        "say": "Drag the [b:wheel] through the water. The [a:arrows] at its rim show how fast the water is there, and the [d:green] one how the wheel turns.",
+        "tasks": [
+          {
+            "check": "middle",
+            "ask": "Find a place in the river where the wheel stands still.",
+            "done": "In the middle. Above and below, the water is equally fast, so neither side wins."
+          },
+          {
+            "check": "clockwise",
+            "ask": "Make it turn clockwise, as fast as you can.",
+            "done": "Near the lower bank. There the speed changes most from one side of the wheel to the other."
+          },
+          {
+            "check": "around",
+            "ask": "Switch to the whirlpool. The wheel turns in its middle. Find a place where it stands still.",
+            "done": "All the water here goes around the middle, and the wheel doesn't turn. The faster water on its near side turns it one way, the bend of the stream the other way, equally strongly."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Go once around a small loop and add up the velocity along the way: the **circulation**. Divide it by the area, let the loop shrink, and you have the [d:curl] at that place. Counterclockwise is positive.",
+          "Two things turn the wheel: $v_y$ that grows to the right, and $v_x$ that falls upward. It turns with half of the curl, in radians per second.",
+          "In space the curl is a vector along the axle, by the right-hand rule: $\\nabla \\times \\vec{v}$.",
+          "**Stokes' theorem**: the circulation around a loop is the sum of the curl over the area inside. Where little loops touch, their shares cancel out."
+        ],
+        "formula": [
+          "\\d{\\text{curl}} = \\frac{\\partial v_y}{\\partial x} - \\frac{\\partial v_x}{\\partial y}",
+          "\\oint \\vec{v} \\cdot d\\vec{s} = \\int (\\nabla \\times \\vec{v}) \\cdot d\\vec{A}"
+        ],
+        "more": [
+          "A magnetic field that changes gives the electric field a curl: $\\nabla \\times \\vec{E} = -\\frac{\\partial \\vec{B}}{\\partial t}$. That is induction.",
+          "The whirlpool turns like a solid disk in the dashed circle. Outside, its speed falls as $1/r$. A real one also flows inward and down."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A disk turns at 3 radians per second. What is the curl of its velocity, in 1/s?",
+          "number": 6,
+          "unit": "1/s",
+          "hint": "A wheel that swims along turns with half of the curl.",
+          "why": "At the place $(x, y)$ the velocity is $(-3y, \\, 3x)$. The curl is $3 + 3 = 6$ per second, everywhere on the disk."
+        },
+        {
+          "ask": "The wind blows straight over a field, and it is stronger the higher you go. What is its curl?",
+          "options": [
+            "0, because the air moves in straight lines",
+            "Not 0",
+            "0, unless the wind changes its direction"
+          ],
+          "right": 1,
+          "why": [
+            "Straight lines can have a curl. What counts is whether both sides of a wheel get the same push.",
+            "A wheel with a level axle across the wind is pushed harder at its top than at its bottom.",
+            "The direction may stay the same. The speed changes with the height."
+          ]
+        },
+        {
+          "ask": "A flow has $v_x = -4y$ and $v_y = 3x$, in m/s with $x$ and $y$ in m. What is its curl, in 1/s?",
+          "number": 7,
+          "unit": "1/s",
+          "hint": "$\\frac{\\partial v_y}{\\partial x}$ less $\\frac{\\partial v_x}{\\partial y}$.",
+          "why": "$3 - (-4) = 7$ per second."
+        },
+        {
+          "ask": "Around every closed way, the circulation of the electric field of charges at rest is 0. What does that mean for a charge that is carried around once?",
+          "options": [
+            "It gains energy from the field",
+            "The field does no work on it in total",
+            "No force acts on it on the way"
+          ],
+          "right": 1,
+          "why": [
+            "Then one could gain energy with each round, without end.",
+            "Force along the way, added up, is the work. Once around it is 0.",
+            "There are forces. Their work on the parts of the way cancels out."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A flow has $v_x = 0$ and $v_y = 5x$, in m/s with $x$ in m. What is its curl, in 1/s?",
+          "number": 5,
+          "unit": "1/s",
+          "hint": "Only one of the two parts is there.",
+          "why": "$\\frac{\\partial v_y}{\\partial x} = 5$ and $\\frac{\\partial v_x}{\\partial y} = 0$, so 5 per second. All the water moves along $y$, and still it has a curl."
+        },
+        {
+          "ask": "Outside its core, a whirlpool has no curl, so speed times distance from the middle stays the same. At 0.5 m the water moves at 0.6 m/s. How fast is it at 1.5 m, in m/s?",
+          "number": 0.2,
+          "unit": "m/s",
+          "hint": "Three times as far.",
+          "why": "0.5 · 0.6 = 0.3, and 0.3 ÷ 1.5 = 0.2 m/s."
+        },
+        {
+          "ask": "Water goes around in a circle with a radius of 0.5 m, at 0.6 m/s everywhere on it. What is the circulation around this circle, in m²/s? Round to two decimals.",
+          "number": 1.88,
+          "within": 0.011,
+          "unit": "m²/s",
+          "hint": "The way around is $2 \\pi r$.",
+          "why": "$2 \\pi \\cdot 0.5 \\cdot 0.6 = 1.88$ m²/s."
+        },
+        {
+          "ask": "In a stream the curl is 0.8 per second everywhere. What is the circulation around a loop with an area of 2.5 m², in m²/s?",
+          "number": 2,
+          "unit": "m²/s",
+          "hint": "Use Stokes' theorem.",
+          "why": "The curl is the same everywhere, so it is 0.8 · 2.5 = 2 m²/s. The shape of the loop doesn't matter."
+        },
+        {
+          "ask": "For the field of a steady current, the circulation around a wire is $\\mu_0 I$. What is it for 5 A, in µT m? Use $\\mu_0 = 1.26$ µT m/A.",
+          "number": 6.3,
+          "within": 0.05,
+          "unit": "µT m",
+          "hint": "A product of two numbers.",
+          "why": "$1.26 \\cdot 5 = 6.3$ µT m, for every loop around the wire, near or far."
+        },
+        {
+          "ask": "A paddle wheel, held at a fixed place, stands in water that flows equally fast everywhere. Why does it not turn?",
+          "options": [
+            "The water doesn't push on any part of the wheel",
+            "The pushes on opposite sides turn it against each other",
+            "It turns, but much too slowly to be seen"
+          ],
+          "right": 1,
+          "why": [
+            "It does, and the hand has to hold against it.",
+            "One side would turn it clockwise, the other counterclockwise, equally strongly.",
+            "The curl is exactly 0: no velocity changes from place to place."
+          ]
+        }
+      ],
+      "keep": "The curl says how fast a small wheel would turn. Straight flow can have it, and flow in circles can be without it.",
+      "sources": [
+        "D. J. Griffiths, Introduction to Electrodynamics, chapter 1: Vector Analysis",
+        "The Feynman Lectures on Physics, volume II, chapter 3: Vector Integral Calculus"
+      ]
+    },
+    {
+      "id": "displacement-current",
+      "title": "The current that isn't one",
+      "about": "What goes on between the plates of a capacitor",
+      "minutes": 6,
+      "guess": {
+        "ask": "A wire that charges a capacitor has a magnetic field around it. No charge crosses the gap between the plates. Is there a magnetic field around the gap too?",
+        "options": [
+          "No, where no charge flows there is none",
+          "Yes, as if the current went on through the gap",
+          "Only once the capacitor is full"
+        ],
+        "right": 1,
+        "then": "Something else goes on in the gap: the electric field grows. It makes a magnetic field as a current does."
+      },
+      "move": {
+        "visual": "engineering-physics-displacement-film",
+        "say": "A [b:film] is spanned in a ring around the wire. Drag it to the right, like a soap film. The curve shows the field [e:E] between the plates. Drag its point to change the time.",
+        "tasks": [
+          {
+            "check": "gap",
+            "ask": "Pull the film over the first plate, until it is between the plates.",
+            "done": "No [c:charge] goes through the film now, yet [a:B] on the ring is what it was. What goes through instead is [d:field that grows]."
+          },
+          {
+            "check": "half",
+            "ask": "With the film between the plates, go to the time when it counts half as much, 0.5 A.",
+            "done": "The [d:slope] of the curve is half of what it was at the start. The current in the wire is half as large too."
+          },
+          {
+            "check": "full",
+            "ask": "Go on until hardly anything goes through the film.",
+            "done": "The field is almost as strong as it gets, and it hardly grows any more. So there is hardly any current, and hardly any magnetic field on the ring."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The circulation of [a:B] around a ring is $\\mu_0$ times the [c:current] through a film in it. But any film must give the same B, also one between the plates that misses the current.",
+          "So Maxwell added the **displacement current**: $\\epsilon_0$ times the change of the electric flux $\\Phi_E$ in each second.",
+          "The four **Maxwell equations**: charges are the sources of E. B has no sources. A changing B has an E around it. A current and a changing E have a B around them."
+        ],
+        "formula": [
+          "\\oint \\vec{E} \\cdot d\\vec{A} = \\frac{Q}{\\epsilon_0}",
+          "\\oint \\vec{B} \\cdot d\\vec{A} = 0",
+          "\\oint \\vec{E} \\cdot d\\vec{s} = -\\frac{d\\Phi_B}{dt}",
+          "\\oint \\a{\\vec{B}} \\cdot d\\vec{s} = \\mu_0 \\left( \\c{I} + \\d{\\epsilon_0 \\frac{d\\Phi_E}{dt}} \\right)"
+        ],
+        "more": [
+          "$Q$ is the charge inside a closed surface, $\\Phi_B$ the magnetic flux through a loop.",
+          "The capacitor has 2 nF and is charged from 1000 V through 1000 Ω. Its plates are 1 mm apart, drawn much too far. The ring has a radius of 10 cm."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A capacitor is charged with a current of 0.2 A. How large is the displacement current between its plates, in A? Nearly all of the field is between them.",
+          "number": 0.2,
+          "unit": "A",
+          "hint": "The ring around the wire has the same magnetic field for every film in it.",
+          "why": "It is as large as the current in the wire, 0.2 A."
+        },
+        {
+          "ask": "Between the plates of a charged capacitor is a strong field of 1 million V/m, which stays as it is. How large is the displacement current, in A?",
+          "number": 0,
+          "unit": "A",
+          "hint": "What counts is not the field, but something about it.",
+          "why": "The field doesn't change, so the displacement current is 0."
+        },
+        {
+          "ask": "The field between plates of 0.02 m² each grows by $2 \\times 10^{12}$ V/m in each second. How large is the displacement current, in A? Use $\\epsilon_0 = 8.85 \\times 10^{-12}$ C/(V m), and round to two decimals.",
+          "number": 0.35,
+          "within": 0.006,
+          "unit": "A",
+          "hint": "$\\epsilon_0$ times the area times the change of the field in each second.",
+          "why": "$8.85 \\times 10^{-12} \\cdot 0.02 \\cdot 2 \\times 10^{12}$ $= 0.354$ A."
+        },
+        {
+          "ask": "Which of the four equations says what happens in a generator, where a magnet turns beside a coil?",
+          "options": [
+            "Gauss: charges are the sources of E",
+            "No poles: B has no sources",
+            "Faraday: a changing B has an E around it",
+            "Ampère and Maxwell: a current and a changing E have a B around them"
+          ],
+          "right": 2,
+          "why": [
+            "In the coil there is no extra charge that could be a source.",
+            "It holds for the magnet, but says nothing about a voltage.",
+            "The flux of the magnet through the coil changes, and the electric field around it drives the current.",
+            "It says how magnetic fields are made, for example in an electromagnet."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A long wire carries 1.5 A. How strong is its magnetic field 5 cm away, in µT? $B = \\frac{\\mu_0 I}{2 \\pi r}$, with $\\frac{\\mu_0}{2 \\pi} = 0.2$ µT m/A.",
+          "number": 6,
+          "unit": "µT",
+          "hint": "Put the distance in meters.",
+          "why": "$0.2 \\cdot 1.5 \\div 0.05 = 6$ µT."
+        },
+        {
+          "ask": "A capacitor with plates of 0.02 m² is charged with 0.354 A. By how much does the field grow in each second, in $10^{12}$ V/m? Use $\\epsilon_0 = 8.85 \\times 10^{-12}$ C/(V m).",
+          "number": 2,
+          "within": 0.01,
+          "unit": "× 10¹² V/m",
+          "hint": "Solve $I = \\epsilon_0 \\cdot A \\cdot \\frac{dE}{dt}$ for the last part.",
+          "why": "$0.354 \\div (8.85 \\times 10^{-12} \\cdot 0.02)$ $= 2 \\times 10^{12}$ V/m in each second."
+        },
+        {
+          "ask": "The voltage at a capacitor of 100 nF rises by 50 V in each microsecond. How large is the displacement current in it, in A?",
+          "number": 5,
+          "unit": "A",
+          "hint": "The current in the wire is $C$ times the change of the voltage in each second.",
+          "why": "50 V in 1 µs is $5 \\times 10^7$ V in each second. Times $10^{-7}$ F that is 5 A, in the wire and between the plates."
+        },
+        {
+          "ask": "A capacitor of 5 µF is charged through 2 kΩ. After how many milliseconds has the displacement current fallen to half? It falls as the current in the wire does. ln 2 = 0.693.",
+          "number": 6.93,
+          "within": 0.05,
+          "unit": "ms",
+          "hint": "The time constant is $R \\cdot C$, and half is reached after ln 2 of it.",
+          "why": "$R \\cdot C = 2000 \\cdot 5 \\times 10^{-6} = 10$ ms, and $0.693 \\cdot 10 = 6.93$ ms."
+        },
+        {
+          "ask": "A capacitor is being discharged, so its field gets weaker. Which way does the displacement current go between the plates, seen against the field?",
+          "options": [
+            "The same way as the field",
+            "Against the field",
+            "There is none, because the field gets weaker"
+          ],
+          "right": 1,
+          "why": [
+            "That is so while the capacitor is charged and the field grows.",
+            "The change of the field points against it. In the wires the current flows back too.",
+            "A field that gets weaker changes, and that is what counts."
+          ]
+        },
+        {
+          "ask": "What was the reason to add the displacement current to the fourth equation?",
+          "options": [
+            "Charges jump over the gap when the voltage is high enough",
+            "Without it, two films in the same ring would give two different magnetic fields",
+            "The electric field between the plates is stronger than it was thought to be"
+          ],
+          "right": 1,
+          "why": [
+            "That is a spark. In a capacitor that works, no charge crosses.",
+            "A film across the wire counts the current, one through the gap would count nothing. But the ring has only one magnetic field.",
+            "It isn't about the strength of the field, but about its change."
+          ]
+        }
+      ],
+      "keep": "An electric field that changes has a magnetic field around it, as a current does.",
+      "sources": [
+        "OpenStax, University Physics Volume 2, section 16.1: Maxwell's Equations and Electromagnetic Waves",
+        "D. J. Griffiths, Introduction to Electrodynamics, chapter 7: Electrodynamics"
+      ]
+    },
+    {
+      "id": "wave-of-both-fields",
+      "title": "A wave of both fields",
+      "about": "E and B in step, and the energy they carry",
+      "minutes": 6,
+      "guess": {
+        "ask": "Light from a star crosses empty space for years, with nothing there to swing. What keeps the wave going?",
+        "options": [
+          "It needs a very thin substance that fills space",
+          "Two fields: each one, while it changes, has the other around it",
+          "The light was given so much speed at the start that it goes on"
+        ],
+        "right": 1,
+        "then": "An electric field that changes has a magnetic one around it, and the other way round. Together they don't need anything else."
+      },
+      "move": {
+        "visual": "engineering-physics-em-wave",
+        "say": "A picture of a light wave at one moment. Drag the [b:plane] along it and read [c:E] and [a:B] there. [d:S] shows the energy that goes through it.",
+        "tasks": [
+          {
+            "check": "zero",
+            "ask": "Find a place where E is 0.",
+            "done": "B is 0 there too. The two fields are in step: 0 at the same places and largest at the same places."
+          },
+          {
+            "check": "down",
+            "ask": "Find a place where E points down and is as strong as it gets.",
+            "done": "B has turned around as well. So the energy still goes forward, never back."
+          },
+          {
+            "check": "four",
+            "ask": "Make the largest E twice as large, 600 V/m.",
+            "done": "B has doubled with it. Twice E times twice B: the wave carries four times the energy."
+          },
+          {
+            "check": "glass",
+            "ask": "Let the wave run in glass.",
+            "done": "It is slower there, 200 000 km/s, so its waves are shorter. And for the same E it has more B."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "[c:E], [a:B] and the way the wave runs are at right angles to each other. Such a wave fits into Maxwell's equations at one speed only, given by the two constants of electricity and magnetism.",
+          "In the 1860s Maxwell worked it out and got the speed of light. So light is such a wave, and so are radio waves and X-rays.",
+          "The **Poynting vector** [d:S] says how much energy goes through each square meter in each second, and which way. Its mean over a wave, half of the largest value, is the **intensity**."
+        ],
+        "formula": [
+          "c = \\frac{1}{\\sqrt{\\epsilon_0 \\mu_0}} \\approx 3 \\times 10^8 \\text{ m/s}",
+          "\\c{E} = c \\cdot \\a{B}",
+          "\\d{\\vec{S}} = \\frac{1}{\\mu_0} \\, \\c{\\vec{E}} \\times \\a{\\vec{B}}"
+        ],
+        "more": [
+          "In a material that isn't magnetic, $v = c / \\sqrt{\\epsilon_r}$ takes the place of $c$. The root of the relative permittivity $\\epsilon_r$ is the refractive index, 1.5 for glass.",
+          "The arrows show the fields along one line. Nothing swings up and down there. The wave is 600 nm long in vacuum: orange light."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The electric field of a wave in vacuum is at most 600 V/m. How strong is its magnetic field at most, in µT? Use $c = 3 \\times 10^8$ m/s.",
+          "number": 2,
+          "unit": "µT",
+          "hint": "$B = E / c$.",
+          "why": "$600 \\div (3 \\times 10^8) = 2 \\times 10^{-6}$ T, which is 2 µT."
+        },
+        {
+          "ask": "At a place, the electric field of a wave is at its largest. What is the magnetic field there at that moment?",
+          "options": [
+            "0, because the energy goes back and forth between the two",
+            "Also at its largest",
+            "Half of its largest value"
+          ],
+          "right": 1,
+          "why": [
+            "So it is in a circuit with a coil and a capacitor. In a wave that runs, both are in step.",
+            "Both are largest together, and 0 together.",
+            "E is always c times B, so both have the same shape."
+          ]
+        },
+        {
+          "ask": "A wave runs east. At a moment, E points up. Where does B point? S has the direction of E × B.",
+          "options": [
+            "North",
+            "South",
+            "West"
+          ],
+          "right": 1,
+          "why": [
+            "Up × north points west, so this wave would run west.",
+            "Up × south points east, by the right-hand rule.",
+            "B is always at a right angle to the way the wave runs."
+          ]
+        },
+        {
+          "ask": "A plastic has $\\epsilon_r = 4$ for radio waves and isn't magnetic. How fast are radio waves in it, in thousand km/s?",
+          "number": 150,
+          "unit": "thousand km/s",
+          "hint": "Divide $c$ by the root of $\\epsilon_r$.",
+          "why": "$300 \\, 000 \\div \\sqrt{4} = 150 \\, 000$ km/s."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Sunlight brings 1361 W to each m² above the air. This mean is $\\frac{E_0^2}{2 \\cdot 377 \\, \\Omega}$. How large is $E_0$, the largest electric field of a wave that brings as much, in V/m? Round to whole numbers.",
+          "number": 1013,
+          "within": 3,
+          "unit": "V/m",
+          "hint": "Solve for $E_0^2$ first.",
+          "why": "$E_0^2 = 1361 \\cdot 2 \\cdot 377$ $= 1 \\, 026 \\, 194$, and the root is 1013 V/m."
+        },
+        {
+          "ask": "At a moment, a wave has E = 30 V/m and B = 0.1 µT. How large is S, in W/m²? Use $\\mu_0 = 1.26 \\times 10^{-6}$ T m/A, and round to one decimal.",
+          "number": 2.4,
+          "within": 0.05,
+          "unit": "W/m²",
+          "hint": "E times B, divided by $\\mu_0$.",
+          "why": "$30 \\cdot 10^{-7} \\div (1.26 \\times 10^{-6})$ $= 2.38$ W/m²."
+        },
+        {
+          "ask": "What speed do you get from $\\epsilon_0 = 8.85 \\times 10^{-12}$ and $\\mu_0 = 1.26 \\times 10^{-6}$, in $10^8$ m/s? Round to one decimal.",
+          "number": 3,
+          "within": 0.05,
+          "unit": "× 10⁸ m/s",
+          "hint": "Multiply the two, take the root, then 1 divided by it.",
+          "why": "The product is $1.115 \\times 10^{-17}$, its root $3.34 \\times 10^{-9}$, and 1 divided by that is $3.0 \\times 10^8$ m/s."
+        },
+        {
+          "ask": "A laser beam is made stronger until its electric field is 3 times as large. How many times as much power does it carry?",
+          "number": 9,
+          "hint": "What happens to the magnetic field?",
+          "why": "B grows with E. So E times B is 3 · 3 = 9 times as large."
+        },
+        {
+          "ask": "An FM station sends at 100 MHz. A simple antenna is half a wavelength long. How long is it, in meters? Use $c = 3 \\times 10^8$ m/s.",
+          "number": 1.5,
+          "unit": "m",
+          "hint": "$\\lambda = c / f$.",
+          "why": "$\\lambda = 3 \\times 10^8 \\div 10^8 = 3$ m, and half of it is 1.5 m."
+        },
+        {
+          "ask": "In a wave, both fields turn around at the same time, from up to down and from left to right. What happens to the direction in which the energy flows?",
+          "options": [
+            "It turns around too",
+            "It stays the same",
+            "It turns by 90°"
+          ],
+          "right": 1,
+          "why": [
+            "It would, if only one of the two fields turned around.",
+            "Two minus signs in a product cancel out: (−E) × (−B) = E × B.",
+            "E × B stays at a right angle to both, on the same side."
+          ]
+        }
+      ],
+      "keep": "Light is an electric and a magnetic field in step, at right angles, and its speed follows from both.",
+      "sources": [
+        "OpenStax, University Physics Volume 2, section 16.2: Plane Electromagnetic Waves",
+        "OpenStax, University Physics Volume 2, section 16.3: Energy Carried by Electromagnetic Waves",
+        "E. Hecht, Optics, chapter 3: Electromagnetic Theory, Photons, and Light"
+      ]
+    }
+  ]
+}
