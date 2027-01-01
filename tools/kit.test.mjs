@@ -77,3 +77,46 @@ test('after a sentence that could not be read the button tries again, and then t
   is.equal(host.reading, false);
   is.deepEqual(tried, ['One.', 'One.', '-']);
 });
+
+test('an arrow key leads on from a place where the value snaps', () => {
+  const arrowTo = vm.runInContext('arrowTo', kit);
+  let v = 1.9;
+  // Within 0.03 of 2 the value is 2, which takes three steps of 0.01: when it is set, or only when it is drawn.
+  const near = (x) => (Math.abs(x - 2) < 0.03 ? 2 : x), range = { min: 0, max: 4, step: 0.01, get: () => v };
+  for (const [axis, update] of [[{ ...range, set: (x) => { v = near(x); } }, () => {}], [{ ...range, set: (x) => { v = x; } }, () => { v = near(v); }]]) {
+    for (let i = 0; i < 20; i++) arrowTo(axis, v + 0.01, update);
+    is.ok(v > 2.05, `up: ${v}`);
+    for (let i = 0; i < 20; i++) arrowTo(axis, v - 0.01, update);
+    is.ok(v < 1.95, `down: ${v}`);
+  }
+});
+
+test('an arrow key goes one step where nothing snaps, and stops at a border', () => {
+  const arrowTo = vm.runInContext('arrowTo', kit);
+  let v = 3, asked = [];
+  const axis = { min: 0, max: 10, step: 1, get: () => v, set: (x) => { asked.push(x); v = Math.min(x, 5); } };
+  arrowTo(axis, 4, () => {});
+  is.equal(v, 4);
+  is.deepEqual(asked, [4]);
+  for (let i = 0; i < 4; i++) arrowTo(axis, v + 1, () => {});
+  is.equal(v, 5);
+  // A far place, as a screen reader may ask for it, is asked for once.
+  asked = [];
+  arrowTo(axis, 9, () => {});
+  is.deepEqual(asked, [9]);
+});
+
+test('what follows slowly, and an angle that begins again, are asked for one step', () => {
+  const arrowTo = vm.runInContext('arrowTo', kit);
+  let goal = 0;
+  arrowTo({ min: 0, max: 50, step: 1, get: () => 7, set: (x) => { goal = x; } }, 8, () => {});
+  is.equal(goal, 8);
+  let angle = 355;
+  arrowTo({ min: 0, max: 360, step: 10, get: () => angle, set: (x) => { angle = x % 360; } }, 365, () => {});
+  is.equal(angle, 5);
+});
+
+test('a number stays on one line with its unit, and not with a word', () => {
+  const text = (words) => vm.runInContext(`(words) => String(words)${readFileSync(join(ROOT, 'lessons', 'kit.js'), 'utf8').match(/text = String\(text\)(.*);/)[1]}`, kit)(words).replaceAll('\u00a0', '_');
+  for (const [words, held] of [['20 Ω is', '20_Ω is'], ['5 kΩ.', '5_kΩ.'], ['3 km²', '3_km²'], ['4 m/s', '4_m/s'], ['30 °C', '30_°C'], ['10 000 g', '10_000_g'], ['2 hours', '2 hours'], ['6 mice', '6 mice']]) is.equal(text(words), held);
+});

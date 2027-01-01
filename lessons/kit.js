@@ -52,6 +52,8 @@ function press(button, act) {
     lifted = event.timeStamp;
     act();
   });
+  // The mouse the browser would play after the tap: it lands on whatever is there by then, and a slider would jump to it.
+  button.addEventListener('touchend', (event) => { if (event.cancelable && Math.abs(event.timeStamp - lifted) < 100) event.preventDefault(); });
   button.addEventListener('click', (event) => { if (event.timeStamp - lifted > 500) act(); });
   return button;
 }
@@ -249,7 +251,7 @@ function way(key, words) {
 /** Words with **strong** parts, $formulas$, `code`, [a:colored] parts and [[links|to other lessons]], as nodes. */
 function rich(text) {
   // A number stays on one line with its unit.
-  text = String(text).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\d) (?=(?:[kcdmµnMG]?(?:m|g|s|N|J|W|V|A|Ω|Hz|Pa|L|l|mol|K|Wh|eV)|°C|min|h|u)(?:[²³\/·]|\b))/g, '$1\u00a0');
+  text = String(text).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\d) (?=(?:[kcdmµnMG]?(?:m|g|s|N|J|W|V|A|Ω|Hz|Pa|L|l|mol|K|Wh|eV)|°C|min|h|u)(?![\p{L}\p{Nd}]))/gu, '$1\u00a0');
   const out = document.createDocumentFragment(), marks = /\$([^$]+)\$|\*\*([^*]+)\*\*|\[([a-f]):([^\]]+)\]|`([^`]+)`|\[\[([a-z0-9/-]+)\|([^\]]+)\]\]/g;
   let from = 0;
   for (const m of String(text).matchAll(marks)) {
@@ -279,6 +281,23 @@ function visual(name, make) { visuals[name] = make; }
 
 /** Something was changed that a lesson shows: the colors, when the theme did. */
 const themed = new Set();
+
+/**
+ * Sets an axis of a handle to what an arrow key asks for, and draws it with update(). Where a value snaps to a place, one step may not get
+ * away from it: then a few more are tried, so that nobody with a keyboard is stuck there. A finger isn't, as it goes as far as it likes.
+ */
+function arrowTo({ get, set, min, max, step = (max - min) / 100 }, to, update) {
+  const from = get(), by = to - from, go = (v) => { set(v); update(); };
+  // Not stuck after a jump the other way: an angle that begins again at 0.
+  const stuck = () => { const moved = get() - from; return moved * Math.sign(by) < step / 4 && Math.abs(moved) < 8 * step; };
+  go(to);
+  if (!by || Math.abs(by) > 1.5 * step || !stuck()) return;
+  for (let n = 2; n <= 15 && from + n * by >= min && from + n * by <= max; n++) {
+    go(from + n * by);
+    if (!stuck()) return;
+  }
+  go(to); // a border, or something that follows slowly
+}
 
 class Stage {
   /** [box] is where the drawing goes, and [controls] what changes it. changed() is called when something in it was. */
@@ -567,7 +586,7 @@ class Stage {
     const inputs = axes.map((axis) => {
       const input = Object.assign(make('input'), { type: 'range', min: axis.min, max: axis.max, step: axis.step ?? 'any' });
       input.setAttribute('aria-label', axis.label);
-      input.addEventListener('input', () => { axis.set(Number(input.value)); this.update(); });
+      input.addEventListener('input', () => arrowTo(axis, Number(input.value), () => this.update()));
       box.append(input);
       return input;
     });
