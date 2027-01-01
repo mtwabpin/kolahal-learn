@@ -1,0 +1,333 @@
+{
+  "id": "room-sound",
+  "title": "Sound in rooms, and ultrasound",
+  "about": "How long a hall rings, what swallows sound, and how echoes show what is inside",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "reverberation-sabine",
+      "title": "How long a hall rings",
+      "about": "Reverberation and Sabine's formula",
+      "minutes": 5,
+      "guess": {
+        "ask": "You clap once in an empty church and hear it for several seconds. In your room at home it is over at once. What makes the difference?",
+        "options": ["Sound is slower in a large room", "The church is large and its walls are hard", "The church has more air, which swallows the sound more slowly"],
+        "right": 1,
+        "then": "Sound loses energy mainly when it meets a wall. In a large room it meets one less often, and stone takes little each time."
+      },
+      "move": {
+        "visual": "engineering-physics-hall-rings",
+        "say": "Pull at the corner of the hall, and cover its walls with [d:soft surfaces]. The blue line is the way of one piece of the sound. Everything is 10 m deep.",
+        "tasks": [
+          { "check": "concert", "ask": "Make a concert hall: 3000 m³ or more, and a clap that rings for about 2 s.", "done": "About 2 s suits an orchestra. It took soft surfaces, which in a real hall are mostly the seats and the people." },
+          { "check": "lesson", "ask": "Now a classroom: at most 10 m long, and about 0.6 s, so that speech stays clear.", "done": "A syllable takes about 0.2 s. It has fallen by about 20 dB when the next one comes." },
+          { "check": "bare", "ask": "Take all soft surfaces out of the small room.", "done": "It rings for seconds, like a far larger hall. You may know this from an empty room before the furniture is in." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Sound that stays after its source is silent is **reverberation**. Each wall takes the same part of the energy. So the energy falls exponentially, and the level in decibels along a [a:straight line].",
+          "The time in which the level falls by 60 dB, to a millionth of the energy, is the **reverberation time** $T$.",
+          "More volume $V$ means a longer way between two walls. More swallowing surface $A$ means more loss at each wall. Wallace Sabine found this around 1900 with seat cushions in a lecture hall. $\\alpha$ is the part of the energy a surface swallows."
+        ],
+        "formula": ["\\e{T} = 0.161 \\, \\frac{\\text{s}}{\\text{m}} \\cdot \\frac{V}{\\d{A}}", "\\d{A} = \\alpha_1 \\cdot S_1 + \\alpha_2 \\cdot S_2 + …"],
+        "terms": [
+          ["S", "The area of a surface"],
+          ["A", "The absorption area in m². With V in m³, T comes out in seconds"]
+        ],
+        "more": [
+          "The formula holds when little is swallowed each time. With a mean α above about 0.3 its times are too long. The drawing takes 0.04 for hard walls and 0.5 for soft ones, and leaves out what the air itself swallows."
+        ]
+      },
+      "questions": [
+        { "ask": "A hall has a volume of 2000 m³ and an absorption area of 161 m². What is its reverberation time?", "number": 2, "within": 0.01, "unit": "s", "hint": "$T = 0.161 \\cdot V / A$ in meters and seconds.", "why": "0.161 × 2000 / 161 = 2.0 s." },
+        {
+          "ask": "Why is it hard to follow someone who speaks fast in a church?",
+          "options": ["The walls change the pitch of the voice", "The last syllables still ring while the next ones come", "Sound is slower in cold air"],
+          "right": 1,
+          "why": ["A wall that stands still doesn't change the frequency.", "With several seconds of reverberation, many syllables are in the air at once.", "It is slower by a few percent, which doesn't matter for speech."]
+        },
+        { "ask": "A hall rings for 1.5 s. Another one is twice as long, twice as wide and twice as high, with the same materials. How long does it ring?", "number": 3, "within": 0.01, "unit": "s", "hint": "How do volume and surface grow?", "why": "The volume is 8 times as large and the surface 4 times, so $V/A$ is doubled: 3.0 s." },
+        { "ask": "A hall has a reverberation time of 3 s. By how many decibels has a clap fallen after 1 s?", "number": 20, "unit": "dB", "hint": "It falls by 60 dB in 3 s, along a straight line.", "why": "A third of the time, a third of 60 dB: 20 dB. That is a hundredth of the energy." }
+      ],
+      "practice": [
+        { "ask": "A classroom is 10 m by 7 m and 3 m high. Its absorption area is 35 m². What is T, to two decimals? ($T = 0.161 \\cdot V / A$)", "number": 0.97, "within": 0.02, "unit": "s", "hint": "The volume is 210 m³.", "why": "0.161 × 210 / 35 = 0.97 s. That is a bit long for speech." },
+        { "ask": "A concert hall with 12 000 m³ is to have T = 2.0 s. Which absorption area does it need, to the nearest m²? ($T = 0.161 \\cdot V / A$)", "number": 966, "within": 1, "unit": "m²", "hint": "Solve for $A$.", "why": "0.161 × 12 000 / 2.0 = 966 m²." },
+        { "ask": "A room of 100 m³ has an absorption area of 10 m². You put in 20 m² of curtain with α = 0.5. What is T now, to two decimals? ($T = 0.161 \\cdot V / A$)", "number": 0.81, "within": 0.01, "unit": "s", "hint": "The curtain adds $0.5 \\cdot 20$ m².", "why": "A is now 20 m²: 0.161 × 100 / 20 = 0.805 s. Before it was 1.61 s." },
+        { "ask": "A hall of 5000 m³ has an absorption area of 200 m² when it is empty. 400 people come, each worth 0.5 m². What is T then, to two decimals? ($T = 0.161 \\cdot V / A$)", "number": 2.01, "within": 0.02, "unit": "s", "hint": "The people add 200 m².", "why": "0.161 × 5000 / 400 = 2.01 s, half of what it is without them." },
+        {
+          "ask": "The seats of a good concert hall are upholstered so that an empty seat swallows about as much as one with a person in it. What for?",
+          "options": ["So that the hall is as loud as possible", "So that the hall rings as long in a rehearsal as in a concert", "So that no sound gets out"],
+          "right": 1,
+          "why": ["Soft seats make it less loud.", "Then the absorption area hardly depends on how many people come.", "Seats don't stop sound from getting through a wall."]
+        },
+        { "ask": "A clap falls from 90 dB to 75 dB in 0.5 s. What is the reverberation time of the room?", "number": 2, "within": 0.01, "unit": "s", "hint": "T is the time for 60 dB.", "why": "15 dB in 0.5 s, so 60 dB take 4 times as long: 2.0 s. This is how it is measured when 60 dB can't be heard over the noise." }
+      ],
+      "keep": "A hall rings longer with more volume and shorter with more surface that swallows sound.",
+      "sources": ["Kuttruff: Room Acoustics, chapters on reverberation", "Sabine: Collected Papers on Acoustics (1922), Reverberation", "ISO 3382: Acoustics, measurement of room acoustic parameters"]
+    },
+    {
+      "id": "absorption-windows",
+      "title": "What swallows sound",
+      "about": "Absorption, and why bass is hard to stop",
+      "minutes": 5,
+      "guess": {
+        "ask": "A band glues thin foam to the walls of its practice room. The room sounds duller, but the bass booms as before. Why?",
+        "options": ["Bass has more energy than foam can take", "Foam lets low tones out and keeps high ones in", "At the wall the air of a long wave hardly moves, so thin foam can't brake it"],
+        "right": 2,
+        "then": "Foam brakes air that moves. Right at a wall it can't move, and for a bass tone the place where it moves is far out in the room."
+      },
+      "move": {
+        "visual": "engineering-physics-foam-wall",
+        "say": "Pull at the [d:foam] on the wall. The [a:blue shape] shows how strongly the air moves at each place without the foam.",
+        "tasks": [
+          { "check": "high", "ask": "The tone has 1000 Hz. Make the foam swallow at least 85% of it.", "done": "Five or six centimeters are enough. The foam gets to where the air moves a lot." },
+          { "check": "bass", "ask": "Leave the foam at 10 cm or less, and go down to 125 Hz.", "done": "Most of it comes back. The place where the air moves most is 69 cm from the wall now, far outside the foam." },
+          { "check": "deep", "ask": "Swallow at least 60% of the 125 Hz too.", "done": "That takes almost 20 cm of foam. This is why rooms for measuring sound have wedges up to a meter deep on their walls." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The part of the energy that a surface doesn't send back is its **absorption coefficient** $\\alpha$, from 0 to 1. An [d:open window] lets all out: α = 1. So $\\alpha \\cdot S$ says how many square meters of window a surface is worth.",
+          "In foam or a curtain the air rubs in narrow channels, and sound becomes heat. That works where the air moves: not at a hard wall, and most a quarter of a [a:wavelength] in front of it.",
+          "So a porous layer has to fill a good part of that quarter, or hang in front of the wall."
+        ],
+        "formula": ["\\d{A} = \\alpha \\cdot S", "\\text{most motion at } \\a{\\frac{\\lambda}{4}} = \\frac{v}{4 \\cdot f}"],
+        "terms": [
+          ["α at 1000 Hz", "Concrete 0.02, carpet 0.3, heavy curtain 0.7"]
+        ],
+        "more": [
+          "The values are for a wave that comes straight on, by a common formula for porous materials (Delany and Bazley). It is rough for low tones. Tables may give α above 1, because a sample also swallows at its edges. Swallowing isn't blocking: foam hardly keeps sound from your neighbors."
+        ]
+      },
+      "questions": [
+        { "ask": "A wall of 15 m² has α = 0.6. How many square meters of open window is that worth?", "number": 9, "unit": "m²", "hint": "$A = \\alpha \\cdot S$.", "why": "0.6 × 15 m² = 9 m²." },
+        {
+          "ask": "A curtain can hang right on the wall or 20 cm in front of it. Where does it swallow more of a tone of 400 Hz?",
+          "options": ["On the wall, where the sound is thrown back", "20 cm in front of it", "It doesn't matter"],
+          "right": 1,
+          "why": ["At the wall the air can't move, so there is nothing to brake.", "A quarter of the wavelength is 343 / 1600 = 0.21 m. There the air moves most.", "It is the same cloth, but the air moves through it very differently in the two places."]
+        },
+        { "ask": "How far from a hard wall does the air of a 100 Hz tone move most? Take 343 m/s, and round to whole centimeters.", "number": 86, "within": 1, "unit": "cm", "hint": "A quarter of the wavelength.", "why": "The wavelength is 343 / 100 = 3.43 m, and a quarter of it 0.86 m." },
+        {
+          "ask": "Where does the energy of the sound go that a foam swallows?",
+          "options": ["It becomes heat in the foam", "It stays in the foam as sound", "It is destroyed"],
+          "right": 0,
+          "why": ["The air rubs in the pores. It is so little that the foam warms up by far less than you could feel.", "It can't run about in there for long: each pass through the pores takes some of it.", "Energy is never destroyed."]
+        }
+      ],
+      "practice": [
+        { "ask": "A room has 50 m² of concrete (α = 0.02), 20 m² of carpet (0.3) and 10 m² of curtain (0.5). What is its absorption area?", "number": 12, "unit": "m²", "hint": "Each area times its α, added up.", "why": "1 + 6 + 5 = 12 m²." },
+        { "ask": "A room has walls, floor and ceiling of 80 m² in all, and an absorption area of 12 m². What is its mean α?", "number": 0.15, "within": 0.001, "hint": "The mean α times the whole surface gives the absorption area.", "why": "12 / 80 = 0.15." },
+        { "ask": "A wall swallows 90% of the sound that meets it. By how many decibels is the sound that comes back weaker?", "number": 10, "unit": "dB", "hint": "A tenth of the intensity is left. $L = 10 \\cdot \\log_{10}$ of the ratio.", "why": "$10 \\cdot \\log_{10} 0.1 = -10$. So it is 10 dB weaker." },
+        { "ask": "A curtain has α = 0.5. By how many decibels is the sound weaker that comes back, to one decimal?", "number": 3, "within": 0.1, "unit": "dB", "hint": "$10 \\cdot \\log_{10} 0.5$.", "why": "Half of the intensity is left: $10 \\cdot \\log_{10} 0.5 = -3.0$, so 3 dB weaker. You hardly hear that once, but it adds up at each meeting." },
+        { "ask": "Foam is 10 cm thick. For which frequency is that a quarter of the wavelength in air? (343 m/s, round to whole hertz)", "number": 858, "within": 5, "unit": "Hz", "hint": "The wavelength is 0.4 m.", "why": "343 / 0.4 = 857.5 Hz. Below it, the foam gets less and less of the motion." },
+        {
+          "ask": "You glue foam to your walls so that the neighbors don't hear your drums. What happens?",
+          "options": ["They hear nothing anymore", "The room rings less, but they still hear most of it", "They hear it louder than before"],
+          "right": 1,
+          "why": ["Foam is light and full of holes. Sound goes through it into the wall, above all the low tones.", "Foam swallows what would come back into your room. To block sound, a wall has to be heavy and without gaps.", "The foam doesn't add any energy."]
+        }
+      ],
+      "keep": "Soft layers swallow sound where the air moves, so low tones need thick ones.",
+      "sources": ["Kuttruff: Room Acoustics, chapter on sound absorption and sound absorbers", "Delany, Bazley: Acoustical properties of fibrous absorbent materials, Applied Acoustics 3 (1970)", "ISO 354: Acoustics, measurement of sound absorption in a reverberation room"]
+    },
+    {
+      "id": "seats-and-echoes",
+      "title": "Good seats and bad ones",
+      "about": "Echoes, and waves that stand between walls",
+      "minutes": 6,
+      "guess": {
+        "ask": "In a long hall with a bare back wall, someone speaks at the front. Who hears an echo from that wall?",
+        "options": ["People in the last rows, close to the wall", "People in the front rows", "Everyone in the same way"],
+        "right": 1,
+        "then": "In the front rows the sound has to go to the back wall and return. It comes long after the words themselves. In the last rows both arrive almost together."
+      },
+      "move": {
+        "visual": "engineering-physics-good-seat",
+        "say": "Move the listener. Below you see when the sound of a clap arrives, in milliseconds after the [b:straight] one.",
+        "tasks": [
+          { "check": "early", "ask": "Find a seat where the sound from the [c:back wall] comes at most 50 ms later.", "done": "From about 21.5 m on. Sound that comes this soon isn't heard by itself. It makes the words louder." },
+          { "check": "curtain", "ask": "Hang a [d:curtain] on the back wall, and sit at 12 m or less.", "done": "It still comes late, but 10 dB weaker than without the curtain. That is how an echo is tamed." },
+          { "check": "quiet", "ask": "Go to the small room, where a hum of 68.6 Hz sounds. Find a place where it is hardly heard.", "done": "1.25 m from a wall, a quarter of the wavelength. A step further it is loud. At the walls it is loudest." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Sound that comes back within about 50 ms melts into the first one and helps it. Later and strong enough, it is an **echo**. 50 ms are 17 m of extra way.",
+          "Between two walls a distance $L$ apart, a steady tone makes a **standing wave**, as in \"A pipe with and without a lid\". At the walls the pressure changes most. Your ear hears pressure, so at a node of the pressure the tone is almost gone.",
+          "This happens at the frequencies $f_n$, for which $n$ half waves fit."
+        ],
+        "formula": ["\\text{delay} = \\frac{\\c{\\text{way back}} - \\b{\\text{straight way}}}{v}", "f_n = n \\cdot \\frac{v}{2 \\cdot L}, \\; n = 1, 2, 3, …"],
+        "terms": [
+          ["Room mode", "A standing wave in a room, with its own frequency"],
+          ["Flutter echo", "A rattle after a clap between two bare walls. The clap passes you again and again"]
+        ],
+        "more": [
+          "The limit isn't sharp: about 50 ms for speech and 80 ms for music. Only three ways are drawn. The speed is 343 m/s, for 20 °C. A real room has standing waves in all three directions."
+        ]
+      },
+      "questions": [
+        { "ask": "The straight way to your seat is 10 m. Over the back wall it is 44.3 m. How many milliseconds later does that sound arrive? (343 m/s)", "number": 100, "within": 0.5, "unit": "ms", "hint": "What counts is how much longer the way is.", "why": "34.3 m more, at 343 m/s: 0.1 s = 100 ms. You may hear it as an echo." },
+        {
+          "ask": "Many halls have panels hanging from the ceiling above the stage. What are they for?",
+          "options": ["They swallow the sound that goes up", "They throw sound to the seats on a short way, so it comes early", "They keep the sound from getting cold"],
+          "right": 1,
+          "why": ["They are hard and smooth, so they throw it back.", "Within 50 ms it makes the music or the words louder. A high ceiling would send it later.", "Air a little warmer or colder changes the speed by very little."]
+        },
+        { "ask": "Two bare walls are 4 m apart. What is the lowest frequency with a standing wave between them, to one decimal? (343 m/s)", "number": 42.9, "within": 0.2, "unit": "Hz", "hint": "Half a wave fits: $f_1 = v / (2 L)$.", "why": "343 / 8 = 42.9 Hz, near the lowest note of a bass guitar." },
+        { "ask": "You clap between two bare walls that are 6 m apart. After how many milliseconds has the sound been at both walls and is back at your place? (343 m/s, round to whole ms)", "number": 35, "within": 0.5, "unit": "ms", "hint": "To one wall, to the other, and back: how long is that way?", "why": "12 m / 343 m/s = 35 ms, wherever you stand. This repeats about 29 times a second: a flutter echo." }
+      ],
+      "practice": [
+        { "ask": "How much longer does the way of a sound have to be to arrive 50 ms later? (343 m/s, to one decimal)", "number": 17.2, "within": 0.1, "unit": "m", "hint": "Speed times time.", "why": "343 × 0.05 = 17.15 m." },
+        { "ask": "You clap in front of a cliff and hear the echo after 1.2 s. How far is the cliff, to the nearest meter? (343 m/s)", "number": 206, "within": 1, "unit": "m", "hint": "The sound goes there and back.", "why": "343 × 1.2 / 2 = 205.8 m." },
+        { "ask": "A room is 5 m long. What is the frequency of its second standing wave along this length, to one decimal? (343 m/s)", "number": 68.6, "within": 0.2, "unit": "Hz", "hint": "$f_n = n \\cdot v / (2 L)$ with $n = 2$.", "why": "2 × 343 / 10 = 68.6 Hz. One whole wave fits between the walls." },
+        {
+          "ask": "You want to hear as much bass as possible from a small speaker in your room. Where does it drive the standing waves most?",
+          "options": ["In the middle of the room", "In a corner", "A quarter of the length from a wall"],
+          "right": 1,
+          "why": ["The lowest standing wave in each direction has a pressure node there, so it is hardly driven.", "At the walls the pressure of every standing wave is largest, and in a corner walls of all three directions meet.", "The second standing wave has a pressure node there."]
+        },
+        {
+          "ask": "A corridor rattles after each clap. What helps with the least effort?",
+          "options": ["A thick curtain on one of the two walls", "Painting both walls", "Closing the door at its end"],
+          "right": 0,
+          "why": ["The sound loses a lot each time it meets the curtain. One of the two walls is enough, since it comes there on every round.", "Paint swallows almost nothing.", "The sound runs to and fro between the side walls, not along the corridor."]
+        },
+        { "ask": "The straight sound goes 5 m, the one over a hard wall 50 m. By how many decibels is the second weaker, from the distance alone?", "number": 20, "unit": "dB", "hint": "10 times as far is 100 times the area.", "why": "A hundredth of the intensity: $10 \\cdot \\log_{10} 100 = 20$ dB." }
+      ],
+      "keep": "Sound that comes back within 50 ms helps, and later it is an echo. A steady low tone is loud in some places and almost gone in others.",
+      "sources": ["Kuttruff: Room Acoustics, chapters on room modes and on subjective room acoustics", "Halliday, Resnick, Walker: Fundamentals of Physics, chapter on sound waves", "ISO 3382: Acoustics, measurement of room acoustic parameters (early and late sound, 50 ms and 80 ms)"]
+    },
+    {
+      "id": "piezo-resonance",
+      "title": "A crystal that makes ultrasound",
+      "about": "The piezo effect, and the right thickness",
+      "minutes": 6,
+      "guess": {
+        "ask": "You press the button of a gas lighter and a spark of thousands of volts jumps. There is no battery in it. Where does the voltage come from?",
+        "options": ["From friction, as with a balloon on hair", "From a crystal that is squeezed", "From a magnet that moves in a coil"],
+        "right": 1,
+        "then": "A small hammer hits a crystal. When it is squeezed, its charges shift, and a voltage appears between its ends."
+      },
+      "move": {
+        "visual": "engineering-physics-singing-crystal",
+        "say": "The crystal is between two metal layers. Push its right side and look at the meter. Later you drive it with a voltage.",
+        "tasks": [
+          { "check": "press", "ask": "Squeeze the crystal until the meter shows 40 V or more.", "done": "Each [c:+] has moved out of the middle of its [a:− ring]. All shifts add up. If you pull instead, the sign turns round." },
+          { "check": "fits", "ask": "Now choose \"Drive it\", with a voltage of 2 MHz. Find the thickness at which it swings most.", "done": "1 mm: half a wave fits into the crystal. At 2 mm a whole wave fits, and the crystal hardly moves." },
+          { "check": "thin", "ask": "Make it swing that strongly at 4 MHz.", "done": "Twice the frequency, half the thickness: 0.5 mm." }
+        ]
+      },
+      "name": {
+        "text": [
+          "In some crystals a squeeze shifts + and − by different amounts, and the two sides become charged. This is the **piezoelectric effect**. The other way, a voltage makes the crystal a little thicker or thinner.",
+          "With an alternating voltage, a wave runs to and fro between the faces. When half a wavelength fits into the thickness $d$, each swing adds to the one before: **resonance**. $v$ is the speed of sound in the crystal.",
+          "Its faces send out sound. Above 20 000 Hz, more than people can hear, it is **ultrasound**."
+        ],
+        "formula": ["d = \\frac{\\lambda}{2}", "f = \\frac{v}{2 \\cdot d}"],
+        "terms": [
+          ["PZT", "The usual ceramic. Sound has about 4000 m/s in it"],
+          ["Quartz", "5740 m/s in plates that get thicker and thinner"]
+        ],
+        "more": [
+          "The motion is drawn far too large and too slow, and the rings stand for the real atoms. The voltage is for 2 mm of PZT and 1 N on each mm². 3, 5, 7 half waves fit too, but the crystal swings less then."
+        ]
+      },
+      "questions": [
+        { "ask": "A plate of PZT is to send 5 MHz. How thick is it at its lowest resonance? (4000 m/s)", "number": 0.4, "within": 0.001, "unit": "mm", "hint": "Half a wavelength, and $\\lambda = v / f$.", "why": "$\\lambda$ = 4000 / 5 000 000 m = 0.8 mm. Half of it is 0.4 mm." },
+        { "ask": "A plate of quartz that gets thicker and thinner is 1.0 mm thick. What is its lowest resonance in MHz, to two decimals? (5740 m/s)", "number": 2.87, "within": 0.02, "unit": "MHz", "hint": "$f = v / (2 d)$.", "why": "5740 / 0.002 = 2 870 000 Hz = 2.87 MHz." },
+        {
+          "ask": "A whole wave fits into the plate, and the voltage doesn't make it swing. Why not?",
+          "options": ["Then the thickness of the plate doesn't change", "The wave is too fast for the voltage", "The crystal is too heavy"],
+          "right": 0,
+          "why": ["The voltage only makes the plate thicker or thinner. With a whole wave both faces move the same way, which changes no thickness.", "Voltage and wave have the same frequency here.", "A plate with three half waves is heavier still and does answer, though less."]
+        },
+        {
+          "ask": "The same kind of plate sends ultrasound and also receives the echo. How can it do both?",
+          "options": ["It has a tiny microphone in it", "The piezo effect works in both directions", "The echo switches the voltage on"],
+          "right": 1,
+          "why": ["It needs none.", "The echo squeezes the plate, and the plate gives a small voltage.", "No switch is needed. The echo makes a voltage of its own."]
+        }
+      ],
+      "practice": [
+        { "ask": "Which wavelength does ultrasound of 3 MHz have in water, in millimeters to two decimals? (1480 m/s)", "number": 0.49, "within": 0.01, "unit": "mm", "hint": "$\\lambda = v / f$.", "why": "1480 / 3 000 000 m = 0.49 mm." },
+        { "ask": "PZT gives about 25 V for each millimeter of thickness and each newton on a square millimeter. A plate is 1 mm thick, with 4 N on each mm². What is the voltage?", "number": 100, "unit": "V", "hint": "Thickness and pressure both count.", "why": "25 × 1 × 4 = 100 V." },
+        { "ask": "The quartz plate of a radio swings at 10 MHz in its lowest resonance. Its faces slide sideways, and such a wave has 3320 m/s. Half of it fits into the plate. How thick is the plate, in millimeters to three decimals?", "number": 0.166, "within": 0.002, "unit": "mm", "hint": "$d = v / (2 f)$.", "why": "3320 / 20 000 000 m = 0.166 mm." },
+        { "ask": "A PZT plate gets thicker by $4 \\cdot 10^{-10}$ m for each volt. It gets 100 V. By how many nanometers does it grow?", "number": 40, "unit": "nm", "hint": "1 nm is $10^{-9}$ m.", "why": "$4 \\cdot 10^{-10} \\cdot 100 = 4 \\cdot 10^{-8}$ m = 40 nm. Microscopes that feel single atoms move their tips in this way." },
+        { "ask": "The quartz of a watch swings 32 768 times a second. A circuit halves this number again and again. After how many halvings is it once a second?", "number": 15, "hint": "Which power of 2 is 32 768?", "why": "$2^{15} = 32\\,768$." },
+        {
+          "ask": "Behind the plate of a probe for echoes, a layer that swallows sound is glued on. What is it for?",
+          "options": ["It makes the sound louder", "It stops the plate from swinging on", "It makes the frequency higher"],
+          "right": 1,
+          "why": ["It takes energy away, so the sound gets weaker.", "It makes the pulse short. A plate that rings on would hide the echoes that come soon after.", "The thickness and the speed in the plate decide that."]
+        }
+      ],
+      "keep": "A piezo crystal turns voltage into motion and back, and swings most when half a wave fits into it.",
+      "sources": ["Kinsler, Frey, Coppens, Sanders: Fundamentals of Acoustics, chapter on transduction", "Krautkrämer: Ultrasonic Testing of Materials, chapters on piezoelectric methods", "Kittel: Introduction to Solid State Physics, chapter on dielectrics and ferroelectrics (piezoelectricity)"]
+    },
+    {
+      "id": "echo-inside",
+      "title": "Looking inside with echoes",
+      "about": "Flaws in metal, depth, and moving water",
+      "minutes": 6,
+      "guess": {
+        "ask": "A rail looks perfect from outside, but it may have a crack deep in the steel. How can a probe on top find it?",
+        "options": ["The steel above a crack is warmer", "Sound goes through the crack faster", "Sound comes back from the crack sooner than from the bottom"],
+        "right": 2,
+        "then": "Where steel ends and air begins, almost all of the sound is thrown back. A crack is such a place, and it is nearer than the bottom."
+      },
+      "move": {
+        "visual": "engineering-physics-echo-probe",
+        "say": "Slide the probe along the steel. Below you see the [c:echo] and when it comes back. 1 µs is a millionth of a second.",
+        "tasks": [
+          { "check": "scan", "ask": "Slide the probe over the whole block, from end to end.", "done": "Each place gave a time, and the times make a picture. There are two flaws in the block." },
+          { "check": "deeper", "ask": "Put the probe over the flaw that lies deeper.", "done": "11.9 µs to go down and back. At 5.9 mm in a microsecond that is 70 mm, so the flaw is 35 mm down." },
+          { "check": "lower", "ask": "Go to the pipe. Particles in the water throw the sound back. Turn the probe until the echo is clearly lower than what was sent.", "done": "The water runs away from the probe here. From the other side it comes nearer, and the echo is higher." },
+          { "check": "side", "ask": "The water keeps moving. Find the angle at which the echo doesn't change at all.", "done": "90°. Seen from there, the water comes neither nearer nor goes away." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A short pulse of ultrasound runs into the material. Where the material changes, part of it comes back. From the time $t$ you get the depth $d$. The sound went there and back, so the way is $2 d$.",
+          "A gap with air throws back almost everything. So a film of water or oil has to be between the probe and the metal.",
+          "When the thing that throws the sound back moves with the speed $u$, its frequency changes, as in \"Why a passing siren drops\". It happens twice, there and back. Only the speed along the [b:beam] counts."
+        ],
+        "formula": ["d = \\frac{v \\cdot t}{2}", "\\c{\\Delta f} = 2 \\cdot f \\cdot \\frac{u \\cdot \\cos \\theta}{v}"],
+        "terms": [
+          ["θ", "0° when the water comes straight at the probe, 90° from the side, more when it runs away"],
+          ["Speed of sound v", "5900 m/s in steel, 1480 m/s in water at 20 °C"]
+        ],
+        "more": [
+          "A real beam gets wider, so a small flaw looks blurred. Flaws much smaller than a wavelength throw back little. How the pipe's wall bends the beam is left out."
+        ]
+      },
+      "questions": [
+        { "ask": "An echo in steel comes back after 20 µs. How deep is the place that threw it back? (5900 m/s)", "number": 59, "within": 0.1, "unit": "mm", "hint": "The sound went there and back.", "why": "5900 m/s × 0.000 020 s = 118 mm of way, so 59 mm deep." },
+        { "ask": "A steel plate is 30 mm thick, and its bottom gives an echo after 10.2 µs. At one place the echo comes after 4.0 µs. How deep is the flaw, in millimeters to one decimal? (5900 m/s)", "number": 11.8, "within": 0.2, "unit": "mm", "hint": "$d = v \\cdot t / 2$.", "why": "5.9 mm/µs × 4.0 µs / 2 = 11.8 mm. The bottom isn't seen there, because the flaw is in the way." },
+        { "ask": "Ultrasound of 4 MHz meets water that comes toward it with 0.5 m/s, at an angle of 60°. By how many hertz is the echo higher? (1480 m/s, round to tens)", "number": 1350, "within": 10, "unit": "Hz", "hint": "$\\cos 60\\degree = 0.5$.", "why": "$2 \\cdot 4\\,000\\,000 \\cdot 0.5 \\cdot 0.5 / 1480 = 1351$ Hz." },
+        {
+          "ask": "A flow meter shows 0, although water runs through the pipe. How may its probe have been mounted?",
+          "options": ["Across the pipe, at 90° to the flow", "At 45° to the flow", "At 45° against the flow"],
+          "right": 0,
+          "why": ["Then no part of the speed is along the beam, and the frequency doesn't change.", "Then the cosine is 0.71, and there is a clear change.", "Then the change has the other sign, but it isn't 0."]
+        }
+      ],
+      "practice": [
+        { "ask": "A ship sends a pulse down and gets the echo from the sea floor after 0.4 s. How deep is the sea? (1500 m/s in sea water)", "number": 300, "unit": "m", "hint": "There and back.", "why": "1500 × 0.4 / 2 = 300 m." },
+        { "ask": "The wall of a steel pipe is measured from outside. The echo comes after 1.7 µs. How thick is the wall, in millimeters to one decimal? (5900 m/s)", "number": 5, "within": 0.1, "unit": "mm", "hint": "$d = v \\cdot t / 2$, and 5900 m/s are 5.9 mm/µs.", "why": "5.9 × 1.7 / 2 = 5.0 mm. So rust on the inside is found without opening the pipe." },
+        { "ask": "What is the wavelength of 5 MHz ultrasound in steel, in millimeters to two decimals? (5900 m/s)", "number": 1.18, "within": 0.01, "unit": "mm", "hint": "$\\lambda = v / f$.", "why": "5900 / 5 000 000 m = 1.18 mm. Flaws much smaller than that are hard to see." },
+        {
+          "ask": "Before a weld is tested, oil or gel is put on the metal. Why?",
+          "options": ["It cools the metal", "It fills the thin gap of air", "It makes the sound faster"],
+          "right": 1,
+          "why": ["The sound hardly warms it.", "Between metal and air almost all of the sound is thrown back, even at a gap much thinner than a hair.", "The speed in the metal stays as it is."]
+        },
+        { "ask": "Ultrasound of 2 MHz meets flowing water at 60° and comes back 1000 Hz higher. How fast is the water, in m/s to two decimals? (1480 m/s for the sound)", "number": 0.74, "within": 0.01, "unit": "m/s", "hint": "Solve $\\Delta f = 2 f u \\cos \\theta / v$ for $u$.", "why": "$2 f \\cos \\theta$ is 2 000 000 Hz here. So $u$ = 1000 × 1480 / 2 000 000 = 0.74 m/s." },
+        { "ask": "A sensor in the lid of a tank sends a pulse through the air to the surface of the water. The echo takes 10 ms. How far is the water below the lid, in meters to two decimals? (343 m/s)", "number": 1.72, "within": 0.02, "unit": "m", "hint": "10 ms are 0.01 s, there and back.", "why": "343 × 0.01 / 2 = 1.715 m." }
+      ],
+      "keep": "The time of an echo says how deep, and the change of its frequency how fast.",
+      "sources": ["Krautkrämer: Ultrasonic Testing of Materials, chapters on the pulse-echo method", "Halliday, Resnick, Walker: Fundamentals of Physics, chapter on sound waves (Doppler effect)", "OpenStax, University Physics Volume 1, chapter 17: Sound"]
+    }
+  ]
+}
