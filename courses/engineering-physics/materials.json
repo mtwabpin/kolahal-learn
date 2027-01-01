@@ -1,0 +1,364 @@
+{
+  "id": "materials",
+  "title": "Dielectrics, magnets, superconductors",
+  "about": "What a material does in an electric and in a magnetic field, and when it gets very small",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "dielectric-sheet",
+      "title": "Why a sheet makes a capacitor hold more",
+      "about": "Polarization and permittivity",
+      "minutes": 6,
+      "guess": {
+        "ask": "A charged capacitor is no longer connected to the battery. You push a sheet of glass between its plates. Glass doesn't conduct. What does the voltage between the plates do?",
+        "options": ["It stays, because no charge can leave", "It falls", "It rises"],
+        "right": 1,
+        "then": "The charge does stay. But the glass weakens the field between the plates, and the voltage is field times distance."
+      },
+      "move": {
+        "visual": "engineering-physics-sheet-in-capacitor",
+        "say": "Pull the sheet of glass between the plates. Each sign on a plate stands for 0.4 nC. The green arrows are the field.",
+        "tasks": [
+          { "check": "more", "ask": "The battery is connected. Push the sheet all the way in.", "done": "Five times the [c:charge] at the same 12 V. The field is as it was, and the glass has charges on its surfaces." },
+          { "check": "apart", "ask": "Now take the battery off, and pull the sheet out again.", "done": "The [c:charge] can't leave, and nothing hides it anymore. The [b:voltage] went from 12 V to 60 V, and your hand did the work. Push the sheet in again, and it falls." },
+          { "check": "half", "ask": "Connect the battery again. Where does the sheet have to be for a capacitance of 300 pF?", "done": "Halfway. The part with glass and the part with air are two capacitors side by side: 250 pF + 50 pF." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A material that doesn't conduct is a **dielectric**. A field pulls the charges in each molecule apart a little, or turns molecules that have a + and a − side: **polarization**. A layer of charge is left on each surface.",
+          "It hides most of the charge on the plate beside it. At the same charge the [d:field] is weaker by the factor $\\epsilon_r$, the **relative permittivity**. At the same voltage the charge is $\\epsilon_r$ times as large.",
+          "So the capacitance (\"A capacitor fills up\") grows by the factor $\\epsilon_r$. $A$ is the area of a plate, $d$ the distance, and $\\epsilon_0 = 8.85 \\cdot 10^{-12}$ F/m."
+        ],
+        "formula": ["C = \\epsilon_r \\cdot \\epsilon_0 \\cdot \\frac{A}{d}", "\\frac{\\text{hidden charge}}{\\c{\\text{charge on the plate}}} = 1 - \\frac{1}{\\epsilon_r}"],
+        "terms": [
+          ["$\\epsilon_r$", "Air 1.0006, polypropylene 2.2, glass 5 to 10, some ceramics 2000"],
+          ["Breakdown", "A spark in a field that is too strong"]
+        ],
+        "more": [
+          "The molecules are drawn far too large. The energy in a capacitor is $\\frac{1}{2} \\cdot Q \\cdot V$. A sheet that goes in makes it $\\epsilon_r$ times as large with the battery on, and $\\epsilon_r$ times smaller with it off."
+        ]
+      },
+      "questions": [
+        { "ask": "A capacitor with air has 200 pF. The gap is filled with polypropylene, $\\epsilon_r = 2.2$. What is its capacitance now?", "number": 440, "unit": "pF", "hint": "The capacitance grows by the factor $\\epsilon_r$.", "why": "200 pF × 2.2 = 440 pF." },
+        { "ask": "A capacitor is charged to 10 V and taken off the battery. A sheet with $\\epsilon_r = 4$ fills the whole gap. What is the voltage now?", "number": 2.5, "unit": "V", "hint": "The charge stays, and $V = Q / C$.", "why": "The charge is the same and the capacitance 4 times as large, so the voltage is 10 V / 4 = 2.5 V." },
+        {
+          "ask": "The battery stays connected while glass fills the gap. What does the field between the plates do?",
+          "options": ["It gets weaker by the factor $\\epsilon_r$", "It stays the same", "It gets stronger by the factor $\\epsilon_r$"],
+          "right": 1,
+          "why": ["That happens when the charge stays. Here more charge flows in from the battery.", "The voltage and the distance are fixed, and $E = V / d$. The extra charge makes up for what the glass hides.", "There is more charge on the plates, but the glass hides that extra part."]
+        },
+        {
+          "ask": "With the battery off, the sheet is pulled out and the voltage rises from 12 V to 60 V at the same charge. Where does the extra energy come from?",
+          "options": ["From the glass, which cools down", "From the battery", "From the hand that pulls the sheet out"],
+          "right": 2,
+          "why": ["The energy of the stretched molecules was counted from the start. It can't make the whole five times as large.", "It isn't connected, so it can't give anything.", "The charges on the plates and on the glass attract each other. Pulling them apart is work."]
+        }
+      ],
+      "practice": [
+        { "ask": "A foil capacitor has plates of 1 m², 10 µm apart, with plastic of $\\epsilon_r = 2.2$ between them. Use $\\epsilon_0 = 8.85 \\cdot 10^{-12}$ F/m. What is its capacitance in µF, to two decimals?", "number": 1.95, "within": 0.02, "unit": "µF", "hint": "$C = \\epsilon_r \\cdot \\epsilon_0 \\cdot A / d$ with $d = 10^{-5}$ m.", "why": "$2.2 \\cdot 8.85 \\cdot 10^{-12} / 10^{-5} = 1.95 \\cdot 10^{-6}$ F, so 1.95 µF." },
+        { "ask": "What part of the charge on the plates is hidden by the surface charge of a dielectric with $\\epsilon_r = 5$? Give it in percent.", "number": 80, "unit": "%", "hint": "The hidden part is $1 - 1/\\epsilon_r$.", "why": "1 − 1/5 = 0.8. Only a fifth of the charge still makes a field in the gap." },
+        { "ask": "A ceramic disc with $\\epsilon_r = 2000$ is 0.1 mm thick and has an area of 1 cm². What is its capacitance in nF, to one decimal? ($\\epsilon_0 = 8.85 \\cdot 10^{-12}$ F/m)", "number": 17.7, "within": 0.1, "unit": "nF", "hint": "1 cm² is $10^{-4}$ m², and 0.1 mm is $10^{-4}$ m.", "why": "Area divided by thickness is 1 m here, so $C = 2000 \\cdot 8.85 \\cdot 10^{-12}$ F = 17.7 nF." },
+        {
+          "ask": "A water molecule has a + side and a − side, even without a field. What does an electric field do with the molecules of pure water?",
+          "options": ["It turns them, so that on average their + sides point along the field", "It moves them all to one plate", "Nothing, because each molecule is neutral"],
+          "right": 0,
+          "why": ["The two sides are pushed in opposite directions, which turns the molecule. That gives water its large $\\epsilon_r$ of about 80.", "In an even field the pushes on both sides cancel out, so a molecule turns but isn't carried away.", "The whole is neutral, but its two sides are at different places and are pushed in opposite directions."]
+        },
+        { "ask": "A polyester film withstands a field of 200 MV/m. It is 5 µm thick. At which voltage does it break down?", "number": 1000, "unit": "V", "hint": "Voltage is field times distance.", "why": "$200 \\cdot 10^6$ V/m × $5 \\cdot 10^{-6}$ m = 1000 V." },
+        { "ask": "An air capacitor has 50 pF. A sheet with $\\epsilon_r = 3$, as thick as the gap, covers half of the area. What is the capacitance?", "number": 100, "unit": "pF", "hint": "Two capacitors side by side: half the area with air, half with the sheet.", "why": "25 pF with air and 25 pF × 3 = 75 pF with the sheet: 100 pF together." }
+      ],
+      "keep": "A dielectric hides part of the charge on the plates, so a capacitor holds more at the same voltage.",
+      "sources": ["Halliday, Resnick, Walker: Fundamentals of Physics, chapter on capacitance (capacitor with a dielectric)", "OpenStax, University Physics Volume 2, chapter 8: Capacitance", "Griffiths: Introduction to Electrodynamics, chapter on electric fields in matter"]
+    },
+    {
+      "id": "three-magnetic-answers",
+      "title": "Three ways to answer a magnet",
+      "about": "Dia-, para- and ferromagnets",
+      "minutes": 5,
+      "guess": {
+        "ask": "Aluminum, copper, water, wood: what does a very strong magnet do to things that aren't magnetic?",
+        "options": ["Nothing at all", "It attracts all of them weakly", "It attracts some of them weakly and pushes others away"],
+        "right": 2,
+        "then": "Every material answers a magnet. The force is so weak that it takes a strong magnet and a thread to see it."
+      },
+      "move": {
+        "visual": "engineering-physics-three-answers",
+        "say": "Pull the magnet toward the ball. Below you see the small magnets inside it. The swing is drawn larger than it is.",
+        "tasks": [
+          { "check": "leans", "ask": "Bring the magnet close to the aluminum ball.", "done": "It leans toward the magnet. The field turns the small magnets in it a little, against the heat that mixes them." },
+          { "check": "away", "ask": "One of the other metals moves away from the magnet. Find it.", "done": "Bismuth. Its atoms aren't magnets by themselves. The field makes weak ones in them, which point against it." },
+          { "check": "keeps", "ask": "Find a metal that is still magnetic after the magnet is gone. Bring the magnet close, then pull it all the way back.", "done": "Iron. Whole regions turned to the magnet, and some stay that way." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **magnetization** $M$ adds up the small magnets in each cubic meter. In weak fields it is $\\chi$ times the outside field $H$. $\\chi$ is the **susceptibility**.",
+          "**Diamagnets** have a negative χ and are pushed out of a field. All atoms do this, but it is often hidden. **Paramagnets** have atoms that are small magnets. Heat mixes their directions, so χ is small.",
+          "In **ferromagnets** neighboring atoms hold each other in the same direction. A weak field lines up whole domains (\"A magnet cut in two\"), so χ reaches thousands."
+        ],
+        "formula": ["M = \\chi \\cdot H, \\quad \\mu_r = 1 + \\chi", "B = \\mu_0 \\cdot (H + M) = \\mu_0 \\cdot \\mu_r \\cdot H"],
+        "terms": [
+          ["H and B", "H: from the coil, in A/m. B: with what the material adds, in T"],
+          ["Curie point", "Above it a ferromagnet is a paramagnet. Iron: 770 °C"],
+          ["$\\mu_r$", "Relative permeability: how many times B is larger than without the material"]
+        ],
+        "more": [
+          "The real ball moves by one or two degrees, and the small magnets lean far less than drawn. For iron, χ is no fixed number."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Copper has $\\chi = -9.6 \\cdot 10^{-6}$. What does a strong magnet do to a piece of copper that hangs still beside it?",
+          "options": ["It attracts it weakly", "It pushes it away weakly", "It makes it a lasting magnet"],
+          "right": 1,
+          "why": ["That would need a positive χ.", "χ is negative, so copper is a diamagnet, and a weak one.", "Only materials with magnetic order, such as iron, stay magnetic."]
+        },
+        { "ask": "Bismuth has $\\chi = -1.66 \\cdot 10^{-4}$. What is its magnetization in a field of $H = 1.0 \\cdot 10^6$ A/m? Mind the sign.", "number": -166, "within": 1, "unit": "A/m", "hint": "$M = \\chi \\cdot H$.", "why": "$-1.66 \\cdot 10^{-4} \\cdot 10^6$ A/m = −166 A/m. It points against the field." },
+        {
+          "ask": "An iron nail hangs on a magnet. It is heated until it glows at 800 °C. What happens, and why?",
+          "options": ["It falls: above 770 °C the order of the atoms is gone", "It falls: iron is a diamagnet when it is hot", "It hangs on more strongly: hot atoms turn faster toward the magnet"],
+          "right": 0,
+          "why": ["Above its Curie point iron is a paramagnet, and its attraction is far too weak to carry it.", "It is a paramagnet then. It is still attracted, but very weakly.", "Heat mixes the directions instead of helping them line up."]
+        },
+        {
+          "ask": "In a field of about 16 T, a drop of water can float in the air above a magnet's coil. Why?",
+          "options": ["Water is a paramagnet and is pulled up", "Water conducts a current, like a coil", "Water is a diamagnet and is pushed toward the weaker field"],
+          "right": 2,
+          "why": ["A paramagnet is pulled toward the strongest field, which is in the coil.", "The field is steady, so it drives no current in the water.", "The field gets weaker upward, so the push is upward. Here it is as large as the weight."]
+        }
+      ],
+      "practice": [
+        { "ask": "Soft iron has $\\mu_r = 2000$ at $H = 200$ A/m. What is B in tesla, to two decimals? ($\\mu_0 = 1.26 \\cdot 10^{-6}$ Vs/(Am))", "number": 0.5, "within": 0.01, "unit": "T", "hint": "$B = \\mu_0 \\cdot \\mu_r \\cdot H$.", "why": "$1.26 \\cdot 10^{-6} \\cdot 2000 \\cdot 200 = 0.504$ T. Without the iron it would be 0.25 mT." },
+        {
+          "ask": "Liquid oxygen that is poured between the poles of a strong magnet stays hanging there. What is oxygen?",
+          "options": ["A diamagnet", "A paramagnet", "A ferromagnet"],
+          "right": 1,
+          "why": ["A diamagnet would be pushed out from between the poles.", "It is attracted to where the field is strongest. Its molecules are small magnets.", "Then it would stay magnetic without the magnet, which it doesn't."]
+        },
+        { "ask": "For many paramagnets χ is proportional to 1/T (Curie's law). A salt has χ = 0.006 at 300 K. What is χ at 100 K?", "number": 0.018, "within": 0.0001, "hint": "A third of the temperature.", "why": "A third of the temperature gives three times the χ: 0.018. There is less heat to mix the directions." },
+        { "ask": "Iron has $8.5 \\cdot 10^{28}$ atoms in a cubic meter, each a magnet of 2.2 Bohr magnetons ($9.27 \\cdot 10^{-24}$ A m² each). All point the same way. What is M in $10^6$ A/m, to two decimals?", "number": 1.73, "within": 0.02, "unit": "$10^6$ A/m", "hint": "Multiply the number of atoms by the magnet of one atom.", "why": "$8.5 \\cdot 10^{28} \\cdot 2.2 \\cdot 9.27 \\cdot 10^{-24} = 1.73 \\cdot 10^6$ A/m. More isn't possible: this is saturation." },
+        {
+          "ask": "A paper clip hangs on a magnet, and a second clip hangs on the first. Why does the first one hold the second?",
+          "options": ["The domains of the first clip line up, so it is a magnet itself", "The magnet's electrons flow into the first clip", "Steel is a diamagnet"],
+          "right": 0,
+          "why": ["While it is in the field, its domains agree and it has poles of its own.", "No charge has to flow. A sheet of paper between them doesn't stop it.", "A diamagnet would be pushed away."]
+        },
+        { "ask": "Bismuth has $\\chi = -1.66 \\cdot 10^{-4}$. By how many percent is B in it smaller than in empty space, at the same H? Give three decimals.", "number": 0.017, "within": 0.001, "unit": "%", "hint": "$\\mu_r = 1 + \\chi$. A percent is a hundredth.", "why": "$\\mu_r = 0.999834$, so B is smaller by 0.000166 of its value. That is about 0.017%." }
+      ],
+      "keep": "Every material answers a magnet: most are weakly pushed or pulled, and in iron whole regions line up.",
+      "sources": ["Halliday, Resnick, Walker: Fundamentals of Physics, chapter on magnetism of matter", "OpenStax, University Physics Volume 2, section 12.7: Magnetism in Matter", "Kittel: Introduction to Solid State Physics, chapters on diamagnetism and paramagnetism, and on ferromagnetism"]
+    },
+    {
+      "id": "hysteresis-energy",
+      "title": "A loop that costs energy",
+      "about": "Hysteresis, soft and hard magnets",
+      "minutes": 6,
+      "guess": {
+        "ask": "The iron in a transformer is magnetized to and fro 50 times a second. Even iron that carries no current of its own gets warm. What costs the energy?",
+        "options": ["The iron takes in a little more charge each time", "Turning its magnetization over takes more energy than it gives back", "The field pushes air through the iron"],
+        "right": 1,
+        "then": "The magnetization comes late, as if it stuck. What is paid to turn it isn't all given back, and the rest becomes heat."
+      },
+      "move": {
+        "visual": "engineering-physics-magnet-loop",
+        "say": "Drag the point sideways: that is the field H of the [b:coil]. The height is the field B in the metal. Above are 12 of its regions.",
+        "tasks": [
+          { "check": "stays", "ask": "Drive H all the way to the right, then back to 0.", "done": "H is 0 and the coil is off, but about 0.9 T are left. That is a permanent magnet." },
+          { "check": "zero", "ask": "Now get rid of it: bring B back to 0.", "done": "It took a field of more than 100 kA/m against it. Some regions have turned over and some not yet." },
+          { "check": "round", "ask": "Make a full round: to the right end, to the left end, and to the right end again.", "done": "The area in the loop is the energy that was lost in each cubic meter: about 500 kJ." },
+          { "check": "thin", "ask": "Take the soft iron and drive a full round too. Mind the unit of H.", "done": "H is in A/m now, a thousandth. This loop costs about 240 J, some 2000 times less. It suits a transformer." }
+        ]
+      },
+      "name": {
+        "text": [
+          "B depends on what came before, not only on H. This is **hysteresis**. The B that is left at $H = 0$ is the **remanence** $B_r$. The field against it that brings B to 0 is the **coercive field** $H_c$.",
+          "The walls between domains get stuck at faults in the crystal and jerk loose, which makes heat. The work on each cubic meter is $H \\cdot dB$, added up along the way. On a full round this is the [e:area of the loop].",
+          "**Hard** materials have a large $H_c$, for permanent magnets. **Soft** ones have a small $H_c$ and a thin loop, for cores of coils."
+        ],
+        "formula": ["\\frac{\\e{W}}{\\text{volume}} = \\oint H \\, dB", "P = \\text{volume} \\cdot f \\cdot \\e{\\text{area}}"],
+        "terms": [
+          ["Saturation", "All domains point the same way"],
+          ["f", "The frequency: rounds in a second"]
+        ],
+        "more": [
+          "The curves come from a model. They fit an alnico magnet and sheet steel. A real core also warms up by currents in the iron itself, the eddy currents. Thin coated sheets keep them small."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A crane lifts scrap iron with an electromagnet, and drops it when the current is switched off. What should its core be like?",
+          "options": ["Large remanence and large coercive field", "Small remanence and small coercive field", "Any iron will do, since without a current there is no field"],
+          "right": 1,
+          "why": ["Then it would still hold the scrap with the current off.", "Almost no field should be left at H = 0, and what is left should be quickly undone.", "The remanence is a field without a current, as the loop shows."]
+        },
+        { "ask": "One round costs 240 J in each cubic meter of a core. It is magnetized with 50 Hz. How many kilowatts of heat does a cubic meter give?", "number": 12, "unit": "kW", "hint": "50 rounds in a second.", "why": "240 J × 50 per second = 12 000 W = 12 kW." },
+        {
+          "ask": "The magnets in an electric car's motor must not lose their magnetization in the strong fields of the coils. What matters most for that?",
+          "options": ["A small loop area, so that it stays cool", "A large coercive field, above the coils' field", "A low Curie point"],
+          "right": 1,
+          "why": ["A small area goes with a small coercive field, and they would soon be turned over.", "As long as the field against them stays well below $H_c$, the regions don't turn over.", "The motor gets hot. Close to its Curie point a magnet loses its order."]
+        },
+        { "ask": "Take the loop of a strong magnet as a rectangle, which is a rough picture: from −1.2 T to 1.2 T high, and from −800 kA/m to 800 kA/m wide. What does one round cost in kJ for each cubic meter?", "number": 3840, "within": 10, "unit": "kJ", "hint": "Height times width of the whole rectangle. 1 T × 1 kA/m is 1 kJ/m³.", "why": "2.4 T × 1600 kA/m = 3840 kJ/m³." }
+      ],
+      "practice": [
+        { "ask": "The core of a transformer has 0.002 m³ of steel. Each round costs 200 J/m³, and there are 50 in a second. How many watts are lost?", "number": 20, "unit": "W", "hint": "Volume times frequency times area of the loop.", "why": "0.002 × 50 × 200 = 20 W, day and night, even with nothing connected." },
+        { "ask": "A core loses 12 W by hysteresis at 50 Hz. What does it lose at 60 Hz, with the same loop?", "number": 14.4, "within": 0.05, "unit": "W", "hint": "Each round costs the same.", "why": "12 W × 60/50 = 14.4 W." },
+        { "ask": "Steel for transformers loses 153 J/m³ in each round and has a density of 7650 kg/m³. How many watts for each kilogram are that at 50 Hz?", "number": 1, "within": 0.01, "unit": "W/kg", "hint": "Find the watts for a cubic meter first.", "why": "153 × 50 = 7650 W for each cubic meter, which has 7650 kg: 1 W/kg." },
+        {
+          "ask": "A steel tool has become magnetic. How can a coil take that away?",
+          "options": ["With an alternating field that slowly gets weaker", "With a strong steady field", "By switching a steady field on and off once"],
+          "right": 0,
+          "why": ["It goes round smaller and smaller loops, until both B and H end at 0.", "That leaves it magnetized in the direction of the field.", "That leaves the remanence."]
+        },
+        { "ask": "A coil that is wound on a closed ring has $H = N \\cdot I / l$. It has 500 turns on a length of 0.2 m and carries 0.5 A. What is H?", "number": 1250, "unit": "A/m", "hint": "Turns times current, divided by the length.", "why": "500 × 0.5 A / 0.2 m = 1250 A/m. That is far beyond the coercive field of soft iron." },
+        { "ask": "A magnet with a coercive field of 130 kA/m is the core of a coil with 1000 turns on 10 cm. Which current brings its B to 0? ($H = N \\cdot I / l$)", "number": 13, "within": 0.1, "unit": "A", "hint": "Solve for $I$, with the length in meters.", "why": "$I = H \\cdot l / N$ = 130 000 A/m × 0.1 m / 1000 = 13 A." }
+      ],
+      "keep": "A magnet remembers what came before, and the area of its loop is the energy lost in each round.",
+      "sources": ["Halliday, Resnick, Walker: Fundamentals of Physics, chapter on magnetism of matter (hysteresis)", "OpenStax, University Physics Volume 2, section 12.7: Magnetism in Matter", "Kittel: Introduction to Solid State Physics, chapter on ferromagnetism (coercivity and hysteresis)"]
+    },
+    {
+      "id": "superconductor-map",
+      "title": "Resistance that vanishes",
+      "about": "Critical temperature, critical field, Meissner",
+      "minutes": 6,
+      "guess": {
+        "ask": "Lead is cooled to a few degrees above absolute zero. What happens to its electrical resistance?",
+        "options": ["It gets smaller and smaller, but never quite 0", "It rises, because the electrons freeze in place", "At a certain temperature it drops to 0"],
+        "right": 2,
+        "then": "At 7.2 K it is gone at once. A current in a ring of lead has been seen to run for years without a battery."
+      },
+      "move": {
+        "visual": "engineering-physics-cold-lead",
+        "say": "A ball of lead is in a [d:magnetic field]. Drag the point in the map: sideways is the temperature, up is the strength of the field.",
+        "tasks": [
+          { "check": "cool", "ask": "Leave the field on, at 20 mT or more, and cool the ball until its resistance is gone.", "done": "The field lines left the ball at the same moment. They go round it now." },
+          { "check": "back", "ask": "Stay at about 4 K. Make the field stronger until the lead is an ordinary metal again.", "done": "A bit more than 55 mT does it at 4 K, and the field is back in the ball. The curve is this limit for each temperature." },
+          { "check": "warm", "ask": "Bring the field to 0. How warm may the lead be and still be superconducting? Go as close as you can.", "done": "Almost 7.2 K. This is the critical temperature of lead." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A material without resistance is a **superconductor**. Each has a **critical temperature** $T_c$ and a **critical field** $B_c$. Above either of them it is an ordinary metal.",
+          "It also pushes out the [d:field] that was in it before it was cooled. This is the **Meissner effect**. Currents in a thin skin cancel the field inside. It is a perfect diamagnet, with χ = −1.",
+          "In the cold, electrons join into **Cooper pairs**, and all pairs share one wave. To brake one, all would have to change, and the jolts of a cold crystal are too weak for that."
+        ],
+        "formula": ["\\d{B_c}(T) = \\d{B_0} \\cdot \\left( 1 - \\left( \\frac{T}{T_c} \\right)^2 \\right)", "\\text{lead: } T_c = 7.2 \\text{ K}, \\; \\d{B_0} = 80 \\text{ mT}"],
+        "terms": [
+          ["Type I", "Mostly pure metals, as here. They stand only weak fields"],
+          ["Type II", "Alloys and ceramics that let the field in by thin tubes. Some stand more than 20 T"]
+        ],
+        "more": [
+          "The map holds for a long thin rod along the field. A real ball lets some field in from two thirds of the limit on, because the field is crowded at its sides."
+        ]
+      },
+      "questions": [
+        { "ask": "Lead has $T_c = 7.2$ K and $B_0 = 80$ mT. Which field does it stand at 3.6 K?", "number": 60, "unit": "mT", "hint": "$T / T_c$ is one half, and its square a quarter.", "why": "80 mT × (1 − 0.25) = 60 mT." },
+        {
+          "ask": "Imagine a metal that loses its resistance but has no Meissner effect. It is cooled in a magnetic field. What would be different from a superconductor?",
+          "options": ["The field would stay in it as it was", "The field would be pushed out faster", "Nothing: no resistance means no field inside"],
+          "right": 0,
+          "why": ["Without resistance the field inside can't change. So what was in it would be frozen in.", "Nothing would push it out at all.", "No resistance only means that the field inside doesn't change. Pushing it out is a second property."]
+        },
+        {
+          "ask": "A small magnet floats above a cold superconductor. What holds it up?",
+          "options": ["The cold air that rises", "Currents in the superconductor's skin", "Static electricity"],
+          "right": 1,
+          "why": ["Cold air sinks, and it floats in a vacuum too.", "They keep the magnet's field out, and with no resistance they don't die away.", "Neither of them has to be charged."]
+        },
+        {
+          "ask": "The ceramic YBCO has $T_c = 92$ K, the metal alloy niobium-titanium 9.2 K. Liquid nitrogen has 77 K, liquid helium 4.2 K. What can nitrogen cool enough?",
+          "options": ["Both", "Only niobium-titanium", "Only YBCO", "Neither"],
+          "right": 2,
+          "why": ["77 K is far above 9.2 K.", "It needs less than 9.2 K, so helium.", "77 K is below 92 K. Nitrogen is much cheaper than helium.", "77 K is below one of the two critical temperatures."]
+        }
+      ],
+      "practice": [
+        { "ask": "Tin has $T_c = 3.7$ K and stands 30 mT at absolute zero. What does it stand at 1.85 K? Use $B_c = B_0 (1 - (T/T_c)^2)$.", "number": 22.5, "within": 0.1, "unit": "mT", "hint": "$T / T_c$ is one half.", "why": "30 mT × (1 − 0.25) = 22.5 mT." },
+        { "ask": "A current $I$ makes the field $B = 2 \\cdot 10^{-7} \\cdot I / r$ at the surface of a wire (T, A, m). A lead wire with a radius of 1 mm stands 80 mT. Which current ends its superconductivity?", "number": 400, "within": 2, "unit": "A", "hint": "Solve for $I$, with $r = 0.001$ m and $B = 0.08$ T.", "why": "$I = 0.08 \\cdot 0.001 / (2 \\cdot 10^{-7}) = 400$ A. So the wire's own field sets a limit to its current." },
+        { "ask": "Lead has $T_c = 7.2$ K and $B_0 = 80$ mT. It is in a field of 28.8 mT. Below which temperature is it superconducting, to two decimals?", "number": 5.76, "within": 0.02, "unit": "K", "hint": "$28.8 / 80 = 0.36$, so $(T/T_c)^2 = 0.64$.", "why": "$T = 0.8 \\cdot 7.2$ K = 5.76 K." },
+        { "ask": "A magnet coil of copper has 0.05 Ω and carries 1000 A. How many kilowatts of heat does a superconducting coil with the same current save?", "number": 50, "unit": "kW", "hint": "$P = R \\cdot I^2$.", "why": "0.05 Ω × (1000 A)² = 50 000 W. The superconducting coil makes no heat with a steady current, but keeping it cold takes some power." },
+        {
+          "ask": "Liquid helium boils at 4.2 K. Which of these metals is superconducting in it, without a field outside?",
+          "options": ["Aluminum, $T_c = 1.2$ K", "Tin, $T_c = 3.7$ K", "Lead, $T_c = 7.2$ K"],
+          "right": 2,
+          "why": ["4.2 K is above 1.2 K.", "4.2 K is a little too warm for tin.", "4.2 K is below its critical temperature."]
+        },
+        {
+          "ask": "How do you tell that a cold sample is a superconductor, and not only a very good conductor?",
+          "options": ["A magnet sticks to it when it is cold", "When it is cooled in a field, it pushes it out", "It becomes lighter"],
+          "right": 1,
+          "why": ["A superconductor pushes a magnet away, as a perfect diamagnet.", "That is the Meissner effect. A very good conductor would keep the field in.", "Its mass doesn't change."]
+        }
+      ],
+      "keep": "Below its critical temperature and field, a superconductor has no resistance and pushes the magnetic field out.",
+      "sources": ["Kittel: Introduction to Solid State Physics, chapter on superconductivity", "OpenStax, University Physics Volume 2, section 9.6: Superconductors", "Halliday, Resnick, Walker: Fundamentals of Physics, chapter on current and resistance (superconductors)"]
+    },
+    {
+      "id": "quantum-dot-size",
+      "title": "Small is different",
+      "about": "Nanoparticles: surface and color",
+      "minutes": 5,
+      "guess": {
+        "ask": "Two bottles hold particles of the same material, cadmium selenide. Under a UV lamp one glows blue and the other red. What is different?",
+        "options": ["A dye was added to one of them", "The size of the particles", "The strength of the lamp"],
+        "right": 1,
+        "then": "The particles are a few nanometers wide. At this size, the size itself decides the color."
+      },
+      "move": {
+        "visual": "engineering-physics-quantum-dot",
+        "say": "Pull at the edge of the particle. Each dot is an atom in a cut through its middle. The arrow is the step an electron falls.",
+        "tasks": [
+          { "check": "blue", "ask": "Make the particle glow blue.", "done": "Only about 2 nm wide. The electron has little room, so the step is large, and the light has a short wavelength." },
+          { "check": "red", "ask": "Now make it glow red, with a wavelength above 630 nm.", "done": "More room, a smaller step. The dashed line is the step in a large piece. It gets no lower than that." },
+          { "check": "half", "ask": "At which width are about half of its atoms at the [e:surface]?", "done": "At about 3 nm. Of a grain of sand, only a few atoms in a million are at the surface." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The smaller a ball, the more surface it has for its volume. Atoms at the [e:surface] have fewer neighbors and are held less firmly. So small particles react faster and melt sooner.",
+          "A semiconductor has a **gap** $E_g$ between the energies that are full of electrons and those that are empty. In a small particle the electron is in a box: the smaller the box, the higher its lowest energy. That is added to the gap.",
+          "Such a particle is a **quantum dot**. Its light carries away the energy of the step."
+        ],
+        "formula": ["\\frac{\\e{\\text{surface}}}{\\text{volume}} = \\frac{6}{d}", "E \\approx E_g + \\frac{h^2}{2 \\cdot m \\cdot d^2}", "\\lambda = \\frac{h \\cdot c}{E} = \\frac{1240 \\text{ eV nm}}{E}"],
+        "terms": [
+          ["m", "An effective mass, smaller than that of a free electron"]
+        ],
+        "more": [
+          "The formula is for a ball of width $d$. A box with two flat walls has 8 in place of 2. The colors are about those measured for cadmium selenide. They change more slowly with size than the box formula says, because a real box has no infinitely high walls."
+        ]
+      },
+      "questions": [
+        { "ask": "A cube of 1 cm has a surface of 6 cm². It is cut into cubes of 1 mm. What is their surface together?", "number": 60, "unit": "cm²", "hint": "There are 1000 cubes, each with 6 faces of 0.01 cm².", "why": "1000 × 6 × 0.01 cm² = 60 cm². A tenth of the size gives ten times the surface." },
+        { "ask": "The step in a quantum dot is 2.48 eV. Which wavelength does its light have? ($h \\cdot c = 1240$ eV nm)", "number": 500, "within": 1, "unit": "nm", "hint": "Wavelength is $h \\cdot c$ divided by the energy.", "why": "1240 / 2.48 = 500 nm, a blue-green." },
+        {
+          "ask": "Two quantum dots of the same material: one glows green, one orange. Which one is smaller?",
+          "options": ["The orange one", "The green one", "They can have the same size"],
+          "right": 1,
+          "why": ["Orange light has less energy, so its step is smaller and the dot larger.", "Green light has more energy. A larger step means less room.", "Material and size together fix the step, so the same size would give the same color."]
+        },
+        { "ask": "In the box formula, a dot 6 nm wide has 0.2 eV more than the gap. How much more does a dot of 3 nm have?", "number": 0.8, "within": 0.001, "unit": "eV", "hint": "The extra energy goes with $1/d^2$.", "why": "Half the width gives 4 times the extra energy: 0.8 eV." }
+      ],
+      "practice": [
+        {
+          "ask": "Gold melts at 1064 °C. Gold particles of 2 to 3 nm melt several hundred degrees lower. Why?",
+          "options": ["Their gap is larger", "Many of their atoms are at the surface, where fewer neighbors hold them", "They are lighter, so they take in less heat"],
+          "right": 1,
+          "why": ["The gap is about electrons in semiconductors. Gold is a metal and has none.", "An atom at the surface needs less heat to come loose.", "That makes them warm faster, but doesn't change the temperature at which they melt."]
+        },
+        { "ask": "A ball of gold is 10 nm wide. How many square nanometers of surface does it have for each cubic nanometer?", "number": 0.6, "within": 0.001, "unit": "1/nm", "hint": "Surface divided by volume is $6/d$.", "why": "6 / 10 nm = 0.6 for each nanometer." },
+        { "ask": "In a ball of width $d$ with atoms of size $a$, the part of the atoms at the surface is about $1 - (1 - 2a/d)^3$. How many percent is that for $d = 3$ nm and $a = 0.3$ nm? Round to a whole number.", "number": 49, "within": 0.5, "unit": "%", "hint": "$2a/d = 0.2$.", "why": "$1 - 0.8^3 = 1 - 0.512 = 0.488$, so about 49%." },
+        { "ask": "A quantum dot for a screen shall give red light of 620 nm. How large does its step have to be? ($h \\cdot c = 1240$ eV nm)", "number": 2, "within": 0.01, "unit": "eV", "hint": "$E = h \\cdot c / \\lambda$.", "why": "1240 / 620 = 2.0 eV." },
+        { "ask": "Platinum in a catalyst is in balls 3 nm wide. Its density is 21 450 kg/m³. How many square meters of surface does 1 g have? Round to a whole number.", "number": 93, "within": 1, "unit": "m²", "hint": "First the volume of 1 g, then times $6/d$.", "why": "0.001 kg / 21 450 kg/m³ = $4.66 \\cdot 10^{-8}$ m³. Times $6 / (3 \\cdot 10^{-9}$ m) that is 93 m²." },
+        {
+          "ask": "A quantum dot takes in light of 400 nm and sends out light of 620 nm. Where does the rest of the energy go?",
+          "options": ["It becomes heat in the dot", "It makes the dot larger", "Nowhere: both have the same energy"],
+          "right": 0,
+          "why": ["The electron is lifted higher than needed, and first falls in small steps, which shake the crystal. Then it makes the large step and sends out light.", "The dot keeps its atoms and its size.", "Light of 400 nm has 3.1 eV a portion, light of 620 nm only 2.0 eV."]
+        }
+      ],
+      "keep": "At a few nanometers, size itself counts: much of a particle is surface, and less room means a larger energy step.",
+      "sources": ["Kittel: Introduction to Solid State Physics, chapter on nanostructures", "Yu, Qu, Guo, Peng: Experimental Determination of the Extinction Coefficient of CdTe, CdSe, and CdS Nanocrystals, Chemistry of Materials 15 (2003)", "The Nobel Prize in Chemistry 2023, scientific background: quantum dots"]
+    }
+  ]
+}
