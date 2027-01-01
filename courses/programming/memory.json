@@ -1,0 +1,523 @@
+{
+  "id": "memory",
+  "title": "Memory and who may do what",
+  "about": "How each program gets memory of its own, and how the kernel guards the rest",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "memory-pages",
+      "title": "An address isn't a place",
+      "about": "Follow an address through the page table",
+      "minutes": 5,
+      "guess": {
+        "ask": "Two programs both write a number to address 2300. What happens?",
+        "options": ["The second one overwrites the first", "Each has its own number there", "One of them is stopped"],
+        "right": 1,
+        "then": "Each program has addresses of its own. The same address leads to different places in the memory."
+      },
+      "move": {
+        "visual": "programming-memory-pages",
+        "say": "Pull along the addresses of the program. A page has 1000 of them here. The table says in which part of the memory it lies. Place 7300 is in part 7.",
+        "tasks": [
+          { "check": "place", "ask": "Which address of [a:Music] leads to place 7300?", "done": "Address 2300. Page 2 lies in frame 7, and the 300 stays." },
+          { "check": "other", "ask": "Change to [b:Browser] and go to the same address, 2300.", "done": "Place 3300 now. Same address, another table, another place." },
+          { "check": "none", "ask": "Find an address that has no place.", "done": "The table has nothing for page 3 of Music. The processor stops there and calls the kernel." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The addresses that a program uses are **virtual**. They are cut into **pages**, and the memory into **frames** of the same size. The [e:page table] of a process says which page lies in which frame.",
+          "The processor looks this up each time it reads or writes. The first part of an address is the page. The rest says how far into it, and doesn't change.",
+          "So programs are kept apart: a program can't even name a place that isn't in its table."
+        ],
+        "formula": ["\\text{address} = \\text{page} \\cdot 1000 + \\text{rest}", "\\text{place} = \\e{\\text{frame}} \\cdot 1000 + \\text{rest}"],
+        "terms": [
+          ["Page", "A piece of a program's addresses"],
+          ["Page table", "For each page, the frame it lies in"]
+        ],
+        "more": [
+          "Pages of 1000 places keep the sums short here. Real pages mostly have 4096 bytes, and 16 384 on some newer Android phones. The processor keeps the lookups it did last, so most take hardly any time.",
+          "When a page has no frame, the kernel looks why. It may fetch the page (see the next lesson) or end the program. Two programs can also share a frame, for example one with code that both use."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Pages have 1000 places. A table says: page 0 in frame 6, page 1 in frame 3, page 2 in frame 8. Where does address 1250 lie?",
+          "number": 3250,
+          "hint": "Which page is it, and how far into it?",
+          "why": "Page 1, then 250. Page 1 lies in frame 3: 3000 + 250 = 3250."
+        },
+        {
+          "ask": "A program has a mistake and writes to random addresses. Why are the other programs not harmed?",
+          "options": ["Its addresses only lead to its own frames", "The other programs are faster", "Random addresses are always empty"],
+          "right": 0,
+          "why": ["What belongs to others isn't in its table. At an address without a page it is stopped.", "Speed has nothing to do with it.", "Many of them belong to the program itself. It can well destroy its own data."]
+        },
+        {
+          "ask": "Pages have 4096 bytes. How many pages does a program need for 20 000 bytes?",
+          "number": 5,
+          "hint": "4 pages hold 16 384 bytes.",
+          "why": "20 000 ÷ 4096 ≈ 4.9, and there are no half pages: 5."
+        },
+        {
+          "ask": "The kernel moves page 2 of a program from frame 7 to frame 9, with its content. What must change?",
+          "options": ["All addresses in the program", "One line of the page table", "The number of the page"],
+          "right": 1,
+          "why": ["The program goes on using the same addresses and notices nothing.", "It says 2 → 9 now.", "To the program it is still page 2."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Pages have 1000 places. Page 0 lies in frame 4, page 1 in frame 0, page 2 in frame 9. Which address leads to place 9070?",
+          "number": 2070,
+          "hint": "Which page lies in frame 9?",
+          "why": "Frame 9 has page 2, and the rest is 70: 2070."
+        },
+        {
+          "ask": "Pages have 4096 bytes. In which page is address 10 000? The first page is page 0.",
+          "number": 2,
+          "hint": "Page 1 begins at 4096. Where does page 2 begin?",
+          "why": "Page 2 goes from 8192 to 12 287, and 10 000 lies in it."
+        },
+        {
+          "ask": "A phone has 8 GB of memory, and frames of 4 KB. How many million frames is that, about? Take 1 GB as 1 million KB.",
+          "number": 2,
+          "hint": "8 million KB are cut into pieces of 4 KB.",
+          "why": "8 million ÷ 4 = 2 million frames."
+        },
+        {
+          "ask": "Two pages of a program lie side by side. Must their frames lie side by side too?",
+          "options": ["Yes, or an address would be wrong", "No, each page is looked up by itself", "Only if the program is a large one"],
+          "right": 1,
+          "why": ["Each page has a line of its own in the table, so nothing gets mixed up.", "They can lie anywhere, as the blocks of a file can.", "The size doesn't matter."]
+        },
+        {
+          "ask": "Program A stores 5 at address 400. Then program B reads address 400. What does it get?",
+          "options": ["5, as it is the same address", "What B itself has there", "Always 0"],
+          "right": 1,
+          "why": ["The address is the same, the page table isn't.", "Address 400 of B leads to a frame of B.", "It can be any number that B stored there before."]
+        },
+        {
+          "ask": "Two programs use the same 300 pages of code, and the kernel keeps them only once. Each has 100 more pages of its own. How many frames do they take together?",
+          "number": 500,
+          "hint": "Count the shared ones once.",
+          "why": "300 + 100 + 100 = 500. Without sharing it would be 800."
+        }
+      ],
+      "keep": "Each program has addresses of its own. A table that only the kernel changes says where they really lie.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapter Paging: Introduction", "Android Open Source Project: 16 KB page size"]
+    },
+    {
+      "id": "memory-swap",
+      "title": "More than there is",
+      "about": "Take memory away until nothing works",
+      "minutes": 5,
+      "guess": {
+        "ask": "Programs need 6 pages by turns, but the memory has room for 5. How much slower is it?",
+        "options": ["A little, as one page is missing", "Many times slower", "They can't run at all"],
+        "right": 1,
+        "then": "For each page that is fetched, another one has to go, and that one is needed soon too."
+      },
+      "move": {
+        "visual": "programming-memory-swap",
+        "say": "Pull the edge of the memory. [a:Music] and [b:Browser] need their pages in turn: M1, B1, M2, B2, M3, B3, and again.",
+        "tasks": [
+          { "check": "less", "ask": "Make the memory smaller, until the programs have to wait.", "done": "They no longer fit, and every step waits. What goes is needed next." },
+          { "check": "close", "ask": "Keep it that small, and close a program.", "done": "The pages of Music fit. Phones close apps for this reason too." },
+          { "check": "pack", "ask": "Open both again, and pack pages in the memory.", "done": "Unpacking is much quicker than fetching from the storage." }
+        ]
+      },
+      "name": {
+        "text": [
+          "When the memory is full, the kernel puts away pages that weren't used for a while, and gives their frames to others. If such a page is needed again, it is fetched. This is **swapping**.",
+          "It goes well as long as the pages that are needed again and again, the **working set**, fit into the memory. If they don't, the computer is busy fetching and gets hardly any work done. This is called **thrashing**."
+        ],
+        "terms": [
+          ["Swapping", "Putting pages away to make room, and fetching them again"],
+          ["Working set", "The pages that a program needs at the moment"],
+          ["Page fault", "A page is needed that has no frame right now"]
+        ],
+        "more": [
+          "In truth fetching is far worse than in the drawing: memory answers in about 0.0001 ms, an SSD in about 0.1 ms.",
+          "Android mostly packs pages into a compressed part of the memory, zRAM, as writing often wears out the storage. If this isn't enough, it ends apps that aren't in use.",
+          "Here the page goes that wasn't used for the longest time. This is often good, but the worst choice when pages are needed in a circle. Real kernels use similar rules."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Three programs need 30, 25 and 20 pages again and again. How many frames must be there so that nobody has to fetch all the time?",
+          "number": 75,
+          "hint": "All three working sets have to fit.",
+          "why": "30 + 25 + 20 = 75."
+        },
+        {
+          "ask": "A computer is slow, the processor is hardly busy, and the disk works without a break. The memory is full. What helps?",
+          "options": ["A faster processor", "Closing a program", "Opening one more program"],
+          "right": 1,
+          "why": ["It waits for the disk most of the time, and would only wait faster.", "Its pages are needed no more, so those of the others fit again.", "Then even more pages have to share the same room."]
+        },
+        {
+          "ask": "A step takes 1 ms when its page is in the memory, and 11 ms when it has to be fetched. Out of 100 steps, 10 need a fetched page. How many ms do all 100 take?",
+          "number": 200, "unit": "ms",
+          "hint": "90 steps with 1 ms, 10 with 11 ms.",
+          "why": "90 + 110 = 200 ms. One page in ten doubles the time."
+        },
+        {
+          "ask": "A phone packs 3 pages into the room of one. 12 pages are packed. How many frames does this free?",
+          "number": 8,
+          "hint": "How many frames do the packed ones still take?",
+          "why": "12 pages take 4 frames when they are packed. 12 − 4 = 8 are free."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The memory has 40 frames. One program needs 18 pages again and again, a second one 15, a third one 12. How many frames are missing?",
+          "number": 5,
+          "hint": "Add up the working sets.",
+          "why": "18 + 15 + 12 = 45, and 45 − 40 = 5 are missing."
+        },
+        {
+          "ask": "A program has 1000 pages, but works with 20 of them for minutes. 50 frames are free. What happens?",
+          "options": ["It runs well", "It has to fetch a page at each step", "It can't start"],
+          "right": 0,
+          "why": ["What counts is the working set, and 20 pages fit.", "The 20 pages stay in the memory. It fetches only when it goes on to others.", "A program needn't be in the memory as a whole."]
+        },
+        {
+          "ask": "An app that you didn't use for an hour takes a second until it reacts. What is a likely reason?",
+          "options": ["Its pages were put away meanwhile", "It forgot what it was doing", "Its page table became longer"],
+          "right": 0,
+          "why": ["Others used the frames, and now its pages have to come back.", "What it knows is in its pages, and these aren't lost.", "A table doesn't grow by waiting."]
+        },
+        {
+          "ask": "Fetching a page takes 0.1 ms. A program has to fetch 20 000 pages. How many seconds does it wait?",
+          "number": 2, "unit": "s",
+          "hint": "First in ms.",
+          "why": "20 000 · 0.1 ms = 2000 ms = 2 s."
+        },
+        {
+          "ask": "3 frames are empty. A program needs the pages 1, 2, 3, 1, 2, 3, one after the other. How many times does a page have to be fetched?",
+          "number": 3,
+          "hint": "What is in the memory after the first three?",
+          "why": "Each page is fetched once. After that all three are there."
+        },
+        {
+          "ask": "2 frames are empty. A program needs the pages 1, 2, 3, 1, 2, 3. The page that wasn't used for the longest time has to go. How many times does a page have to be fetched?",
+          "number": 6,
+          "hint": "When 3 comes in, which one goes? And which one is needed next?",
+          "why": "3 pushes out 1, then 1 pushes out 2, then 2 pushes out 3, and so on. Each of the 6 steps has to fetch."
+        }
+      ],
+      "keep": "A computer gets slow all of a sudden when the pages that it needs again and again no longer fit.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapters Beyond Physical Memory: Mechanisms and Policies", "Android developer documentation: Memory allocation among processes"]
+    },
+    {
+      "id": "memory-stack-heap",
+      "title": "Stack and heap",
+      "about": "Pull a program along and watch its memory",
+      "minutes": 5,
+      "guess": {
+        "ask": "A function makes a picture, returns it and ends. Is the picture gone too?",
+        "options": ["Yes, it goes with the function", "No, as long as somebody has it", "No, nothing is ever removed"],
+        "right": 1,
+        "then": "Its variables lay on the stack and are gone. The picture lies on the heap."
+      },
+      "move": {
+        "visual": "programming-memory-stack-heap",
+        "say": "Pull the point below to let the program run. Each call is put on the stack. The arrows lead from a name to its picture.",
+        "tasks": [
+          { "check": "deep", "ask": "Go to where `load` has made a picture.", "done": "The calls lie on the stack, the picture on the heap." },
+          { "check": "last", "ask": "Go on to the end.", "done": "Only the last picture is left, as `shelf` leads to it." },
+          { "check": "leak", "ask": "**Keep all**, and go to the end again.", "done": "Nobody needs the old pictures, but `shelf` leads to them. The heap is full." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **stack** has a [a:piece for each call] that isn't finished, with its variables. A new call goes on top, and when it returns, its piece is gone.",
+          "The **heap** is for [d:things] that outlive the call that made them, or whose size isn't known before. They stay until they are freed. In Python, Java or JavaScript this is done for you, once no name leads to them any more.",
+          "A **memory leak** is memory that isn't needed but never freed. A list that only grows is enough."
+        ],
+        "terms": [
+          ["Stack", "Memory of the calls that are going on. The last one is on top"],
+          ["Garbage collection", "Finding and freeing what no name leads to"]
+        ],
+        "more": [
+          "The line that makes the list `shelf` is left out, and the picture is freed as Python does it. Java and JavaScript free it some time later.",
+          "The stack is small: 8 MB are usual on Linux. A function that calls itself without end would fill it. Python stops this at a depth of about 1000."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "`main` calls `a`, `a` calls `b`, and `b` calls `c`. Then `c` returns. How many calls are on the stack, with `main`?",
+          "number": 3,
+          "hint": "Which ones aren't finished yet?",
+          "why": "`main`, `a` and `b`. The piece of `c` is gone."
+        },
+        {
+          "ask": "An app keeps each photo that you look at in a list and never takes one out. A photo takes 12 MB, and the app may use 480 MB. After how many photos is it full, if nothing else is there?",
+          "number": 40,
+          "hint": "How often does 12 fit into 480?",
+          "why": "480 ÷ 12 = 40. This is a leak: the app needs only the photo on the screen."
+        },
+        {
+          "ask": "This Python program stopped with the error in the last two lines. What had happened?",
+          "code": ["def f(n): return f(n + 1)", "f(0)", "", "RecursionError: maximum recursion", "depth exceeded"],
+          "options": ["Too many calls were on the stack", "The number n became too large", "There was a leak on the heap"],
+          "right": 0,
+          "why": ["`f` calls itself, and no call ever returns.", "A number of about 1000 is no trouble at all.", "Nothing was made that outlives a call. The calls themselves pile up."]
+        },
+        {
+          "ask": "Two names lead to the same picture on the heap. One of the names is gone now. What about the picture?",
+          "options": ["It stays", "It is freed", "Half of it is freed"],
+          "right": 0,
+          "why": ["One name still leads to it.", "This happens only when the last one is gone.", "Each name leads to the whole picture."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A stack has 8 MB, that is 8000 KB. Each call of a function takes 2 KB. How many calls fit on each other?",
+          "number": 4000,
+          "hint": "Divide the whole by one piece.",
+          "why": "8000 ÷ 2 = 4000."
+        },
+        {
+          "ask": "An app uses 90 MB after the start. With each page you open it grows by 6 MB and never shrinks. At 300 MB it is ended. After how many pages?",
+          "number": 35,
+          "hint": "How much room is left after the start?",
+          "why": "300 − 90 = 210, and 210 ÷ 6 = 35."
+        },
+        {
+          "ask": "`main` calls `a`. `a` calls `b`, and it returns. Then `a` calls `c`, and `c` calls `d`. How many calls are on the stack at most, with `main`?",
+          "number": 4,
+          "hint": "Is `b` still there when `c` begins?",
+          "why": "`main`, `a`, `c`, `d`. The piece of `b` was gone before."
+        },
+        {
+          "ask": "What belongs on the heap?",
+          "options": ["A counter that only one call uses", "A message that stays after the call that made it", "The place where a call goes on after another one returns"],
+          "right": 1,
+          "why": ["It is gone with the call, so it can lie on the stack.", "It outlives the call. On the stack it would be gone.", "This belongs to the call and lies on the stack."]
+        },
+        {
+          "ask": "A game gets slower each hour, and after a restart all is well. What is likely?",
+          "options": ["A memory leak", "A file with a wrong name", "A screen that is too small"],
+          "right": 0,
+          "why": ["Something piles up that is never freed. A restart throws it all away.", "This would be the same after each start.", "The screen is the same after a restart."]
+        },
+        {
+          "ask": "Which program has a leak?",
+          "options": ["One that needs much memory and gives it back", "One that keeps what it will never use again", "One that calls many functions one after another"],
+          "right": 1,
+          "why": ["Needing much isn't a leak, if it ends.", "That adds up, if the program runs for long.", "Each call gives its piece of the stack back."]
+        }
+      ],
+      "keep": "What belongs to a call goes with it. What lies on the heap stays as long as something leads to it.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapter Interlude: Memory API", "Python documentation: sys.getrecursionlimit"]
+    },
+    {
+      "id": "memory-rights",
+      "title": "Who may read this file?",
+      "about": "Set nine squares and see who gets in",
+      "minutes": 5,
+      "guess": {
+        "ask": "Can one app on an Android phone read the private files of another app?",
+        "options": ["Yes, it is the same phone", "No, each app is a user of its own", "Only if it knows the file's name"],
+        "right": 1,
+        "then": "To the kernel, two apps are like two people at one computer."
+      },
+      "move": {
+        "visual": "programming-memory-rights",
+        "say": "Tap the squares. r is read, w is write, x is run. The green arrows show what somebody can do with the file.",
+        "tasks": [
+          { "check": "share", "ask": "[a:Ann] may read and write, [b:Ben] only read, [d:Cleo] nothing.", "done": "640. Each digit adds up a row: read 4, write 2, run 1." },
+          { "check": "locked", "ask": "Take all from Ann, and let the other two only read.", "done": "Only the first row that fits counts. Ann is shut out by hers." },
+          { "check": "app", "ask": "**Two apps**: only [a:Music] may read and write its file.", "done": "600. Browser is another user, so its row is the last one." }
+        ]
+      },
+      "name": {
+        "text": [
+          "On Linux, each file has an **owner** and a **group**, and each process runs as a user. When it opens a file, the kernel looks for the first row that fits: owner, then group, then others. Only this row counts.",
+          "The three rights **read**, **write** and **run** are worth 4, 2 and 1, so each row is a digit from 0 to 7. For a folder, x means that one may go into it."
+        ],
+        "formula": "\\text{rw-} = 4 + 2 + 0 = 6",
+        "terms": [
+          ["Owner", "The user a file belongs to. Only this one and the administrator can change its rights"],
+          ["Group", "Several users who share rights"]
+        ],
+        "code": ["$ chmod 640 notes.txt", "$ stat -c '%a %A' notes.txt", "640 -rw-r-----"],
+        "more": [
+          "Ann can always give herself the rights back, as she is the owner. The administrator, called root, may read everything, whatever the squares say.",
+          "Android gives each app its own user number when it is installed. The private folder of an app is closed to all others (700). Photos and downloads lie in shared folders: who gets in there depends on what you allow."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The owner may read and write, the group may read, others may read too. Which number is this?",
+          "number": 644,
+          "hint": "Read is 4 and write is 2.",
+          "why": "4 + 2 = 6 for the owner, then 4 and 4."
+        },
+        {
+          "ask": "A file has the rights rwxr-x---. What can somebody do who is neither the owner nor in the group?",
+          "options": ["Read and run it", "Nothing", "Only run it"],
+          "right": 1,
+          "why": ["r-x in the middle is for the group.", "The last three are for others, and all are off.", "There is no x in the last three places."]
+        },
+        {
+          "ask": "A program `hello` is on the disk with the rights 644. The owner starts it with `./hello`. What happens?",
+          "options": ["It runs as always", "It isn't started", "It is deleted"],
+          "right": 1,
+          "why": ["6 is read and write. Nobody has the right to run it.", "Permission denied: the x is missing. `chmod 744 hello` would give it to the owner.", "Starting a file never deletes it."]
+        },
+        {
+          "ask": "You open a file of yours in a text program. Whose rights count?",
+          "options": ["Those of the text program's maker", "Yours, as the program runs as you", "Those of the group only"],
+          "right": 1,
+          "why": ["Who wrote it doesn't matter.", "On a computer, programs that you start act in your name. On Android each app has a user of its own instead.", "You are the owner, so the first row fits and counts."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Write the rights rwxr-xr-- as a number.",
+          "number": 754,
+          "hint": "Three digits, one for each group of three letters.",
+          "why": "4 + 2 + 1 = 7, 4 + 1 = 5, and 4."
+        },
+        {
+          "ask": "A file has 664. The group shall only read it from now on. Which number is that?",
+          "number": 644,
+          "hint": "Which digit is the group's?",
+          "why": "The second digit goes from 6 (read and write) to 4 (read)."
+        },
+        {
+          "ask": "How many different settings are there for the nine squares of a file?",
+          "number": 512,
+          "hint": "Each row has 8.",
+          "why": "8 · 8 · 8 = 512, or 2 to the power of 9."
+        },
+        {
+          "ask": "A file has 604. Ben is in the group of the file. What can he do?",
+          "options": ["Read it, as others can", "Nothing", "Read and write it"],
+          "right": 1,
+          "why": ["The last digit is for those who are not in the group.", "For him the middle digit counts, and it is 0.", "That is the owner's digit."]
+        },
+        {
+          "ask": "A flashlight app is installed on Android. It wants to read the messages in the private folder of a chat app. What stops it?",
+          "options": ["The kernel", "The chat app, if it is open", "Nothing"],
+          "right": 0,
+          "why": ["The folder belongs to the user of the chat app and is closed to all others.", "The app needn't run for that. The rights are kept with the folder.", "Each app is a user of its own, and others have no rights there."]
+        },
+        {
+          "ask": "A diary is a file that only you should read and change. Which number?",
+          "options": ["777", "600", "066"],
+          "right": 1,
+          "why": ["So everybody could do everything.", "Read and write for you, nothing for anybody else.", "So everybody but you could read and change it."]
+        }
+      ],
+      "keep": "Each process runs as a user, and each file says what its owner, its group and all others may do.",
+      "sources": ["Linux manual pages: chmod(1), path_resolution(7)", "Android Open Source Project: Application Sandbox"]
+    },
+    {
+      "id": "memory-kernel",
+      "title": "One door to the kernel",
+      "about": "Carry a wish to a file, and see who stops it",
+      "minutes": 5,
+      "guess": {
+        "ask": "A program wants to read a file. How does it get to the disk?",
+        "options": ["It reads the disk itself", "It asks the kernel, which does it", "It asks the program that made the file"],
+        "right": 1,
+        "then": "No ordinary program can touch the disk. It can only ask, and the kernel checks whether it may."
+      },
+      "move": {
+        "visual": "programming-memory-kernel",
+        "say": "The [e:point] is what [a:Music] wants. Pull it down to the file it needs.",
+        "tasks": [
+          { "check": "wall", "ask": "Try to go straight down, through the wall.", "done": "The processor itself stops it, and the kernel ends the program." },
+          { "check": "door", "ask": "Now take the door.", "done": "The [e:kernel] checks who is asking, fetches the data and hands it over. Meanwhile Music waits." },
+          { "check": "other", "ask": "Ask for the [b:file of Browser], through the door.", "done": "The door is open to all. But the kernel looks up the rights, and says no." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A processor has two modes. Ordinary programs run in **user mode**, where commands for devices are blocked. The kernel runs in **kernel mode**, where all is allowed.",
+          "The door is a **system call**: a command that changes to kernel mode and jumps to one fixed place in the kernel. So a program can choose what it asks for, but not what the kernel does. Opening a file, sending data, starting a program: all of it goes this way."
+        ],
+        "terms": [
+          ["System call", "A request of a program to the kernel"],
+          ["User mode", "The mode of the processor in which a program can't reach devices or the memory of others"]
+        ],
+        "code": ["openat(…, \"note.txt\", O_RDONLY) = 3", "read(3, \"hello\\n\", 262144) = 6", "write(1, \"hello\\n\", 6) = 6", "close(3) = 0"],
+        "more": [
+          "These are system calls of `cat note.txt` on Linux, shown with `strace` and shortened. 3 is the number of the open file, 1 is the screen here, and 6 bytes were read and written.",
+          "The way through the door and back takes less than a thousandth of a millisecond, but a million of them add up. The strip isn't to scale."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A program reads a file of 12 000 bytes, 4000 bytes with each system call `read`. One more `read` then tells it that the file is at its end. How many times does it call `read`?",
+          "number": 4,
+          "hint": "How many pieces are there?",
+          "why": "12 000 ÷ 4000 = 3, and one more that gives 0 bytes: 4."
+        },
+        {
+          "ask": "Which of these works without a system call?",
+          "options": ["Adding two numbers", "Writing to a file", "Sending a message over the network"],
+          "right": 0,
+          "why": ["The program does this alone, in its own registers and memory.", "The disk belongs to the kernel.", "The network device belongs to the kernel too."]
+        },
+        {
+          "ask": "Why can't a program change its own rights to a file by changing the kernel's memory?",
+          "options": ["The kernel would change them back", "The processor doesn't let it in", "The kernel has no memory"],
+          "right": 1,
+          "why": ["It doesn't come to that, as the change never happens.", "In user mode the pages of the kernel are closed.", "It has some, with the list of all processes for example."]
+        },
+        {
+          "ask": "These are the calls of a program, in order. What did it do?",
+          "code": ["openat(…, \"note.txt\", O_RDONLY) = 3", "read(3, \"hello\\n\", 262144) = 6", "write(1, \"hello\\n\", 6) = 6"],
+          "options": ["It copied note.txt to a new file", "It read note.txt and put it out", "It deleted note.txt"],
+          "right": 1,
+          "why": ["For that it would have to open a second file.", "It opened the file, read 6 bytes, and wrote them to output 1, which is mostly the screen.", "No call for deleting is there."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A program reads 1 000 000 bytes with one system call for each byte. Each call takes 0.0002 ms. How many ms is that?",
+          "number": 200, "unit": "ms",
+          "hint": "A million times 0.0002.",
+          "why": "1 000 000 · 0.0002 = 200 ms."
+        },
+        {
+          "ask": "The same 1 000 000 bytes are read in pieces of 10 000. Each call takes 0.0002 ms. How many ms do the calls take?",
+          "number": 0.02, "unit": "ms",
+          "hint": "How many calls are there?",
+          "why": "100 calls · 0.0002 ms = 0.02 ms, 10 000 times less than with single bytes."
+        },
+        {
+          "ask": "A program writes 50 lines and makes one system call for each. Now it collects 10 lines before each call. How many calls does it save?",
+          "number": 45,
+          "hint": "How many calls are left?",
+          "why": "50 ÷ 10 = 5 calls are left. 50 − 5 = 45."
+        },
+        {
+          "ask": "A program asks for a file that it may not read. Who notices that?",
+          "options": ["The disk", "The kernel", "The screen"],
+          "right": 1,
+          "why": ["A disk knows blocks only, and nothing of users.", "It compares the user of the process with the rights of the file.", "It has nothing to do with files."]
+        },
+        {
+          "ask": "While a program waits for data from the disk after a system call, what does the processor do?",
+          "options": ["It stands still until the data is there", "It runs other programs that are ready", "It asks the disk again and again"],
+          "right": 1,
+          "why": ["It does so only if nobody else has work.", "The program is waiting, so others get the turns.", "The disk reports by itself when it is done."]
+        },
+        {
+          "ask": "Why does a system call jump to one fixed place in the kernel, and not to one that the program chooses?",
+          "options": ["So the program can't skip the checks", "So it needs less memory", "So that all programs look the same"],
+          "right": 0,
+          "why": ["Otherwise it could jump to right behind the question whether it may.", "A number for the place would need hardly any memory.", "How a program looks isn't touched by this."]
+        }
+      ],
+      "keep": "A program can only ask. The kernel checks who is asking, does the work, and hands back the result.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapter Mechanism: Limited Direct Execution", "Linux manual pages: syscalls(2), open(2), read(2)"]
+    }
+  ]
+}
