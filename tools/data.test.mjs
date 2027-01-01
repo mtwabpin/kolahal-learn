@@ -43,6 +43,11 @@ test('sentences are short, and can be said', () => {
   one(/more: has 2\d\d characters/, (l) => { l.more = 'a '.repeat(110); });
   one(/more than two sentences/, (l) => { l.more = 'One. Two. Three.'; });
 });
+test('a formula isn\'t broken by its backslash, and a power is a formula', () => {
+  one(/name text 1: has a broken backslash/, (l) => { l.name.text = ['It is $\tan 45°$.']; });
+  one(/has a power with \^/, (l) => { l.keep = 'It is 2^3.'; });
+  is.deepEqual(said((l) => { l.more = 'It is $2^{3}$, in code `2^3`.'; }), []);
+});
 test('a picture is there and has a name', () => {
   one(/asks for the drawing "nowhere"/, (l) => { l.end.visual = 'nowhere'; });
   one(/end say: needs a text/, (l) => { delete l.end.say; });

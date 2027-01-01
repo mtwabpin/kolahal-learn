@@ -37,7 +37,7 @@
         "terms": [["mod", "The remainder after dividing"], ["Period", "How many numbers come before the row repeats"]],
         "more": [
           "If $m$ is a power of 2, as 16 is, all numbers come up when $c$ is odd and $a$ leaves the remainder 1 when divided by 4. T. E. Hull and A. R. Dobell proved this in 1962.",
-          "Python's generator remembers far more than one number, and repeats only after 2^19937 − 1 numbers. Without a seed of yours, it takes one from the system, so each run is different."
+          "Python's generator remembers far more than one number, and repeats only after $2^{19937}$ − 1 numbers. Without a seed of yours, it takes one from the system, so each run is different."
         ]
       },
       "questions": [
@@ -90,13 +90,13 @@
         "code": ["x = 1", "for i in range(5):", "    x = 65539 * x % 2**31", "    print(x / 2**31)"],
         "terms": [["Plane", "A flat surface, like a sheet of paper without an edge"]],
         "more": [
-          "Why: 65 539 is 2^16 + 3. Its square is 6 · 65 539 − 9, apart from multiples of 2^31, which fall away.",
+          "Why: 65 539 is $2^{16}$ + 3. Its square is 6 · 65 539 − 9, apart from multiples of $2^{31}$, which fall away.",
           "All generators with a rule like RANDU's have such planes. George Marsaglia showed it in 1968. In good ones, they are so many and so close together that it does no harm in most uses. Generators are tested with long rows of different tests, and a new kind of test may still find something.",
           "The drawing works out the real numbers of both generators, each with the seed 1."
         ]
       },
       "questions": [
-        { "ask": "In RANDU, each number is 6 times the one before it minus 9 times the one before that, apart from multiples of 2^31. Two numbers in a row are 1 and 65 539. Which one comes next?", "number": 393225, "within": 0, "hint": "6 · 65 539 − 9 · 1", "why": "393 234 − 9 = 393 225. It is less than 2^31, so nothing falls away." },
+        { "ask": "In RANDU, each number is 6 times the one before it minus 9 times the one before that, apart from multiples of $2^{31}$. Two numbers in a row are 1 and 65 539. Which one comes next?", "number": 393225, "within": 0, "hint": "6 · 65 539 − 9 · 1", "why": "393 234 − 9 = 393 225. It is less than $2^{31}$, so nothing falls away." },
         { "ask": "Three numbers in a row always fit $x_3 = 6 \\cdot x_2 - 9 \\cdot x_1$, and whole numbers are left out. $x_1$ is 0.1 and $x_2$ is 0.2. What is $x_3$?", "number": 0.3, "within": 0.0001, "hint": "1.2 − 0.9", "why": "6 · 0.2 − 9 · 0.1 = 0.3. So after 0.1 and 0.2, nothing else can come." },
         { "ask": "A generator passes a test for patterns. What follows?", "options": ["Its numbers don't follow any rule", "It has no pattern of the kind tested", "It is good enough for every use"], "right": 1, "why": ["They do follow one, as the numbers of every generator. The test did not notice it.", "Another test may still find one of another kind.", "For keys it takes more: nobody may be able to work out the numbers."] },
         { "ask": "Someone draws points in a square from two numbers of a generator each, and sees no pattern. Why is that not enough?", "options": ["Three or more numbers in a row may still depend on each other", "A square is too small", "Points in a square are never random"], "right": 0, "why": ["RANDU is the example. Its pairs look fine, and its triples lie on 15 planes.", "The size only changes the scale.", "They may well look so. It depends on the generator."] }
@@ -148,7 +148,7 @@
         "terms": [["`randrange(i, n)`", "A random whole number from i to n − 1"], ["$n!$", "n · (n − 1) · … · 1, the number of orders"]],
         "more": [
           "R. A. Fisher and F. Yates described it for pencil and paper, and R. Durstenfeld gave it in this form in 1964. Python's `random.shuffle` does the same, from the last card to the first.",
-          "The shuffle is only as good as its random numbers. 52 cards have about 2^226 orders. A generator whose seed has 32 bits can reach no more than 2^32 of them."
+          "The shuffle is only as good as its random numbers. 52 cards have about $2^{226}$ orders. A generator whose seed has 32 bits can reach no more than $2^{32}$ of them."
         ]
       },
       "questions": [
@@ -203,7 +203,7 @@
         "code": ["hits = 0", "for i in range(n):", "    x, y = random(), random()", "    if in_water(x, y):", "        hits += 1", "print(hits / n)"],
         "terms": [["Band", "In about 95 of 100 such throws, the exact value is within it"]],
         "more": [
-          "For a flat pond, a fine grid of points is better than darts. Chance wins when many things vary at once: a grid with 10 steps in each of 20 directions has 10^20 points, while the error of the darts shrinks as before.",
+          "For a flat pond, a fine grid of points is better than darts. Chance wins when many things vary at once: a grid with 10 steps in each of 20 directions has $10^{20}$ points, while the error of the darts shrinks as before.",
           "The band is ± 1.96 · √(p (1 − p) / n), with p for the share of hits. With very few darts in the water or outside, it isn't reliable. With none, it is ± 3 ÷ n. The exact area comes from cutting the pond into 720 thin slices."
         ]
       },
@@ -263,14 +263,14 @@
         ]
       },
       "questions": [
-        { "ask": "A key has 128 bits. It was made by a known generator from a seed of 8 bits. How many keys are possible at most?", "number": 256, "hint": "How many seeds are there?", "why": "2^8 = 256 seeds, and each gives one key." },
+        { "ask": "A key has 128 bits. It was made by a known generator from a seed of 8 bits. How many keys are possible at most?", "number": 256, "hint": "How many seeds are there?", "why": "$2^{8}$ = 256 seeds, and each gives one key." },
         { "ask": "A seed is the clock in milliseconds. Somebody knows the minute in which it was taken. How many seeds do they have to try, at most?", "number": 60000, "hint": "A minute has 60 seconds.", "why": "60 · 1000 = 60 000." },
         { "ask": "A program hashes the time of day, and uses the result, 64 random-looking characters, as a key. Does the hash help?", "options": ["Yes, the time can't be read from it", "Yes, as the key is longer now", "No, others can hash all times as well"], "right": 2, "why": ["Nobody has to read it. They try each time, and compare.", "It is longer, but there are no more possible keys than times.", "The same time gives the same hash. There are as few possible keys as before."] },
         { "ask": "For which of these is a generator with a seed that you write down the right choice?", "options": ["A simulation that others should be able to repeat", "The key for a backup", "The link by which somebody sets a new password"], "right": 0, "why": ["There it is good that the same numbers come again.", "Whoever finds the seed has the key.", "Whoever can work out the link can take over the account."] }
       ],
       "practice": [
-        { "ask": "One key has 40 random bits, another one 30. How many times as long does it take to try all keys with 40 bits?", "number": 1024, "hint": "10 bits more, and each doubles the work.", "why": "2^10 = 1024." },
-        { "ask": "There are 32 possible seeds, all equally likely. How many bits of entropy is that?", "number": 5, "unit": "bits", "hint": "2 to which power is 32?", "why": "2^5 = 32." },
+        { "ask": "One key has 40 random bits, another one 30. How many times as long does it take to try all keys with 40 bits?", "number": 1024, "hint": "10 bits more, and each doubles the work.", "why": "$2^{10}$ = 1024." },
+        { "ask": "There are 32 possible seeds, all equally likely. How many bits of entropy is that?", "number": 5, "unit": "bits", "hint": "2 to which power is 32?", "why": "$2^{5}$ = 32." },
         { "ask": "A computer needs 1 hour to try all keys with 50 random bits. How many hours does it need for 53 bits?", "number": 8, "unit": "hours", "hint": "3 bits more.", "why": "2 · 2 · 2 = 8." },
         { "ask": "A program has to make the link for \"I forgot my password\". Where should its random part come from?", "options": ["The number of the account", "The source for secrets that the system has", "A generator with the clock as its seed"], "right": 1, "why": ["Others can know or guess the number.", "It is made so that nobody can work out what it gives.", "The time at which the link was asked for is known well enough."] },
         { "ask": "You toss a fair coin 20 times and write down heads or tails. How many bits of entropy does the list have?", "number": 20, "unit": "bits", "hint": "How many possibilities does each toss add?", "why": "Each toss doubles the possibilities, so each is 1 bit." }

@@ -49,6 +49,10 @@ export const lessons = (all = courses()) => all.flatMap((course) => course.chapt
 /** Whether a lesson's drawing uses solid.js. */
 export const solid = (lesson) => /\.solid\(/.test(readFileSync(join(ROOT, 'lessons', `${lesson.move.visual}.js`), 'utf8'));
 
+/** Where a text has a control character: "\tan" in JSON is a tab and "an", and a formula needs "\\tan". Code may have tabs. */
+const broken = (value, at = '') => typeof value === 'string' ? (/[\x00-\x1f]/.test(value) ? [at.trim()] : [])
+  : value && typeof value === 'object' ? Object.entries(value).flatMap(([k, v]) => k === 'code' ? [] : broken(v, `${at} ${Array.isArray(value) ? Number(k) + 1 : k}`)) : [];
+
 /** What is wrong with the data: a list of lines. */
 export function issues(all = courses()) {
   const out = [...unread], ids = new Set(), known = new Map(lessons(all).map((l) => [l.lesson.id, l])), keys = new Set([...known.values()].map((l) => l.key));
@@ -69,6 +73,7 @@ export function issues(all = courses()) {
     if (/[—–]/.test(value.replace(/\$[^$]*\$/g, ''))) say(where, 'has a long dash: use a comma, a colon or two sentences');
     if (/\s-\s?\d|(^|\s)-\d/.test(value.replace(/\$[^$]*\$/g, ''))) say(where, 'has a hyphen for a minus: use − or a formula');
     if ((value.match(/\$/g) ?? []).length % 2) say(where, 'has a $ without its pair');
+    if (!/ plain$/.test(where) && /[\p{L}\p{Nd})]\^/u.test(value.replace(/\$[^$]*\$/g, ''))) say(where, 'has a power with ^, which is shown as it is: write it as $2^{16}$');
     if ((value.match(/\*\*/g) ?? []).length % 2) say(where, 'has ** without its pair');
     if (/\b(simply|obviously|just(?!-in-time)|of course|easy|easily|trivial)\b/i.test(value)) say(where, `says "${/\b(simply|obviously|just(?!-in-time)|of course|easy|easily|trivial)\b/i.exec(value)[0]}": what is easy for one is not for another`);
     if (/(?<![\d,])\d{1,3}(,\d{3})+\b(?!,\d)/.test(value)) say(where, 'has a comma between thousands: 1000 has nothing there, and 10\\u00a0000 a space that doesn\'t break');
@@ -197,6 +202,7 @@ export function issues(all = courses()) {
       if (places.length > 2 && new Set(places).size === 1) say(c, 'has the right picture always at the same place: change the order of some');
       for (const l of chapter.lessons) {
         const at = `${c}/${l.id}`;
+        for (const w of broken(l)) say(`${at} ${w}`, 'has a broken backslash: in JSON, a formula needs two, as in \\\\tan');
         if (!ID.test(l.id)) say(at, 'has an id with other characters than a-z, 0-9 and -');
         if (ids.has(l.id)) say(at, 'has the id of another lesson');
         ids.add(l.id);
