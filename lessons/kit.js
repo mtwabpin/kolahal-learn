@@ -866,9 +866,36 @@ function practice(data) {
  */
 const host = { done() {}, practiced() {}, answered() {}, contents: true, later: '' };
 
+/** How far [color] stands out from [card], as WCAG counts it: 1 to 21. Words need 4.5. Both are [r, g, b], 0 to 255. */
+function contrast(color, card) {
+  const light = (c) => c.reduce((sum, v, i) => sum + [.2126, .7152, .0722][i] * ((v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), 0);
+  const [a, b] = [light(color), light(card)].sort((x, y) => y - x);
+  return (a + .05) / (b + .05);
+}
+
+/** [color] with as much of the text's color as it needs to be read on [card], and no more. */
+function legible(color, card, text) {
+  for (let part = 0; part < 1; part += .05) {
+    const mixed = color.map((v, i) => Math.round(v + (text[i] - v) * part));
+    if (contrast(mixed, card) >= 4.5) return mixed;
+  }
+  return text;
+}
+
+/** A theme of Kolahal's can have colors that are fine for a line and too dark, or too light, for words. In a lesson a thing has one color in both. */
+function readable() {
+  const root = document.documentElement, names = ['good', 'warn', 'bad', 'info', 'accent', 'muted'];
+  for (const name of names) root.style.removeProperty(`--${name}`);
+  const css = getComputedStyle(root), pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const rgb = (name) => { pen.fillStyle = css.getPropertyValue(`--${name}`).trim(); pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  const card = rgb('card'), text = rgb('text'), all = names.map((name) => [name, rgb(name)]);
+  for (const [name, color] of all) if (contrast(color, card) < 4.5) root.style.setProperty(`--${name}`, `rgb(${legible(color, card, text).join(' ')})`);
+}
+
 /** The theme changed: every drawing that has colors of its own draws again. */
-const recolor = () => { for (const draw of themed) draw(); };
+const recolor = () => { readable(); for (const draw of themed) draw(); };
 if (typeof document !== 'undefined') {
+  readable();
   new MutationObserver(recolor).observe(document.head, { childList: true, characterData: true, subtree: true });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
 }
