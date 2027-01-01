@@ -1,0 +1,516 @@
+{
+  "id": "hiding",
+  "title": "Hiding who and what",
+  "about": "What can be seen though all is encrypted, and how a single person disappears in many",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "hiding-locked-size",
+      "title": "A locked parcel still has a size",
+      "about": "Fill up pages until their lengths say nothing any more",
+      "minutes": 5,
+      "plain": "Traffic analysis and padding",
+      "also": ["metadata", "traffic analysis", "padding", "what can my provider see", "encrypted but visible", "website fingerprinting", "message length", "side channel"],
+      "needs": ["who-can-read-it"],
+      "guess": {
+        "ask": "You read a page over an encrypted connection. Somebody listens on the way. What can they still measure?",
+        "options": ["How much was sent, and when", "Which words you read", "Nothing at all"],
+        "right": 0,
+        "then": "Encryption makes the content unreadable. But something travels, and how much and when can be measured."
+      },
+      "move": {
+        "visual": "computers-hiding-sizes",
+        "say": "A site with six pages. All is encrypted, and a listener sees only [b:how long] the answer is. Pull the [a:page] you open, and on the right the [e:ladder]: each page is filled up to its next rung.",
+        "tasks": [
+          { "check": "jobs", "ask": "Open the page **Jobs**, in such a way that the listener knows it.", "done": "Of these six pages only Jobs has this length. Nobody broke the encryption. The length was enough." },
+          { "check": "three", "ask": "Pull the [e:ladder] to a height where at least three pages fit what is seen. Stay below 73 kB.", "done": "Now the listener can only say: one of these. What was filled in is encrypted too, so nobody sees where the page ends." },
+          { "check": "all", "ask": "Make all six pages look alike.", "done": "From 73 kB on, the longest page, they all have the same length. The price: much more is sent than is read." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Encryption hides **what** is in a message. It doesn't hide by itself **how long** it is, **when** it goes and **between whom**. These data about a message are called **metadata**, and working with them is **traffic analysis**.",
+          "Often they say a lot. If somebody calls a doctor at night and the hospital right after, a listener can guess why without hearing a word.",
+          "Against the length helps **padding**: filling up with empty data before encrypting. The standard for https allows it, but leaves it to the programs whether and how much. More filling hides better and costs more."
+        ],
+        "formula": "\\text{sent} = \\text{next multiple of } \\e{\\text{rung}} \\ge \\text{page}",
+        "terms": [["Metadata", "Data about a message: from whom, to whom, when and how much"], ["Padding", "Empty data that is added so that the length says less"]],
+        "more": ["The pages and their sizes are invented. A real page comes in many parts, and the sizes of all of them together say more than one. A higher ladder isn't always better: at 66 kB the page Jobs is alone again, and at 50 kB it isn't. The moment of sending is another trace, see [[hiding-leaving-together]]."]
+      },
+      "questions": [
+        {
+          "ask": "An app fills each encrypted message up to the next multiple of 100 bytes. A message has 230 bytes. How many bytes are sent?",
+          "number": 300,
+          "hint": "Which multiples of 100 are next to 230?",
+          "why": "200 is too short, so it goes up to 300. All messages from 201 to 300 bytes look alike."
+        },
+        {
+          "ask": "A messenger encrypts all messages from end to end. What can its maker still know?",
+          "options": ["What you write on weekdays", "Whom you write to, and when", "What is in your pictures"],
+          "right": 1,
+          "why": ["The day changes nothing. The content is encrypted.", "Messages have to be delivered, so the service sees between whom they go, unless it is built to hide that, too.", "Pictures are encrypted like the texts."]
+        },
+        {
+          "ask": "In a form the answer is sent encrypted, as \"yes\" or as \"no\". The lengths differ by one letter. What helps?",
+          "options": ["A longer key", "Encrypting twice", "Filling both up to the same length"],
+          "right": 2,
+          "why": ["The key protects the content. The length stays as it is.", "Then both are encrypted twice, and one is still longer.", "Then both look the same from outside."]
+        },
+        {
+          "ask": "Three pages have 20, 50 and 90 kB. Each is filled up to 90 kB. All three are opened once. How many kB are sent that nobody needs?",
+          "number": 110,
+          "unit": "kB",
+          "hint": "How many kB is each page short of 90?",
+          "why": "70 + 40 + 0 = 110 kB. That is the price for three pages that look alike."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Four encrypted pages have 12, 18, 33 and 39 kB. Each is filled up to the next multiple of 20 kB. How many different lengths does a listener see?",
+          "number": 2,
+          "hint": "Fill up each of the four.",
+          "why": "20, 20, 40 and 40: two lengths, and behind each of them two pages."
+        },
+        {
+          "ask": "A page has 130 kB, and it is filled up to the next multiple of 50 kB. How many kB are added?",
+          "number": 20,
+          "unit": "kB",
+          "hint": "The next multiple of 50 after 130 is 150.",
+          "why": "150 − 130 = 20 kB."
+        },
+        {
+          "ask": "What does metadata mean, for a phone call?",
+          "options": ["What was said", "Who called whom, when and how long", "How good the sound was"],
+          "right": 1,
+          "why": ["That is the content.", "Data about the call, without a word of it.", "That belongs to the content, as the one who listens hears it."]
+        },
+        {
+          "ask": "A camera at home sends encrypted video. When nothing moves it sends little, and when somebody walks by it sends much. What can a listener outside learn without the key?",
+          "options": ["Who walked by", "When somebody is at home and moves", "Nothing, as it is encrypted"],
+          "right": 1,
+          "why": ["For that the picture is needed, and it is encrypted.", "The amount rises and falls with the movement. Sending the same amount all the time would hide it.", "The content is hidden. The amount isn't."]
+        },
+        {
+          "ask": "Pages are filled up so that 8 of them have the same length. A listener sees this length once. All 8 are opened equally often. What is the chance, in percent, that a guess is right?",
+          "number": 12.5,
+          "unit": "%",
+          "hint": "One of eight.",
+          "why": "1 ÷ 8 = 0.125, which is 12.5%."
+        },
+        {
+          "ask": "Why doesn't each program fill up everything to the same large length?",
+          "options": ["It is forbidden in the standard for https", "Then much more has to be sent, and it gets slow", "Filled up data can't be encrypted"],
+          "right": 1,
+          "why": ["It is allowed, and left to the programs.", "A short message would be as long as the longest. So hidden and quick pull in opposite directions.", "It is encrypted together with the rest."]
+        }
+      ],
+      "keep": "Encryption hides what is said. How much, when and with whom can still be seen, unless something is done about that, too.",
+      "sources": ["RFC 8446: TLS 1.3, appendix E.3 (Traffic Analysis)", "David Chaum, Untraceable Electronic Mail, Return Addresses, and Digital Pseudonyms, 1981"]
+    },
+    {
+      "id": "hiding-three-relays",
+      "title": "Through three hands",
+      "about": "Lead a message past the watchers, one layer at a time",
+      "minutes": 5,
+      "plain": "Onion routing",
+      "also": ["tor", "tor browser", "onion", "anonymous browsing", "relay", "exit node", "hide my ip address", "anonymity network", "better than a vpn"],
+      "needs": ["who-can-read-it", "hiding-locked-size"],
+      "guess": {
+        "ask": "A message goes to a site over three helpers. Each knows only from whom it came and to whom it goes next. Which helper knows that you visit the site?",
+        "options": ["The first", "The last", "None of them"],
+        "right": 2,
+        "then": "The first knows you, the last knows the site, and the one between them knows neither."
+      },
+      "move": {
+        "visual": "computers-hiding-relays",
+        "say": "A message goes from you over three relays to a site, in [b:three layers]. Each relay takes one off. One [c:watcher] has a relay in each row. Pull the [e:way] sideways.",
+        "tasks": [
+          { "check": "middle", "ask": "Let only the **middle** relay of the way be a [c:watched] one.", "done": "It took a layer off and found the next relay's address. It knows two relays, and neither you nor the site." },
+          { "check": "ends", "ask": "Now let the **first** and the **last** be watched.", "done": "One end knows you, and the other the site. What goes in there comes out here, at the same time and of the same size. So the two can be joined." },
+          { "check": "none", "ask": "Lead the way past all three watched relays.", "done": "Now the watcher knows nothing of this message. In real life nobody sees which relays are watched, so programs choose by chance, and change the way from time to time." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Your computer wraps the message in [b:three layers] of encryption, one for each relay. The first relay can open only the outer one. Inside it finds the address of the second, and something it can't read. It is the same at each relay, so this is called **onion routing**.",
+          "So **no single relay knows both**, you and the site. With a VPN one company knows both, and you have to trust it.",
+          "The weak point is the two ends. Whoever watches both can compare time and amount. And behind the last relay the message goes on as it is: without https the last relay can read it. If you log in with your name, the site knows you all the same."
+        ],
+        "terms": [["Relay", "A computer that passes messages on"], ["Layer", "An encryption that only one relay can take off"]],
+        "more": ["The rings are drawn at the middle of each stretch. With 12 relays the watcher has one in four here. Large networks can have thousands, run by many different people. The first relay is kept for a longer time on purpose: whoever chose a new one each time would sooner or later meet a watched one. Answers come back the same way, and each relay adds its layer."]
+      },
+      "questions": [
+        {
+          "ask": "A message goes over three relays and starts with three layers of encryption. How many layers are left between the second and the third relay?",
+          "number": 1,
+          "hint": "Each relay takes one layer off.",
+          "why": "3 − 2 = 1. The third relay takes off the last one."
+        },
+        {
+          "ask": "In onion routing, what does the last of three relays know?",
+          "options": ["Which site is visited, but not by whom", "Who visits the site", "Neither the site nor the relay before it"],
+          "right": 0,
+          "why": ["It hands the message to the site. Where it came from before the second relay, it doesn't know.", "Only the first relay sees your address.", "It knows its two neighbors: the second relay and the site."]
+        },
+        {
+          "ask": "One in 10 relays is watched, by the same people. First and last relay are chosen by chance. In one of how many cases are both watched? Take the two choices as independent.",
+          "number": 100,
+          "hint": "Multiply the two chances.",
+          "why": "$\\frac{1}{10} \\cdot \\frac{1}{10} = \\frac{1}{100}$, so in one of 100 cases."
+        },
+        {
+          "ask": "Somebody uses onion routing and logs in to a shop with their own name. What does the shop know?",
+          "options": ["Nothing, as the address is hidden", "Who it is, but not from which address", "Only the address of the first relay"],
+          "right": 1,
+          "why": ["The address is hidden, but the name was typed in.", "The way hides where you are. What you say about yourself it can't hide.", "It sees the address of the last relay."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Four friends pass on a letter in envelopes, each one inside the next. Each friend opens one and finds the name of the next person. How many envelopes does the sender need, if the letter itself has none?",
+          "number": 4,
+          "hint": "One for each friend.",
+          "why": "Each of the four opens exactly one. The last finds the open letter and the address."
+        },
+        {
+          "ask": "Why does onion routing make pages slower?",
+          "options": ["Each layer makes the page much longer", "The way is longer, and relays share their lines", "The site answers more slowly on purpose"],
+          "right": 1,
+          "why": ["A layer adds only little.", "Each message takes a detour over three computers, which can stand far apart.", "The time is lost on the way, and not at the site."]
+        },
+        {
+          "ask": "Who can read an unencrypted page (http, without the s) that is opened by onion routing?",
+          "options": ["The first relay", "The middle relay", "The last relay"],
+          "right": 2,
+          "why": ["It sees two more layers that it can't open.", "It sees one more layer that it can't open.", "It takes off the last layer, and then the page lies open. So https is needed here, too."]
+        },
+        {
+          "ask": "A network has 20 relays. A way goes over three different ones, in a certain order. How many ways are there?",
+          "number": 6840,
+          "hint": "20 for the first, then 19, then 18.",
+          "why": "20 · 19 · 18 = 6840."
+        },
+        {
+          "ask": "What is the difference between a VPN and onion routing with three relays?",
+          "options": ["With a VPN one company sees both ends, with relays nobody has to", "A VPN encrypts, and relays don't", "With a VPN the site sees your address"],
+          "right": 0,
+          "why": ["A VPN moves your trust to one place. Three relays share it out.", "Both encrypt. Relays even do it in layers.", "It sees the address of the VPN's server."]
+        },
+        {
+          "ask": "You send a message of 3 MB over three relays at 15:02:10. At the last relay 3 MB go out at 15:02:11, and nothing else. What can somebody conclude who sees both ends?",
+          "options": ["Nothing, as all was encrypted", "That both belong together, very likely", "What was in the message"],
+          "right": 1,
+          "why": ["Layers hide the content, and not the time and the amount.", "Same size and nearly the same time. Against that many others would have to send at once.", "The content is still encrypted."]
+        }
+      ],
+      "keep": "With three relays no single one knows both who you are and what you visit. Whoever watches both ends can still join them.",
+      "sources": ["Tor Specifications: A short introduction to Tor", "Tor Project, Support: What attacks remain against onion routing?"]
+    },
+    {
+      "id": "hiding-leaving-together",
+      "title": "Leaving in a crowd",
+      "about": "Hold messages back, and let them go at one moment",
+      "minutes": 5,
+      "plain": "Mix network",
+      "also": ["mixnet", "mix network", "anonymity set", "anonymous email", "timing attack", "chaum", "batching", "cover traffic", "electronic voting"],
+      "needs": ["hiding-three-relays"],
+      "guess": {
+        "ask": "Somebody watches the door of a house with one way in and one way out. You go through it. When is it hardest to tell which of the people coming out is you, if all wear the same coat?",
+        "options": ["When you walk through quickly", "When you wait inside and leave together with many", "When you go through alone at night"],
+        "right": 1,
+        "then": "Whoever comes out right after you went in is you. Among ten who leave at once, it could be any of them."
+      },
+      "move": {
+        "visual": "computers-hiding-crowd",
+        "say": "Messages come in at a station, one of them [a:yours]. Time runs down. Inside, all are made to look different and equally long. Pull the [e:door] to set how long it stays shut.",
+        "tasks": [
+          { "check": "two", "ask": "Now yours leaves alone. Pull the [e:door] until it leaves with at least one other.", "done": "Two or more leave at the same moment, in a mixed-up order. A watcher can no longer be sure which is yours." },
+          { "check": "four", "ask": "Get a crowd of at least 6, and wait 10 seconds at most.", "done": "Now a guess is right in one of 6 cases at best. You paid for it with a wait of 10 seconds at most." },
+          { "check": "quiet", "ask": "Choose **Little comes in**. Get a crowd of 4 again.", "done": "Now it takes more than half a minute. Where there are few people, you have to wait for a crowd, or go without." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Layers hide where a message goes, but not **when**. What comes in and goes out again at once can be joined by the clock. A **mix** takes this away: it collects messages, changes how they look, makes them equally long, and lets them go all at once in a mixed-up order.",
+          "The messages among which yours could be any one are your **crowd**. Its size is a measure of how well you are hidden.",
+          "There is a price: **waiting**. For a letter or a vote that is fine. For a page that should open now, it isn't. So Tor, a well-known network for reading pages, doesn't mix, and stays open to a comparison of both ends."
+        ],
+        "formula": "\\text{chance of a right guess} = \\frac{1}{\\b{\\text{crowd}}}",
+        "terms": [["Mix", "A station that passes messages on in groups, changed and in a mixed-up order"], ["Anonymity set", "The crowd: all those who could have been it"]],
+        "more": ["The times are invented. The guess of 1 in the crowd holds if the watcher knows nothing else, and if the others are really other people: whoever sends all the others knows which one is yours. That is why messages go over several mixes. Some networks also send empty messages, so that there is a crowd at night, too."]
+      },
+      "questions": [
+        {
+          "ask": "A mix lets 20 messages go at once, all equally long. One is yours, and a watcher knows nothing else. What is the chance, in percent, that a guess at yours is right?",
+          "number": 5,
+          "unit": "%",
+          "hint": "1 divided by 20.",
+          "why": "1 ÷ 20 = 0.05, which is 5%."
+        },
+        {
+          "ask": "A mix lets 10 messages go at once, but doesn't make them equally long. Yours is the longest by far. How large is your crowd?",
+          "number": 1,
+          "hint": "What does a watcher see before and after the mix?",
+          "why": "The longest that goes in is the longest that comes out. So yours is known, with all the others around it."
+        },
+        {
+          "ask": "Each second 3 messages come in at a mix. It opens its door every 20 seconds. How many leave together?",
+          "number": 60,
+          "hint": "What comes in during 20 seconds?",
+          "why": "3 · 20 = 60."
+        },
+        {
+          "ask": "Why is a mix used for votes and letters rather than for video calls?",
+          "options": ["A video can't be encrypted", "Votes are longer than calls", "A call can't wait for a crowd"],
+          "right": 2,
+          "why": ["It can, and it is.", "They are much shorter.", "A call bears only a fraction of a second. A vote can wait for hours."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Every minute 2 messages come in at a mix. It waits until 10 are there, then lets them go. How many minutes does that take?",
+          "number": 5,
+          "unit": "min",
+          "hint": "Divide 10 by 2.",
+          "why": "10 ÷ 2 = 5 minutes."
+        },
+        {
+          "ask": "30 letters leave a mix together. Somebody sent 29 of them only in order to find yours. How large is your crowd for this person?",
+          "number": 1,
+          "hint": "Which letters does this person know?",
+          "why": "29 are known, so the one left is yours. A crowd needs other, independent people."
+        },
+        {
+          "ask": "What does a mix have to do besides waiting?",
+          "options": ["Change how each message looks, and their order", "Read each message and check it", "Write down who sent what"],
+          "right": 0,
+          "why": ["Otherwise a watcher could compare what goes in with what comes out.", "It can't even read them. They have further layers.", "That would be a list for everyone who breaks in."]
+        },
+        {
+          "ask": "A mix opens its door every 60 seconds. A message comes in 45 seconds after the last opening. How many seconds does it wait?",
+          "number": 15,
+          "unit": "s",
+          "hint": "When does the door open next?",
+          "why": "60 − 45 = 15 seconds."
+        },
+        {
+          "ask": "At night hardly anyone uses a certain network for anonymous letters. What helps those who do?",
+          "options": ["A longer key for the night", "Stations that send empty messages, too", "Sending the same letter twice"],
+          "right": 1,
+          "why": ["The key protects the content, and not the time.", "From outside they look like real ones, so they make the crowd larger.", "Twice the same at both ends is easier to see, not harder."]
+        },
+        {
+          "ask": "Two mixes in a row are run by different people. One of them secretly writes down what goes in and what comes out. Is your message known?",
+          "options": ["Yes, one list is enough", "No, if the other mix is honest", "Only if both are fast"],
+          "right": 1,
+          "why": ["It shows one half of the way. At the other mix the trace is lost in a crowd.", "One honest mix on the way is enough to break the trace, so messages go over several.", "Speed doesn't matter here. It matters what is written down."]
+        }
+      ],
+      "keep": "Nobody is hidden alone. What leaves together with many others, equally long and in a mixed-up order, is hard to follow.",
+      "sources": ["David Chaum, Untraceable Electronic Mail, Return Addresses, and Digital Pseudonyms, Communications of the ACM, 1981", "Tor Project, Support: What attacks remain against onion routing?"]
+    },
+    {
+      "id": "hiding-few-facts",
+      "title": "A few facts make one person",
+      "about": "Know two things more exactly, and see who is left",
+      "minutes": 5,
+      "plain": "Re-identification",
+      "also": ["anonymous data", "anonymized", "pseudonym", "k-anonymity", "re-identification", "browser fingerprint", "quasi-identifier", "data protection", "gdpr", "what can they find out about me"],
+      "guess": {
+        "ask": "A list has no names, only date of birth, sex and postal code. For how many people in the US did a study with the census of 2000 find that these three fit nobody else?",
+        "options": ["About 1 in 1000", "About 1 in 20", "More than half"],
+        "right": 2,
+        "then": "It was about 63%. An earlier study with the census of 1990 found 87%. Each of the three fits many people, but all three together often fit only one."
+      },
+      "move": {
+        "visual": "computers-hiding-facts",
+        "say": "400 people of a small town, each a point: to the right the age, upward where they live. One is [a:you]. The edges say how exactly your [b:age] and your [e:home] are known. Pull them.",
+        "tasks": [
+          { "check": "alone", "ask": "Pull both edges in until only you are left.", "done": "Two harmless facts, and only you fit. No name was needed." },
+          { "check": "crowd", "ask": "Now make both coarser, until at least 20 people fit again.", "done": "Nobody was taken out of the list. The facts only got coarser, and you are one of many again." },
+          { "check": "third", "ask": "A third fact gets known: choose **Third: glasses**. See to it that at least 20 people fit all the same.", "done": "About one in four wears glasses here. So for a crowd of 20 the other two facts have to stay much coarser than without the third." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each fact leaves only a **share** of the people. Several facts multiply their shares, and the number left falls quickly. That is why a list without names isn't anonymous yet: whoever knows a few facts about you from elsewhere finds your line.",
+          "What helps: leave facts out, or make them **coarser**, a decade for a birthday, a region for a street. A rule for it: at least $k$ people have to fit each line (**k-anonymity**).",
+          "For yourself: a made-up name hides little if date of birth, place and school stand beside it. Give a site only what it needs."
+        ],
+        "formula": "\\text{left} = \\text{all} \\cdot \\b{\\text{share}_1} \\cdot \\e{\\text{share}_2} \\cdot \\dots",
+        "terms": [["Re-identification", "Finding out whose line it is in a list without names"], ["k-anonymity", "At least k people look alike in the list"]],
+        "more": ["The people are invented and spread evenly. In real towns they aren't: a very old person, or one in a lonely house, is found sooner. The formula holds for facts that have nothing to do with each other. And a crowd doesn't always protect: if all 20 who fit have the same illness, it is known of you, too."]
+      },
+      "questions": [
+        {
+          "ask": "A town has 36 000 people. Half are women. One in 360 has her birthday on a certain day of the year (rounded). How many women have their birthday on this day, on average?",
+          "number": 50,
+          "hint": "First take half, then divide by 360.",
+          "why": "36 000 ÷ 2 = 18 000, and 18 000 ÷ 360 = 50. With the year of birth it is mostly one or none."
+        },
+        {
+          "ask": "A hospital wants to give data to researchers. It takes out the names and leaves date of birth, postal code and the day of each visit. Is the list anonymous?",
+          "options": ["Yes, as there is no name in it", "No, few facts like these often fit only one person", "Yes, if the list is long enough"],
+          "right": 1,
+          "why": ["A name is only one way to find somebody.", "A neighbor knows all three, and finds the line with the illness.", "A longer list has more people, but each with such exact facts."]
+        },
+        {
+          "ask": "Which answer to \"How old are you?\" gives away least and still says that you may join a club from 16 on?",
+          "options": ["Born on 3 May", "17 years and 4 months", "16 or older"],
+          "right": 2,
+          "why": ["It says nothing about the 16, but a lot about you.", "This is more exact than needed.", "It says what the club has to know, and fits very many people."]
+        },
+        {
+          "ask": "800 people are in a list. A first fact fits a tenth of them, and a second one, which has nothing to do with it, a fifth. How many fit both, on average?",
+          "number": 16,
+          "hint": "800 ÷ 10, and of that a fifth.",
+          "why": "80 fit the first, and 80 ÷ 5 = 16 fit both."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A website can see ten settings of your browser. Each of them splits the people into two halves, and none has to do with the others. Into how many groups do the ten split them?",
+          "number": 1024,
+          "hint": "Double it ten times.",
+          "why": "$2^{10} = 1024$. Settings together can be as good as a name, without any cookie."
+        },
+        {
+          "ask": "In a list each line fits at least 5 people. In a new version, age is given in years and not in decades. What happens?",
+          "options": ["More people fit each line", "Nothing, as there are still no names", "Some lines may fit only one person"],
+          "right": 2,
+          "why": ["The more exact a fact is, the fewer fit.", "Names weren't what protected. The crowd did.", "The crowd of 5 is split by age. The rule has to be checked again."]
+        },
+        {
+          "ask": "1 000 000 people live in a city. Four facts that have nothing to do with each other fit one in ten each. How many people fit all four, on average?",
+          "number": 100,
+          "hint": "Divide by 10 four times.",
+          "why": "1 000 000 ÷ 10 ÷ 10 ÷ 10 ÷ 10 = 100."
+        },
+        {
+          "ask": "You write in a forum under a made-up name. Which of these gives you away most?",
+          "options": ["That you like music", "Your street and your birthday", "That it rained today"],
+          "right": 1,
+          "why": ["That fits millions.", "Both together often fit one person only.", "That fits everyone in a whole region."]
+        },
+        {
+          "ask": "Places of a phone are stored without a name, hour by hour, for a month. Why does that often show whose phone it is?",
+          "options": ["Where it is at night and during the day fits hardly anyone else", "A phone sends its owner's name with each place", "Places can't be stored without a name"],
+          "right": 0,
+          "why": ["Home and school or work: two places, and mostly one person.", "In this list there is none. It isn't needed.", "They can. It only doesn't help much."]
+        },
+        {
+          "ask": "200 people fit your facts in a list. Then one more fact is added, which fits 1 in 8. How many people fit now, on average?",
+          "number": 25,
+          "hint": "Divide by 8.",
+          "why": "200 ÷ 8 = 25."
+        }
+      ],
+      "keep": "Each fact leaves only a share of the people, and a few together often leave one. A list without names isn't anonymous yet.",
+      "sources": ["Philippe Golle, Revisiting the Uniqueness of Simple Demographics in the US Population, 2006", "Latanya Sweeney, Simple Demographics Often Identify People Uniquely, 2000", "NIST SP 800-226: Guidelines for Evaluating Differential Privacy Guarantees, section 1.1"]
+    },
+    {
+      "id": "hiding-noisy-survey",
+      "title": "Answers with a little chance",
+      "about": "No single answer can be trusted, and the result still holds",
+      "minutes": 5,
+      "plain": "Randomized response",
+      "also": ["differential privacy", "randomized response", "noise", "sensitive questions", "epsilon", "survey about secrets", "census privacy", "plausible deniability", "private statistics"],
+      "needs": ["hiding-few-facts"],
+      "guess": {
+        "ask": "\"Did you ever copy homework?\" Before answering, each person tosses a coin, and half of them have to say what a second toss tells them. Is the survey worthless now?",
+        "options": ["Yes, a part of the answers is wrong", "No, it is known how many wrong ones chance makes", "Only if somebody tells on the others"],
+        "right": 1,
+        "then": "Chance adds about as many \"yes\" as \"no\". That can be taken off the result again, but not off a single answer."
+      },
+      "move": {
+        "visual": "computers-hiding-wheel",
+        "say": "People are asked if they ever copied homework. Each turns a wheel first, unseen. On [d:truth] they answer truly, else they say what the wheel says. Pull the [e:edge] of its fields.",
+        "tasks": [
+          { "check": "half", "ask": "Let the wheel decide about half of the answers.", "done": "Somebody here says yes? It may be true, or the wheel said so. Nobody can be blamed for a yes." },
+          { "check": "few", "ask": "Choose **100 people**. Give the wheel more, until the [b:worked back] result is more than 10 points off the truth.", "done": "Too much chance for so few people. Each of them is well hidden, and so is the result." },
+          { "check": "many", "ask": "Now choose **10 000 people**, and leave the wheel at half or more.", "done": "The result is within 3 points of the truth again. A single yes still says little, but among many, chance evens out." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Say the wheel decides the share $p$ of the answers. Half of these are \"yes\", so it adds $\\frac{p}{2}$ to the yes answers. Take that off, divide by the part that answered truly, and what is left is about the [b:true share].",
+          "A single answer stays uncertain **forever**, even for those who do the survey, and even if their list is stolen. That is more than a promise to keep it safe.",
+          "This is a simple form of **differential privacy**: chance is added, in an amount that is known, so that the result is nearly the same whether you are in it or not. More chance protects better and blurs more, and more people make the result sharper."
+        ],
+        "formula": ["\\a{\\text{yes}} = (1 - p) \\cdot \\b{\\text{true}} + \\frac{p}{2}", "\\b{\\text{true}} = \\frac{\\a{\\text{yes}} - p / 2}{1 - p}"],
+        "terms": [["Noise", "Chance that is added on purpose, in a known amount"], ["Differential privacy", "A rule: whether one person takes part may change the result only within set limits"]],
+        "more": ["The people are invented: exactly 30% have done it. In real life nobody would know. This is one draw by chance, and a lucky one: 10 000 people with a wheel at 80% are typically off by 2 or 3 points, and 100 people with a wheel at half by about 10. Often the noise is added to the finished result instead. Then less is needed, but you have to trust whoever collects the answers."]
+      },
+      "questions": [
+        {
+          "ask": "1000 people are asked with a wheel: half of them answer truly, a quarter have to say yes and a quarter have to say no. How many yes answers come from the wheel alone, on average?",
+          "number": 250,
+          "hint": "A quarter of 1000.",
+          "why": "1000 ÷ 4 = 250. They say yes, whatever is true for them."
+        },
+        {
+          "ask": "1000 people are asked. About 250 of the yes answers come from a wheel, and about 500 people answered truly. In all, 400 say yes. What percentage of the people have really done it, about?",
+          "number": 30,
+          "unit": "%",
+          "hint": "How many yes answers are left for the 500 who answered truly?",
+          "why": "400 − 250 = 150 of 500, and that is 30%."
+        },
+        {
+          "ask": "In a survey with such a wheel, Ben's answer is \"yes\". The list gets stolen. What does the thief know about Ben?",
+          "options": ["That he has done it", "That he hasn't done it", "Little: the wheel may have said it"],
+          "right": 2,
+          "why": ["People who never did it say yes, too, when the wheel tells them.", "A yes makes it a bit more likely, and not less.", "And nobody can find it out later, as the wheel's turn wasn't written down."]
+        },
+        {
+          "ask": "A teacher wants to ask 12 pupils with such a wheel. What is the trouble?",
+          "options": ["With so few, chance doesn't even out", "With so few, the wheel can't be turned", "With so few, all answers are true"],
+          "right": 0,
+          "why": ["The result could be off by 30 points or more. Protection by noise needs many people.", "It can be turned as often as one likes.", "About half of the answers still come from the wheel."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Each person tosses a coin. Heads: answer truly. Tails: toss again, and say yes for heads and no for tails. Somebody has never done it. In what percentage of cases does this person say yes?",
+          "number": 25,
+          "unit": "%",
+          "hint": "First tails, then heads.",
+          "why": "$\\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{4}$, so in 25% of cases."
+        },
+        {
+          "ask": "Each person tosses a coin. Heads: answer truly. Tails: toss again, and say yes for heads and no for tails. Nobody has ever done it. What percentage of yes answers comes out, about?",
+          "number": 25,
+          "unit": "%",
+          "hint": "Where can a yes come from?",
+          "why": "Only from the coins: tails, then heads, a quarter. Worked back that gives (25 − 25) ÷ 0.5 = 0."
+        },
+        {
+          "ask": "A survey is made with a wheel that decides 20% of the answers, half of them yes. 42% say yes. What percentage have really done it, about?",
+          "number": 40,
+          "unit": "%",
+          "hint": "Take off 10, then divide by 0.8.",
+          "why": "42 − 10 = 32, and 32 ÷ 0.8 = 40."
+        },
+        {
+          "ask": "Each day a school publishes the exact average height of all its pupils and their number. One day a single pupil joins. What can somebody work out from two days?",
+          "options": ["Nothing, as an average hides everyone", "The new pupil's height", "The height of each pupil"],
+          "right": 1,
+          "why": ["A single average does. Two exact ones, before and after, have a difference.", "Average times number, once before and once after: the difference is this one height. A little noise would prevent it.", "Only the difference shows, and that is one person."]
+        },
+        {
+          "ask": "Noise is added to a count before it is published. What happens if the noise is made twice as large?",
+          "options": ["It protects single people better, and the count gets less exact", "The count gets more exact", "Nothing, as noise evens out in one number"],
+          "right": 0,
+          "why": ["You can't have both in full. How much of each is a decision.", "More chance never makes one number more exact.", "It evens out over many answers. One published number has one noise."]
+        },
+        {
+          "ask": "Why does a person answer more honestly with the wheel?",
+          "options": ["The wheel can tell who is lying", "A yes can't be held against them", "The answer isn't counted"],
+          "right": 1,
+          "why": ["It knows nothing of the kind. It only gives orders.", "Everybody may say: the wheel told me to. So there is less reason to lie.", "It is counted like all the others."]
+        }
+      ],
+      "keep": "A known amount of chance hides each single answer, and among many people the true share can still be worked back.",
+      "sources": ["Cynthia Dwork, Aaron Roth, The Algorithmic Foundations of Differential Privacy, section 3.2", "NIST SP 800-226: Guidelines for Evaluating Differential Privacy Guarantees, section 4.2.2"]
+    }
+  ]
+}
