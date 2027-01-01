@@ -66,7 +66,7 @@ visual('things-elevator-grip', (stage) => {
   }
   function slide() { if (holds()) return; slid = true; if (stage.calm) up = iron > cabin() ? RISE : 0; else run.go(); }
   stage.drawn(draw);
-  stage.numbers(() => { const [a, b] = [cabin(), other()]; return `Heavy side: ${is(Math.max(a, b) / Math.min(a, b))} times the light one | Grip: up to ${GRIP} times`; });
+  stage.numbers(() => { const [a, b] = [cabin(), other()]; return `Heavy side ${is(Math.max(a, b) / Math.min(a, b))} times the light one | Grip: up to ${GRIP} times`; });
   stage.handle({
     at: spot,
     to: (x, y) => { let by = Math.atan2(x - WX, WY - y) / TAU - turn; by -= Math.round(by); roll(by); },
