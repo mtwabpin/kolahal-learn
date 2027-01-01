@@ -1,0 +1,520 @@
+{
+  "id": "nix-building",
+  "title": "Nix: building",
+  "about": "From a recipe to a program: how Nix builds, downloads, borrows and changes packages",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "build-recipe",
+      "title": "First the recipe, then the thing",
+      "about": "Pull an expression down in two steps",
+      "minutes": 5,
+      "guess": {
+        "ask": "A Nix expression describes a package. Nix works out its value. Is the package built now?",
+        "options": ["Yes, that is what the value is", "No, there is only a recipe for it", "Only if it is small"],
+        "right": 1,
+        "then": "Working out an expression gives a recipe. Carrying it out is a second step, maybe later, or on another computer."
+      },
+      "move": {
+        "visual": "programming-build-recipe",
+        "say": "Pull the grip down. The first step works out the [e:recipe], the second carries it out.",
+        "tasks": [
+          { "check": "recipe", "ask": "Pull the expression down one step, to its recipe.", "done": "The recipe says what is needed, what to run, and where the result will be. Nothing is built yet." },
+          { "check": "built", "ask": "Pull on, down into the store.", "done": "Now the command has run. Its result is at the place that the recipe named." },
+          { "check": "both", "ask": "Choose goodbye, and build this one too.", "done": "Another text makes another recipe, with another place. The other result is still there." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The recipe is called a **derivation**. It names its inputs, a program that builds (the **builder**) with its arguments, and the path of the result. On disk it is a file in the store that ends in `.drv`.",
+          "**Evaluating** turns an expression into derivations. Nothing is compiled or run for it. **Building**, in Nix's words also \"realising\", runs the builder. It gets the path of the result in the variable `$out` and has to put something there."
+        ],
+        "terms": [
+          ["Derivation", "A recipe for one build: inputs, builder, arguments, and the path of the result"],
+          ["`$out`", "The path in the store that the builder writes its result to"]
+        ],
+        "more": [
+          "The hashes in the drawings are short and made up, real ones have 32 characters. `runCommand` belongs to nixpkgs. Under it, as under every package, is `derivation`, which is part of Nix. `nix-instantiate` does the first step alone, `nix-store --realise` the second, and `nix-build` and `nix build` do both.",
+          "An expression can also ask for the result of a build while it is evaluated (import from derivation). Then the two steps are mixed."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The command in this recipe has a mistake in it. When is it noticed?",
+          "code": ["runCommand \"note\" { }", "  \"ecko hello > $out\""],
+          "options": ["When the expression is evaluated", "When the recipe is built", "Never, the file is empty then"],
+          "right": 1,
+          "why": ["For Nix the command is a text. It evaluates without an error.", "Only then a shell reads the text, and it knows no command `ecko`. The build fails.", "The command fails, and with it the build. No result is kept."]
+        },
+        {
+          "ask": "Here `word` was never defined. When is this noticed?",
+          "code": ["runCommand \"note\" { }", "  \"echo ${word} > $out\""],
+          "options": ["When the expression is evaluated", "When the recipe is built"],
+          "right": 0,
+          "why": ["`${word}` is filled in by Nix while it works out the text: undefined variable 'word'.", "It doesn't get that far. Without the value of `word` there is no recipe."]
+        },
+        {
+          "ask": "You evaluate the recipe of a large browser. Roughly what does it cost?",
+          "options": ["Hours, as for compiling it", "Seconds, and no compiler runs", "Nothing, it isn't even read"],
+          "right": 1,
+          "why": ["Compiling belongs to building.", "The expressions of the browser and of all that it needs are worked out, and the recipes written down.", "The expressions have to be read and worked out to get the recipe."]
+        },
+        {
+          "ask": "You change the text in an expression from hello to goodbye, build, change it back to hello, and build again. How often does the builder run in all, if the store was empty at the start and hello was built first?",
+          "number": 2,
+          "hint": "Which path does the last recipe name, and what is there?",
+          "why": "Once for hello, once for goodbye. The third time the recipe names the path of the first result, and that is there."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does a derivation **not** hold?",
+          "options": ["The inputs of the build", "The path of the result", "The finished program"],
+          "right": 2,
+          "why": ["Without them it couldn't be built.", "It is worked out together with the recipe.", "The program comes into being when the recipe is carried out."]
+        },
+        {
+          "ask": "How does a builder know where to put its result?",
+          "options": ["Always in the folder /usr/bin", "From the variable `$out`", "It asks the user"],
+          "right": 1,
+          "why": ["Nix puts nothing there. Each result has a path of its own.", "Nix sets it to the path that the recipe names.", "A build runs without anybody being asked."]
+        },
+        {
+          "ask": "Two people evaluate the same expression with the same nixpkgs, both for the same kind of computer. What do they get?",
+          "options": ["The same recipe with the same path", "Recipes with different hashes", "The same recipe, but different paths for the result"],
+          "right": 0,
+          "why": ["The same inputs give the same recipe, and the path of the result follows from it.", "The hash comes from what goes in, and that is the same.", "The path of the result is in the recipe."]
+        },
+        {
+          "ask": "A build runs to its end without an error, but never writes anything to `$out`. What does Nix say?",
+          "options": ["The build has failed", "The result is an empty file"],
+          "right": 0,
+          "why": ["The recipe promised a result at this path. Without one the build doesn't count.", "Nix doesn't make up a result. The builder has to write it."]
+        },
+        {
+          "ask": "From one expression 6 recipes come out. For 4 of them the result is in the store already. How many builders run?",
+          "number": 2,
+          "hint": "What does Nix do when the path is there?",
+          "why": "6 − 4 = 2. What is at its path already isn't built again."
+        },
+        {
+          "ask": "Why is it useful that evaluating and building are two steps?",
+          "options": ["One can see what would be built before building it", "The program runs faster later", "The recipe needs no inputs then"],
+          "right": 0,
+          "why": ["The list of recipes and paths is there first. They can be compared, looked up in a cache, or sent to another computer.", "How fast it runs depends on how it was compiled.", "The inputs are named in the recipe. They are only needed later."]
+        }
+      ],
+      "keep": "Evaluating writes the recipe, building carries it out. The path of the result is known in between.",
+      "sources": ["Nix Reference Manual: Derivations, and Store Derivation and Deriving Path", "nixpkgs manual: Trivial build helpers", "Eelco Dolstra, The Purely Functional Software Deployment Model (2006)"]
+    },
+    {
+      "id": "build-sandbox",
+      "title": "A room with nothing else in it",
+      "about": "Pull up a wall, and see what the build forgot to ask for",
+      "minutes": 5,
+      "guess": {
+        "ask": "A program builds on your computer. On another one the same build stops. Why, most likely?",
+        "options": ["The other computer is too slow", "It used something that happened to be on yours", "Programs are made for one computer only"],
+        "right": 1,
+        "then": "A build takes what it finds. Nobody notices, until it is missing."
+      },
+      "move": {
+        "visual": "programming-build-sandbox",
+        "say": "The build on the right needs two programs. Change the computer, pull up the [a:wall], or pull [b:python3] into the room.",
+        "tasks": [
+          { "check": "other", "ask": "Try the same build on the other computer.", "done": "There is no python3 on this one. Nobody had written down that the build needs it." },
+          { "check": "wall", "ask": "Go to your own computer and pull the wall up.", "done": "Now it stops here as well. What is installed can't be seen from the room." },
+          { "check": "named", "ask": "With the wall up, pull python3 into the room.", "done": "It is named as an input now, and Nix brings it along. So the build works on both computers." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Nix builds in a **sandbox**. The builder sees its inputs with all that belongs to them, an empty folder to work in, and hardly anything else: not your files, not `/usr/bin`, not the network.",
+          "So an input that was forgotten makes the build fail, on your own computer too. That sounds like a drawback and is the point: **a recipe that builds here has named what it needs**, and has a good chance of building elsewhere."
+        ],
+        "terms": [
+          ["Sandbox", "A closed-off place in which a program sees only what it was given"],
+          ["Impurity", "Something from outside that changes a build without being named as an input"]
+        ],
+        "more": [
+          "This is how it is on Linux, where the sandbox is on by default. On macOS it is off by default. Also without it a package from nixpkgs gets a `PATH` with its inputs only, unlike the build \"by hand\" in the drawing. The next lesson shows the one kind of build that has the network.",
+          "`nativeBuildInputs` is a name from nixpkgs, for tools that run during the build. A C compiler is there without being named. And two builds in a sandbox can still differ in some bits: by the clock, the number of processor cores, or chance."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A build script reads `~/.gitconfig`. By hand it works. What happens in Nix's sandbox on Linux?",
+          "options": ["It reads the file of the user who started the build", "The file isn't there", "It reads the file and Nix adds it to the inputs"],
+          "right": 1,
+          "why": ["Home folders can't be seen from the sandbox.", "Nobody named it as an input, and nothing of your home folder is in the room.", "Nix never adds inputs by itself. What is needed has to be written down."]
+        },
+        {
+          "ask": "During an ordinary build in the sandbox, a tool wants to download a library. What happens?",
+          "options": ["It fails, as there is no network", "It works, but slowly", "It works the first time only"],
+          "right": 0,
+          "why": ["An ordinary build has no network. What was at an address yesterday may be something else today.", "There is no way out of the sandbox, slow or fast.", "The first time is no different from the others."]
+        },
+        {
+          "ask": "Your build fails in the sandbox with: cmake: command not found. What is the right cure?",
+          "options": ["Install cmake on your computer", "Name cmake as an input", "Turn the sandbox off"],
+          "right": 1,
+          "why": ["The build doesn't see what is installed.", "Then it is in the room, here and on every other computer.", "Then the recipe still has its gap, and it shows on another computer."]
+        },
+        {
+          "ask": "A build needs 5 tools. 3 are named in the recipe. The other 2 are installed on your computer. How many of the 5 does the build find in the sandbox?",
+          "number": 3,
+          "hint": "What does the room hold?",
+          "why": "Only what is named. Being installed doesn't help the other 2. (That none of the 3 brings one of them along is assumed here.)"
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What can a build see in Nix's sandbox?",
+          "options": ["Its inputs and what those need", "All of the store", "Everything that the user may read"],
+          "right": 0,
+          "why": ["These paths are put into the room, and an empty folder to work in.", "A path that is in the store but not among the inputs isn't shown, or a forgotten input would go unnoticed.", "The user's files stay outside."]
+        },
+        {
+          "ask": "\"It works on my machine.\" What does a sandbox do about this?",
+          "options": ["It makes all machines the same", "It makes the build fail on yours too, if something wasn't named", "It copies your machine to the others"],
+          "right": 1,
+          "why": ["The machines stay different. The build doesn't see the differences.", "So the person who can mend it sees the mistake first.", "Only the named inputs are brought along."]
+        },
+        {
+          "ask": "A library is in the store, because another package needs it. Your recipe uses it but doesn't name it. What happens in the sandbox?",
+          "options": ["It is found, as it is in the store", "It isn't found"],
+          "right": 1,
+          "why": ["Being in the store isn't enough. Only what belongs to the inputs is in the room.", "It would be missing on a computer without that other package, so it counts as missing here."]
+        },
+        {
+          "ask": "Which of these can still make two builds in a sandbox come out different?",
+          "options": ["The browser that is installed", "The time of day, written into the program", "The files in the user's home folder"],
+          "right": 1,
+          "why": ["It is outside and can't be seen.", "The clock can be read in the sandbox too. Many build tools are told a fixed time instead.", "They are outside and can't be seen."]
+        },
+        {
+          "ask": "A colleague's recipe builds in the sandbox on her computer. You have the same kind of computer, but hardly anything is installed on it. What do you have to install by hand before you build it?",
+          "options": ["Everything that she has", "The tools that are named in the recipe", "Nothing but Nix"],
+          "right": 2,
+          "why": ["The build doesn't see what she has either.", "Nix brings these itself, as they are inputs.", "All that the build needs is named, and Nix fetches or builds it."]
+        },
+        {
+          "ask": "A recipe names 4 inputs. Together these need 9 more packages, all different. How many packages does the build see?",
+          "number": 13,
+          "hint": "An input that can't find its own libraries is of no use.",
+          "why": "4 + 9 = 13. With each input comes all that it needs itself."
+        }
+      ],
+      "keep": "In the sandbox a build sees only its inputs. So a forgotten one is noticed at once.",
+      "sources": ["Nix Reference Manual: nix.conf, the option sandbox", "nixpkgs manual: The Standard Environment"]
+    },
+    {
+      "id": "build-fetch",
+      "title": "A download that can't surprise",
+      "about": "Check a file against the hash you know already",
+      "minutes": 5,
+      "guess": {
+        "ask": "Builds in the sandbox have no network. How can Nix still fetch source code, and safely?",
+        "options": ["From addresses that never change", "The recipe says which hash it must have", "It asks the user about each file"],
+        "right": 1,
+        "then": "When it is known what must come out, any way will do. The result is checked."
+      },
+      "move": {
+        "visual": "programming-build-fetch",
+        "say": "Pull the file from its address down to the recipe. It gets into the store only if its hash is the one that is written there.",
+        "tasks": [
+          { "check": "right", "ask": "Fetch the file.", "done": "It has the hash that the recipe asks for, so it is the right file." },
+          { "check": "changed", "ask": "Fetch it a year later, on another computer.", "done": "Somebody has replaced the file. Its hash is another one, so the build stops." },
+          { "check": "taken", "ask": "You have checked the new file. Pull its hash into the recipe.", "done": "Now the recipe asks for this file. That was your decision, and it can be seen." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **fixed-output derivation**: a recipe in which the hash of the **result** is given. \"The fingerprint of a file\" shows what such a hash is. In the sandbox, it is the one kind of build that may use the network.",
+          "That is safe, because the way doesn't matter. Whether the file comes from its first address, from a copy elsewhere or from a cache: with the right hash it is the right file. With a wrong one the build stops with **hash mismatch**."
+        ],
+        "terms": [
+          ["Fixed-output derivation", "A build whose result has to have a hash that is known beforehand"],
+          ["Hash mismatch", "The result has another hash than the recipe says"]
+        ],
+        "more": [
+          "The path of such a file comes from its name and the hash, not from the address. For all other builds it comes from the inputs. The hash of the content and the one in the store path are two different ones, here both short and made up.",
+          "If the file is in the store, Nix doesn't look at the address again. Who changes only the address, and not the name or the hash, gets the old file without an error. This happens with `fetchFromGitHub` from nixpkgs, which names a download `source` by default."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "You change only the address in this recipe, to another server with the very same file. What about the path in the store?",
+          "code": ["fetchurl {", "  url = \"https://example.org/a.zip\";", "  hash = \"sha256-k3f9…\";", "}"],
+          "options": ["It stays the same", "It becomes another one"],
+          "right": 0,
+          "why": ["The name of the file and the hash are the same, and the path comes from these. So nothing that uses the file is built again.", "For ordinary builds every input counts. Here the result is known, and the way to it doesn't matter."]
+        },
+        {
+          "ask": "You raise the version in the address from a-1.0.zip to a-1.1.zip, but leave the hash and the name `source` as they are. The old file is in your store. What happens?",
+          "options": ["Nix fetches version 1.1", "Nix stops with a hash mismatch", "Nix goes on with version 1.0"],
+          "right": 2,
+          "why": ["The path for this name and hash is there already, so nothing is fetched.", "That would come if it fetched the file. But the path is there already.", "Name and hash are those of the old file, and it is in the store. That is why one changes the hash first."]
+        },
+        {
+          "ask": "Somebody breaks into a server and puts harmful code into a program's source file. Many recipes point to this file, with the hash from before. What do those get who build now?",
+          "options": ["The harmful file", "The old file, or an error"],
+          "right": 1,
+          "why": ["Its hash is another one, so it isn't let into the store.", "With this hash there is only the file from before, in their store or in a cache. If nobody has it any more, the build stops."]
+        },
+        {
+          "ask": "10 computers fetch the same file with the same recipe. 7 have it in their store already. At the address the file has been replaced. No cache has it. On how many computers does the build stop?",
+          "number": 3,
+          "hint": "Who looks at the address at all?",
+          "why": "Only the 3 without the file fetch it, and get the wrong one. The other 7 don't notice anything."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Why may a build with a fixed hash use the network in the sandbox, when others may not?",
+          "options": ["Downloads are always small", "Its result is checked, whatever way it took", "Its address never changes"],
+          "right": 1,
+          "why": ["Some are very large. That isn't the reason.", "If something else comes back, it is noticed. For an ordinary build nobody knows beforehand what should come out.", "Addresses do change. For that there is the hash."]
+        },
+        {
+          "ask": "What is compared when a file was fetched?",
+          "options": ["Its length and its date", "The hash of its content with the one in the recipe", "Its name with the one in the address"],
+          "right": 1,
+          "why": ["Two different files can have the same length, and a date can be set.", "One changed letter gives another hash.", "A name says nothing about the content."]
+        },
+        {
+          "ask": "You write a recipe for a program and don't know the hash yet. What do many people do?",
+          "options": ["Put in a wrong hash, and read the right one in the error", "Leave the network on for all builds", "Take the hash of a similar program"],
+          "right": 0,
+          "why": ["The error names both: the hash that was specified, and the one that was got. Then you trust the file as it is at this moment.", "Then no build would be checked any more.", "Another file has another hash."]
+        },
+        {
+          "ask": "You copy the hash from the error message into the recipe. What do you know about the file then?",
+          "options": ["That it holds no harmful code", "That nobody gets another file with this recipe"],
+          "right": 1,
+          "why": ["A hash says which file it is, not whether it is a good one.", "Whether it is the right one you have to find out yourself, for example from the hash that the makers publish."]
+        },
+        {
+          "ask": "How is the path of an ordinary build worked out, and how the one of a fixed-output build?",
+          "options": ["Both from the result alone", "Both from the inputs and the address", "First from the inputs, second from the hash"],
+          "right": 2,
+          "why": ["The result of an ordinary build isn't known beforehand.", "For a fixed-output build the address is an input, and changing it doesn't change the path.", "The second also from its name. So the address can change, and the path stays."]
+        },
+        {
+          "ask": "A recipe has 6 source files, each with a hash. 2 of them have been replaced at their addresses. Your store is empty and there is no cache. How many of the 6 get into it?",
+          "number": 4,
+          "hint": "What happens to a file with a wrong hash?",
+          "why": "6 − 2 = 4. The other two are refused, and the program can't be built."
+        }
+      ],
+      "keep": "Say beforehand which hash must come out, and any way to get the file is fine.",
+      "sources": ["Nix Reference Manual: Derivation Outputs and Types of Derivations", "nixpkgs manual: Fetchers"]
+    },
+    {
+      "id": "build-cache",
+      "title": "Has somebody built it already?",
+      "about": "Ask a cache for a path before you build it",
+      "minutes": 5,
+      "guess": {
+        "ask": "Nix has a recipe for each package. Yet a large browser is there in a minute or two. How?",
+        "options": ["Small parts are compiled very fast", "It is fetched, as its path is known already", "It is an older version that comes with Nix"],
+        "right": 1,
+        "then": "The recipe names the path of its result. So one can ask who has it."
+      },
+      "move": {
+        "visual": "programming-build-cache",
+        "say": "Pull the [e:question] over to one of the two caches. Each answers with the paths it has.",
+        "tasks": [
+          { "check": "ask", "ask": "Ask cache.nixos.org.", "done": "It has three of the four, and they are copied. The fourth is your own program." },
+          { "check": "team", "ask": "Get notes from your team's cache.", "done": "With its key in your list, its signature counts. Without it, notes would be built here." },
+          { "check": "patch", "ask": "Put a patch into openssl, and ask cache.nixos.org again.", "done": "openssl and all that stands on it have other hashes now. These three are built here." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **binary cache** is a server with finished store paths. Nix works out the path, asks for its hash, and copies the result if it is there. This is called **substituting**. What isn't there is built here, from the same recipe.",
+          "A path comes from the inputs (\"A hash of all that goes in\"), so nobody can see from it whether the content is right. For this there is a **signature**: the cache signs with its secret key, and Nix checks it with the public key in its list. Without a trusted key Nix leaves the offer aside, with a warning, and goes on looking."
+        ],
+        "terms": [
+          ["Binary cache", "A server that hands out store paths that are built already"],
+          ["Signature", "Shows that a certain key has vouched for this content"]
+        ],
+        "more": [
+          "Nix asks the caches in its list by itself, one after another. By default only cache.nixos.org is there, with its key. Not every user may add a cache or a key: who does so lets others put programs on the computer.",
+          "Files with a fixed hash (\"A download that can't surprise\") need no signature, as they can be checked themselves. What you have built with your own patch you can put into a cache for others."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "You build a package that is in the cache, but with one flag for the compiler changed. What happens?",
+          "options": ["It is fetched, and the flag is set afterwards", "It is built here", "It is fetched, and the flag is ignored"],
+          "right": 1,
+          "why": ["Compiled code can't be changed like that.", "The flag is an input. So the hash is another one, and the cache doesn't know it.", "Then you would get something else than the recipe says. Another recipe has another path."]
+        },
+        {
+          "ask": "A cache offers a path, but it is signed with a key that isn't in your list. What does Nix do?",
+          "options": ["It copies the path, as the hash in it is right", "It doesn't use it, and builds the path if nobody else has it", "It adds the key to the list"],
+          "right": 1,
+          "why": ["The hash in the path comes from the inputs. It doesn't say whether the content is right.", "An offer without a trusted signature counts as none.", "Whom you trust is your decision. Otherwise the list would be of no use."]
+        },
+        {
+          "ask": "What has to be there before Nix can ask a cache?",
+          "options": ["The finished package, to compare it", "The path, and that comes from evaluating", "Only the name and the version"],
+          "right": 1,
+          "why": ["Then there would be nothing left to ask for.", "The recipe is worked out first, in seconds, and it names the path.", "There can be many builds of one version, with different inputs. The hash tells them apart."]
+        },
+        {
+          "ask": "A program needs 40 packages. 2 of them are in your store already. Of the others, the cache has 37. How many are built here?",
+          "number": 1,
+          "hint": "The 2 in your store aren't asked for.",
+          "why": "40 − 2 = 38 are missing, and 37 of them come from the cache. So 1 is built."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Without any cache, could you still have the same packages?",
+          "options": ["Yes, they would be built from their recipes", "No, Nix only copies finished programs"],
+          "right": 0,
+          "why": ["A cache saves time. It can be left out, as long as the source files can still be fetched.", "Nix builds from recipes. Copying is the short way, when somebody has gone it before."]
+        },
+        {
+          "ask": "Why does a cache sign what it hands out?",
+          "options": ["So that it is smaller on the way", "So that you can check who vouches for the content", "So that nobody else can read it"],
+          "right": 1,
+          "why": ["A signature makes nothing smaller.", "The path doesn't tell you that. The signature and a key you trust do.", "A signature doesn't hide anything. That would be encryption."]
+        },
+        {
+          "ask": "Library A is used by 12 programs in your system. You patch A. All of them were fetched from the cache before. How many packages does your computer have to build now, if nothing else uses A or these programs?",
+          "number": 13,
+          "hint": "A itself has changed too.",
+          "why": "A and the 12 programs: 13 other hashes that the cache doesn't know."
+        },
+        {
+          "ask": "You and a colleague use the same recipe and the same nixpkgs. She has built it and put it into your team's cache, whose key you trust. What does your computer do?",
+          "options": ["It builds it as well, to be safe", "It works out the same path and fetches it"],
+          "right": 1,
+          "why": ["With a trusted signature it isn't built again.", "Same inputs, same path. So her work can be found."]
+        },
+        {
+          "ask": "Who can put harmful programs on your computer through a binary cache?",
+          "options": ["Anybody who knows a path's hash", "Somebody who has the secret key of a cache you trust", "Nobody, as the hash in the path shows it"],
+          "right": 1,
+          "why": ["The hash is no secret. Without a trusted signature Nix doesn't take the path.", "What is signed with it is taken. So one trusts few keys.", "The hash comes from the inputs, not from the content."]
+        },
+        {
+          "ask": "One package takes 50 minutes to build and 1 minute to fetch. A team of 8 needs it, each on a computer of their own. How many minutes of work do the computers save in all, if one of them builds it and the other 7 fetch it, instead of each building it?",
+          "number": 343,
+          "unit": "min",
+          "hint": "8 × 50 on one side, 50 + 7 × 1 on the other.",
+          "why": "400 − 57 = 343."
+        }
+      ],
+      "keep": "Ask who has the path before you build it. A trusted signature makes the answer count.",
+      "sources": ["Nix Reference Manual: nix.conf, the options substituters, trusted-public-keys and require-sigs", "Nix Reference Manual: Serving a Nix store via HTTP"]
+    },
+    {
+      "id": "build-override",
+      "title": "Change it without copying the recipe",
+      "about": "A change in the right place, a sheet over all packages",
+      "minutes": 6,
+      "guess": {
+        "ask": "The recipe of curl is in nixpkgs, where you can't write. How do you best get curl with one more patch?",
+        "options": ["Copy the recipe and change the copy", "Say only what should be different", "Change the files of curl in the store"],
+        "right": 1,
+        "then": "A function makes the package. It can be called with something changed, and the rest stays."
+      },
+      "move": {
+        "visual": "programming-build-override",
+        "say": "Pull the two [d:changes] to the place where they belong: to the [a:arguments] of curl, or into its [e:recipe].",
+        "tasks": [
+          { "check": "argument", "ask": "curl should do without Kerberos. Pull this change to where it belongs.", "done": "`gssSupport` is an argument, so `override` sets it. git still uses the first curl." },
+          { "check": "recipe", "ask": "Pull the patch to where it belongs, too.", "done": "`patches` is a line of the recipe, so `overrideAttrs` sets it. git still uses the first curl." },
+          { "check": "overlay", "ask": "Pull the overlay over the set of packages.", "done": "All see the changed curl now, so git is another one. nano doesn't use curl." }
+        ]
+      },
+      "name": {
+        "text": [
+          "**override** calls the package's function again with other [a:arguments]. **overrideAttrs** changes the attributes of the [e:recipe]: patches, version, flags. Both give a new package, and the old one stays.",
+          "An **overlay** is a function `final: prev: { … }` that puts changed packages into the set itself. `prev` is the set before this overlay, `final` the one in the end, with all overlays. So everything that uses curl gets the changed one, and is built again, as in \"A change goes up\"."
+        ],
+        "terms": [
+          ["`override`", "Changes the arguments of the function"],
+          ["`overrideAttrs`", "Changes the attributes of the recipe"],
+          ["Overlay", "A layer over the whole set"]
+        ],
+        "more": [
+          "All three come from nixpkgs, not from Nix itself. The recipe of curl is shortened in the drawing. `gssSupport` is for logging in with Kerberos, which large networks use.",
+          "In an overlay, take the package that you change from `prev`. With `final.curl` in the place of curl it would be made from itself: infinite recursion. Everything else may come from `final`."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Another package is called `app` and uses curl. You write this. Which curl does `app` use?",
+          "code": ["myCurl = curl.override {", "  gssSupport = false;", "};"],
+          "options": ["The one without Kerberos", "The one with Kerberos, as before"],
+          "right": 1,
+          "why": ["Nobody told `app` about `myCurl`. It is a second package beside the first.", "`override` changes no package. It makes another one."]
+        },
+        {
+          "ask": "Which one adds a patch to the recipe of git and keeps the patches that are there?",
+          "options": ["`git.override { patches = [ ./a.patch ]; }`", "`git.overrideAttrs (old: { patches = old.patches ++ [ ./a.patch ]; })`", "`git.overrideAttrs { patches = [ ./a.patch ]; }`"],
+          "right": 1,
+          "why": ["`patches` isn't one of git's arguments. Nix says: called with unexpected argument 'patches'.", "`old` has the attributes as they were, and `++` joins the two lists.", "This puts a new list in the place of the old one."]
+        },
+        {
+          "ask": "Two overlays lie over each other, the second over the first. What is `y` in the end?",
+          "code": ["(final: prev: {", "  x = 1;  y = final.x + 1; })", "(final: prev: {", "  x = prev.x + 10; })"],
+          "number": 12,
+          "hint": "`final.x` is the x after both overlays.",
+          "why": "The second makes x = 1 + 10 = 11. `y` looks at the final x, so it is 11 + 1 = 12."
+        },
+        {
+          "ask": "You patch openssl with an overlay. Why does the computer then build for hours?",
+          "options": ["Overlays make each build slower", "Very many packages stand on openssl, and each gets another hash", "All packages in nixpkgs are built again"],
+          "right": 1,
+          "why": ["A build takes as long as before.", "The cache doesn't know these paths. With `override` only your own openssl would be built.", "Only those you use, and of these only the ones that stand on openssl."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A package is made by the function `{ lib, withGui ? true }: …`. How do you get it without its window?",
+          "options": ["With `override { withGui = false; }`", "With `overrideAttrs { withGui = false; }`", "By deleting files from the store"],
+          "right": 0,
+          "why": ["`withGui` is an argument of the function.", "That would only put an attribute of this name into the recipe. The function has looked at its argument before.", "The store is never changed by hand. The path would promise something that isn't there any more."]
+        },
+        {
+          "ask": "In an overlay you write `curl = final.curl.overrideAttrs …`. What happens?",
+          "options": ["curl gets the change twice", "Nix stops: infinite recursion", "It works as with `prev`"],
+          "right": 1,
+          "why": ["It never gets to a first curl that could be changed.", "`final.curl` is the very curl that is being defined here. It would be needed to make itself.", "`prev.curl` is the curl before this overlay. That one is there already."]
+        },
+        {
+          "ask": "You want to try a patched curl for a minute. What does the least work?",
+          "options": ["An overlay for all packages", "`curl.overrideAttrs` alone"],
+          "right": 1,
+          "why": ["Then everything that uses curl is built again as well.", "One package is built. All others stay as they are."]
+        },
+        {
+          "ask": "A function gives `a + b`, and `b` is 2 if nobody says otherwise. It was called with `a = 1`. You call `override { b = 10; }` on the result. What comes out?",
+          "number": 11,
+          "hint": "Which of the two arguments stays?",
+          "why": "`a = 1` stays as it was, `b` is 10 now: 1 + 10 = 11."
+        },
+        {
+          "ask": "Why is changing a package like this better than copying its recipe?",
+          "options": ["The package builds faster", "You still get updates of the recipe", "The hash stays the same"],
+          "right": 1,
+          "why": ["The changed package is built like any other.", "Your part says only what is different. The rest is taken from nixpkgs each time.", "Something has changed, so the hash is another one."]
+        },
+        {
+          "ask": "In your system 30 packages use the library libpng, directly or through others. With an overlay you add a patch to libpng. How many packages get another path, libpng included?",
+          "number": 31,
+          "hint": "libpng itself changes too.",
+          "why": "30 + 1 = 31. All others keep their paths."
+        }
+      ],
+      "keep": "override changes the arguments, overrideAttrs the recipe, and an overlay what all the others see.",
+      "sources": ["nixpkgs manual: Overriding, and Overlays", "nix.dev: Package parameters and overrides with callPackage"]
+    }
+  ]
+}
