@@ -1,0 +1,869 @@
+{
+  "id": "flux-around",
+  "title": "Flux and circulation",
+  "about": "What goes through a surface and around its rim, in five pictures",
+  "level": "Second year of engineering",
+  "lessons": [
+    {
+      "id": "flux-net-stream",
+      "title": "How much goes through a net",
+      "about": "Flux, when a stream isn't uniform",
+      "minutes": 5,
+      "plain": "Flux integral",
+      "also": [
+        "surface integral",
+        "flux across a curve",
+        "volume flow rate",
+        "discharge of a river",
+        "v dot n",
+        "normal vector",
+        "flow through a surface",
+        "vector surface integral"
+      ],
+      "needs": [
+        "flux-through-frame",
+        "many-line-integral"
+      ],
+      "guess": {
+        "ask": "Two nets close off a whole stream from bank to bank. One is straight across, the other slanted and twice as long. Through which one does more water flow in a second?",
+        "options": [
+          "The straight one",
+          "The long one",
+          "The same through both"
+        ],
+        "right": 2,
+        "then": "All the water of the stream has to pass each of them. The longer net is hit at a slant, so each meter of it gets less."
+      },
+      "move": {
+        "visual": "engineering-math-flux-net",
+        "say": "Pull both ends of the net. The stream is 4 m wide, and slow near its banks. The colored area is the water that goes through the net in one second.",
+        "tasks": [
+          {
+            "check": "whole",
+            "ask": "Make the net catch the whole stream: 4 m³/s.",
+            "done": "It reaches from bank to bank. With A at the lower bank and B at the upper one, the arrow on the net points downstream, and the flux is plus."
+          },
+          {
+            "check": "long",
+            "ask": "Make the net at least 5 m long, with the same 4 m³/s.",
+            "done": "A longer net, but not one liter more. On a slant, less goes through each meter."
+          },
+          {
+            "check": "none",
+            "ask": "Lay the net so that nothing goes through it.",
+            "done": "Along the stream, water only runs past it. However long it is, the flux is 0."
+          },
+          {
+            "check": "back",
+            "ask": "Turn the net over, until the flux is −1 m³/s or lower.",
+            "done": "Now A is above B, and the arrow on the net points upstream. The water comes through from the other side."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Where a stream isn't uniform or a surface is bent, cut the surface into small pieces. Each has an arrow of length 1 that stands upright on it, the **normal** $\\vec{n}$. Only the part of the speed along this arrow goes through: $\\vec{v} \\cdot \\vec{n}$.",
+          "Times the area of the piece, and added up over all pieces, this is the **flux**. For a speed it is a volume for each second.",
+          "A surface has two sides, and you choose which way $\\vec{n}$ points. The other choice turns the sign around."
+        ],
+        "formula": [
+          "\\Phi = \\int \\vec{v} \\cdot \\vec{n} \\, dA",
+          "\\text{here:} \\; \\Phi = 1 \\, \\text{m} \\cdot \\int_A^B v(y) \\, dy"
+        ],
+        "more": [
+          "The net is straight and reaches 1 m down. The speed is $v = 1.5 \\cdot (1 - \\frac{y^2}{4})$ m/s, with $y$ in meters from the middle of the stream. It is a chosen model with the shape of slow, smooth flow between two walls. The water all runs one way, so only the heights $y$ of both ends count.",
+          "The mesh of the net is taken as so wide that it doesn't slow the water. [[flux-through-frame|A frame in a uniform field]] is the simpler case. Instead of $\\vec{n} \\, dA$ many books write $d\\vec{A}$."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Water flows evenly at 2 m/s. A net of 3 m² is turned so that its normal is at 60° to the flow. What is the flux in m³/s?",
+          "number": 3,
+          "unit": "m³/s",
+          "hint": "$\\cos 60° = 0.5$.",
+          "why": "$2 \\cdot 3 \\cdot \\cos 60° = 3$ m³/s."
+        },
+        {
+          "ask": "A net stands straight across a stream. Through 1 m² of it the water runs at 0.5 m/s, through 2 m² at 1.5 m/s. What is the flux in m³/s?",
+          "number": 3.5,
+          "unit": "m³/s",
+          "hint": "Each part by itself, then add up.",
+          "why": "$0.5 \\cdot 1 + 1.5 \\cdot 2 = 3.5$ m³/s."
+        },
+        {
+          "ask": "The flux through a net is 5 m³/s. Then the other side of the net is chosen as its front. What is the flux now?",
+          "options": [
+            "−5 m³/s",
+            "5 m³/s",
+            "0"
+          ],
+          "right": 0,
+          "why": [
+            "All normals point the other way, so each $\\vec{v} \\cdot \\vec{n}$ changes its sign.",
+            "The same water flows, but it now comes through against the normal.",
+            "The water still flows through the net."
+          ]
+        },
+        {
+          "ask": "A field points straight up, with the strength $x$ at each place. What is its flux up through the square on the ground with $x$ and $y$ from 0 to 2?",
+          "number": 4,
+          "hint": "$\\int_0^2 \\int_0^2 x \\, dx \\, dy$.",
+          "why": "$\\int_0^2 \\int_0^2 x \\, dx \\, dy = 2 \\cdot 2 = 4$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A channel carries 6 m³/s through a cross section of 4 m². What is the average speed of the water in m/s?",
+          "number": 1.5,
+          "unit": "m/s",
+          "hint": "Flux is average speed times area.",
+          "why": "6 ÷ 4 = 1.5 m/s. It may be faster in the middle and slower at the walls."
+        },
+        {
+          "ask": "Rain falls straight down. Over each square meter of ground, 3 liters come down in a minute. A slanted roof covers 10 m² of ground. How many liters fall on it in a minute?",
+          "number": 30,
+          "unit": "L",
+          "hint": "Only the ground that the roof covers counts.",
+          "why": "$3 \\cdot 10 = 30$ L. The roof is larger than 10 m², but the rain hits it at a slant."
+        },
+        {
+          "ask": "A field points straight away from the middle of a ball with radius 2, and has the strength 5 on all of its surface. What is the flux out of the ball? Round to a whole number.",
+          "number": 251,
+          "within": 0.5,
+          "hint": "The field is upright on the surface everywhere. The area is $4\\pi r^2$.",
+          "why": "$5 \\cdot 4\\pi \\cdot 2^2 = 251$."
+        },
+        {
+          "ask": "A field points straight up, with the strength $x^2 + y^2$. What is its flux up through the disk with radius 1 on the ground? Round to two decimals.",
+          "number": 1.57,
+          "within": 0.006,
+          "hint": "In polar coordinates: $r^2$, times $r \\, dr \\, d\\phi$.",
+          "why": "$\\int_0^{2\\pi} \\int_0^1 r^2 \\cdot r \\, dr \\, d\\phi$ $= \\frac{2\\pi}{4} = 1.57$."
+        },
+        {
+          "ask": "When is the flux of a stream through a small flat piece 0, although the water moves there?",
+          "options": [
+            "When the piece lies along the flow",
+            "When the piece stands straight across the flow",
+            "When the piece is turned over"
+          ],
+          "right": 0,
+          "why": [
+            "Then the velocity is at a right angle to the normal, and the water runs past.",
+            "Then the most goes through.",
+            "Then only the sign changes."
+          ]
+        },
+        {
+          "ask": "A net from bank to bank in a stream is replaced by one that bulges like a sail. Its edges are where they were. How does the flux change?",
+          "options": [
+            "It stays the same",
+            "It grows with the area",
+            "It shrinks"
+          ],
+          "right": 0,
+          "why": [
+            "What comes down the stream has to pass either net, as the water can't be squeezed and has no other way.",
+            "The area grows, but the water meets much of it at a slant.",
+            "Nothing holds the water back."
+          ]
+        }
+      ],
+      "keep": "Flux counts only what goes straight through each piece of a surface. More surface at a slant doesn't catch more.",
+      "sources": [
+        "OpenStax, Calculus Volume 3, section 6.6: Surface Integrals",
+        "OpenStax, Calculus Volume 3, section 6.2: Line Integrals (flux across a curve)"
+      ]
+    },
+    {
+      "id": "flux-made-inside",
+      "title": "What comes out was made inside",
+      "about": "The edge and the inside give one number",
+      "minutes": 5,
+      "plain": "Divergence theorem",
+      "also": [
+        "gauss's theorem",
+        "gauss theorem",
+        "ostrogradsky",
+        "volume integral of divergence",
+        "net outflow",
+        "closed surface",
+        "sources and sinks",
+        "conservation law"
+      ],
+      "needs": [
+        "divergence-box",
+        "flux-net-stream"
+      ],
+      "guess": {
+        "ask": "Each minute 10 m³ of cool air flow into a heated room. The pressure and all temperatures stay as they are. How much warm air flows out in a minute?",
+        "options": [
+          "Less than 10 m³",
+          "10 m³",
+          "More than 10 m³"
+        ],
+        "right": 2,
+        "then": "As much mass goes out as comes in. But warm air takes more room, so its volume is larger."
+      },
+      "move": {
+        "visual": "engineering-math-flux-ring",
+        "say": "Air flows to the right. It is [a:cooled] on the left and shrinks, and [b:warmed] on the right and swells. Pull the [e:ring] through it. Spikes show what flows [c:in] and [d:out], squares what each place gains or loses.",
+        "tasks": [
+          {
+            "check": "even",
+            "ask": "Put the ring where as much flows out as in.",
+            "done": "On the middle line. The left half of the ring loses as much volume as the right half gains."
+          },
+          {
+            "check": "warm",
+            "ask": "Find a place and a size with at least 2 m³/s more out than in.",
+            "done": "In the ring, air gains more volume than it loses. What is added inside goes out through the edge."
+          },
+          {
+            "check": "cool",
+            "ask": "Now get −3 m³/s or lower.",
+            "done": "The air in the ring shrinks. So more flows in than out."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Around a closed edge, count what goes out as plus and what comes in as minus. This total can be found without looking at the edge: add up what is **made inside**.",
+          "How much each small piece makes is the **divergence** of the flow, as in [[divergence-box|the lesson on sources and sinks]]. Between two pieces nothing is lost: what leaves one goes into the next. So only the outer edge is left.",
+          "In space the edge is a closed surface, and the ring a body of any shape. This is the **divergence theorem**, or Gauss's theorem."
+        ],
+        "formula": [
+          "\\oint \\vec{v} \\cdot \\vec{n} \\, dA = \\e{\\int \\nabla \\cdot \\vec{v} \\, dV}",
+          "\\text{here:} \\; \\nabla \\cdot \\vec{v} = \\frac{\\partial}{\\partial x} \\left( 1 + \\frac{x^2}{4} \\right) = \\frac{x}{2}"
+        ],
+        "more": [
+          "The flow is a chosen model, 1 m deep, with the speed $1 + \\frac{x^2}{4}$ m/s to the right and $x$ in meters from the middle line. At the same pressure, air gains volume where it is warmed and loses it where it is cooled. The spikes show the flow of 0.2 s.",
+          "The numbers come from two separate sums: one along the edge, and one of $\\frac{x}{2}$ over thin strips of the inside. A square twice as large in area stands for twice as much volume. The field needs a derivative everywhere inside."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The divergence of a flow is 0.5 in every place of a tank of 6 m³, in m³/s for each m³. How much more flows out than in, in m³/s?",
+          "number": 3,
+          "unit": "m³/s",
+          "hint": "It is the same everywhere, so multiply.",
+          "why": "$0.5 \\cdot 6 = 3$ m³/s."
+        },
+        {
+          "ask": "As much flows out of a closed surface as in. What does this say?",
+          "options": [
+            "What is made and what is lost inside add up to 0",
+            "Nothing moves inside",
+            "The divergence is 0 in every place inside"
+          ],
+          "right": 0,
+          "why": [
+            "Only the total is known.",
+            "A steady wind through it gives 0 too.",
+            "It may be plus in one half and minus in the other."
+          ]
+        },
+        {
+          "ask": "$\\vec{F} = (x^2, \\, 0, \\, 0)$. What is the flux out of the cube with $x$, $y$ and $z$ from 0 to 1?",
+          "number": 1,
+          "hint": "The divergence is $2x$.",
+          "why": "The divergence is $2x$, and $\\int_0^1 2x \\, dx = 1$. On the edge: 1 goes out at $x = 1$, and nothing comes in at $x = 0$."
+        },
+        {
+          "ask": "$\\vec{F} = (x, \\, y, \\, z)$. What is the flux out of a ball with radius 2? Round to one decimal.",
+          "number": 100.5,
+          "within": 0.051,
+          "hint": "The divergence is $1 + 1 + 1$.",
+          "why": "The divergence is 3, and the volume $\\frac{4}{3} \\pi \\cdot 8 = 33.51$. Together 100.5."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A pipe that is full of water splits in two. 5 L/s come in, and 2 L/s leave through one branch. How many L/s leave through the other?",
+          "number": 3,
+          "unit": "L/s",
+          "hint": "What comes in has to go out.",
+          "why": "Water hardly changes its volume, and none is made in the pipe. So out less in is 0: 5 − 2 = 3 L/s."
+        },
+        {
+          "ask": "A heap of compost has the shape of a ball with radius 1 m. Each m³ of it makes 30 W of heat, and all of it leaves evenly through the surface. How many W go through each m²?",
+          "number": 10,
+          "unit": "W",
+          "hint": "All heat made in the volume $\\frac{4}{3} \\pi r^3$ goes through the area $4 \\pi r^2$.",
+          "why": "$30 \\cdot \\frac{4}{3}\\pi = 40\\pi$ W, divided by $4\\pi$ m², is 10 W."
+        },
+        {
+          "ask": "$\\vec{F} = (3x, \\, 0, \\, 0)$. What is the flux out of a box with the sides 2, 1 and 3?",
+          "number": 18,
+          "hint": "Divergence times volume.",
+          "why": "The divergence is 3 and the volume 6."
+        },
+        {
+          "ask": "Two boxes stand wall to wall. 4 L/s more flow out of the first than in, and 7 L/s more out of the second. Seen as one box, how many L/s more flow out than in?",
+          "number": 11,
+          "unit": "L/s",
+          "hint": "Does the flow through the wall between them count for both together?",
+          "why": "4 + 7 = 11. What goes through the common wall leaves one and enters the other, so it cancels."
+        },
+        {
+          "ask": "Which field has no flux in total out of any closed surface?",
+          "options": [
+            "$(y, \\, z, \\, x)$",
+            "$(x, \\, 0, \\, 0)$",
+            "$(x, \\, y, \\, -z)$"
+          ],
+          "right": 0,
+          "why": [
+            "Each part doesn't change along its own direction, so the divergence is 0 everywhere.",
+            "Its divergence is 1.",
+            "Its divergence is $1 + 1 - 1 = 1$."
+          ]
+        },
+        {
+          "ask": "More flows into a region of air than out of it, and nothing in the region is lost. What can that mean?",
+          "options": [
+            "The air in it gets denser",
+            "The divergence of the flow is above 0 there",
+            "The surface has been chosen wrong"
+          ],
+          "right": 0,
+          "why": [
+            "The same space holds more and more air.",
+            "It is below 0: less goes out than in.",
+            "The theorem holds for every closed surface in a smooth field."
+          ]
+        }
+      ],
+      "keep": "Out less in, all around a closed surface, is what is made inside.",
+      "sources": [
+        "OpenStax, Calculus Volume 3, section 6.8: The Divergence Theorem",
+        "Wikipedia: Divergence (air that is heated or cooled)"
+      ]
+    },
+    {
+      "id": "flux-walk-area",
+      "title": "Walk around it, know its area",
+      "about": "A sum along the edge that measures the inside",
+      "minutes": 5,
+      "plain": "Green's theorem",
+      "also": [
+        "planimeter",
+        "shoelace formula",
+        "area from boundary",
+        "area from gps track",
+        "line integral around a region",
+        "closed curve area",
+        "swept area"
+      ],
+      "needs": [
+        "many-line-integral",
+        "many-inside-and-edge"
+      ],
+      "guess": {
+        "ask": "You walk once around a field and write down only your position, every few steps. Can the area of the field be found from that?",
+        "options": [
+          "Yes, for a field of any shape",
+          "Only if the field is a rectangle",
+          "No, you have to measure inside too"
+        ],
+        "right": 0,
+        "then": "The edge is enough. The closer together the positions are, the more exact the area."
+      },
+      "move": {
+        "visual": "engineering-math-flux-walk",
+        "say": "Pull the walker along the shore of the lake. A string leads from the post to the walker. It sweeps over the ground, and the swept area is counted.",
+        "tasks": [
+          {
+            "check": "most",
+            "ask": "Walk counterclockwise, to the right at first, until the string has swept the most.",
+            "done": "From here on the string turns back. What it sweeps then counts as minus."
+          },
+          {
+            "check": "round",
+            "ask": "Walk on, once around, back to the start.",
+            "done": "The land between the post and the lake was swept there and back, and cancels. The lake is left: 3000 m²."
+          },
+          {
+            "check": "back",
+            "ask": "Walk back, and once around the other way.",
+            "done": "The same area with a minus. The direction of the walk counts."
+          },
+          {
+            "check": "other",
+            "ask": "Put the post in the lake, and walk around counterclockwise.",
+            "done": "Again 3000 m². Where the post stands doesn't matter for a closed path."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "On a small step $(dx, dy)$ the string sweeps a thin triangle. Its area is $\\frac{1}{2} (x \\, dy - y \\, dx)$, with $x$ and $y$ measured from the post. It is plus when the string turns to the left, and minus when it turns back.",
+          "Once around, these small areas add up to the area inside. It is a sum along the edge that knows the inside.",
+          "**Green's theorem** says this for every smooth field $(P, Q)$: the sum around the edge, counterclockwise, is the curl added up inside. For $P = -\\frac{y}{2}$ and $Q = \\frac{x}{2}$ the curl is 1 everywhere, so the sum is the area."
+        ],
+        "formula": [
+          "A = \\frac{1}{2} \\oint (x \\, dy - y \\, dx)",
+          "\\oint (P \\, dx + Q \\, dy)",
+          "= \\int \\int \\left( \\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y} \\right) dx \\, dy"
+        ],
+        "more": [
+          "A **planimeter** is a tool that measures an area on a map in this way: a pin follows the edge, and a small wheel adds up. Software does the same with the corners of a shape.",
+          "The edge must not cross itself. In a figure eight, one half counts plus and the other minus."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A triangle has the corners $(0, 0)$, $(4, 1)$ and $(1, 3)$. From $(0, 0)$, only the side between the other two sweeps an area: $\\frac{1}{2} (x_1 y_2 - x_2 y_1)$. What is the area of the triangle?",
+          "number": 5.5,
+          "hint": "$x_1 = 4$, $y_1 = 1$, $x_2 = 1$, $y_2 = 3$.",
+          "why": "$\\frac{1}{2} (4 \\cdot 3 - 1 \\cdot 1) = 5.5$."
+        },
+        {
+          "ask": "The curl of $(0, \\, x)$ is 1 everywhere. A closed edge, gone around counterclockwise, has an area of 7 inside. What is $\\oint x \\, dy$?",
+          "number": 7,
+          "hint": "Curl times area.",
+          "why": "The curl 1 added up over the area 7."
+        },
+        {
+          "ask": "Somebody walks around a field clockwise and adds up $\\frac{1}{2} (x \\, dy - y \\, dx)$. What is the result?",
+          "options": [
+            "The area with a minus",
+            "The area",
+            "0"
+          ],
+          "right": 0,
+          "why": [
+            "Each small step goes the other way, so each part changes its sign.",
+            "That is so counterclockwise.",
+            "Around a field with an area it isn't 0."
+          ]
+        },
+        {
+          "ask": "What is $\\oint (-y \\, dx + x \\, dy)$, counterclockwise around a circle with radius 1? Round to two decimals.",
+          "number": 6.28,
+          "within": 0.006,
+          "hint": "It is twice the sum that gives the area.",
+          "why": "Twice the area: $2\\pi = 6.28$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$P = -y$ and $Q = 3x$. What is $\\oint (P \\, dx + Q \\, dy)$ counterclockwise around an area of 5?",
+          "number": 20,
+          "hint": "First $\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}$.",
+          "why": "The curl is $3 - (-1) = 4$, and $4 \\cdot 5 = 20$."
+        },
+        {
+          "ask": "What is $\\oint y \\, dx$, counterclockwise around an area of 6?",
+          "number": -6,
+          "hint": "The curl of $(y, \\, 0)$ is $-\\frac{\\partial P}{\\partial y}$.",
+          "why": "$P = y$ and $Q = 0$: the curl is −1, and $-1 \\cdot 6 = -6$."
+        },
+        {
+          "ask": "A string from the origin leads to a walker, who goes straight from $(3, 0)$ to $(3, 2)$. How large is the area that the string sweeps?",
+          "number": 3,
+          "hint": "What shape lies between the origin and the two places?",
+          "why": "A triangle with the base 3 and the height 2: $\\frac{1}{2} \\cdot 3 \\cdot 2 = 3$."
+        },
+        {
+          "ask": "A path has the shape of a figure eight. One loop has the area 5 and is gone around counterclockwise, the other has the area 3 and is gone around clockwise. What does $\\frac{1}{2} \\oint (x \\, dy - y \\, dx)$ give?",
+          "number": 2,
+          "hint": "Counterclockwise counts plus, clockwise minus.",
+          "why": "5 − 3 = 2."
+        },
+        {
+          "ask": "The sum of $\\frac{1}{2} (x \\, dy - y \\, dx)$ around a closed edge is taken from another origin. Why does the result stay?",
+          "options": [
+            "What is added on one part of the path is taken away on another",
+            "The new origin has to lie inside the edge, as the old one did",
+            "The values of $x$ and $y$ stay the same in every place"
+          ],
+          "right": 0,
+          "why": [
+            "A moved origin adds a constant times $\\oint dx$ and $\\oint dy$, and both are 0 on a closed path.",
+            "It may lie anywhere.",
+            "They change, but the change cancels on a closed path."
+          ]
+        },
+        {
+          "ask": "For which field is the sum around an edge **not** the area inside, counterclockwise?",
+          "options": [
+            "$(x, \\, 0)$",
+            "$(0, \\, x)$",
+            "$(-y, \\, 0)$"
+          ],
+          "right": 0,
+          "why": [
+            "Its curl is 0, so the sum is 0.",
+            "Its curl is $\\frac{\\partial x}{\\partial x} = 1$.",
+            "Its curl is $-\\frac{\\partial (-y)}{\\partial y} = 1$."
+          ]
+        }
+      ],
+      "keep": "Add up the right field along the edge, once around, and you have the area inside.",
+      "sources": [
+        "OpenStax, Calculus Volume 3, section 6.4: Green's Theorem (with a project on the planimeter)",
+        "Wikipedia: Planimeter"
+      ]
+    },
+    {
+      "id": "flux-bulge-surface",
+      "title": "A surface may bulge",
+      "about": "Only the rim decides, if no line begins or ends",
+      "minutes": 5,
+      "plain": "Stokes' theorem for curved surfaces",
+      "also": [
+        "stokes theorem",
+        "surface independence",
+        "flux of the curl",
+        "divergence of curl is zero",
+        "same boundary different surface",
+        "capping surface",
+        "vector potential",
+        "solenoidal field"
+      ],
+      "needs": [
+        "many-inside-and-edge",
+        "flux-made-inside"
+      ],
+      "guess": {
+        "ask": "Wind blows through a hoop. A thin net is stretched flat over the hoop, and later a deep bag of the same net hangs in it. The net doesn't slow the wind. Through which one does more air flow?",
+        "options": [
+          "Through the flat net",
+          "Through the deep bag",
+          "The same through both"
+        ],
+        "right": 2,
+        "then": "What goes through the hoop goes through the bag too. Where wind blows in through its side, it also goes out again."
+      },
+      "move": {
+        "visual": "engineering-math-flux-bulge",
+        "say": "A [e:skin] is held by a fixed ring. Pull its middle up or down. At [d:round dots] a line comes out on its upper side, at [c:square ones] on its lower side.",
+        "tasks": [
+          {
+            "check": "up",
+            "ask": "Pull the skin up until a line goes down through it, at its side.",
+            "done": "Such a line comes in at the side and goes out again elsewhere. It takes 1 away and adds 1. The total is still 12."
+          },
+          {
+            "check": "down",
+            "ask": "Pull the skin far below the ring.",
+            "done": "Another surface with the same rim, and the same total: 12."
+          },
+          {
+            "check": "past",
+            "ask": "Take the lines of a source, which begin at a point. Pull the skin up past this point.",
+            "done": "The total jumps by 12, from −3 to 9. Lines that begin in between don't go through both surfaces."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "**Stokes' theorem**: the sum of a field around a closed rim, its **circulation**, is the flux of its curl through a surface with this rim. Through **any** such surface, flat or bulging.",
+          "This works because a curl has no sources: its divergence is 0 everywhere. Two surfaces with the same rim enclose a space. As nothing is made in it, what comes in through one goes out through the other.",
+          "So you may choose the surface that is simplest to calculate. Often it is the flat one. For a field with a source that isn't allowed."
+        ],
+        "formula": [
+          "\\oint \\vec{F} \\cdot d\\vec{s} = \\int (\\nabla \\times \\vec{F}) \\cdot \\vec{n} \\, dA",
+          "\\nabla \\cdot (\\nabla \\times \\vec{F}) = 0"
+        ],
+        "more": [
+          "The curl here is the same everywhere, for instance that of water which turns evenly around a slanted axis. The 12 lines are a picture of the flux; you could draw more or fewer. Lines that go past the skin are gray. Up means from its lower side to its upper one, even where the line itself leads down. Of the 12 lines of the source, about 2.8 would belong to the flat skin. As whole lines, 3 are drawn.",
+          "The direction counts: let the fingers of your right hand follow the way around the rim, and the thumb points to the side where the flux is plus. The arrowheads on the ring show the way around for which up is plus. [[displacement-current|The field around a wire with a gap]] is a case where two surfaces with one rim matter."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Around a rim, the sum of a smooth field is 12. What is the flux of its curl through a dome with this rim, counted to the side that fits the way around?",
+          "number": 12,
+          "hint": "The shape of the dome doesn't matter.",
+          "why": "Stokes' theorem holds for every surface with this rim."
+        },
+        {
+          "ask": "The curl of a field is $(0, \\, 0, \\, 3)$ everywhere. A dome, half of a ball with radius 2, stands on the ground. What is the flux of the curl up through it? Round to one decimal.",
+          "number": 37.7,
+          "within": 0.051,
+          "hint": "Take the flat disk with the same rim.",
+          "why": "Through the disk below the dome: $3 \\cdot \\pi \\cdot 2^2 = 37.7$."
+        },
+        {
+          "ask": "Which of these fields can be the curl of another field, in all of space?",
+          "options": [
+            "$(y, \\, z, \\, x)$",
+            "$(x, \\, y, \\, z)$",
+            "$(0, \\, 0, \\, z)$"
+          ],
+          "right": 0,
+          "why": [
+            "Its divergence is 0 everywhere.",
+            "Its divergence is 3: it has sources everywhere.",
+            "Its divergence is 1."
+          ]
+        },
+        {
+          "ask": "Two surfaces have the same rim. The flux of a field up through the lower one is 4, up through the upper one 9. What is between them?",
+          "options": [
+            "Sources of the field that give 5 in total",
+            "Nothing: a larger surface catches more",
+            "Places where the field is 0"
+          ],
+          "right": 0,
+          "why": [
+            "9 go out above and 4 come in below. By the divergence theorem, 5 are made in between.",
+            "Without sources the area doesn't matter.",
+            "Such places don't add anything."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "For $\\vec{F} = (-y, \\, x, \\, 0)$ the curl is $(0, \\, 0, \\, 2)$. What is the sum of the field around the circle with radius 3 on the ground, counterclockwise? Round to one decimal.",
+          "number": 56.5,
+          "within": 0.051,
+          "hint": "Curl times the area of the disk.",
+          "why": "$2 \\cdot \\pi \\cdot 9 = 56.55$, or around the rim: the strength 3 times the length $6\\pi$."
+        },
+        {
+          "ask": "7 lines of a curl go up through a surface, and 2 go down through it. Another surface has the same rim. Counted upward, what is the total of its lines?",
+          "number": 5,
+          "hint": "Up counts plus, down minus.",
+          "why": "7 − 2 = 5, and the total is the same for both."
+        },
+        {
+          "ask": "A field has one source, and 12 lines begin there. 2 of them go down through a disk below it, the others don't. A dome on the same rim closes the source in. How many lines go out through the dome?",
+          "number": 10,
+          "hint": "All 12 lines leave the closed space.",
+          "why": "Each line leaves the space between disk and dome: 2 through the disk, 10 through the dome."
+        },
+        {
+          "ask": "A coil has a magnetic flux of 0.02 Wb through its flat area. Somebody takes a bulging surface with the same wire as its rim instead. What is the flux through it?",
+          "options": [
+            "0.02 Wb",
+            "More, as it is larger",
+            "It depends on how far it bulges"
+          ],
+          "right": 0,
+          "why": [
+            "Lines of a magnetic field don't begin or end anywhere, so both surfaces give the same.",
+            "The larger area is met more at a slant.",
+            "It would for a field with sources, such as the electric field near charges."
+          ]
+        },
+        {
+          "ask": "Which field could be added to $\\vec{F}$ without a change of its curl?",
+          "options": [
+            "$(0, \\, 0, \\, z^2)$",
+            "$(0, \\, x, \\, 0)$",
+            "$(z, \\, 0, \\, 0)$"
+          ],
+          "right": 0,
+          "why": [
+            "Each of its derivatives to the side is 0, so its curl is 0.",
+            "Its curl is $(0, \\, 0, \\, 1)$.",
+            "Its curl is $(0, \\, 1, \\, 0)$."
+          ]
+        },
+        {
+          "ask": "You go around the same rim in the other direction. What happens to the flux of the curl that Stokes' theorem gives?",
+          "options": [
+            "It changes its sign",
+            "It stays",
+            "It becomes 0"
+          ],
+          "right": 0,
+          "why": [
+            "The side that counts as plus is now the other one.",
+            "The size stays, but not the sign.",
+            "Only there and back together would give 0."
+          ]
+        }
+      ],
+      "keep": "Lines without a beginning or an end go through every surface with the same rim in the same number.",
+      "sources": [
+        "OpenStax, Calculus Volume 3, section 6.7: Stokes' Theorem",
+        "OpenStax, Calculus Volume 3, section 6.8: The Divergence Theorem"
+      ]
+    },
+    {
+      "id": "flux-around-hole",
+      "title": "No swirl, and still a way around",
+      "about": "A loop around a wire, and one beside it",
+      "minutes": 5,
+      "plain": "Curl-free fields with a hole",
+      "also": [
+        "ampere's law",
+        "winding number",
+        "simply connected",
+        "irrotational vortex",
+        "conservative field test",
+        "multivalued potential",
+        "residue",
+        "circulation around a wire"
+      ],
+      "needs": [
+        "flux-bulge-surface",
+        "curl-paddle-wheel"
+      ],
+      "guess": {
+        "ask": "A closed rope lies on the floor, around a pillar that reaches to the ceiling. Can you pull it together into a small heap beside the pillar, without cutting it?",
+        "options": [
+          "Yes, if the rope is long enough",
+          "No, it always stays around the pillar",
+          "Yes, if the pillar is thin enough"
+        ],
+        "right": 1,
+        "then": "The rope can take any shape, but the pillar stays inside. A sum around a wire holds on in the same way."
+      },
+      "move": {
+        "visual": "engineering-math-flux-loop",
+        "say": "Two long wires, seen from their ends: 3 A come **toward you**, 1 A goes **away**. Arrows show their magnetic field. Bend the loop, and watch the sum around it.",
+        "tasks": [
+          {
+            "check": "three",
+            "ask": "Bend the loop until the sum is 3 A.",
+            "done": "Only the left wire is inside. How the loop is bent, and how far it is from the wire, doesn't matter."
+          },
+          {
+            "check": "minus",
+            "ask": "Bend it until the sum is −1 A.",
+            "done": "Only the right wire is inside. Its current goes away from you, and counts as minus."
+          },
+          {
+            "check": "none",
+            "ask": "Bend it until the sum is 0.",
+            "done": "No wire is inside. There is a field along the loop, but [d:with it] and [c:against it] cancel."
+          },
+          {
+            "check": "eight",
+            "ask": "Twist the loop into a figure eight, with one wire in each half: 4 A or −4 A.",
+            "done": "The halves are gone around in opposite directions. So the 3 and the −1 no longer count against each other: 3 + 1."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Away from the wires, the curl of this field is 0. A [[curl-paddle-wheel|tiny paddle wheel]] wouldn't turn there. Still the sum around a wire isn't 0: all of the curl sits **in** the wire.",
+          "Bend the loop as you like. While it doesn't pass over a wire, only places with a curl of 0 are added or taken away, so the sum stays. It changes only in jumps.",
+          "For the magnetic field $\\vec{H}$ of steady currents the sum is the current inside: **Ampère's law**. A wire counts as many times as the loop goes around it, plus for counterclockwise."
+        ],
+        "formula": [
+          "\\oint \\vec{H} \\cdot d\\vec{s} = I_{\\text{inside}}",
+          "\\text{one wire:} \\; H \\cdot 2 \\pi r = I"
+        ],
+        "terms": [
+          [
+            "Winding number",
+            "How many times a loop goes around a point: counterclockwise plus, clockwise minus"
+          ]
+        ],
+        "more": [
+          "So a curl of 0 is enough for a conservative field only in an area without holes, as with [[many-line-integral|work along a path]]. With a hole, one loop around it has to be checked too.",
+          "The wires are long, straight and thin, and the drawing is a cut across them. A dot marks a current toward you, a cross one away from you. Arrows right beside them are left out, as the field gets very strong there. Longer arrows mean a stronger field, but not to scale."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A loop goes once around two wires, counterclockwise. In one, 5 A come toward you, in the other 2 A go away from you. What is $\\oint \\vec{H} \\cdot d\\vec{s}$ in A?",
+          "number": 3,
+          "unit": "A",
+          "hint": "Toward you counts plus here, away minus.",
+          "why": "5 − 2 = 3 A."
+        },
+        {
+          "ask": "A loop winds twice around one wire with 4 A, in the direction that counts as plus. What is the sum around it in A?",
+          "number": 8,
+          "unit": "A",
+          "hint": "The wire counts once for each time around.",
+          "why": "Each time around adds 4 A."
+        },
+        {
+          "ask": "A field has a curl of 0 everywhere in a flat area with one hole. A closed loop lies in the area. When is the sum around the loop certain to be 0?",
+          "options": [
+            "When it doesn't go around the hole",
+            "In any case",
+            "When it is small"
+          ],
+          "right": 0,
+          "why": [
+            "Then the inside of the loop has a curl of 0 throughout.",
+            "Around the hole it can be something else, as around a wire.",
+            "A small loop may still go around a small hole."
+          ]
+        },
+        {
+          "ask": "How strong is the field $H$, in A/m, 0.5 m from a long straight wire with 3 A? Round to two decimals.",
+          "number": 0.95,
+          "within": 0.006,
+          "unit": "A/m",
+          "hint": "$H \\cdot 2 \\pi r = I$.",
+          "why": "$\\frac{3}{2\\pi \\cdot 0.5} = \\frac{3}{3.1416} = 0.95$ A/m."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In an ideal whirlpool, the sum of the speed around a circle with radius 1 m is 6 m²/s. The curl is 0 outside the middle. What is the sum around the circle with radius 3 m, in m²/s?",
+          "number": 6,
+          "unit": "m²/s",
+          "hint": "How much curl lies between the circles?",
+          "why": "Between both circles the curl is 0, so the sum stays. The path is 3 times as long and the speed a third."
+        },
+        {
+          "ask": "In an ideal whirlpool, the sum of the speed around each circle about the middle is 12 m²/s. How fast is the water 2 m from the middle, in m/s? Round to two decimals.",
+          "number": 0.95,
+          "within": 0.006,
+          "unit": "m/s",
+          "hint": "The speed is the same all around the circle, which is $2 \\pi r$ long.",
+          "why": "$\\frac{12}{2\\pi \\cdot 2} = 0.95$ m/s."
+        },
+        {
+          "ask": "A coil has 200 turns, and the current in it is 0.5 A. A closed loop goes through the coil and back outside. What is the size of the sum of $\\vec{H}$ around it, in A?",
+          "number": 100,
+          "unit": "A",
+          "hint": "How many times does the wire pass through the loop?",
+          "why": "Each turn passes through the loop once: $200 \\cdot 0.5 = 100$ A."
+        },
+        {
+          "ask": "A loop has the shape of a figure eight. Counterclockwise it goes around a wire with 3 A toward you, clockwise around a wire with 2 A toward you. What is the sum in A?",
+          "number": 1,
+          "unit": "A",
+          "hint": "Clockwise, a current toward you counts as minus.",
+          "why": "3 − 2 = 1 A."
+        },
+        {
+          "ask": "The sum of $\\vec{H}$ around a loop is 0. What is certain, for steady currents?",
+          "options": [
+            "The currents through the loop add up to 0",
+            "There is no wire near",
+            "$\\vec{H}$ is 0 along the loop"
+          ],
+          "right": 0,
+          "why": [
+            "That is Ampère's law.",
+            "Wires beside the loop add nothing to the sum, and two inside may cancel.",
+            "It may point along the loop in one part and against it in another."
+          ]
+        },
+        {
+          "ask": "A field has a curl of 0 everywhere in all of space, without any hole. What follows?",
+          "options": [
+            "It is the gradient of some function",
+            "It is the same everywhere",
+            "It has no sources"
+          ],
+          "right": 0,
+          "why": [
+            "Each loop can be shrunk to a point, so each sum around is 0, and the path doesn't matter.",
+            "$(x, \\, y, \\, z)$ has a curl of 0 and grows outward.",
+            "That is about the divergence. $(x, \\, y, \\, z)$ has sources everywhere."
+          ]
+        }
+      ],
+      "keep": "Where the curl is 0, a loop can be bent without a change of its sum, until it passes over a hole.",
+      "sources": [
+        "OpenStax, University Physics Volume 2, section 12.5: Ampère's Law",
+        "OpenStax, Calculus Volume 3, section 6.3: Conservative Vector Fields",
+        "OpenStax, Calculus Volume 3, section 6.7: Stokes' Theorem"
+      ]
+    }
+  ]
+}
