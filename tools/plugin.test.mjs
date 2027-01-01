@@ -16,7 +16,8 @@ test('every lesson is a row of its subject, with its chapter', () => {
       assert.ok(chapters.has(row.chapter), `${row.id}: no chapter ${row.chapter}`);
       assert.ok(!seen.has(row.id), `${row.id} is there twice: the plugin finds a lesson by its id alone`);
       seen.add(row.id);
-      assert.doesNotMatch(row.words, /[$*`]|\[[a-f]:/, `${row.id}: marks in the words of the search`);
+      assert.doesNotMatch(row.words, /\$[^$\n]+\$|\*\*|`|\[[a-f]:/, // a lone $ or * is code
+        `${row.id}: marks in the words of the search`);
     }
   }
   assert.equal(seen.size, all.flatMap((s) => s.chapters).flatMap((c) => c.lessons).length);
