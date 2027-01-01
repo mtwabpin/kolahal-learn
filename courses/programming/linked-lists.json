@@ -1,0 +1,978 @@
+{
+  "id": "linked-lists",
+  "title": "Linked lists",
+  "about": "A chain of boxes, each of which knows where the next one is",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "chain-in-memory",
+      "title": "A chain instead of a row",
+      "about": "Move boxes in memory, and the order stays",
+      "minutes": 5,
+      "plain": "Linked list",
+      "also": [
+        "singly linked list",
+        "linked lists",
+        "node",
+        "pointer",
+        "next pointer",
+        "head of a list",
+        "list of nodes",
+        "data structure"
+      ],
+      "needs": [
+        "list-insert",
+        "object-cards"
+      ],
+      "guess": {
+        "ask": "Four names are to be read in a fixed order. Do they have to lie side by side in memory, in this order?",
+        "options": [
+          "Yes, or a program can't tell which comes next",
+          "No, if each name says where the next one is",
+          "No, a program finds the order by itself"
+        ],
+        "right": 1,
+        "then": "Where a name lies and when its turn comes are two things. If each box also keeps the place of the next one, the boxes can lie anywhere."
+      },
+      "move": {
+        "visual": "programming-chain-memory",
+        "say": "Memory with 12 places. Each [a:box] has a name and the place of the next box. Pull a box to a free place, and watch which number changes.",
+        "tasks": [
+          {
+            "check": "ben",
+            "ask": "Pull Ben to another free place.",
+            "done": "One number changed: the one in Ana's box, which says where Ben is. The names are still read in the same order."
+          },
+          {
+            "check": "first",
+            "ask": "Now move Ana, the first one.",
+            "done": "No box leads to Ana. Her place stands in the note above the memory, so that is what changed. Whoever loses this note loses the whole chain."
+          },
+          {
+            "check": "turned",
+            "ask": "Move boxes until they lie the other way round: Dan in the place with the lowest number, then Cem, Ben and Ana.",
+            "done": "Dan lies first in memory now, and is still read last. The order is in the arrows, not in the places."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **linked list** is a chain of boxes. Such a box is called a **node**. It keeps a value, and the place of the [e:next] node. The last one says that nothing follows, which is `None` in Python.",
+          "A program knows only where the first node is. From there it goes from arrow to arrow. So the nodes can lie anywhere, between other things, while a row as in [[list-insert]] needs free places side by side."
+        ],
+        "code": [
+          "class Node:",
+          "    def __init__(self, value, next):",
+          "        self.value = value",
+          "        self.next = next",
+          "",
+          "cem = Node(\"Cem\", None)",
+          "ben = Node(\"Ben\", cem)",
+          "ana = Node(\"Ana\", ben)",
+          "",
+          "node = ana",
+          "while node:",
+          "    print(node.value)",
+          "    node = node.next"
+        ],
+        "terms": [
+          [
+            "Node",
+            "One box of a chain: a value and the way to the next box"
+          ],
+          [
+            "Pointer",
+            "A place in memory, kept as a value. In Python it is called a reference, and its number isn't shown"
+          ]
+        ],
+        "more": [
+          "In the drawing each box has a place of the same size with a small number. In a computer the places are addresses, which are large numbers, and a box takes up several bytes.",
+          "Python moves no boxes by itself. Here you move them to see that only the numbers depend on the place."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a chain of nodes, the third node is moved to another place in memory. Where does a number have to change?",
+          "options": [
+            "In the second node",
+            "In the third node",
+            "In all nodes after the third"
+          ],
+          "right": 0,
+          "why": [
+            "It is the one that says where the third node is.",
+            "Its own number says where the fourth node is, and that one hasn't moved.",
+            "They didn't move, and none of them says where the third one is."
+          ]
+        },
+        {
+          "ask": "This program builds a chain. What does it print?",
+          "code": [
+            "a = Node(4, None)",
+            "b = Node(7, a)",
+            "c = Node(2, b)",
+            "node = c",
+            "while node:",
+            "    print(node.value)",
+            "    node = node.next"
+          ],
+          "options": [
+            "2, 7, 4",
+            "4, 7, 2",
+            "7, 2, 4"
+          ],
+          "right": 0,
+          "why": [
+            "It begins at c, with the 2. From there next leads to b, and from b to a.",
+            "That is the order in which the nodes were made. The arrows lead the other way.",
+            "No node before the first is printed, and it begins at c with the 2."
+          ]
+        },
+        {
+          "ask": "Places 1 to 4 of a memory hold nodes. First: 3. Place 1: value 8, next 4. Place 2: value 5, end. Place 3: value 6, next 1. Place 4: value 9, next 2. Which value is read third?",
+          "number": 9,
+          "hint": "Begin at place 3, and go where its next says.",
+          "why": "Place 3 has the 6 and leads to 1. There is the 8, which leads to 4. There is the 9."
+        },
+        {
+          "ask": "A program has lost the only note that says where a chain begins. It still has a pointer to the third node. Which nodes can it reach?",
+          "options": [
+            "The third and all after it",
+            "All nodes",
+            "Only the third"
+          ],
+          "right": 0,
+          "why": [
+            "Each node leads to the next one. None leads back.",
+            "For the first two it would need an arrow that leads back, or the lost note.",
+            "The third node says where the fourth is, and so it goes on."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A node keeps a value of 8 bytes and the address of the next node, also 8 bytes. How many bytes do 50 such nodes take, without anything else?",
+          "number": 800,
+          "hint": "How many bytes is one node?",
+          "why": "50 · (8 + 8) = 800. In a row, the 50 values alone would take 400."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "a = Node(4, None)",
+            "b = Node(7, a)",
+            "c = Node(2, b)",
+            "total = 0",
+            "node = c",
+            "while node:",
+            "    total += node.value",
+            "    node = node.next",
+            "print(total)"
+          ],
+          "number": 13,
+          "hint": "It goes along the chain and adds up all values.",
+          "why": "2 + 7 + 4 = 13."
+        },
+        {
+          "ask": "Places 1 to 5 of a memory. First: 4. Place 1: value 30, end. Place 2: value 10, next 5. Place 4: value 20, next 2. Place 5: value 40, next 1. What is the last value that is read?",
+          "number": 30,
+          "hint": "Which place has no next?",
+          "why": "From 4 to 2, to 5, to 1: 20, 10, 40, 30. The chain ends at place 1."
+        },
+        {
+          "ask": "What tells a program that it has come to the end of a chain?",
+          "options": [
+            "The next of this node is None",
+            "The place after it in memory is empty",
+            "The node has no value"
+          ],
+          "right": 0,
+          "why": [
+            "No node follows, and that is what None says.",
+            "What lies beside a node in memory has nothing to do with the chain.",
+            "The last node has a value like all others."
+          ]
+        },
+        {
+          "ask": "Memory has free pieces of 3, 2, 4 and 1 places side by side, between things in use. A row needs its places side by side. How many places can the longest row have that fits?",
+          "number": 4,
+          "hint": "The row has to fit into one piece.",
+          "why": "The largest piece has 4 places. A chain could use all 10, if a node fits into one place."
+        },
+        {
+          "ask": "You have a list of paper notes. Each has a name and says in which drawer the next note lies. Somebody mixes the drawers, and nobody changes the notes. What happens?",
+          "options": [
+            "The way breaks at the first drawer that holds another note",
+            "The order is still right, since each note knows the next",
+            "Nothing, as long as no note is lost"
+          ],
+          "right": 0,
+          "why": [
+            "A note names a drawer, not the next note itself. If another note lies there now, it leads to the wrong one.",
+            "It knows only a drawer. After the mixing another note may lie in it.",
+            "All notes are there, but the numbers on them lead to wrong drawers."
+          ]
+        }
+      ],
+      "keep": "In a linked list each node says where the next one is. The order is in these arrows, not in the places in memory.",
+      "sources": [
+        "Pat Morin, Open Data Structures, section 3.1: SLList: A Singly-Linked List",
+        "Wikipedia, Linked list"
+      ]
+    },
+    {
+      "id": "chain-put-in",
+      "title": "Put one in, and nobody moves",
+      "about": "Turn two arrows, in the right order",
+      "minutes": 5,
+      "plain": "Inserting into a linked list",
+      "also": [
+        "insert node",
+        "delete node",
+        "remove from linked list",
+        "relink",
+        "lost node",
+        "insert after",
+        "dangling list"
+      ],
+      "needs": [
+        "chain-in-memory"
+      ],
+      "guess": {
+        "ask": "A chain has a million nodes. A new one is to go in behind a node that you have in hand already. How many nodes have to move?",
+        "options": [
+          "About half a million",
+          "All that stand behind it",
+          "None"
+        ],
+        "right": 2,
+        "then": "Two arrows are set: that of the new node, and that of the one before it. All nodes stay where they are."
+      },
+      "move": {
+        "visual": "programming-chain-hook",
+        "say": "Each [e:dot] holds an arrow. Pull it to another box, and the arrow leads there from then on. Zoe has none yet.",
+        "tasks": [
+          {
+            "check": "in",
+            "ask": "Put Zoe in between Ben and Cem. First pull Zoe's arrow to Cem, then Ben's to Zoe.",
+            "done": "Nobody had to move. It takes the same two arrows in a chain of a million, if you are at Ben already."
+          },
+          {
+            "check": "out",
+            "ask": "Now take Cem out with one arrow.",
+            "done": "Zoe's arrow leads past Cem to Dan. Cem's own arrow is still there, but none leads to Cem."
+          },
+          {
+            "check": "lost",
+            "ask": "**Start again**. This time pull Ben's arrow to Zoe first, and stop there.",
+            "done": "Cem and Dan are lost. Ben's arrow was the only note of where Cem is, and it was overwritten."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "To put a node in, two arrows are set: **first that of the new node, then that of the one before it**. In the other order, the way to the rest is overwritten before anybody has copied it.",
+          "To take a node out, the one before it gets the arrow of the one that goes. One line does it. In a row, all that stand behind would have to move, as in [[list-insert]]."
+        ],
+        "code": [
+          "# put zoe in behind ben",
+          "zoe.next = ben.next",
+          "ben.next = zoe",
+          "",
+          "# take out the one behind zoe",
+          "zoe.next = zoe.next.next"
+        ],
+        "terms": [
+          [
+            "To overwrite",
+            "To put a new value where an old one was. The old one is gone"
+          ]
+        ],
+        "more": [
+          "In the drawing you can still pull an arrow to Cem after it was lost, as you see it. A program sees nothing: it knows a node only if some name or arrow leads to it.",
+          "In Python, memory that nothing leads to is given back by itself, see [[memory-stack-heap]]. In a language such as C the programmer has to do that.",
+          "You can also make a circle here, with an arrow that leads back. Then a program that goes on until the end never stops."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Node b follows node a. A new node x is to go in between. Which two lines are right, in this order?",
+          "options": [
+            "`x.next = a.next`, then `a.next = x`",
+            "`a.next = x`, then `x.next = a.next`",
+            "`x.next = a`, then `a.next = x`"
+          ],
+          "right": 0,
+          "why": [
+            "x gets the way to b first. Then a may forget it.",
+            "After the first line a.next is x. So x would lead to itself, and b is lost.",
+            "Then x leads back to a, and a to x: a circle without b."
+          ]
+        },
+        {
+          "ask": "How many next arrows have to be set to put one new node into the middle of a chain of 1000 nodes, if the one before it is at hand?",
+          "number": 2,
+          "hint": "The new node has to lead somewhere. Which other arrow has to change?",
+          "why": "The new node gets its arrow, and that of the one before it is changed. The length doesn't matter."
+        },
+        {
+          "ask": "A chain reads 1, 2, 3, 4, 5, and `node` is the one with the 2. What does the chain read after this line?",
+          "code": [
+            "node.next = node.next.next"
+          ],
+          "options": [
+            "1, 2, 4, 5",
+            "1, 3, 4, 5",
+            "1, 2, 3, 5"
+          ],
+          "right": 0,
+          "why": [
+            "The 2 now leads to the one that came after the 3.",
+            "It is the next of the 2 that changes, so the 2 itself stays.",
+            "The 2 skips one node, and that is the 3."
+          ]
+        },
+        {
+          "ask": "You want to take a node out of a chain with arrows one way, and have only that node in hand. What is missing?",
+          "options": [
+            "The node before it",
+            "The node after it",
+            "The last node"
+          ],
+          "right": 0,
+          "why": [
+            "Its arrow has to lead past. And no arrow leads back to it.",
+            "The node in hand says where that one is.",
+            "It has nothing to do with this, unless it is the one before."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "b = Node(2, None)",
+            "a = Node(1, b)",
+            "x = Node(3, None)",
+            "x.next = a.next",
+            "a.next = x",
+            "print(a.next.value)"
+          ],
+          "number": 3,
+          "hint": "x gets its arrow first. Where does the arrow of a lead after that?",
+          "why": "a (1), then x (3), then b (2). The value behind a is 3."
+        },
+        {
+          "ask": "A row has 200 numbers. A new one goes in so that 150 of them stand behind it. How many numbers have to move in the row?",
+          "number": 150,
+          "hint": "In a row, those behind the gap make room.",
+          "why": "Each of the 150 behind it moves by one place. In a chain none would."
+        },
+        {
+          "ask": "A chain reads 5, 6, 7, 8, 9. The node with the 6 gets the arrow of the node with the 8. How many values does a program read from the start now?",
+          "number": 3,
+          "hint": "Where does the arrow of the 8 lead?",
+          "why": "It leads to the 9. So it reads 5, 6, 9."
+        },
+        {
+          "ask": "`first` leads to the first node. How does a new node x get to the front of the chain?",
+          "options": [
+            "`x.next = first`, then `first = x`",
+            "`first = x`, then `x.next = first`",
+            "`first.next = x`"
+          ],
+          "right": 0,
+          "why": [
+            "x leads to the old first one, and then the note is changed.",
+            "After the first line, first is x. So x would lead to itself, and the chain is lost.",
+            "This puts x in second place, and the old second one is lost."
+          ]
+        },
+        {
+          "ask": "A new chain is empty, and `first` is None. The values 1, 2, 3 and 4 are put in one after another, each at the front. Which value is read second?",
+          "number": 3,
+          "hint": "The value that came last stands at the front.",
+          "why": "The chain reads 4, 3, 2, 1."
+        },
+        {
+          "ask": "A program goes along a chain `while node:` and never stops. What is the likely reason?",
+          "options": [
+            "An arrow leads back to an earlier node",
+            "Two nodes have the same value",
+            "The chain has a million nodes"
+          ],
+          "right": 0,
+          "why": [
+            "Then it goes round, and no node has None as its next.",
+            "Values don't matter for the way.",
+            "That takes longer, but it ends."
+          ]
+        }
+      ],
+      "keep": "To put a node into a chain, set its own arrow first, and then that of the node before it. No other node changes.",
+      "sources": [
+        "Pat Morin, Open Data Structures, section 3.1: SLList: A Singly-Linked List",
+        "Wikipedia, Linked list"
+      ]
+    },
+    {
+      "id": "chain-find-tenth",
+      "title": "No shortcut to the tenth",
+      "about": "Pull a knob from box to box, and count the looks",
+      "minutes": 5,
+      "plain": "Access by index, sequential access",
+      "also": [
+        "random access",
+        "get by index linked list",
+        "traverse a list",
+        "o(n) access",
+        "nth element",
+        "walk a linked list",
+        "find the middle"
+      ],
+      "needs": [
+        "chain-in-memory",
+        "growth-of-work"
+      ],
+      "guess": {
+        "ask": "A row and a chain hold the same 1000 numbers. You need the 500th. What do you have to read?",
+        "options": [
+          "1 place in the row, 500 nodes in the chain",
+          "1 place in the row, 1 node in the chain",
+          "500 places in the row, 500 nodes in the chain"
+        ],
+        "right": 0,
+        "then": "In a row the place can be calculated. In a chain the place of a node stands only in the node before it."
+      },
+      "move": {
+        "visual": "programming-chain-walk",
+        "say": "A chain of 15 closed boxes. Pull the [e:knob] along the arrows: each box it comes to is opened and counts as a look.",
+        "tasks": [
+          {
+            "check": "tenth",
+            "ask": "Open the tenth box.",
+            "done": "There are nine boxes before it, and each had to be opened to learn where the next one is. That makes 10 looks from the start."
+          },
+          {
+            "check": "ninth",
+            "ask": "Now the ninth, right before it.",
+            "done": "No arrow leads back. So it was from the first one again: 9 more looks for a box that you had passed already."
+          },
+          {
+            "check": "row",
+            "ask": "Choose **Row**. Open the one with index 9, then the one with index 8.",
+            "done": "One look for each. In a row the computer works out the place, so it can go there at once."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "In a row all values have the same size. So the place of any of them can be **calculated**: start + index · size. That is one step, however long the row is.",
+          "A chain has nothing to calculate with. The place of a node stands only in the node before it, so the way to it goes through all the others. For index `i` that is `i` steps."
+        ],
+        "formula": "\\text{place} = \\text{start} + i \\cdot \\text{size}",
+        "code": [
+          "def get(first, i):",
+          "    node = first",
+          "    for step in range(i):",
+          "        node = node.next",
+          "    return node.value"
+        ],
+        "terms": [
+          [
+            "Random access",
+            "To reach any value directly, without going through the others"
+          ]
+        ],
+        "more": [
+          "Going through all values once is a short way in both: in the chain, each step begins where the last one ended. It gets bad when a loop asks for index 0, 1, 2 and so on, and walks from the first node each time. For 1000 nodes that makes about half a million looks.",
+          "A program can keep a pointer to the node it visited last. That helps for what comes after it, not for what comes before."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A chain of 100 nodes. A program is at the first one, and wants the value with index 30. How many times does it follow an arrow?",
+          "number": 30,
+          "hint": "The first one has the index 0. How many steps to index 1?",
+          "why": "Index 0 takes no step, index 1 takes one, and index 30 takes 30. It opens 31 nodes on the way."
+        },
+        {
+          "ask": "A row starts at address 2000, and each number takes 8 bytes. At which address is the number with index 25?",
+          "number": 2200,
+          "hint": "How many bytes lie before it?",
+          "why": "2000 + 25 · 8 = 2200. That is one calculation, and then one look."
+        },
+        {
+          "ask": "A program prints all values of a long chain. Which way is the quickest?",
+          "options": [
+            "Keep a pointer, and move it on by one each time",
+            "Call get(first, i) for each index i",
+            "First find the last node, then go back"
+          ],
+          "right": 0,
+          "why": [
+            "Each node is opened once.",
+            "Each call walks from the first node again. That is right too, but far more work.",
+            "No arrow leads back."
+          ]
+        },
+        {
+          "ask": "Binary search looks in the middle of a sorted list and throws away half of it. Why does it gain little in a chain?",
+          "options": [
+            "It has to walk to the middle each time",
+            "The values of a chain can't be sorted",
+            "The node in the middle has no value"
+          ],
+          "right": 0,
+          "why": [
+            "The comparisons get fewer, but not the steps from node to node.",
+            "Its values can be in order like those of a row.",
+            "Every node has a value. It only takes long to get there."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A loop calls get(first, i) for i = 0, 1, 2, 3, 4. Each call opens all nodes from the first one to the one it wants. How many nodes are opened in all?",
+          "number": 15,
+          "hint": "For index 0 it is 1 node, for index 1 it is 2.",
+          "why": "1 + 2 + 3 + 4 + 5 = 15. Going through once would open 5."
+        },
+        {
+          "ask": "Two pointers start at the first of 9 nodes. One moves 1 node at a time, the other 2. The fast one stops at the last node. At which node is the slow one, counted from 1?",
+          "number": 5,
+          "hint": "How many moves does the fast one need from node 1 to node 9?",
+          "why": "The fast one needs 4 moves. The slow one has then gone 4 nodes, from 1 to 5: the middle, found in one walk."
+        },
+        {
+          "ask": "In a row, the number with index 0 is at address 400 and the one with index 10 at address 440. How many bytes does one number take?",
+          "number": 4,
+          "hint": "How many numbers lie between the two addresses?",
+          "why": "(440 − 400) ÷ 10 = 4."
+        },
+        {
+          "ask": "Which question can a chain answer as quickly as a row, however long both are?",
+          "options": [
+            "What is the first value?",
+            "What is the value in the middle?",
+            "What is the value with index 700?"
+          ],
+          "right": 0,
+          "why": [
+            "The chain begins there, so it takes one look.",
+            "The way there goes through half of the nodes.",
+            "That takes 700 steps in the chain."
+          ]
+        },
+        {
+          "ask": "What does this program print, if the chain reads 5, 1, 8, 3, 9?",
+          "code": [
+            "node = first",
+            "for step in range(3):",
+            "    node = node.next",
+            "print(node.value)"
+          ],
+          "number": 3,
+          "hint": "Begin at the 5, and take three steps.",
+          "why": "After one step it is at the 1, after two at the 8, after three at the 3."
+        },
+        {
+          "ask": "Names in a row have different lengths. Why does the calculation start + index · size still work in many languages?",
+          "options": [
+            "The row holds addresses, which all have the same size",
+            "Each name is cut to the same length",
+            "The computer adds up the lengths of all names before it"
+          ],
+          "right": 0,
+          "why": [
+            "Each place in the row says where a name lies. That is one more step, but no walk.",
+            "Then parts of the names would be lost.",
+            "That would be a walk through all of them, and get longer with the index."
+          ]
+        }
+      ],
+      "keep": "A row calculates where a value is. A chain has to walk there, through all the nodes before it.",
+      "sources": [
+        "Pat Morin, Open Data Structures, chapter 3: Linked Lists",
+        "Python documentation, collections: deque objects (access in the middle)",
+        "Wikipedia, Linked list"
+      ]
+    },
+    {
+      "id": "chain-both-ways",
+      "title": "A chain that runs both ways",
+      "about": "Pull a box out of the chain, and bring it to the front",
+      "minutes": 5,
+      "plain": "Doubly linked list",
+      "also": [
+        "double linked list",
+        "prev and next",
+        "previous pointer",
+        "lru cache",
+        "least recently used",
+        "deque",
+        "move to front",
+        "recently used"
+      ],
+      "needs": [
+        "chain-put-in",
+        "chain-find-tenth"
+      ],
+      "guess": {
+        "ask": "A node is to be taken out of the middle of a long chain. You have this node in hand. When can it be done without a search?",
+        "options": [
+          "If it also says which node stands before it",
+          "If all nodes have different values",
+          "If it lies in the middle of memory"
+        ],
+        "right": 0,
+        "then": "The node before it has to get another arrow. With an arrow that leads back, that one is found in one step."
+      },
+      "move": {
+        "visual": "programming-chain-both",
+        "say": "Each box has an arrow to the next one, and one back to the one before. Pull a box down, out of the chain. To put it in again, pull it up between two others.",
+        "tasks": [
+          {
+            "check": "out",
+            "ask": "Pull D out of the chain.",
+            "done": "Two [b:arrows] close the gap. D knew who stood on both sides of it, so nobody had to be searched for."
+          },
+          {
+            "check": "one",
+            "ask": "Choose **One way**, and pull D out again.",
+            "done": "Only one arrow has to change, that of the box before D. But D doesn't know which box that is, and it takes a [c:walk] from the first to find it."
+          },
+          {
+            "check": "front",
+            "ask": "**Both ways** again: take E out, and put it in at the front.",
+            "done": "No search, and nobody else had to move. This would be as quick in a chain of a million. A list of what was used last can work like this."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "In a **doubly linked list** each node keeps two arrows: to the next node and to the one before, called `prev` here. So it can be read from both ends. And a node that you have in hand can be taken out at once.",
+          "That fits wherever things often change their order. One example is a memory for what was used lately: what is used goes to the front, and when room is needed, the last one has to go. This is called **LRU**, least recently used."
+        ],
+        "code": [
+          "# take c out of the middle",
+          "c.prev.next = c.next",
+          "c.next.prev = c.prev"
+        ],
+        "terms": [
+          [
+            "`prev`",
+            "The arrow to the node before this one"
+          ],
+          [
+            "LRU",
+            "Least recently used: what has gone unused the longest is thrown out first"
+          ]
+        ],
+        "more": [
+          "The price: one more address for each node, and more arrows to set. Here putting a box in sets 4, and taking it out 2. The notes for the first and the last one count as arrows.",
+          "The lines above are for a node in the middle. At an end there is no neighbor. Many programs put an empty node at the ends, so that this case needs no lines of its own.",
+          "How does a program get the node in hand? Often from a hash table that says for each key where its node is. Python's OrderedDict is built like this."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A chain with arrows both ways has 6 nodes. How many arrows lead from one node to another?",
+          "number": 10,
+          "hint": "Between two neighbors there are two arrows. How many pairs of neighbors are there?",
+          "why": "6 nodes have 5 gaps between them, and each has 2 arrows: 10. The outer two have one end that leads nowhere."
+        },
+        {
+          "ask": "A chain with arrows both ways reads A, B, C, D. C is taken out. Which arrows change?",
+          "options": [
+            "next of B, and prev of D",
+            "next of C, and prev of C",
+            "next of A, and prev of D"
+          ],
+          "right": 0,
+          "why": [
+            "B now leads on to D, and D back to B.",
+            "C's own arrows don't matter any more. Its neighbors have to skip it.",
+            "A still leads to B. It is B that led to C."
+          ]
+        },
+        {
+          "ask": "An LRU memory has room for 3 pages. They are opened in this order: 1, 2, 3, 1, 4. Which page is thrown out for page 4?",
+          "options": [
+            "2",
+            "1",
+            "3"
+          ],
+          "right": 0,
+          "why": [
+            "After 1, 2, 3, 1 it is page 2 that has gone unused the longest.",
+            "Page 1 came first, but it was used again right before the 4.",
+            "Page 3 was used after page 2."
+          ]
+        },
+        {
+          "ask": "What does a chain with arrows both ways not do better than one with arrows one way?",
+          "options": [
+            "Find the value with index 5000 of 10 000 at once",
+            "Take out a node that you have in hand",
+            "Read the values from the last to the first"
+          ],
+          "right": 0,
+          "why": [
+            "It can start at the nearer end, but it still has to walk.",
+            "It finds the node before it in one step.",
+            "The prev arrows lead from the last to the first."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A node keeps a value of 8 bytes, a next and a prev of 8 bytes each. What percentage of the node is the value? Round to a whole number.",
+          "unit": "%",
+          "within": 0.5,
+          "number": 33,
+          "hint": "How many bytes is the whole node?",
+          "why": "8 of 24 bytes are a third, about 33%."
+        },
+        {
+          "ask": "A chain with arrows both ways has 1000 nodes, numbered from 0. A program may start at either end. How many steps does it take to get to number 990?",
+          "number": 9,
+          "hint": "Which number does the last node have?",
+          "why": "The last one is number 999. From there it is 999 − 990 = 9 steps back."
+        },
+        {
+          "ask": "An LRU memory for 2 pages is empty. These pages are opened: 1, 2, 1, 3, 2. How many times is the page not there and has to be loaded?",
+          "number": 4,
+          "hint": "Write down after each step which two pages are there.",
+          "why": "1 and 2 are loaded. 1 is there. 3 is loaded and throws out 2. Then 2 is loaded again: 4 times."
+        },
+        {
+          "ask": "What does this line do, if c is a node in the middle?",
+          "code": [
+            "c.prev.next = c.next"
+          ],
+          "options": [
+            "The one before c now leads to the one after c",
+            "c now leads to itself",
+            "The one after c now leads back to the one before c"
+          ],
+          "right": 0,
+          "why": [
+            "On the left stands the next of the one before, and it gets what c has as its next.",
+            "The line doesn't change any arrow of c.",
+            "That is the other line: c.next.prev = c.prev."
+          ]
+        },
+        {
+          "ask": "In a music player with a long playlist you jump to the next song or to the one before. Which chain fits?",
+          "options": [
+            "One with arrows both ways",
+            "One with arrows one way, from the first on",
+            "One with arrows one way, from the last on"
+          ],
+          "right": 0,
+          "why": [
+            "Both neighbors are one step away.",
+            "For the song before, it would have to walk from the first.",
+            "For the next song, it would have to walk from the last."
+          ]
+        },
+        {
+          "ask": "The chain A, B, C, D, E is an LRU memory, with the last used in front. Now D is used, then B. In which place does A stand then, counted from 1 at the front?",
+          "number": 3,
+          "hint": "What is used goes to the front. Write down the order after each step.",
+          "why": "D, A, B, C, E, and then B, D, A, C, E. A is third."
+        }
+      ],
+      "keep": "With arrows both ways, a node you have in hand can be taken out at once: it knows both of its neighbors.",
+      "sources": [
+        "Pat Morin, Open Data Structures, section 3.2: DLList: A Doubly-Linked List",
+        "Python, Lib/collections/__init__.py: OrderedDict, comments on its doubly linked list",
+        "Wikipedia, Doubly linked list"
+      ]
+    },
+    {
+      "id": "chain-or-row",
+      "title": "Why a row often wins all the same",
+      "about": "Pull the place for a new number, and count the trips",
+      "minutes": 5,
+      "plain": "Array or linked list",
+      "also": [
+        "array vs linked list",
+        "vector vs list",
+        "are linked lists slow",
+        "cache friendly",
+        "cache misses linked list",
+        "locality",
+        "which data structure",
+        "when to use a linked list"
+      ],
+      "needs": [
+        "chain-find-tenth",
+        "memory-line"
+      ],
+      "guess": {
+        "ask": "A new number goes into the middle of a long list. A chain turns two arrows, and a row moves half of all numbers. Which is quicker on a real computer?",
+        "options": [
+          "The chain, as it moves no number",
+          "Often the row, as the chain has to walk there",
+          "Both take the same time"
+        ],
+        "right": 1,
+        "then": "Moving neighbors is cheap, since memory hands them out many at a time. Each step along a chain can mean another trip to memory."
+      },
+      "move": {
+        "visual": "programming-chain-or-row",
+        "say": "64 numbers, as a [a:row] and as a [b:chain]. Pull the [e:knob] to the place where a new number goes in. The bars count the trips to memory.",
+        "tasks": [
+          {
+            "check": "front",
+            "ask": "Put it at the very front, top left.",
+            "done": "The worst place for the row: all numbers move, 9 lines. The chain needs 1 trip, for the new box. Here the chain wins."
+          },
+          {
+            "check": "middle",
+            "ask": "Now into the middle of the row.",
+            "done": "The chain moves nothing, but it has to walk there, box by box. The row moves many numbers, but eight of them come with each trip."
+          },
+          {
+            "check": "even",
+            "ask": "Find the last place at which the chain still needs fewer trips.",
+            "done": "Place 7: 8 trips for the chain, 9 for the row. From place 8 on the row is ahead, and this is only the start of the list."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A processor fetches memory in **lines**, here eight numbers at a time, as in [[memory-line]]. In a [a:row] the neighbors come along with each trip. The boxes of a [b:chain] can be scattered, and then each of them is a trip of its own.",
+          "So \"two arrows\" is only a part of the count: the way to the place belongs to it. For 64 numbers and place $i$:"
+        ],
+        "formula": [
+          "\\a{\\text{row}: 9 - \\text{full lines before } i}",
+          "\\b{\\text{chain}: i + 1}"
+        ],
+        "terms": [
+          [
+            "Trip",
+            "Here: one line of memory that has to be fetched"
+          ]
+        ],
+        "more": [
+          "This is a model for the worst case of the chain. Boxes that were made one after another can lie close together, and then several share a line. A processor also fetches the next lines of a row ahead of time, which helps the row even more. Writing the lines back isn't counted.",
+          "In a test published in 2012, numbers were put in and taken out, and each place was looked for from the start. On the laptop used, the row stayed ahead of the chain far beyond 500 000 numbers.",
+          "A chain is good when the place is already in hand: at its ends, or at a node that something else leads to, as in [[chain-both-ways]]. It also never has to be copied as a whole when it grows. Python's own list is a row, of addresses."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A row holds numbers of 8 bytes, and a line has 64 bytes. 80 numbers have to move, and they begin at the start of a line. How many lines is that?",
+          "number": 10,
+          "hint": "How many numbers are in a line?",
+          "why": "64 ÷ 8 = 8 numbers in a line, and 80 ÷ 8 = 10."
+        },
+        {
+          "ask": "Each node of a chain lies in another line of memory. A program reads 800 nodes. About how many trips is that, and how many for the same numbers in a row with 8 in a line?",
+          "options": [
+            "800 and 100",
+            "800 and 800",
+            "100 and 100"
+          ],
+          "right": 0,
+          "why": [
+            "One for each node, and one for eight numbers.",
+            "In a row eight numbers come with each trip.",
+            "That is right for the row. But each node of this chain is a trip of its own."
+          ]
+        },
+        {
+          "ask": "When does a chain have a real advantage?",
+          "options": [
+            "If nodes are taken out at places that the program has in hand already",
+            "If the value with a given index is needed often",
+            "If all values are added up again and again"
+          ],
+          "right": 0,
+          "why": [
+            "Then the walk falls away, and only the arrows are left.",
+            "For this a chain has to walk each time.",
+            "Both have to go through all values, and the row gets eight with each trip."
+          ]
+        },
+        {
+          "ask": "A friend says: \"Putting in takes two steps in a chain and thousands in a row, so a chain is always quicker.\" What is missing in this count?",
+          "options": [
+            "The way to the place, and how long a step takes",
+            "Nothing, the count is complete",
+            "That a row can't get longer"
+          ],
+          "right": 0,
+          "why": [
+            "A step to a scattered node can take far longer than moving a neighbor.",
+            "It counts the arrows, but not the walk to them.",
+            "A row can grow. From time to time it is copied to a larger piece of memory."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A trip to memory takes 100 ns in an example. A chain has 300 nodes, each in a line of its own. How many microseconds does it take to walk along all of them? 1 µs is 1000 ns.",
+          "number": 30,
+          "hint": "How many nanoseconds are 300 trips?",
+          "why": "300 · 100 = 30 000 ns, and that is 30 µs."
+        },
+        {
+          "ask": "The same example: 100 ns for a trip, and 8 numbers in a line. How many nanoseconds do the trips for a row of 320 numbers take?",
+          "number": 4000,
+          "hint": "How many lines do 320 numbers fill?",
+          "why": "320 ÷ 8 = 40 lines, and 40 · 100 = 4000 ns."
+        },
+        {
+          "ask": "64 numbers stand in a row in lines of eight, places 0 to 63, with a free line after them. A new number goes in at place 48. All from there on move up by one. How many lines are touched?",
+          "number": 3,
+          "hint": "Place 48 is the first of a line. Which lines come from there on?",
+          "why": "Places 48 to 55, 56 to 63, and the free line, which the last number moves into: 3."
+        },
+        {
+          "ask": "A chain keeps for each number of 4 bytes two addresses of 8 bytes. How many times as much memory is that as for the number alone?",
+          "number": 5,
+          "hint": "How many bytes is one node?",
+          "why": "4 + 8 + 8 = 20 bytes, and 20 ÷ 4 = 5. Often there are some more, so that the addresses lie at round places."
+        },
+        {
+          "ask": "A program keeps 20 names, and sometimes puts one in the middle. What is a sensible choice?",
+          "options": [
+            "A row, such as a list in Python",
+            "A chain, since the middle is the best place for it",
+            "It can't be done with a row"
+          ],
+          "right": 0,
+          "why": [
+            "Moving 10 neighbors takes very little time, and everything else is simpler.",
+            "The middle is where the chain has to walk, and for 20 names there is nothing to gain.",
+            "Lists that are rows can put a value in anywhere."
+          ]
+        },
+        {
+          "ask": "What is the best way to find out which of two data structures is quicker for a task?",
+          "options": [
+            "Measure both with data like the real ones",
+            "Count the lines of the program",
+            "Always take the one that moves fewer values"
+          ],
+          "right": 0,
+          "why": [
+            "Memory, size and order all play a part, and a measurement has them all in it.",
+            "A short program can have a lot of work to do.",
+            "Moving values can be cheaper than walking to them."
+          ]
+        }
+      ],
+      "keep": "Count the way to the place too. Neighbors in memory come many at a time, so moving a row is often quicker than walking a chain.",
+      "sources": [
+        "Bjarne Stroustrup, Software Development for Infrastructure, IEEE Computer (2012), figure 1: List versus vector timings",
+        "Ulrich Drepper, What Every Programmer Should Know About Memory, section 3.2",
+        "Wikipedia, Linked list"
+      ]
+    }
+  ]
+}
