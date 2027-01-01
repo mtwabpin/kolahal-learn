@@ -1,0 +1,520 @@
+{
+  "id": "processes",
+  "title": "Many programs at once",
+  "about": "How programs share a processor, wait, get in each other's way and talk",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "process-slices",
+      "title": "One processor, many programs",
+      "about": "Cut the time of a processor into turns",
+      "minutes": 5,
+      "guess": {
+        "ask": "A processor with one core plays music, loads a page and sorts photos. How?",
+        "options": ["It does all three in the same moment", "It does a little of each in turn", "It finishes one, then starts the next"],
+        "right": 1,
+        "then": "One core does one thing at a time. It changes many times a second, so you don't notice."
+      },
+      "move": {
+        "visual": "programming-process-slices",
+        "say": "Pull the end of the first turn: all turns get the same length. [c:Red] is the time for changing to the next program, here 1 ms (a thousandth of a second).",
+        "tasks": [
+          { "check": "short", "ask": "Make the turns as short as they go.", "done": "The pauses are short, but half of the time is [c:lost to changing]." },
+          { "check": "long", "ask": "Make them as long as they go.", "done": "Little is lost, but each program stands still for 63 ms at a time." },
+          { "check": "both", "ask": "Keep the pauses at 30 ms or less, and lose less than 10%.", "done": "Turns of 10 to 13 ms do both. A system has to find such a middle." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A program that is running is a **process**. The **kernel** is the innermost part of the operating system. It decides which process gets the processor next, and a clock takes it away again when the turn is over.",
+          "A turn is a **time slice**. At the end of it the kernel keeps what was in the registers and puts back those of the next process. This is a [c:context switch], and no program gets any work done meanwhile."
+        ],
+        "formula": "\\text{lost} = \\frac{\\c{\\text{change}}}{\\text{turn} + \\c{\\text{change}}}",
+        "terms": [
+          ["Process", "A program that is running, with its own memory"],
+          ["Scheduler", "The part of the kernel that chooses who is next"]
+        ],
+        "more": [
+          "Real changes are much quicker: mostly a few microseconds. Linux aims at turns of about 3 ms when there are 8 cores or more, and shorter ones with fewer cores. It also looks at who got less than its share.",
+          "A phone often has 8 cores. Then up to 8 programs do run in the same moment, and turns are needed when more than that have work."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Turns are 9 ms long, and a change takes 1 ms. How many percent of the time are lost to changing?",
+          "number": 10, "unit": "%",
+          "hint": "How long is a turn together with one change?",
+          "why": "1 ms of every 9 + 1 = 10 ms is lost. That is 10%."
+        },
+        {
+          "ask": "4 programs take turns of 5 ms, and each change takes 1 ms. How long does a program stand still between two of its turns?",
+          "number": 19, "unit": "ms",
+          "hint": "Three others have a turn. How many changes are there until it is its turn again?",
+          "why": "3 turns of 5 ms and 4 changes of 1 ms: 15 + 4 = 19 ms."
+        },
+        {
+          "ask": "Turns are made much shorter. What gets worse?",
+          "options": ["More time goes into changing", "Each program stands still for longer", "The last program never gets a turn"],
+          "right": 0,
+          "why": ["There are more changes in each second, and each takes as long as before.", "The opposite: the others are done sooner.", "All of them still get their turns."]
+        },
+        {
+          "ask": "A processor has 8 cores, and 3 programs have work to do. Do they have to take turns?",
+          "options": ["Yes, always", "No, each can have a core of its own", "Only if one of them plays music"],
+          "right": 1,
+          "why": ["Turns are needed when there are more programs with work than cores.", "Three of the cores work, and five have nothing to do.", "What a program does isn't the question. How many want to run is."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "5 programs take turns of 4 ms. Changing takes so little time that you can leave it out. How long does each stand still between two turns?",
+          "number": 16, "unit": "ms",
+          "hint": "How many others have a turn meanwhile?",
+          "why": "4 others with 4 ms each: 16 ms."
+        },
+        {
+          "ask": "Turns are 19 ms long, and a change takes 1 ms. How many ms of each second are lost to changing?",
+          "number": 50, "unit": "ms",
+          "hint": "A turn and a change take 20 ms. How often does this fit into 1000 ms?",
+          "why": "1000 ÷ 20 = 50 changes of 1 ms each: 50 ms."
+        },
+        {
+          "ask": "Alone on a core, a program needs 300 ms for a picture. Now two others work on this core all the time, and all three get equal shares. How long does it take, without counting the changes?",
+          "number": 900, "unit": "ms",
+          "hint": "Which part of the time does it get?",
+          "why": "It gets one third of the time, so it takes 3 times as long: 900 ms."
+        },
+        {
+          "ask": "A music player stands still for 20 ms again and again. Why don't you hear gaps?",
+          "options": ["It gets sound ready for longer than that", "Ears can't hear at all for 20 ms", "Music is never interrupted by the kernel"],
+          "right": 0,
+          "why": ["A part of the song that is ready is played on while the program stands still.", "A gap of 20 ms is heard as a crackle.", "A music player takes turns like other programs."]
+        },
+        {
+          "ask": "A program loses the processor in the middle of a sum and goes on 10 ms later. Why is the sum still right?",
+          "options": ["The kernel kept its registers and put them back", "A program can only be stopped after a sum", "The program starts the sum again"],
+          "right": 0,
+          "why": ["Next time everything in the processor is as it was, also the place in the program.", "A turn can end between any two small steps.", "It doesn't even notice that it stood still."]
+        },
+        {
+          "ask": "A program has a loop that never ends. Why can you still use the other programs on the same core?",
+          "options": ["A clock takes the processor away from it", "The program gives the processor back after each round", "The kernel deletes endless loops"],
+          "right": 0,
+          "why": ["At the end of its turn the kernel decides anew, whether the program likes it or not.", "It knows nothing about the others and gives nothing back.", "It can't know whether a loop will end. It only limits the turn."]
+        }
+      ],
+      "keep": "One core does one thing at a time. Short turns make it look like many.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapters Mechanism: Limited Direct Execution and Scheduling: Introduction", "Linux kernel documentation: EEVDF Scheduler"]
+    },
+    {
+      "id": "process-states",
+      "title": "Running, ready, waiting",
+      "about": "Send programs to wait and watch the time",
+      "minutes": 5,
+      "guess": {
+        "ask": "A phone has hundreds of programs started. Why isn't it slow all the time?",
+        "options": ["It has a core for each of them", "Most of them wait, and waiting costs no time", "Each of them is made a little slower"],
+        "right": 1,
+        "then": "They wait for a tap, a message or a clock. Until it comes, they get no turns."
+      },
+      "move": {
+        "visual": "programming-process-states",
+        "say": "Pull a program to **Waiting**, or back to **Ready**. The strip shows who had the processor.",
+        "tasks": [
+          { "check": "key", "ask": "[d:Photos] needs a key from you. Let it wait.", "done": "It gets no turns now. The other two share all of the time." },
+          { "check": "all", "ask": "Let all three wait.", "done": "Nobody has work, so the processor rests. That saves the battery." },
+          { "check": "one", "ask": "The key is pressed: make only [d:Photos] ready.", "done": "It gets the processor at once, and every turn." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A process is in one of three states. **Running**: it has the processor. **Ready**: it could go on and waits for its turn. **Waiting**: it couldn't do anything with a turn, as something is missing, like a key or an answer from the network.",
+          "A process begins to wait by itself: it asks the kernel for something while it runs. When this is there, the kernel makes it ready. It never goes from waiting to running directly: first it is ready, if only for a moment."
+        ],
+        "terms": [
+          ["Ready", "Could run, but another one has the processor. Linux calls running and ready both \"runnable\""],
+          ["Waiting", "Something from outside is missing. Also called blocked or sleeping"]
+        ],
+        "more": [
+          "A processor that rests turns off parts of itself until something wakes it. A program that looks again and again whether a key is pressed would keep it awake. So programs ask once and wait.",
+          "In the drawing you decide when a program waits, and the three get equal shares. Waiting costs no processor time, but the program still takes up memory. Android freezes many apps in the background: they get no turns at all, even if they would have work."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "On one core, 5 programs are open. 3 of them wait for the network, and the other 2 have work all the time and share equally. How many percent of the time does each of these two get?",
+          "number": 50, "unit": "%",
+          "hint": "The ones that wait get nothing.",
+          "why": "100% is shared by the 2 that are ready: 50% each."
+        },
+        {
+          "ask": "A program reads a file from a slow disk. In which state is it until the data comes?",
+          "options": ["Ready", "Running", "Waiting"],
+          "right": 2,
+          "why": ["Then it could go on with a turn. But without the data it can't.", "It would have nothing to do on the processor.", "Something from outside is missing, so it gets no turns."]
+        },
+        {
+          "ask": "The data that a program waited for is there. What is its next state?",
+          "options": ["Running, in every case", "Ready", "Finished"],
+          "right": 1,
+          "why": ["Another program may have the processor right now.", "It can go on as soon as it gets a turn.", "It goes on with the data."]
+        },
+        {
+          "ask": "Two programs were started on Linux 2 seconds ago. The list shows the first letter of their state and the processor time they used. What did `sleep` do?",
+          "code": ["S  00:00:00  sleep", "R  00:00:01  bash"],
+          "options": ["It waited and used no measurable time", "It was ready but never got a turn", "It ran for 2 seconds"],
+          "right": 0,
+          "why": ["S is waiting, and R is running or ready. `sleep` waits for a clock.", "Then there would be an R for runnable.", "Its time is 0. The other one ran nearly all the time, in a loop."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "On one core, 6 programs are open and share it equally. 2 of them wait. Then one more begins to wait for a key. How many percent does each of the others get? Round to a whole number.",
+          "number": 33, "unit": "%", "within": 0.5,
+          "hint": "How many are ready in the end?",
+          "why": "6 − 3 = 3 are ready. 100 ÷ 3 ≈ 33%."
+        },
+        {
+          "ask": "A chat program works for 2 ms each time a message comes, and waits otherwise. 30 messages come in a minute. How many ms of that minute does it use the processor?",
+          "number": 60, "unit": "ms",
+          "hint": "Waiting counts as nothing.",
+          "why": "30 · 2 ms = 60 ms, out of 60 000. That is 0.1%."
+        },
+        {
+          "ask": "A program needs 20 ms of work, then waits 80 ms for the disk, then needs 20 ms again. It is alone on the processor. How many percent of these 120 ms does the processor rest? Round to a whole number.",
+          "number": 67, "unit": "%", "within": 0.5,
+          "hint": "Which part of the 120 ms is waiting?",
+          "why": "80 ÷ 120 ≈ 0.67, so 67%. Another program could use this time."
+        },
+        {
+          "ask": "A program asks 1000 times a second: is a key pressed? What is the trouble with that?",
+          "options": ["It keeps the processor busy and uses the battery", "It notices a key later than one that waits", "The keyboard wears out"],
+          "right": 0,
+          "why": ["Nearly all of the questions are for nothing. A program that waits is woken when the key comes.", "It looks often enough. But it pays for it all the time.", "Asking is done in the processor. The key isn't touched."]
+        },
+        {
+          "ask": "Which change does NOT happen directly?",
+          "options": ["Running to ready", "Waiting to running", "Ready to running"],
+          "right": 1,
+          "why": ["This happens whenever a turn is over.", "When the thing it waited for comes, a program becomes ready. Only then can the scheduler choose it.", "This happens whenever a turn begins."]
+        },
+        {
+          "ask": "A program counts to a billion. Another one waits for a tap. Both are alone on one core. Who slows the other one down?",
+          "options": ["The counting one is slowed to half", "Nobody, as long as no tap comes", "The waiting one uses a third"],
+          "right": 1,
+          "why": ["Half would be right if both had work.", "The one that waits needs no turns, so the other one gets them all.", "Waiting takes no processor time."]
+        }
+      ],
+      "keep": "A program that waits gets no turns and takes no processor time. Only those with work share the processor.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapter The Abstraction: The Process", "Linux manual pages: ps(1), section Process State Codes"]
+    },
+    {
+      "id": "process-lost-update",
+      "title": "Two threads and one number",
+      "about": "Let two threads count at the same time",
+      "minutes": 5,
+      "guess": {
+        "ask": "A film has 40 views. Two threads, two lines of work in one program, each add 1 at nearly the same time. How many views are there then?",
+        "options": ["Always 42", "42 or 41", "Always 41"],
+        "right": 1,
+        "then": "Adding takes three steps. If both read 40 before one has written, both write 41."
+      },
+      "move": {
+        "visual": "programming-process-lost-update",
+        "say": "Time goes down. Pull the work of [b:thread B] up or down and follow the number in the memory.",
+        "tasks": [
+          { "check": "lost", "ask": "Pull [b:B] to where only 41 comes out.", "done": "Both read 40, and both wrote 41. One of the two views is lost." },
+          { "check": "before", "ask": "Now let [b:B] be done before [a:A] begins.", "done": "42 again. Nothing is lost when one comes after the other." },
+          { "check": "lock", "ask": "Switch on the [e:lock], and let [b:B] begin while [a:A] is at work.", "done": "B waits until A gives the lock back. Then it reads 41 and writes 42." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **thread** is one line of work in a program. A program can have several, and they share its memory. For the processor `views = views + 1` is three steps: read, add, write.",
+          "When another thread gets in between, a change can be lost. The result depends on who is quicker, so this is called a **race**. Such a mistake may show up once in a thousand runs.",
+          "A [e:lock] helps: a thread takes it before it reads and gives it back after it wrote. Only one can have it. Whoever comes second waits."
+        ],
+        "terms": [
+          ["Thread", "A line of work in a process. All of them share its memory"],
+          ["Race condition", "The result depends on which one is first"],
+          ["Lock", "Only one thread can hold it. Also called a mutex"]
+        ],
+        "more": [
+          "We tried it in JavaScript with two threads that each add 1 a million times to one shared number. Without protection, one run ended at 1 265 936 and another at 1 129 431. With `Atomics.add`, which does the three steps as one, it was 2 000 000 each time.",
+          "Real processors also write some numbers later than the program says. A lock takes care of that too."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A counter is at 10. Three threads each add 1, and all three read before any of them writes. What is the counter at the end?",
+          "number": 11,
+          "hint": "What does each of them have when it adds?",
+          "why": "Each read 10, and each writes 11. Two of the three are lost."
+        },
+        {
+          "ask": "In which case can an update be lost?",
+          "options": ["Two threads read the same number, and nobody writes", "Each of two threads adds to a number of its own", "Two threads each add 1 to the same number"],
+          "right": 2,
+          "why": ["Nobody changes anything, so nothing gets lost.", "They never touch the number of the other one.", "Adding is read, add and write. One can read in the middle of the work of the other."]
+        },
+        {
+          "ask": "A counter has a lock. Thread A takes it, reads 7, and then loses the processor. Thread B wants to add 1. What happens?",
+          "options": ["B waits, and the end is 9", "B reads 7, and the end is 8", "B takes the lock away from A"],
+          "right": 0,
+          "why": ["B goes on only after A wrote 8 and gave the lock back.", "To read, B would need the lock.", "Only the one who has a lock gives it back."]
+        },
+        {
+          "ask": "Each of two threads holds a lock for 3 ms to add a number. Both come at the same time. After how many ms are both done?",
+          "number": 6, "unit": "ms",
+          "hint": "Only one can hold it at a time.",
+          "why": "One after the other: 3 + 3 = 6 ms. A lock makes it right, and takes time."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "An account has 100 euros. Two payments of 30 and 50 euros are taken off at the same time. Both read 100. The one of 30 writes last. What does the account say?",
+          "number": 70, "unit": "€",
+          "hint": "What does the last one write?",
+          "why": "100 − 30 = 70, and this overwrites the 50 that the other one wrote. 20 would be right."
+        },
+        {
+          "ask": "A counter starts at 0. Two threads each add 1 five times, without a lock. What is the highest number that can come out?",
+          "number": 10,
+          "hint": "What if nobody gets in between?",
+          "why": "If nothing is lost, 5 + 5 = 10."
+        },
+        {
+          "ask": "A test of such a program went well 100 times. What does that say about a race?",
+          "options": ["There is none", "There may still be one", "It was mended by running"],
+          "right": 1,
+          "why": ["It may need a moment that comes once in a million times.", "It only shows when the threads meet in the wrong moment.", "The program is the same as before."]
+        },
+        {
+          "ask": "Two people edit the same text. Both open it, both change something, both save. What is this like?",
+          "options": ["A lost update", "A lock", "A time slice"],
+          "right": 0,
+          "why": ["The second one saves over the changes of the first.", "With a lock, the second one couldn't have opened it for writing.", "A time slice is a turn on the processor."]
+        },
+        {
+          "ask": "10 threads each do 1 ms of work under the same lock and 9 ms without it. All start with the locked part, each on a core of its own. After how many ms has the last one finished?",
+          "number": 19, "unit": "ms",
+          "hint": "When does the last one get the lock?",
+          "why": "The last one waits 9 ms for the others, then works 1 + 9 ms: 19 ms."
+        },
+        {
+          "ask": "Which part of the work should a lock cover?",
+          "options": ["Only the step that writes", "From reading to writing", "Only the step that adds"],
+          "right": 1,
+          "why": ["Then both can still read the old number first.", "Nobody must get in between what was read and what is written.", "The adding happens in the thread's own register. Nobody disturbs it there."]
+        }
+      ],
+      "keep": "Read, change, write is three steps. When two do it to one number, a lock has to keep them apart.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapters Concurrency: An Introduction and Locks", "ECMAScript Language Specification: The Atomics Object"]
+    },
+    {
+      "id": "process-deadlock",
+      "title": "Waiting for each other forever",
+      "about": "Pull two programs into a trap, and out of it",
+      "minutes": 5,
+      "guess": {
+        "ask": "Two programs need the camera and the mic. Suddenly both stand still, without an error. Why?",
+        "options": ["Each has one and waits for the other", "Both have both", "The processor has no time left"],
+        "right": 0,
+        "then": "Each keeps what it has, so nobody can go on."
+      },
+      "move": {
+        "visual": "programming-process-deadlock",
+        "say": "Pull each program down along its steps. It takes two locks, works, and gives both back.",
+        "tasks": [
+          { "check": "stuck", "ask": "Pull both so that neither can go on.", "done": "The arrows form a circle: each waits for the other one." },
+          { "check": "through", "ask": "Start again, and finish both.", "done": "It went well, by luck: one had both locks first." },
+          { "check": "same", "ask": "**Same order**: let one wait for the other, then finish both.", "done": "Whoever has the camera gets the mic too: no circle." }
+        ]
+      },
+      "name": {
+        "text": [
+          "When each of several programs waits for something that another one of them holds, none can ever go on. This is a **deadlock**. Nothing is broken, and the processor may even rest.",
+          "It needs a **circle** of waiting. If all take their locks in the same order, there is none: whoever holds the last lock of all that are taken can go on, as nobody has a later one.",
+          "The trouble is that it depends on the moment. A program with two orders can work for months until both reach for their first lock at the same time."
+        ],
+        "terms": [
+          ["Deadlock", "A circle in which each waits for the next, forever"],
+          ["Lock order", "An agreed order in which everybody takes locks"]
+        ],
+        "more": [
+          "Other ways out: take all locks at once or none, or give back what you have when the next one isn't free and try later. Databases look for circles and stop one of the two, which has to start over.",
+          "An Android app answers taps in one thread. If that one is stuck for about 5 seconds while you tap, Android offers to close the app, as it isn't responding. Camera and mic (the microphone) stand for any two locks here. Phones hand them out in another way."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Program 1 takes lock A, then B. Program 2 takes B, then A. Which moment is a deadlock?",
+          "options": ["1 has A and B, and 2 waits for B", "1 has A, and 2 has B", "1 has A, and 2 has nothing yet"],
+          "right": 1,
+          "why": ["1 has all it needs. It will be done and give both back.", "1 now needs B and 2 needs A. Nobody gives anything back.", "1 can still take B, or 2 takes it first. It isn't decided yet."]
+        },
+        {
+          "ask": "5 people sit around a table with 5 chopsticks, one between each two. To eat, you need the two beside you. All take the left one at the same time. How many can eat?",
+          "number": 0,
+          "hint": "How many chopsticks are left on the table?",
+          "why": "None is left, so each has one and waits for the neighbor. This is a deadlock of five."
+        },
+        {
+          "ask": "All programs take their locks in the order A, B, C. One of them has B and now needs A as well. What should it do?",
+          "options": ["Take A, as it is one lock more", "Give B back, take A, then B", "Keep B and wait for A"],
+          "right": 1,
+          "why": ["This is against the order, and a circle can form.", "So the order holds, and no circle can form.", "Somebody with A may be waiting for B. Then both wait forever."]
+        },
+        {
+          "ask": "How does a deadlock look from outside?",
+          "options": ["Everything gets slow, but goes on", "The programs stand still, without an error", "The system says which lock is missing"],
+          "right": 1,
+          "why": ["Slow means that there is still progress. Here there is none.", "They wait, and use no processor time. The waiting never ends.", "For the system these are two programs that wait, which is normal."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Program 1 takes A, then B. Which order must program 2 have so that the two can never get stuck?",
+          "options": ["A, then B", "B, then A", "Any order, if it is quick"],
+          "right": 0,
+          "why": ["With the same order no circle can form.", "Then each can have its first lock and wait for the other.", "Being quick makes it rarer, but not impossible."]
+        },
+        {
+          "ask": "Three locks are called A, B and C. In how many orders could a program take all three, one after another?",
+          "number": 6,
+          "hint": "3 for the first, and how many are left for the second?",
+          "why": "3 · 2 · 1 = 6. So everybody has to agree on one of these six."
+        },
+        {
+          "ask": "Two cars meet in a lane that is too narrow for both. Neither goes back. What would solve this as \"give back what you have\" does?",
+          "options": ["One goes back and tries later", "Both honk until one is annoyed", "Both wait a little longer"],
+          "right": 0,
+          "why": ["It gives up its part of the lane, so the circle is broken.", "This changes nothing about who holds what.", "Each waits for the other one. Time alone doesn't help."]
+        },
+        {
+          "ask": "1 waits for 2, 2 waits for 3, 3 waits for 4, and 4 works. How many of the four are in a deadlock?",
+          "number": 0,
+          "hint": "Is there a circle?",
+          "why": "4 gets done, then 3, then 2, then 1. A line of waiting comes to an end, a circle doesn't."
+        },
+        {
+          "ask": "6 people share a round table with 6 chopsticks, one between each two. To eat, you need the two beside you. How many can eat at the same time at most?",
+          "number": 3,
+          "hint": "How many chopsticks do two people need?",
+          "why": "Each needs 2 of the 6, so 3 at most. It works if every second one eats."
+        },
+        {
+          "ask": "A database finds two transfers that wait for each other. It stops one and undoes it. What about the other one?",
+          "options": ["It gets the lock and goes on", "It has to be stopped as well", "It goes on waiting forever"],
+          "right": 0,
+          "why": ["The locks of the stopped one are free again. The stopped one is tried once more afterwards.", "One is enough to break the circle.", "What it waited for is free now."]
+        }
+      ],
+      "keep": "A deadlock is a circle of waiting. If everybody takes the locks in the same order, no circle can form.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapter Common Concurrency Problems", "Android developer documentation: ANRs"]
+    },
+    {
+      "id": "process-pipe",
+      "title": "A pipe between two programs",
+      "about": "Make one program faster than the other",
+      "minutes": 5,
+      "guess": {
+        "ask": "One program downloads a file, a slower one unpacks it at the same time. What happens in between?",
+        "options": ["Data piles up without end", "Some of the data gets lost", "The faster one has to wait"],
+        "right": 2,
+        "then": "Between them is a pipe. When it is full, the writer waits until there is room."
+      },
+      "move": {
+        "visual": "programming-process-pipe",
+        "say": "Pull the pace of [a:Download] and [b:Unpack] up or down. The strips below show when each one works and when it waits.",
+        "tasks": [
+          { "check": "full", "ask": "Make [a:Download] faster until it has to wait.", "done": "The pipe is full. Download gets only as fast as Unpack." },
+          { "check": "empty", "ask": "Now make [b:Unpack] wait.", "done": "The pipe is empty. Unpack waits for each single piece." },
+          { "check": "even", "ask": "Get both to full pace, without waiting.", "done": "Both are equally fast, so neither waits for the other." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each process has a memory of its own, so two processes can't look at each other's data. A **pipe** is a way that the kernel gives them: one writes bytes in, the other reads them in the same order.",
+          "The room in it is a **buffer**. It evens out short differences. In the long run both go at the pace of the slower one: when the pipe is full, the writer waits, and when it is empty, the reader does. Nothing gets lost."
+        ],
+        "formula": "\\text{time to fill} = \\frac{\\text{room}}{\\a{\\text{in}} - \\b{\\text{out}}}",
+        "terms": [
+          ["Pipe", "A one-way line for bytes between two processes"],
+          ["Buffer", "Room in which data waits between two that aren't equally fast"]
+        ],
+        "code": ["$ yes | head -n 2", "y", "y"],
+        "more": [
+          "The sign | makes a pipe. `yes` writes y without end, and `head` takes two lines and stops. Then nobody reads any more, and at its next write the kernel ends `yes` too.",
+          "On Linux a pipe mostly holds 65 536 bytes. Network connections slow down a fast sender in a similar way."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A pipe has room for 60 KB and is empty. One program writes 50 KB each second, the other reads 30 KB each second. After how many seconds is it full?",
+          "number": 3, "unit": "s",
+          "hint": "By how much does it get fuller each second?",
+          "why": "50 − 30 = 20 KB more each second. 60 ÷ 20 = 3 s."
+        },
+        {
+          "ask": "The pipe from before is full. How many KB each second does the writer get rid of now?",
+          "number": 30, "unit": "KB",
+          "hint": "When is there room again?",
+          "why": "Only what is read makes room: 30 KB each second."
+        },
+        {
+          "ask": "A program reads from a pipe, and the pipe is empty. The writer is still there. What happens?",
+          "options": ["It waits until something comes", "It reads zeros", "It is ended with an error"],
+          "right": 0,
+          "why": ["It is in the waiting state and takes no processor time.", "Nothing is made up. What comes out was put in before.", "An empty pipe is normal, as long as somebody can still write."]
+        },
+        {
+          "ask": "The writer is twice as fast as the reader, for hours. Would a pipe with 10 times the room solve this?",
+          "options": ["Yes, then nobody waits any more", "No, it only gets full later", "No, it gets full sooner"],
+          "right": 1,
+          "why": ["It fills up as well, and then all is as before.", "It takes 10 times as long to fill. Room helps with short differences only.", "With more room it takes longer."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A pipe has room for 64 KB, and 16 KB are in it. 40 KB come in and 28 KB go out each second. After how many seconds is it full?",
+          "number": 4, "unit": "s",
+          "hint": "How much room is left?",
+          "why": "48 KB are free, and 12 KB more come in than go out each second. 48 ÷ 12 = 4 s."
+        },
+        {
+          "ask": "A pipe is full with 60 KB. Nothing comes in any more, and 15 KB are read each second. After how many seconds is it empty?",
+          "number": 4, "unit": "s",
+          "hint": "60 KB have to be read.",
+          "why": "60 ÷ 15 = 4 s."
+        },
+        {
+          "ask": "Three programs are joined by pipes. Alone, they get through 90, 20 and 50 MB each second. How many MB get through the whole row each second, in the long run?",
+          "number": 20, "unit": "MB",
+          "hint": "Who makes the others wait?",
+          "why": "The slowest sets the pace: 20 MB each second. The first waits for a full pipe, the last for an empty one."
+        },
+        {
+          "ask": "A and B are written into a pipe, in this order. What does the other program read first?",
+          "options": ["A", "B", "Either of the two"],
+          "right": 0,
+          "why": ["A pipe is a queue: first in, first out.", "Last in, first out would be a stack.", "A pipe keeps the order."]
+        },
+        {
+          "ask": "Why do two programs need a pipe or something like it to pass data on?",
+          "options": ["Neither can see the memory of the other", "No program can both read and write", "Only one program can run at a time"],
+          "right": 0,
+          "why": ["So the kernel takes the data from one and gives it to the other.", "Programs do both all the time.", "They take turns or run on several cores. This isn't about the memory."]
+        },
+        {
+          "ask": "A video is played while it loads. What is the gray part of the bar, which has loaded already?",
+          "options": ["A buffer", "A lock", "A context switch"],
+          "right": 0,
+          "why": ["It is filled by the network and emptied by the player. If it runs empty, the film stops.", "A lock keeps others away. Nobody is kept away here.", "That is the change from one program to the next on the processor."]
+        }
+      ],
+      "keep": "A buffer evens out short differences. In the long run the slower one sets the pace, and the other one waits.",
+      "sources": ["Linux manual pages: pipe(7)", "Brian Kernighan and Rob Pike, The UNIX Programming Environment"]
+    }
+  ]
+}
