@@ -66,7 +66,7 @@ export async function browser({ calm = true } = {}) {
       const over = new Promise((r) => process_.once('exit', r));
       process_.kill();
       await Promise.race([over, new Promise((r) => setTimeout(r, 2000))]);
-      rmSync(dir, { recursive: true, force: true });
+      rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     },
   };
 }
