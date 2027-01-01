@@ -1,0 +1,275 @@
+{
+  "id": "from-noise",
+  "title": "Pictures from noise",
+  "about": "How a program makes pictures, and what it makes up",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "noise-adding",
+      "title": "A picture drowns in noise",
+      "about": "Mix a picture with chance, a little more each time",
+      "plain": "Forward diffusion",
+      "also": ["diffusion model", "image generator", "ai art", "gaussian noise", "noise schedule", "signal to noise", "how do ai pictures work", "text to image"],
+      "needs": ["pythagoras-moved-pieces"],
+      "minutes": 4,
+      "guess": {
+        "ask": "Programs that make pictures are trained with photos on which noise was put. What is that good for?",
+        "options": ["They learn to take the noise away again", "It hides whose photos these are", "It makes the photos smaller"],
+        "right": 0,
+        "then": "For each noisy photo it is known what was under it. So a network can practice going back, and its error can be measured."
+      },
+      "move": {
+        "visual": "learning-machines-noise-adding",
+        "say": "Pull the [e:point] along the curve. It mixes a small [a:picture] with [b:noise]: for each pixel a number drawn by chance. The two sides say how much of each is in it.",
+        "tasks": [
+          { "check": "same", "ask": "Put in as much noise as picture.", "done": "It is 0.71 of each, not 0.5. Their squares make 1: 0.5 + 0.5. That way the mixture has about as much contrast as before." },
+          { "check": "end", "ask": "Go on to the end, where only noise is left.", "done": "Nothing of the picture is left, and nobody could tell which one it was. Every picture ends like this." },
+          { "check": "back", "ask": "Now pull it back until you can barely see what it was.", "done": "You know what to look for, so a small share is enough. **Other noise** changes the grains, and the picture under them stays." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each pixel of the picture is a number, and so is each grain of noise. They are added, pixel by pixel, with a **share** for each.",
+          "The shares belong together: their squares add up to 1, as in a right triangle whose longest side is 1. So the point moves on a quarter circle.",
+          "So one picture gives any number of exercises: with little or much noise, and with different noise each time. A network gets the mixture and has to say **which noise** is in it. Take that noise away, and the picture is left."
+        ],
+        "formula": ["\\text{mixture} = \\a{a} \\cdot \\text{picture} + \\b{b} \\cdot \\text{noise}", "\\a{a}^2 + \\b{b}^2 = 1"],
+        "terms": [["Noise", "Numbers drawn by chance. Here most are near 0, large ones are rare, as on a bell curve"], ["Diffusion", "How something spreads by chance, like ink in water. The method is named after it"]],
+        "more": [
+          "Usually the noise is described as added in many small steps, one after another. But all the small steps together act like one large one, so any point on the curve can be reached at once. Some networks learn to name the picture, or a mix of both, instead of the noise.",
+          "The picture here has 16 by 16 pixels, in shades of gray. Before mixing, its numbers were set so that their average is 0 and their spread is 1, as the noise has them."
+        ]
+      },
+      "questions": [
+        { "ask": "In a mixture of picture and noise, the squares of the two shares add up to 1. The share of the picture is 0.6. What is the share of the noise?", "number": 0.8, "hint": "0.6 · 0.6 = 0.36. How much more makes 1?", "why": "1 − 0.36 = 0.64, and 0.8 · 0.8 = 0.64." },
+        { "ask": "A pixel has the value 1, and the noise drawn for it is −0.5. The shares are 0.6 for the picture and 0.8 for the noise. What is the value of the mixture?", "number": 0.2, "hint": "0.6 · 1 + 0.8 · (−0.5)", "why": "0.6 − 0.4 = 0.2." },
+        { "ask": "The same picture is mixed twice with the same shares, but with different noise. What is true of the two mixtures?", "options": ["They look different, with the same picture in them", "They are exactly alike", "Only one of them still has the picture in it"], "right": 0, "why": ["The grains are new, and the share of the picture is the same.", "Chance gives different numbers each time.", "The share of the picture is the same in both."] },
+        { "ask": "A network learns to remove noise. What does it get to see in each exercise?", "options": ["The mixture. The noise is kept for checking", "The clear picture first, then the noise", "Only noise, with no pictures at all"], "right": 0, "why": ["The noise was added by the program itself, so the answer can be compared with it.", "Then there would be nothing left to find out.", "Then it couldn't learn what pictures look like."] }
+      ],
+      "practice": [
+        { "ask": "A picture is mixed with noise so that the squares of the shares add up to 1. The share of the noise is 0.6. What is the share of the picture?", "number": 0.8, "hint": "The square of the noise's share is 0.36.", "why": "1 − 0.36 = 0.64, the square of 0.8." },
+        { "ask": "A mixture has the value 1.4 at a pixel. It is 0.6 times the picture plus 0.8 times the noise, and the noise there is 1. What is the value of the picture?", "number": 1, "hint": "Take the part of the noise away first.", "why": "1.4 − 0.8 = 0.6, and 0.6 ÷ 0.6 = 1. If you know the noise, you can work out the picture." },
+        { "ask": "In a mixture of picture and noise the squares of the shares add up to 1. The square of the picture's share is 0.1. What is the square of the noise's share?", "number": 0.9, "hint": "Both squares together make 1.", "why": "1 − 0.1 = 0.9. The shares themselves are about 0.32 and 0.95." },
+        { "ask": "A picture of a cat and one of a house are mixed with more and more noise, until the share of the picture is 0. What is left of them?", "options": ["Both are only noise, and can't be told apart", "The cat is still darker than the house", "Each becomes a noise of its own kind"], "right": 0, "why": ["When the share of the picture is 0, nothing of it is in the mixture.", "With a share of 0 no brightness is left either.", "The noise is drawn without looking at the picture."] },
+        { "ask": "A photo is mixed with noise. Why does one photo give many exercises for training?", "options": ["The amount and the grains of noise can change", "The photo is cut into many small pieces", "A photo changes each time it is opened"], "right": 0, "why": ["Each mixture is new, and the right answer is known each time.", "That could be done too, but different noise is enough.", "The photo stays as it is."] },
+        { "ask": "What is noise in a picture?", "options": ["Random changes of the pixels", "A loud sound while it was taken", "A part that is out of focus"], "right": 0, "why": ["The word comes from sound, where it is a hiss. In a picture it looks like grains.", "Only the word is the same.", "That is blur. It mixes neighbors and isn't random."] }
+      ],
+      "keep": "Putting noise on a picture is a small calculation, and from such examples a network can learn the way back.",
+      "sources": ["J. Ho, A. Jain, P. Abbeel, Denoising Diffusion Probabilistic Models (2020), section 2: Background", "J. Sohl-Dickstein et al., Deep Unsupervised Learning using Nonequilibrium Thermodynamics (2015)"]
+    },
+    {
+      "id": "noise-best-guess",
+      "title": "The best guess is an average",
+      "about": "What may be under the noise?",
+      "plain": "Denoising",
+      "also": ["denoiser", "posterior mean", "bayes", "seeing faces in clouds", "pareidolia", "blurry average", "remove noise from photo", "minimum mean squared error"],
+      "needs": ["noise-adding", "bayes-thousand-people"],
+      "minutes": 5,
+      "guess": {
+        "ask": "One of six pictures lies under noise so strong that none fits better than the others. Which answer has the smallest error on average, if the errors of all pixels are squared and added up?",
+        "options": ["A gray mixture of all six", "One of the six, drawn by lot", "An empty picture"],
+        "right": 0,
+        "then": "A single one is right in one of six cases and far off in the others. The mixture is never quite right, but on average its error is only half as large."
+      },
+      "move": {
+        "visual": "learning-machines-noise-best-guess",
+        "say": "One of the six small pictures below is hidden in the noise. The [a:bars] say how well each one fits, and the best guess mixes them by these weights. Pull the [b:noise], and paint into the left picture.",
+        "tasks": [
+          { "check": "sure", "ask": "Take away noise until one picture has at least **95%**.", "done": "With less noise only one still fits well, and the best guess is sharp." },
+          { "check": "blur", "ask": "Now pull the noise to **1**, its end.", "done": "Now nothing of the picture is left in the noise, so all fit equally well, 17% each. The best guess is a blur: the average of all six. It is none of them." },
+          { "check": "other", "ask": "Set the noise to about 0.98. Then paint bright strokes until **another** picture has 70% or more.", "done": "This picture was never in there. Your strokes look more like it than like the others, and these six are all that is known here." }
+        ]
+      },
+      "name": {
+        "text": [
+          "For each known picture you can work out which noise would have to lie over it, and how likely that noise is. That gives the [a:weights]. The best guess is the **average** of all pictures, each times its weight.",
+          "So it is sharp when one fits much better than all others, and **blurred** when many fit. A blurred answer doesn't mean that the picture was blurred. It means that several pictures are possible.",
+          "And the guess can only be made of what is **known**. Noise with a hint of a tree in it becomes a tree."
+        ],
+        "formula": ["\\text{best guess}", "= \\a{w_1} \\cdot \\text{picture}_1 + \\a{w_2} \\cdot \\text{picture}_2 + \\dots"],
+        "terms": [["Weight", "How likely a picture is, given what you see. All weights together make 1"], ["Denoising", "Taking away noise"]],
+        "more": [
+          "Best means here: the squares of the errors of all pixels, added up, are the smallest on average. The training of such networks aims at this. The weights follow from Bayes' rule, as in \"[[bayes-thousand-people]]\", with the same chance for each picture at the start. The noise here was picked so that the effect shows well: with other noise the cup can start with less weight, or need less noise to reach 95%.",
+          "For six pictures this can be calculated exactly. For all possible photos it can't. So a network learns from very many examples to come close to it."
+        ]
+      },
+      "questions": [
+        { "ask": "Two pictures come into question, one with the weight 0.75 and one with 0.25. At one pixel the first is 1 and the second is 0. What value does the best guess have there?", "number": 0.75, "hint": "Multiply each value by its weight, and add up.", "why": "0.75 · 1 + 0.25 · 0 = 0.75, a light gray that neither of the two has." },
+        { "ask": "A program removes strong noise from a photo in one step, and the result is blurred. The photo itself was sharp. What is the reason?", "options": ["Many pictures fit, and it gives their average", "The photo was taken out of focus", "It has taken away too few pixels"], "right": 0, "why": ["In each of them the edges are somewhere else, and the average blurs them.", "It was sharp. Strong noise alone gives a blurred best guess.", "All pixels are still there. They are mixtures."] },
+        { "ask": "A program has learned only from pictures of cats and dogs. It gets noise with no picture in it. What is its best guess made of?", "options": ["Cats and dogs", "Anything that can be drawn", "Nothing, so it stays empty"], "right": 0, "why": ["It mixes what it knows. In pure noise it has nothing else to go by.", "It can't bring in what it doesn't know.", "It always gives its average, even when there was nothing to find."] },
+        { "ask": "Ten pictures fit what you see equally well, and no others come into question. What is the weight of each, if all weights together make 1?", "number": 0.1, "hint": "Share the 1 equally among them.", "why": "1 ÷ 10 = 0.1." }
+      ],
+      "practice": [
+        { "ask": "Three pictures have the weights 0.5, 0.3 and 0.2. At one pixel they have the values 1, 0 and 1. What value does the average have there, each picture times its weight?", "number": 0.7, "hint": "Each value times its weight.", "why": "0.5 + 0 + 0.2 = 0.7." },
+        { "ask": "Two pictures fit equally well. At one pixel one has the value 1 and the other −1. What does the best guess have there?", "number": 0, "hint": "What lies in the middle?", "why": "0.5 · 1 + 0.5 · (−1) = 0, a middle gray." },
+        { "ask": "Four pictures come into question. The weights of three are 0.2, 0.1 and 0.1. What is the weight of the fourth one?", "number": 0.6, "hint": "Together they make 1.", "why": "1 − 0.4 = 0.6." },
+        { "ask": "When is the best guess for a noisy picture sharp?", "options": ["When one picture fits far better than the others", "When all pictures fit equally well", "When the noise is as strong as possible"], "right": 0, "why": ["Then nearly all the weight is on this one, and hardly anything is mixed in.", "Then it is the average of all.", "Then nothing speaks for one of them."] },
+        { "ask": "People see faces in clouds and in stains on a wall. What does this have in common with a program that removes noise?", "options": ["Both can find what they know where it isn't", "Both need a clear sky", "Both measure the size of a face"], "right": 0, "why": ["Something that looks a little like a well-known thing is taken for it.", "It works with noise of any kind.", "What counts is the pattern, not the size."] },
+        { "ask": "One of two known, sharp pictures lies under noise. The best guess is a mixture, half of each. Was the picture under the noise such a mixture?", "options": ["No, it was one of the two", "Yes, the guess shows it as it was", "Yes, but a little darker"], "right": 0, "why": ["The mixture says only that both fit equally well.", "The guess has the smallest error on average, and is still not what was there.", "How bright it is has nothing to do with it."] }
+      ],
+      "keep": "With strong noise the best guess is a blur of all that fits. It is made of what is known, and can miss what was there.",
+      "sources": ["T. Karras, M. Aittala, T. Aila, S. Laine, Elucidating the Design Space of Diffusion-Based Generative Models (2022), appendix B.3", "J. Ho, A. Jain, P. Abbeel, Denoising Diffusion Probabilistic Models (2020)"]
+    },
+    {
+      "id": "noise-back",
+      "title": "Back in small steps",
+      "about": "A cloud of dots becomes a star again",
+      "plain": "Diffusion model",
+      "also": ["reverse diffusion", "sampling", "generative ai", "image generation", "ddim", "denoising steps", "generative model", "how ai draws", "score based model"],
+      "needs": ["noise-best-guess"],
+      "minutes": 5,
+      "guess": {
+        "ask": "A program makes pictures out of pure noise. Why does it take many small steps, and not one large one?",
+        "options": ["The first guess is only a blur", "Small steps need less computing", "Each step draws one part of the picture"],
+        "right": 0,
+        "then": "From pure noise, the best guess is the average of everything. After a small step toward it, there is a little less to choose from, and the next guess is sharper."
+      },
+      "move": {
+        "visual": "learning-machines-noise-back",
+        "say": "The examples are the points of a star. The [a:dots] begin as noise, all over the place. Each goes toward its [b:best guess] and asks again after each step. Pull the slider to take the noise away.",
+        "tasks": [
+          { "check": "star", "ask": "Take away all the noise, in **40 steps**.", "done": "The dots lie on the star, nearly all at one of its points. At first all best guesses were in the middle. They moved apart on the way." },
+          { "check": "tip", "ask": "Pull the start of the [e:ringed dot] so that it ends in the **upper tip**.", "done": "Nothing is drawn by chance on the way here: where a dot starts decides where it ends. Different noise, different picture." },
+          { "check": "one", "ask": "Now do it all in **1 step**.", "done": "All dots are in the middle, where the average of the star is. There is no point of the star there at all." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is how a **diffusion model** makes a picture. It starts from pure noise, asks the network for its best guess, goes a small step that way, and asks again.",
+          "At the start, all examples fit, and the guess is their average. Each step leaves fewer that fit, so the guess gets sharper. In **one** step everything would end in the average. Here it is like none of the examples.",
+          "A dot here is a picture with only two numbers. A real one has very many."
+        ],
+        "formula": ["\\text{new} = \\a{a} \\cdot \\text{best guess}", "\\quad + \\; \\b{b} \\cdot \\text{noise in it}"],
+        "terms": [["Diffusion model", "A network that removes noise, used step by step to make pictures"]],
+        "more": [
+          "$\\a{a}$ and $\\b{b}$ are the shares from \"[[noise-adding]]\": a grows and b shrinks.", "Pure noise tells nothing about the picture, so the first guess is the average, whatever the examples are. Some networks learn to jump to the end in a few steps or one.", "Here the best guess is exact, from the 60 points of the star, so hardly anything new comes out. A network doesn't quite reach it, and so it can also make pictures that weren't among its examples.",
+          "Now and then a training picture comes out almost unchanged, most often one that was there many times.",
+          "Some programs add a little fresh noise at each step."
+        ]
+      },
+      "questions": [
+        { "ask": "All examples of a model are points on a circle. It starts from pure noise and takes one single step to the best guess. Where does it end?", "options": ["In the middle of the circle", "Spread evenly on the circle", "Outside the circle"], "right": 0, "why": ["From pure noise all points fit equally well, and their average is the middle.", "That takes many steps, in which the guesses move apart.", "An average of points on a circle is never outside it."] },
+        { "ask": "A model takes 50 steps for a picture, and its network needs 0.1 s for each of them. How many seconds does a picture take?", "number": 5, "unit": "s", "hint": "The network is asked anew at each step.", "why": "50 · 0.1 s = 5 s. Fewer steps would make it faster." },
+        { "ask": "A point has the coordinate 3, its best guess has 1. A step goes a quarter of the way there. What is the coordinate after it?", "number": 2.5, "hint": "How far is it to the guess?", "why": "The distance is 2, a quarter of it is 0.5, and 3 − 0.5 = 2.5." },
+        { "ask": "A program makes pictures from noise and draws nothing by chance on the way. It is started twice with the same noise and the same settings. What comes out?", "options": ["The same picture twice", "Two different pictures", "A picture and its mirror image"], "right": 0, "why": ["Each step is a calculation. Only the noise at the start is chance.", "That needs different noise at the start, or fresh noise on the way.", "Nothing in the calculation turns left and right around."] }
+      ],
+      "practice": [
+        { "ask": "Four examples lie on a line, at 1, 2, 6 and 7. A model starts from pure noise. Where is its first best guess, the average of all that fit?", "number": 4, "hint": "At first all fit equally well.", "why": "(1 + 2 + 6 + 7) ÷ 4 = 4. There is no example at 4." },
+        { "ask": "A value is 8, and its best guess stays at 0. Each step goes half of the distance that is left. What is the value after 3 steps?", "number": 1, "hint": "After the first step it is 4.", "why": "8 → 4 → 2 → 1." },
+        { "ask": "A program needs 2 s for a picture with 40 steps. All steps take equally long. How many seconds does it need with 10 steps?", "number": 0.5, "unit": "s", "hint": "How long does one step take?", "why": "2 s ÷ 40 = 0.05 s for a step, and 10 · 0.05 s = 0.5 s." },
+        { "ask": "Why does the best guess get sharper on the way from noise to a picture?", "options": ["Fewer and fewer examples still fit", "The program gets new examples", "The pixels get smaller"], "right": 0, "why": ["With each step it becomes clearer which picture it will be.", "The examples were used before, in the training.", "The number of pixels stays the same."] },
+        { "ask": "What decides which of many possible pictures comes out of a diffusion model, if nothing is asked of it?", "options": ["The noise", "The time of day", "The order of the training photos"], "right": 0, "why": ["It is drawn by chance, at the start and often at each step too.", "It plays no part in the calculation.", "That was the same for all its pictures."] },
+        { "ask": "A model for pictures gives back a photo from its training almost unchanged. With which photos does this happen most often?", "options": ["Those that were in the collection many times", "Those that were the smallest", "Those that were added to the collection last"], "right": 0, "why": ["What comes up again and again in the training is learned most exactly.", "The size isn't what decides.", "How often a photo is there counts more than when it was added."] }
+      ],
+      "keep": "A picture comes out of noise in many small steps, each toward the best guess of that moment.",
+      "sources": ["T. Karras, M. Aittala, T. Aila, S. Laine, Elucidating the Design Space of Diffusion-Based Generative Models (2022), section 2 and appendix B.3", "N. Carlini et al., Extracting Training Data from Diffusion Models (2023)", "X. Gu et al., On Memorization in Diffusion Models (2023), on the exact best guess and training pictures"]
+    },
+    {
+      "id": "noise-steering",
+      "title": "Steered by a word",
+      "about": "How a text pulls the noise its way",
+      "plain": "Classifier-free guidance",
+      "also": ["prompt", "text to image", "guidance scale", "cfg", "conditioning", "prompt strength", "ai image generator", "oversaturated", "prompting"],
+      "needs": ["noise-back"],
+      "minutes": 5,
+      "guess": {
+        "ask": "A program that makes pictures has a setting for how strictly it follows the words. What usually happens when it is turned up very far?",
+        "options": ["The pictures get overdone and more alike", "They get better and better", "They show the words as writing"],
+        "right": 0,
+        "then": "The pull can go on beyond all examples with this word. A night can get darker than any night photo it learned from."
+      },
+      "move": {
+        "visual": "learning-machines-noise-steering",
+        "say": "Each line is a picture on its way from noise, left, to the end, right. Up is bright, down is dark. The short strokes are the examples: [a:night] and [b:day]. Pull the start of the [e:thick line] up or down.",
+        "tasks": [
+          { "check": "day", "ask": "Without a word, let the thick line end in the [b:day].", "done": "The start decides. Half of the thin lines end in the night and half in the day, as in the examples." },
+          { "check": "night", "ask": "Leave it there, and choose the word **Night**.", "done": "The same noise, and now it ends as a night. At each step the word moves the best guess toward the night examples." },
+          { "check": "over", "ask": "Turn up the strength until at least 6 thin lines end darker than **any** example.", "done": "They overshoot. And they lie closer together than before: a strong pull leaves less variety." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The examples came with words. So the network can give two best guesses for the same noise: one for all pictures, and one for pictures with this **word**. The difference between the two is what the word changes.",
+          "The **strength** says how many times this difference is taken. With 0 the word does nothing. With 1 the pictures come out like the examples with this word. Above 1 it goes further in this direction, past the guess with the word.",
+          "Values above 1 are common for making pictures from text: the pictures then fit the words better. The price is less variety, and very large values give glaring, unnatural colors."
+        ],
+        "formula": ["\\text{guess} = \\text{without}", "\\quad + \\; \\e{s} \\cdot (\\a{\\text{with}} - \\text{without})"],
+        "terms": [["Prompt", "The words that say what is wanted"], ["$\\e{s}$", "The strength, also called guidance scale"]],
+        "more": [
+          "Here a picture is only one number, its brightness. The examples lie on two bell curves, around −1 and 1, so both guesses can be calculated exactly.",
+          "In a real model the words become a list of numbers that goes into the network along with the noisy picture. It learns from pictures with their captions what belongs together. One-sided examples usually give one-sided pictures.",
+          "Some texts count the strength from another point, so that their 0 is the 1 here."
+        ]
+      },
+      "questions": [
+        { "ask": "Without words a program guesses the brightness 2, with the word \"snow\" it guesses 5. The strength is 3. Which value does it use, if the difference that the word makes is taken 3 times?", "number": 11, "hint": "2 + 3 · (5 − 2)", "why": "The difference is 3, and three times that is 9. 2 + 9 = 11, far beyond the guess with the word, which is 5." },
+        { "ask": "A program starts from its guess without the word and adds the strength times the difference between its guesses with and without it. At which strength does it use exactly the guess with the word?", "number": 1, "hint": "How many times must the difference be added to get from one guess to the other?", "why": "Without + 1 · (with − without) = with." },
+        { "ask": "The strength of the words is turned up very far. What becomes of the variety of the pictures?", "options": ["It gets smaller", "It gets larger", "It stays the same"], "right": 0, "fixed": true, "why": ["All are pulled into the same small region.", "The noise still differs, but the strong pull leaves it less to decide.", "For that, all would have to be moved equally far."] },
+        { "ask": "In the examples of a model, nearly all pictures with the word \"kitchen\" show large, tidy ones. What will it mostly make for the word \"kitchen\"?", "options": ["Large, tidy kitchens", "All kinds of kitchens in the world", "Nothing, as the word isn't exact enough"], "right": 0, "why": ["The word leads to the examples that had it.", "It knows the world only through its examples.", "A picture comes out anyway, and nothing in it says that other kitchens are missing."] }
+      ],
+      "practice": [
+        { "ask": "Without words the best guess is 4, with them it is 6. The strength is 2: the difference is taken twice. Which value is used?", "number": 8, "hint": "How much do the words change?", "why": "4 + 2 · (6 − 4) = 8." },
+        { "ask": "Without words the best guess is 3, with the word \"night\" it is −1. The strength is 1.5: the difference is taken 1.5 times. Which value is used?", "number": -3, "hint": "The difference is −4.", "why": "3 + 1.5 · (−4) = 3 − 6 = −3." },
+        { "ask": "Without words the best guess is 10, with them 14. The value used is 20. What is the strength, which says how many times the difference is taken?", "number": 2.5, "hint": "From 10 to 20 is how many times the difference of 4?", "why": "10 ÷ 4 = 2.5." },
+        { "ask": "What happens when a program makes pictures and the strength of the words is 0?", "options": ["It makes pictures as if nothing was asked", "It makes the opposite of the words", "It makes no picture at all"], "right": 0, "why": ["The difference is taken 0 times, so only the guess without words is left.", "For that the strength would have to be less than 0.", "The noise still becomes a picture."] },
+        { "ask": "A picture made with the word \"forest\" has greener green than any photo it has learned from. What is the likely cause?", "options": ["The words were followed too strongly", "The noise at the start was green", "It was made with too few pixels"], "right": 0, "why": ["The pull went on past the examples.", "The noise has all colors, drawn by chance.", "The number of pixels doesn't change the color."] },
+        { "ask": "From what does a network learn which pictures belong to a word?", "options": ["From pictures with their captions", "From a dictionary with definitions", "From the sound of the word"], "right": 0, "why": ["It learns what both have in common, over very many pairs.", "A definition says nothing about pixels.", "It gets the word as numbers, without a sound."] }
+      ],
+      "keep": "Words pull each step toward the examples that had these words. Pulled too hard, a picture can go past them all.",
+      "sources": ["J. Ho, T. Salimans, Classifier-Free Diffusion Guidance (2022), sections 3.2 and 4.1", "C. Saharia et al., Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding (2022), sections 2.2 and 2.3"]
+    },
+    {
+      "id": "noise-made-up",
+      "title": "What was under the patch?",
+      "about": "Filled in, sharpened, and made up",
+      "plain": "Inpainting",
+      "also": ["hallucination", "image enhancement", "upscaling", "super resolution", "photo repair", "ai photo", "enhance", "fake details", "unblur a photo", "generative fill"],
+      "needs": ["noise-best-guess"],
+      "minutes": 4,
+      "guess": {
+        "ask": "A program that has learned from many photos makes a blurred old one sharp. Now you can read a sign in it. What is true of the writing?",
+        "options": ["It fits, but it may be made up", "It was hidden in the blurred photo", "It is right if it is very sharp"],
+        "right": 0,
+        "then": "Fine detail that the blur has wiped out isn't in the photo anymore. The program puts in what often goes with such a blur in its examples."
+      },
+      "move": {
+        "visual": "learning-machines-noise-made-up",
+        "say": "Pull the [e:patch] over the picture. On the right, a program that has learned from many such houses fills in what it covers, four times. The words below say whether an answer is what was there.",
+        "tasks": [
+          { "check": "differ", "ask": "Cover something where the four answers **differ**.", "done": "Several kinds of houses fit what can still be seen. Each answer is one of them, and each looks as if it were a fact." },
+          { "check": "alike", "ask": "Find a place where all four answers are **as it was**.", "done": "Here what can be seen leaves only one possibility among the examples, and the real picture is like them at this place." },
+          { "check": "wrong", "ask": "Now find a place where all four are alike, and **all wrong**.", "done": "The patch is over the bright window in the roof. None of the examples had one, so it can't come back. All four agree, and that doesn't make it true." }
+        ]
+      },
+      "name": {
+        "text": [
+          "No program can see what is covered. It can only put in what **fits** both what is still seen and its examples. Sometimes that is right, and the picture alone doesn't tell you when.",
+          "So the gap is filled with what is **usual**. Something rare, or the only one of its kind, often gets lost, and nothing in the picture shows it. The filled part can be as sharp as the rest.",
+          "It is the same when a program uses its examples to sharpen a blurred photo, enlarge a small one or color a gray one. Details that weren't in the photo are made up. They can be nice to look at, but they **prove nothing** about a place, a sign or a person."
+        ],
+        "formula": ["\\text{chance of an answer}", "= \\frac{\\text{examples like this that fit}}{\\text{all examples that fit}}"],
+        "terms": [["Inpainting", "Filling in a missing part of a picture"], ["Made-up detail", "A detail that comes from the examples and not from the picture"]],
+        "more": [
+          "The examples here are houses of 18 kinds: three for the chimney, three for the door and two for the sun. Some are more frequent. The answers are drawn from those that fit best, spread so that the four don't come out alike by chance.",
+          "A real program begins with noise under the patch and removes it step by step. At each step the part that is known is put in again, so that the new part fits it."
+        ]
+      },
+      "questions": [
+        { "ask": "Of 80 example houses that fit a picture with a gap, 60 have the door in the middle. A program draws its answer from them. What is the chance that it puts the door in the middle, in percent?", "number": 75, "unit": "%", "hint": "60 of 80, as a percentage.", "why": "60 ÷ 80 = 0.75, or 75%. It counts houses in the examples, and can't say where this door really was." },
+        { "ask": "A program fills in the same gap in a picture ten times, each time drawn by chance from its examples that fit. All ten answers are alike. What does this suggest?", "options": ["Few or no other examples fit", "The answer must be what was there", "The gap must have been very small"], "right": 0, "why": ["Otherwise different answers would be likely. If the real thing isn't among the examples, all ten are wrong.", "All ten come from the same examples, so they can share the same mistake.", "With a large gap it can happen too, if the examples are all alike."] },
+        { "ask": "In a single coarse photo, a number plate is only 8 pixels wide. A program that has learned from many plates makes it sharp. Does the sharp picture show which car it was?", "options": ["No, the characters on it are made up", "Yes, if the characters are sharp", "Yes, if the program is a good one"], "right": 0, "why": ["Very many plates look alike when they are 8 pixels wide. The program chose one that fits.", "Sharp is how it was drawn, not how sure it is.", "Even the best one can't know what isn't in the photo."] },
+        { "ask": "A program repairs pictures with what it has learned from examples. What is most likely to get lost?", "options": ["What is rare", "What is large", "What is bright"], "right": 0, "why": ["It fills in what is usual in its examples.", "Large things can often be seen in part, and that helps.", "Bright things are left out only if they are rare in the examples."] }
+      ],
+      "practice": [
+        { "ask": "Three kinds of examples fit a picture with a gap: 10 with a tree in the gap, 5 with a bench, and 5 with nothing. What is the chance that a program that draws from them puts in a tree, in percent?", "number": 50, "unit": "%", "hint": "How many fit in all?", "why": "10 of 20 is 50%." },
+        { "ask": "In a program's examples, 9 of 10 buses are red. It colors an old gray photo of 50 buses, each by itself, and draws the color as often as in the examples. How many red buses do you expect?", "number": 45, "hint": "9 of 10 are 90%.", "why": "50 · 0.9 = 45. Which ones were really red, the gray photo may not show." },
+        { "ask": "A small photo of 100 by 100 pixels is enlarged to 400 by 400. How many pixels does the new photo have for each pixel of the small one?", "number": 16, "hint": "Each side is 4 times as long.", "why": "4 · 4 = 16. Only one in 16 comes from the camera. The program works out the rest." },
+        { "ask": "A photo of the moon shows finer detail than the lens of the phone can resolve. The phone uses a program that learned from pictures. Where can the extra detail come from?", "options": ["From the moon pictures the program learned from", "From the light between the pixels", "From holding the phone very still"], "right": 0, "why": ["The same side of the moon always faces us, so learned detail fits well. It still isn't from this photo.", "What falls between the pixels isn't measured.", "That avoids blur, but can't go beyond what the lens can show."] },
+        { "ask": "A program fills in parts of pictures with what is usual. Which use does the least harm if it is wrong?", "options": ["Removing a stain from a holiday photo", "Making a face sharp to find a suspect", "Filling gaps in a medical picture"], "right": 0, "why": ["Nobody has to rely on what is put in there.", "The face that comes out may belong to somebody else, or to nobody.", "What is rare, such as an illness, could be left out or put in."] },
+        { "ask": "A program has sharpened a picture. You want to use a detail in it as proof. What do you need to ask first?", "options": ["Was it in the original picture?", "Is it sharp enough?", "Does it look natural?"], "right": 0, "why": ["Only what was there can show something about the real thing.", "Made-up details are as sharp as real ones.", "They look natural because they come from the examples."] }
+      ],
+      "keep": "A program fills gaps with what fits its examples, mostly the usual. Sharp isn't the same as true.",
+      "sources": ["A. Lugmayr et al., RePaint: Inpainting using Denoising Diffusion Probabilistic Models (2022), sections 4.1 and 5.4", "S. Menon et al., PULSE: Self-Supervised Photo Upsampling via Latent Space Exploration of Generative Models (2020), introduction and model card"]
+    }
+  ]
+}
