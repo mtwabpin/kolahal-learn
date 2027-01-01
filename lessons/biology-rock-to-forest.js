@@ -3,7 +3,7 @@
 visual('biology-rock-to-forest', (stage) => {
   const W = 360, H = 326, TOP = 196, SHELF = 284, HOME = [48, 136, 224, 312], NAMES = ['moss', 'alder', 'spruce', 'hemlock'];
   // The soil in cm, whether there is nitrogen in it, what stands here (the last one that took hold), the years, and what became of the last seed.
-  let soil = 0, rich = false, stands = -1, years = 0, burned = false, word = 'Bare rock', drag = null, grown = 1, led = false;
+  let soil = 0, rich = false, stands = -1, years = 0, burned = false, word = 'Bare rock', drag = null, grown = 1, led = false, wood = false;
 
   // ---- What each plant needs, and what it changes ----
 
@@ -28,9 +28,11 @@ visual('biology-rock-to-forest', (stage) => {
   }
   function fire() {
     if (stands < 0) return;
+    // Only a forest that burned down can come back.
+    wood ||= stands >= 2;
     [stands, years, burned, word, grown] = [-1, 0, true, 'Burned down. The soil is still there', 1];
   }
-  function reset() { [soil, rich, stands, years, burned, word, drag, grown] = [0, false, -1, 0, false, 'Bare rock', null, 1]; }
+  function reset() { [soil, rich, stands, years, burned, word, drag, grown] = [0, false, -1, 0, false, 'Bare rock', null, 1]; wood = false; }
 
   // ---- The drawing ----
 
@@ -105,7 +107,7 @@ visual('biology-rock-to-forest', (stage) => {
   const still = () => !drag;
   const film = (...list) => async (f) => { for (const i of list) { if (i < 0) await f.press('Let it burn', 0.6); else { await f.move([HOME[i], SHELF], [180, 150], 0.8, (x, y) => { led = true; drag = { i, p: [x, y] }; }); led = false; sow(i); drag = null; stage.update(); await f.wait(0.5); } } };
   return {
-    checks: { first: () => still() && stands === 0 && !burned, spruce: () => still() && stands === 2 && !burned, shade: () => still() && stands === 3 && !burned, fire: () => still() && burned && stands >= 2 },
+    checks: { first: () => still() && stands === 0 && !burned, spruce: () => still() && stands === 2 && !burned, shade: () => still() && stands === 3 && !burned, fire: () => still() && burned && wood && stands >= 2 },
     solve: {
       first: go(() => { reset(); sow(0); }), spruce: go(() => { reset(); [0, 1, 2].forEach(sow); }), shade: go(() => { reset(); [0, 1, 2, 3].forEach(sow); }),
       fire: go(() => { reset(); [0, 1, 2].forEach(sow); fire(); sow(2); }),

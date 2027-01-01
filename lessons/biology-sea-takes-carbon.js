@@ -1,7 +1,7 @@
 // What the sea takes up: a finger pulls carbon dioxide out of the air into the water. There it uses up carbonate, of which shells are
 // made, and the water gets less basic. The numbers come from the balance of the carbonates in warm sea water.
 visual('biology-sea-takes-carbon', (stage) => {
-  const W = 360, H = 322, FACE = 86, MOST = 14, START = 1979, EACH = 20;
+  const W = 360, H = 322, FACE = 86, MOST = 14, START = 1979, EACH = 20, PIECE = 13.3;
   // How many portions of 20 µmol for each kg of water went in, and where the one is that a finger holds.
   let count = 0, hand = null, led = false;
 
@@ -50,14 +50,14 @@ visual('biology-sea-takes-carbon', (stage) => {
     things.clear();
     const now = TABLE[count];
     for (const [x, y] of [[30, 40], [84, 56], [130, 30], [172, 58]]) carbon(x, y);
-    // Each piece of carbonate stands for 20 µmol in a kg of water.
-    const pieces = Math.round(now.carbonate / EACH), first = Math.round(TABLE[0].carbonate / EACH);
+    // Each piece of carbonate stands for 13.3 µmol in a kg of water: so much is used up by one portion of CO₂, the rest of its acid goes elsewhere.
+    const pieces = Math.round(now.carbonate / PIECE), first = Math.round(TABLE[0].carbonate / PIECE);
     for (let k = 0; k < first; k++) {
-      const x = 18 + (k % 8) * 29, y = FACE + 60 + Math.floor(k / 8) * 28, there = k < pieces;
+      const x = 18 + (k % 8) * 29, y = FACE + 58 + Math.floor(k / 8) * 23, there = k < pieces;
       things.add('path', { d: `M${x} ${y - 9}L${x + 9} ${y + 6}H${x - 9}Z`, class: 'b', style: there ? mix(55) : 'stroke-dasharray:2 4;stroke-opacity:.6' });
     }
     // One CO₂ and one carbonate become two bicarbonates.
-    for (let k = 0; k < Math.min(24, (first - pieces) * 2); k++) things.add('rect', { x: 12 + (k % 8) * 20, y: 230 + Math.floor(k / 8) * 20, width: 12, height: 12, rx: 3, class: 'd', style: mix(50) });
+    for (let k = 0; k < (first - pieces) * 2; k++) things.add('rect', { x: 12 + (k % 8) * 20, y: 230 + Math.floor(k / 8) * 20, width: 12, height: 12, rx: 3, class: 'd', style: mix(50) });
     const [x, y] = hand ?? HOME;
     if (count < MOST) carbon(x, y);
     svg.set(halo, { cx: x, cy: y });

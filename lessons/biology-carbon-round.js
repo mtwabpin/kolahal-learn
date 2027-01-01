@@ -116,9 +116,11 @@ visual('biology-carbon-round', (stage) => {
     stage.update();
   };
   const home = () => where === 'air' && way.length > 1;
+  /** The places of the last round, from the air to the air. */
+  const lastRound = () => way.slice(way.lastIndexOf('air', -2) + 1, -1);
   return {
     checks: {
-      plant: () => !start && home() && way.includes('plants') && !way.includes('rock') && !way.includes('coal'), slow: () => !start && home() && way.includes('rock'), burn: () => start === 1 && home(),
+      plant: () => !start && home() && lastRound().includes('plants') && !lastRound().includes('coal'), slow: () => !start && home() && lastRound().includes('rock'), burn: () => start === 1 && home(),
     },
     solve: { plant: walk(0, 'plants', 'soil', 'air'), slow: walk(0, 'sea', 'deep', 'rock', 'volcano', 'air'), burn: walk(1, 'chimney', 'air') },
     film: { plant: film(0, 'plants', 'soil', 'air'), slow: film(0, 'sea', 'deep', 'rock', 'volcano', 'air'), burn: film(1, 'chimney', 'air') },
