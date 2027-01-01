@@ -19,6 +19,7 @@ const WANTED = {
   'physics/forces': 'friction-crate', 'biology/cells': 'cell-parts', 'programming/basics': 'loop-turtle', 'programming/copy-on-write': 'cow-tree',
   'engineering-physics/damping': 'damping-two-pendulums', 'engineering-physics/interference': 'interference-newtons-rings',
   'biology/food': 'food-threads', 'biology/control': 'control-ferry', 'chemistry/gases': 'gas-yield', 'chemistry/shapes': 'shape-pulls',
+  'engineering/statics': 'statics-truss', 'engineering/strength': 'strength-bent-plank', 'engineering/moving-machines': 'moving-planets',
   'engineering/machines-electric': 'motor-turning-field', 'engineering/logic-design': 'logic-state-machine', 'engineering/signals': 'signals-aliasing',
   'physics/eye': 'eye-glasses', 'physics/house': 'house-fuse-ground', 'engineering-math/eigen': 'eigen-principal-axes', 'engineering-math/many-variables': 'many-tangent-plane',
   'engineering-math/fourier': 'fourier-to-spectrum', 'engineering-math/laplace': 'laplace-push-answer', 'engineering/circuits': 'circuits-node-heights', 'engineering/alternating': 'alternating-to-and-fro',
