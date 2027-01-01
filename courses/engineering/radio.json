@@ -1,0 +1,962 @@
+{
+  "id": "radio",
+  "title": "Radio",
+  "about": "How messages get onto a carrier, side by side and at right angles, and how many bits fit",
+  "level": "Second year of engineering",
+  "lessons": [
+    {
+      "id": "radio-band",
+      "title": "A voice moved up the band",
+      "about": "Find a free place for your station among others",
+      "minutes": 6,
+      "plain": "Amplitude modulation and sidebands",
+      "also": [
+        "am radio",
+        "sidebands",
+        "single sideband",
+        "ssb",
+        "mixer",
+        "carrier frequency",
+        "frequency shift",
+        "bandwidth of am",
+        "modulation theorem",
+        "heterodyne"
+      ],
+      "needs": [
+        "calls-voice-on-wave",
+        "fourier-to-spectrum"
+      ],
+      "guess": {
+        "ask": "A radio station sends a voice whose tones go up to 4 kHz, by making the height of its carrier wave follow the voice. How wide a part of the band does it take?",
+        "options": [
+          "8 kHz",
+          "4 kHz",
+          "Only the one frequency of its carrier"
+        ],
+        "right": 0,
+        "then": "The voice lies on both sides of the carrier, 4 kHz below it and 4 kHz above."
+      },
+      "move": {
+        "visual": "engineering-radio-band",
+        "say": "The [d:voice] at the left is multiplied by a fast wave, the [e:carrier], and then lies on both sides of it. Pull the carrier. A, B and C are other stations.",
+        "tasks": [
+          {
+            "check": "gap",
+            "ask": "Find a place between A and B where your station doesn't touch the others.",
+            "done": "It takes 8 kHz: 4 kHz below the carrier and 4 kHz above. That is twice the highest tone of the voice."
+          },
+          {
+            "check": "narrow",
+            "ask": "The gap between B and C is narrower. Send only **One side**, and fit your station in there.",
+            "done": "4 kHz are enough now. Both sides hold the same voice, one as the mirror of the other, so one of them can be left out."
+          },
+          {
+            "check": "folded",
+            "ask": "Send **Both sides** again, and pull the carrier down to 3 kHz or less.",
+            "done": "The [c:lower side] runs past 0 and is folded back onto itself. Where two tones fall on one frequency, no filter can part them. So the carrier must be higher than the highest tone."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Multiply two waves, and you get two others: one with the **difference** of their frequencies and one with the **sum**. So each tone of the voice turns up twice, below the carrier and above. These are the two **sidebands**.",
+          "To get the voice back, the receiver multiplies by the same carrier **once more**. The difference is then the voice at its old place. The sum lies near twice the carrier, and a low-pass filter takes it away.",
+          "In this way many stations share the air: each voice is moved to a place of its own. How a voice rides on the height of a wave is in \"[[calls-voice-on-wave]]\"."
+        ],
+        "formula": [
+          "2 \\cos\\alpha \\cos\\beta = \\cos(\\alpha - \\beta) + \\cos(\\alpha + \\beta)",
+          "\\text{width} = 2 \\cdot \\d{f_{\\text{max}}}"
+        ],
+        "terms": [
+          [
+            "Carrier",
+            "The fast wave that is multiplied by the message"
+          ],
+          [
+            "Sideband",
+            "The copy of the message on one side of the carrier"
+          ],
+          [
+            "$f_{\\text{max}}$",
+            "The highest frequency in the message"
+          ]
+        ],
+        "more": [
+          "The voice is a model of eight tones, and the wave at the top is made of the same lines. With both sides, the carrier is sent along. A simple receiver needs it, but it takes most of the power: at least two thirds with a pure tone as the message.",
+          "With one side and no carrier, the receiver has to make the carrier itself, and it must meet the frequency closely."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The tones of a voice on the telephone go up to 3.4 kHz. How wide is its signal with both sidebands, in kHz?",
+          "number": 6.8,
+          "unit": "kHz",
+          "hint": "Twice the highest tone.",
+          "why": "2 · 3.4 kHz = 6.8 kHz."
+        },
+        {
+          "ask": "A whistle of 2 kHz is multiplied by a carrier of 600 kHz. At how many kHz does the upper of the two new waves lie?",
+          "number": 602,
+          "unit": "kHz",
+          "hint": "The sum of both.",
+          "why": "600 + 2 = 602 kHz. The lower one is at 598 kHz."
+        },
+        {
+          "ask": "What does a sender gain by leaving out one sideband of a voice?",
+          "options": [
+            "The signal needs half the width",
+            "The voice gets twice as loud",
+            "The carrier can be half as high"
+          ],
+          "right": 0,
+          "why": [
+            "So twice as many stations fit into the same band.",
+            "Loudness depends on the power. What is saved first is room in the band.",
+            "How high the carrier is has nothing to do with the number of sides."
+          ]
+        },
+        {
+          "ask": "A signal sits on a carrier of 100 kHz. The receiver multiplies it by a wave of exactly 100 kHz. Where is the message then?",
+          "options": [
+            "Around 0 and around 200 kHz",
+            "Around 100 kHz, as before",
+            "Around 50 kHz"
+          ],
+          "right": 0,
+          "why": [
+            "These are the difference and the sum. A filter keeps what is around 0.",
+            "Multiplying moves it: each wave turns into a difference and a sum.",
+            "Nothing is halved. The difference is 0 and the sum 200 kHz."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A band is 40 kHz wide. Each station sends tones up to 4 kHz, with both sidebands. How many stations fit side by side without a gap?",
+          "number": 5,
+          "hint": "How wide is one of them?",
+          "why": "One takes 8 kHz, and 40 ÷ 8 = 5."
+        },
+        {
+          "ask": "A band is 40 kHz wide. Each station sends tones up to 4 kHz, with one sideband only. How many stations fit side by side without a gap?",
+          "number": 10,
+          "hint": "One takes 4 kHz.",
+          "why": "40 ÷ 4 = 10."
+        },
+        {
+          "ask": "A receiver multiplies a station at 950 kHz by a wave of 1405 kHz. At what frequency is the difference, in kHz?",
+          "number": 455,
+          "unit": "kHz",
+          "hint": "1405 − 950.",
+          "why": "1405 − 950 = 455 kHz. Many radios move each station to one fixed place in this way, and filter it there."
+        },
+        {
+          "ask": "In the spectrum of a radio signal there are only three lines: at 98, 100 and 102 kHz. What is being sent?",
+          "options": [
+            "A pure tone of 2 kHz on a carrier of 100 kHz",
+            "A pure tone of 100 kHz on a carrier of 2 kHz",
+            "Three stations with a voice each"
+          ],
+          "right": 0,
+          "why": [
+            "The carrier is in the middle, with the tone once below it and once above.",
+            "Then the lines would lie around 2 kHz.",
+            "A voice has many tones, so many lines on each side."
+          ]
+        },
+        {
+          "ask": "Why doesn't each radio station send its voice at the frequencies the voice has anyway?",
+          "options": [
+            "All stations would lie on top of each other",
+            "A voice has no frequencies of its own",
+            "Radio waves can't carry a message that changes"
+          ],
+          "right": 0,
+          "why": [
+            "Moved to different carriers, each has a place of its own.",
+            "It has: that is its spectrum, up to a few kilohertz.",
+            "They can: the message changes the height of the wave, for example."
+          ]
+        },
+        {
+          "ask": "A voice is sent with one sideband and no carrier. The carrier that the receiver makes for itself is 50 Hz off. What is heard?",
+          "options": [
+            "All tones are 50 Hz too high or too low",
+            "The voice is 50 Hz narrower",
+            "Nothing at all"
+          ],
+          "right": 0,
+          "why": [
+            "The difference is off by 50 Hz for each tone. Their ratios are no longer right, so the voice sounds odd.",
+            "The width stays. Everything is moved.",
+            "The voice is there, but at the wrong place."
+          ]
+        }
+      ],
+      "keep": "Multiplied by a carrier, a message moves to both sides of it. That takes twice its highest frequency.",
+      "sources": [
+        "Wikipedia: Amplitude modulation",
+        "Wikipedia: Single-sideband modulation",
+        "Wikipedia: Superheterodyne receiver"
+      ]
+    },
+    {
+      "id": "radio-axes",
+      "title": "Two messages on one carrier",
+      "about": "Turn the receiver's axes until both messages come apart",
+      "minutes": 6,
+      "plain": "I and Q: quadrature modulation",
+      "also": [
+        "iq",
+        "in-phase and quadrature",
+        "qpsk",
+        "psk",
+        "constellation diagram",
+        "coherent demodulation",
+        "phase ambiguity",
+        "carrier recovery",
+        "orthogonal carriers"
+      ],
+      "needs": [
+        "radio-band",
+        "spectrum-wind"
+      ],
+      "guess": {
+        "ask": "Two stations send at the same time, at the same frequency. One sends a cosine, the other a sine. Can a receiver get both messages apart?",
+        "options": [
+          "Yes, if it knows when the waves swing",
+          "No, equal frequencies always mix for good",
+          "Only if one is much stronger"
+        ],
+        "right": 0,
+        "then": "A cosine and a sine of the same frequency don't disturb each other, as long as the receiver keeps time with them."
+      },
+      "move": {
+        "visual": "engineering-radio-axes",
+        "say": "The messages [d:A] and [b:B] share one carrier. Each pair of bits arrives as one of four points. The axes [e:I] and [a:Q] read how far along them each point is. Turn [e:I].",
+        "tasks": [
+          {
+            "check": "apart",
+            "ask": "Turn the axes until I reads message [d:A] and Q reads message [b:B].",
+            "done": "At 50° each axis sees only two places. A and B are apart again, although both came in one wave."
+          },
+          {
+            "check": "other",
+            "ask": "Turn on until I reads message [b:B].",
+            "done": "A quarter turn further. I sees nothing of A now, although A is still sent: it lies at a right angle. Q reads A upside down."
+          },
+          {
+            "check": "upside",
+            "ask": "Find the angle at which I reads A and Q reads B, both upside down.",
+            "done": "Half a turn from the right place. The four points look the same there, as after each quarter turn. So many senders begin with bits that the receiver knows."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The sender adds two waves of the same frequency: a cosine for one message and a sine for the other, a **quarter of a swing** apart. They are called **I** (in phase) and **Q** (quadrature). Over a whole swing, cosine times sine averages to 0. So each can be read without the other.",
+          "Both numbers together are a **point** in a plane. Its distance from the middle is how high the wave swings, and its direction is the phase.",
+          "On the way the wave is delayed, and that turns the whole plane. The receiver has to **turn its axes** along, and keep following. With more steps on each axis there are more points and more bits: see \"[[wifi-bits]]\"."
+        ],
+        "formula": [
+          "s(t) = \\e{I} \\cos(2\\pi f t) - \\a{Q} \\sin(2\\pi f t)"
+        ],
+        "terms": [
+          [
+            "Constellation",
+            "The picture of all points that can be sent"
+          ],
+          [
+            "QPSK",
+            "The name of this one, with four points of equal strength"
+          ]
+        ],
+        "more": [
+          "The drawing has no noise. A delay turns the plane clockwise, as in \"[[spectrum-delay]]\". The delay here is a chosen one, of 310°, which looks like 50° the other way. The axes snap to steps of 5°.",
+          "Another way out of this doubt: put the bits into the change from one point to the next, and not into the points themselves."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A sender uses four points, all equally often. How many bits does each point carry?",
+          "number": 2,
+          "unit": "bits",
+          "hint": "How many pairs of 0 and 1 are there?",
+          "why": "00, 01, 10 and 11: four points for 2 bits."
+        },
+        {
+          "ask": "Message A is sent as a cosine, and nothing else is sent. The receiver's axis is turned away from A by 60°. What part of A does it still read? ($\\cos 60\\degree = 0.5$)",
+          "number": 0.5,
+          "hint": "How long is the shadow of A on this axis?",
+          "why": "The axis reads cos 60° = 0.5 of it."
+        },
+        {
+          "ask": "Two messages are sent as I and Q. The receiver's axes are 90° away from the right place. What does its axis I read?",
+          "options": [
+            "Only the other message, perhaps upside down",
+            "Half of its own message and half of the other",
+            "Nothing of either message"
+          ],
+          "right": 0,
+          "why": [
+            "A right angle away from I lies Q. Of its own message it reads nothing.",
+            "That mixture comes at 45°, where it reads an equal share of both.",
+            "Its own message is gone, but along this axis now lies the other one."
+          ]
+        },
+        {
+          "ask": "The carrier that a receiver makes for itself is a tiny bit too slow. What do the received points do?",
+          "options": [
+            "They turn slowly around the middle",
+            "They move slowly away from the middle",
+            "They stay, but get blurred evenly"
+          ],
+          "right": 0,
+          "why": [
+            "The time difference grows from wave to wave, and so does the angle.",
+            "The distance is how high the wave swings. That doesn't change.",
+            "They don't stay: with each wave the angle is off by a little more."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A wave is 3 m long. On its way to the receiver, an echo covers 0.75 m more than the direct wave. By how many degrees does it lag behind the direct wave?",
+          "number": 90,
+          "unit": "°",
+          "hint": "What part of a wave is 0.75 m?",
+          "why": "0.75 ÷ 3 is a quarter, and a quarter of 360° is 90°."
+        },
+        {
+          "ask": "A point lies at I = 3 and Q = 4. How high does its wave swing?",
+          "number": 5,
+          "hint": "It is the distance from the middle.",
+          "why": "√(3² + 4²) = √25 = 5."
+        },
+        {
+          "ask": "A sender has 4 steps on the axis I and 4 on Q. How many bits does each point carry?",
+          "number": 4,
+          "unit": "bits",
+          "hint": "How many points are there?",
+          "why": "4 · 4 = 16 points, and 2 to the power of 4 is 16."
+        },
+        {
+          "ask": "Two equally strong messages are sent as I and Q. The receiver's axes are off by 30°. What part of the wrong message gets into axis I? ($\\sin 30\\degree = 0.5$, $\\cos 30\\degree \\approx 0.87$)",
+          "number": 0.5,
+          "hint": "The wrong message lies at a right angle to the right one.",
+          "why": "Of its own message it reads cos 30° ≈ 0.87, and of the other sin 30° = 0.5."
+        },
+        {
+          "ask": "A second message is added as Q to a carrier that has only used I so far, with both sidebands. How much more bandwidth does it need?",
+          "options": [
+            "None",
+            "Twice as much",
+            "Half as much again"
+          ],
+          "right": 0,
+          "why": [
+            "Both lie at the same frequencies and are told apart by their phase.",
+            "That would be so if it were sent on a carrier beside the first one.",
+            "It lies exactly on the place of the first one."
+          ]
+        },
+        {
+          "ask": "A receiver can't tell whether its plane of points stands the right way or is turned by half. Which trick avoids the problem?",
+          "options": [
+            "The bits are in the change from point to point",
+            "All points are sent with twice the power",
+            "The receiver turns its axes by 45°"
+          ],
+          "right": 0,
+          "why": [
+            "A half turn of the whole plane changes no step from one point to the next.",
+            "Then the points lie farther out, but the picture looks the same after half a turn.",
+            "Then each axis reads a mixture, and the half turn is still unknown."
+          ]
+        }
+      ],
+      "keep": "A cosine and a sine of the same frequency don't disturb each other. So one carrier takes two messages.",
+      "sources": [
+        "Wikipedia: Quadrature amplitude modulation",
+        "Wikipedia: Phase-shift keying",
+        "M. Lichtman, PySDR: A Guide to SDR and DSP using Python, chapter IQ Sampling"
+      ]
+    },
+    {
+      "id": "radio-eye",
+      "title": "When bits run into each other",
+      "about": "Send pulses faster and faster, until the eye shuts",
+      "minutes": 7,
+      "plain": "Intersymbol interference, eye diagram",
+      "also": [
+        "eye pattern",
+        "isi",
+        "nyquist criterion",
+        "raised cosine",
+        "roll-off",
+        "pulse shaping",
+        "symbol rate",
+        "baud",
+        "nyquist pulses",
+        "signaling rate"
+      ],
+      "needs": [
+        "spectrum-squeeze",
+        "signals-aliasing"
+      ],
+      "guess": {
+        "ask": "A cable lets through all frequencies up to 1 kHz, and none above. At most how many pulses a second can be sent so that none spoils the reading of another?",
+        "options": [
+          "2000",
+          "1000",
+          "As many as you like, if they are short enough"
+        ],
+        "right": 0,
+        "then": "It is twice the width of the band, for a band that begins at 0. Shorter pulses would need higher frequencies."
+      },
+      "move": {
+        "visual": "engineering-radio-eye",
+        "say": "Each bit is a soft [b:pulse], up for 1 and down for 0. Their [e:sum] is sent. Below, all pieces of it lie on each other. Pull the [d:line] to choose when each bit is read.",
+        "tasks": [
+          {
+            "check": "middle",
+            "ask": "Pull the [d:line] to the moment at which the eye is open widest.",
+            "done": "In the middle of each bit all traces go through 1 or −1. At this moment all the other pulses are 0."
+          },
+          {
+            "check": "fast",
+            "ask": "Pull the [b:next pulse] closer, to 1800 bits a second or more. Keep the eye fully open.",
+            "done": "The pulses ring for longer, but each is still 0 when another is read. Beside the middle the eye shuts sooner: the moment must be met better."
+          },
+          {
+            "check": "shut",
+            "ask": "Pull it closer still, until the eye is shut even in the middle.",
+            "done": "In a band of 1 kHz no pulse can be 0 at all these moments. Each reading now gets something of its neighbors, and bits are misread without any noise."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A narrow band makes each pulse wide, so neighbors **overlap**. That does no harm if each pulse is exactly 0 at the moments when the others are read. Harry Nyquist worked out in the 1920s that this is possible up to **twice the bandwidth**, and not beyond.",
+          "Some extra bandwidth, the **roll-off** $\\beta$, makes the pulses calm down sooner. Then a receiver that reads a little too early or too late still reads right.",
+          "Engineers see this in the **eye**. Its height is the room that is left for noise, and its width the room for wrong timing."
+        ],
+        "formula": [
+          "\\b{R} \\le 2 B",
+          "\\b{R} = \\frac{2 B}{1 + \\beta}"
+        ],
+        "terms": [
+          [
+            "$R$",
+            "Pulses a second"
+          ],
+          [
+            "$B$",
+            "The bandwidth, from 0 to the highest frequency"
+          ],
+          [
+            "$\\beta$",
+            "Extra bandwidth, from 0 (none) to 1 (twice as much as needed)"
+          ]
+        ],
+        "more": [
+          "The band is 1 kHz. Up to 2000 bits a second the pulses are raised cosines that fill it, above that $\\frac{\\sin x}{x}$. The eye is made of 62 random bits, always the same. Their row was picked so that the eye shuts steadily. Other rows would shut it sooner.",
+          "On a carrier the signal lies on both sides, so the same pulses need twice the width there. Some systems send faster on purpose, and work out what the neighbors added."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A line lets through everything from 0 to 3 kHz. At most how many pulses a second fit without disturbing each other?",
+          "number": 6000,
+          "hint": "Twice the bandwidth.",
+          "why": "2 · 3000 = 6000 pulses a second."
+        },
+        {
+          "ask": "A band goes from 0 to 1 kHz, and the roll-off is 0.25. How many pulses a second are sent?",
+          "number": 1600,
+          "hint": "$R = \\frac{2B}{1 + \\beta}$",
+          "why": "2000 ÷ 1.25 = 1600."
+        },
+        {
+          "ask": "On a screen an eye is tall but very narrow. What is this receiver sensitive to?",
+          "options": [
+            "Reading at a slightly wrong moment",
+            "A little noise at the right moment",
+            "Long rows of equal bits"
+          ],
+          "right": 0,
+          "why": [
+            "A little to the side, and the eye is shut already.",
+            "The height of the eye is the room for noise, and there is plenty.",
+            "At the right moment the eye is tall, so no row of bits spoils the reading there."
+          ]
+        },
+        {
+          "ask": "A band is used up to its limit of pulses a second. How can more bits still get through?",
+          "options": [
+            "Each pulse gets one of four heights, not two",
+            "The pulses are sent a little faster still",
+            "The pulses are made shorter"
+          ],
+          "right": 0,
+          "why": [
+            "Then each pulse carries 2 bits. But the heights lie closer together, so noise must be low.",
+            "Beyond the limit the pulses run into each other.",
+            "Shorter pulses don't fit into the band."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A line carries 6000 pulses a second, each with one of four heights. How many bits a second is that?",
+          "number": 12000,
+          "hint": "How many bits does one of four heights carry?",
+          "why": "Four heights are 2 bits, and 2 · 6000 = 12 000 bits a second."
+        },
+        {
+          "ask": "250 000 bits a second are to be sent as pulses with two heights. Which bandwidth from 0 on is needed at least, in kHz?",
+          "number": 125,
+          "unit": "kHz",
+          "hint": "Half of the pulses a second.",
+          "why": "250 000 ÷ 2 = 125 000 Hz = 125 kHz."
+        },
+        {
+          "ask": "1000 pulses a second are sent with a roll-off of 1. Up to what frequency does the band have to go, in kHz?",
+          "number": 1,
+          "unit": "kHz",
+          "hint": "$B = \\frac{R (1 + \\beta)}{2}$",
+          "why": "1000 · 2 ÷ 2 = 1000 Hz = 1 kHz. That is twice as much as needed at least."
+        },
+        {
+          "ask": "In a cable each pulse is followed by a weak echo, one bit later. What does the eye look like?",
+          "options": [
+            "It is less open, as each bit adds to the next",
+            "It is as open as before, only later",
+            "It opens wider, as the signal is stronger"
+          ],
+          "right": 0,
+          "why": [
+            "At the moment of reading, the echo of the bit before is there too, up or down.",
+            "The signal itself isn't delayed. The echo comes on top of it.",
+            "The echo may help a bit or work against it. The worst case decides how open the eye is."
+          ]
+        },
+        {
+          "ask": "All traces of an eye are thick and fuzzy, but all in the right places. What is a likely cause?",
+          "options": [
+            "Noise",
+            "Pulses that are too wide",
+            "Too few bits"
+          ],
+          "right": 0,
+          "why": [
+            "It moves each trace a little, at random.",
+            "Then there would be separate traces in the wrong places, at the moment of reading too.",
+            "Few bits give few traces, and each of them would be sharp."
+          ]
+        },
+        {
+          "ask": "Why aren't box pulses with hard edges sent over a narrow band?",
+          "options": [
+            "Their edges need frequencies that the band doesn't have",
+            "Box pulses carry no information for the receiver",
+            "Box pulses are always too long for such a band"
+          ],
+          "right": 0,
+          "why": [
+            "The band rounds and widens them, and then they run into each other.",
+            "They can carry bits as well as others, in a wide enough band.",
+            "How long they are can be chosen. It is the edges that don't fit."
+          ]
+        }
+      ],
+      "keep": "A band from 0 to B carries at most 2B pulses a second without one spoiling the reading of the next.",
+      "sources": [
+        "Wikipedia: Nyquist ISI criterion",
+        "Wikipedia: Raised-cosine filter",
+        "M. Lichtman, PySDR: A Guide to SDR and DSP using Python, chapter Pulse Shaping",
+        "Wikipedia: Eye pattern"
+      ]
+    },
+    {
+      "id": "radio-tails",
+      "title": "One wrong bit in a million",
+      "about": "Pull the signal out of the noise, and watch the errors fall",
+      "minutes": 6,
+      "plain": "Bit error rate and the Q function",
+      "also": [
+        "ber",
+        "eb/n0",
+        "signal to noise ratio",
+        "snr",
+        "bpsk",
+        "gaussian noise",
+        "error probability",
+        "waterfall curve",
+        "decision threshold",
+        "awgn"
+      ],
+      "needs": [
+        "radio-axes"
+      ],
+      "guess": {
+        "ask": "In a radio link one bit in 1000 is misread. The sender gets 2.4 times as much power. About how many are misread then?",
+        "options": [
+          "One in a million",
+          "One in 2400",
+          "One in 5000"
+        ],
+        "right": 0,
+        "then": "Errors come from the far ends of a bell curve, and these get thin very fast."
+      },
+      "move": {
+        "visual": "engineering-radio-tails",
+        "say": "A 0 is sent as a low voltage, a 1 as a high one, and noise spreads each to a hill. What lies beyond the [b:line] is [c:misread]. Pull the line, and the top of [d:1 sent].",
+        "tasks": [
+          {
+            "check": "line",
+            "ask": "Pull the [b:line] to where the fewest bits are misread.",
+            "done": "In the middle, where both hills are equally high. Moved to either side, it loses more bits of one kind than it wins of the other."
+          },
+          {
+            "check": "thousand",
+            "ask": "Pull the [d:hill] away until between 1 in 1000 and 1 in 10 000 bits are misread.",
+            "done": "The tops now stand about 3 widths of the noise from the line, or more. Only the thin ends of the hills still reach over it."
+          },
+          {
+            "check": "million",
+            "ask": "Now get to 1 in a million, or fewer.",
+            "done": "From 1 in 1000 to 1 in a million takes 3.7 dB, about 2.4 times the power. The curve below falls more and more steeply."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The noise of a receiver is a sum of very many tiny pushes, so its voltage follows a **bell curve**. Its width $\\sigma$ says how strong it is. A bit is misread when the noise alone pushes it over the line.",
+          "So what counts is how many **widths** the signal lies from the line. The part of a bell beyond $x$ widths is called $Q(x)$: about 1 in 6 for 1 width, 1 in 740 for 3, and 1 in a million for 4.75.",
+          "The power of the sender grows with the square of that distance. Books give it as energy for each bit over the noise, $\\frac{E_b}{N_0}$, in decibels."
+        ],
+        "formula": [
+          "\\c{p} = Q\\left( \\frac{\\d{a}}{\\sigma} \\right) = Q\\left( \\sqrt{\\frac{2 E_b}{N_0}} \\right)"
+        ],
+        "terms": [
+          [
+            "$a$",
+            "How far each signal is from the line in the middle"
+          ],
+          [
+            "$\\sigma$",
+            "The width of the noise, its standard deviation"
+          ],
+          [
+            "$E_b$",
+            "The energy that arrives for one bit"
+          ],
+          [
+            "$N_0$",
+            "The noise power for each hertz"
+          ]
+        ],
+        "more": [
+          "The drawing assumes as many 0s as 1s, and the best receiver. Then it is the curve of BPSK, which sends two opposite phases. With four points, each of the two axes has its own pair of hills, and the curve is the same.",
+          "Real links add extra bits with which errors are found and repaired. They get along with a much weaker signal."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The signal should lie twice as far from the decision line, with the same noise. How many times as much power does the sender need?",
+          "number": 4,
+          "hint": "Power goes with the square of the voltage.",
+          "why": "2² = 4 times as much, which is 6 dB more."
+        },
+        {
+          "ask": "In a link, 1 bit in 1000 is misread on average. How many wrong bits are to be expected in a file of 1 million bits?",
+          "number": 1000,
+          "hint": "A million divided by 1000.",
+          "why": "1 000 000 ÷ 1000 = 1000 wrong bits."
+        },
+        {
+          "ask": "In a link, 0s are sent far more often than 1s, and both lie equally far from 0 V. Where should the decision line be for the fewest errors?",
+          "options": [
+            "A little nearer to the 1s",
+            "In the middle",
+            "A little nearer to the 0s"
+          ],
+          "right": 0,
+          "why": [
+            "There are many more 0s to misread, so they get more room.",
+            "That is best when both come equally often.",
+            "Then many of the frequent 0s would be read as 1."
+          ]
+        },
+        {
+          "ask": "Both the signal and the noise of a link get twice as strong. What happens to the share of misread bits?",
+          "options": [
+            "It stays the same",
+            "It doubles",
+            "It gets smaller"
+          ],
+          "right": 0,
+          "why": [
+            "What counts is how many widths of the noise the signal lies from the line. That ratio hasn't changed.",
+            "The noise alone would do harm. Here the signal grows with it.",
+            "The signal alone would help. Here the noise grows with it."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The signals lie 2 widths of the noise from the decision line, and $Q(2) \\approx 0.023$. How many of 100 000 bits are misread, about?",
+          "number": 2300,
+          "hint": "0.023 of 100 000.",
+          "why": "0.023 · 100 000 = 2300."
+        },
+        {
+          "ask": "A link sends 100 million bits a second, and 1 in a million is misread. How many wrong bits come in each second on average?",
+          "number": 100,
+          "hint": "How many millions are sent in a second?",
+          "why": "100 000 000 ÷ 1 000 000 = 100."
+        },
+        {
+          "ask": "By what factor does the power grow with 3 dB more? Round to a whole number.",
+          "number": 2,
+          "hint": "$10^{3/10}$",
+          "why": "$10^{0.3} \\approx 1.995$, so about 2."
+        },
+        {
+          "ask": "A 1 is sent as 0.3 V and a 0 as −0.3 V. The noise has a standard deviation of 0.1 V, and the decision line is at 0 V. How many standard deviations is each signal from the line?",
+          "number": 3,
+          "hint": "0.3 V ÷ 0.1 V.",
+          "why": "0.3 ÷ 0.1 = 3. About 1 bit in 740 is misread."
+        },
+        {
+          "ask": "In a receiver the decision line has moved up, toward the voltage of the 1s. Which errors are seen?",
+          "options": [
+            "More 1s are read as 0, and fewer 0s as 1",
+            "More 0s are read as 1, and fewer 1s as 0",
+            "Both kinds get more in the same way"
+          ],
+          "right": 0,
+          "why": [
+            "The 1s now have less room, the 0s more. Altogether there are more errors than with the line in the middle.",
+            "That comes from a line that has moved down.",
+            "The line moves away from the 0s, so these are misread less often."
+          ]
+        },
+        {
+          "ask": "Behind a receiver there is an amplifier that turns everything up 10 times. Why doesn't that lower the number of misread bits?",
+          "options": [
+            "The noise is turned up 10 times as well",
+            "Amplifiers only work for voices",
+            "The bits are already too fast by then"
+          ],
+          "right": 0,
+          "why": [
+            "The ratio of both stays. A stronger signal from the sender, or an antenna that catches more, does help.",
+            "They work for any voltage in their range.",
+            "Speed isn't the point here. It is the ratio of signal to noise."
+          ]
+        }
+      ],
+      "keep": "Misread bits are the thin ends of two bells. A little more signal, and there are far fewer of them.",
+      "sources": [
+        "Wikipedia: Phase-shift keying (bit error rate of BPSK)",
+        "Wikipedia: Q-function",
+        "Wikipedia: Eb/N0"
+      ]
+    },
+    {
+      "id": "radio-room",
+      "title": "How much fits through",
+      "about": "Trade a wider band for less power, and find the limit",
+      "minutes": 6,
+      "plain": "Shannon-Hartley theorem",
+      "also": [
+        "channel capacity",
+        "shannon limit",
+        "claude shannon",
+        "bits per second per hertz",
+        "spectral efficiency",
+        "bandwidth and data rate",
+        "maximum data rate",
+        "information theory"
+      ],
+      "needs": [
+        "radio-tails",
+        "radio-eye"
+      ],
+      "guess": {
+        "ask": "A radio link has a strong signal, and its band can't be widened. About how much does it gain from twice the power?",
+        "options": [
+          "1 more bit a second for each hertz",
+          "Twice as many bits a second",
+          "Nothing"
+        ],
+        "right": 0,
+        "then": "With a strong signal, each doubling of the power adds the same small step. Twice the bandwidth gives far more."
+      },
+      "move": {
+        "visual": "engineering-radio-room",
+        "say": "The [a:block] is what a link can carry at most. Its width is the band, and its area the data rate: one square is 1 Mbit/s. Pull the [e:corner], and change the power.",
+        "tasks": [
+          {
+            "check": "wider",
+            "ask": "The area is 8 Mbit/s. Double it, and leave the power at 30.",
+            "done": "Spread over a wider band, the power lies thinner over the noise. Each hertz carries fewer bits, but there are more hertz, and that wins."
+          },
+          {
+            "check": "louder",
+            "ask": "Go back to 2 MHz. Now get to 10 Mbit/s by power alone.",
+            "done": "It takes 62 and not 30: twice the power for one more bit for each hertz. The next bit would take 126, and so on."
+          },
+          {
+            "check": "least",
+            "ask": "Get 8 Mbit/s or more with a power of 8 at most.",
+            "done": "Only a wide band does that. At 2 MHz the same rate took 30. But below about 5.5 it can't be done, however wide the band is."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "In 1948 Claude Shannon worked out how many bits a second a noisy link can carry at most: its **capacity** $C$. Below that rate, a good enough code makes errors as rare as one likes. Above it, no code can.",
+          "The rate grows **evenly with the width** of the band, as long as the signal keeps its strength over the noise. But it grows only with the **logarithm** of the signal: once the signal is strong, each further bit for each hertz takes about twice the power.",
+          "A wider band also lets in more noise. So with a fixed power the gain gets smaller and smaller, and the rate comes to a limit."
+        ],
+        "formula": [
+          "\\a{C} = B \\cdot \\log_2\\left( 1 + \\frac{S}{N} \\right)",
+          "N = N_0 \\cdot B"
+        ],
+        "terms": [
+          [
+            "$B$",
+            "The width of the band in hertz"
+          ],
+          [
+            "$S$, $N$",
+            "The power of the signal and of the noise that arrive"
+          ],
+          [
+            "$N_0$",
+            "The noise power for each hertz"
+          ]
+        ],
+        "more": [
+          "The power is counted in units of the noise in 1 MHz. So 30, spread over 2 MHz, is 15 times the noise there, and $\\log_2 16 = 4$. For 8 Mbit/s and an endless band it would be $8 \\cdot \\ln 2 \\approx 5.5$.",
+          "The rule is for even noise of the bell-curve kind, one sender and one receiver, with one antenna each. Real links stay below it. Several antennas can open more than one way through the air, each with a limit of its own."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A line is 3 kHz wide, and the signal is 1023 times as strong as the noise. How many kbit/s can it carry at most?",
+          "number": 30,
+          "unit": "kbit/s",
+          "hint": "$\\log_2 1024 = 10$",
+          "why": "3 kHz · 10 = 30 kbit/s."
+        },
+        {
+          "ask": "A channel is 20 MHz wide, and the signal is 15 times as strong as the noise. What is its capacity, in Mbit/s?",
+          "number": 80,
+          "unit": "Mbit/s",
+          "hint": "$\\log_2 16 = 4$",
+          "why": "20 MHz · 4 = 80 Mbit/s."
+        },
+        {
+          "ask": "A probe far out in space has very little power, but may use a wide band. How does it send as much as it can?",
+          "options": [
+            "Over a wide band, with few bits for each hertz",
+            "Over a narrow band, with many bits for each hertz",
+            "Over a narrow band, with few bits for each hertz"
+          ],
+          "right": 0,
+          "why": [
+            "With a weak signal, each further bit for each hertz would cost too much power. Width is the cheap way.",
+            "Many bits for each hertz need a signal far above the noise.",
+            "That wastes the width that it could use."
+          ]
+        },
+        {
+          "ask": "A link runs at more bits a second than its capacity. What can a better code against errors do there?",
+          "options": [
+            "Less than one likes: a share of errors stays",
+            "It brings the errors down to nearly none",
+            "It raises the capacity"
+          ],
+          "right": 0,
+          "why": [
+            "Above the capacity, no code makes the errors as rare as one likes.",
+            "That works only at rates below the capacity.",
+            "The capacity depends on the band, the signal and the noise, not on the code."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The signal is as strong as the noise. How many bits a second can each hertz carry at most?",
+          "number": 1,
+          "hint": "$\\log_2(1 + 1)$",
+          "why": "$\\log_2 2 = 1$."
+        },
+        {
+          "ask": "The ratio of signal to noise rises from 3 to 63, and the band stays. By what factor does the capacity grow?",
+          "number": 3,
+          "hint": "$\\log_2 4 = 2$. And $\\log_2 64$?",
+          "why": "From 2 to 6 bits a second for each hertz: 3 times as much, for 21 times the signal."
+        },
+        {
+          "ask": "A link must carry 30 Mbit/s in a band of 5 MHz. How many times as strong as the noise must the signal be at least?",
+          "number": 63,
+          "hint": "How many bits a second for each hertz?",
+          "why": "6 bits for each hertz, and $2^6 - 1 = 63$."
+        },
+        {
+          "ask": "A signal arrives half as strong as the noise. Can it still carry a message?",
+          "options": [
+            "Yes, but only few bits for each hertz",
+            "No, the noise covers it",
+            "Yes, as many as with a strong signal"
+          ],
+          "right": 0,
+          "why": [
+            "$\\log_2 1.5 \\approx 0.58$ bits a second for each hertz. With a suitable code that can be used.",
+            "The capacity gets small, but it isn't 0.",
+            "A stronger signal carries more."
+          ]
+        },
+        {
+          "ask": "A link gets twice the bandwidth and also twice the power. What happens to its capacity, if the noise for each hertz stays the same?",
+          "options": [
+            "It doubles",
+            "It grows fourfold",
+            "It stays the same"
+          ],
+          "right": 0,
+          "why": [
+            "Signal and noise both double, so their ratio stays. What is left is twice the width.",
+            "The extra power is needed to keep the ratio in the wider band.",
+            "Each hertz carries as much as before, and there are twice as many."
+          ]
+        },
+        {
+          "ask": "The signal is far stronger than the noise, and then its power is raised tenfold. What is gained for each hertz?",
+          "options": [
+            "About 3 more bits a second",
+            "About 10 more bits a second",
+            "Ten times as many bits a second"
+          ],
+          "right": 0,
+          "why": [
+            "$\\log_2 10 \\approx 3.3$. It is added, not multiplied.",
+            "That would take about 1000 times the power.",
+            "The logarithm turns a factor in the power into a step in the rate."
+          ]
+        }
+      ],
+      "keep": "With an equal signal-to-noise ratio, twice the band carries twice as much. Twice the power alone adds little to a strong signal.",
+      "sources": [
+        "Wikipedia: Shannon-Hartley theorem",
+        "M. Lichtman, PySDR: A Guide to SDR and DSP using Python, chapter Channel Coding (Shannon limit)",
+        "Wikipedia: Eb/N0 (Shannon limit)"
+      ]
+    }
+  ]
+}
