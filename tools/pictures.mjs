@@ -35,6 +35,14 @@ const WANTED = {
   'programming/raid': 'raid-parity', 'programming/backups': 'pool-layout', 'programming/processes': 'process-slices', 'programming/memory': 'memory-pages', 'programming/git': 'git-commit', 'programming/git-branches': 'git-merge',
   'programming/nix-language': 'nix-lazy', 'programming/nix-store': 'store-ripple', 'programming/nix-building': 'build-sandbox', 'programming/nix-system': 'system-generations',
   'engineering-physics/quantum-waves': 'schrodinger-bending', 'engineering-physics/electrons': 'electrons-hall',
+  'statistics/which-test': 'test-counts', 'statistics/chance-chains': 'chain-snakes', 'computers/sending': 'sending-feel-limit', 'computers/addresses': 'addresses-longest-match',
+  'computers/same-wire': 'wire-circle', 'computers/dns': 'dns-change', 'computers/encrypted': 'encrypted-chain', 'computers/firewalls': 'firewall-order',
+  'computers/queues': 'queue-limit', 'computers/caches': 'cache-old', 'computers/many-servers': 'servers-ring', 'computers/failing': 'failing-retries',
+  'computers/memory-order': 'memory-two-cores', 'computers/hard-disks': 'disk-turn', 'computers/agreeing': 'agree-split', 'computers/syncing': 'sync-text',
+  'computers/passwords': 'password-one-leak', 'computers/hiding': 'hiding-three-relays', 'learning-machines/language-model': 'lm-attention', 'learning-machines/training': 'train-blame',
+  'learning-machines/seeing': 'seeing-parts', 'learning-machines/from-noise': 'noise-back', 'learning-machines/trees-forests': 'tree-votes', 'learning-machines/good-model': 'model-threshold',
+  'physics/measuring-sure': 'sure-vernier', 'physics/moving-places': 'moving-turntable', 'physics/pv-engines': 'pv-round-trip', 'physics/flux-charge': 'flux-metal-shell',
+  'math/below-zero': 'below-zero-corner', 'math/proportion': 'proportion-shadow', 'math/percent-change': 'percent-same-up-down', 'math/powers-roots': 'powers-add-levels',
 };
 /** A shader's picture can't be taken as shapes: these are drawn by hand, and stay. */
 const HAND = ['shader-pixel', 'shape-distance', 'space-march'];
