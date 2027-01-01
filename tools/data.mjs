@@ -43,7 +43,7 @@ export function issues(all = courses()) {
     if (/\s-\s?\d|(^|\s)-\d/.test(value.replace(/\$[^$]*\$/g, ''))) say(where, 'has a hyphen for a minus: use − or a formula');
     if ((value.match(/\$/g) ?? []).length % 2) say(where, 'has a $ without its pair');
     if ((value.match(/\*\*/g) ?? []).length % 2) say(where, 'has ** without its pair');
-    if (/\b(simply|obviously|just|of course|easy|easily|trivial)\b/i.test(value)) say(where, `says "${/\b(simply|obviously|just|of course|easy|easily|trivial)\b/i.exec(value)[0]}": what is easy for one is not for another`);
+    if (/\b(simply|obviously|just(?!-in-time)|of course|easy|easily|trivial)\b/i.test(value)) say(where, `says "${/\b(simply|obviously|just(?!-in-time)|of course|easy|easily|trivial)\b/i.exec(value)[0]}": what is easy for one is not for another`);
     if (/!/.test(value.replace(/\$[^$]*\$/g, '')) && !/\d!|!\(|[a-z]!/.test(value)) say(where, 'has an exclamation mark');
   };
   const question = (where, q) => {
