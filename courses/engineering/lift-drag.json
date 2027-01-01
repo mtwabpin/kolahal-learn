@@ -1,0 +1,986 @@
+{
+  "id": "lift-drag",
+  "title": "Lift and drag",
+  "about": "What holds a body back in a stream, what carries a wing, and how a small model tells it",
+  "level": "Second year of engineering",
+  "lessons": [
+    {
+      "id": "drag-two-kinds",
+      "title": "Two kinds of drag",
+      "about": "Pull a tail out of a round bar, and the wind lets go",
+      "minutes": 6,
+      "plain": "Pressure drag and friction drag",
+      "also": [
+        "form drag",
+        "skin friction",
+        "streamlined",
+        "teardrop shape",
+        "bluff body",
+        "parasitic drag",
+        "drag coefficient",
+        "wake",
+        "fairing",
+        "strut"
+      ],
+      "needs": [
+        "flow-sticking-layer"
+      ],
+      "guess": {
+        "ask": "A round bar stands in the wind. It gets a slim tail that makes it four times as long as thick. The thickness stays as it was. What happens to its drag?",
+        "options": [
+          "It falls to less than a tenth",
+          "It stays about the same",
+          "It grows, because there is more surface"
+        ],
+        "right": 0,
+        "then": "The rubbing along the surface does grow. But with a round bar nearly all of the drag is the push of the pressure, and the tail takes most of that away."
+      },
+      "move": {
+        "visual": "engineering-lift-tail",
+        "say": "A bar in the wind, cut across. Pull its [e:tail] to the right. Below is the drag for each length, made of two parts: [c:pressure] and [d:friction].",
+        "tasks": [
+          {
+            "check": "tenth",
+            "ask": "Pull the tail until the drag is less than a tenth of what it was, with a length of 3 at most.",
+            "done": "The thickness is the same, and yet over nine tenths of the drag are gone. The air now closes up behind the bar."
+          },
+          {
+            "check": "least",
+            "ask": "Find the length with the least drag.",
+            "done": "About four times as long as thick. A round wire only 6 mm thick has as much drag as this body of 100 mm."
+          },
+          {
+            "check": "longest",
+            "ask": "Pull the tail as long as it goes.",
+            "done": "Now the drag has grown again. Hardly any pressure is left in it, but a long side for the air to rub along."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Air holds a body back in two ways. It rubs along the surface: that is [d:friction drag]. And it pushes harder on the front than on the back: that is [c:pressure drag].",
+          "Behind a round bar the air can't follow the surface. It leaves it, and a wide **wake** of eddies with low pressure stays behind. A slim tail lets the air close up slowly, so the wake gets narrow and the pressure on the back rises again.",
+          "A body with mostly pressure drag is called **bluff**, one with mostly friction drag **streamlined**. The best length lies between: each bit of tail saves pressure and costs friction."
+        ],
+        "formula": [
+          "F = C \\cdot \\frac{\\rho}{2} \\, v^2 \\cdot A",
+          "C = \\d{C_\\text{friction}} + \\c{C_\\text{pressure}}"
+        ],
+        "terms": [
+          [
+            "$C$",
+            "The drag coefficient: 1.2 for the round bar, about 0.07 at the best length, both for the front area"
+          ],
+          [
+            "$A$",
+            "The front area: thickness times length of the bar across the wind"
+          ]
+        ],
+        "more": [
+          "Counted for each meter of a bar 100 mm thick, in air at 20 m/s. From a length of 2 on the forces are an estimate with Hoerner's formula for streamlined sections, with a turbulent layer from the nose on. 1.2 is a measured value for round bars. Between the two the curve is only a smooth link. The lines of the air are a sketch.",
+          "At higher speed the coefficient of a round bar falls, for the reason in \"[[drag-golf-dimples]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A round bar has C = 1.2, and a slim cover around it has C = 0.06, for the same front area. The bar alone has 40 N of drag. How many newtons of drag are left with the cover?",
+          "number": 2,
+          "unit": "N",
+          "hint": "The drag is in step with C.",
+          "why": "$40 \\cdot 0.06 \\div 1.2 = 2$ N."
+        },
+        {
+          "ask": "A thin, smooth plate is held in the wind, once edge-on and once across it. Which part of the drag is the larger one each time?",
+          "options": [
+            "Edge-on friction, across pressure",
+            "Edge-on pressure, across friction",
+            "Both times friction"
+          ],
+          "right": 0,
+          "why": [
+            "Edge-on there is hardly a front to push on. Across, the wake behind it is as wide as the plate.",
+            "Edge-on the plate has almost no front area, so pressure has little to push on.",
+            "Across the wind, air rubs along the plate sideways, and the two sides cancel."
+          ]
+        },
+        {
+          "ask": "Why is the blunt end of a streamlined body at the front, and the thin end at the back?",
+          "options": [
+            "Air follows a surface that narrows slowly",
+            "A pointed front would push the air aside too hard",
+            "A thick front is heavier and keeps it steady"
+          ],
+          "right": 0,
+          "why": [
+            "At the back the pressure has to rise again, and the slow air at the wall only manages that bit by bit.",
+            "A slim point in front does no harm to speak of at low speed. The back decides.",
+            "That may be, but it has nothing to do with the drag."
+          ]
+        },
+        {
+          "ask": "A slim body is made twice as long as its best length, with the same thickness. Its drag grows a little. Which part has grown?",
+          "options": [
+            "The friction",
+            "The pressure",
+            "Both parts"
+          ],
+          "right": 0,
+          "why": [
+            "There is more surface for the air to rub along.",
+            "The air closes up even more gently behind it, so this part gets smaller.",
+            "The part from pressure gets smaller as the body gets slimmer."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A sign has 50 N of drag in wind of 10 m/s. Its drag coefficient stays the same. What is its drag at 20 m/s, in newtons?",
+          "number": 200,
+          "unit": "N",
+          "hint": "$F$ goes with $v^2$.",
+          "why": "$50 \\cdot 2^2 = 200$ N."
+        },
+        {
+          "ask": "Air with 1.2 kg/m³ flows at 10 m/s around a body with a front area of 0.5 m² and C = 1.0. What is its drag, in newtons?",
+          "number": 30,
+          "unit": "N",
+          "hint": "$C \\cdot \\frac{\\rho}{2} v^2 \\cdot A$",
+          "why": "$1.0 \\cdot 0.6 \\cdot 100 \\cdot 0.5 = 30$ N."
+        },
+        {
+          "ask": "A round wire has C = 1.2, a slim strut C = 0.08, each for its front area. The strut is 60 mm thick. How thick is the wire that has the same drag at the same length, in millimeters?",
+          "number": 4,
+          "unit": "mm",
+          "hint": "C times thickness is the same for both.",
+          "why": "$0.08 \\cdot 60 \\div 1.2 = 4$ mm."
+        },
+        {
+          "ask": "What is the wake of a body in a stream?",
+          "options": [
+            "The slow, swirling part of the flow behind it",
+            "The thin layer that sticks to its front",
+            "The air that is pushed together in front of it"
+          ],
+          "right": 0,
+          "why": [
+            "There the pressure is low, and that holds the body back.",
+            "That is the boundary layer. It becomes a wake once it has left the body.",
+            "In front the stream slows down and presses on the body. That isn't the wake."
+          ]
+        },
+        {
+          "ask": "A cyclist sits upright and has mostly pressure drag. Which change helps most against the wind?",
+          "options": [
+            "Bend down, so that the front gets smaller",
+            "Polish the skin",
+            "Ride with a smoother chain"
+          ],
+          "right": 0,
+          "why": [
+            "Less front area and a narrower wake: that is where nearly all of this drag comes from.",
+            "That changes the friction along the surface, here the small part.",
+            "That saves friction in the drive, not in the air."
+          ]
+        },
+        {
+          "ask": "Behind a bluff body, the air leaves the surface early. What is the pressure on its back like, compared with the front?",
+          "options": [
+            "Lower",
+            "The same",
+            "Higher"
+          ],
+          "right": 0,
+          "why": [
+            "This difference, times the area, is the pressure drag.",
+            "Then there would be no pressure drag.",
+            "Then the air would push the body forward, against the stream."
+          ],
+          "fixed": true
+        }
+      ],
+      "keep": "A thick body without a tail is held back by the low pressure behind it, a slim one mostly by the friction along its sides.",
+      "sources": [
+        "Wikipedia: Parasitic drag (form drag, skin friction, friction of a turbulent layer on a plate)",
+        "Wikipedia: Drag coefficient (wires 1.0 to 1.3, streamlined and bluff bodies)",
+        "OpenVSP wiki: Parasite Drag (form factor after Hoerner for a wing section, 1 + 2 t/c + 60 (t/c)⁴)"
+      ]
+    },
+    {
+      "id": "drag-golf-dimples",
+      "title": "Why a golf ball has dimples",
+      "about": "Find a speed at which going faster takes less force",
+      "minutes": 6,
+      "plain": "Drag crisis",
+      "also": [
+        "golf ball",
+        "dimples",
+        "drag crisis",
+        "turbulent boundary layer",
+        "flow separation",
+        "rough sphere",
+        "critical reynolds number",
+        "why are golf balls not smooth"
+      ],
+      "needs": [
+        "drag-two-kinds",
+        "flow-dye-thread"
+      ],
+      "guess": {
+        "ask": "Two balls of the same size and weight are struck equally hard. One is polished smooth, the other has dimples like a golf ball. Which one does the air hold back less, at 60 m/s?",
+        "options": [
+          "The smooth one",
+          "The one with dimples",
+          "Both the same"
+        ],
+        "right": 1,
+        "then": "The dimples stir up the thin layer of air at the surface. Stirred air follows the ball further around to the back, so the wake is narrower."
+      },
+      "move": {
+        "visual": "engineering-lift-ball",
+        "say": "A ball in the wind. Pull the point along the curve to change the [a:speed]. Above you see how far the air follows the ball: a [a:laminar] layer leaves it early, a [b:turbulent] one late.",
+        "tasks": [
+          {
+            "check": "dimples",
+            "ask": "Take the ball with dimples, and bring it to 60 m/s.",
+            "done": "About 0.85 N. The smooth ball has about 1.35 N at this speed: its curve runs well above."
+          },
+          {
+            "check": "less",
+            "ask": "Take the smooth ball. Find a speed at which going faster makes its drag smaller.",
+            "done": "Here the layer at the smooth ball turns turbulent too. The wake shrinks faster than the speed adds to the drag."
+          },
+          {
+            "check": "same",
+            "ask": "Find the speed above 75 m/s at which both balls have the same drag.",
+            "done": "At about 91 m/s the two curves cross. By these curves, a ball of this size that flew faster would do better smooth."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The air next to the ball is slowed down. On the back half it has to run against rising pressure. A calm, [a:laminar] layer gives up early, at about 80° from the front: a wide wake, and a drag coefficient between 0.4 and 0.5.",
+          "In a [b:turbulent] layer eddies bring fast air from outside down to the surface. So it keeps going further around the ball, to about 120°. The wake gets narrower, and the coefficient falls to about 0.1 to 0.3.",
+          "This fall is the **drag crisis**. For a smooth ball it comes at a Reynolds number of about 300 000. Dimples bring it on at about 60 000: for a golf ball that is at 20 to 25 m/s."
+        ],
+        "formula": [
+          "Re = \\frac{v \\, d}{\\nu}",
+          "F = C(Re) \\cdot \\frac{\\rho}{2} \\, v^2 \\cdot \\frac{\\pi d^2}{4}"
+        ],
+        "terms": [
+          [
+            "$d$",
+            "The diameter: 42.7 mm, the least that the rules of golf allow"
+          ],
+          [
+            "$\\nu$",
+            "The viscosity of the air divided by its density: 0.000015 m²/s"
+          ]
+        ],
+        "more": [
+          "The curve of the smooth ball is Morrison's formula. Before the fall it gives at most 0.44, other measurements about 0.5. That of the dimpled ball is laid through a test of golf balls in a wind tunnel. Its 0.275 after the fall is kept here for all higher speeds. The air and the angles are a sketch.",
+          "A golf ball also turns in flight, its lower side forward. That lifts it: see \"[[sport-curve]]\" for a ball that bends."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What do the dimples of a golf ball do to the thin layer of air at its surface?",
+          "options": [
+            "They make it turbulent, so it stays longer on the ball",
+            "They keep it laminar, so it slides better",
+            "They hold it in small pockets, so it can't rub"
+          ],
+          "right": 0,
+          "why": [
+            "Turbulent air gets further around to the back, and the wake is narrower.",
+            "A laminar layer leaves the ball early. That is the smooth ball.",
+            "Rubbing is the small part of a ball's drag. What counts is the wake."
+          ]
+        },
+        {
+          "ask": "A ball with a diameter of 0.03 m flies at 50 m/s. What is its Reynolds number? Take ν = 0.000015 m²/s.",
+          "number": 100000,
+          "hint": "$v \\, d \\div \\nu$",
+          "why": "$50 \\cdot 0.03 \\div 0.000015 = 100\\,000$."
+        },
+        {
+          "ask": "A turbulent layer rubs harder along a surface than a laminar one. Why can a ball have less drag with it all the same?",
+          "options": [
+            "The drag from pressure falls much more",
+            "Rubbing pushes the ball forward",
+            "A ball has no friction drag"
+          ],
+          "right": 0,
+          "why": [
+            "The narrower wake saves more than the rubbing costs.",
+            "It pulls the ball along with the air, so backward.",
+            "It has some, but it is small beside the pressure."
+          ]
+        },
+        {
+          "ask": "Would dimples also help a slim body that is streamlined and has hardly any wake, if its layer is laminar?",
+          "options": [
+            "No, they would add friction",
+            "Yes, by about half",
+            "Yes, but only in water"
+          ],
+          "right": 0,
+          "why": [
+            "There is no wide wake to save, and a turbulent layer rubs harder.",
+            "The half comes from a narrower wake, and here there is hardly one.",
+            "Water follows the same laws at the same Reynolds number."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The drag coefficient of a ball falls from 0.5 to 0.1 while its speed grows to twice as much. By what factor does its drag change?",
+          "number": 0.8,
+          "hint": "$F$ goes with $C \\cdot v^2$.",
+          "why": "$\\frac{0.1}{0.5} \\cdot 2^2 = 0.8$: less drag at twice the speed."
+        },
+        {
+          "ask": "A smooth ball has C = 0.5 and 2 N of drag. Dimples bring C down to 0.25 at the same speed. What is the drag then, in newtons?",
+          "number": 1,
+          "unit": "N",
+          "hint": "Same speed, same size.",
+          "why": "$2 \\cdot 0.25 \\div 0.5 = 1$ N."
+        },
+        {
+          "ask": "The drag of smooth balls falls at about Re = 300 000. At what speed is that for a ball with a diameter of 0.15 m, in m/s? Take ν = 0.000015 m²/s.",
+          "number": 30,
+          "unit": "m/s",
+          "hint": "$v = Re \\cdot \\nu \\div d$",
+          "why": "$300\\,000 \\cdot 0.000015 = 4.5$, and $4.5 \\div 0.15 = 30$ m/s."
+        },
+        {
+          "ask": "A smooth ball is towed through air at the speed where its layer turns turbulent. What happens to its wake?",
+          "options": [
+            "It gets narrower",
+            "It gets wider",
+            "It stays the same"
+          ],
+          "right": 0,
+          "why": [
+            "The air follows the ball further to the back before it leaves.",
+            "That would be so if the air left the ball earlier.",
+            "The change in the layer moves the place where the air leaves."
+          ],
+          "fixed": true
+        },
+        {
+          "ask": "A ball with the dimples of a golf ball flies slowly, at Re = 10 000. What do the dimples do for its drag there?",
+          "options": [
+            "Hardly anything",
+            "They halve it",
+            "They take it away"
+          ],
+          "right": 0,
+          "why": [
+            "At so low a Reynolds number the dimples of a golf ball don't make the layer turbulent yet.",
+            "That happens only beyond about Re = 60 000.",
+            "Every ball in moving air has drag."
+          ]
+        },
+        {
+          "ask": "A polished golf ball is scratched all over. Now it has less drag at 50 m/s than before. What is the reason?",
+          "options": [
+            "The scratches made the layer of air turbulent",
+            "The scratched ball has become lighter",
+            "Scratches make a ball slip through the air without rubbing"
+          ],
+          "right": 0,
+          "why": [
+            "Any roughness can do that. Dimples do it evenly.",
+            "The drag at a given speed doesn't depend on the weight of a ball.",
+            "They add rubbing. The gain is in the narrower wake."
+          ]
+        }
+      ],
+      "keep": "Dimples make the air at a golf ball turbulent. So it stays on the ball for longer, and the wake that holds the ball back gets narrower.",
+      "sources": [
+        "F. A. Morrison, Data Correlation for Drag Coefficient for Sphere, Michigan Technological University (2016)",
+        "Drag Coefficients of Golf Balls, World Journal of Mechanics 8 (2018), pages 236 to 241",
+        "NASA Glenn Research Center, Beginner's Guide to Aeronautics: Drag of a Sphere",
+        "Wikipedia: Drag crisis, and Golf ball (size, what the dimples do)"
+      ]
+    },
+    {
+      "id": "lift-loop",
+      "title": "Count the air around a wing",
+      "about": "Pull a loop around a wing and read its lift",
+      "minutes": 7,
+      "plain": "Circulation, Kutta-Joukowski theorem",
+      "also": [
+        "circulation",
+        "kutta joukowski",
+        "kutta condition",
+        "zhukovsky",
+        "joukowski airfoil",
+        "lift per span",
+        "bound vortex",
+        "airfoil",
+        "why does a wing lift"
+      ],
+      "needs": [
+        "airplane-wing",
+        "flow-three-heights"
+      ],
+      "guess": {
+        "ask": "The lift of a wing is to be found from the speed of the air alone. Where does one have to measure?",
+        "options": [
+          "Right at the skin of the wing, everywhere",
+          "Along any closed line around the wing",
+          "Only behind the wing"
+        ],
+        "right": 1,
+        "then": "Added up along a closed line around the wing, the speed of the air gives the same number near the wing and far away. The lift follows from it."
+      },
+      "move": {
+        "visual": "engineering-lift-loop",
+        "say": "Go around the [b:loop] along its arrows. Where the air runs with you it counts [d:plus], against you [c:minus]. Pull the upper left point to move the loop, the lower right one to make it larger.",
+        "tasks": [
+          {
+            "check": "beside",
+            "ask": "Pull the loop away from the wing, so that the wing is wholly outside.",
+            "done": "Plus and minus cancel: the sum is 0. That is so for every loop in this stream without the wing in it."
+          },
+          {
+            "check": "large",
+            "ask": "Put the loop around the wing, and make it almost as large as the picture.",
+            "done": "Each side has another value, and yet every loop around the wing gives this same sum, small or large. The lift follows from it."
+          },
+          {
+            "check": "none",
+            "ask": "With the loop around the wing, tilt the wing until the sum is nearly 0.",
+            "done": "This wing is curved, so it lifts even without any tilt. Only when its nose points down by about 5° is nothing left: no sum, no lift."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Above a wing that lifts, the air is faster than below. Going around clockwise, that adds up to more plus than minus. The sum of speed times length along the loop is the **circulation** $\\b{\\Gamma}$.",
+          "In air without friction and eddies, every loop around the same wing gives the same $\\b{\\Gamma}$, and the lift of each meter of wing is $\\rho \\, v \\, \\b{\\Gamma}$. This is the theorem of Kutta and Joukowski.",
+          "How large $\\b{\\Gamma}$ is, the sharp back edge decides. The air leaves it smoothly: the **Kutta condition**. More tilt needs a larger $\\b{\\Gamma}$ for that."
+        ],
+        "formula": [
+          "\\b{\\Gamma} = \\oint \\vec{v} \\cdot d\\vec{s}",
+          "\\frac{\\e{F}}{b} = \\rho \\, v_\\infty \\, \\b{\\Gamma}"
+        ],
+        "terms": [
+          [
+            "$b$",
+            "The length of the wing across the stream"
+          ],
+          [
+            "Sign",
+            "Clockwise is plus, with air from the left"
+          ],
+          [
+            "$v_\\infty$",
+            "The speed of the air far away: here 40 m/s, with 1.2 kg/m³"
+          ]
+        ],
+        "more": [
+          "The flow is calculated for a wing of Joukowski's shape, 1 m from front to back, without ends and without friction. In real air the loop has to stay outside of the thin slowed layer, and the theorem doesn't help with a stalled wing.",
+          "No air runs around the wing in circles: it all goes to the right. That a wing turns air down is the same fact seen another way: \"[[airplane-wing]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Around a wing in air with 1.2 kg/m³ at 50 m/s, the circulation is 10 m²/s. How many newtons of lift does each meter of the wing have?",
+          "number": 600,
+          "unit": "N",
+          "hint": "$\\rho \\, v \\, \\Gamma$",
+          "why": "$1.2 \\cdot 50 \\cdot 10 = 600$ N."
+        },
+        {
+          "ask": "Someone goes clockwise around a wing. The four sides of the loop add +90, +4, −75 and +3 m²/s. What is the circulation, in m²/s?",
+          "number": 22,
+          "unit": "m²/s",
+          "hint": "Add them up with their signs.",
+          "why": "$90 + 4 - 75 + 3 = 22$ m²/s."
+        },
+        {
+          "ask": "A loop around a wing is made twice as wide and twice as high. The flow is without friction. What happens to the circulation along it?",
+          "options": [
+            "It stays the same",
+            "It doubles",
+            "It grows to four times"
+          ],
+          "right": 0,
+          "why": [
+            "The longer way is made up for: further out, the air above and below differs less in speed.",
+            "That would need the same difference in speed further out.",
+            "The area inside doesn't count, only what goes on along the edge, and there the differences get smaller."
+          ]
+        },
+        {
+          "ask": "What does it mean that the air around a lifting wing has circulation?",
+          "options": [
+            "It is faster above than below",
+            "It runs around the wing in circles",
+            "It stands still at the wing"
+          ],
+          "right": 0,
+          "why": [
+            "Take the even stream away, and a turning part is left. But all of the air moves on past the wing.",
+            "No bit of air does that. Both above and below it moves to the back.",
+            "Only the thinnest layer right at the skin does, and it isn't what is meant."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Each meter of a wing has to lift 1200 N in air with 1.2 kg/m³ at 50 m/s. How large must the circulation be, in m²/s?",
+          "number": 20,
+          "unit": "m²/s",
+          "hint": "$\\Gamma = \\frac{F}{b} \\div (\\rho v)$",
+          "why": "$1200 \\div (1.2 \\cdot 50) = 20$ m²/s."
+        },
+        {
+          "ask": "A rectangular loop lies in an even stream of 10 m/s, with two sides 3 m long along the stream. There is no wing. What is the circulation along the loop, in m²/s?",
+          "number": 0,
+          "unit": "m²/s",
+          "hint": "Along one long side you go with the stream, along the other against it.",
+          "why": "$+30$ and $-30$, and nothing along the short sides: 0."
+        },
+        {
+          "ask": "An airplane flies twice as fast, at the same height, and its lift has to stay as large as its weight. By what factor does the circulation change?",
+          "number": 0.5,
+          "hint": "$\\rho \\, v \\, \\Gamma$ stays the same.",
+          "why": "Twice the speed needs half the circulation. So the pilot flies with less tilt."
+        },
+        {
+          "ask": "Which line can you use to read the lift of a wing from the speed of the air?",
+          "options": [
+            "Any closed line around the wing",
+            "A straight line above the wing",
+            "A closed line beside the wing"
+          ],
+          "right": 0,
+          "why": [
+            "In a flow without friction all of them give the same circulation.",
+            "What goes on below the wing would be missing.",
+            "Without the wing inside, the sum is zero."
+          ]
+        },
+        {
+          "ask": "What fixes how large the circulation around a wing gets?",
+          "options": [
+            "The air leaves the sharp back edge smoothly",
+            "The air above and below arrive at the same time",
+            "The wing is thick in front"
+          ],
+          "right": 0,
+          "why": [
+            "This is the Kutta condition. Only one circulation fits it, for each tilt.",
+            "They don't: above a lifting wing the air gets to the back first.",
+            "A thin plate that is tilted has circulation as well."
+          ]
+        },
+        {
+          "ask": "A symmetrical wing meets the air exactly along its middle line. What is the circulation around it?",
+          "options": [
+            "Zero",
+            "Positive",
+            "Negative"
+          ],
+          "right": 0,
+          "why": [
+            "Above and below everything is alike, so there is no lift either.",
+            "For that it would have to be tilted or curved.",
+            "Nothing makes the air below faster than above."
+          ]
+        }
+      ],
+      "keep": "Add up the speed of the air along any loop around a wing, and you get its circulation. Times speed and density it is the lift.",
+      "sources": [
+        "Wikipedia: Kutta-Joukowski theorem (circulation, choice of the loop, conditions)",
+        "NASA Glenn Research Center, Beginner's Guide to Aeronautics: Incorrect Lift Theory (the air above gets to the back first)"
+      ]
+    },
+    {
+      "id": "lift-farthest-glide",
+      "title": "The farthest glide",
+      "about": "Tilt a wing: what it carries, what it costs",
+      "minutes": 7,
+      "plain": "Drag polar, induced drag",
+      "also": [
+        "lift to drag ratio",
+        "glide ratio",
+        "polar curve",
+        "drag polar",
+        "induced drag",
+        "aspect ratio",
+        "sailplane",
+        "stall angle",
+        "finesse",
+        "best glide"
+      ],
+      "needs": [
+        "airplane-stall",
+        "drag-two-kinds"
+      ],
+      "guess": {
+        "ask": "The engine of a small airplane stops high above the ground. At what tilt of its wings does it get furthest in still air?",
+        "options": [
+          "At the one that gives the most lift",
+          "At the one with the most lift for its drag",
+          "At the one with the least drag"
+        ],
+        "right": 1,
+        "then": "How far it gets for each meter of height is lift divided by drag. With the most lift there is a lot of drag too, and with the least drag too little lift."
+      },
+      "move": {
+        "visual": "engineering-lift-glide",
+        "say": "A glider's wing in the wind. Pull its [e:back edge] down or up. The curve shows [a:lift] over [c:drag] for each tilt, and below you see how far the glider gets from 1 km up.",
+        "tasks": [
+          {
+            "check": "most",
+            "ask": "Tilt the wing until the [a:lift] is as large as it gets.",
+            "done": "At 14° this wing carries most. Yet with this tilt it doesn't get furthest: the drag has grown too."
+          },
+          {
+            "check": "stall",
+            "ask": "Tilt it further, to 16° or more.",
+            "done": "The air has left the wing. The point on the curve jumps to less lift and much more drag."
+          },
+          {
+            "check": "far",
+            "ask": "Find the tilt at which the glider gets furthest.",
+            "done": "Now the [d:dashed line] from zero only touches the curve. No other tilt gives a steeper line, so none has more lift for its drag."
+          },
+          {
+            "check": "slim",
+            "ask": "Glide at least 24 km from 1 km up: change the wing, and tilt it to fit.",
+            "done": "Long, slim wings cost less drag for the same lift. That is why gliders have them."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "In a steady glide the path falls by $\\c{D}$ for each $\\a{L}$ it goes forward. So from a height $H$ the glider gets $H \\cdot \\a{L} / \\c{D}$ far. This ratio is the **glide ratio**.",
+          "The drag has two parts. One is there without any lift: friction and wake. The other is the price of lift, the **induced drag**. Around the ends of a wing air flows up, and the wing itself flies in air that sinks a little.",
+          "The induced part grows with the square of the lift, and is smaller for a long, slim wing. At the farthest glide both parts are equally large."
+        ],
+        "formula": [
+          "\\c{C_D} = C_0 + \\frac{\\a{C_L}^2}{\\pi \\, e \\, \\e{\\Lambda}}",
+          "\\frac{\\text{distance}}{\\text{height}} = \\frac{\\a{C_L}}{\\c{C_D}}"
+        ],
+        "terms": [
+          [
+            "$C_L$, $C_D$",
+            "The coefficients of lift and drag, both for the area of the wing"
+          ],
+          [
+            "$\\Lambda$",
+            "The aspect ratio: span divided by the mean width of the wing"
+          ],
+          [
+            "Polar",
+            "The curve of lift over drag, with the tilt along it"
+          ]
+        ],
+        "more": [
+          "A model: $C_0$ = 0.02 for the whole glider, $e$ = 0.9, no lift at −3°, and a stall at 14°. Real wings stall at about 8° to 20°. Beyond that the curve is a sketch. Below, heights are drawn larger than lengths.",
+          "Each tilt needs its own speed, so that the lift carries the weight. A heavier glider gets as far, but faster."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A glider has a lift 20 times as large as its drag. How many kilometers does it get from a height of 500 m, in still air?",
+          "number": 10,
+          "unit": "km",
+          "hint": "For each meter of height it gets 20 m forward.",
+          "why": "$0.5 \\cdot 20 = 10$ km."
+        },
+        {
+          "ask": "In a steady glide an airplane that weighs 9000 N has 600 N of drag. What is its glide ratio, if the lift is taken as large as the weight?",
+          "number": 15,
+          "hint": "Lift divided by drag.",
+          "why": "$9000 \\div 600 = 15$."
+        },
+        {
+          "ask": "A glider takes water on board, which makes it heavier. Shape and tilt of the wing stay the same. What changes in still air?",
+          "options": [
+            "It glides as far as before, but faster",
+            "It glides less far, but equally fast",
+            "It glides further and slower"
+          ],
+          "right": 0,
+          "why": [
+            "Lift over drag depends on shape and tilt. To carry more, it has to fly faster.",
+            "With more weight and the old speed the lift would be too small.",
+            "The glide ratio stays, and more weight needs more speed."
+          ]
+        },
+        {
+          "ask": "Why do gliders have long, slim wings?",
+          "options": [
+            "They get the same lift with less induced drag",
+            "They have no friction drag",
+            "They can't stall"
+          ],
+          "right": 0,
+          "why": [
+            "Less of the wing lies near its ends, and the air sinks less around it.",
+            "Air rubs along every surface.",
+            "Every wing stalls when it is tilted too far."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "At its farthest glide, a glider has a drag coefficient without lift of 0.015. At this tilt the induced part is as large. What is its whole drag coefficient?",
+          "number": 0.03,
+          "hint": "Both parts are equal.",
+          "why": "$0.015 + 0.015 = 0.03$."
+        },
+        {
+          "ask": "The lift coefficient of a wing grows to twice as much. By what factor does its induced drag coefficient grow?",
+          "number": 4,
+          "hint": "It goes with $C_L^2$.",
+          "why": "$2^2 = 4$."
+        },
+        {
+          "ask": "A wing has an induced drag coefficient of 0.02. A wing of the same area and twice the aspect ratio has the same lift. What is its induced drag coefficient?",
+          "number": 0.01,
+          "hint": "$\\Lambda$ stands under the line.",
+          "why": "$0.02 \\div 2 = 0.01$."
+        },
+        {
+          "ask": "A model glider sinks 2 m while it flies 24 m forward, in still air. What is its glide ratio?",
+          "number": 12,
+          "hint": "Distance over height.",
+          "why": "$24 \\div 2 = 12$."
+        },
+        {
+          "ask": "On a curve of lift over drag, how do you find the tilt for the farthest glide?",
+          "options": [
+            "By a straight line from zero that only touches the curve",
+            "At the highest point of the curve",
+            "At the point furthest to the left"
+          ],
+          "right": 0,
+          "why": [
+            "No other point has a steeper line from zero, so none has more lift for its drag.",
+            "That is the most lift, with a lot of drag.",
+            "That is the least drag, with little or no lift."
+          ]
+        },
+        {
+          "ask": "A pilot glides toward a field with the tilt for the farthest glide, and sees that it won't quite do. Does pulling the nose up further help in still air?",
+          "options": [
+            "No, the glide gets shorter",
+            "Yes, more lift carries it further",
+            "Yes, if it is done slowly"
+          ],
+          "right": 0,
+          "why": [
+            "At any other tilt there is less lift for the drag. And it gets closer to the stall.",
+            "For a moment it rises, but it loses speed and then sinks faster.",
+            "Slow or fast, the glide ratio at the new tilt is smaller."
+          ]
+        }
+      ],
+      "keep": "A glider gets furthest not with the most lift, but with the most lift for its drag.",
+      "sources": [
+        "Wikipedia: Lift-to-drag ratio (glide ratio, values of gliders and small airplanes)",
+        "Wikipedia: Lift-induced drag (formula, aspect ratio, least drag where both parts are equal)",
+        "Wikipedia: Stall (fluid dynamics) (angles of 8° to 20°)"
+      ]
+    },
+    {
+      "id": "lift-small-model",
+      "title": "A small model that tells the truth",
+      "about": "Shrink a body and set the wind to fit",
+      "minutes": 6,
+      "plain": "Reynolds similarity, wind tunnel tests",
+      "also": [
+        "similarity",
+        "similitude",
+        "dynamic similarity",
+        "wind tunnel",
+        "scale model",
+        "model test",
+        "dimensional analysis",
+        "reynolds number",
+        "water tunnel",
+        "buckingham pi"
+      ],
+      "needs": [
+        "flow-dye-thread",
+        "drag-two-kinds"
+      ],
+      "guess": {
+        "ask": "The drag of a car at 30 m/s is to be found with a model half as long, in a wind tunnel with ordinary air. How fast should the air in the tunnel be?",
+        "options": [
+          "15 m/s, half as fast",
+          "30 m/s, as on the road",
+          "60 m/s, twice as fast"
+        ],
+        "right": 2,
+        "then": "Speed times length over viscosity has to stay the same. Half the length needs twice the speed. Then the air flows around the model as around the car."
+      },
+      "move": {
+        "visual": "engineering-lift-model",
+        "say": "The dashed body is the real one. Pull the end of the [e:model], and set what flows in the tunnel. The gray bars belong to the real one.",
+        "tasks": [
+          {
+            "check": "wrong",
+            "ask": "Make the model 1 m long, and leave the air at 30 m/s as for the real one.",
+            "done": "The same speed, but another flow. The drag coefficient reads a third too large: this model doesn't tell the truth."
+          },
+          {
+            "check": "half",
+            "ask": "Take a model 2 m long in air. Find the speed at which its Reynolds number is that of the real one.",
+            "done": "At twice the speed the coefficient agrees. And the force is the same too: 20 N on a model half as long."
+          },
+          {
+            "check": "water",
+            "ask": "Now a model 1 m long. Air would need 120 m/s, too fast for this tunnel. Let water flow, and find the speed.",
+            "done": "At about 8 m/s it agrees. Water is 15 times less viscous for its density, so it does the same with less speed."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A small copy has the same flow around it when the forces in the fluid stand in the same ratio. For a body wholly inside a stream much slower than sound, that is one number, the **Reynolds number**. If it agrees, lines and eddies are the same picture in small.",
+          "Then the drag coefficient $C$ of the model is that of the real one. From it one works out the real force with the real speed, density and area.",
+          "In the same fluid $v \\cdot l$ is then the same, and so is $v^2 l^2$: the small model is pushed as hard as the large body. Small models need strong mounts."
+        ],
+        "formula": [
+          "\\frac{\\e{v \\, l}}{\\e{\\nu}} = \\frac{v \\, l}{\\nu}",
+          "F = C \\cdot \\frac{\\rho}{2} \\, v^2 \\cdot A"
+        ],
+        "terms": [
+          [
+            "$\\nu$",
+            "Viscosity divided by density, in m²/s: air about 0.000015, water about 0.000001"
+          ],
+          [
+            "Same shape",
+            "Each length of the model is smaller by the same factor, also the roughness of its skin"
+          ]
+        ],
+        "more": [
+          "The body is four times as long as thick, and its drag is an estimate with Hoerner's formula for slim bodies and a turbulent layer from its nose. The speeds and sizes are chosen.",
+          "Above about a third of the speed of sound air is squeezed together, and the Mach number has to agree too. For ships it is the Froude number, because of the waves: see \"[[channel-calm-rushing]]\". Both can seldom be had at once."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A body is to be tested at 20 m/s in air. Its model is 1/4 as long, in the same air. At what speed are the Reynolds numbers the same, in m/s?",
+          "number": 80,
+          "unit": "m/s",
+          "hint": "Speed times length stays the same.",
+          "why": "$20 \\cdot 4 = 80$ m/s."
+        },
+        {
+          "ask": "A body runs at 30 m/s in air. Its model is 1/5 as long and is tested in water, where ν is 1/15 of that of air. What speed gives the same Reynolds number, in m/s?",
+          "number": 10,
+          "unit": "m/s",
+          "hint": "5 times as fast for the length, 15 times slower for the water.",
+          "why": "$30 \\cdot 5 \\div 15 = 10$ m/s."
+        },
+        {
+          "ask": "A model half as long is tested in the same air at the same Reynolds number as the real body. The drag on the real one is 100 N. What is it on the model?",
+          "options": [
+            "100 N",
+            "50 N",
+            "25 N"
+          ],
+          "right": 0,
+          "why": [
+            "A quarter of the area, but twice the speed: $\\frac{1}{4} \\cdot 2^2 = 1$.",
+            "The speed counts twice, and the area too. Together they cancel.",
+            "That would be so at the same speed. But then the Reynolds number would be another one."
+          ]
+        },
+        {
+          "ask": "A car at 40 m/s has a model 1/10 as long. Why can't it be tested at the same Reynolds number in ordinary air?",
+          "options": [
+            "It would need 400 m/s, faster than sound",
+            "So small a model has no drag",
+            "Air doesn't flow around small things"
+          ],
+          "right": 0,
+          "why": [
+            "Sound runs at about 340 m/s. At such speeds air behaves in another way.",
+            "At the same Reynolds number it would even have the same drag as the car.",
+            "It does. Only its viscosity counts for more there."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A body 1.5 m long moves at 20 m/s in air with ν = 0.000015 m²/s. What is its Reynolds number?",
+          "number": 2000000,
+          "hint": "$v \\, l \\div \\nu$",
+          "why": "$30 \\div 0.000015 = 2\\,000\\,000$."
+        },
+        {
+          "ask": "A model 1/3 as long is tested in the same air at 3 times the speed. By what factor does its drag differ from that of the real body?",
+          "number": 1,
+          "hint": "$F$ goes with $v^2 \\cdot l^2$, and $C$ is the same.",
+          "why": "$3^2 \\cdot \\left(\\frac{1}{3}\\right)^2 = 1$: the same force."
+        },
+        {
+          "ask": "A model is tested at the right Reynolds number and has C = 0.3. The real body has a front area of 2 m² and moves at 20 m/s in air with 1.2 kg/m³. What is its drag, in newtons?",
+          "number": 144,
+          "unit": "N",
+          "hint": "$C \\cdot \\frac{\\rho}{2} v^2 \\cdot A$",
+          "why": "$0.3 \\cdot 0.6 \\cdot 400 \\cdot 2 = 144$ N."
+        },
+        {
+          "ask": "Tunnels with cold air under high pressure reach the Reynolds number of a large airplane with a small model. How does the pressure help?",
+          "options": [
+            "Denser air has a smaller $\\nu$",
+            "It pushes the model forward",
+            "It makes the air flow without friction"
+          ],
+          "right": 0,
+          "why": [
+            "$\\nu$ is viscosity over density. Half of it does as much as twice the length.",
+            "The pressure acts from all sides alike.",
+            "Friction is there as before. It only counts for less beside the momentum of denser air."
+          ]
+        },
+        {
+          "ask": "The model of a ship is towed through water to measure the waves it makes. Which number has to agree with that of the ship?",
+          "options": [
+            "The Froude number",
+            "The Mach number",
+            "The roughness of the bed"
+          ],
+          "right": 0,
+          "why": [
+            "Waves are a play of speed and gravity, and that is what it compares.",
+            "It compares with the speed of sound, far above that of any ship.",
+            "In deep water the bed plays no part."
+          ]
+        },
+        {
+          "ask": "A small model is tested in air at the same speed as the real body, so at a smaller Reynolds number. What can one say about its drag coefficient?",
+          "options": [
+            "It may differ from the real one",
+            "It is the same, since the speed is the same",
+            "It is zero"
+          ],
+          "right": 0,
+          "why": [
+            "How much it differs depends on the shape. For a slim body with a turbulent layer it reads too large.",
+            "What has to agree is speed times length over viscosity.",
+            "Every body in a real stream has drag."
+          ]
+        }
+      ],
+      "keep": "If a model has the same shape and the same Reynolds number, the flow around it is the same, and so is its drag coefficient.",
+      "sources": [
+        "Wikipedia: Similitude (Reynolds number, model of a submarine, scaling of the force)",
+        "The Engineering ToolBox: Air, kinematic viscosity (15 mm²/s at 20 °C)",
+        "OpenVSP wiki: Parasite Drag (form factor after Hoerner for a streamlined body)"
+      ]
+    }
+  ]
+}
