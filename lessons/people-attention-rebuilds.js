@@ -46,7 +46,7 @@ visual('people-attention-rebuilds', (stage) => {
   stage.drawn(draw);
   stage.numbers(() => ({
     read: 'Read them once, slowly', pick: `You say: ${picks.length} of these ${picks.length === 1 ? 'was' : 'were'} in the list`,
-    net: `Words in the list: [a:${WORDS.length - out.length}] | pull on “sleep”: [b:${Math.round(pull() * 100)}%]`,
+    net: `Words in the list: [a:${WORDS.length - out.length}] | pull on "sleep": [b:${Math.round(pull() * 100)}%]`,
   })[phase]);
   stage.buttons([[() => ({ read: 'Cover the words', pick: 'Show the list again', net: 'Start again' })[phase], () => { if (phase === 'net') { picks = []; out = []; } phase = { read: 'pick', pick: 'net', net: 'read' }[phase]; }]]);
   return {

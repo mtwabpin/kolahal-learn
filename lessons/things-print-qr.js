@@ -103,7 +103,7 @@ visual('things-print-qr', (stage) => {
       if (now.spoiled.has(i)) x += `M${bx + 4} ${by + 4}l8 8M${bx + 12} ${by + 4}l-8 8`;
     });
     svg.set(crosses, { d: x });
-    svg.set(says, { class: `${now.reads ? 'd' : 'c'} strong` }, now.reads ? `Read: “${TEXT}”` : now.corner ? 'Not read: a corner square is hidden' : 'Not read: too many pieces spoiled');
+    svg.set(says, { class: `${now.reads ? 'd' : 'c'} strong` }, now.reads ? `Read: "${TEXT}"` : now.corner ? 'Not read: a corner square is hidden' : 'Not read: too many pieces spoiled');
     return most;
   }
   stage.drawn(draw);

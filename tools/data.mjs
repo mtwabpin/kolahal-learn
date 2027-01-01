@@ -77,6 +77,7 @@ export function issues(all = courses()) {
     if ((value.match(/\*\*/g) ?? []).length % 2) say(where, 'has ** without its pair');
     if (/\b(simply|obviously|just(?!-in-time)|of course|easy|easily|trivial)\b/i.test(value)) say(where, `says "${/\b(simply|obviously|just(?!-in-time)|of course|easy|easily|trivial)\b/i.exec(value)[0]}": what is easy for one is not for another`);
     if (/(?<![\d,])\d{1,3}(,\d{3})+\b(?!,\d)/.test(value)) say(where, 'has a comma between thousands: 1000 has nothing there, and 10\\u00a0000 a space that doesn\'t break');
+    if (/[“”‘’]/.test(value)) say(where, 'has a curly quotation mark: all lessons have straight ones');
     if (/!/.test(value.replace(/\$[^$]*\$/g, '')) && !/\d!|!\(|[a-z]!/.test(value)) say(where, 'has an exclamation mark');
   };
   /** The fields that help to find a lesson, and to know what comes before it. */

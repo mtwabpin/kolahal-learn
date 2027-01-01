@@ -58,7 +58,7 @@ visual('math-trig-measure-height', (stage) => {
     [[x, line], [x + ARM * Math.cos(a), y - ARM * Math.sin(a)]].forEach(([px, py], i) => dots[i].forEach((c) => svg.set(c, { cx: px, cy: py })));
   }
   stage.drawn(draw);
-  stage.numbers(() => `tan [e:${up}°] ${up === 45 ? '=' : '≈'} ${say(tangent(), 3)} | ${aimed() ? `height ${up === 45 ? '=' : '≈'} [a:${away}] · ${say(tangent(), 3)} + ${EYE} ${up === 45 ? '=' : '≈'} **${say(measured(), 1)} m**` : 'The line doesn’t meet the top'}`);
+  stage.numbers(() => `tan [e:${up}°] ${up === 45 ? '=' : '≈'} ${say(tangent(), 3)} | ${aimed() ? `height ${up === 45 ? '=' : '≈'} [a:${away}] · ${say(tangent(), 3)} + ${EYE} ${up === 45 ? '=' : '≈'} **${say(measured(), 1)} m**` : 'The line doesn\'t meet the top'}`);
   stage.choice({ label: 'What to measure', options: THINGS.map((t) => t.name), get: () => which, set: (i) => { which = i; walk(away); } });
   stage.handle({
     at: () => [me()[0], GROUND + 20], to: (x) => walk((AT - x) / M), way: 'sideways',
