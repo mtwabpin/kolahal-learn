@@ -1,0 +1,542 @@
+{
+  "id": "booting",
+  "title": "From power to prompt",
+  "about": "What a computer does in the seconds after you turn it on",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "boot-first-instruction",
+      "title": "The first instruction",
+      "about": "Put the start program where the processor looks first",
+      "minutes": 4,
+      "plain": "Reset vector and firmware",
+      "also": ["bios", "uefi", "reset vector", "boot rom", "what happens when i turn on a computer", "booting", "start a computer", "flash memory", "power on"],
+      "needs": ["small-processor"],
+      "guess": {
+        "ask": "You turn a computer on. Where does the processor get its first instruction from?",
+        "options": ["From memory, where the last program still is", "From a chip that keeps its content without power", "From the disk, where the operating system is"],
+        "right": 1,
+        "then": "Memory has lost its programs, and reading a disk already takes a program. So a small one waits in a chip that forgets nothing."
+      },
+      "move": {
+        "visual": "computers-boot-first",
+        "say": "This processor always begins at address 7. Pull the [d:chip] with the start program up or down.",
+        "tasks": [
+          { "check": "found", "ask": "Put the chip where the processor finds step 1 first.", "done": "It begins at 7 each time. Now step 1 lies there, and the others follow." },
+          { "check": "power", "ask": "Turn the power off and on. What has changed in memory, and what in the chip?", "done": "Memory has other numbers now, none with a meaning. The chip still has its four steps." },
+          { "check": "off", "ask": "Pull the chip up by one address. What does the processor begin with now?", "done": "With step 2. It doesn't look for the beginning: it takes what lies at its address." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A processor that gets power knows one thing: the address of its [e:first instruction]. This is built in, and called the **reset vector**. What lies there is taken as an instruction, whatever it is.",
+          "Memory forgets its content without power. So the makers of a computer connect a [d:chip that keeps its content] to this address. The program in it is the **firmware**. It sets up the memory and the devices, then looks for a larger program to start."
+        ],
+        "terms": [
+          ["Firmware", "The program in a chip of the computer that runs first. On PCs it is called UEFI, and was called BIOS before"],
+          ["Reset vector", "The address where a processor begins after it gets power or is reset"]
+        ],
+        "more": [
+          "On PCs since the 80386 the address is 16 bytes below 4 GB. There is no room for a program there, so the first instruction is usually a jump to another place in the chip.",
+          "The drawing has 12 addresses, and a step for each. In a real chip a step is thousands of instructions. Where the drawing says \"stops\", a real processor would run what it finds, without any use. Memory needs to be set up before it can be used at all, and a part of its old content can last for some seconds without power."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Why can't the first program be in normal memory (RAM)?",
+          "options": ["RAM is too slow for the first instruction", "RAM loses its content without power", "RAM is only for pictures and texts"],
+          "right": 1,
+          "why": ["RAM is faster than the chip with the firmware.", "After the power comes back there is no program in it.", "Running programs are in RAM too, once something has loaded them."]
+        },
+        {
+          "ask": "A processor begins at address 20. Its firmware is 8 cells long, and its first instruction is in the third cell. At which address must the chip begin?",
+          "number": 18,
+          "hint": "The third cell has to be at 20. Where is the first one then?",
+          "why": "The cells are at 18, 19, 20 and so on. The third one is at 20."
+        },
+        {
+          "ask": "The chip with the firmware is empty after an update that went wrong. What happens when you turn the computer on?",
+          "options": ["It starts from the disk instead", "The processor begins at its address all the same, and finds no program", "The processor waits until there is a program"],
+          "right": 1,
+          "why": ["It takes the firmware to read a disk.", "Nothing starts. Some computers have a second copy for this case.", "It doesn't know whether what it reads is a program."]
+        },
+        {
+          "ask": "Somebody puts a new disk without any content into a computer. Can the computer still show something on the screen after it is turned on?",
+          "options": ["Yes, the firmware is in a chip and runs without a disk", "No, all programs are on the disk", "Only if memory still has the old system"],
+          "right": 0,
+          "why": ["It can even say that it found nothing to start.", "The first one isn't.", "Memory was without power."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does a processor do first after it gets power?",
+          "options": ["It looks for a disk to start from", "It takes an instruction from one fixed address", "It clears the whole memory"],
+          "right": 1,
+          "why": ["For this it needs instructions already.", "Which address is built in by its maker.", "For this it needs instructions already."]
+        },
+        {
+          "ask": "An old processor can name 1 048 576 addresses, beginning with 0. It starts 16 below this number. What is the address?",
+          "number": 1048560,
+          "within": 0,
+          "hint": "Take 16 away from 1 048 576.",
+          "why": "1 048 576 − 16 = 1 048 560. Written in base 16 this is FFFF0, the first address of the Intel 8086."
+        },
+        {
+          "ask": "From the first address of a processor to the last one there are 16 bytes. The first instruction there is 5 bytes long. How many bytes are left behind it?",
+          "number": 11,
+          "unit": "bytes",
+          "hint": "16 in all, and 5 are used.",
+          "why": "16 − 5 = 11. That is too little for a program, so the first instruction is a jump to where there is more room."
+        },
+        {
+          "ask": "You write a text, don't save it, and the power goes out. Later the text is gone, but the computer starts. Why?",
+          "options": ["The text was in RAM, the start program is in a chip that keeps its content", "The start program is saved again every minute", "Texts are erased when a computer starts"],
+          "right": 0,
+          "why": ["RAM needs power to remember, and the chip doesn't.", "It was written once, and only an update changes it.", "The text was gone when the power went, not at the start."]
+        },
+        {
+          "ask": "What is the firmware's last job when a computer starts?",
+          "options": ["To find and start a larger program", "To turn the processor off and on", "To show your files"],
+          "right": 0,
+          "why": ["From there on others do the work.", "The processor goes on running.", "The operating system does this much later."]
+        },
+        {
+          "ask": "Why does a computer start at the same place each time, even after a crash?",
+          "options": ["The start address is built into the processor", "The crash is stored in the chip", "The last program tells it where to begin"],
+          "right": 0,
+          "why": ["A reset puts the counter back to this address, whatever was there before.", "A processor that is reset doesn't need to know about it.", "A program that crashed can't tell anything."]
+        }
+      ],
+      "keep": "A processor begins at one fixed address. A chip that needs no power to remember has the first program there.",
+      "sources": ["Intel, 80386 Programmer's Reference Manual, section 10.2", "Wikipedia, Reset vector", "J. Alex Halderman and others, Lest We Remember: Cold Boot Attacks on Encryption Keys"]
+    },
+    {
+      "id": "boot-order",
+      "title": "Who finds the disk?",
+      "about": "Change the order in which a computer looks for a system",
+      "minutes": 4,
+      "plain": "Boot order and boot loader",
+      "also": ["start from usb", "boot from usb stick", "boot menu", "boot device", "no bootable device", "bootloader", "efi partition", "grub", "network boot", "pxe"],
+      "needs": ["boot-first-instruction"],
+      "guess": {
+        "ask": "A stick with a system is in the computer, and the disk has a system too. Which one starts?",
+        "options": ["The newer one", "The one that comes first in a list", "The stick, since it was put in last"],
+        "right": 1,
+        "then": "The firmware has a list and takes the first entry that works. Whether the stick is before the disk is a setting."
+      },
+      "move": {
+        "visual": "computers-boot-order",
+        "say": "Pull the rows up or down by their [e:points], and choose what is on the stick and on the disk.",
+        "tasks": [
+          { "check": "stick", "ask": "You want to try the system on the stick, and keep the one on the disk. Get the computer to start from the stick.", "done": "The stick stands before the disk now, and it has a starter. The disk isn't even asked." },
+          { "check": "gone", "ask": "Leave the stick above the disk, and make the computer start from the disk.", "done": "A place without a starter is passed over. So the list can stay as it is." },
+          { "check": "network", "ask": "Make it start from the network, and leave the network in the last row.", "done": "Nothing above it had a starter. The last place gets its turn when all others fail." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The firmware doesn't know the operating system. What it can do is smaller: go through a list of places, the **boot order**, and look in each for a small file that is a program, the **boot loader** (in the drawing: \"starter\").",
+          "It starts the [d:first one it finds], and nothing below that is asked. The boot loader knows where the kernel is. It loads it into memory and starts it. So each program finds the next one, which can do more."
+        ],
+        "formula": "\\text{firmware} \\to \\text{boot loader} \\to \\text{kernel}",
+        "terms": [
+          ["Boot loader", "A small program that loads the kernel and starts it. Some show a menu with several systems"],
+          ["Kernel", "The innermost part of an operating system, which all other programs ask for what they need"]
+        ],
+        "more": [
+          "On PCs with UEFI the boot loaders are files in a small part of the disk that the firmware can read, the EFI system partition. On a stick, the firmware looks for a file with a fixed name, such as `\\EFI\\BOOT\\BOOTX64.EFI`. The list is in a chip, not on the disk.",
+          "Older PCs took the first 512 bytes of a disk instead. There, a stick with photos could stop the start with a message. Many computers also show a menu for one start when a key is pressed. Some kernels, Linux too, can be built so that the firmware starts them without a boot loader. Phones normally start from their own storage."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The list says: stick, disk, network. The stick has only music, the disk has a system. What starts?",
+          "options": ["Nothing, because the stick comes first", "The system on the disk", "A system from the network"],
+          "right": 1,
+          "why": ["A place without a boot loader is passed over.", "It is the first one in the list with a boot loader.", "The network comes after the disk, and the disk works."]
+        },
+        {
+          "ask": "You put a stick with a system in, but your usual system starts. What is the most likely reason?",
+          "options": ["The disk is before the stick in the list", "The system on the stick is older", "A stick can never start a computer"],
+          "right": 0,
+          "why": ["The disk works, so the stick isn't asked.", "The firmware doesn't compare the ages.", "Systems are often installed in this way."]
+        },
+        {
+          "ask": "It takes 2 s to see that a place has nothing to start. The list: stick (not there), second disk (empty), network (no answer), disk with the system. How many seconds are lost before the system is found?",
+          "number": 6,
+          "unit": "s",
+          "hint": "How many places are tried for nothing?",
+          "why": "Three places with 2 s each: 6 s. With the disk in the first row it would be 0 s."
+        },
+        {
+          "ask": "Why does the firmware start a boot loader, and not your programs directly?",
+          "options": ["The firmware only knows how to find and run a small file", "The boot loader makes the processor faster", "Your programs are in the chip with the firmware"],
+          "right": 0,
+          "why": ["Programs need a kernel, and the boot loader is what fetches it.", "The processor stays as it is.", "They are on the disk."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In which order do these run when a PC starts?",
+          "options": ["Firmware, boot loader, kernel", "Boot loader, kernel, firmware", "Kernel, firmware, boot loader"],
+          "right": 0,
+          "why": ["Each one finds and starts the next, larger one.", "The boot loader is on a disk, and the firmware has to find it first.", "The kernel is loaded by the boot loader."]
+        },
+        {
+          "ask": "A list has 5 places. Only the fourth and the fifth have a boot loader. How many places does the firmware look at?",
+          "number": 4,
+          "hint": "It stops as soon as one works.",
+          "why": "Three without success, then the fourth. The fifth isn't asked."
+        },
+        {
+          "ask": "An old laptop has a new, empty disk. The list says: disk, stick. A stick with a system is plugged in. Do you have to change the list to start from the stick?",
+          "options": ["Yes, because the disk comes first", "No, the empty disk is passed over", "Yes, or the stick is erased"],
+          "right": 1,
+          "why": ["It comes first, but it has nothing to start.", "So the stick gets its turn in the second row.", "Looking for a boot loader changes nothing on a stick."]
+        },
+        {
+          "ask": "A computer with an empty disk and no stick says \"no bootable device\". What does it mean?",
+          "options": ["The screen is broken", "No place in the list has something to start", "The processor has lost its first instruction"],
+          "right": 1,
+          "why": ["It shows the message well enough.", "The firmware went through its whole list for nothing.", "Then there would be no message: the firmware writes it."]
+        },
+        {
+          "ask": "A list has 3 different places. In how many different orders can they stand?",
+          "number": 6,
+          "hint": "3 can be first. How many are then left for the second row?",
+          "why": "3 for the first row, 2 for the second, 1 for the last: 3 · 2 · 1 = 6."
+        },
+        {
+          "ask": "Two systems are on one disk, and a menu asks which one you want. Which program usually shows this menu?",
+          "options": ["The boot loader", "The kernel", "The web browser"],
+          "right": 0,
+          "why": ["It runs before any kernel does, and can load one or the other.", "Then one of the systems would be running already.", "It runs much later, inside a system."]
+        }
+      ],
+      "keep": "The firmware goes through a list and starts the first boot loader that it finds. What comes after that isn't asked.",
+      "sources": ["Wikipedia, UEFI: Boot manager, EFI system partition", "Wikipedia, Booting", "Linux manual page bootup(7)", "Linux kernel documentation: The EFI Boot Stub"]
+    },
+    {
+      "id": "boot-small-system",
+      "title": "A small system to find the large one",
+      "about": "Pack what the kernel needs to open its own disk",
+      "minutes": 5,
+      "plain": "Initial RAM disk (initramfs)",
+      "also": ["initrd", "initramfs", "initial ramdisk", "kernel module", "driver", "cannot mount root", "encrypted disk", "root file system", "luks"],
+      "needs": ["boot-order", "memory-kernel"],
+      "guess": {
+        "ask": "The part that reads a locked disk is a file on this same locked disk. How can a system start?",
+        "options": ["It can't", "The boot loader brings a copy of the part along, outside the lock", "The lock opens by itself at the start"],
+        "right": 1,
+        "then": "A small system with what is needed is loaded together with the kernel. It opens the disk, and then the large one takes over."
+      },
+      "move": {
+        "visual": "computers-boot-small",
+        "say": "The kernel wants to get to its system. Pull parts up into the [b:bag] that it gets on the way.",
+        "tasks": [
+          { "check": "laptop", "ask": "Pack what the laptop needs to reach its system.", "done": "To reach the disk, to unlock it, to read its files: each part opens the door to the next." },
+          { "check": "server", "ask": "Choose **Server**. Get it to start with only three parts.", "done": "Another computer, other doors. The laptop's bag would have stopped here at the first one." },
+          { "check": "both", "ask": "Pack one bag with which both computers start.", "done": "It takes all five. Systems made for any computer carry many parts that a single one doesn't use." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A kernel can't talk to every disk there is. The parts for this, called **drivers**, are mostly files, and they lie in the large system on the disk. To read them it would need them first.",
+          "So the boot loader loads two things into memory: the kernel, and an archive with a [b:small system]. On Linux this is the **initramfs**. Its first program finds the disk, unlocks it if needed and makes its files readable. Then it starts the first program of the [d:large system], which goes on."
+        ],
+        "terms": [
+          ["Driver", "The part of a system that knows how to talk to one kind of device"],
+          ["Initramfs", "A small file system that is unpacked into memory at the start, before the real one can be read"],
+          ["Root file system", "The one that has the system itself. All others are added to it"]
+        ],
+        "more": [
+          "What is needed can also be built into the kernel. Then a simple disk needs no small system. Encrypted disks, several disks used as one, and disks in the network do, since something has to ask for a key or put things together.",
+          "The five parts stand for larger groups. Where the real parts depend on others, tools find those out by themselves. When a system doesn't start after its disk was moved to another computer, a missing part in the small system is one possible reason."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Why isn't it enough that the driver for the disk is on the disk?",
+          "options": ["The disk can only be read once the driver is running", "Drivers run too slowly from a disk", "The disk would be too full with a driver"],
+          "right": 0,
+          "why": ["To get the driver you would need the driver. A copy from elsewhere breaks the circle.", "They are loaded into memory before they run. Speed isn't the trouble.", "A driver is small."]
+        },
+        {
+          "ask": "You change a disk so that it is encrypted. What must the small system have from now on?",
+          "options": ["A second copy of all your files", "The part that asks for the password and unlocks the disk", "Nothing, the kernel can read encrypted files"],
+          "right": 1,
+          "why": ["They stay on the disk, and can be read once it is open.", "It has to be outside the lock, or nobody could use it.", "Encrypted data makes no sense without the key."]
+        },
+        {
+          "ask": "A small system for one computer has 4 parts. For another computer, 2 of these are needed and 3 others. How many parts does a small system need that starts both?",
+          "number": 7,
+          "hint": "The shared ones are packed once.",
+          "why": "4 for the first computer, and the 3 others: 7. The 2 shared ones are among the 4."
+        },
+        {
+          "ask": "How does the small system itself get into memory?",
+          "options": ["The boot loader loads it with the kernel", "It is built into the processor", "The large system sends it ahead"],
+          "right": 0,
+          "why": ["Both are files that the boot loader can read, mostly in a part of the disk that isn't locked.", "The processor has no room for files.", "The large one isn't running yet."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does the small system do when the real disk is ready?",
+          "options": ["It hands over to the first program of the large system", "It copies itself onto the disk", "It turns the computer off and on"],
+          "right": 0,
+          "why": ["Its work is done. The large one goes on from there.", "It isn't needed there.", "The start goes on without a break."]
+        },
+        {
+          "ask": "A general small system has 90 parts, and a computer uses 6 of them. How many parts does it carry for nothing?",
+          "number": 84,
+          "hint": "All parts, without those it uses.",
+          "why": "90 − 6 = 84. In return the same file starts many kinds of computers."
+        },
+        {
+          "ask": "A small system must open three doors, one after another: reach the disk, unlock it, read the files. The part to unlock is missing. How many doors are opened?",
+          "number": 1,
+          "hint": "It stops at the first door that stays shut.",
+          "why": "It reaches the disk, and then stands before the lock. The third part is there, but its turn never comes."
+        },
+        {
+          "ask": "You move a disk from an old computer to one with a different kind of connection for disks. The boot loader and the kernel start, then it stops: no disk found. What may be missing?",
+          "options": ["A driver in the small system", "The kernel of the system", "The firmware of the computer"],
+          "right": 0,
+          "why": ["The one for this connection: the small system was packed for the old computer.", "The kernel is running: it says that it finds no disk.", "It has done its work, or the boot loader wouldn't have started."]
+        },
+        {
+          "ask": "A kernel has the driver for its disk built in, and the disk has one plain file system without a lock. Does it need a small system in order to start?",
+          "options": ["No, it can open the disk by itself", "Yes, each kernel needs one", "Only if the disk is large"],
+          "right": 0,
+          "why": ["All doors can be opened with what it has in itself.", "It is a help for what the kernel can't do alone.", "The size of the disk doesn't change what has to be known."]
+        },
+        {
+          "ask": "Where is the small system while it is running?",
+          "options": ["In memory", "On the encrypted disk", "In the chip with the firmware"],
+          "right": 0,
+          "why": ["It was unpacked there, so it needs no disk.", "This disk can't be read yet.", "The firmware has a place of its own, and doesn't belong to the operating system."]
+        }
+      ],
+      "keep": "A small system is loaded into memory together with the kernel. It has what is needed to open the disk with the large one.",
+      "sources": ["Linux kernel documentation: Ramfs, rootfs and initramfs", "Linux kernel documentation: Using the initial RAM disk (initrd)", "Linux manual page bootup(7)"]
+    },
+    {
+      "id": "boot-waits",
+      "title": "What waits for what",
+      "about": "Connect five services, and make the start shorter",
+      "minutes": 5,
+      "plain": "Start order of services (systemd, init)",
+      "also": ["systemd", "init", "pid 1", "first process", "services", "daemon", "critical path", "slow startup", "dependency graph", "ordering cycle", "parallel start"],
+      "needs": ["process-states"],
+      "guess": {
+        "ask": "Five services take 2, 3, 4, 3 and 1 seconds to start. How long does the whole start take at least?",
+        "options": ["13 s, all of them added", "4 s, the slowest one", "It depends on who waits for whom"],
+        "right": 2,
+        "then": "What doesn't depend on each other can start together. What does has to wait, and the longest row of such waits sets the time."
+      },
+      "move": {
+        "visual": "computers-boot-waits",
+        "say": "Each service waits for another one. Pull its [e:point] to the row it should wait for. On its own row it waits for nobody.",
+        "tasks": [
+          { "check": "login", "ask": "Login needs only the disks. Let it wait for them and for nothing else.", "done": "Login is ready after 3 s now. It doesn't have to wait for the others, which it doesn't need." },
+          { "check": "short", "ask": "Get all of them ready in 9 s, and let none fail.", "done": "Disks, database, website: 2 + 4 + 3 = 9 s. This row can't be shorter, whatever the others do." },
+          { "check": "circle", "ask": "Now let two services wait for each other.", "done": "Each waits for the other one to be ready first. So neither ever begins, nor does what waits for them." }
+        ]
+      },
+      "name": {
+        "text": [
+          "When the kernel is ready, it starts one program: process number 1. All other programs are started by it, or by one that it started. On many Linux systems it is **systemd**. It has a list of **services** and of what each waits for.",
+          "Those that wait for nobody start [d:at the same time]. One that waits begins when the other is ready. So the time of a start isn't the sum of all, but the **longest row** of waits. A wait that is missing is a mistake too: a service that begins [c:too early] may fail, and perhaps not each time."
+        ],
+        "formula": "\\text{longest row} = 2 + 4 + 3 = 9 \\text{ s}",
+        "terms": [
+          ["Service", "A program that runs in the background and does something for others, such as a database"],
+          ["Process number 1", "The first program that the kernel starts. Also called init"]
+        ],
+        "more": [
+          "Real services can wait for several others. Here each waits for one, and all times are invented. Services that start together also share the processor and the disk, which can make each of them slower.",
+          "systemd looks for circles before it starts anything. It leaves out a service of the circle that isn't strictly needed, and writes this into its log. Two programs can also get stuck while they are running: see \"[[process-deadlock]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A takes 3 s and waits for nobody. B takes 5 s and waits for nobody. C takes 2 s and waits for A. After how many seconds are all three ready?",
+          "number": 5,
+          "unit": "s",
+          "hint": "When is C ready? And when is B?",
+          "why": "C begins after 3 s and is ready after 5 s. B is ready after 5 s too."
+        },
+        {
+          "ask": "The same three services: A takes 3 s, B takes 5 s, and C takes 2 s and waits for A. B is made faster and takes 1 s now. When are all three ready?",
+          "number": 5,
+          "unit": "s",
+          "hint": "Which row of waits is the longest now?",
+          "why": "A and then C still take 3 + 2 = 5 s. Making B faster doesn't help, as it isn't in this row."
+        },
+        {
+          "ask": "A website needs its database, but nobody has told the system to wait. Most mornings it works, sometimes it fails. Why?",
+          "options": ["Sometimes the database happens to be ready first", "The website is broken on some days", "The system starts services only on some days"],
+          "right": 0,
+          "why": ["Who wins changes with small delays. Only a stated wait makes it sure.", "The same program works once the database is there.", "Both are started each time."]
+        },
+        {
+          "ask": "A waits for B, B waits for C, and C waits for A. What happens if nobody looks for circles?",
+          "options": ["A starts first, since it is named first", "None of the three ever starts", "All three start at the same time"],
+          "right": 1,
+          "why": ["A isn't allowed to before B is ready.", "Each waits for one that hasn't begun.", "For this they would have to wait for nobody."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Services take 2, 6 and 3 s, and none waits for another. They don't slow each other down. After how many seconds are all ready?",
+          "number": 6,
+          "unit": "s",
+          "hint": "They all begin at the same moment.",
+          "why": "The slowest one is ready after 6 s, and the others are done by then."
+        },
+        {
+          "ask": "Services take 2, 6 and 3 s, and each waits for the one before. After how many seconds are all ready?",
+          "number": 11,
+          "unit": "s",
+          "hint": "Nothing overlaps.",
+          "why": "2 + 6 + 3 = 11 s."
+        },
+        {
+          "ask": "P takes 4 s. Q and R both wait for P. Q takes 1 s and R takes 7 s. After how many seconds are all three ready?",
+          "number": 11,
+          "unit": "s",
+          "hint": "Q and R begin at the same moment.",
+          "why": "P and then R: 4 + 7 = 11 s. Q is done after 5 s."
+        },
+        {
+          "ask": "You want a shorter start. Which service do you make faster?",
+          "options": ["The one that takes longest, in any case", "One in the longest row of waits", "The one that begins first, in any case"],
+          "right": 1,
+          "why": ["It may run beside others that need longer together.", "Only this row decides when everything is ready.", "If nothing in the longest row waits for it, nothing is gained."]
+        },
+        {
+          "ask": "Which program does a Linux kernel start first?",
+          "options": ["Process number 1", "The web browser", "All services at once"],
+          "right": 0,
+          "why": ["All others come from it, directly or through others.", "This is started much later, by you.", "The kernel starts one program and leaves the rest to it."]
+        },
+        {
+          "ask": "To be safe, somebody lets each of 20 services wait for the one before. What is the price?",
+          "options": ["The start takes as long as all of them together", "The services fail more often", "The computer needs more memory for waiting"],
+          "right": 0,
+          "why": ["Nothing runs side by side any more, even where it could.", "With the right order they work. It only takes longer.", "A service that hasn't begun needs hardly anything."]
+        }
+      ],
+      "keep": "What needs nothing from each other can start together. The longest row of waits says how long a start takes.",
+      "sources": ["systemd manual page systemd.unit(5): After=, Before=, Requires=", "Linux manual page bootup(7)", "systemd source code, src/core/transaction.c: how a circle is broken"]
+    },
+    {
+      "id": "boot-chain",
+      "title": "Each link checks the next",
+      "about": "Change one part of a start, and see who refuses it",
+      "minutes": 5,
+      "plain": "Secure boot and verified boot",
+      "also": ["secure boot", "verified boot", "chain of trust", "root of trust", "signed kernel", "tampering", "trusted boot", "bootkit", "locked bootloader"],
+      "needs": ["boot-order", "git-hash"],
+      "guess": {
+        "ask": "A kernel was changed by somebody else. Who can notice this at the start?",
+        "options": ["The kernel itself", "The part that starts the kernel", "A program in the running system"],
+        "right": 1,
+        "then": "A changed kernel can claim anything, also to the programs that run on it. It has to be checked before it runs."
+      },
+      "move": {
+        "visual": "computers-boot-chain",
+        "say": "Pull the [a:code] of a part to change it. Its [e:fingerprint] is at its top right. The part above has written down which one is [b:next].",
+        "tasks": [
+          { "check": "kernel", "ask": "Change the code of the kernel.", "done": "The fingerprint is a different one now, and the starter has written down the old one. It doesn't start the kernel." },
+          { "check": "up", "ask": "Pull the kernel's new [e:fingerprint] up onto the one in the starter.", "done": "Now these two fit. But the starter was changed by that, so its own fingerprint is a different one, and the chip refuses it." },
+          { "check": "back", "ask": "Try to get all four running again.", "done": "Only the parts as they were fit the number in the chip. Each change, wherever it is made, ends up there." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Before a part starts the next one, it works out its [e:fingerprint], a number that changes when even one bit does. It compares this with what it has [b:written down], and stops if they differ. This is a **chain of trust**.",
+          "What is written down is a part of the code, and so is covered by the check before it. In the end everything rests on the first link, and nothing checks this one. So it is put where it can't be changed: in the chip. It is called the **root of trust**."
+        ],
+        "terms": [
+          ["Fingerprint", "A number worked out from data. Different data practically always gives a different number. Also called a hash"],
+          ["Root of trust", "The first link, which the others rely on and nobody checks"]
+        ],
+        "more": [
+          "With fixed fingerprints nothing could ever be updated. So real computers mostly have a public key at the start, and each part is **signed** by its maker: a new kernel with a good signature is accepted. How signatures work is in \"[[safe-signature]]\".",
+          "The fingerprints here are toys with 256 values. Real ones have so many that two different files with the same one aren't found. The check says that a part is the maker's, not that it has no mistakes. Many phones also refuse parts that are older than the last ones, as old mistakes are known. On many PCs the first link is the firmware, so it has to be guarded against changes by others."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Why must the check be made before the next part runs?",
+          "options": ["A running part that was changed could fake the result", "Checking is faster before the start", "A running program has no fingerprint"],
+          "right": 0,
+          "why": ["Once it runs, it can say that all is well.", "It takes as long before as after.", "Its file still has one. But who would work it out honestly?"]
+        },
+        {
+          "ask": "Each part has the fingerprint of the next written in its own code. Somebody changes the last of 4 parts and then adapts every part before it, up to the first one that can't be changed. In how many parts does the fingerprint change?",
+          "number": 3,
+          "hint": "The first part is the one that can't be changed.",
+          "why": "The last part, and the two between: 3. The first one still has the old number, so it refuses the second."
+        },
+        {
+          "ask": "Nobody checks the first link. Why can the others rely on it?",
+          "options": ["It is so small that it can't have mistakes", "It is in hardware that can't be written over", "It is checked by the last link"],
+          "right": 1,
+          "why": ["Small programs can have mistakes too.", "What can't be changed needs no check whether it was changed.", "The last link runs only if all before it were good. Its word would prove nothing."]
+        },
+        {
+          "ask": "A kernel passes the check at the start. What does this tell you?",
+          "options": ["It is the one its maker signed", "It has no mistakes", "No program on this computer is harmful"],
+          "right": 0,
+          "why": ["It wasn't changed on the way. The check can't say more.", "Its maker can have made some and signed them.", "Programs that start later are another matter."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In a chain of four parts, A starts B, B starts C, C starts D, each after a check. C was changed. Which parts run?",
+          "options": ["A and B", "A, B and C", "None"],
+          "right": 0,
+          "why": ["B finds that C doesn't fit, and stops there.", "C isn't started, because B checks it first.", "A and B are as they should be."]
+        },
+        {
+          "ask": "A toy fingerprint has 256 possible values. Somebody changes a file at random. What is the chance that the fingerprint stays the same by luck? Answer with a percentage, rounded to one decimal place.",
+          "number": 0.4,
+          "within": 0.05,
+          "unit": "%",
+          "hint": "One of 256 values is the old one.",
+          "why": "1 ÷ 256 ≈ 0.0039, which is about 0.4%. Real fingerprints have 2 to the power of 256 values, and this chance is next to nothing."
+        },
+        {
+          "ask": "A maker wants to send out new kernels without changing the chip. What does the chip need to have?",
+          "options": ["A public key with which signatures can be checked", "The fingerprints of all kernels that will ever be made", "The secret key of the maker"],
+          "right": 0,
+          "why": ["Each new kernel comes with a signature that this key accepts.", "They can't be known in advance.", "With it, anybody who opens a chip could sign kernels."]
+        },
+        {
+          "ask": "Why do many phones refuse a system that is older than the last one they had, even when its signature is good?",
+          "options": ["Old systems have mistakes that are known by now", "Old signatures fade with time", "An old system is always slower"],
+          "right": 0,
+          "why": ["Otherwise somebody could bring back a system with a known hole.", "A signature fits as well after years.", "It may even be faster. This isn't the point."]
+        },
+        {
+          "ask": "Three checks are made at a start. They read 8 MB, 40 MB and 152 MB, at 400 MB each second. How many seconds do they take together?",
+          "number": 0.5,
+          "unit": "s",
+          "hint": "Add the sizes first.",
+          "why": "8 + 40 + 152 = 200 MB. 200 ÷ 400 = 0.5 s."
+        },
+        {
+          "ask": "The starter, the kernel and the system are all replaced by others that fit together perfectly. The chip is as before and has the fingerprint of the old starter. What happens?",
+          "options": ["All of them run, as they fit together", "The chip refuses the starter", "Only the system is refused"],
+          "right": 1,
+          "why": ["They fit each other, but the first of them doesn't fit the chip.", "The first link decides, and nothing after it runs.", "It never gets so far."]
+        }
+      ],
+      "keep": "Each part checks the next before it starts it. The first one is trusted because nobody can change it.",
+      "sources": ["Android Open Source Project: Verified Boot", "Wikipedia, UEFI: Secure Boot", "NIST SP 800-147, BIOS Protection Guidelines"]
+    }
+  ]
+}
