@@ -1,0 +1,1066 @@
+{
+  "id": "functions-values",
+  "title": "Functions as values",
+  "about": "Hand functions around like numbers, and leave what is there as it is",
+  "level": "Grades 10 and up",
+  "lessons": [
+    {
+      "id": "fn-hand-over",
+      "title": "Hand over the function itself",
+      "about": "Give sorted a function, and the words change places",
+      "minutes": 5,
+      "plain": "First-class functions",
+      "also": [
+        "higher order function",
+        "sort by length",
+        "key function",
+        "lambda",
+        "callback",
+        "pass a function as an argument",
+        "int object is not callable",
+        "anonymous function"
+      ],
+      "needs": [
+        "function-towers",
+        "list-walk"
+      ],
+      "guess": {
+        "ask": "`len` counts letters. What is the difference between `len` and `len(\"fig\")` in a program?",
+        "options": [
+          "None, they mean the same",
+          "One is the function, one the number 3",
+          "The first one is a mistake, without brackets"
+        ],
+        "right": 1,
+        "then": "Brackets call a function. Without them its name stands for the function itself, which can be handed on."
+      },
+      "move": {
+        "visual": "programming-fn-hand-over",
+        "say": "`sorted` puts words in order. Pull a card into the empty place, and `sorted` uses this function: below each word stands what it [a:gives] for the word.",
+        "tasks": [
+          {
+            "check": "length",
+            "ask": "Pull `len` into the place.",
+            "done": "`sorted` called `len` once for each word, and put the words in order by what came back."
+          },
+          {
+            "check": "longest",
+            "ask": "Put the longest word first.",
+            "done": "With a minus sign before the length, the longest word gets the smallest number. The function has no name: it was written right where it is used."
+          },
+          {
+            "check": "called",
+            "ask": "Try [b:len(\"fig\")].",
+            "done": "The brackets called `len` at once, so `sorted` got the number 3. It wanted to call it for each word, and 3 is no function."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A function is a **value**, like a number or a text. It can be given a second name, put into a list, or handed to another function. For that its name is written **without brackets**.",
+          "`sorted(words, key=len)` hands `len` over. `sorted` decides when to call it, and for what. A function that takes or gives a function is called a **higher-order function**.",
+          "A small function for one use can be written in its place with `lambda`: before the colon is what it takes, and after it what it gives."
+        ],
+        "code": [
+          "words = [\"pear\", \"fig\", \"banana\"]",
+          "",
+          "def last(w):",
+          "    return w[-1]",
+          "",
+          "print(sorted(words, key=len))",
+          "print(sorted(words, key=last))",
+          "sorted(words, key=lambda w: -len(w))"
+        ],
+        "terms": [
+          [
+            "`lambda w: -len(w)`",
+            "A function without a name: takes w, gives minus its length"
+          ],
+          [
+            "Callback",
+            "A function that you hand over so that it is called later"
+          ]
+        ],
+        "more": [
+          "Words with equal keys keep the order that they had before. So pear, kiwi and plum, with 4 letters each, stay in this order.",
+          "Buttons in programs often work like this: you hand over the function that is to run when somebody taps. With brackets it would run at once, and not at the tap."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "`greet` is a function. A button is to call it when somebody taps. Which line hands it over?",
+          "options": [
+            "`button.on_tap(greet())`",
+            "`button.on_tap(greet)`",
+            "`button.on_tap(\"greet\")`"
+          ],
+          "right": 1,
+          "why": [
+            "With brackets it runs at once, and its result is handed over.",
+            "Without brackets the function itself is handed over, and the button can call it later.",
+            "This is a text with five letters. It isn't the function."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "def triple(n):",
+            "    return n * 3",
+            "",
+            "f = triple",
+            "print(f(4))"
+          ],
+          "number": 12,
+          "hint": "`f` is another name for which function?",
+          "why": "`f` is the same function as `triple`, and 4 · 3 = 12."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "def twice(f, x):",
+            "    return f(f(x))",
+            "",
+            "print(twice(lambda n: n + 2, 5))"
+          ],
+          "number": 9,
+          "hint": "The function is called twice, the second time with the first result.",
+          "why": "5 + 2 = 7, and 7 + 2 = 9."
+        },
+        {
+          "ask": "What does `sorted([\"ccc\", \"a\", \"bb\"], key=len)` give?",
+          "options": [
+            "`[\"a\", \"bb\", \"ccc\"]`",
+            "`[\"ccc\", \"bb\", \"a\"]`",
+            "`[1, 2, 3]`"
+          ],
+          "right": 0,
+          "why": [
+            "The lengths 1, 2, 3 decide, from small to large.",
+            "Small keys come first, so the longest word is last.",
+            "The key only decides the order. What comes out are the words."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "tools = [lambda n: n + 1,",
+            "         lambda n: n * n]",
+            "print(tools[1](5))"
+          ],
+          "number": 25,
+          "hint": "Which function is at place 1 of the list?",
+          "why": "`tools[1]` is the second function, and it gives 5 · 5 = 25."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "def last(w):",
+            "    return w[-1]",
+            "",
+            "words = [\"pear\", \"fig\", \"banana\"]",
+            "print(sorted(words, key=last)[0])"
+          ],
+          "options": [
+            "banana",
+            "fig",
+            "pear"
+          ],
+          "right": 0,
+          "why": [
+            "Its last letter is a, which comes first in the alphabet.",
+            "It ends with g, which comes after a.",
+            "It ends with r, the last of these three."
+          ]
+        },
+        {
+          "ask": "`sorted(names, key=len)` gets a list with 30 names. How many times does it call `len`?",
+          "number": 30,
+          "hint": "The Python documentation says: once for each thing in the list.",
+          "why": "Once for each name, and then it compares the results."
+        },
+        {
+          "ask": "What is `lambda n: n * 10`?",
+          "options": [
+            "The number 10, kept for later",
+            "A list with ten numbers in it",
+            "A function that multiplies by 10"
+          ],
+          "right": 2,
+          "why": [
+            "No number comes out before the function is called.",
+            "There is no list here. `*` multiplies.",
+            "It takes n, and what stands after the colon is its result."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "nums = [5, 9, 2]",
+            "s = sorted(nums, key=lambda n: -n)",
+            "print(s[-1])"
+          ],
+          "number": 2,
+          "hint": "The smallest key comes first.",
+          "why": "The keys are −5, −9 and −2. −9 is the smallest, so 9 comes first, then 5, then 2. The last one is 2."
+        },
+        {
+          "ask": "A program says \"int object is not callable\" at `sorted(words, key=len(\"a\"))`. What is to be done?",
+          "options": [
+            "Write `key=len`",
+            "Write `key=\"len\"`",
+            "Leave out the words"
+          ],
+          "right": 0,
+          "why": [
+            "Then `sorted` gets the function, and not the number 1.",
+            "A text can't be called either.",
+            "Nothing is wrong with the words. The key is the trouble."
+          ]
+        }
+      ],
+      "keep": "A function is a value. Without brackets you hand over the function, with brackets what it gives.",
+      "sources": [
+        "Python documentation, Sorting Techniques: Key Functions, Sort Stability (docs.python.org/3/howto/sorting.html)",
+        "Python documentation, Functional Programming HOWTO: Small functions and the lambda expression"
+      ]
+    },
+    {
+      "id": "fn-backpack",
+      "title": "What a function takes along",
+      "about": "Pull a function out of a call, and a box comes with it",
+      "minutes": 5,
+      "plain": "Closures",
+      "also": [
+        "closure",
+        "nonlocal",
+        "captured variable",
+        "function that returns a function",
+        "factory function",
+        "lexical scope",
+        "late binding",
+        "lambda in a loop"
+      ],
+      "needs": [
+        "fn-hand-over",
+        "scope-room"
+      ],
+      "guess": {
+        "ask": "A function makes a box n, and another function that uses this box, and gives that one back. Then it is over. What becomes of the box?",
+        "options": [
+          "It is gone with the call",
+          "It stays as long as the inner function is there",
+          "It becomes a box of the whole program"
+        ],
+        "right": 1,
+        "then": "The inner function still needs the box, so it stays. Other parts of the program have no name for it."
+      },
+      "move": {
+        "visual": "programming-fn-backpack",
+        "say": "A call of `make` has made a [b:box n] and a function `step`, which adds 1 to this box. Pull `step` out of the call, down to a name.",
+        "tasks": [
+          {
+            "check": "out",
+            "ask": "Pull [e:step] down to the name [a:a].",
+            "done": "The call is over, and its box is still there: `step` uses it, so it came along."
+          },
+          {
+            "check": "three",
+            "ask": "Call `a()` until it gives 3.",
+            "done": "Each call found n as the call before had left it."
+          },
+          {
+            "check": "second",
+            "ask": "Pull another one out by the name [d:b], and call `b()` twice.",
+            "done": "`make` ran again, and made another box. So b began at 0, and its calls left the box of a alone."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Normally the boxes of a call are gone when it is over: see [[scope-room]]. But a function that was made in the call, and uses one of its boxes, keeps it. Together they are a **closure**.",
+          "Each call of `make` makes a new box, so `a` and `b` have one each.",
+          "The box itself is kept, not a copy of what was in it. If its content changes later, the function sees the new content."
+        ],
+        "code": [
+          "def make():",
+          "    n = 0",
+          "    def step():",
+          "        nonlocal n",
+          "        n += 1",
+          "        return n",
+          "    return step",
+          "",
+          "a, b = make(), make()",
+          "print(a(), a(), b())   # 1 2 1"
+        ],
+        "terms": [
+          [
+            "`nonlocal n`",
+            "n is the box of the call around, and no new one"
+          ]
+        ],
+        "more": [
+          "`return step` has no brackets: the function itself is given back.",
+          "A known trap: `[lambda: i for i in range(3)]` makes three functions that all share the box i. Called later, each gives 2, what was in it last. With `lambda i=i: i` each gets a value of its own.",
+          "An object with a method can do the same as a closure: see [[object-plan]].",
+          "In the drawing the next `make()` has always begun already, so that there is something to pull."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "def adder(n):",
+            "    return lambda x: x + n",
+            "",
+            "f = adder(10)",
+            "print(f(3))"
+          ],
+          "number": 13,
+          "hint": "What does the function that `adder` gives back remember?",
+          "why": "The function remembers n = 10, and gives 3 + 10 = 13."
+        },
+        {
+          "ask": "`make` is a function that makes a counter, with a box of its own for each call of `make`. Calling a counter adds 1 and gives the new number. What does the program print?",
+          "code": [
+            "a = make()",
+            "b = make()",
+            "a()",
+            "b()",
+            "a()",
+            "print(a())"
+          ],
+          "number": 3,
+          "hint": "How many times was `a` called, `print` included?",
+          "why": "`a` was called three times, and the call of `b` changes another box."
+        },
+        {
+          "ask": "What is a closure?",
+          "options": [
+            "A function and the variables around it that it uses",
+            "The last line of a function",
+            "A function that can be called only once"
+          ],
+          "right": 0,
+          "why": [
+            "It takes along what it needs from the place where it was made.",
+            "That line may have a `return`, and has no such name.",
+            "It can be called as often as you like."
+          ]
+        },
+        {
+          "ask": "`f = adder(10)` gives a function that adds 10. Then the program runs `g = adder(50)`. What does `f(1)` give?",
+          "options": [
+            "51",
+            "11",
+            "61"
+          ],
+          "right": 1,
+          "why": [
+            "50 is in the box of the second call, which only g uses.",
+            "Each call of `adder` has its own box. In that of f there is still 10.",
+            "The two boxes are never added."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "def times(k):",
+            "    return lambda x: x * k",
+            "",
+            "double = times(2)",
+            "tenfold = times(10)",
+            "print(double(3) + tenfold(2))"
+          ],
+          "number": 26,
+          "hint": "Work out both calls, each with its own number.",
+          "why": "`double(3)` is 6 and `tenfold(2)` is 20, together 26."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "n = 5",
+            "f = lambda: n",
+            "n = 7",
+            "print(f())"
+          ],
+          "number": 7,
+          "hint": "Is the 5 kept, or the box n?",
+          "why": "The function looks into the box n when it is called, and by then 7 is in it."
+        },
+        {
+          "ask": "`c = a`, where `a` is a counter that gave 4 last. What does `c()` give?",
+          "options": [
+            "1",
+            "4",
+            "5"
+          ],
+          "right": 2,
+          "why": [
+            "For that, a new counter would have to be made.",
+            "The call adds 1 before it gives the number.",
+            "`c` is a second name for the same counter with the same box."
+          ]
+        },
+        {
+          "ask": "A program calls `make()` 6 times and keeps all the counters. Each call makes one box n. How many boxes n are there?",
+          "number": 6,
+          "hint": "Each call makes a box of its own.",
+          "why": "Six calls, six boxes. Each counter keeps its own."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "fs = [lambda: i for i in range(3)]",
+            "print(fs[0]())"
+          ],
+          "number": 2,
+          "hint": "All three functions use the same box i.",
+          "why": "When the function is called, the loop is over, and the last value of i was 2."
+        },
+        {
+          "ask": "Why can't another part of the program set the box n of a counter by mistake?",
+          "options": [
+            "The box is locked with a password",
+            "It has no name for this box",
+            "Numbers can't be changed"
+          ],
+          "right": 1,
+          "why": [
+            "There is no password. The box can't be named from outside.",
+            "n is a name inside the call. Outside, you only have the counter, and can call it.",
+            "The counter itself puts new numbers in each time it is called."
+          ]
+        }
+      ],
+      "keep": "A function keeps the boxes that it uses from where it was made, even after that call is over. Each call makes new ones.",
+      "sources": [
+        "Python documentation, Programming FAQ: Why do lambdas defined in a loop with different values all return the same result?",
+        "Python documentation, The Python Tutorial: 9.2 Python Scopes and Namespaces",
+        "Wikipedia, Closure (computer programming)"
+      ]
+    },
+    {
+      "id": "fn-pipeline",
+      "title": "Keep, change, pile up",
+      "about": "Three small steps in place of one loop",
+      "minutes": 5,
+      "plain": "Map, filter and fold",
+      "also": [
+        "map filter reduce",
+        "reduce",
+        "functools",
+        "list comprehension",
+        "accumulate",
+        "mapreduce",
+        "pipeline",
+        "functional programming"
+      ],
+      "needs": [
+        "list-walk",
+        "fn-hand-over"
+      ],
+      "guess": {
+        "ask": "A list has 8 numbers. Each one is doubled. How many numbers are there then?",
+        "options": [
+          "8",
+          "16",
+          "4"
+        ],
+        "right": 0,
+        "then": "Each number becomes another one. As many come out as went in."
+      },
+      "move": {
+        "visual": "programming-fn-pipeline",
+        "say": "Five numbers as bars go through two steps. [e:filter] lets those through that are higher than its line, and [a:map] makes a new number of each. At the end [d:fold] piles them up.",
+        "tasks": [
+          {
+            "check": "three",
+            "ask": "Pull the [e:line] until three numbers get through.",
+            "done": "Filter leaves some out. Those that get through keep the value they came with."
+          },
+          {
+            "check": "twice",
+            "ask": "Set the factor of [a:map] to 2.",
+            "done": "As many numbers leave map as came in, each twice as large."
+          },
+          {
+            "check": "order",
+            "ask": "Leave the factor at 2, choose **map first**, and pull the line until three get through again.",
+            "done": "The line is at 4 or 5 now. Filter gets the doubled numbers here, so the order of the two steps matters."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "[a:**map**] uses a function on each thing in a list: the values change, and the count stays. [e:**filter**] asks a function about each thing, and keeps those for which it says True: the count may get smaller, and the values stay.",
+          "[d:**fold**] makes one thing of the whole list: it starts with a value, and takes in one after another. In Python it is called `reduce`. For adding up there is `sum`.",
+          "Each of the three gets a function and does the walking through the list itself. So you read **what** happens, and not how the loop runs."
+        ],
+        "code": [
+          "from functools import reduce",
+          "nums = [3, 1, 4, 2, 5]",
+          "",
+          "big = filter(lambda n: n > 2, nums)",
+          "twice = map(lambda n: n * 2, big)",
+          "total = reduce(lambda t, n: t + n,",
+          "               twice, 0)",
+          "print(total)   # 24"
+        ],
+        "terms": [
+          [
+            "Fold, `reduce`",
+            "Makes one value of a list, step by step"
+          ]
+        ],
+        "more": [
+          "Python has a shorter way for the first two together: `[n * 2 for n in nums if n > 2]`. Here the question is always asked about the n from the list, before it is doubled.",
+          "In Python 3, `map` and `filter` give no list but something that hands out one value after another. `list(…)` makes a list of it.",
+          "What a loop for the same looks like is in [[list-walk]]."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "nums = [2, 6, 4, 8]",
+            "big = filter(lambda n: n > 4, nums)",
+            "print(sum(big))"
+          ],
+          "number": 14,
+          "hint": "Which numbers are larger than 4?",
+          "why": "6 and 8 are kept, and 6 + 8 = 14."
+        },
+        {
+          "ask": "A list has 12 words. `map` uses `len` on each. How many numbers come out?",
+          "number": 12,
+          "hint": "One word goes in. How many numbers come out?",
+          "why": "One number for each word, so 12."
+        },
+        {
+          "ask": "From a list of prices you want those below 10. What do you need?",
+          "options": [
+            "map",
+            "filter",
+            "fold"
+          ],
+          "right": 1,
+          "why": [
+            "It would make another number of each price, and leave none out.",
+            "It keeps those for which the answer is True, and leaves their values as they are.",
+            "It would make one value of all the prices."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "from functools import reduce",
+            "nums = [2, 3, 4, 5]",
+            "print(reduce(lambda t, n: t * n,",
+            "             nums, 1))"
+          ],
+          "number": 120,
+          "hint": "Begin with 1, and take in one number after another.",
+          "why": "1 · 2 = 2, 2 · 3 = 6, 6 · 4 = 24, 24 · 5 = 120."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The list 1, 2, 3, 4 goes through a filter that keeps numbers above 2, and then each is multiplied by 10. What is the sum of what comes out?",
+          "number": 70,
+          "hint": "Filter first. Which two are kept?",
+          "why": "3 and 4 are kept, they become 30 and 40, and 30 + 40 = 70."
+        },
+        {
+          "ask": "The list 1, 2, 3, 4 is first multiplied by 10, and then a filter keeps the numbers above 2. What is the sum of what comes out?",
+          "number": 100,
+          "hint": "Which of 10, 20, 30, 40 are above 2?",
+          "why": "All four are above 2: 10 + 20 + 30 + 40 = 100."
+        },
+        {
+          "ask": "Which of these is a fold?",
+          "options": [
+            "The largest number of a list",
+            "Every word of a list in capital letters",
+            "All even numbers of a list"
+          ],
+          "right": 0,
+          "why": [
+            "One value is made of the whole list, by comparing one number after another.",
+            "That is a map: a new word for each word.",
+            "That is a filter: some stay as they are."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "words = [\"pear\", \"fig\",",
+            "         \"kiwi\", \"plum\"]",
+            "w = [x for x in words if len(x) > 3]",
+            "print(len(w))"
+          ],
+          "number": 3,
+          "hint": "For which words is the length above 3?",
+          "why": "pear, kiwi and plum have 4 letters. fig has 3, which isn't above 3."
+        },
+        {
+          "ask": "A filter goes over a list of 20 numbers. How many can come out?",
+          "options": [
+            "Always 20",
+            "Any number from 0 to 20",
+            "Always 1"
+          ],
+          "right": 1,
+          "why": [
+            "That would be so for a map.",
+            "It depends on the question: for none, for some or for all the answer can be True.",
+            "One value is what a fold makes."
+          ]
+        },
+        {
+          "ask": "What does `reduce(lambda t, n: t + n, [], 0)` give, for an empty list and the start value 0?",
+          "options": [
+            "0",
+            "An empty list",
+            "An error"
+          ],
+          "right": 0,
+          "why": [
+            "Nothing is taken in, so the start value is the result.",
+            "A fold gives the value that it has been carrying, here a number.",
+            "Without the 0 there would be one. With a start value there is something to give."
+          ]
+        }
+      ],
+      "keep": "Map changes each value and keeps the count. Filter keeps values or leaves them out. Fold makes one thing of all.",
+      "sources": [
+        "Python documentation, Functional Programming HOWTO: Built-in functions, The functools module",
+        "Python documentation, functools: reduce",
+        "Wikipedia, Fold (higher-order function)"
+      ]
+    },
+    {
+      "id": "fn-swap-calls",
+      "title": "Calls that can change places",
+      "about": "Put four calls in another order, and compare",
+      "minutes": 5,
+      "plain": "Pure functions and side effects",
+      "also": [
+        "pure function",
+        "side effect",
+        "global variable",
+        "referential transparency",
+        "shared state",
+        "why does my function return different results",
+        "deterministic"
+      ],
+      "needs": [
+        "scope-room",
+        "function-towers"
+      ],
+      "guess": {
+        "ask": "A program calls `f(2)` twice, and gets 2 and then 6. What is sure about `f`?",
+        "options": [
+          "It uses something besides the 2",
+          "It calculates wrongly",
+          "It was called with two different numbers"
+        ],
+        "right": 0,
+        "then": "The 2 was the same both times. So something else played a part: a variable outside, the time, a file, or chance."
+      },
+      "move": {
+        "visual": "programming-fn-swap-calls",
+        "say": "Four calls of a function `f`, run from top to bottom, each with its [d:result]. Pull a call up or down to change the order.",
+        "tasks": [
+          {
+            "check": "pure",
+            "ask": "Bring [e:f(5)] to the top.",
+            "done": "`f(5)` gives 10 in this place as in any other, and both calls `f(2)` give 4."
+          },
+          {
+            "check": "last",
+            "ask": "Choose **With a count**, and bring [e:f(5)] to the bottom.",
+            "done": "In the last place `f(5)` gives 20. In the first it would give 5. And the two calls `f(2)` don't agree any more."
+          },
+          {
+            "check": "small",
+            "ask": "Find the order in which the four results together are as small as they can be.",
+            "done": "25, with the largest number first. The calls are the same in each order, and the sum isn't. To know one result, you have to know how many calls came before it."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A function is **pure** if its result depends only on what it is given, and if it changes nothing outside. Then `f(5)` is the same each time, and the call could be replaced by its result.",
+          "What a function changes outside of itself is a **side effect**: a variable, a file, the screen. In the second version, each call changes [b:count], and the next one reads it. So the result depends on how many calls came before.",
+          "Pure functions can be tested one by one, called in any order, and their results kept for the next time."
+        ],
+        "code": [
+          "def f(n):            # pure",
+          "    return n * 2",
+          "",
+          "count = 0",
+          "def g(n):            # not pure",
+          "    global count",
+          "    count += 1",
+          "    return n * count",
+          "",
+          "print(f(5), f(5))    # 10 10",
+          "print(g(5), g(5))    # 5 10"
+        ],
+        "terms": [
+          [
+            "`global count`",
+            "Here `count` is the variable outside"
+          ]
+        ],
+        "more": [
+          "A program without any side effect would be of no use: nobody would see its result. Many people keep them in few places, and the calculations pure.",
+          "A function that reads the clock or rolls a die is impure too: more than its input decides the result.",
+          "Keeping the results of a pure function is the idea of [[remember-calls]]."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Which of these functions is pure?",
+          "options": [
+            "One that gives the time of day",
+            "One that gives the longer of two words",
+            "One that writes a word into a file"
+          ],
+          "right": 1,
+          "why": [
+            "It gives something else a minute later, with the same input.",
+            "The same two words always give the same answer, and nothing outside changes.",
+            "The file is changed: a side effect."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "total = 0",
+            "def add(n):",
+            "    global total",
+            "    total += n",
+            "    return total",
+            "",
+            "add(4)",
+            "print(add(7))"
+          ],
+          "number": 11,
+          "hint": "What is in `total` when the second call begins?",
+          "why": "The first call makes total 4, and the second 4 + 7 = 11."
+        },
+        {
+          "ask": "`area(3, 4)` is a pure function and gave 12. What may a program do when it needs `area(3, 4)` again?",
+          "options": [
+            "Use the 12 from before",
+            "Nothing but call it again",
+            "Use 12 only on the same day"
+          ],
+          "right": 0,
+          "why": [
+            "The same input gives the same result, so nobody can tell the difference.",
+            "It may do that, but needn't: the result would be the same.",
+            "The day plays no part in a pure function."
+          ]
+        },
+        {
+          "ask": "What does this program print? Each call changes the list that it gets.",
+          "code": [
+            "def grow(x):",
+            "    x.append(0)",
+            "",
+            "nums = [5]",
+            "grow(nums)",
+            "grow(nums)",
+            "print(len(nums))"
+          ],
+          "number": 3,
+          "hint": "Does the function get a copy of the list?",
+          "why": "`x` leads to the same list, so both calls put something in. 1 + 2 = 3."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "`count` starts at 0. Each call of `f(n)` adds 1 to `count`, and gives n · count. The calls are `f(4)`, `f(4)`, `f(4)`. What is the sum of the three results?",
+          "number": 24,
+          "hint": "What is `count` in the first, second and third call?",
+          "why": "4 · 1 + 4 · 2 + 4 · 3 = 4 + 8 + 12 = 24."
+        },
+        {
+          "ask": "`f(n)` gives n · 2 and uses nothing else. The calls are `f(1)`, `f(6)`, `f(3)`. What is the sum of the results if they run in the opposite order?",
+          "number": 20,
+          "hint": "Does the order change any of the results?",
+          "why": "2 + 12 + 6 = 20, in each order."
+        },
+        {
+          "ask": "Why are pure functions simpler to test?",
+          "options": [
+            "They are always short",
+            "Nobody makes mistakes in them",
+            "A test needs only the input and the result"
+          ],
+          "right": 2,
+          "why": [
+            "A pure function can have a hundred lines.",
+            "They can calculate wrongly like any other.",
+            "Nothing outside has to be set up first, and nothing outside has to be looked at afterward."
+          ]
+        },
+        {
+          "ask": "A function has no `return` and only prints its number. Is it pure?",
+          "options": [
+            "Yes, it changes no variable",
+            "No, what is on the screen is a change outside",
+            "Yes, if the number is small"
+          ],
+          "right": 1,
+          "why": [
+            "No variable changes, but the screen does. That counts as a side effect.",
+            "Calling it twice isn't the same as calling it once: there are two lines then.",
+            "The size of the number plays no part."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "nums = [2, 9, 1]",
+            "s = sorted(nums)",
+            "print(nums[0])"
+          ],
+          "number": 2,
+          "hint": "`sorted` makes a new list.",
+          "why": "The old list stays as it is, and its first number is 2."
+        },
+        {
+          "ask": "A game gives other results each time, and a fault can't be repeated. It uses random numbers. What helps?",
+          "options": [
+            "Giving the random start value as an input",
+            "Running it at another time of day",
+            "Printing the results in color"
+          ],
+          "right": 0,
+          "why": [
+            "With the same start value the same numbers come, and the fault can be looked at again.",
+            "The time of day doesn't make the numbers the same.",
+            "They look different then, and are as hard to repeat."
+          ]
+        }
+      ],
+      "keep": "A pure function gives the same result for the same input, at any time and in any order, and changes nothing outside.",
+      "sources": [
+        "Python documentation, Functional Programming HOWTO: Introduction (docs.python.org/3/howto/functional.html)",
+        "Wikipedia, Pure function"
+      ]
+    },
+    {
+      "id": "fn-shared-tail",
+      "title": "Two lists with one tail",
+      "about": "Make a new list, and use the old one in it",
+      "minutes": 5,
+      "plain": "Persistent data structures",
+      "also": [
+        "immutable",
+        "immutable list",
+        "persistent list",
+        "structural sharing",
+        "cons",
+        "undo",
+        "functional data structures",
+        "immutability",
+        "copy on write list"
+      ],
+      "needs": [
+        "chain-in-memory",
+        "fn-swap-calls"
+      ],
+      "guess": {
+        "ask": "A list has 1000 numbers, one leading to the next, and nobody ever changes it. You want a second list with one more number in front. How many numbers have to be written?",
+        "options": [
+          "1",
+          "1000",
+          "1001"
+        ],
+        "right": 0,
+        "then": "The new number leads to the first one of the old list. As the old list never changes, both can use it."
+      },
+      "move": {
+        "visual": "programming-fn-shared-tail",
+        "say": "The list [a:a] is a chain of nodes, and no node is ever changed. Pull the new number onto the name [a:a], to put it in front. On a number, it takes its place. Each time a new list is made.",
+        "tasks": [
+          {
+            "check": "front",
+            "ask": "Pull the new number onto the name [a:a].",
+            "done": "One new node, and the four of a are used again. a itself still begins with 4."
+          },
+          {
+            "check": "two",
+            "ask": "Make a second list in the same way, from [a:a] too.",
+            "done": "Both new lists lead into the same four nodes. Each has five numbers and cost one node."
+          },
+          {
+            "check": "middle",
+            "ask": "Now pull the new number onto the 3 in [a:a].",
+            "done": "The 4 in front of it had to be made again too, since its arrow now leads to another node. 2 and 1 are shared, and a is as it was."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "If nothing is ever changed, nothing needs to be copied to be safe. A new list can lead into an old one and **share its tail**. Both versions are there.",
+          "Such data is called **immutable**, and a structure that keeps its old versions in this way **persistent**. In a chain, a change makes new nodes from the front up to its place, and shares all behind it.",
+          "So a change at the front costs little, and one at the end much."
+        ],
+        "code": [
+          "a = (4, (3, (2, (1, None))))",
+          "def put(v, rest): return (v, rest)",
+          "",
+          "def change(xs, k, v):",
+          "    first, rest = xs",
+          "    if k == 0: return (v, rest)",
+          "    return (first,",
+          "            change(rest, k - 1, v))",
+          "",
+          "b = put(9, a)",
+          "print(b[1] is a)   # True"
+        ],
+        "terms": [
+          [
+            "`b[1] is a`",
+            "Asks whether the rest of b is the very same list as a"
+          ]
+        ],
+        "more": [
+          "Places are counted from 0 here, as Python does.",
+          "A Python `list` works in another way: `[9] + a` copies all numbers. The chain is built of tuples here, which can't be changed.",
+          "Large structures of this kind are trees: then a change needs only the way from the root to one leaf. See [[cow-tree]].",
+          "Undo is cheap with this: keep the old version. A node goes when no list leads to it any more."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A chain of 500 nodes is never changed. Three new lists are made from it, each with one number put in front of the 500. How many nodes are there in all?",
+          "number": 503,
+          "hint": "What does each new list need?",
+          "why": "Each new list needs one node and shares the 500: 500 + 3 = 503."
+        },
+        {
+          "ask": "In a chain of 10 nodes that are never changed, the third number is to be replaced. How many new nodes have to be made?",
+          "number": 3,
+          "hint": "Which nodes lead, directly or not, to the changed one?",
+          "why": "The third one, and the two in front of it, whose arrows lead elsewhere. The other 7 are shared."
+        },
+        {
+          "ask": "Two lists share their tail. Why is that safe here?",
+          "options": [
+            "Nobody can change a node",
+            "Each has a copy of it",
+            "The tail is always short"
+          ],
+          "right": 0,
+          "why": [
+            "If one of them could change it, the other would see that too.",
+            "Then it wouldn't be shared.",
+            "It can be as long as you like. Its length plays no part."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "a = (2, (1, None))",
+            "b = (5, a)",
+            "print(b[1] is a)"
+          ],
+          "options": [
+            "True",
+            "False",
+            "5"
+          ],
+          "right": 0,
+          "why": [
+            "The rest of b is the same chain that a leads to. It wasn't copied.",
+            "It would be False if `a` had been copied for b.",
+            "`is` asks a question, and the answer is True or False."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A chain of 6 nodes is never changed. The last number is to be replaced. How many new nodes have to be made?",
+          "number": 6,
+          "hint": "All nodes in front of the changed one lead to it.",
+          "why": "The last one and the five in front of it: 6. Nothing is shared."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "a = (4, (3, None))",
+            "b = (9, a)",
+            "print(b[1][0])"
+          ],
+          "number": 4,
+          "hint": "`b[1]` is the rest of b. What is its first number?",
+          "why": "`b[1]` is the chain a, and its first number is 4."
+        },
+        {
+          "ask": "A drawing program keeps every version for \"undo\". Why does sharing help?",
+          "options": [
+            "Undo then needs no older versions at all",
+            "A new version adds only the nodes that differ",
+            "The pictures are stored with fewer colors"
+          ],
+          "right": 1,
+          "why": [
+            "It goes back to an old version, so the old one has to be there.",
+            "Those are the changed ones and those on the way to them. The rest is shared.",
+            "Nothing in the picture changes by it."
+          ]
+        },
+        {
+          "ask": "`b` was made by putting 9 in front of the unchangeable list `a`. Then `b` isn't needed any more. What can be freed?",
+          "options": [
+            "All nodes of b, with those of a",
+            "Only the node with the 9",
+            "Nothing at all"
+          ],
+          "right": 1,
+          "why": [
+            "a still leads to the others, so they are needed.",
+            "No other list leads to it. The rest belongs to a too.",
+            "Nothing leads to the 9 any more, so it isn't needed."
+          ]
+        },
+        {
+          "ask": "A list of 4 numbers has two more lists made from it, each with one number put in front. All are chains that share. If all three were copies without sharing, how many nodes would there be?",
+          "number": 14,
+          "hint": "How long is each of the three lists?",
+          "why": "4 + 5 + 5 = 14. With sharing there are 6."
+        },
+        {
+          "ask": "What does a Python program do with `b = [9] + a`, where `a` is an ordinary list?",
+          "options": [
+            "It puts the 9 into `a`",
+            "It lets b share the list a",
+            "It makes a new list and copies what is in a"
+          ],
+          "right": 2,
+          "why": [
+            "`a` stays as it is. `a.insert(0, 9)` would change it.",
+            "An ordinary list isn't a chain, so its numbers are copied.",
+            "The new list has its own places for all of them."
+          ]
+        }
+      ],
+      "keep": "What never changes can be shared. A new version makes only the nodes on the way to the change, and the old one stays.",
+      "sources": [
+        "Wikipedia, Persistent data structure: Linked lists",
+        "Python documentation, Built-in Types: Tuples"
+      ]
+    }
+  ]
+}
