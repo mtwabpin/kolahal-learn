@@ -1,0 +1,539 @@
+{
+  "id": "same-wire",
+  "title": "On the same wire",
+  "about": "How machines in one house or one rack find each other, before any router is needed",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "wire-ask",
+      "title": "Who has this address?",
+      "about": "Pull a packet to an address, and see who is asked",
+      "minutes": 5,
+      "plain": "Address Resolution Protocol (ARP)",
+      "also": ["arp", "mac address", "hardware address", "arp table", "arp cache", "neighbor discovery", "default gateway", "destination host unreachable"],
+      "needs": ["packets-and-routers", "address-block"],
+      "guess": {
+        "ask": "Your computer sends a packet to a server on another continent. Whose hardware address does it write on the frame?",
+        "options": ["The server's", "Its own router's", "None, the packet has the server's address already"],
+        "right": 1,
+        "then": "A hardware address counts only on one wire. The first stop is the router, so the frame is addressed to it. The packet inside keeps the server's address."
+      },
+      "move": {
+        "visual": "computers-wire-ask",
+        "say": "You have a packet to send. Pull the [a:goal] along the addresses and let go. Below is the [e:frame] that goes onto the wire, with the packet in it.",
+        "tasks": [
+          { "check": "tv", "ask": "Send the packet to the TV, .230.", "done": "The wire delivers by [e:hardware address], and yours didn't know the TV's. So it [b:asked all], and [d:only the TV answered]. That is noted now." },
+          { "check": "again", "ask": "Send one more to the TV.", "done": "This time nobody was asked. The answer was still noted." },
+          { "check": "nobody", "ask": "Send it to an address in your network that no machine has.", "done": "Everyone heard the question, and nobody answered. Without a hardware address the frame can't be sent. After a few tries a computer gives up." },
+          { "check": "far", "ask": "Now pull the goal out of your network, to the server.", "done": "Nobody looks for the server on this wire. The frame is for the router, .1. Only the [a:packet] inside names the server." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Two addresses travel together. The [a:packet] has the IP address of its goal, all the way. The [e:frame] around it has the **hardware address** of the next stop, on this wire only. Each router takes the packet out and puts it into another frame.",
+          "How does a computer find the hardware address that belongs to an IP address? It [b:asks all] on the wire: \"Who has 192.168.1.230?\" The machine that has it [d:answers]. This is **ARP**. The answer is noted for a while, so not every packet needs a question.",
+          "If the goal is outside your network, your computer asks for the router instead. How it tells inside from outside is in \"[[address-block]]\"."
+        ],
+        "terms": [
+          ["Hardware address", "Also MAC address: 6 bytes that name a network card on its own wire"],
+          ["Frame", "What goes over the wire: a packet with the hardware addresses in front of it"],
+          ["ARP", "Address Resolution Protocol: the question to all, and the answer of one"]
+        ],
+        "more": [
+          "The machines are drawn in the order of their addresses. On a real wire any order will do. How long an answer stays noted depends on the system, and it is also replaced when a newer one comes. Wi-Fi asks in the same way. IPv6 calls it Neighbor Discovery and asks a small group instead of all. To see what a computer has noted, type `ip neigh` on Linux, or `arp -a` on Windows and macOS."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A laptop is 192.168.1.60, its router 192.168.1.1. Both are in the network whose addresses begin with 192.168.1. The laptop sends a packet to 192.0.2.10 and has noted nothing yet. Which question goes over the wire first?",
+          "options": ["Who has 192.0.2.10?", "Who has 192.168.1.1?", "Who has 192.168.1.60?"],
+          "right": 1,
+          "why": ["192.0.2.10 isn't in this network, so nobody here could answer.", "The goal is outside, so the frame goes to the router.", "That is its own address."]
+        },
+        {
+          "ask": "A packet goes from a laptop through three routers to a server. Which address is the same on all four wires?",
+          "options": ["The IP address of the server", "The hardware address on the frame", "Neither of them"],
+          "right": 0,
+          "why": ["The packet keeps its goal all the way.", "Each wire has a frame of its own, for the next stop.", "The packet inside isn't given another goal on the way."],
+          "fixed": true
+        },
+        {
+          "ask": "A network has 40 computers and a router. One computer asks all who has a certain address. How many others hear the question, with the router?",
+          "number": 40,
+          "hint": "The router hears it too. The one who asks doesn't count.",
+          "why": "39 other computers and the router: 40. All have to look at it, and one answers."
+        },
+        {
+          "ask": "Somebody puts a new printer in place of the old one, with the same IP address. For a short time one computer can't print, and then it works again by itself. What is the likely reason?",
+          "options": ["The printer has to warm up", "The computer had still noted the old printer's hardware address", "The router has to allow the printer first"],
+          "right": 1,
+          "why": ["Then it would be the same for all computers.", "Its frames were for a card that isn't there any more. Once the note runs out, it asks again.", "Within one network the frames don't pass through the router's rules."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many bytes does a hardware address such as `00:00:5E:00:53:07` have?",
+          "number": 6,
+          "hint": "Each pair of digits is one byte.",
+          "why": "Six pairs of hexadecimal digits are 6 bytes, or 48 bits."
+        },
+        {
+          "ask": "A computer has noted no hardware addresses yet. It sends 500 packets to a printer in its own network, within a second. How many times does it have to ask for the printer's hardware address, if the first question is answered at once?",
+          "number": 1,
+          "hint": "What happens to the answer?",
+          "why": "One. The answer is noted and serves for all 500."
+        },
+        {
+          "ask": "A packet travels from your computer through 5 routers to a server. In how many different frames does it travel?",
+          "number": 6,
+          "hint": "There is a wire before the first router and one after the last.",
+          "why": "5 routers lie between 6 wires, and each wire has a frame of its own."
+        },
+        {
+          "ask": "You ping a machine in your own network, which asks it for a sign of life. Your own computer reports \"Destination host unreachable\". What fits?",
+          "options": ["Nobody said \"I have this address\"", "The machine is too far away", "The machine is in another country"],
+          "right": 0,
+          "why": ["Your computer asked who has the address. Without an answer it has no hardware address for the frame.", "It is in the same network, so the way to it is short.", "Then it wouldn't be in your own network."]
+        },
+        {
+          "ask": "Why can't a server far away see your computer's hardware address on the frames it gets?",
+          "options": ["It is encrypted on the way", "The first router takes the frame off", "It is too long to be sent"],
+          "right": 1,
+          "why": ["Frames on an ordinary wire show it openly.", "The frame that reaches the server was written by the last router before it.", "It has only 6 bytes."]
+        },
+        {
+          "ask": "A laptop has noted only its router. Then it opens ten sites on the internet. Everything it needs for that lies outside its own network. How many more times does it have to ask for a hardware address?",
+          "number": 0,
+          "hint": "To whom do all these frames go?",
+          "why": "None. All ten are outside, so each frame is for the router, which is noted."
+        }
+      ],
+      "keep": "On one wire the hardware address counts. A computer that doesn't know it asks all, and for a goal outside it asks for the router.",
+      "sources": ["RFC 826: An Ethernet Address Resolution Protocol", "RFC 1122: Requirements for Internet Hosts, sections 2.3.2 and 3.3.1.1", "RFC 9542, section 2.1.3: hardware addresses for documentation"]
+    },
+    {
+      "id": "switch-learns",
+      "title": "A switch learns where everyone is",
+      "about": "Send frames through a switch, and watch its table fill",
+      "minutes": 4,
+      "plain": "MAC learning",
+      "also": ["network switch", "mac table", "forwarding database", "flooding", "unknown unicast", "switch or hub", "broadcast", "fdb"],
+      "needs": ["wire-ask"],
+      "guess": {
+        "ask": "You plug four computers into a plain switch. Nobody sets anything up, and soon each frame goes only to the one it is for. How does the switch know who is where?",
+        "options": ["It asks each computer when it is plugged in", "It reads who sent each frame, and at which port it came in", "It reads whom each frame is for"],
+        "right": 1,
+        "then": "The sender is on every frame. If a frame from A comes in at port 1, then A is at port 1. A frame to somebody doesn't tell where that one is."
+      },
+      "move": {
+        "visual": "computers-switch-learns",
+        "say": "Pull a [e:frame] from one machine to another. It goes through the switch, which has a table for what it knows.",
+        "tasks": [
+          { "check": "flood", "ask": "The table is empty. Pull a frame from A to C.", "done": "The switch didn't know where C is, so the frame went to all others. But it noted something: a frame from A came in at port 1." },
+          { "check": "all", "ask": "Pull a frame from B into the middle of the switch: this one is for all.", "done": "A frame for all goes to every other port, whatever the table says. Questions such as \"Who has this address?\" travel in this way." },
+          { "check": "full", "ask": "Get all four into the table.", "done": "Each machine is noted as soon as it sends something itself. Getting a frame doesn't count." },
+          { "check": "one", "ask": "Pull a frame from C back to A, and compare with the first one.", "done": "Only port 1 got it, since A is noted. B and D heard nothing of it." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A switch follows two rules for each frame. First it looks at the **sender** and notes the port where the frame came in. Then it looks for the **receiver** in its table.",
+          "If the receiver is noted, the frame goes out at that one port. If not, it goes out at all ports but the one it came from. That is called **flooding**. It costs a little, but the frame arrives, and the answer fills the gap.",
+          "So nobody has to set up anything. And once the table is full, two pairs can talk at the same time, as each frame uses only the cables it needs."
+        ],
+        "terms": [
+          ["Switch", "A box that passes frames between its ports by hardware address"],
+          ["Frame", "What goes over the wire: a packet with the hardware addresses in front of it"],
+          ["Flooding", "Sending a frame out at all ports but the one it came in at"],
+          ["Broadcast", "A frame that is for all on the wire"]
+        ],
+        "more": [
+          "A, B, C and D stand for hardware addresses. A machine that hasn't sent anything for a while, 300 seconds in many switches, is taken out of the table. A port can have several machines, when another switch is plugged in there. The older hub had no table and sent everything to all. A switch doesn't protect from listening: until it knows a machine, others get the frames for it too."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A switch with 8 ports is turned on, with a machine at each port. The first frame comes in. At how many ports does it go out?",
+          "number": 7,
+          "hint": "The table is empty. At which port does it not go out?",
+          "why": "Nobody is noted, so it goes out at all ports but the one it came in at: 8 − 1 = 7."
+        },
+        {
+          "ask": "A switch with an empty table gets these frames, one after another: A to B, B to A, C to A. Which machines are in its table now?",
+          "options": ["A and B", "A, B and C", "Only A"],
+          "right": 1,
+          "why": ["C has sent something too.", "All three have sent a frame, and the sender is what is noted.", "A is noted from its own frame, and so are the others from theirs."]
+        },
+        {
+          "ask": "A switch with an empty table gets three frames: A to B, B to A, A to B. Which of them are flooded, so sent out at all other ports?",
+          "options": ["Only the first", "The first and the second", "All three"],
+          "right": 0,
+          "why": ["B is unknown at first. Then A is noted, and after the second frame B too.", "When B answers, A is noted already.", "From the second frame on the receiver is known each time."],
+          "fixed": true
+        },
+        {
+          "ask": "A sensor at a switch only listens and never sends a frame. What does the switch do with frames for it?",
+          "options": ["It throws them away", "It sends them out at all other ports, each time", "It sends only the first one to all"],
+          "right": 1,
+          "why": ["A switch doesn't throw away a frame because it doesn't know the receiver.", "It never gets into the table, so the switch has to flood them.", "Getting a frame doesn't put the sensor into the table."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A switch with 24 ports has a machine at each. All are noted. One sends a frame for all. At how many ports does it go out?",
+          "number": 23,
+          "hint": "A frame for all doesn't depend on the table.",
+          "why": "All ports but the one it came in at: 24 − 1 = 23."
+        },
+        {
+          "ask": "A switch has five machines. A, B and C have each sent something, D and E nothing. How many rows does its table have?",
+          "number": 3,
+          "hint": "Who gets noted: the one who sends, or the one who receives?",
+          "why": "Only those who have sent: 3."
+        },
+        {
+          "ask": "Five machines are at a switch with an empty table. A sends one frame to B, and B answers. How many frames go out of the switch in all?",
+          "number": 5,
+          "hint": "The first one is flooded. And the second?",
+          "why": "The frame to B goes out at 4 ports. A is noted by then, so the answer goes out at 1. Together 5."
+        },
+        {
+          "ask": "What does a plain switch do with the IP address in a packet when it chooses the port?",
+          "options": ["It looks it up in its table", "Nothing, it goes by the hardware address", "It changes it to the address of the port"],
+          "right": 1,
+          "why": ["Its table has hardware addresses.", "A plain switch needs only the frame around the packet.", "It leaves the packet as it is."]
+        },
+        {
+          "ask": "Two rooms have a switch each, with one cable between them. In the first room's switch, which port is noted for the machines of the other room?",
+          "options": ["None, they are too far away", "A port of its own for each", "For all of them the port with that cable"],
+          "right": 2,
+          "why": ["Their frames come in like all others.", "There is only one cable to the other room.", "All their frames come in there. One port can have many rows."]
+        },
+        {
+          "ask": "An old hub sends each frame to all ports, a switch mostly to one. What is better with the switch when many machines talk at once?",
+          "options": ["Different pairs can talk at the same time", "Each frame becomes shorter", "Addresses aren't needed any more"],
+          "right": 0,
+          "why": ["A frame from A to B leaves the cables of C and D free.", "The frames stay as they are.", "The switch goes by the addresses."]
+        }
+      ],
+      "keep": "A switch notes at which port each sender is. A frame for somebody it doesn't know goes to all.",
+      "sources": ["Linux kernel documentation: Ethernet Bridging (learning, and the ageing time of 300 seconds)", "University of New Hampshire InterOperability Laboratory: Filtering Database Operations Test Suite, group 2 (learning process)"]
+    },
+    {
+      "id": "wire-circle",
+      "title": "A circle that never ends",
+      "about": "Bend a row of switches until its ends meet, then ask all",
+      "minutes": 5,
+      "plain": "Broadcast storm and spanning tree",
+      "also": ["network loop", "switching loop", "stp", "rstp", "spanning tree protocol", "both ends of a cable in one switch", "whole network down"],
+      "needs": ["switch-learns"],
+      "guess": {
+        "ask": "Somebody plugs a loose cable into the wall. Its other end is in the same network already. Soon nobody in the building is online. Why?",
+        "options": ["It takes power from the other cables", "Questions for all run in a circle and fill the cables", "Two cables halve the speed"],
+        "right": 1,
+        "then": "The cable closed a circle. A frame for all comes back to where it was and is passed on again. Nothing in it says when to stop."
+      },
+      "move": {
+        "visual": "computers-wire-circle",
+        "say": "Six switches in a row, a computer at each. **Ask all** sends a question from you to everyone. The [e:last switch] can be pulled around.",
+        "tasks": [
+          { "check": "ring", "ask": "Press **Ask all** and watch the question end. Then pull the [e:last switch] round until it clicks into the first, and ask all again.", "done": "In a circle each question leaves two [b:copies], one each way, and nothing stops them." },
+          { "check": "rests", "ask": "Keep the circle, choose **One may rest**, and ask all again.", "done": "The switches have agreed on one cable that carries nothing. It is plugged in, but for the frames the circle is a row again." },
+          { "check": "cut", "ask": "Tap a cable that works to cut it. Then ask all.", "done": "The cable that rested works now, and everyone hears the question once." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A switch passes a frame for all on at every other port. In a row or a tree that ends by itself. In a **circle** it never does: the frame comes back, and is passed on again.",
+          "An IP packet has a counter: each router takes one off, and at zero the packet is thrown away. A frame has no such counter. So the copies pile up until the cables are full and nothing else gets through: a **broadcast storm**.",
+          "Still, a second way is good to have, for the day when a cable breaks. So many switches can talk with their neighbors and let cables rest until no circle is left: a **spanning tree**. When a cable breaks, one that rested takes over."
+        ],
+        "terms": [
+          ["Broadcast storm", "Frames for all that run in circles and fill the cables"],
+          ["Spanning tree", "The cables that are left working: they reach every switch, without a circle"]
+        ],
+        "more": [
+          "The copies here are slow, and the drawing takes no more than 24. Real ones run round many times a second. With more than one circle they also multiply. The tables of the switches go wrong too, as the same sender comes in now at one port, now at another.", "The switches here agree at once. Real ones take from a fraction of a second to about 50 seconds, depending on the kind of spanning tree. Switch 1 is the root here, and each other switch keeps its shortest way there. A cable that rests still carries the messages by which the switches watch each other. Not every switch has a spanning tree."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Seven switches are to be connected so that each can reach every other one, without any circle. How many cables does that take?",
+          "number": 6,
+          "hint": "Begin with one switch. How many cables does each further one need?",
+          "why": "Each switch after the first needs one cable: 7 − 1 = 6. With one more there is a circle, with one less somebody is cut off."
+        },
+        {
+          "ask": "Why does a packet that routers send in a circle stop after a while, but a frame that switches send in a circle doesn't?",
+          "options": ["Routers are slower", "The packet has a counter, and the frame has none", "Switches keep a copy of each frame"],
+          "right": 1,
+          "why": ["A slow circle would be endless too.", "Each router takes one off, and at zero the packet is thrown away. A frame has no field for that.", "They pass it on. They don't need to keep it."]
+        },
+        {
+          "ask": "Four switches are connected in a circle, with a spanning tree. One of the cables that work is cut. What happens?",
+          "options": ["After a short time all are connected again", "One switch stays cut off", "The circle starts to fill with copies"],
+          "right": 0,
+          "why": ["The cable that rested takes over.", "In a circle there are two ways to each switch. One is left.", "A circle with a cut in it isn't a circle any more."]
+        },
+        {
+          "ask": "All the lamps of a switch flicker at once without a pause, and the network is dead. Yesterday somebody plugged in a cable. What should you check first?",
+          "options": ["Whether that cable closes a circle", "Whether the internet provider is down", "Whether a name server is down"],
+          "right": 0,
+          "why": ["Frames for all are running on every port. Pull the cable out, and it ends at once.", "Then the machines in the house could still reach each other.", "Then names couldn't be found, but the lamps wouldn't all flicker without a pause."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Six switches are in a circle, without a spanning tree. Three frames for all are sent from one computer, one after another. How many copies are running round then?",
+          "number": 6,
+          "hint": "The first switch sends each frame out in both directions.",
+          "why": "Each frame leaves one copy for each direction: 3 · 2 = 6."
+        },
+        {
+          "ask": "Five switches are in a circle. A frame for all needs 10 microseconds from one switch to the next. How many times does a copy of it run round in one second?",
+          "number": 20000,
+          "hint": "How long does one round take? A second has 1\u00a0000\u00a0000 microseconds.",
+          "why": "One round takes 5 · 10 = 50 microseconds, and 1\u00a0000\u00a0000 ÷ 50 = 20\u00a0000."
+        },
+        {
+          "ask": "Each of five switches has a cable to every other one, 10 cables in all. How many of them have to rest, so that no circle is left?",
+          "number": 6,
+          "hint": "How many cables do five switches need to be connected at all?",
+          "why": "4 cables connect five switches without a circle. The other 10 − 4 = 6 rest."
+        },
+        {
+          "ask": "What does it take to end a storm that is running in a circle of switches?",
+          "options": ["Turn off the computer that asked first", "Pull out one cable of the circle", "Wait until the question has been answered"],
+          "right": 1,
+          "why": ["The copies run on without it.", "With the circle open, each copy reaches an end.", "An answer doesn't stop the copies of the question."]
+        },
+        {
+          "ask": "A company connects two switches with two cables, in case one breaks. Nothing else is set up, and there is no spanning tree. What does it get?",
+          "options": ["Safety, as the second cable waits", "A circle", "Twice as much range"],
+          "right": 1,
+          "why": ["Nothing makes the second cable wait. Both pass everything on.", "Out over one cable and back over the other. Two cables are enough for a circle.", "The cables are no longer than before."]
+        },
+        {
+          "ask": "In a spanning tree, which cables rest?",
+          "options": ["Always the slowest ones", "Those that aren't needed to reach every switch", "Those of the computers that are off"],
+          "right": 1,
+          "why": ["Slow cables are avoided where there is another way. Where it is the only way, a slow one works too.", "So each switch is reached in exactly one way.", "It is about cables between switches."]
+        }
+      ],
+      "keep": "In a circle of switches a question for all never ends, so one cable has to rest until it is needed.",
+      "sources": ["RFC 5556: Transparent Interconnection of Lots of Links (TRILL), Problem and Applicability Statement, section 2", "Linux kernel documentation: Ethernet Bridging (STP)", "Wikipedia: Switching loop; Spanning Tree Protocol"]
+    },
+    {
+      "id": "wire-tag",
+      "title": "One cable, several networks",
+      "about": "Pull a frame through a shared cable and see what is put in",
+      "minutes": 4,
+      "plain": "VLAN, IEEE 802.1Q",
+      "also": ["virtual lan", "vlan tag", "trunk port", "access port", "tagged and untagged", "guest network", "network separation", "dot1q"],
+      "needs": ["switch-learns"],
+      "guess": {
+        "ask": "The guests' machines and the office's are at the same switch. Can they be kept apart, as if they had two switches?",
+        "options": ["No, one switch is one network", "Yes, by a setting for each port", "Only with cables of another kind"],
+        "right": 1,
+        "then": "Each port is given the number of a network. A frame that comes in at a port of network 10 goes out only at ports of network 10."
+      },
+      "move": {
+        "visual": "computers-wire-tag",
+        "say": "The laptop sends a question to all. Pull its [e:frame] down into the switch and on through the cable. The colors are two networks, [a:10] and [b:20].",
+        "tasks": [
+          { "check": "cable", "ask": "Pull the frame into the shared cable, and let go there.", "done": "The frame has grown by 4 bytes. The new part is a **tag**, with the number of its network." },
+          { "check": "over", "ask": "Pull it on into switch 2.", "done": "Switch 2 read the tag, took it out, and gave the question only to ports of this network." },
+          { "check": "tv", "ask": "The TV is at the same switch, but didn't hear it. Tap the TV, so that it does.", "done": "Which network a machine is in is a setting of its port. No cable was moved for it." },
+          { "check": "only", "ask": "Let the cable carry only [b:20], and pull a question from network [a:10] as far as it goes.", "done": "It ends at the cable. A shared cable carries only the networks it is set to. If one is forgotten there, its machines seem to be cut off." }
+        ]
+      },
+      "name": {
+        "text": [
+          "One switch can act like several. Each port has the number of a network, and frames stay among the ports with their number. Such a network is called a **VLAN**, a virtual LAN.",
+          "Between two switches one cable is enough for all of them. But then the second switch must know which network a frame is from. So the first one puts a **tag** of 4 bytes into the frame, and the second takes it out again. Machines at ordinary ports never see it.",
+          "From one VLAN to another there is no way through the switch, not even to the port beside it. That takes a router, and the router can be told who may pass."
+        ],
+        "formula": "\\text{6 + 6} + \\a{\\text{4}} + \\text{2 + content + 4 bytes}",
+        "terms": [
+          ["VLAN", "Virtual LAN: some ports that act like a network of their own"],
+          ["Tag", "4 bytes in a frame that hold the number of its VLAN"],
+          ["Trunk", "A cable or port that carries several VLANs, with tags"]
+        ],
+        "more": [
+          "The parts of the frame aren't drawn to scale. The tag begins with the mark 0x8100, and 12 of its bits are the number. As the frame has changed, its check is calculated again. Many switches let one network go through a shared cable without a tag, the native VLAN. Both ends have to agree which one it is. A frame for one machine gets its tag in the same way as a question for all. Some switches have a router built in."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "An ordinary full frame has 1518 bytes. How many does it have in a shared cable, with its tag?",
+          "number": 1522,
+          "unit": "bytes",
+          "hint": "How many bytes is the tag?",
+          "why": "1518 + 4 = 1522."
+        },
+        {
+          "ask": "The number of a VLAN has 12 bits. Two of the values are reserved. How many VLANs can there be?",
+          "number": 4094,
+          "hint": "12 bits have $2^{12}$ values.",
+          "why": "$2^{12} = 4096$, and 4096 − 2 = 4094."
+        },
+        {
+          "ask": "A camera is at port 3 in VLAN 20, a laptop at port 4 in VLAN 10 of the same switch. The laptop asks all: \"Who has the camera's address?\" What happens?",
+          "options": ["The camera answers, it is at the next port", "The camera doesn't hear the question", "The switch answers for the camera"],
+          "right": 1,
+          "why": ["Being neighbors doesn't count. The VLAN of the port does.", "The question stays among the ports of VLAN 10.", "A switch doesn't answer for machines."]
+        },
+        {
+          "ask": "Who puts the tag into the frame, in the usual setup?",
+          "options": ["The laptop that sends it", "The switch before the shared cable", "The shared cable"],
+          "right": 1,
+          "why": ["The laptop knows nothing about it. Its port has the number.", "And the switch at the other end takes it out again.", "A cable only carries what is put on it."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A house has 3 networks: family, guests and cameras, on two floors with a switch each. How many cables between the switches are enough, if the frames get VLAN tags?",
+          "number": 1,
+          "hint": "What does the tag tell the second switch?",
+          "why": "One. The tag says for each frame which network it is from."
+        },
+        {
+          "ask": "Two switches both serve the same 3 VLANs, but can't put tags into the frames. How many cables between the switches does it take?",
+          "number": 3,
+          "hint": "Without a tag only the port tells the network.",
+          "why": "One for each network, each between two ports of its VLAN: 3."
+        },
+        {
+          "ask": "A switch has 24 ports: 10 in VLAN 10, 14 in VLAN 20. A machine in VLAN 20 sends a frame for all. At how many ports does it go out?",
+          "number": 13,
+          "hint": "Only ports in its VLAN count, without the one it came from.",
+          "why": "14 − 1 = 13."
+        },
+        {
+          "ask": "VLAN 30 works on the first floor, but its machines on the second floor get nothing. VLAN 10 and 20 work on both. What is the likely reason?",
+          "options": ["The cable between the floors is broken", "The cable between the floors isn't set to carry 30", "Three networks are too many for a switch"],
+          "right": 1,
+          "why": ["Then 10 and 20 wouldn't get through either.", "A shared cable carries only the networks it is set to.", "The number has 12 bits, so there are thousands."]
+        },
+        {
+          "ask": "What is needed so that a laptop in VLAN 10 can use a printer in VLAN 20?",
+          "options": ["A router between the two networks", "A longer cable", "A second switch"],
+          "right": 0,
+          "why": ["They are two networks. A way between networks is a router's work.", "The printer may be close by. The VLANs keep them apart.", "A second switch would keep the VLANs apart as well."]
+        },
+        {
+          "ask": "Why does the check at the end of a frame have to be calculated again when a tag is put in?",
+          "options": ["The tag is secret", "The check is made from the bytes of the frame, and they have changed", "The check holds the number of the network"],
+          "right": 1,
+          "why": ["Anyone on the cable can read it.", "With the old check the next switch would take the frame for damaged.", "The number is in the tag."]
+        }
+      ],
+      "keep": "A number for each port makes several networks out of one switch, and a tag keeps them apart in one cable.",
+      "sources": ["Linux kernel documentation: Ethernet Bridging (VLAN)", "Wikipedia: IEEE 802.1Q (frame format)"]
+    },
+    {
+      "id": "wire-inside",
+      "title": "A bridge inside one computer",
+      "about": "Plug virtual cables so that a phone finds web, but not db",
+      "minutes": 5,
+      "plain": "Virtual bridge",
+      "also": ["linux bridge", "veth", "virtual switch", "docker network", "container network", "br0", "docker0", "bridged network", "virtual machine network"],
+      "needs": ["switch-learns", "container-sees"],
+      "guess": {
+        "ask": "Two containers on one computer are in the same virtual network and talk to each other. What do their frames go through?",
+        "options": ["The switch in the house, and back", "A switch that is only a program in the same computer", "The router"],
+        "right": 1,
+        "then": "The kernel can act as a switch. That is called a bridge, and it notes senders in a table like a switch in a box. Frames between its ports don't leave the computer."
+      },
+      "move": {
+        "visual": "computers-wire-inside",
+        "say": "A computer, cut open. web and db are containers. Pull the [e:plugs] of the virtual cables into a bridge. Below you choose who [b:asks all].",
+        "tasks": [
+          { "check": "pair", "ask": "Let web and db hear each other, but not the phone. Choose **web asks** to see who hears it.", "done": "Both are in one bridge now, as at one switch. Their frames stay in the computer's memory: no cable outside carries them." },
+          { "check": "phone", "ask": "Now let the phone reach web.", "done": "The computer's network card is a port of the bridge too. So web is in the house's network, like a machine of its own beside the computer." },
+          { "check": "shield", "ask": "The phone should reach web, and web should reach db, but the phone mustn't reach db.", "done": "web has a cable into each bridge, and passes nothing on between them. So db can be reached by web alone." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **bridge** is a switch made of software. It does what one in a box does: it notes who sent a frame at which port, passes frames on, and floods what it doesn't know.",
+          "Its cables are virtual as well. Such a cable is a pair of network cards that exist only in the kernel: what goes in at one end comes out at the other. One end is in the container, the other is plugged into the bridge.",
+          "If the real network card is plugged in too, the containers are part of the network outside. If it isn't, they are among themselves. In this way a database can be put where only the program that needs it can reach it."
+        ],
+        "terms": [
+          ["Bridge", "A switch, here one that is part of the kernel"],
+          ["Virtual cable", "A pair of network cards without hardware, called veth on Linux"]
+        ],
+        "more": [
+          "The names are those of Linux. Virtual machines can be plugged into a bridge in the same way. Firewall rules can forbid more than the plugs show. The computer itself is often in the bridge as well, which the drawing leaves out.", "Programs for containers often don't plug in the network card. Then the computer acts as a router for its containers and sends their packets out under its own address. From outside such a container is normally reached only at the ports that are published, as in \"[[container-volume]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Three containers are plugged into a bridge that no network card is plugged into. Who hears a question for all from one of them?",
+          "options": ["The two others", "Every machine in the house", "Nobody"],
+          "right": 0,
+          "why": ["The bridge floods it to its other ports, and that is all there is.", "No port of this bridge leads out of the computer.", "A bridge passes on frames for all, like any switch."]
+        },
+        {
+          "ask": "A bridge has 5 containers and the network card plugged in. One container sends a frame to a receiver that the bridge hasn't noted. At how many ports does the frame go out?",
+          "number": 5,
+          "hint": "The network card is a port like the others.",
+          "why": "6 ports in all, without the one it came in at: 5."
+        },
+        {
+          "ask": "The cable from the computer to the house is pulled out. Two containers on the same bridge were talking to each other. What happens to that?",
+          "options": ["It stops at once", "It goes on", "It goes on for 300 seconds"],
+          "right": 1,
+          "why": ["Their frames never used that cable.", "The bridge and both virtual cables are inside the computer.", "300 seconds is how long a silent machine stays noted. It has nothing to do with this cable."]
+        },
+        {
+          "ask": "A shop has a web server and a database in containers. Visitors need the web server. Where does the database belong?",
+          "options": ["In the same bridge as the network card, so that it is fast", "In a bridge that only it and the web server are plugged into", "On a computer without any network"],
+          "right": 1,
+          "why": ["Then everyone in the network outside could try to reach it.", "The web server reaches it, and nobody else does.", "Then the web server couldn't reach it either."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many ends does a virtual cable (veth) have?",
+          "number": 2,
+          "hint": "It is made as a pair.",
+          "why": "Two: what goes in at one comes out at the other."
+        },
+        {
+          "ask": "Four containers are to be plugged into one bridge. How many virtual network cards does the kernel make for their cables?",
+          "number": 8,
+          "hint": "Each cable is a pair.",
+          "why": "4 cables with 2 ends each: 8. Four are in the containers and four in the bridge."
+        },
+        {
+          "ask": "A computer with 3 containers has its network card in the bridge, and each container has one cable to it. The switch in the house has that computer at one port. How many containers does it note there, once all have sent something outside?",
+          "number": 3,
+          "hint": "A bridge leaves the sender on the frame as it is.",
+          "why": "Each container has a hardware address of its own, and the frames arrive with it: 3 rows with the same port."
+        },
+        {
+          "ask": "A container has a cable into bridge 1 and another into bridge 2. A frame for all comes from bridge 1. Does it get into bridge 2?",
+          "options": ["Yes, the container joins the two bridges", "No, the container hears it and doesn't pass it on", "Only when the container is off"],
+          "right": 1,
+          "why": ["For that the two bridges would need a cable between them, or the container would have to be set up as a bridge.", "An ordinary machine with two cards passes on no frames between them.", "When it is off its cables are gone."]
+        },
+        {
+          "ask": "What makes a bridge in the kernel different from a switch in a box?",
+          "options": ["It has no table of addresses", "Its ports are made by software", "It can only have two ports"],
+          "right": 1,
+          "why": ["It notes senders in the same way.", "So it needs no box. The rules for frames are the same.", "It can have many."]
+        },
+        {
+          "ask": "You start two containers, each in a bridge of its own. They can't hear each other. What is missing?",
+          "options": ["A bridge that both are plugged into", "More memory", "A longer virtual cable"],
+          "right": 0,
+          "why": ["Two bridges without a link are like two switches in two houses.", "Memory doesn't join networks.", "Virtual cables have no length."]
+        }
+      ],
+      "keep": "A bridge is a switch made of software. Containers plugged into the same one can hear each other.",
+      "sources": ["Linux kernel documentation: Ethernet Bridging", "Linux manual page veth(4)", "Docker documentation: Bridge network driver", "CNI documentation: bridge plugin"]
+    }
+  ]
+}
