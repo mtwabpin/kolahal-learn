@@ -1,0 +1,274 @@
+{
+  "id": "which-test",
+  "title": "Which test, and why they are one",
+  "about": "Two groups, pairs, many groups, counts, and the one idea behind them",
+  "level": "First year of university",
+  "lessons": [
+    {
+      "id": "test-two-groups",
+      "title": "Two groups: is the gap large?",
+      "about": "A rod made of two errors, laid along the gap",
+      "minutes": 6,
+      "plain": "t-test for two groups",
+      "also": ["two-sample t-test", "independent t-test", "unpaired t-test", "welch test", "student's t", "compare two means", "standard error of the difference", "control group"],
+      "needs": ["averages-square", "p-value-three-ways"],
+      "guess": {
+        "ask": "Two groups of 9 plants are to be compared, both spread alike. You can grow 22 more. Where do they make the comparison most precise?",
+        "options": ["11 more in each group", "All 22 in one of the groups", "It makes no difference, as the total is the same"],
+        "right": 0,
+        "then": "The error of the gap is made of the errors of both means. Plants in one group leave the error of the other mean as it is, and that one then decides."
+      },
+      "move": {
+        "visual": "statistics-test-two-groups",
+        "say": "Bean plants in two soils, with a standard deviation of 12 g in each. The legs of the triangle are the standard errors of the two means, the [e:rod] is that of the gap between them. Pull [b:mean B].",
+        "tasks": [
+          { "check": "two", "ask": "Pull [b:mean B] away until the [e:rod] fits into the gap at least twice.", "done": "How many times the rod fits is called t. Chance alone seldom makes a gap of two rods or more: in larger groups, in about 5 of 100 studies." },
+          { "check": "one", "ask": "Leave [a:group A] at 9 plants, and give [b:group B] 36. Pull the end of its leg.", "done": "Four times the plants in B, and the rod is 4.5 g long in place of 5.7 g. It can't get shorter than the leg of A, which is 4 g." },
+          { "check": "share", "ask": "You can afford 40 plants in all. Share them out so that the [e:rod] is as short as possible.", "done": "20 and 20 give a rod of 3.8 g. With 10 and 30 it is 4.4 g, with 4 and 36 it is 6.3 g." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each mean has a **standard error**: the spread $s$ of single plants, divided by the root of their number. For two separate groups the squares of the errors add up, as with the legs in \"[[pythagoras-moved-pieces]]\". The longest side is the error of the gap, the [e:rod].",
+          "$t$ is the gap, measured in rods. From $t$ and the sizes of the groups comes $p$: the chance of a gap at least this large, to either side, if the soils make no difference.",
+          "The longer leg decides. A large group can't make up for a small one."
+        ],
+        "formula": ["\\e{\\text{rod}} = \\sqrt{\\frac{\\a{s_A}^2}{\\a{n_A}} + \\frac{\\b{s_B}^2}{\\b{n_B}}}", "t = \\frac{\\text{gap}}{\\e{\\text{rod}}}"],
+        "terms": [["$t$", "How many standard errors fit into the gap between two means"]],
+        "more": [
+          "The plants are invented. In real work each group has a spread of its own, measured from its plants. This is the form of B. L. Welch, which doesn't need two equal spreads.",
+          "It needs plants that don't depend on each other, and weights that are roughly bell-shaped, or enough plants. Equal shares are best if both groups are spread alike. If one is spread more, it should get more plants.",
+          "$p$ isn't the chance that the soils are alike. And a small $p$ doesn't say that the gap matters: with very many plants, a tiny gap can have one too."
+        ]
+      },
+      "questions": [
+        { "ask": "The mean of group A has a standard error of 3 points, that of group B one of 4 points. What is the standard error of the gap between them?", "number": 5, "unit": "points", "hint": "The squares add up, not the errors.", "why": "9 + 16 = 25, and √25 = 5. Adding the errors themselves would give 7, which is too much: two errors seldom are both large and in opposite directions." },
+        { "ask": "The means of two groups are 12 points apart. The standard error of this gap is 5 points. What is $t$?", "number": 2.4, "hint": "How many times does 5 fit into 12?", "why": "12 ÷ 5 = 2.4." },
+        { "ask": "10 people with a rare illness are compared with 1000 healthy people. What makes the comparison much more precise?", "options": ["More people with the illness", "More healthy people", "A few more of each, in equal numbers"], "right": 0, "why": ["Their mean has by far the larger error, and the larger one decides.", "The error of their mean is small already. Making it smaller hardly changes the error of the gap.", "Only those with the illness change much. A few more healthy people are lost in the 1000."] },
+        { "ask": "A study finds a gap with $t = 3$. In another one the gap and the sizes of the groups are the same, but people are spread twice as much. What is $t$ there?", "number": 1.5, "hint": "What happens to the two standard errors?", "why": "Both errors double, and so does the error of the gap. It fits only half as often: 3 ÷ 2 = 1.5." }
+      ],
+      "practice": [
+        { "ask": "Two means have standard errors of 6 and 8 points, and they are 15 points apart. What is $t$?", "number": 1.5, "hint": "First the error of the gap: 36 + 64.", "why": "√(36 + 64) = 10, and 15 ÷ 10 = 1.5." },
+        { "ask": "Two means have standard errors of 5 g and 12 g. What is the standard error of the gap?", "number": 13, "unit": "g", "hint": "Square both, add, and take the root.", "why": "25 + 144 = 169, and √169 = 13. It is hardly more than the larger error alone." },
+        { "ask": "Two groups have 25 people each, and a standard deviation of 10 points. What is the standard error of the gap between the means? Round to one decimal.", "number": 2.8, "within": 0.05, "unit": "points", "hint": "Each mean has the error 10 ÷ 5.", "why": "Each mean has an error of 2, and √(4 + 4) = √8 ≈ 2.8." },
+        { "ask": "A study gives $t = 1.5$. What would it be with four times as many people in both groups, if the means and the spread stayed the same?", "number": 3, "hint": "Each standard error is divided by the root of 4.", "why": "Both errors are halved, and so is the error of the gap. It fits twice as often." },
+        { "ask": "Two groups of 30 people are compared, and $t$ is 0.4. What does that say?", "options": ["A gap of this size is usual by chance", "The two groups are proved to be alike", "One of the two groups is too large"], "right": 0, "why": ["The gap is smaller than its own standard error. Chance alone does that all the time.", "A true gap of a modest size could still be there. This study isn't able to tell.", "The value of t doesn't say anything like that. More people make a comparison more precise."] },
+        { "ask": "The gap is mean B minus mean A. Why isn't its error the error of B minus the error of A?", "options": ["An error can go either way in each group", "The errors are always equal", "Errors are never subtracted, only multiplied"], "right": 0, "why": ["If A happens to be low and B high, the two errors add up. Taking a difference doesn't take away uncertainty.", "They differ when the groups differ in size or in spread.", "Here the squares of the errors are added. Nothing is multiplied."] }
+      ],
+      "keep": "Measure the gap between two means in its own standard errors. The smaller group decides how long that measure is.",
+      "sources": ["OpenStax, Introductory Statistics 2e, section 10.1: Two Population Means with Unknown Standard Deviations", "B. L. Welch, The generalization of 'Student's' problem when several different population variances are involved, Biometrika 34 (1947)"]
+    },
+    {
+      "id": "test-pairs",
+      "title": "Before and after, in the same people",
+      "about": "Compare each person with themselves",
+      "minutes": 6,
+      "plain": "Paired t-test",
+      "also": ["dependent t-test", "matched pairs", "repeated measures", "pre-post", "within-subject design", "crossover", "paired samples", "difference scores"],
+      "needs": ["test-two-groups"],
+      "guess": {
+        "ask": "Two handles are compared by how hard people can squeeze them. Strong and weak people differ a lot. Which study is most likely to notice a small difference?",
+        "options": ["8 people who try both handles", "16 people, 8 for each handle", "Both equally, as each has 16 measurements"],
+        "right": 0,
+        "then": "If everyone tries both, strong people are compared with themselves. With two groups, one may have got more of the strong ones, and that hides a small difference."
+      },
+      "move": {
+        "visual": "statistics-test-pairs",
+        "say": "The grip of eight people, before and after six weeks of training. At the right is what changed. Pull the [a:top person] to make people more or less alike, and the [e:top change].",
+        "tasks": [
+          { "check": "alike", "ask": "With the changes as at the start, pull the [a:top person] down until $p$ is below 0.05 as two groups too.", "done": "People have to be nearly alike before two separate groups would show this change. For the same people, $p$ didn't move: how much they differ makes no difference there." },
+          { "check": "differ", "ask": "Now pull the [a:top person] up, as far as it goes.", "done": "Each line has moved as a whole, so the changes at the right are the same. The test for two groups no longer finds them." },
+          { "check": "uneven", "ask": "Pull the [e:top change] until $p$ is above 0.05 for the same people too.", "done": "Some got much stronger, some even weaker. Pairs take away how people differ, but not how their changes differ." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Who is measured twice brings their own comparison. Take the change $d$ of each person, and forget the rest: the test is then one for a single group, and asks whether the [e:mean change] is far from 0. This is the **paired t-test**.",
+          "What makes one person stronger than another is in both measurements, and drops out. What stays is how unequal the changes are, $s_d$.",
+          "As two groups, the 16 numbers are tested as if they came from 16 people, as in \"[[test-two-groups]]\". The gray bars show the standard error that each mean has then."
+        ],
+        "formula": "t = \\frac{\\e{\\bar{d}}}{s_d \\div \\sqrt{n}}",
+        "terms": [["$\\bar{d}$", "The mean of all changes"], ["$s_d$", "The standard deviation of the changes"], ["$n$", "The number of pairs, not of measurements"]],
+        "more": [
+          "The people are invented, and their mean change is 3 kg all the time. The paired test needs pairs that don't depend on each other, and changes that are roughly bell-shaped, or enough pairs.",
+          "Pairs can also be twins, or two halves of one field. Before and after has a weakness: something else may have changed in six weeks. So a group without training is needed too, see \"[[cause-back-to-average]]\"."
+        ]
+      },
+      "questions": [
+        { "ask": "Nine people are measured twice. Their mean change is 5 points, and the changes have a standard deviation of 6 points. What is $t$?", "number": 2.5, "hint": "The standard error of the mean change is 6 ÷ √9.", "why": "6 ÷ 3 = 2, and 5 ÷ 2 = 2.5." },
+        { "ask": "Three people have 50, 62 and 71 points before a course, and 53, 64 and 75 after it. What is the mean change?", "number": 3, "unit": "points", "hint": "Take the change of each person first.", "why": "The changes are 3, 2 and 4, so their mean is 3. It is clear, although the people are 20 points apart." },
+        { "ask": "Which of these is a comparison in pairs?", "options": ["The left and the right hand of 20 people", "20 left-handed and 20 right-handed people", "20 people in May and 20 others in June"], "right": 0, "why": ["Each person has both, so each left hand has its own right hand.", "These are 40 different people. No one in one group belongs to one in the other.", "The groups are equally large, but nobody is in both."] },
+        { "ask": "30 people were measured before and after, but tested as two separate groups. They differ much more than their changes do. What is the likely mistake?", "options": ["A real change is overlooked", "A change is seen where there is none", "None, as the means are the same"], "right": 0, "why": ["The spread of the people makes the error too large, so p comes out too large.", "That would need an error that is too small. Here it is too large.", "The gap between the means is the same, but the error it is measured with isn't."] }
+      ],
+      "practice": [
+        { "ask": "25 people are measured before and after. The mean change is 4 points, with a standard deviation of 10 points. What is $t$?", "number": 2, "hint": "Divide 10 by √25 first.", "why": "The standard error is 10 ÷ 5 = 2, and 4 ÷ 2 = 2." },
+        { "ask": "12 pairs of twins take part in a study, one of each pair in each group. How many differences go into the paired t-test?", "number": 12, "hint": "How many differences does one pair give?", "why": "Each pair gives one difference. The 24 people are 12 values for the test." },
+        { "ask": "In a paired study, 20 kg are added to both values of the strongest person. What happens to $t$ of the paired test?", "options": ["Nothing", "It gets larger", "It gets smaller"], "right": 0, "why": ["The change of this person is the same, and only the changes are used.", "Both values went up by the same amount, so no change got larger.", "The people are spread more, but this spread isn't in the paired test."] },
+        { "ask": "A paired study has $t = 2$. What would it be if all changes had the same mean but half the standard deviation?", "number": 4, "hint": "What happens to the standard error?", "why": "The error is halved, so the mean change is twice as many errors away from 0." },
+        { "ask": "Two creams are tested, one on each arm of 20 people. Why is it drawn by lot which arm gets which cream?", "options": ["One arm may get more sun or work than the other", "So that the two groups have the same size", "So that people differ less from each other"], "right": 0, "why": ["If cream A were always on the same arm, its effect would be mixed with that of the arm.", "Each person has both creams, so the sizes are the same anyway.", "How people differ isn't changed by it, and drops out in pairs."] },
+        { "ask": "40 men and 40 women are put into pairs by chance, and then a paired test is used. What is gained?", "options": ["Nothing, as the two in a pair have nothing in common", "The spread of people drops out", "The test now has twice as many values"], "right": 0, "why": ["A pair helps only if its two values go together, as with the same person or with twins.", "It drops out only if both values of a pair have it in common. Two strangers don't.", "80 values become 40 differences, so there are fewer."] }
+      ],
+      "keep": "Compare people with themselves, and what makes them different from others drops out.",
+      "sources": ["OpenStax, Introductory Statistics 2e, section 10.4: Matched or Paired Samples", "Student, The probable error of a mean, Biometrika 6 (1908)"]
+    },
+    {
+      "id": "test-between",
+      "title": "Between the groups and within",
+      "about": "Two squares that tell whether three means differ",
+      "minutes": 6,
+      "plain": "Analysis of variance, F-test",
+      "also": ["anova", "one-way anova", "f ratio", "f distribution", "compare three groups", "mean square", "more than two groups", "variance between groups"],
+      "needs": ["stats-squares", "test-two-groups"],
+      "guess": {
+        "ask": "Two studies of equal size find the same three means. In the groups, people are close together in study A, far apart in B. Which shows a difference more clearly?",
+        "options": ["Study A", "Study B", "Both alike, as the means are the same"],
+        "right": 0,
+        "then": "Where people differ a lot, means differ by chance as well. Gaps between means only say something compared with the spread within the groups."
+      },
+      "move": {
+        "visual": "statistics-test-between",
+        "say": "Three groups of five people. The square [c:between] comes from the gaps between their means, the square [d:within] from the spread in the groups. F says how many times the second fits into the first. Pull the means.",
+        "tasks": [
+          { "check": "apart", "ask": "Pull the means apart until $p$ is below 0.05.", "done": "With this spread, chance alone seldom puts three means so far apart. F has to be about 3.9 for that, with three groups of five." },
+          { "check": "wide", "ask": "Leave the means. Pull the corner of the square [d:within] until $p$ is above 0.05 again.", "done": "The means are where they were, and they don't say much any more. F measures gaps only in comparison with the spread." },
+          { "check": "chance", "ask": "Find means that bring F to about 1.", "done": "The means aren't alike, and still that is no sign of a difference: chance alone moves them about this far." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Both squares estimate the same thing, how far single people are spread, as a **variance**. The one [d:within] takes it from the distances inside the groups. The one [c:between] works it out from the means: means of 5 people have a fifth of the variance, so theirs is taken 5 times.",
+          "If the groups make no difference, both squares are about equally large on average, and $F$ is about 1. If they do, only the square [c:between] grows. $p$ is the chance of an $F$ at least this large if there is no difference. This is an **analysis of variance**.",
+          "A small $p$ speaks against all means being equal, but doesn't say which one is different. With two groups, $F$ is the $t^2$ of a t-test for equal spread: the same test."
+        ],
+        "formula": "F = \\frac{\\c{n \\cdot \\text{variance of the means}}}{\\d{\\text{mean variance in the groups}}}",
+        "terms": [["$n$", "The number of people in each group"], ["Variance", "The square of the standard deviation"], ["ANOVA", "Short for analysis of variance"]],
+        "more": [
+          "Comparing two groups at a time would take three tests, each with its own chance to find something that isn't there, see \"[[p-value-many-tries]]\".",
+          "The values are invented. The test needs people who don't depend on each other, about the same spread in all groups, and values that are roughly bell-shaped, or enough people. By chance alone $F$ is a little above 1 on average: 1.2 here."
+        ]
+      },
+      "questions": [
+        { "ask": "The variance between the groups comes out as 24, the one within the groups as 6. What is $F$?", "number": 4, "hint": "Divide the one between by the one within.", "why": "24 ÷ 6 = 4." },
+        { "ask": "Three groups have 10 people each. The variance of the three means is 3. Which number goes on top in $F$?", "number": 30, "hint": "Means of 10 people have only a tenth of the variance of single people.", "why": "10 · 3 = 30. This is what the means say about the spread of single people." },
+        { "ask": "Two groups are compared with a t-test for equal spread, and $t$ is −3. What is $F$ for the same data?", "number": 9, "hint": "With two groups, F is the square of t.", "why": "(−3)² = 9. F has no sign, so it doesn't say which group is ahead." },
+        { "ask": "A study with four groups has $F = 0.9$. What does that say?", "options": ["The means are as close as chance alone puts them", "All four means are equal", "One group is 0.9 points ahead"], "right": 0, "why": ["Around 1 is what comes out if the groups make no difference.", "They are close together for these people. Whether they are equal for everybody isn't shown by that.", "F is a ratio without a unit. It doesn't give a distance."] }
+      ],
+      "practice": [
+        { "ask": "Between the groups the variance is 30, within them 12. What is $F$?", "number": 2.5, "hint": "Divide the first by the second.", "why": "30 ÷ 12 = 2.5." },
+        { "ask": "In each of three groups the standard deviation is 3. The variance between the groups is 36. What is $F$?", "number": 4, "hint": "The variance within is the square of 3.", "why": "3 · 3 = 9, and 36 ÷ 9 = 4." },
+        { "ask": "A study has $F = 8$. What would it be if the means were the same, but the standard deviation in each group twice as large?", "number": 2, "hint": "The variance is the square of the standard deviation.", "why": "Twice the standard deviation is four times the variance, and 8 ÷ 4 = 2." },
+        { "ask": "Four groups are to be compared two at a time. How many t-tests is that?", "number": 6, "hint": "A with B, C and D. Then B with C and D. Then?", "why": "3 + 2 + 1 = 6. With six tests, a find by chance alone is no longer rare, so one test for all comes first." },
+        { "ask": "An analysis of variance for five schools gives $p = 0.001$. What does that speak for?", "options": ["Not all five means are equal", "All five means differ from each other", "The best school is better than the others"], "right": 0, "why": ["That is all. Which ones differ takes further tests, with a correction for their number.", "One school that is far off can be enough.", "It may as well be that one is worse than the other four."] },
+        { "ask": "Why does the variance of the means get multiplied by the number of people in a group?", "options": ["Means are spread less than single people", "Larger groups are more important", "So that F is above 1"], "right": 0, "why": ["Means of n people have only the n-th part of the variance. Times n, both squares measure the same thing.", "It isn't a question of importance. It makes two numbers comparable.", "F can be below 1, and by chance it often is."] }
+      ],
+      "keep": "Means of samples nearly always differ. What counts is whether they differ more than the spread within the groups explains.",
+      "sources": ["OpenStax, Introductory Statistics 2e, section 13.2: The F Distribution and the F-Ratio", "R. A. Fisher, Statistical Methods for Research Workers (1925), chapter 7: Intraclass Correlations and the Analysis of Variance"]
+    },
+    {
+      "id": "test-counts",
+      "title": "Counts in a table",
+      "about": "What is there, and what one would expect",
+      "minutes": 6,
+      "plain": "Chi-square test",
+      "also": ["chi squared", "chi2", "contingency table", "cross table", "test of independence", "expected frequency", "observed and expected", "categorical data", "two by two table"],
+      "needs": ["conditional-chance", "p-value-cups"],
+      "guess": {
+        "ask": "Of 100 people, 60 are reminded by message and 40 by letter, and 54 come. If the kind of reminder makes no difference, how many of the 60 would one expect?",
+        "options": ["30, half of them", "About 32", "36"],
+        "right": 1,
+        "then": "54 of 100 came, so one expects 54% in each group: 54% of 60 is 32.4. It needn't be half, and it needn't be a whole number."
+      },
+      "move": {
+        "visual": "statistics-test-counts",
+        "say": "Invented people, reminded of an appointment by message or by letter. Each column is a group, filled with those who [a:came]. The [e:dashed line] is the share of all. Pull the two edges.",
+        "tasks": [
+          { "check": "level", "ask": "Pull both [a:edges] onto the [e:line], until hardly anything is left of the strips.", "done": "This is what one expects if the kind of reminder makes no difference: the same share in both columns, or nearly so. The numbers themselves differ, as the groups have 60 and 40 people." },
+          { "check": "near", "ask": "Pull them apart, until $p$ is between 0.05 and 0.3.", "done": "One strip has too many people, the other lacks as many. With 100 people, chance alone gives a gap of at least this size in 5 to 30 of 100 studies." },
+          { "check": "more", "ask": "Leave the edges where they are, and take 400 people.", "done": "The same shares, and four times the people: χ² is four times as large. What was no surprise with 100 people is rare with 400." }
+        ]
+      },
+      "name": {
+        "text": [
+          "First work out what to **expect** in each cell if the two things have nothing to do with each other: the same share in every group. That is the row total times the column total, divided by all.",
+          "Then compare with what is there. The strips are the difference. In a table with two rows and two columns it is the same number of people in all four cells.",
+          "$\\chi^2$, read \"chi-square\", squares each difference, divides it by what was expected, and adds them up. $p$ is the chance of a $\\chi^2$ at least this large if the two things are **independent**."
+        ],
+        "formula": ["\\text{expected} = \\frac{\\text{row total} \\cdot \\text{column total}}{\\text{all}}", "\\chi^2 = \\sum \\frac{(\\text{observed} - \\text{expected})^2}{\\text{expected}}"],
+        "terms": [["Observed", "The number that was counted in a cell of the table"], ["Independent", "Knowing one of the two things says nothing about the other"]],
+        "more": [
+          "The curve behind $p$ is good enough if at least 5 are expected in each cell. With fewer, one can count all possible tables instead, as in \"[[p-value-cups]]\". Some programs correct $\\chi^2$ a little for small tables, which isn't done here.",
+          "It works with larger tables too, but then the differences are no longer all alike, and a $\\chi^2$ of the same size is less rare. It needs counts of people, each counted once. Percentages alone aren't enough."
+        ]
+      },
+      "questions": [
+        { "ask": "Of 200 people, 80 are in group A. In all, 50 said yes. How many in group A would you expect to say yes if the group makes no difference?", "number": 20, "hint": "Which share of all said yes?", "why": "50 of 200 is a quarter, and a quarter of 80 is 20. Or 80 · 50 ÷ 200 = 20." },
+        { "ask": "In one cell 30 people were counted, and 20 were expected. How much does this cell add to $\\chi^2$?", "number": 5, "hint": "Square the difference, then divide by what was expected.", "why": "10² = 100, and 100 ÷ 20 = 5." },
+        { "ask": "A table of 100 people has $\\chi^2 = 2$. What is it for 500 people with the same shares in every cell?", "number": 10, "hint": "Each difference is 5 times as large, and so is each expected number.", "why": "25 times the square, divided by 5 times as much: 5 times as large. 5 · 2 = 10." },
+        { "ask": "A report says: 60% of group A and 45% of group B were satisfied. Can you work out $\\chi^2$ from this?", "options": ["No, the numbers of people are missing", "Yes, from the two percentages", "Yes, if the groups were equally large"], "right": 0, "why": ["With 20 people such a gap is common by chance, with 2000 it is very rare. The percentages don't tell.", "The same percentages give a small or a large value, depending on how many were asked.", "It also takes how large they were, not only that they were equal."] }
+      ],
+      "practice": [
+        { "ask": "A row of a table has 30 people, a column 40, and the whole table 120. How many are expected where the two cross?", "number": 10, "hint": "Row total times column total, divided by all.", "why": "30 · 40 = 1200, and 1200 ÷ 120 = 10." },
+        { "ask": "In all four cells of a table 25 people are expected, and each count is 5 off. What is $\\chi^2$?", "number": 4, "hint": "Work out one cell and take it four times.", "why": "5² ÷ 25 = 1 for each cell, and 4 · 1 = 4." },
+        { "ask": "A table has two rows and two columns. One cell has 7 people more than expected. How many fewer than expected has the cell beside it?", "number": 7, "hint": "The total of the row is the same for what was counted and what was expected.", "why": "The row has to add up to the same total, so the other cell lacks these 7." },
+        { "ask": "In a table $\\chi^2$ is exactly 0. What does it look like?", "options": ["Each group has the same share in each answer", "All cells have the same number of people", "One of the cells is empty"], "right": 0, "why": ["Then each count is what was expected, and no difference is left.", "With groups of different size, equal shares give unequal numbers.", "An empty cell where people were expected makes the value larger."] },
+        { "ask": "20 people answer the same question on three days, and all 60 answers are put in one table. Why is the chi-square test wrong here?", "options": ["Answers of one person go together", "60 is too small a number", "A table can't have three days in it"], "right": 0, "why": ["The test takes each count as a person of its own. Here there are 20 people, not 60.", "60 is often enough. What matters is that they don't depend on each other.", "A table may have as many rows and columns as needed."] },
+        { "ask": "Two studies have a table with two rows and two columns. One has $\\chi^2 = 12$, the other $\\chi^2 = 4$. In which one do the groups differ more?", "options": ["That can't be said without the shares", "In the one with 12", "In the one with 4"], "right": 0, "why": ["The value grows with the number of people too. To see how far groups differ, look at the shares.", "It may have had many more people, and a smaller difference.", "That is possible, if it had far fewer people, but the value alone doesn't say so."] }
+      ],
+      "keep": "Ask what the table would look like if nothing were going on, and count how many people are in the wrong place.",
+      "sources": ["OpenStax, Introductory Statistics 2e, section 11.3: Test of Independence", "K. Pearson, On the criterion that a given system of deviations …, Philosophical Magazine 50 (1900)"]
+    },
+    {
+      "id": "test-shuffle",
+      "title": "Shuffle the labels",
+      "about": "One idea behind t, F and chi-square",
+      "minutes": 7,
+      "plain": "Permutation test",
+      "also": ["randomization test", "resampling", "which test should i use", "choosing a statistical test", "null distribution", "non-parametric", "test statistic", "exact test", "general linear model"],
+      "needs": ["test-two-groups", "test-between", "test-counts"],
+      "guess": {
+        "ask": "Two groups of 12 people differ by 10 points on average. You have no formula and no table. How can you still find out how often chance alone gives such a gap?",
+        "options": ["Mix the group labels again and again, and look", "Work out the averages once more, more exactly", "Not at all without a formula"],
+        "right": 0,
+        "then": "If the group made no difference, the same people could as well have had other labels. So each mix of the labels shows a gap that chance alone could have given."
+      },
+      "move": {
+        "visual": "statistics-test-shuffle",
+        "say": "Everyone has a value and the label of a group, as a shape. If the group made no difference, any label would fit anyone. Rub over the people to mix the labels. Each mix puts its t on the heap.",
+        "tasks": [
+          { "check": "rub", "ask": "Rub over the people until you have at least 5 mixes.", "done": "The values stay where they are, only the labels change. The bars under the people are the means of the groups. They jump about by chance alone." },
+          { "check": "many", "ask": "Now mix 1000 times.", "done": "The [c:red part] is as far out as the real labels, or farther: about 2 in 100. The [d:curve] is that of the t-test. It comes from a formula, without any mixing." },
+          { "check": "three", "ask": "Take three groups, and mix 1000 times.", "done": "The same with another measure. F can't be below 0, so the heap has one side only, and again the [d:curve] of the formula fits." },
+          { "check": "table", "ask": "Now a table, and mix 1000 times.", "done": "Here each value is yes or no. χ² can take only a few values, so there are gaps in the heap, and the [d:curve] fits it only roughly." }
+        ]
+      },
+      "name": {
+        "text": [
+          "These tests all ask the same: **how often would a world in which the groups don't matter give something at least this far off?** Mixing the labels makes such a world out of the data: a **permutation test**.",
+          "A test needs one number that grows with the distance from \"nothing\": $t$, $F$ or $\\chi^2$. The [d:curves] say about how that number is spread in such a world, without any mixing. Which test fits is in the list below."
+        ],
+        "formula": "p \\approx \\frac{\\c{\\text{mixes at least as far off}}}{\\text{all mixes}}",
+        "terms": [["Numbers, two groups", "t-test"], ["Same people twice", "Paired t-test"], ["Numbers, 3 or more groups", "Analysis of variance, $F$"], ["Counts in a table", "Chi-square test, $\\chi^2$"]],
+        "more": [
+          "The people are invented. Testing whether a slope is 0, as in \"[[regression-slope-groups]]\", is a t-test too. 24 people can be split into two groups of 12 in 2 704 156 ways, and 1000 of them drawn by chance are enough for a good estimate. The real labels are one of the ways too, so one often adds 1 above and below.",
+          "Mixing needs no bell curve, but it needs people who don't depend on each other. And it asks whether the labels matter at all: with groups of unequal size and unequal spread, that isn't only a question of the means."
+        ]
+      },
+      "questions": [
+        { "ask": "The labels of two groups are mixed 2000 times. In 50 mixes the gap is at least as large as the real one. What is $p$, in percent?", "number": 2.5, "within": 0.05, "unit": "%", "hint": "50 is which share of 2000?", "why": "50 ÷ 2000 = 0.025, so 2.5%." },
+        { "ask": "Four people are to be split into two groups, A and B, of two each. In how many ways can the labels be given?", "number": 6, "hint": "Write down who the two in A are.", "why": "12, 13, 14, 23, 24 and 34 can be in A: 6 ways. With so few people, no result can be rare." },
+        { "ask": "What stays the same when the labels are mixed?", "options": ["The value of each person", "The mean of each group", "Who is in which group"], "right": 0, "why": ["The values are what was measured. Only the names of the groups are given out anew.", "The groups have other people in them each time, so their means change.", "That is exactly what is mixed."] },
+        { "ask": "The marks of pupils from three schools are to be compared. Which number fits?", "options": ["$F$", "$\\chi^2$", "$t$ of the changes"], "right": 0, "why": ["Numbers in three groups: compare the spread between the schools with the one within them.", "This is for counts, such as how many passed in each school.", "There are no pairs here. Each pupil has one mark, in one school."] }
+      ],
+      "practice": [
+        { "ask": "200 people are asked whether they sleep well, and whether they work at night. Both answers are yes or no. Which test fits?", "options": ["Chi-square test", "t-test for two groups", "Analysis of variance"], "right": 0, "why": ["Each person is a count in one of four cells.", "For that each person would need a number, such as hours of sleep.", "It compares the means of numbers in several groups. Here there are only counts."] },
+        { "ask": "Two groups of 3 can be labeled in 20 ways. The real labels give the largest gap, and only the opposite ones one as large. What is the two-sided $p$, in percent?", "number": 10, "unit": "%", "hint": "How many of the 20 ways are at least as far off?", "why": "2 of 20 is 10%. With 3 and 3 people no data can bring this test below 0.05." },
+        { "ask": "Ten patients are measured before and after a treatment. How are labels mixed in a way that fits?", "options": ["For each patient, toss a coin which value is \"before\"", "Mix all 20 values among all patients", "Mix the names of the patients"], "right": 0, "why": ["If the treatment did nothing, the two values of one patient could be swapped. The pairs stay together.", "This tears the pairs apart, and the differences between patients get into the test.", "Each patient keeps both values, so no change gets another sign."] },
+        { "ask": "Labels are mixed 1000 times, and 320 mixes give a gap at least as large as the real one. What does this say?", "options": ["Chance alone gives such a gap often", "The two groups are equal with 32%", "The gap is 32% too large"], "right": 0, "why": ["In a world where the labels don't matter, about every third study has such a gap.", "p is worked out for a world in which they are equal. It isn't the chance that they are.", "p says how rare a gap is, not how large."] },
+        { "ask": "Somebody wants to compare the medians of two groups, and knows no formula for it. Can they mix labels?", "options": ["Yes, and look at the gap of the medians each time", "No, as mixing works with means only", "Only if the values follow a bell curve"], "right": 0, "why": ["Any measure can be used, as long as it was chosen before looking at the results.", "Nothing in the mixing needs a mean.", "The values are used as they are. No shape is assumed."] },
+        { "ask": "An analysis of variance for two groups gives $F = 6.25$. What is $t$, without its sign, in the t-test for equal spread with the same data?", "number": 2.5, "hint": "F is the square of t.", "why": "√6.25 = 2.5. Both tests give the same p." }
+      ],
+      "keep": "Such a test compares your result with a world in which the labels mean nothing. You can make that world by mixing them.",
+      "sources": ["R. A. Fisher, The Design of Experiments (1935), chapter 3: A Historical Experiment on Growth Rate", "J. K. Lindeløv, Common statistical tests are linear models (or: how to teach stats), 2019", "B. Phipson and G. K. Smyth, Permutation P-values Should Never Be Zero, Statistical Applications in Genetics and Molecular Biology 9 (2010)"]
+    }
+  ]
+}
