@@ -209,9 +209,10 @@ function tex(source, block = false) {
       for (blank(); peek() === '^' || peek() === '_' || peek() === "'"; blank()) {
         const t = tokens[i];
         if (t === "'") {
-          i++;
+          let primes = '';
+          for (; peek() === "'"; i++) primes += '′';
           // The sign is a raised one already, and the browser would raise it once more.
-          e = el('mrow', [e, el('mpadded', [el('mo', ['′'], { lspace: '0.05em', rspace: '0', class: 'prime' })], { voffset: '-0.28em' })]);
+          e = el('mrow', [e, el('mpadded', [el('mo', [primes], { lspace: '0.05em', rspace: '0', class: 'prime' })], { voffset: '-0.28em' })]);
           continue;
         }
         i++;
