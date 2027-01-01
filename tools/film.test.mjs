@@ -61,10 +61,12 @@ test('subtitles are in order, one at a time, and follow the speed', () => {
 });
 test('every lesson has a plan that can be read', () => {
   for (const { key, lesson } of lessons()) {
-    const p = plan(lesson, lesson.move.tasks.map(() => 3));
+    const p = plan(lesson, lesson.move.tasks.map(() => 3)), code = [];
+    JSON.stringify(lesson, (_, v) => { if (typeof v === 'string') for (const [, c] of v.matchAll(/`([^`]+)`/g)) code.push(c); return v; });
     is.ok(p.seconds > 15 && p.seconds < 90, `${key}: ${p.seconds}`);
     for (const l of said(p)) {
-      is.ok(!/[$\\`]|\*\*|\[[a-f]:/.test(l.text), `${key}: ${l.text}`);
+      // A mark of the texts that is still there. In code, a $ is a $.
+      is.ok(!/[$\\`]|\*\*|\[[a-f]:/.test(code.reduce((t, c) => t.replaceAll(c, ''), l.text)), `${key}: ${l.text}`);
       is.ok(l.text.split(' ').length <= 30, `${key}: ${l.text}`);
       is.ok(l.to - l.from > 0.4, `${key}: ${l.text} is shown for ${l.to - l.from} s`);
     }
