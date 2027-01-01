@@ -1,0 +1,926 @@
+{
+  "id": "worlds-rules",
+  "title": "Worlds from rules",
+  "about": "Mountains, plants, life and maps that a few lines of rules make",
+  "level": "Grades 8 and up",
+  "lessons": [
+    {
+      "id": "world-ridge",
+      "title": "Mountains by halving",
+      "about": "Pull a ridge up, and halve its lines until it is rock",
+      "minutes": 5,
+      "plain": "Midpoint displacement",
+      "also": [
+        "fractal terrain",
+        "fractal landscape",
+        "diamond square",
+        "random terrain",
+        "heightmap",
+        "terrain generator",
+        "roughness",
+        "procedural mountains"
+      ],
+      "needs": [
+        "random-meadow"
+      ],
+      "guess": {
+        "ask": "A game shows a mountain ridge with thousands of bumps. What is the least that somebody has to write for it?",
+        "options": [
+          "A list with the height of each bump",
+          "A short rule with chance, used again and again",
+          "One random height for each place, each on its own"
+        ],
+        "right": 1,
+        "why": "",
+        "then": "A rule that halves lines and pushes their middles makes large shapes first and small ones on them. Random heights that know nothing of their neighbors make no mountains, only noise."
+      },
+      "move": {
+        "visual": "programming-world-ridge",
+        "options": {},
+        "say": "A ridge begins as one line between two fixed ends. Round 1 has halved it and pushed its middle up. Pull the [e:middle], then add more [a:rounds]: each halves all lines again.",
+        "tasks": [
+          {
+            "check": "fine",
+            "ask": "Go on to round 7.",
+            "done": "Each round put a point in the middle of every line and pushed it up or down. From round 3 on, chance says how far, and the pushes get smaller."
+          },
+          {
+            "check": "ride",
+            "ask": "Pull the middle point up or down to the dashed red line.",
+            "done": "All the small bumps came along. Each was measured from its neighbors, and these from theirs, up to the point you pulled."
+          },
+          {
+            "check": "soft",
+            "ask": "Make soft hills: leave only 30% of the push in each round, or less.",
+            "done": "The late rounds push by almost nothing, so near places have nearly the same height."
+          },
+          {
+            "check": "rough",
+            "ask": "Now make wild rock: leave 70% or more.",
+            "done": "This slider doesn't change the chance numbers. But now the late, small pushes are still strong, and the ridge is jagged."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The height of a new point is the mean of its two neighbors, and then a push by chance. This is called **midpoint displacement**. Three computer scientists, Fournier, Fussell and Carpenter, showed in 1982 how to draw mountains in this way.",
+          "The pushes get smaller by the same factor $\\c{k}$ in each round. That factor makes the character of the land: a small one gives dunes, one near 1 gives crags.",
+          "With two directions in place of one, the same idea makes a whole landscape. Another way to the same end adds up layers of noise: \"[[shape-noise]]\"."
+        ],
+        "formula": [
+          "y = \\frac{y_{\\text{left}} + y_{\\text{right}}}{2} + \\text{push}",
+          "\\text{largest push}_{\\text{next}} = \\c{k} \\cdot \\text{largest push}"
+        ],
+        "terms": [
+          [
+            "Roughness",
+            "How much of the push is left from round to round"
+          ],
+          [
+            "Procedural",
+            "Made by a program from rules, not drawn by hand"
+          ]
+        ],
+        "more": [
+          "The first three middles are yours, and chance begins with round 3. Real mountains are pushed up by folds, faults and volcanoes, and rivers and ice carve them. The rule copies only how they look from afar.",
+          "Valleys that would lie under the foot of the picture are drawn as level ground. Whole landscapes made in this way show straight creases along the grid. Later methods make them weaker."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A ridge begins as one line. In each round, every line is halved. How many lines does it have after 6 rounds?",
+          "number": 64,
+          "hint": "The number doubles in each round.",
+          "why": "1, 2, 4, 8, 16, 32, 64: that is $2^6$."
+        },
+        {
+          "ask": "A ridge is made by halving. In the first round the largest push is 80 m, and each round leaves half of it. How large is the largest push in the fifth round, in meters?",
+          "number": 5,
+          "hint": "Halve four times.",
+          "why": "80, 40, 20, 10, 5.",
+          "unit": "m"
+        },
+        {
+          "ask": "A ridge is made by halving, in many rounds. Then the point of round 1, the middle, is set 100 m higher, and all pushes stay as they are. By how many meters does the point of round 2 rise, halfway between the middle and a fixed end?",
+          "number": 50,
+          "hint": "It is the mean of its two neighbors, plus its push.",
+          "why": "One neighbor rose by 100 m, the other by 0. Their mean rises by 50 m, and the push is the same.",
+          "unit": "m"
+        },
+        {
+          "ask": "A program makes two ridges by halving, with the same chance numbers. Ridge A keeps 30% of the push in each round, ridge B 80%. How do they differ?",
+          "options": [
+            "B is more jagged",
+            "A is more jagged",
+            "They look the same, as the chance is the same"
+          ],
+          "right": 0,
+          "why": [
+            "In B the late rounds, which make the fine shapes, still push strongly.",
+            "In A the late rounds push by almost nothing, so its lines are smooth.",
+            "The chance is the same, but it is multiplied by another number in each round."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A ridge begins as one line, and each round halves every line. After how many rounds does it have 32 lines?",
+          "number": 5,
+          "hint": "Double 1 until you get to 32.",
+          "why": "2, 4, 8, 16, 32: five rounds."
+        },
+        {
+          "ask": "A new point of a ridge lies in the middle between heights of 120 m and 180 m. Its push is 15 m up. How high is it, in meters?",
+          "number": 165,
+          "hint": "First the mean, then the push.",
+          "why": "The mean of 120 and 180 is 150, and 150 + 15 = 165.",
+          "unit": "m"
+        },
+        {
+          "ask": "A ridge begins as one line with 2 end points. Each round puts a new point in the middle of every line. How many points are there after 3 rounds, with both ends?",
+          "number": 9,
+          "hint": "Count the lines first. There is one point more than lines.",
+          "why": "8 lines, so 9 points."
+        },
+        {
+          "ask": "The largest push in round 1 is 60 m, and each round leaves half of it. In which round is it below 5 m for the first time?",
+          "number": 5,
+          "hint": "Write down the pushes: 60, 30, …",
+          "why": "60, 30, 15, 7.5, 3.75: in round 5."
+        },
+        {
+          "ask": "A ridge is made by halving, but somebody forgot to make the pushes smaller. They are as large in round 10 as in round 1. What does it look like?",
+          "options": [
+            "Spikes, with no smooth part",
+            "A smooth, round hill",
+            "One straight line"
+          ],
+          "right": 0,
+          "why": [
+            "The last round pushes every second point by as much as the first one pushed the middle. So places side by side differ as much as far ones.",
+            "For that, the late pushes would have to be very small.",
+            "Each round pushes, so nothing stays straight."
+          ]
+        },
+        {
+          "ask": "A phone doesn't store the 1025 heights of a ridge, only the rule, both ends and the start of its chance numbers. Can it draw the same ridge again?",
+          "options": [
+            "Yes, the same start gives the same pushes",
+            "No, chance is different each time",
+            "Only the large shapes"
+          ],
+          "right": 0,
+          "why": [
+            "A program's chance numbers are worked out from their start, so they come again in the same order.",
+            "Real chance would be. A program's numbers follow from their start.",
+            "The pushes of the late rounds come again too."
+          ]
+        }
+      ],
+      "keep": "Halve every line and push its middle by chance, less in each round: large shapes come first, and small ones ride on them.",
+      "sources": [
+        "A. Fournier, D. Fussell, L. Carpenter, Computer Rendering of Stochastic Models, Communications of the ACM 25 (1982), pages 371 to 384",
+        "Wikipedia: Diamond-square algorithm",
+        "Bites of Code: Landscape generation using midpoint displacement"
+      ]
+    },
+    {
+      "id": "world-plant",
+      "title": "Plants that write themselves",
+      "about": "Bend two branches, and the whole plant bends along",
+      "minutes": 5,
+      "plain": "L-system",
+      "also": [
+        "lindenmayer",
+        "fractal plant",
+        "fractal tree",
+        "string rewriting",
+        "procedural trees",
+        "plant generator",
+        "self-similar",
+        "turtle graphics",
+        "grammar"
+      ],
+      "needs": [
+        "loop-turtle",
+        "recursion-tree"
+      ],
+      "guess": {
+        "ask": "A program draws a bush with 3125 twigs. How many twigs did somebody have to describe?",
+        "options": [
+          "All 3125",
+          "About half, as the other side is a mirror image",
+          "One small branch, as a rule"
+        ],
+        "right": 2,
+        "why": "",
+        "then": "The rule says what a line is replaced with. Here each line is replaced with five. Used five times, one line becomes $5^5 = 3125$ lines."
+      },
+      "move": {
+        "visual": "programming-world-plant",
+        "options": {},
+        "say": "On the left is a rule: a line becomes two lines and three twigs. On the right the rule has been used once. Pull the [d:+] and the [a:−] branch, and add more rounds.",
+        "tasks": [
+          {
+            "check": "grow",
+            "ask": "Let it write four rounds.",
+            "done": "In each round every line was replaced by the whole picture on the left. One line has become 625 or more."
+          },
+          {
+            "check": "slim",
+            "ask": "Make it slim, like a poplar: pull both branches close to the stem, one on each side.",
+            "done": "You moved two branches, and all the others turned with them. They all follow the same rule."
+          },
+          {
+            "check": "wind",
+            "ask": "Bend it in the wind: pull both branches to the right side of the stem.",
+            "done": "Now both signs turn to the right. The word below has the same letters as before. Only the angles have changed."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The plant is a word, and a pen goes along it. `F` draws a line. [d:+] turns to one side and [a:−] to the other. `[` remembers the place and the direction, and `]` goes back there: so a branch begins, and ends.",
+          "The rule replaces every `F` at the same time. Then it is used on the new word, again and again. After $n$ rounds there are $5^n$ lines, all from one rule with two angles.",
+          "Aristid Lindenmayer, a biologist, thought of this in 1968 to describe how cells of plants grow. Such rules are called **L-systems** after him. A function that calls itself can draw the same: \"[[recursion-tree]]\"."
+        ],
+        "code": [
+          "F → F[+F]F[−F][F]",
+          "",
+          "1 round:   F[+F]F[−F][F]",
+          "2 rounds:  F[+F]F[−F][F][+F[+F]…"
+        ],
+        "terms": [
+          [
+            "L-system",
+            "Rules that replace all letters of a word at the same time, again and again"
+          ],
+          [
+            "Self-similar",
+            "Parts look like the whole, only smaller"
+          ]
+        ],
+        "more": [
+          "The rule with an angle of 20° is in the book The Algorithmic Beauty of Plants. There + and − turn by the same angle; here each has its own, so that you can bend them one by one.",
+          "The plant gets taller with each round. The drawing makes it smaller again so that it fits. Real trees get taller at their tips, and light, wind and chance shape them too."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A word begins as `F`. The rule is F → FF, used on all letters at once. How many letters does the word have after 4 rounds?",
+          "number": 16,
+          "hint": "Each round doubles them.",
+          "why": "2, 4, 8, 16."
+        },
+        {
+          "ask": "A plant begins as `F`. The rule is F → F[+F]F. How many times is there an `F` in the word after 2 rounds?",
+          "number": 9,
+          "hint": "Each F becomes three.",
+          "why": "3 after the first round, and 3 × 3 = 9 after the second."
+        },
+        {
+          "ask": "A pen draws the word `F[+F]F`: F is a line, + a turn to the left, and brackets remember the place and go back to it. Where does the last line begin?",
+          "options": [
+            "At the tip of the branch",
+            "At the end of the first line",
+            "At the foot of the plant"
+          ],
+          "right": 1,
+          "why": [
+            "There it would begin without the brackets.",
+            "The bracket `]` brings the pen back to where `[` was: the end of the first line.",
+            "The first line was drawn before the bracket, so the pen is at its end."
+          ]
+        },
+        {
+          "ask": "Two rules are used at the same time in each round: A → AB and B → A. The word begins as `A`. How many letters does it have after 4 rounds?",
+          "number": 8,
+          "hint": "Write the words down: A, AB, ABA, …",
+          "why": "AB, ABA, ABAAB, ABAABABA: 2, 3, 5, 8 letters."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A plant begins as one line. The rule is F → F[+F]F[−F]F. How many lines does it have after 2 rounds?",
+          "number": 25,
+          "hint": "Count the F in the rule.",
+          "why": "Each line becomes 5: 5 × 5 = 25."
+        },
+        {
+          "ask": "A plant has the rule F → F[+F]F. Each F is a line of 1 cm. How tall is its straight stem after 3 rounds, in cm? Lines in brackets belong to branches.",
+          "number": 8,
+          "hint": "How many F of the rule are outside the brackets?",
+          "why": "Two are outside, so the stem doubles in each round: 2 × 2 × 2 = 8.",
+          "unit": "cm"
+        },
+        {
+          "ask": "The rule is F → F−F, and all letters are replaced at the same time. The word begins as `F`. What is it after two rounds?",
+          "options": [
+            "F−F",
+            "F−F−F",
+            "F−F−F−F"
+          ],
+          "right": 2,
+          "why": [
+            "That is the word after one round.",
+            "For this only one of the two F would have been replaced.",
+            "Both F of F−F become F−F, with the old minus between them."
+          ]
+        },
+        {
+          "ask": "In the rule of a plant, somebody makes the angle of + larger. What stays the same?",
+          "options": [
+            "The number of lines",
+            "The width of the plant",
+            "The direction of the branches"
+          ],
+          "right": 0,
+          "why": [
+            "The word is the same, and so is the number of F in it.",
+            "Branches that stand out farther change the width.",
+            "The branches turn with the angle."
+          ]
+        },
+        {
+          "ask": "A word begins as `F`, and the rule is F → F+F. How many `F` are in the word after 5 rounds?",
+          "number": 32,
+          "hint": "Two for each one, five times.",
+          "why": "$2^5 = 32$."
+        },
+        {
+          "ask": "A plant is drawn from a word with brackets. Somebody takes out all brackets. What happens?",
+          "options": [
+            "The branches become one long line with bends",
+            "The branches get shorter",
+            "Nothing, as brackets draw no line"
+          ],
+          "right": 0,
+          "why": [
+            "Without going back, each line begins where the last one ended.",
+            "F is as long as before.",
+            "They draw nothing, but they bring the pen back to where a branch began."
+          ]
+        }
+      ],
+      "keep": "Replace each line with a small picture of lines, again and again, and a short rule grows into a whole plant.",
+      "sources": [
+        "P. Prusinkiewicz, A. Lindenmayer, The Algorithmic Beauty of Plants, chapter 1, figure 1.24 b",
+        "Wikipedia: L-system"
+      ]
+    },
+    {
+      "id": "world-life",
+      "title": "Cells that live and die",
+      "about": "Set a few cells, and see what becomes of them",
+      "minutes": 6,
+      "plain": "Conway's Game of Life",
+      "also": [
+        "cellular automaton",
+        "cellular automata",
+        "glider",
+        "john conway",
+        "blinker",
+        "zero-player game",
+        "emergence",
+        "artificial life",
+        "cave generator"
+      ],
+      "needs": [
+        "random-meadow"
+      ],
+      "guess": {
+        "ask": "A rule only switches the cells of a grid on and off, by counting neighbors. Can a shape travel across the grid?",
+        "options": [
+          "No, as cells don't move",
+          "Yes, when cells go on in front and off behind",
+          "Only if somebody pushes it along"
+        ],
+        "right": 1,
+        "why": "",
+        "then": "Cells stay where they are, but the shape goes on, like a wave in a crowd of people who only stand up and sit down."
+      },
+      "move": {
+        "visual": "programming-world-life",
+        "options": {},
+        "say": "Green cells live. The number in a cell says how many of the 8 around it live. A ring: it comes alive in the next step. A small cross: it dies. Tap cells to change them.",
+        "tasks": [
+          {
+            "check": "blink",
+            "ask": "Clear the field. Set three cells in a row, and press Step twice.",
+            "done": "After two steps it is as it was. In between it stood the other way."
+          },
+          {
+            "check": "still",
+            "ask": "Clear it. Find a shape of four cells that stays as it is when you press Step.",
+            "done": "Each living cell has two or three living neighbors, and no empty one has exactly three. So nothing changes."
+          },
+          {
+            "check": "glide",
+            "ask": "Clear it. Set three in a row, one right above the right end, and one a row higher, above the middle. Take four steps.",
+            "done": "After four steps the same shape stands one cell lower and one to the right. No cell moved: they went on and off."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The rule for the next step counts the living cells among the eight around each cell. An empty cell with exactly **three** comes alive. A living one with **two or three** lives on. In all other cases the cell is empty. All cells change at the same time.",
+          "This is the **Game of Life** of the mathematician John Conway, made known in 1970. Nobody plays it: you only choose the start. The shape that travels is called a **glider**.",
+          "Nothing in the rule speaks of blinking or of traveling. And in a field without an end, no program can tell for every start whether a given pattern will ever come up, for the same reason as in \"[[limits-stop]]\"."
+        ],
+        "terms": [
+          [
+            "Cellular automaton",
+            "A grid of cells that all follow one rule, which looks only at cells nearby"
+          ],
+          [
+            "Generation",
+            "One step, in which all cells change at once"
+          ]
+        ],
+        "more": [
+          "Here the edges are joined: what leaves at the right comes back at the left, and neighbors are counted across the edge. Conway's field has no end. In a field this small a glider can meet only itself.",
+          "Games use such rules to make caves. They fill a grid with rock by chance, and then a cell becomes rock if most of the cells around it are. After a few rounds the specks have joined to walls."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In the Game of Life a block of two by two living cells stands alone. How many living neighbors does each of the four have?",
+          "number": 3,
+          "hint": "The corners count too.",
+          "why": "The other three of the block. So all four live on, and the block stays."
+        },
+        {
+          "ask": "In the Game of Life a living cell has four living neighbors. What happens to it in the next step?",
+          "options": [
+            "It lives on",
+            "It dies",
+            "It moves to an empty cell"
+          ],
+          "right": 1,
+          "why": [
+            "For that it needs two or three.",
+            "With more than three living neighbors a cell dies.",
+            "Cells never move. Each place is on or off."
+          ]
+        },
+        {
+          "ask": "In the Game of Life a glider moves one cell down and one to the right in 4 steps, in a field without an end. How many cells to the right has it moved after 40 steps?",
+          "number": 10,
+          "hint": "How many times does 4 go into 40?",
+          "why": "40 ÷ 4 = 10."
+        },
+        {
+          "ask": "In the Game of Life three cells lie in a level row, alone in a large field. How do they stand after 7 steps?",
+          "options": [
+            "Upright",
+            "Level",
+            "They are gone"
+          ],
+          "right": 0,
+          "why": [
+            "They change with each step, and 7 is odd.",
+            "That is so after 2, 4, 6 and 8 steps.",
+            "The middle one always has two neighbors, and two others are born beside it in each step."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In the Game of Life four cells lie in a level row, alone in a large field. How many cells live after one step?",
+          "number": 6,
+          "hint": "The two ends die. Above and below the two in the middle, count the neighbors.",
+          "why": "The two in the middle live on, and two come alive above them and two below: 6."
+        },
+        {
+          "ask": "In the Game of Life two living cells lie side by side, alone. How many cells live after one step?",
+          "number": 0,
+          "hint": "How many neighbors does each of them have?",
+          "why": "Each has one living neighbor, so both die. No empty cell has three, so none is born."
+        },
+        {
+          "ask": "A glider in the Game of Life moves one cell to the right and one down in 4 steps. How many steps does it take to move 6 cells to the right?",
+          "number": 24,
+          "hint": "4 steps for each cell.",
+          "why": "6 × 4 = 24."
+        },
+        {
+          "ask": "A program makes caves: an empty cell becomes rock if 5 or more of its 8 neighbors are rock. A cell has 3 neighbors of rock. How many more would have to be rock for it to become rock?",
+          "number": 2,
+          "hint": "Count up from 3 to 5.",
+          "why": "5 − 3 = 2."
+        },
+        {
+          "ask": "A program for the Game of Life changes the cells in its only grid one after another. Why does it get wrong results?",
+          "options": [
+            "Later cells count neighbors that are new already",
+            "Its grid is changed too many times in a step",
+            "The last cell of the grid is left out"
+          ],
+          "right": 0,
+          "why": [
+            "All cells have to be judged by the old field. So programs write the new one into a second grid.",
+            "Each cell is changed once in a step, as it should be.",
+            "Each cell gets its turn."
+          ]
+        },
+        {
+          "ask": "In the Game of Life a shape stays the same in each step. What holds for its living cells?",
+          "options": [
+            "Each has exactly three living neighbors",
+            "Each has two or three living neighbors",
+            "None has a living neighbor"
+          ],
+          "right": 1,
+          "why": [
+            "Three is enough, but two is as well.",
+            "Then each lives on. And no empty cell nearby may have exactly three.",
+            "A living cell without living neighbors dies."
+          ]
+        }
+      ],
+      "keep": "Each cell looks only at its neighbors, and still whole shapes can come about that blink, stay or travel.",
+      "sources": [
+        "M. Gardner, The fantastic combinations of John Conway's new solitaire game \"life\", Scientific American 223, October 1970, pages 120 to 123",
+        "Wikipedia: Conway's Game of Life, and Glider",
+        "RogueBasin: Cellular Automata Method for Generating Random Cave-Like Levels"
+      ]
+    },
+    {
+      "id": "world-fit",
+      "title": "Pieces that fit together",
+      "about": "Pull rock toward water, and the land between decides",
+      "minutes": 5,
+      "plain": "Wave function collapse",
+      "also": [
+        "constraint propagation",
+        "tile map",
+        "random map",
+        "map generator",
+        "level generator",
+        "procedural level",
+        "adjacency rules",
+        "wfc",
+        "like a sudoku"
+      ],
+      "needs": [
+        "random-meadow"
+      ],
+      "guess": {
+        "ask": "A program puts a map together from pieces by chance: water, beach, meadow, wood, rock. How does it keep rock from standing in the water?",
+        "options": [
+          "It draws whole maps until one of them is right",
+          "After each piece it strikes off what can't be near it",
+          "It puts all the rock on one side of the map"
+        ],
+        "right": 1,
+        "why": "",
+        "then": "With 48 cells and 5 kinds, hardly any map drawn at random would be right everywhere. Striking off after each piece leaves only choices that fit."
+      },
+      "move": {
+        "visual": "programming-world-fit",
+        "options": {},
+        "say": "Two cells side by side are of the same kind, or of two kinds that are neighbors in the row below the map. Small squares show what a cell may still be. Pull the two [e:rings].",
+        "tasks": [
+          {
+            "check": "near",
+            "ask": "Pull the rock as close to the water as it will go.",
+            "done": "Any closer, and no pieces would fit between them. On the shortest ways from one to the other each cell is sure now, and nobody has set it."
+          },
+          {
+            "check": "some",
+            "ask": "Set three cells by chance, one after another.",
+            "done": "Each time one of the cells with the fewest kinds left was taken. Chance chose its kind, and what no longer fits was struck off around it."
+          },
+          {
+            "check": "full",
+            "ask": "Set all the others too.",
+            "done": "The whole map fits. It didn't have to be checked at the end, as each choice was made only among kinds that fit. Press Set all again for another map."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each cell keeps a list of what it may still be. Setting one cell shortens the lists of its neighbors, and their neighbors' lists after that. This is called **constraint propagation**. A person who solves a number puzzle with a pencil does the same.",
+          "Then chance has its turn, at a cell with the fewest kinds left. After that the lists are shortened again, until all cells are sure.",
+          "As a maker of maps this is known as **wave function collapse**. The name is borrowed from physics, and nothing in it is quantum physics. The same method lays pipes, streets or rooms: only the rule for what fits beside what is different."
+        ],
+        "terms": [
+          [
+            "Constraint",
+            "A condition that must hold, such as: no rock beside water"
+          ],
+          [
+            "Propagation",
+            "Passing on what follows from it, from cell to cell"
+          ]
+        ],
+        "more": [
+          "Here the kinds stand in one row, so a cell that is $n$ steps from a set one can differ from it by $n$ places in the row at most. With this rule a cell is never left without a kind.",
+          "With other pieces that can happen: a cell fits nothing any more. Then a program starts again, or takes its last steps back. To tell beforehand whether a set of pieces can fill a map can be very hard, as in \"[[limits-check]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "On a map only the same kind or neighbors in this row fit side by side: water, beach, meadow, wood, rock. A cell is beach. How many kinds may stand right beside it?",
+          "number": 3,
+          "hint": "Beach itself counts too.",
+          "why": "Water, beach and meadow."
+        },
+        {
+          "ask": "On a map only the same kind or neighbors in this row fit side by side: water, beach, meadow, wood, rock. In one line of cells, how many cells at least lie between a water cell and a wood cell?",
+          "number": 2,
+          "hint": "Go along the row from water to wood.",
+          "why": "Beach and meadow have to come between."
+        },
+        {
+          "ask": "On a map only the same kind or neighbors in this row fit side by side: water, beach, meadow, wood, rock. An empty cell has beach on its left and wood on its right. What can it be?",
+          "options": [
+            "Beach, meadow or wood",
+            "Only meadow",
+            "Nothing fits"
+          ],
+          "right": 1,
+          "why": [
+            "Beach doesn't fit beside wood, and wood doesn't fit beside beach.",
+            "Beside beach fit water, beach and meadow, beside wood fit meadow, wood and rock. Only meadow is in both.",
+            "Meadow is a neighbor of both in the row."
+          ]
+        },
+        {
+          "ask": "A program fills a map with pieces that must fit. Why does it often go on at the cell that has the fewest kinds left?",
+          "options": [
+            "It is the one most likely to be left with none",
+            "It is the quickest one to draw",
+            "It is always next to the last one"
+          ],
+          "right": 0,
+          "why": [
+            "Each other choice nearby could take away its last kind. So it is settled while something still fits.",
+            "All pieces take about the same time to draw.",
+            "It can be anywhere on the map."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In a row of numbers, neighbors may differ by 1 at most. One cell lies between a 4 and a 6. Which number is in it?",
+          "number": 5,
+          "hint": "It must be close to both.",
+          "why": "Beside 4 fit 3, 4 and 5, beside 6 fit 5, 6 and 7. Only 5 is in both."
+        },
+        {
+          "ask": "In a row of numbers, neighbors may differ by 1 at most. How many cells at least lie between a 1 and an 8?",
+          "number": 6,
+          "hint": "Count up from 1 to 8.",
+          "why": "2, 3, 4, 5, 6 and 7."
+        },
+        {
+          "ask": "On a map only the same kind or neighbors in this row fit side by side: water, beach, meadow, wood, rock. How many kinds may stand right beside a rock cell?",
+          "number": 2,
+          "hint": "Rock is at the end of the row.",
+          "why": "Wood and rock."
+        },
+        {
+          "ask": "A program fills a map with pieces. Now a cell is left for which no piece fits. What can the program do?",
+          "options": [
+            "Take back its last choices, or begin again",
+            "Put any piece there",
+            "Leave out the rule for the whole map"
+          ],
+          "right": 0,
+          "why": [
+            "An earlier choice led here, so a different one may lead to a whole map.",
+            "Then the map would be wrong at this place.",
+            "Then nothing would have to fit any more."
+          ]
+        },
+        {
+          "ask": "A program lays pipes on a grid. A piece with an opening on its right side has been set. What does it strike off in the cell to the right?",
+          "options": [
+            "All pieces with an opening on the left",
+            "All pieces without an opening on the left",
+            "All pieces with a bend"
+          ],
+          "right": 1,
+          "why": [
+            "These are the ones that fit.",
+            "The pipe would end at a wall there.",
+            "A bend fits if one of its openings is on the left."
+          ]
+        },
+        {
+          "ask": "On a map water and rock may not stand side by side. Nothing else is forbidden. Water has been set in one cell. Which other cells lose a kind from their list?",
+          "options": [
+            "Only those right beside it",
+            "All the others",
+            "None"
+          ],
+          "right": 0,
+          "why": [
+            "They can't be rock. But they can be all else, and so nothing follows for the next ones.",
+            "A cell farther away can still be anything.",
+            "The neighbors can't be rock any more."
+          ]
+        }
+      ],
+      "keep": "Strike off what no longer fits after each choice, and chance can build a map in which neighbors fit.",
+      "sources": [
+        "M. Gumin, WaveFunctionCollapse, README of the program (github.com/mxgmn/WaveFunctionCollapse)"
+      ]
+    },
+    {
+      "id": "world-place",
+      "title": "A world that isn't stored",
+      "about": "Walk away from a flag, come back, and look around",
+      "minutes": 5,
+      "plain": "Procedural generation, world seed",
+      "also": [
+        "infinite world",
+        "endless world",
+        "chunks",
+        "hash function",
+        "open world game",
+        "same seed same world",
+        "position based random",
+        "map seed",
+        "noise"
+      ],
+      "needs": [
+        "random-ring"
+      ],
+      "guess": {
+        "ask": "In some games you can walk for hours in any direction, and a tree is still there when you come back. How can that be?",
+        "options": [
+          "The whole world is on the phone",
+          "The game remembers only where you have been, and all of that",
+          "The game works out each place again from its position"
+        ],
+        "right": 2,
+        "why": "",
+        "then": "A rule that gives the same answer for the same position needs no store. What players change has to be saved all the same."
+      },
+      "move": {
+        "visual": "programming-world-place",
+        "options": {},
+        "say": "A world without an end, made of plots. Only those in sight are in memory. Each new plot takes the next chance number, in the order in which you come by. Pull the map.",
+        "tasks": [
+          {
+            "check": "other",
+            "ask": "Pull the map until the flag is 8 plots away or more. Then go back to it.",
+            "done": "Other things stand around the flag now. Red frames in the small picture show where. The plots had been forgotten, and chance was asked again."
+          },
+          {
+            "check": "same",
+            "ask": "Choose \"From the place\", and make such a trip again.",
+            "done": "All is as it was, though it had been forgotten too. Now chance is worked out from the column and the row of a plot, not from when you came by."
+          },
+          {
+            "check": "seed",
+            "ask": "Change the seed of the world.",
+            "done": "Another seed, another world. The old number brings the old world back, plot by plot."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A row of random numbers has an order: the tenth comes after the ninth. So what you find would depend on the way you took. A **hash function** has no order. It mixes the seed, the column and the row to a number that looks like chance, and is the same each time.",
+          "So a plot can be forgotten as soon as it is out of sight. Only what somebody has changed, a house or a felled tree, has to be saved.",
+          "The **seed** is one number for the whole world. Same rule, same seed, same world: see \"[[random-ring]]\"."
+        ],
+        "code": [
+          "def plot(seed, column, row):",
+          "    n = mix(seed, column, row)",
+          "    return things[n % 10]"
+        ],
+        "terms": [
+          [
+            "Hash function",
+            "Mixes its input to a number that looks random, always the same for the same input"
+          ],
+          [
+            "Seed",
+            "The number from which all chance of a world is worked out"
+          ],
+          [
+            "`%`",
+            "The remainder after dividing"
+          ]
+        ],
+        "more": [
+          "Here each plot is on its own. Ground that goes on from plot to plot is worked out in the same way from the corners, which neighbors share: see \"[[shape-noise]]\".",
+          "No world of this kind is truly endless: column and row are numbers of a limited size. With a changed rule, the same seed gives another world, so games keep the old rule for old worlds or accept a seam."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A game keeps 8 by 6 plots in sight in memory, and one more row of plots all around them. How many plots is that?",
+          "number": 80,
+          "hint": "One more on each side: how wide and how high is it then?",
+          "why": "(8 + 2) × (6 + 2) = 10 × 8 = 80."
+        },
+        {
+          "ask": "In a game with a world from a seed, somebody builds a house. What has to be saved for it?",
+          "options": [
+            "Nothing, as the seed gives everything",
+            "The seed, and the plots that were changed",
+            "All plots of the world"
+          ],
+          "right": 1,
+          "why": [
+            "The rule knows nothing of the house. It would be gone.",
+            "All else can be worked out again.",
+            "Those that nobody changed follow from the seed."
+          ]
+        },
+        {
+          "ask": "Two friends begin a world with the same seed, in the same version of a game. One walks east first, the other west. Later both visit the same hill. What do they see there, if nobody has changed anything?",
+          "options": [
+            "The same",
+            "Different things, as they came on different ways",
+            "The same only if they come at the same time"
+          ],
+          "right": 0,
+          "why": [
+            "The place and the seed decide, and both are the same.",
+            "The way would matter if chance were asked in the order of the visit.",
+            "Time isn't in the rule."
+          ]
+        },
+        {
+          "ask": "A world has 1 000 000 by 1 000 000 plots, and each would take one byte. How many terabytes would it take to store it? One terabyte is $10^{12}$ bytes.",
+          "number": 1,
+          "hint": "A million times a million is a one with how many zeros?",
+          "why": "$10^6 \\cdot 10^6 = 10^{12}$ bytes, which is 1 terabyte.",
+          "unit": "TB"
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A game saves only the plots that a player has changed: 250 of them, with 4 bytes each. How many bytes is that?",
+          "number": 1000,
+          "hint": "Four for each.",
+          "why": "250 × 4 = 1000."
+        },
+        {
+          "ask": "A rule mixes seed, column and row to a number from 0 to 99, each about equally often. Below 20 the plot gets a tree. About how many trees are on 500 plots?",
+          "number": 100,
+          "hint": "What share of the numbers is below 20?",
+          "why": "20 of 100 numbers, so a fifth: 500 ÷ 5 = 100."
+        },
+        {
+          "ask": "A piece of a world is 16 by 16 cells. 30 pieces are in memory. How many cells is that?",
+          "number": 7680,
+          "hint": "16 × 16 = 256.",
+          "why": "256 × 30 = 7680."
+        },
+        {
+          "ask": "A game takes the next number of a random row for each new place, and forgets places out of sight. What goes wrong?",
+          "options": [
+            "A place is different when you come back",
+            "All places look the same",
+            "The numbers run out"
+          ],
+          "right": 0,
+          "why": [
+            "It gets the number that is next then, not the one it had.",
+            "The numbers differ, and so do the places.",
+            "A random row of a program goes on for very long and then begins again."
+          ]
+        },
+        {
+          "ask": "Two plots side by side each choose the height of the ground at their shared edge by themselves, from their own column and row. What is seen?",
+          "options": [
+            "A smooth hill",
+            "A step at the edge",
+            "The same height everywhere"
+          ],
+          "right": 1,
+          "why": [
+            "For this both would have to use the same number at the edge.",
+            "Each has a different number. Heights at shared corners, worked out from the corner, avoid it.",
+            "Each plot has a number of its own."
+          ]
+        },
+        {
+          "ask": "A game gets an update that changes the rule for making its world. A player goes on with an old seed. What can happen in places that were never saved?",
+          "options": [
+            "Something else stands there than before",
+            "Nothing changes, as the seed is the same",
+            "The seed changes"
+          ],
+          "right": 0,
+          "why": [
+            "A seed means something only together with its rule.",
+            "The same number in another rule gives something else.",
+            "The seed is saved with the world and stays."
+          ]
+        }
+      ],
+      "keep": "If each place works out its own chance from its position and one seed, a huge world needs no store and is still there when you return.",
+      "sources": [
+        "R. S. Johansen, A Primer on Repeatable Random Numbers, 2015 (Unity Blog and Game Developer)",
+        "Wikipedia: Procedural generation"
+      ]
+    }
+  ]
+}
