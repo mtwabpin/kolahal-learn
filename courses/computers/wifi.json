@@ -1,0 +1,272 @@
+{
+  "id": "wifi",
+  "title": "Wi-Fi and radio",
+  "about": "How many devices share the air, and why there is a bad corner at home",
+  "level": "For everyone",
+  "lessons": [
+    {
+      "id": "wifi-channels",
+      "title": "Room for three side by side",
+      "about": "Find a place for your network between the neighbors",
+      "minutes": 5,
+      "plain": "Wi-Fi channels 1, 6 and 11",
+      "also": ["wifi channel", "best wifi channel", "2.4 ghz", "overlapping channels", "neighbors' wifi", "wlan channel", "interference", "router channel"],
+      "needs": ["calls-oven"],
+      "guess": {
+        "ask": "Your neighbors' Wi-Fi networks are on channels 1 and 6 of the band at 2.4 GHz. Where is the best place for yours?",
+        "options": ["On channel 11", "On channel 3, between them", "It makes no difference, since each channel has its own number"],
+        "right": 0,
+        "then": "Channel 11 is clear of both. A network is much wider than the step from one channel to the next, so on 3 it would lie partly on both neighbors."
+      },
+      "move": {
+        "visual": "computers-wifi-channels",
+        "say": "Each hill is a network in the band at 2.4 GHz. Below it are the blocks that each one sends, one after the other in time. Pull [e:your hill] to another channel.",
+        "tasks": [
+          { "check": "free", "ask": "Pull [e:your network] to the channel where it lies on neither neighbor.", "done": "Channel 6 is five steps away from each neighbor, which counts as clear here. So all three networks can send at the same time, and no block breaks." },
+          { "check": "between", "ask": "Chi moves in on channel 6: choose **Three neighbors**. Try to get out of the way: go between two neighbors.", "done": "Here you lie partly on two neighbors, and you don't notice each other. You often send at the same time, and here each such overlap [c:breaks] the blocks. In a real house some still get through." },
+          { "check": "share", "ask": "Now find a channel where none of your blocks breaks.", "done": "It is the channel of a neighbor. You hear each other there, and one waits while the other sends. You get on air less often, but every block arrives." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Channels at 2.4 GHz are only 5 MHz apart, but a network takes up about 20 MHz. So channels with numbers close together overlap. The usual rule is to keep five channels apart. Then three networks fit side by side on channels 1 to 11: on **1, 6 and 11**.",
+          "Two networks on **the same** channel understand each other's signals and take turns. That costs time, but few blocks break. If they overlap **in part**, each is mostly noise to the other. In the drawing every such overlap breaks a block, in a real house only some.",
+          "So in a full house 1, 6 or 11 is usually better than a place in between, even if somebody is there already. At 5 GHz many more networks fit side by side."
+        ],
+        "formula": "\\text{middle} = (2407 + 5 \\cdot \\text{channel}) \\text{ MHz}",
+        "terms": [["Channel", "A piece of the band, named by a number. Sender and receiver have to be on the same one"], ["MHz (megahertz)", "A million swings a second. It also measures how wide a channel is"]],
+        "more": [
+          "A model: the neighbors send for about three tenths of the time. A real router also waits if the noise is strong.",
+          "The oldest kind of signal is 22 MHz wide, which leaves 3 MHz free between 1, 6 and 11. Later ones are a little narrower. Most countries allow channels 12 and 13 too. There 1, 5, 9 and 13 can fit, if everybody around keeps to them."
+        ]
+      },
+      "questions": [
+        { "ask": "Two networks are on channels 3 and 9 of the 2.4 GHz band. How far apart are their middles?", "number": 30, "unit": "MHz", "hint": "From one channel to the next it is 5 MHz.", "why": "6 steps of 5 MHz are 30 MHz. That is more than a network is wide, so these two don't overlap." },
+        { "ask": "In a stairwell, networks are on channels 1, 6 and 11, and all arrive about equally strong. The one on 11 is hardly used. Where do you put yours, at 2.4 GHz?", "options": ["On 11", "On 8 or 9", "On 3"], "right": 0, "why": ["There you share with a neighbor who hardly sends, and you hear each other.", "There you lie partly on the networks on 6 and 11, and they on yours.", "There you lie partly on the networks on 1 and 6, and they on yours."] },
+        { "ask": "Two networks close to each other share channel 6. Both have a lot to send. What happens?", "options": ["They take turns, so each gets a part of the time", "All their blocks break", "The one that was there first gets everything"], "right": 0, "why": ["Each hears the other and waits. Together they get about as much through as one alone.", "That happens when networks send without hearing each other. On the same channel they listen first.", "No network has a right to a channel. Each time, chance decides who is next."] },
+        { "ask": "A network can be set to 40 MHz, to send more at once. About 80 MHz of the band are usable. How many such networks fit side by side?", "number": 2, "hint": "80 MHz, shared out in pieces of 40 MHz.", "why": "80 ÷ 40 = 2, and only if nobody else is there. That is why such wide channels are mostly used in the larger bands, at 5 and 6 GHz." }
+      ],
+      "practice": [
+        { "ask": "At 2.4 GHz, the middle of a channel is at 2407 MHz plus 5 MHz for each number. Which channel has its middle at 2437 MHz?", "number": 6, "hint": "How many steps of 5 MHz is it from 2407 to 2437?", "why": "30 ÷ 5 = 6." },
+        { "ask": "Two networks at 2.4 GHz are on channels 2 and 5. Each is 20 MHz wide. How many MHz do they share?", "number": 5, "unit": "MHz", "hint": "Their middles are 15 MHz apart, and each reaches 10 MHz to both sides.", "why": "10 + 10 − 15 = 5 MHz. They don't share a channel, but they still disturb each other." },
+        { "ask": "A network at 2.4 GHz is on channel 4. To be clear of it, another middle has to be at least 25 MHz away. Which is the next higher channel that is clear?", "number": 9, "hint": "25 MHz are how many steps of 5 MHz?", "why": "5 steps: 4 + 5 = 9." },
+        { "ask": "In the evening the Wi-Fi gets slow. All networks in the house are on channel 6, yours too. None is on 1. What can help?", "options": ["Change to channel 1", "Change to channel 5", "Change to channel 7"], "right": 0, "why": ["It is 25 MHz away from channel 6, so you no longer wait for the others.", "It is only 5 MHz away from 6. You would lie on all of them in part, and not hear them as Wi-Fi.", "It is only 5 MHz away from 6. You would lie on all of them in part, and not hear them as Wi-Fi."] },
+        { "ask": "Why can two networks get along better on the same channel than on channels 1 and 3?", "options": ["On the same channel they hear each other and wait", "On the same channel their signals add up", "On channels 1 and 3 they are too far apart"], "right": 0, "why": ["On 1 and 3 each is mostly noise to the other, so they often send at the same time.", "Two different signals at once disturb each other. What helps is that only one sends at a time.", "They are too close: 10 MHz apart, and each is about 20 MHz wide."] },
+        { "ask": "In a large apartment building 5 GHz often works better than 2.4 GHz, near the router. What is a reason?", "options": ["There are more channels side by side", "The waves travel faster", "Only one network is allowed there"], "right": 0, "why": ["More networks find a place of their own, so they wait for each other less.", "All radio waves travel equally fast in air.", "Anyone may have a network there, as at 2.4 GHz."] }
+      ],
+      "keep": "At 2.4 GHz keep five channels apart, as on 1, 6 and 11. Sharing one of these is usually better than overlapping in part.",
+      "sources": ["Wikipedia, List of WLAN channels: 2.4 GHz", "ns-3 Model Library, Wi-Fi design: preamble detection and clear channel assessment"]
+    },
+    {
+      "id": "wifi-turns",
+      "title": "Wait first, then send",
+      "about": "How phones take turns with nobody in charge",
+      "minutes": 5,
+      "plain": "CSMA/CA, random backoff",
+      "also": ["csma", "backoff", "contention window", "collision avoidance", "slow wifi many people", "crowded wifi", "ack", "listen before talk"],
+      "needs": ["calls-taking-turns"],
+      "guess": {
+        "ask": "Twenty phones in a room want to send on the same Wi-Fi channel. What usually decides who is next?",
+        "options": ["Chance: each waits for a random short time", "A list that the router reads out", "The signal: the strongest phone goes first"],
+        "right": 0,
+        "then": "Each phone draws a number of short steps to wait. Whoever has the smallest number begins, and the others hear it and hold back."
+      },
+      "move": {
+        "visual": "computers-wifi-turns",
+        "say": "Each dot is a phone that wants to send. It has drawn a number of steps to wait, and the smallest goes first. Below are the blocks in the air. Pull the [e:end] of the range they draw from.",
+        "tasks": [
+          { "check": "three", "ask": "Pull the range to where the 3 phones get the most through.", "done": "Two phones now seldom have the same smallest number, and the waits are still short." },
+          { "check": "twenty", "ask": "Let **20 phones** in, and find the best range again.", "done": "With so many phones, two often have the same smallest number, and their blocks [c:break]. The best range for them is 256 steps. For 3 phones it was 32." },
+          { "check": "empty", "ask": "Go back to 3 phones, and pull the range until the air is empty for more than half of the time.", "done": "Hardly a block breaks any more. But for more than half of the time everybody waits, and nobody sends." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Whoever wants to send listens first. In quiet air a device waits for a random number of short steps, the **backoff**, before it begins. If another one is faster, it keeps the rest of its steps for its next turn.",
+          "While a device sends, it can't hear others, as its own signal is far louder. So the receiver sends a short answer for each block that came in whole. If none comes, the block probably broke. Then the device draws again, from a range **twice as long**.",
+          "So the range grows by itself when many want to send. After a success it is short again."
+        ],
+        "formula": "16 \\to 32 \\to 64 \\to … \\to 1024",
+        "terms": [["Backoff", "The random wait before sending"], ["Collision", "Two blocks in the air at the same time. Mostly both are lost"], ["ACK", "Acknowledgment: the short answer that a block has arrived"]],
+        "more": [
+          "In the drawing the range stays as you set it. Real devices usually start with 16 steps, or fewer for voice and video. One step is 9 millionths of a second in most of today's Wi-Fi, and a block here takes about half a thousandth.",
+          "The short gap after each block is for the answer. Since Wi-Fi 6 a router can also tell several devices when to send, a bit like a mast in [[calls-taking-turns]]."
+        ]
+      },
+      "questions": [
+        { "ask": "A device draws from a range of 16 steps. Its block breaks 3 times in a row, and each time the range doubles. From how many steps does it draw then?", "number": 128, "hint": "16, 32, and two more times.", "why": "16 · 2 · 2 · 2 = 128." },
+        { "ask": "Two phones each draw one of 4 numbers. How likely is it that both draw the same one? Give it in percent.", "number": 25, "unit": "%", "hint": "Whatever the first one draws, the second has 4 possible numbers.", "why": "One of the 4 numbers is the same: 1 ÷ 4 = 25%. With 32 numbers it would be about 3%." },
+        { "ask": "Ana has drawn 7 steps and Ben 3. Ben sends first. Nobody else is there. How many more steps does Ana wait after his block?", "number": 4, "hint": "While the air was quiet, both counted.", "why": "3 of her 7 steps were over when Ben began. She keeps the other 4, so she isn't pushed back again and again." },
+        { "ask": "Two Wi-Fi blocks collide. Why doesn't either device stop sending at once?", "options": ["It can't hear the other one while it sends", "The rules don't allow a device to stop", "Both blocks still arrive anyway"], "right": 0, "why": ["Its own signal is far stronger at its antenna. It only learns of the collision when no answer comes.", "It would be allowed, but the device doesn't notice anything.", "Mostly both are lost, and have to be sent again."] }
+      ],
+      "practice": [
+        { "ask": "One waiting step lasts 9 millionths of a second. A phone waits 100 steps. How many millionths of a second is that?", "number": 900, "hint": "100 · 9.", "why": "100 · 9 = 900, which is almost a thousandth of a second." },
+        { "ask": "A block takes 500 millionths of a second, and before each one there are 125 of silence. What percentage of the time is the air in use?", "number": 80, "unit": "%", "hint": "One round lasts 625 millionths of a second.", "why": "500 ÷ 625 = 0.8. Longer blocks make better use of the air, as there are fewer waits." },
+        { "ask": "Three phones have drawn 5, 2 and 9 steps, and each has only one block to send. How many steps of silence have passed when the last one begins?", "number": 9, "hint": "All three count at the same time, whenever the air is quiet.", "why": "The steps don't add up. The third one counts along during the waits of the others, and begins after 9 steps of silence." },
+        { "ask": "In a crowded hall your phone shows full bars, but Wi-Fi is slow. What is a likely reason?", "options": ["Many devices wait for a turn in the same air", "The signal is too strong", "The waves get used up by the crowd"], "right": 0, "why": ["The bars only show how strong the router arrives, not how many want to speak.", "Full bars are good. They say nothing about how many others want to send.", "People do weaken a signal, but full bars show that it still arrives strongly."] },
+        { "ask": "Why does each device wait for a random time, and not always for 5 steps?", "options": ["Two that wait equally long would collide again each time", "5 steps are too short to measure", "A random time is always shorter"], "right": 0, "why": ["After a collision both would wait 5 steps and begin together once more. Chance pulls them apart.", "Devices measure single steps exactly.", "It can be longer too. What matters is that the times differ."] },
+        { "ask": "A phone sends a block over Wi-Fi and gets no answer. What does it do?", "options": ["It waits for a random time, mostly longer, and sends again", "It sends the next block and leaves this one out", "It sends again at once, before others can"], "right": 0, "why": ["No answer probably means that the block broke. The longer range makes a second collision less likely.", "Then something would be missing. It gives up only after several tries.", "If both did that, they would collide again."] }
+      ],
+      "keep": "In Wi-Fi each device listens, waits for a random time and then sends. The more collisions, the longer the waits.",
+      "sources": ["L. Peterson, B. Davie, Computer Networks: A Systems Approach, section 2.7: Wireless Networks", "Wikipedia, Carrier-sense multiple access with collision avoidance", "Wikipedia, IEEE 802.11e-2005: contention windows of 15 and 1023"]
+    },
+    {
+      "id": "wifi-hidden",
+      "title": "The one nobody hears",
+      "about": "Two phones listen first, and still talk at once",
+      "minutes": 4,
+      "plain": "Hidden node problem, RTS/CTS",
+      "also": ["hidden node", "hidden station", "hidden terminal", "rts cts", "request to send", "clear to send", "wifi collision"],
+      "needs": ["wifi-turns"],
+      "guess": {
+        "ask": "Two phones send to the same router. Both always listen first, and send only when they hear nobody. Still their blocks often break each other. How can that be?",
+        "options": ["They are too far apart to hear each other", "The router is too slow", "They use different channels"],
+        "right": 0,
+        "then": "The router stands between them and hears both. But each phone hears only the router and thinks that the air is free."
+      },
+      "move": {
+        "visual": "computers-wifi-hidden",
+        "say": "[a:Ana] and [b:Ben] both send to the [d:router]. Each circle shows how far that phone is heard. The last row is what arrives at the router. Pull [b:Ben].",
+        "tasks": [
+          { "check": "apart", "ask": "Pull [b:Ben] to where [a:Ana] doesn't hear him any more. He stays close enough for the router.", "done": "Each one listens, hears nothing and begins. At the [d:router] their blocks often overlap, and then both are [c:broken]." },
+          { "check": "asked", "ask": "Leave him there, and let both **ask first**.", "done": "A phone now sends a short question. Both hear the router's short [d:yes], and the one who didn't ask keeps quiet. Only the short questions can still collide." },
+          { "check": "near", "ask": "Pull [b:Ben] back to where [a:Ana] hears him. Try both ways there, and choose the one that gets more through.", "done": "Where all hear each other, asking only costs time. So sending at once gets more through." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Listening first helps only if you can hear the others. Ana and Ben are **hidden** from each other, by distance or by thick walls. But what counts is what arrives at the router, and there they meet.",
+          "The way out: let the one speak whom everybody hears. A phone asks for the air with a short **RTS**. The router answers with a **CTS**, which says for how long the air is taken. Whoever hears it keeps quiet for that time.",
+          "This costs a little time for each block. So it is mostly used for long blocks, where a collision would cost much more. Moving one of the devices can help as well."
+        ],
+        "terms": [["Hidden node", "A device that the router hears, but another device doesn't"], ["RTS", "Request to send: the short question"], ["CTS", "Clear to send: the router's yes, heard by everyone around it"]],
+        "more": [
+          "A model: a phone is heard up to the edge of its circle and not beyond it. In truth a signal fades out slowly, and walls bend the circle. Both phones send a lot here, with pauses drawn by lot. The times are chosen so that they can be seen, and aren't to scale.",
+          "If one of two signals is much stronger, a router can often still read that one."
+        ]
+      },
+      "questions": [
+        { "ask": "Ana and Ben don't hear each other, but both hear the router. Ana asks for the air, and the router says yes. Who hears this yes?", "options": ["Both Ana and Ben", "Only Ana", "Only Ben"], "right": 0, "why": ["That is the point of it. Ben couldn't hear Ana's question, but he hears the answer and waits.", "A radio signal goes in all directions, so Ben gets it too.", "Ana hears it as well, and then she sends."] },
+        { "ask": "Two laptops stand 8 m apart with several thick concrete walls between them. A router in the hallway hears both. Can they be hidden from each other?", "options": ["Yes, if the walls weaken their signals enough", "No, at 8 m everyone hears everyone", "No, the router passes on what they send"], "right": 0, "why": ["Hidden doesn't mean far. What counts is how strong one arrives at the other.", "In the open that is so. But each thick wall takes most of the signal away.", "It passes blocks on later. While a laptop sends, the other one has to hear that directly."] },
+        { "ask": "A long block takes 2000 millionths of a second. Asking first takes 100 more. By what percentage does the time grow?", "number": 5, "unit": "%", "hint": "100 out of 2000.", "why": "100 ÷ 2000 = 5%. For a block of 200 it would be 50%, so for short blocks asking isn't worth it." },
+        { "ask": "Two phones on one router are hidden from each other. Would it help if only the router sends more strongly?", "options": ["No, the phones still don't hear each other", "Yes, then all signals get stronger", "Yes, then the phones can hear each other through it"], "right": 0, "why": ["The collisions come from what the phones send. The router's strength changes nothing about that.", "Only its own signals get stronger. What the phones send stays as it was.", "The router sends its own blocks, and doesn't make the phones louder."] }
+      ],
+      "practice": [
+        { "ask": "A short block takes 200 millionths of a second. Asking first takes 100 more. By what percentage does the time grow?", "number": 50, "unit": "%", "hint": "100 out of 200.", "why": "Half as much again. If such a short block breaks, little is lost, so it is sent without asking." },
+        { "ask": "In an open field a phone is heard up to 30 m away. Ana stands 20 m to the left of the router and Ben 20 m to the right. How many meters too far apart are they to hear each other?", "number": 10, "unit": "m", "hint": "How far is it from Ana to Ben?", "why": "They are 40 m apart, and hear each other up to 30 m. The router, at 20 m, hears both." },
+        { "ask": "Three phones stand around a router, and none hears any other. How many pairs are hidden from each other?", "number": 3, "hint": "Ana and Ben are one pair.", "why": "Ana and Ben, Ana and Chi, Ben and Chi. With 4 phones it would be 6 pairs." },
+        { "ask": "Why does it cost less if two short questions collide than if two long blocks do?", "options": ["Less time is lost, since the questions are short", "Questions can't break", "The router can read two questions at once"], "right": 0, "why": ["The air was taken for nothing, but only for a short moment.", "They can, as blocks can.", "Two signals at once mostly can't be read, whether short or long."] },
+        { "ask": "A hidden phone has destroyed Ana's block at the router. How does Ana's phone find out?", "options": ["No answer comes from the router", "It hears the other phone", "The router sends the broken block back"], "right": 0, "why": ["The router answers only blocks that came in whole.", "It can't: that phone is hidden from Ana's.", "It can't read the block, so there is nothing to send back. It stays silent."] },
+        { "ask": "Three devices and the router are in one small room. Should they ask first before every block?", "options": ["No, they all hear each other anyway", "Yes, otherwise all blocks collide", "Yes, asking makes blocks faster"], "right": 0, "why": ["Listening is enough here. Asking would only take up time.", "Listening and a random wait already keep most of them apart.", "Each question and each yes takes time of its own."] }
+      ],
+      "keep": "Listening first doesn't help against someone you can't hear. But the router, heard by all, can give out the turns.",
+      "sources": ["L. Peterson, B. Davie, Computer Networks: A Systems Approach, section 2.7: Wireless Networks", "Wikipedia, Hidden node problem"]
+    },
+    {
+      "id": "wifi-bits",
+      "title": "Close by, more bits fit in",
+      "about": "Walk away from the router and watch the signal blur",
+      "minutes": 5,
+      "plain": "QAM (modulation)",
+      "also": ["qam", "constellation", "modulation", "signal to noise ratio", "snr", "why is wifi slower far away", "mcs", "symbol", "256-qam"],
+      "needs": ["calls-voice-on-wave"],
+      "guess": {
+        "ask": "You walk away from the router, and the Wi-Fi gets slower. What is the main reason?",
+        "options": ["Each step of the wave carries fewer bits", "The waves travel more slowly", "The waves have farther to go"],
+        "right": 0,
+        "then": "The waves are as fast as before, and 20 m extra take them less than a ten-millionth of a second. But from far away fine differences get lost in the noise, so the router sends coarser ones."
+      },
+      "move": {
+        "visual": "computers-wifi-bits",
+        "say": "Each step of the wave is one of the [a:crosses]: the distance from the middle is how high the wave swings, the direction is its timing. The dots are what arrives. Pull the [e:phone], and change the bits.",
+        "tasks": [
+          { "check": "close", "ask": "Stay within 5 m, and raise the bits in each step to 8.", "done": "Now there are 256 crosses to choose from, and each stands for 8 bits. This close, nearly every [d:dot] still lands at its own cross." },
+          { "check": "away", "ask": "Keep 8 bits, and pull the phone to 12 m or more.", "done": "The signal is weaker here, but the noise isn't. The dots often land nearer to another cross, so most steps are [c:misread]." },
+          { "check": "fit", "ask": "Stay there, and find the highest number of bits with under 5% misread.", "done": "Fewer crosses have wider gaps between them. Each step says less, but it can be read." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Wi-Fi sends a wave in short steps. In each step the wave has one height and one timing, and the receiver measures both. This gives a point in the square. With 4 possible points a step carries 2 bits, with 256 points 8 bits.",
+          "**Noise** throws each point a little off. What counts is how strong the signal is compared with it. Router and phone keep testing how many points work.",
+          "So Wi-Fi gets slower in stages as you walk away. A phone far away also holds the air longer for the same data. That slows down those close to the router too."
+        ],
+        "formula": "\\text{points} = 2^{\\text{bits}}",
+        "terms": [["Symbol", "One step of the wave, and all the bits in it"], ["QAM", "The name of this way: quadrature amplitude modulation"], ["Noise", "Weak random signals that are always there, also in the receiver itself"]],
+        "more": [
+          "A model: at 2 m the signal is about 8000 times as strong as the noise (39 dB). Ten times the distance leaves a thousandth of it (30 dB less), as in a house with some walls. The receiver turns both up, so the clouds grow.",
+          "Real Wi-Fi sends many such waves side by side, at slightly different pitches, and adds extra bits with which some errors can be repaired. Wi-Fi 6 goes up to 10 bits in a step and Wi-Fi 7 up to 12, if the signal is very good."
+        ]
+      },
+      "questions": [
+        { "ask": "A router uses 1024 different points. How many bits does each step carry?", "number": 10, "unit": "bits", "hint": "How many times do you have to double 1 to get to 1024?", "why": "2 to the power of 10 is 1024. Four times as many points as 256 bring only 2 more bits." },
+        { "ask": "A router changes from 6 bits in each step to 2. All else stays the same. How many times as long does a file take?", "number": 3, "hint": "How many steps does it need for 6 bits now?", "why": "For the same bits it needs 6 ÷ 2 = 3 times as many steps." },
+        { "ask": "Why doesn't a router use 256 points everywhere?", "options": ["Far away the noise would mix up such close points", "It would use up too many waves", "Phones can't count that far"], "right": 0, "why": ["The gaps are small. They have to be wider than what the noise throws the points off.", "The number of waves stays the same. Each only has finer differences.", "They can tell 256 points apart well, if the signal is good enough."] },
+        { "ask": "Someone loads a film at the far end of the garden. Why can that slow down the laptop right next to the router?", "options": ["The far phone holds the shared air longer for the same data", "The router has to turn its antenna to the garden", "The laptop now gets fewer bits in each step, too"], "right": 0, "why": ["With few bits in each step it needs many steps, and nobody else can send during them.", "Most home routers have antennas that don't turn. They send all around.", "The router chooses the number for each device on its own. The laptop keeps its many bits, but gets fewer turns."] }
+      ],
+      "practice": [
+        { "ask": "A router sends 48 waves side by side. Each carries 6 bits in a step. How many bits is that in one step altogether?", "number": 288, "unit": "bits", "hint": "48 · 6.", "why": "48 · 6 = 288. Some of them are extra bits for repairing errors." },
+        { "ask": "A step lasts 4 millionths of a second. How many steps fit into one thousandth of a second?", "number": 250, "hint": "One thousandth is 1000 millionths.", "why": "1000 ÷ 4 = 250, which makes 250 000 steps in a second." },
+        { "ask": "With 8 bits in each step a file takes 10 s. You walk away, and only 4 bits work. How many seconds does it take now, if nothing else changes?", "number": 20, "unit": "s", "hint": "Half as many bits in each step.", "why": "It needs twice as many steps: 2 · 10 s = 20 s." },
+        { "ask": "You don't move, but a device nearby starts to make radio noise on your channel. What does the router do?", "options": ["It uses fewer points, as if you were farther away", "It uses more points to drown the noise", "Nothing, as the distance is the same"], "right": 0, "why": ["What counts is the signal compared with the noise. More noise does the same as a weaker signal.", "More points stand closer together and get mixed up even more.", "Distance matters only because it weakens the signal. Noise spoils the comparison as well."] },
+        { "ask": "Both the signal and the noise get half as strong. What happens to the number of misread steps?", "options": ["It stays about the same", "It doubles", "It falls to half"], "right": 0, "why": ["Turned up again, both look as before. Only how they compare counts.", "That would need more noise compared with the signal. Here both changed alike.", "That would need less noise compared with the signal. Here both changed alike."] },
+        { "ask": "In a picture of received points, each cloud is clearly apart from the next. What can the router try?", "options": ["More points, for more speed", "Fewer points, to be safe", "Another channel"], "right": 0, "why": ["There is still room between the clouds, so finer differences can be read.", "That would only make it slower, as nothing gets mixed up now.", "This one is fine, as the clouds show."] }
+      ],
+      "keep": "Near the router each step of the wave can carry more bits. Farther away fine differences get lost in the noise.",
+      "sources": ["L. Peterson, B. Davie, Computer Networks: A Systems Approach, section 2.7: Wireless Networks", "Wikipedia, IEEE 802.11a-1999: 48 carriers, steps of 4 µs, 2 to 64 points", "Wikipedia, IEEE 802.11be: 4096-QAM with 12 bits"]
+    },
+    {
+      "id": "wifi-walls",
+      "title": "The bad corner at home",
+      "about": "Pull a router through a flat with six rooms",
+      "minutes": 5,
+      "plain": "Signal loss through walls",
+      "also": ["wifi dead zone", "weak wifi signal", "where to put the router", "router placement", "5 ghz or 2.4 ghz", "access point", "mesh wifi", "repeater", "attenuation", "concrete wall"],
+      "needs": [],
+      "guess": {
+        "ask": "In the bedroom, behind two concrete walls, a phone still gets Wi-Fi at 2.4 GHz, but not at 5 GHz. The router sends both equally strongly. Why?",
+        "options": ["Concrete takes more away from waves that swing faster", "Waves of 5 GHz are slower", "5 GHz is meant only for devices with a cable"],
+        "right": 0,
+        "then": "In concrete, 5 GHz loses almost twice as many decibels as 2.4 GHz. Behind one wall that may not matter. Behind two, little is left."
+      },
+      "move": {
+        "visual": "computers-wifi-walls",
+        "say": "A flat from above: [d:strong], [b:weak] and [c:hardly any] signal. Thick lines are concrete, thin ones plasterboard. Pull the [e:router].",
+        "tasks": [
+          { "check": "all", "ask": "Pull the [e:router] to where the signal is strong at all six phones.", "done": "From here the straight way to each phone leads through two thick walls at most. At 2.4 GHz enough of the signal is left." },
+          { "check": "four", "ask": "Change to **5 GHz**, and find a place where at least four phones have a strong signal.", "done": "Concrete takes more from 5 GHz. One router can't serve all six rooms here: even the best place reaches five." },
+          { "check": "both", "ask": "Add a second access point, and get all six phones to a strong signal at 5 GHz.", "done": "For each phone there is now a router or an access point with one thick wall in between at most." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A signal gets weaker for two reasons. It **spreads out**: at twice the distance a quarter is left, which is 6 dB less. And **walls** swallow a part of it. Light walls take very little, concrete takes a lot.",
+          "20 cm of concrete take about 13 dB at 2.4 GHz, and about 24 dB at 5 GHz. In return there is more room at 5 GHz, so close to the router it is often faster.",
+          "So a router does best in the middle, with few thick walls around it. If one place isn't enough, a second access point helps, best with a cable to the router."
+        ],
+        "formula": ["\\text{13 dB less} \\approx \\frac{1}{20}", "\\text{24 dB less} \\approx \\frac{1}{250}"],
+        "terms": [["dB (decibel)", "Compares two strengths. 10 dB less is a tenth, 20 dB less a hundredth"], ["Access point", "The part of a router that sends and receives by radio. There can be several in one network"]],
+        "more": [
+          "A model: only the straight way counts. Real waves also bounce off walls and come in through doors, and real walls differ. Strong means −65 dBm or more here, and hardly any less than −75 dBm: these two limits are chosen for the drawing.",
+          "Metal blocks even more than concrete: a fridge, a metal door. The thin metal coating of some windows weakens radio as well. An access point that is linked by radio has to send everything twice, which takes up air time."
+        ]
+      },
+      "questions": [
+        { "ask": "A signal passes through two concrete walls. Each takes 13 dB. How many dB is that together?", "number": 26, "unit": "dB", "hint": "Decibels add up.", "why": "13 + 13 = 26 dB. Each wall leaves a twentieth, so both together leave about a four-hundredth." },
+        { "ask": "In the open, twice the distance takes 6 dB away. How many dB does a signal lose from 2 m to 16 m?", "number": 18, "unit": "dB", "hint": "2, 4, 8, 16: how many times does it double?", "why": "It doubles 3 times: 3 · 6 dB = 18 dB. One concrete wall can take more than that at 5 GHz." },
+        { "ask": "A phone is in the same room as the router, and a speaker stands behind two concrete walls. Which bands suit them?", "options": ["5 GHz for the phone, 2.4 GHz for the speaker", "2.4 GHz for the phone, 5 GHz for the speaker", "5 GHz for both"], "right": 0, "why": ["Close by, the larger band is often faster. Through thick walls 2.4 GHz loses less.", "Through two such walls 5 GHz loses about 48 dB, which is a lot for the speaker.", "For the phone that is fine, but the two walls take about 48 dB from the speaker's signal."] },
+        { "ask": "The connection comes in at one end of a long flat with concrete walls. What helps most in the last room, at 5 GHz?", "options": ["A cable to an access point near that room", "Turning the router around", "A second phone in that room"], "right": 0, "why": ["The signal then starts behind the thick walls.", "Its antennas send nearly all around, so this changes little about the walls.", "It would get as little signal as the first one."] }
+      ],
+      "practice": [
+        { "ask": "A router sends 100 mW. A wall takes 20 dB, which leaves a hundredth. How many mW come out behind it, leaving the distance aside?", "number": 1, "unit": "mW", "hint": "100 divided by 100.", "why": "1 mW. That is still enough: a phone can use signals that are far smaller than a millionth of a milliwatt." },
+        { "ask": "In front of a wall a phone measures −50 dBm. The wall takes 24 dB. What does it measure behind the wall?", "number": -74, "unit": "dBm", "hint": "24 less than −50.", "why": "−50 − 24 = −74 dBm. The more negative the number, the weaker the signal." },
+        { "ask": "In the open, a quarter of the signal is left at twice the distance. At 3 m you have a certain strength. What part of it is left at 12 m? Give the number that belongs in 1/?.", "number": 16, "hint": "3 to 6 m, then 6 to 12 m.", "why": "A quarter of a quarter is a sixteenth." },
+        { "ask": "Someone puts a repeater, linked by radio, right into the corner without Wi-Fi. Why does that help little?", "options": ["It hears the router as badly as you do", "Repeaters work only with a cable", "Two signals in one room cancel each other out"], "right": 0, "why": ["It can only pass on what it gets. About halfway it would hear the router well and still reach the corner.", "With a cable it is better, but it does work by radio, if it stands where the signal is still good.", "The devices take turns in the air, so this isn't the trouble."] },
+        { "ask": "At 5 GHz the neighbors' networks often disturb yours less than at 2.4 GHz. What do the walls have to do with it?", "options": ["They weaken the neighbors' signals more as well", "They turn 5 GHz into 2.4 GHz", "Nothing, walls only hold back your own signal"], "right": 0, "why": ["What keeps your signal in also keeps theirs out.", "A wall makes a wave weaker, but it swings as often as before.", "A wall doesn't know where a wave comes from. It works in both directions."] },
+        { "ask": "Two walls of equal thickness: one of plasterboard, one of concrete. Which one should lie between the router and the desk, if you can choose?", "options": ["The one of plasterboard", "The one of concrete", "It makes no difference"], "right": 0, "why": ["For the same thickness, plasterboard takes only about a third as many decibels.", "Concrete takes about three times as many decibels for the same thickness.", "The material matters a lot, as does the thickness."] }
+      ],
+      "keep": "Distance and thick walls weaken Wi-Fi, and 5 GHz more than 2.4 GHz. So put the router in the middle, or add a second access point.",
+      "sources": ["Recommendation ITU-R P.2040-2 (2021), Effects of building materials and structures on radiowave propagation above about 100 MHz, equation 27a and table 3", "Recommendation ITU-R P.1238-11 (2021), Propagation data and prediction methods for the planning of indoor radiocommunication systems"]
+    }
+  ]
+}
