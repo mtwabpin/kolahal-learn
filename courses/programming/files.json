@@ -1,0 +1,531 @@
+{
+  "id": "files",
+  "title": "How files are stored",
+  "about": "Blocks, names, free space, and what happens when the power goes out",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "file-blocks",
+      "title": "A file is blocks and a list",
+      "about": "Pull a file longer and watch the disk",
+      "minutes": 4,
+      "guess": {
+        "ask": "You save a note of 2500 letters, which is 2500 bytes. How much of the disk is taken for it?",
+        "options": ["Exactly 2500 bytes", "One fixed piece, often 4096 bytes", "Nothing, until the file is larger"],
+        "right": 1,
+        "then": "A disk is handed out in pieces of a fixed size. A small file gets a whole piece, and the rest of it stays empty."
+      },
+      "move": {
+        "visual": "programming-file-blocks",
+        "say": "Pull the end of the [a:file]. The disk has 12 numbered blocks of 4 KB each. Gray ones belong to other files.",
+        "tasks": [
+          { "check": "three", "ask": "Pull the file longer until its list has 3 numbers.", "done": "The [e:list] says where the parts are, in order: part 1 in block 2, part 2 in block 3, part 3 in block 5. They needn't lie side by side." },
+          { "check": "full", "ask": "Fill exactly 4 blocks, with nothing left empty.", "done": "16 KB in 4 blocks of 4 KB. This only works out when the size is a multiple of 4 KB." },
+          { "check": "over", "ask": "Now make the file 1 KB longer than that.", "done": "17 KB take 5 blocks, which is 20 KB of the disk. The last block has 1 KB in it, and 3 KB stay empty." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **file system** is the part of an operating system that keeps files on a disk. To it, the disk is a long row of numbered **blocks** of the same size, often 4 KB.",
+          "A [a:file] is cut into parts that fit into blocks. The numbers of its blocks are kept in a [e:list]. On Linux and macOS the record with this list is called an **inode**.",
+          "Here each block belongs to one file only, so the last block of a file is rarely full. That is why a computer can show two numbers for a file: its size, and its size on the disk."
+        ],
+        "formula": "\\text{blocks} = \\frac{\\a{\\text{size of the file}}}{\\text{size of a block}} \\text{, rounded up}",
+        "terms": [
+          ["Block", "The smallest piece of a disk that a file system hands out"],
+          ["Inode", "The record of a file: its size, its times and the list of its blocks"]
+        ],
+        "more": [
+          "Real disks have millions of blocks, and a long list fills blocks of its own. NTFS and btrfs keep very small files beside their record, without a block of their own. ZFS has blocks of different sizes, often up to 128 KB.",
+          "A block number is what the file system sees. An SSD has a map of its own inside and puts \"block 5\" wherever it has room."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Blocks have 4 KB. How many blocks does a file of 30 KB need?",
+          "number": 8,
+          "hint": "7 blocks hold 28 KB.",
+          "why": "30 ÷ 4 = 7.5, and there are no half blocks: 8."
+        },
+        {
+          "ask": "A file has 9 KB, and blocks have 4 KB. How many KB of its last block stay empty?",
+          "number": 3,
+          "unit": "KB",
+          "hint": "How much do its blocks hold together?",
+          "why": "It needs 3 blocks, which hold 12 KB. 12 − 9 = 3."
+        },
+        {
+          "ask": "The list of a file says 7, 2, 9. Where is the beginning of the file?",
+          "options": ["In block 2, the lowest number", "In block 7, the first in the list", "In block 9, the last in the list"],
+          "right": 1,
+          "why": ["The order of the list counts, not the size of the numbers.", "The list has the blocks in the order of the file.", "That is where the file ends."]
+        },
+        {
+          "ask": "A folder has 1000 files of 1 KB each. Blocks have 4 KB. About how much of the disk do the contents of these files take?",
+          "options": ["1000 KB", "4000 KB", "250 KB"],
+          "right": 1,
+          "why": ["That is the sum of their sizes. But each of them takes a whole block.", "1000 blocks of 4 KB. Three quarters of that is empty.", "For that, four files would have to share a block. A block belongs to one file."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A file system has blocks of 4 KB. How many KB of the disk does a file of 21 KB take?",
+          "number": 24,
+          "unit": "KB",
+          "hint": "First count the blocks.",
+          "why": "21 ÷ 4 = 5.25, so 6 blocks. 6 · 4 = 24 KB."
+        },
+        {
+          "ask": "A file of 10 KB grows to 12 KB. Blocks have 4 KB. How many more blocks does it need?",
+          "number": 0,
+          "hint": "How many blocks does it have before, and how many after?",
+          "why": "10 KB need 3 blocks, and 3 blocks hold 12 KB. The 2 KB fit into the last one."
+        },
+        {
+          "ask": "What does a file system need to find the whole content of a file?",
+          "options": ["Only the number of its first block", "The list of its blocks, in order", "Only its size"],
+          "right": 1,
+          "why": ["The next parts can be anywhere on the disk.", "With the list it can read one part after another, wherever they lie.", "The size says how much there is, but not where."]
+        },
+        {
+          "ask": "A computer shows: size 6 KB, on the disk 8 KB. What are the other 2 KB?",
+          "options": ["A spare copy of the file's beginning", "Room at the end of the last block", "The name of the file"],
+          "right": 1,
+          "why": ["No copy is made. 2 blocks of 4 KB were taken, and 6 KB are in them.", "The file has 2 blocks of 4 KB, and the second is only half full.", "The name is in the folder, not in the blocks of the file."]
+        },
+        {
+          "ask": "A disk could have blocks of 4 KB or of 64 KB. 100 files of 2 KB each are to be saved. How many KB more do they take with the large blocks?",
+          "number": 6000,
+          "unit": "KB",
+          "hint": "Each file takes one block in both cases.",
+          "why": "100 · 64 = 6400 KB against 100 · 4 = 400 KB. That is 6000 KB more."
+        },
+        {
+          "ask": "The list of a file is 4, 5, 9, and blocks have 4 KB. In which block is the 6th KB of the file?",
+          "number": 5,
+          "hint": "Which KB are in the first part?",
+          "why": "The first part has KB 1 to 4, the second KB 5 to 8. The second number in the list is 5."
+        }
+      ],
+      "keep": "A file is a list of numbered blocks. The blocks can lie anywhere, and the last one is rarely full.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapter File System Implementation", "Linux manual pages: inode(7)"]
+    },
+    {
+      "id": "file-names",
+      "title": "A name is only a pointer",
+      "about": "Move, copy and name files twice",
+      "minutes": 5,
+      "guess": {
+        "ask": "You move a film of 4 GB to another folder on the same disk. It is done at once. Why?",
+        "options": ["The disk is that fast", "Only the name was moved", "It is still being moved in the background"],
+        "right": 1,
+        "then": "The blocks of the film stay where they are. What changes is a line in two folders."
+      },
+      "move": {
+        "visual": "programming-file-names",
+        "say": "Pull a name to the other folder, or pull the end of its arrow to another file. At the bottom is the disk.",
+        "tasks": [
+          { "check": "move", "ask": "Pull the name sea.jpg into the folder Trip.", "done": "The name is in another folder now and still points to the same file. None of the file's blocks was written." },
+          { "check": "copy", "ask": "Make a copy of sea.jpg.", "done": "A copy is a second file with [b:blocks of its own]. All 3 had to be read and written." },
+          { "check": "two", "ask": "Pull the arrows so that both names point to the same file.", "done": "One file with two names. The other file has no name any more, so its blocks are free again." },
+          { "check": "one", "ask": "While both names point to one file, delete copy.jpg.", "done": "Only the name is gone. The file still has one, so its blocks stay." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **folder** is a list too: of names, and for each name the number of a file. The name isn't in the file. It only **points** to it.",
+          "So moving a file inside one disk takes the same short time for a note and for a film: a line is taken out of one folder and written into the other. A **copy** needs new blocks for all of the content.",
+          "Two names can point to the same file. Each of them is called a **hard link**. None of them is \"the real one\". The file counts its names, and when the last one is deleted, its blocks become free."
+        ],
+        "terms": [
+          ["Folder", "A list of names, each with the number of a file. Also called a directory"],
+          ["Hard link", "A name that points directly to a file. A file can have several"]
+        ],
+        "more": [
+          "To another disk a file can't be moved in this way, as the numbers hold for one file system only. It is copied, and the first one is deleted. One disk can hold several file systems.",
+          "A symbolic link is something else: a small file with the path of another one. It leads nowhere when that one is renamed. A file that a program has open stays until the program closes it, also without a name. And some file systems don't copy the blocks for a copy: that is in the chapter \"Copy on write\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "You rename a video of 2 GB. How much of its content is written to the disk?",
+          "options": ["All 2 GB", "None", "The first block"],
+          "right": 1,
+          "why": ["The content doesn't change, and it stays in its blocks.", "The name is in the folder. Only that is changed.", "The name isn't in any of the video's blocks."]
+        },
+        {
+          "ask": "A file has 3 names. You delete 2 of them. What happens to its blocks?",
+          "options": ["They stay as they are", "Two thirds of them become free", "They all become free"],
+          "right": 0,
+          "why": ["One name still points to the file.", "All names point to the whole file, not to parts of it.", "This happens only when the last name goes."]
+        },
+        {
+          "ask": "Two names, a.txt and b.txt, point to the same file. You open a.txt, add a line and save it into the same file. What does b.txt show?",
+          "options": ["The text without the new line", "The text with the new line", "Nothing, its file is gone"],
+          "right": 1,
+          "why": ["There is no second text. There are two names for one.", "Both names lead to the same blocks.", "The file is there, and it has two names."]
+        },
+        {
+          "ask": "A folder has a file of 500 blocks. You make one full copy and one further hard link of the first file. How many blocks do the contents take in all?",
+          "number": 1000,
+          "hint": "Which of the two needs blocks for the content?",
+          "why": "500 for the file, 500 for the copy. The hard link is one more name and needs none for the content."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "You move a film from the phone to a memory card. This takes minutes. Why isn't it done at once, as between two folders of the phone?",
+          "options": ["The card is another disk, so all blocks have to be copied", "Names on a card are longer", "The film is made smaller for the card"],
+          "right": 0,
+          "why": ["A name on the card can only point to blocks of the card.", "The length of a name hardly matters. The content takes the time.", "Moving doesn't change the content."]
+        },
+        {
+          "ask": "Where is the name of a file kept?",
+          "options": ["In the first block of the file", "In the folder", "In every block of the file"],
+          "right": 1,
+          "why": ["The blocks have only the content. So a file can have two names.", "A folder is a list of names with the number of a file for each.", "Then renaming a film would take minutes."]
+        },
+        {
+          "ask": "A file has one name. Then 4 further hard links are made, and 2 names are deleted. How many names must still be deleted until its blocks become free?",
+          "number": 3,
+          "hint": "How many names are there in the end?",
+          "why": "1 + 4 − 2 = 3 names are left. With the last of them the blocks become free."
+        },
+        {
+          "ask": "A disk writes 200 MB each second. How many seconds does it need at least to write a full copy of a film of 3000 MB?",
+          "number": 15,
+          "unit": "s",
+          "hint": "All of its blocks have to be written again.",
+          "why": "3000 ÷ 200 = 15 s. Moving it to another folder of the same disk needs none of this."
+        },
+        {
+          "ask": "You have a hard link to a photo and think of it as your backup. Then the blocks of the photo are damaged. What do you have?",
+          "options": ["A good photo under the second name", "The same damaged photo under both names", "A good photo under the older name"],
+          "right": 1,
+          "why": ["The second name points to the same blocks.", "There is only one file. A second name is no second copy.", "All names of a file are equal and lead to the same blocks."]
+        },
+        {
+          "ask": "A folder with 10 000 photos is renamed. What has to be changed?",
+          "options": ["The name of each photo", "One line in the folder that it is in", "The inode of each photo"],
+          "right": 1,
+          "why": ["The photos keep their names. They don't know the folder's name.", "A folder has a name and a number in the folder above it. Only this name changes.", "Nothing about the photos has changed."]
+        }
+      ],
+      "keep": "A name only points to a file. Moving changes the pointer, copying writes all the blocks again.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapter Files and Directories", "Linux manual pages: link(2), unlink(2), rename(2)"]
+    },
+    {
+      "id": "free-space-map",
+      "title": "Where is there room?",
+      "about": "Pull files off the disk and into its gaps",
+      "minutes": 5,
+      "guess": {
+        "ask": "You delete a photo for good, also from the bin. What happens to its blocks on the disk at that moment?",
+        "options": ["They are filled with zeros", "They are marked as free, and their content stays", "They are cut out, and the others move together"],
+        "right": 1,
+        "then": "Deleting changes a mark in a map. The old content stays until something else is written there."
+      },
+      "move": {
+        "visual": "programming-free-map",
+        "say": "Pull a [a:file] up to the bin to delete it. Pull the [b:waiting file F] down to save it. It needs 6 blocks.",
+        "tasks": [
+          { "check": "gone", "ask": "Delete file B. Look at its blocks and at the map.", "done": "In the map, 3 more squares are empty now. But the letters are still in blocks 4 to 6: nobody has written over them." },
+          { "check": "pieces", "ask": "Save file F on the disk.", "done": "No gap has 6 blocks, so F lies in 2 pieces. It was written over what was left of B: now B is really gone." },
+          { "check": "whole", "ask": "Get F into one piece. Take it off the disk, make a larger gap, and save it again.", "done": "With a gap of 6 blocks or more, F lies in one piece. Its list is short: the first and the last block say it all." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A file system has a **map of free space**: one mark for each block, free or taken. Saving looks for gaps in it. Deleting sets marks to free.",
+          "When no gap is large enough, a file is saved in pieces. This is **fragmentation**. A hard disk loses some milliseconds at each jump to another piece, an SSD hardly any time.",
+          "A piece of blocks in a row is an **extent**. Instead of 1000 numbers, the list needs only the first block and how many there are."
+        ],
+        "terms": [
+          ["Free space map", "The record of which blocks are free"],
+          ["Fragmentation", "Files lie in many pieces"],
+          ["Extent", "A run of blocks side by side, kept as its start and its length"]
+        ],
+        "more": [
+          "So deleted files can often be brought back with a tool, as long as nothing was written over them. On an SSD this mostly fails: the system tells the drive which blocks are free, and the drive soon clears them. Whoever gives a device away should use its full reset.",
+          "The drawing looks for a gap in a simple way. Real file systems leave room beside files that may grow, and spread folders over the disk, so that large gaps remain."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A map has one bit for each block. Blocks have 4 KB. How many KB of the disk does one byte of the map, which is 8 bits, stand for?",
+          "number": 32,
+          "unit": "KB",
+          "hint": "8 bits are 8 blocks.",
+          "why": "8 blocks · 4 KB = 32 KB. So the map is tiny next to the disk."
+        },
+        {
+          "ask": "You deleted an important file by mistake. What should you do first?",
+          "options": ["Write nothing more to this disk", "Save a new file with the same name", "Fill the disk, so that the file comes up again"],
+          "right": 0,
+          "why": ["Its blocks are free now. Anything that is saved may be written over them.", "A new file may take exactly the blocks of the old one.", "This would write over every block that was free, and so over the file."]
+        },
+        {
+          "ask": "The list of a file says: blocks 10 to 14, 30 to 31, 50. How many blocks does the file have?",
+          "number": 8,
+          "hint": "From 10 to 14 are 5 blocks, not 4.",
+          "why": "5 + 2 + 1 = 8, in 3 extents."
+        },
+        {
+          "ask": "A disk has 20 free blocks, but no two of them are side by side. A file needs 5 blocks. What happens?",
+          "options": ["It can't be saved", "It is saved in 5 pieces", "Other files are moved first to make room"],
+          "right": 1,
+          "why": ["There is enough room. It is only not in one place.", "A file's list can point to any blocks.", "That isn't needed. The pieces can lie anywhere."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A file of 100 blocks lies in 4 pieces. Going to the start of each piece takes a hard disk 10 ms. How many ms go into finding the 4 pieces?",
+          "number": 40,
+          "unit": "ms",
+          "hint": "One way for each piece.",
+          "why": "4 · 10 ms = 40 ms. In one piece it would be 10 ms."
+        },
+        {
+          "ask": "Why is deleting a film as fast as deleting a note?",
+          "options": ["Only the name and some marks are changed", "The film's blocks are cleared all at once", "Films are kept in a single block"],
+          "right": 0,
+          "why": ["The content isn't touched, so its size hardly matters.", "They aren't cleared at all. They are only marked as free.", "A film has many thousands of blocks."]
+        },
+        {
+          "ask": "A disk has 1000 blocks. 640 are taken. A file of 50 blocks is deleted and one of 120 blocks is saved. How many blocks are free then?",
+          "number": 290,
+          "hint": "Work out how many are taken in the end.",
+          "why": "640 − 50 + 120 = 710 taken. 1000 − 710 = 290."
+        },
+        {
+          "ask": "What does an extent \"from 200, 50 blocks\" stand for?",
+          "options": ["Blocks 200 to 250", "Blocks 200 to 249", "Blocks 50 to 200"],
+          "right": 1,
+          "why": ["That would be 51 blocks. Count the first one too.", "200 is the first, and 49 more follow.", "50 is how many there are, not where they start."]
+        },
+        {
+          "ask": "You sell an old computer. All your files are deleted and the bin is empty. Can the buyer still find something of yours?",
+          "options": ["No, deleted is deleted", "Possibly, as far as nothing was written over it", "Only the names, never the content"],
+          "right": 1,
+          "why": ["Deleting only marks the blocks as free.", "The content may still be in the blocks. So the drive should be reset or erased in full before it is sold.", "It is the other way around at times: the content is there, and the name is gone."]
+        },
+        {
+          "ask": "These blocks are free: 3, 4, 8, 9, 10, 15. A file of 5 blocks is saved into the largest gaps first. Into how many pieces is it cut?",
+          "number": 2,
+          "hint": "Which blocks are side by side?",
+          "why": "The gaps have 2, 3 and 1 blocks. The largest two, 8 to 10 and 3 to 4, hold 5 together."
+        }
+      ],
+      "keep": "Deleting only marks blocks as free. Their content stays until something else is written over it.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapters File System Implementation and Free-Space Management", "Linux kernel documentation: ext4 Data Structures and Algorithms"]
+    },
+    {
+      "id": "power-cut",
+      "title": "The power goes out in the middle",
+      "about": "Stop a save at any moment and read what is left",
+      "minutes": 5,
+      "guess": {
+        "ask": "A file says 1998, and each digit lies in a block of its own. While 2015 is written over it, the power goes out. What can the file say afterwards?",
+        "options": ["1998 or 2015, nothing else", "Also something like 2098", "Nothing, as the file is always lost"],
+        "right": 1,
+        "then": "Blocks are written one after another. If it stops in between, the first ones are new and the others are old."
+      },
+      "move": {
+        "visual": "programming-power-cut",
+        "say": "Pull the **flash** to the moment when the power goes out. Each block here holds one digit. What is [d:green] was written before that.",
+        "tasks": [
+          { "check": "half", "ask": "Let the power go out while 2015 is written over 1998.", "done": "The number is neither the old nor the new one. And nothing shows that it is wrong." },
+          { "check": "foreign", "ask": "**List first**: a fifth digit is added in block 8. Find a moment at which the file has a wrong digit.", "done": "The list points to block 8 already, but the digit isn't there yet. So the file shows what a [c:deleted file] left behind." },
+          { "check": "safe", "ask": "**Data first**: let the power go out after the data is written, but before the list is.", "done": "The file is as it was before. The new digit is lost, but nothing in the file is wrong." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A disk writes one block after another. One save may need many writes. When the power goes out, some are done and others are not.",
+          "**Overwriting in place** is the dangerous case. The old block is gone as soon as the new one is written, so in the middle there is [c:no whole version], neither the old nor the new.",
+          "When something is **added**, the order helps: first the [d:data], then the [e:list] that points to it. A pointer should never point to something that isn't there yet."
+        ],
+        "terms": [
+          ["Overwriting in place", "Writing new content into the same blocks as the old"],
+          ["Consistent", "Nothing contradicts itself: each list points to blocks that hold what they should, and the map agrees"]
+        ],
+        "more": [
+          "With data first there may be a block that the map calls taken, though no list has it. This wastes room, but does no harm. A check of the whole disk finds such blocks, and on a large disk it can take hours.",
+          "In the drawing a block is written in full or not at all. Real systems and drives also change the order of writes to save time, so a file system has to ask the drive to finish one before it starts the next."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A file says 4 7 2, a digit in each block. It is overwritten from left to right with 5 1 6. The power goes out after 2 writes. Which number does it say?",
+          "number": 512,
+          "hint": "Two digits are new, and the last one is old.",
+          "why": "5 and 1 are written, 2 is still the old one: 512."
+        },
+        {
+          "ask": "Something is added to the end of a file. Which order of the writes is safer?",
+          "options": ["First the data, then the list", "First the list, then the data"],
+          "right": 0,
+          "why": ["If it stops in between, the list still describes the old file, and that one is whole.", "If it stops in between, the list points to a block with something else in it."]
+        },
+        {
+          "ask": "After a power cut, a block is marked as taken in the map, but no file has it in its list. What is the harm?",
+          "options": ["A file shows wrong content", "Some room can't be used", "The block is given to two files"],
+          "right": 1,
+          "why": ["No list points to this block, so no file shows it.", "Nobody uses it, and nobody gets it, until the disk is checked.", "This could happen in the opposite case: a file has the block, but the map says it is free."]
+        },
+        {
+          "ask": "A file of 6 blocks is overwritten in place, and all 6 change. After how many of the moments between two writes would a power cut leave a mix of old and new?",
+          "number": 5,
+          "hint": "After 0 writes all is old, after 6 all is new.",
+          "why": "After 1, 2, 3, 4 or 5 writes: 5 moments."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Why can't a file of 10 blocks be overwritten \"in one moment\"?",
+          "options": ["The blocks are written one after another", "A file must be deleted before it is written", "The list has room for one number only"],
+          "right": 0,
+          "why": ["So there are moments in which a part is new and the rest is old.", "It can be written over without that.", "A list has as many numbers as the file has blocks."]
+        },
+        {
+          "ask": "A file says LAMP, one letter in each block. CORN is written over it from left to right. The power goes out after 1 write. What does the file say?",
+          "options": ["LAMP", "CAMP", "COMP", "CORN"],
+          "right": 1,
+          "why": ["One letter was written already.", "C is new, and A, M, P are old. It is even a word, so nobody notices.", "That is after 2 writes.", "That is after all 4 writes."]
+        },
+        {
+          "ask": "A list already points to a new block, but the map still says that the block is free. What may happen later?",
+          "options": ["The block is given to a second file as well", "The block can never be used again", "The file gets a second name"],
+          "right": 0,
+          "why": ["The map is where the file system looks for room. Then two files write over each other.", "That is the opposite case: marked as taken, but in no list.", "Names are in folders. They have nothing to do with the map."]
+        },
+        {
+          "ask": "A write of one block takes 2 ms. A file of 50 blocks is overwritten. For how many ms in all is it possible that a power cut leaves a mix? Count from the end of the first write to the end of the last.",
+          "number": 98,
+          "unit": "ms",
+          "hint": "How many writes lie between these two moments?",
+          "why": "49 writes follow the first one: 49 · 2 ms = 98 ms."
+        },
+        {
+          "ask": "A bank keeps the sums of two accounts in two blocks. 100 is to go from A to B. A is written first, then the power goes out. What is on the disk?",
+          "options": ["100 is missing", "100 is there twice", "All is as before"],
+          "right": 0,
+          "why": ["A has 100 less already, and B hasn't got it yet.", "That happens when B is written first.", "The first write was done."]
+        },
+        {
+          "ask": "Why is a mix of old and new often worse than a file that is lost?",
+          "options": ["It takes more room", "It can look right, so nobody notices", "It can't be deleted"],
+          "right": 1,
+          "why": ["It takes as many blocks as before.", "A missing file is noticed and brought back from a backup. A wrong number is used.", "It is a file like any other."]
+        }
+      ],
+      "keep": "A save is many writes. If it stops in the middle, overwriting in place leaves half old and half new.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapter Crash Consistency: FSCK and Journaling", "Linux manual pages: fsync(2)"]
+    },
+    {
+      "id": "write-journal",
+      "title": "A diary before the work",
+      "about": "Write it down first, then do it",
+      "minutes": 5,
+      "guess": {
+        "ask": "A computer loses power in the middle of a save. Seconds after the next start its file system is in order. How does it know what was left undone?",
+        "options": ["It had written down beforehand what it was about to do", "It compares all files with a copy on the internet", "It guesses from the content of the files"],
+        "right": 0,
+        "then": "It keeps a diary on the disk: first the plan, then the work. After a power cut it reads the diary."
+      },
+      "move": {
+        "visual": "programming-write-journal",
+        "say": "The [a:file] says 19 and should say 20. Pull the next write to the disk, or press **Next write**. Cut the power when you like.",
+        "tasks": [
+          { "check": "dropped", "ask": "Write something into the [b:journal], but cut the power before its \"ok\" is there. Then turn it on again.", "done": "Without the ok the journal may be incomplete, so it is thrown away. The file still says 19: old, but whole." },
+          { "check": "again", "ask": "Start again. This time cut the power right after the \"ok\" is written.", "done": "With the ok the plan is complete. The computer carried it out at the start, and the file says 20." },
+          { "check": "half", "ask": "Start again. Cut the power while the file says 29, half old and half new.", "done": "The mix was on the disk, but the whole plan was in the journal. It was done once more from the beginning, and the file says 20." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A file system with a **journal** keeps some blocks for a diary. First it writes there what will change, and where. Then comes an **ok**, called the commit. Only then are the blocks written to their places.",
+          "At the next start it looks into the journal. A plan [b:with its ok] is carried out from the beginning: the **replay**. A plan without it is thrown away. So what goes through the journal happens in full or not at all.",
+          "The price: what goes through the journal is written **twice**. So most file systems put only lists, maps and folders there, and not the content of files."
+        ],
+        "formula": "\\b{\\text{plan}} \\to \\b{\\text{ok}} \\to \\a{\\text{places}}",
+        "terms": [
+          ["Journal", "A diary of the changes to come"],
+          ["Commit", "The mark that a plan is complete"],
+          ["Metadata", "Data about files: lists, maps, folders, sizes"]
+        ],
+        "more": [
+          "ext4 and XFS on Linux and NTFS on Windows overwrite in place and have a journal, as usually set up for metadata only. So after a power cut the lists are right, but an overwritten file can be a mix. In the drawing the content is in the journal too.",
+          "Databases do the same: write-ahead logging."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "After a power cut the journal has two entries, but no ok. What does the file system do at the next start?",
+          "options": ["It carries out the two entries", "It throws them away", "It asks the person what to do"],
+          "right": 1,
+          "why": ["There might have been a third. Then the change would be only half done.", "Nothing has been written to the places yet, so the old version is whole.", "It can decide by itself: no ok means not complete."]
+        },
+        {
+          "ask": "Of 4 writes to their places, 3 were done before the power went out. The journal is complete, with its ok. How many writes to places does the replay do?",
+          "number": 4,
+          "hint": "Does the journal know how far the work had got?",
+          "why": "All 4, from the beginning. Writing the same thing a second time does no harm."
+        },
+        {
+          "ask": "A change of 10 blocks goes through the journal, with 1 more block for the ok. How many blocks are written in all?",
+          "number": 21,
+          "hint": "First to the journal, then to their places.",
+          "why": "10 + 1 in the journal and 10 in their places: 21."
+        },
+        {
+          "ask": "Why does the ok have to come after the entries, and not before?",
+          "options": ["It says that all entries are there", "It is larger than the entries", "It is easier to find at the end"],
+          "right": 0,
+          "why": ["If it came first, it would be there even when the entries are not.", "It is small, one block at most.", "Finding it is no problem. It is about what it promises."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A file system writes only metadata to its journal. While a photo is being overwritten in place, the power goes out. What is certain afterwards?",
+          "options": ["The photo is the old or the new one, whole", "The lists and folders are in order", "The photo is lost"],
+          "right": 1,
+          "why": ["The content didn't go through the journal. It can be a mix.", "These went through the journal. The content of the photo did not.", "It is still there, but it may be a mix of old and new."]
+        },
+        {
+          "ask": "A disk writes 300 MB each second. All content goes through a journal and then to its place. About how many MB of new files can it save each second?",
+          "number": 150,
+          "unit": "MB",
+          "hint": "Each block is written twice.",
+          "why": "Half of the writing goes to the journal: 300 ÷ 2 = 150 MB."
+        },
+        {
+          "ask": "Put in order: how does a file system with a journal make a change?",
+          "options": ["Ok, entries, places", "Entries, ok, places", "Places, entries, ok"],
+          "right": 1,
+          "why": ["The ok would promise something that isn't there yet.", "First the plan, then the sign that it is complete, then the work.", "Then the work would be done before the plan. A power cut in the middle would leave a mix without help."]
+        },
+        {
+          "ask": "An entry in a journal says \"add 5 to block 7\" instead of \"block 7: 20\". Block 7 had 15, and the change was done before the power cut. What is in block 7 after the replay?",
+          "number": 25,
+          "hint": "The replay does the entry once more.",
+          "why": "15 + 5 = 20, and the replay adds 5 again: 25, which is wrong. So entries say what a block should hold."
+        },
+        {
+          "ask": "What is an advantage of a journal over a check of the whole disk after each power cut?",
+          "options": ["Only the journal has to be read", "No power cuts happen any more", "Files take less room"],
+          "right": 0,
+          "why": ["It is short, so this takes seconds. A check goes through all lists on the disk.", "They still happen. They do less harm.", "The journal even takes some room of its own."]
+        },
+        {
+          "ask": "The power goes out again during the replay itself. What then?",
+          "options": ["The change is half done for good", "The next start begins the replay again", "The journal is thrown away"],
+          "right": 1,
+          "why": ["The plan is still in the journal, with its ok.", "It can be done as many times as needed. The entries say what each block should hold.", "It is cleared only when all is in its place."]
+        }
+      ],
+      "keep": "Write down what you are going to do, then do it. After a power cut the diary says how to go on.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapter Crash Consistency: FSCK and Journaling", "Linux kernel documentation: ext4 Data Structures and Algorithms, Journal (jbd2)"]
+    }
+  ]
+}
