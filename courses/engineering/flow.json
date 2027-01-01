@@ -1,0 +1,921 @@
+{
+  "id": "flow",
+  "title": "How a fluid flows",
+  "about": "Speed, pressure and momentum in moving water and air, and when a flow turns turbulent",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "flow-drop-or-spot",
+      "title": "Follow a drop, or watch one spot",
+      "about": "Pull a drop through a nozzle, and measure at one place",
+      "minutes": 6,
+      "plain": "Material derivative",
+      "also": [
+        "eulerian",
+        "lagrangian",
+        "euler and lagrange description",
+        "convective acceleration",
+        "local acceleration",
+        "steady flow",
+        "substantial derivative",
+        "nozzle",
+        "total derivative"
+      ],
+      "needs": [
+        "pressure-narrow-pipe",
+        "many-tangent-plane"
+      ],
+      "guess": {
+        "ask": "Water runs through a nozzle that gets narrower. At each place its speed stays the same all day. What happens to one drop on its way through?",
+        "options": [
+          "It keeps its speed, because the flow is steady",
+          "It gets faster",
+          "It gets faster only if the pump speeds up"
+        ],
+        "right": 1,
+        "then": "Steady means that nothing changes at a place. The drop changes its place, and the next one has faster water."
+      },
+      "move": {
+        "visual": "engineering-flow-nozzle",
+        "say": "Pull the [a:drop] through the nozzle. The [b:probe] stays at its spot. Below is the speed that each of them has measured.",
+        "tasks": [
+          {
+            "check": "through",
+            "ask": "Keep the flow steady, and pull the [a:drop] to the end.",
+            "done": "The drop went from 1 to 3 m/s in 0.22 s. The line of the [b:spot] stayed flat all the time."
+          },
+          {
+            "check": "both",
+            "ask": "Put the [b:probe] at 0.2 m, in the middle, and bring the [a:drop] there too.",
+            "done": "Both measure 2 m/s, so the lines cross. But only the drop gains speed: 10 m/s in each second."
+          },
+          {
+            "check": "grows",
+            "ask": "Choose the flow that grows, and pull the [a:drop] to the end again.",
+            "done": "Now the spot's line climbs too. The [a:drop] has both gains: that of the whole flow, and that of moving on."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A flow can be described in two ways. One watches a [b:spot]: how fast is the water here, now? This is **Eulerian**, and the speed is a field $u(x, t)$. The other follows a [a:drop]: **Lagrangian**.",
+          "**Steady** means that nothing changes at any spot. A drop can still speed up, because it moves on to faster water. In a short time $dt$ it goes $u \\, dt$ further, where the speed differs by $\\frac{\\partial u}{\\partial x} \\cdot u \\, dt$.",
+          "So the acceleration has two parts: the [b:local] one at the spot, and the [a:convective] one from moving on. Newton's law $F = m a$ needs both, since it is about the drop."
+        ],
+        "formula": [
+          "a = \\frac{Du}{Dt} = \\b{\\frac{\\partial u}{\\partial t}} + \\a{u \\, \\frac{\\partial u}{\\partial x}}"
+        ],
+        "terms": [
+          [
+            "$\\frac{D}{Dt}$",
+            "The material derivative: the rate of change for somebody who moves along with the flow"
+          ],
+          [
+            "$\\frac{\\partial u}{\\partial t}$",
+            "The rate of change at a place that is held fixed"
+          ]
+        ],
+        "more": [
+          "The nozzle is 0.4 m long, and its speed is $u = V \\cdot (1 + 2x/L)$, averaged over each cross section. Steady: $V = 1$ m/s. In the flow that grows, $V$ gains 3 m/s each second from the moment the drop comes in. Water is taken as incompressible, so the same volume passes each cross section: see \"[[pressure-narrow-pipe]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a steady flow the water at one place has 4 m/s, and the speed grows by 3 m/s for each meter further on. What is the acceleration of a drop there, in m/s²?",
+          "number": 12,
+          "unit": "m/s²",
+          "hint": "In a steady flow only $u \\, \\frac{\\partial u}{\\partial x}$ is left.",
+          "why": "$4 \\cdot 3 = 12$ m/s²."
+        },
+        {
+          "ask": "A river gets warmer downstream by 0.5 °C for each kilometer, and at each place its temperature stays the same. A float drifts at 4 km/h. By how many degrees does the water around it warm up in an hour?",
+          "number": 2,
+          "unit": "°C",
+          "hint": "How far does the float get in an hour?",
+          "why": "It gets 4 km further, and $4 \\cdot 0.5 = 2$ °C. At each bridge the thermometer shows no change."
+        },
+        {
+          "ask": "A long straight pipe has the same width everywhere. The pump is turned up, and the water in the whole pipe gets faster. Which part of its acceleration is not zero?",
+          "options": [
+            "The local one",
+            "The convective one",
+            "Both"
+          ],
+          "right": 0,
+          "why": [
+            "At each place the speed changes with time.",
+            "For that the speed would have to differ from one place to the next.",
+            "The speed is the same all along the pipe, so moving on changes nothing."
+          ]
+        },
+        {
+          "ask": "A steady flow runs through a nozzle that narrows. Does a force act on the water that passes?",
+          "options": [
+            "Yes, in the direction of the flow",
+            "No, because a steady flow has no acceleration",
+            "Yes, against the flow, because the walls hold it back"
+          ],
+          "right": 0,
+          "why": [
+            "Each bit of water gets faster on its way, and that takes a force: the pressure behind is higher than ahead.",
+            "At each spot nothing changes. The water that passes does change its speed.",
+            "Then it would get slower."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In a steady flow the speed rises evenly from 2 m/s to 6 m/s along a nozzle of 0.5 m. What is the acceleration of the water at the outlet, in m/s²?",
+          "number": 48,
+          "unit": "m/s²",
+          "hint": "First the gain of speed for each meter.",
+          "why": "$\\frac{6 - 2}{0.5} = 8$ m/s for each meter, and $6 \\cdot 8 = 48$ m/s²."
+        },
+        {
+          "ask": "The same kind of nozzle: 2 m/s at the inlet, 6 m/s at the outlet, 0.5 m long, an even rise, a steady flow. What is the acceleration at the inlet, in m/s²?",
+          "number": 16,
+          "unit": "m/s²",
+          "hint": "$u \\, \\frac{\\partial u}{\\partial x}$ with the speed at the inlet.",
+          "why": "$2 \\cdot 8 = 16$ m/s², a third of that at the outlet."
+        },
+        {
+          "ask": "At one place the water has 3 m/s, and gains 2 m/s each second there. The speed also grows by 4 m/s for each meter along the flow. What is the acceleration of a drop that is there now, in m/s²?",
+          "number": 14,
+          "unit": "m/s²",
+          "hint": "The local part plus the convective one.",
+          "why": "$2 + 3 \\cdot 4 = 14$ m/s²."
+        },
+        {
+          "ask": "In a channel that widens, a steady flow has 5 m/s at one place, and its speed falls by 2 m/s for each meter further on. What is the acceleration of the water there, in m/s²? Write a slowing down as a negative number.",
+          "number": -10,
+          "unit": "m/s²",
+          "hint": "The speed falls along the way, so $\\frac{\\partial u}{\\partial x}$ is negative.",
+          "why": "$5 \\cdot (-2) = -10$ m/s²."
+        },
+        {
+          "ask": "A balloon that neither rises nor sinks drifts with the wind and measures the temperature on its way. Which description of the air is that?",
+          "options": [
+            "Lagrangian: it follows a piece of air",
+            "Eulerian: it measures a field",
+            "Neither: it measures no speed"
+          ],
+          "right": 0,
+          "why": [
+            "It sees what the air around it goes through.",
+            "For that it would stay at one place, as a weather station does.",
+            "Both descriptions hold for any quantity: speed, temperature, pressure."
+          ]
+        },
+        {
+          "ask": "A probe is fixed in a flow and shows the same speed for an hour. What follows from that?",
+          "options": [
+            "At this spot the local acceleration is zero",
+            "The water passing by is not accelerated",
+            "The speed is the same everywhere in the flow"
+          ],
+          "right": 0,
+          "why": [
+            "Nothing changes with time at this spot.",
+            "It may be: where the speed differs from place to place, the water passing gets faster or slower.",
+            "One spot says nothing about the others."
+          ]
+        }
+      ],
+      "keep": "Steady means that nothing changes at a place. What flows past can still speed up, by moving on to faster water.",
+      "sources": [
+        "OpenStax, University Physics Volume 1, section 14.5: Fluid Dynamics (steady flow, continuity)",
+        "Wikipedia: Material derivative (definition, local and convective part)"
+      ]
+    },
+    {
+      "id": "flow-turned-jet",
+      "title": "The push of a turned jet",
+      "about": "Turn a jet of water around and get twice the push",
+      "minutes": 6,
+      "plain": "Momentum equation for a flow",
+      "also": [
+        "impact of a jet",
+        "jet on a vane",
+        "linear momentum equation",
+        "control volume",
+        "pelton turbine",
+        "momentum flux",
+        "force on a bend",
+        "water jet force",
+        "deflector"
+      ],
+      "needs": [
+        "flow-drop-or-spot",
+        "vector-sum-boat"
+      ],
+      "guess": {
+        "ask": "A jet of water hits a wall and runs off sideways. An equal jet runs along a curved vane and comes straight back. Which one is pushed harder?",
+        "options": [
+          "The wall: it stops the jet",
+          "The curved vane",
+          "Both the same: it is the same jet"
+        ],
+        "right": 1,
+        "then": "The wall takes away the momentum that the jet had. The vane does that, and gives it the same momentum backward."
+      },
+      "move": {
+        "visual": "engineering-flow-vane",
+        "say": "Pull the [b:end of the jet] around. The [c:red arrow] is the push of the water on the vane, which is held still.",
+        "tasks": [
+          {
+            "check": "right",
+            "ask": "With 10 m/s: turn the jet straight up, by 90°.",
+            "done": "The water brings 50 N forward and keeps none of that. So 50 N are left for the vane. And sending the jet up costs 50 N downward."
+          },
+          {
+            "check": "equal",
+            "ask": "Still with 10 m/s: find the angle at which the whole push is 50 N.",
+            "done": "60°: all three arrows are equally long. Only the direction of the water has changed, and that takes a force too."
+          },
+          {
+            "check": "slow",
+            "ask": "Leave the vane at 60°, and make the jet half as fast: 5 m/s.",
+            "done": "A quarter is left, about 12 N: half as much water, and each kilogram brings half the momentum."
+          },
+          {
+            "check": "back",
+            "ask": "Set 10 m/s again, and turn the jet all the way back, by 180°.",
+            "done": "100 N, twice as much along the jet as with 90°. The water leaves as fast as it came."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "In each second the mass $\\rho Q$ comes in with the velocity $\\a{\\vec{v}_\\text{in}}$ and goes out with $\\b{\\vec{v}_\\text{out}}$. The force on the water is the momentum that goes out minus the momentum that comes in, each second. The [c:push on the vane] is the opposite of it.",
+          "For this nobody has to know what happens inside. One draws a box around the vane, a **control volume**, and counts what crosses its edge. That works whenever the flow is steady."
+        ],
+        "formula": [
+          "\\c{\\vec{F}} = \\rho Q \\cdot (\\a{\\vec{v}_\\text{in}} - \\b{\\vec{v}_\\text{out}})",
+          "\\c{F_x} = \\rho Q v \\, (1 - \\cos\\theta)",
+          "\\c{F_y} = -\\rho Q v \\, \\sin\\theta"
+        ],
+        "terms": [
+          [
+            "$Q = A v$",
+            "Volume each second. Here $A$ = 5 cm², so 10 m/s are 5 kg of water each second"
+          ],
+          [
+            "Signs",
+            "$x$ points along the jet, $y$ upward. $\\theta$ is the angle by which the jet is turned"
+          ]
+        ],
+        "more": [
+          "The jet runs in open air, so its pressure is that of the air, and without friction it keeps its speed. Its weight is left out. In a closed pipe bend the pressure at both ends pushes too. If the vane runs away from the jet, as on a water wheel, the velocities seen from the vane count."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A jet brings 4 kg of water each second at 15 m/s. It hits a flat wall head-on and runs off sideways. With how many newtons does it push the wall?",
+          "number": 60,
+          "unit": "N",
+          "hint": "After the wall, no momentum is left in the direction of the jet.",
+          "why": "$4 \\cdot 15 = 60$ N."
+        },
+        {
+          "ask": "The same jet, 4 kg each second at 15 m/s, is turned straight back by a vane and keeps its speed. With how many newtons does it push the vane?",
+          "number": 120,
+          "unit": "N",
+          "hint": "The velocity changes from 15 m/s forward to 15 m/s backward.",
+          "why": "$4 \\cdot (15 + 15) = 120$ N."
+        },
+        {
+          "ask": "A jet from the same nozzle gets twice as fast. By what factor does its push on a fixed wall grow?",
+          "number": 4,
+          "hint": "How does the mass that comes each second change?",
+          "why": "Twice the mass each second, and each kilogram with twice the momentum: $2 \\cdot 2 = 4$."
+        },
+        {
+          "ask": "A smooth vane turns a jet by 60°. The water leaves it as fast as it came. Why is the vane pushed at all?",
+          "options": [
+            "The momentum of the water changes its direction",
+            "The water has lost a part of its speed",
+            "The vane stops the water for a moment"
+          ],
+          "right": 0,
+          "why": [
+            "Momentum is a vector. To turn it takes a force, and the vane feels the opposite one.",
+            "It leaves as fast as it came. The change is one of direction.",
+            "The water runs along the vane without stopping."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A jet with a cross section of 2 cm² hits a flat wall head-on at 20 m/s and runs off sideways. What is the push in newtons? Take 1000 kg/m³.",
+          "number": 80,
+          "unit": "N",
+          "hint": "$\\rho A v^2$, with 2 cm² = 0.0002 m².",
+          "why": "$1000 \\cdot 0.0002 \\cdot 400 = 80$ N."
+        },
+        {
+          "ask": "A bucket of a turbine, held still, turns a jet of 3 kg each second at 12 m/s by 180°. With how many newtons is it pushed, if the water keeps its speed?",
+          "number": 72,
+          "unit": "N",
+          "hint": "The change of velocity is twice the speed.",
+          "why": "$3 \\cdot 2 \\cdot 12 = 72$ N."
+        },
+        {
+          "ask": "A jet brings 80 N of momentum each second. A vane turns it by 60°, and it keeps its speed. How large is the push along the direction of the incoming jet, in newtons? cos 60° = 0.5",
+          "number": 40,
+          "unit": "N",
+          "hint": "$\\rho Q v \\, (1 - \\cos\\theta)$",
+          "why": "$80 \\cdot (1 - 0.5) = 40$ N."
+        },
+        {
+          "ask": "A tank on wheels stands still and lets 2 kg of water out to the back each second, at 6 m/s. With how many newtons is the tank pushed forward?",
+          "number": 12,
+          "unit": "N",
+          "hint": "In the tank the water had almost no speed.",
+          "why": "$2 \\cdot 6 = 12$ N: the momentum that leaves each second."
+        },
+        {
+          "ask": "A level jet of water is turned upward by a vane. In which direction across the jet is the vane pushed?",
+          "options": [
+            "Downward",
+            "Upward, with the water",
+            "In none: the push is only along the jet"
+          ],
+          "right": 0,
+          "why": [
+            "The vane pushes the water up, so the water pushes the vane down.",
+            "The water goes up because the vane pushes it there. The vane feels the opposite.",
+            "The water got upward momentum, and that needs a force across the jet."
+          ]
+        },
+        {
+          "ask": "A vane is held still, and the jet keeps its speed. Which turn gives the largest push in the direction of the jet?",
+          "options": [
+            "180°",
+            "90°",
+            "45°"
+          ],
+          "right": 0,
+          "why": [
+            "$1 - \\cos\\theta$ is 2 there, its largest value.",
+            "There it is half of the largest.",
+            "There $1 - \\cos\\theta$ is only about 0.3."
+          ]
+        }
+      ],
+      "keep": "To turn a flow takes a force, even at the same speed. A jet that is sent straight back pushes twice as hard as one that runs off sideways.",
+      "sources": [
+        "H. Ahmari, S. M. I. Kabir, Applied Fluid Mechanics Lab Manual (University of Texas at Arlington), Experiment 5: Impact of a Jet",
+        "OpenStax, University Physics Volume 1, section 9.2: Impulse and Collisions (force as the change of momentum each second)"
+      ]
+    },
+    {
+      "id": "flow-three-heights",
+      "title": "Three heights that add up",
+      "about": "Lift a pipe's middle and see its pressure pay for it",
+      "minutes": 7,
+      "plain": "Bernoulli's equation, in meters",
+      "also": [
+        "bernoulli",
+        "head",
+        "pressure head",
+        "velocity head",
+        "energy grade line",
+        "hydraulic grade line",
+        "siphon",
+        "venturi",
+        "torricelli",
+        "piezometric head"
+      ],
+      "needs": [
+        "pressure-narrow-pipe",
+        "pressure-under-water"
+      ],
+      "guess": {
+        "ask": "A pipe leads from a tank to a lower outlet. On the way it goes over a hump that is higher than the water in the tank. The pipe was filled with water before. Can the water flow?",
+        "options": [
+          "No: water never flows uphill",
+          "Yes, as long as the hump is not too high",
+          "Only with a pump"
+        ],
+        "right": 1,
+        "then": "This is a siphon. The outlet lies lower than the tank, and on top of the hump the pressure is below that of the air."
+      },
+      "move": {
+        "visual": "engineering-flow-heads",
+        "say": "Lift the [d:middle of the pipe]. The three arrows stand for height, pressure and speed of the water there, all in meters.",
+        "tasks": [
+          {
+            "check": "air",
+            "ask": "Find a state in which the water in the middle has the same pressure as the air outside.",
+            "done": "The [c:red] arrow is gone. Water wouldn't leak from a small hole here, and no air would come in."
+          },
+          {
+            "check": "suck",
+            "ask": "Lower the middle to 1 m. Get the pressure there below that of the air with the [a:cross section].",
+            "done": "Where the pipe is narrow the water is fast, and its pressure pays for that. A small hole here would draw air in."
+          },
+          {
+            "check": "siphon",
+            "ask": "Lift the middle above the level of the tank.",
+            "done": "The water still flows: this is a siphon. The [c:red] arrow points down, so the pressure is below that of the air."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "**Bernoulli's equation** says that energy is kept along the flow. Divided by the weight of the water, each part is a height: the [d:height] of the place, the [c:pressure] as the height of a water column, and the [a:speed] as the height from which it would have to fall.",
+          "The sum stays at the level of the tank: the **energy line**. The red dashed line, $z + p/\\rho g$, is where water would stand in glass tubes on the pipe: the **hydraulic grade line**. Where the pipe lies above it, the pressure is below that of the air.",
+          "At the outlet all 5 m have become speed: $v = \\sqrt{2 g H} \\approx 9.9$ m/s, wherever the middle is."
+        ],
+        "formula": [
+          "\\d{z} + \\c{\\frac{p}{\\rho g}} + \\a{\\frac{v^2}{2g}} = H"
+        ],
+        "terms": [
+          [
+            "Head",
+            "What engineers call such a height. 10 m of water are about 98 kPa"
+          ],
+          [
+            "$p$",
+            "Here the gauge pressure: counted from that of the air outside"
+          ]
+        ],
+        "more": [
+          "It holds for a steady flow of a liquid that isn't compressed, along its way, without friction and without a pump between. Real pipes lose some height on the way: see \"[[pipes-tower-flow]]\". And no water column can be pulled much below −10 m, because the water then boils: see \"[[pipes-cavitation]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "At one place in a pipe z = 3 m, p/ρg = 6 m and v²/2g = 1 m. Further on the pipe lies at z = 4 m and is as wide as before. How large is p/ρg there, in meters, without friction?",
+          "number": 5,
+          "unit": "m",
+          "hint": "The same width means the same speed. The sum stays 10 m.",
+          "why": "$10 - 4 - 1 = 5$ m."
+        },
+        {
+          "ask": "The water in an open tank stands 3.2 m above an outlet. How fast does it come out without friction, in m/s? Take g = 10 m/s².",
+          "number": 8,
+          "unit": "m/s",
+          "hint": "$v = \\sqrt{2 g H}$",
+          "why": "$\\sqrt{2 \\cdot 10 \\cdot 3.2} = \\sqrt{64} = 8$ m/s."
+        },
+        {
+          "ask": "A siphon runs. What is the pressure at its highest point, above the level of the tank?",
+          "options": [
+            "Below that of the air outside",
+            "The same as that of the air outside",
+            "Above that of the air outside"
+          ],
+          "right": 0,
+          "why": [
+            "The height and the speed there already need more than the level of the tank gives. The pressure makes up for it, below zero.",
+            "At the surface of the tank it is so. The top lies higher, and the water moves.",
+            "Then water would spray from a hole at the top. In fact air would be drawn in."
+          ]
+        },
+        {
+          "ask": "A pressure is given as a height: p/ρg = 4 m of water. How many kilopascals is that? Take ρ = 1000 kg/m³ and g = 10 m/s².",
+          "number": 40,
+          "unit": "kPa",
+          "hint": "$p = \\rho g \\cdot h$, and 1000 Pa are 1 kPa.",
+          "why": "$1000 \\cdot 10 \\cdot 4 = 40\\,000$ Pa = 40 kPa."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Water flows at 6 m/s. How large is its velocity head v²/2g in meters? Take g = 10 m/s².",
+          "number": 1.8,
+          "unit": "m",
+          "hint": "$6^2 \\div 20$",
+          "why": "$36 \\div 20 = 1.8$ m."
+        },
+        {
+          "ask": "The total head in a pipe is 9 m. At a place 2 m high the water flows at 10 m/s. How large is p/ρg there, in meters? Take g = 10 m/s².",
+          "number": 2,
+          "unit": "m",
+          "hint": "First the velocity head: $10^2 \\div 20$.",
+          "why": "$9 - 2 - 5 = 2$ m."
+        },
+        {
+          "ask": "The top of a siphon lies 1.5 m above the level of the tank, and the velocity head there is 2 m. How large is p/ρg at the top, in meters, without friction? Less than the air's pressure is a negative number.",
+          "number": -3.5,
+          "unit": "m",
+          "hint": "Count heights from the level of the tank: there the sum is 0.",
+          "why": "$0 - 1.5 - 2 = -3.5$ m."
+        },
+        {
+          "ask": "A glass tube, open at the top, stands on a pipe in which water flows. What does the height of the water in it show, counted from the level where z = 0?",
+          "options": [
+            "$z + p/\\rho g$",
+            "$z + p/\\rho g + v^2/2g$",
+            "$v^2/2g$"
+          ],
+          "right": 0,
+          "why": [
+            "It shows the height of the place and the pressure: the hydraulic grade line.",
+            "For this the opening must face the flow, as a Pitot tube does.",
+            "The speed isn't shown by a tube whose opening lies along the wall."
+          ]
+        },
+        {
+          "ask": "Where does Bernoulli's equation, without a further term, give a wrong result?",
+          "options": [
+            "From one end to the other of a long thin hose",
+            "In a short smooth nozzle",
+            "From the surface of a large tank to a round hole in its wall"
+          ],
+          "right": 0,
+          "why": [
+            "There friction takes a large part of the head.",
+            "On a short smooth way little is lost, and it fits well.",
+            "It fits well there: it gives the speed of the jet to within a few percent."
+          ]
+        },
+        {
+          "ask": "A level pipe gets narrower. The water carries the same energy along. What pays for the higher speed?",
+          "options": [
+            "The pressure",
+            "The height",
+            "The temperature of the water"
+          ],
+          "right": 0,
+          "why": [
+            "$v^2/2g$ grows, $z$ stays, so $p/\\rho g$ gets smaller by as much.",
+            "The pipe is level, so $z$ stays.",
+            "Without friction the temperature doesn't change."
+          ]
+        }
+      ],
+      "keep": "Without friction, height, pressure and speed of a flow add up to the same number of meters all along the pipe. If one grows, the others pay.",
+      "sources": [
+        "OpenStax, University Physics Volume 1, section 14.6: Bernoulli's Equation",
+        "H. Ahmari, S. M. I. Kabir, Applied Fluid Mechanics Lab Manual (University of Texas at Arlington), Experiment 2: Bernoulli's Theorem Demonstration",
+        "Wikipedia: Siphon (pressure at the crest, greatest height)"
+      ]
+    },
+    {
+      "id": "flow-dye-thread",
+      "title": "When the thread of dye breaks up",
+      "about": "Speed up a flow until a straight thread swirls apart",
+      "minutes": 6,
+      "plain": "Reynolds number",
+      "also": [
+        "laminar",
+        "turbulent",
+        "turbulence",
+        "osborne reynolds",
+        "laminar flow",
+        "kinematic viscosity",
+        "transition",
+        "re",
+        "dye experiment",
+        "dimensionless number"
+      ],
+      "needs": [
+        "pressure-narrow-pipe"
+      ],
+      "guess": {
+        "ask": "Water runs smoothly through a thin tube. In a wider tube it runs at the same speed. Is the flow there as smooth?",
+        "options": [
+          "Yes: the speed decides",
+          "It is even smoother: there is more room",
+          "Perhaps not: in a wide tube swirls appear at a lower speed"
+        ],
+        "right": 2,
+        "then": "Speed times width counts, divided by the viscosity of the liquid."
+      },
+      "move": {
+        "visual": "engineering-flow-dye",
+        "say": "A thread of [c:dye] flows along in a glass tube. Change the [a:speed], and pull the [d:wall] to make the tube wider or narrower.",
+        "tasks": [
+          {
+            "check": "breaks",
+            "ask": "In cold water: raise the speed until the thread breaks up all along the tube.",
+            "done": "The Reynolds number is 4000 or more. Swirls now carry the dye across the whole tube."
+          },
+          {
+            "check": "smooth",
+            "ask": "Set the speed to about 0.25 m/s, and make the thread straight again with the [d:wall].",
+            "done": "In a narrow tube the flow stays smooth at a speed that broke the thread in the wider one."
+          },
+          {
+            "check": "oil",
+            "ask": "Choose the thin oil, 10 times as viscous as the cold water. Make its thread break up all along.",
+            "done": "Speed times width has to be ten times as large. But the Reynolds number at which it happens is the same."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "In a **laminar** flow all the liquid moves in layers, side by side. In a **turbulent** one swirls mix it across.",
+          "Inertia keeps a swirl going, and viscosity damps it. The **Reynolds number** compares the two. It has no unit, so it holds for water, oil and air, in a thin tube and in a pipeline.",
+          "In a round pipe the flow is laminar below about 2300, and as a rule turbulent above about 4000. Between them it changes from one to the other, in patches that drift along."
+        ],
+        "formula": [
+          "Re = \\frac{\\a{v} \\cdot \\d{D}}{\\nu} = \\frac{\\rho \\, \\a{v} \\, \\d{D}}{\\mu}"
+        ],
+        "terms": [
+          [
+            "$\\nu$ (say: nu)",
+            "Kinematic viscosity, $\\mu / \\rho$. Cold water, 20 °C: $1.0 \\cdot 10^{-6}$ m²/s. Hot, 60 °C: about half. Air: about $15 \\cdot 10^{-6}$ m²/s"
+          ],
+          [
+            "$v$",
+            "The mean speed: volume each second divided by the cross section"
+          ]
+        ],
+        "more": [
+          "The number is calculated. How the swirls look is only drawn. Books give 2000 to 2300 for the lower limit. In a very quiet, smooth tube the flow can stay laminar far beyond it, since something has to start the swirls. Other shapes have other limits: $D$ and 2300 are for round pipes."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Water with ν = 0.000001 m²/s flows at 0.04 m/s through a round tube that is 25 mm wide. What is the Reynolds number?",
+          "number": 1000,
+          "hint": "The width in meters: 0.025.",
+          "why": "$0.04 \\cdot 0.025 \\div 0.000001 = 1000$: laminar."
+        },
+        {
+          "ask": "A model of a pipe is half as wide as the real one, with the same liquid. How many times as fast must the liquid flow in the model, so that the Reynolds number is the same?",
+          "number": 2,
+          "hint": "The product of speed and width has to stay.",
+          "why": "Half the width, twice the speed."
+        },
+        {
+          "ask": "Water flows through a tube and is heated. Speed and width stay. What happens to the Reynolds number?",
+          "options": [
+            "It gets larger",
+            "It stays the same",
+            "It gets smaller"
+          ],
+          "right": 0,
+          "why": [
+            "Warm water is less viscous, and the viscosity stands under the line.",
+            "Speed and width stay, but the viscosity of water changes with its temperature.",
+            "For that the water would have to get more viscous. Water gets thinner when it is warmed."
+          ],
+          "fixed": true
+        },
+        {
+          "ask": "Honey flows slowly and smoothly from a spoon. What is the best reason that it doesn't swirl?",
+          "options": [
+            "Its viscosity is large, so its Reynolds number is tiny",
+            "It is heavier than water",
+            "It is sticky, so the air holds it"
+          ],
+          "right": 0,
+          "why": [
+            "Viscosity damps any swirl before it can grow.",
+            "It is, by about 40%. That would make the Reynolds number larger, not smaller.",
+            "The air has hardly any hold on it."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Oil with ν = 0.0001 m²/s flows at 2 m/s through a pipe of 0.10 m. What is the Reynolds number?",
+          "number": 2000,
+          "hint": "$v \\cdot D \\div \\nu$",
+          "why": "$2 \\cdot 0.10 \\div 0.0001 = 2000$."
+        },
+        {
+          "ask": "At what mean speed does water with ν = 0.000001 m²/s reach Re = 2300 in a tube of 10 mm? Give it in m/s.",
+          "number": 0.23,
+          "unit": "m/s",
+          "hint": "$v = Re \\cdot \\nu \\div D$",
+          "why": "$2300 \\cdot 0.000001 \\div 0.010 = 0.23$ m/s."
+        },
+        {
+          "ask": "Water with ν = 0.000001 m²/s flows at 1 m/s through a house pipe of 13 mm. What is the Reynolds number?",
+          "number": 13000,
+          "hint": "The width in meters: 0.013.",
+          "why": "$1 \\cdot 0.013 \\div 0.000001 = 13\\,000$: turbulent."
+        },
+        {
+          "ask": "Air with ν = 0.000015 m²/s flows at 5 m/s through a round duct of 0.30 m. What is the Reynolds number?",
+          "number": 100000,
+          "hint": "$5 \\cdot 0.30 = 1.5$",
+          "why": "$1.5 \\div 0.000015 = 100\\,000$: turbulent."
+        },
+        {
+          "ask": "Water and oil flow through two round pipes, each at a Reynolds number of 1000. What do they have in common?",
+          "options": [
+            "Both flows are laminar",
+            "Both flow at the same speed",
+            "Both lose the same pressure on each meter"
+          ],
+          "right": 0,
+          "why": [
+            "1000 is well below the limit, whatever the liquid is.",
+            "The more viscous oil has to be faster, or its pipe wider.",
+            "The number says what kind of flow it is. The pressure lost also depends on speed, width and density."
+          ]
+        },
+        {
+          "ask": "A flow in a pipe is laminar at Re = 3000. Can that be?",
+          "options": [
+            "Yes, if nothing disturbs it",
+            "No: above 2300 each flow is turbulent",
+            "Yes, but only with oil"
+          ],
+          "right": 0,
+          "why": [
+            "Above the limit swirls can keep going once they have started. In a quiet, smooth tube they may not start.",
+            "The limit says from where on turbulence can last, not that it must be there.",
+            "The number already has the liquid in it."
+          ]
+        }
+      ],
+      "keep": "In a round pipe, speed times width over viscosity decides: laminar below about 2300, as a rule turbulent above 4000.",
+      "sources": [
+        "H. Ahmari, S. M. I. Kabir, Applied Fluid Mechanics Lab Manual (University of Texas at Arlington), Experiment 7: Osborne Reynolds' Demonstration",
+        "OpenStax, University Physics Volume 1, section 14.7: Viscosity and Turbulence",
+        "K. Avila and others, The Onset of Turbulence in Pipe Flow, Science 333 (2011)"
+      ]
+    },
+    {
+      "id": "flow-sticking-layer",
+      "title": "The thin layer that sticks to the wall",
+      "about": "Take a probe down to a plate, where the wind is still",
+      "minutes": 7,
+      "plain": "Boundary layer",
+      "also": [
+        "blasius",
+        "prandtl",
+        "no-slip",
+        "no slip condition",
+        "flat plate",
+        "boundary layer thickness",
+        "skin friction",
+        "wall shear stress",
+        "velocity profile",
+        "friction drag"
+      ],
+      "needs": [
+        "flow-dye-thread"
+      ],
+      "guess": {
+        "ask": "Wind blows at 4 m/s along a smooth, flat plate. How fast is the air right at the plate?",
+        "options": [
+          "4 m/s",
+          "About half of it",
+          "It stands still"
+        ],
+        "right": 2,
+        "then": "The air right at the surface sticks to it. Above it the speed grows, in a layer that is only millimeters thick."
+      },
+      "move": {
+        "visual": "engineering-flow-layer",
+        "say": "Air flows along a plate, from left to right. Pull the [b:probe] anywhere. The blue lines are smoke, let go at equal times.",
+        "tasks": [
+          {
+            "check": "wall",
+            "ask": "Take the [b:probe] down to the plate.",
+            "done": "0%: right at the plate the air stands still, however fast it flows above."
+          },
+          {
+            "check": "edge",
+            "ask": "With 1 m/s: take the [b:probe] to the far end of the plate, and up to the dashed edge.",
+            "done": "99% of the full speed. The layer is 19 mm thick here, and half of that at a quarter of the way."
+          },
+          {
+            "check": "thin",
+            "ask": "Now let the air flow at 4 m/s.",
+            "done": "Four times as fast, and the layer is half as thick at each place. At the plate the air now pulls 8 times as hard."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Right at a wall a liquid or a gas doesn't slide: this is the **no-slip condition**. It slows the air next to it, and that slows the next. The part where this is felt is the **boundary layer**. Its edge is set where the speed is 99% of the full speed.",
+          "The further the air has come along the plate, the more of it is slowed: the thickness $\\a{\\delta}$ grows with $\\sqrt{x}$. In faster air there is less time for that, so the layer is thinner. But then the speed rises more steeply at the wall, and the drag $\\tau$ on each square meter is larger."
+        ],
+        "formula": [
+          "\\a{\\delta} \\approx \\frac{5.0 \\, x}{\\sqrt{Re_x}}",
+          "Re_x = \\frac{U x}{\\nu}",
+          "\\tau = \\frac{0.332 \\, \\rho U^2}{\\sqrt{Re_x}}"
+        ],
+        "terms": [
+          [
+            "$U$",
+            "The speed far away from the plate"
+          ],
+          [
+            "$x$",
+            "The distance from the front edge"
+          ]
+        ],
+        "more": [
+          "The speeds are the solution by Blasius, worked out step by step in the drawing. It gives 4.9, which books round to 5.0. It holds for a smooth, flat plate in a steady stream with the same pressure everywhere, a little behind the front edge, and as long as the layer is laminar: up to about $Re_x$ = 500 000. Heights are drawn 31 times as large as lengths. Very thin gases do slip at a wall."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Air has come 1 m along a flat plate, and there Re = 250 000, so √Re = 500. The layer is laminar. How thick is it, in millimeters? Take the factor 5.0.",
+          "number": 10,
+          "unit": "mm",
+          "hint": "$\\delta = 5.0 \\, x / \\sqrt{Re_x}$",
+          "why": "$5.0 \\cdot 1 \\div 500 = 0.010$ m = 10 mm."
+        },
+        {
+          "ask": "A laminar layer is 3 mm thick 10 cm behind the front edge of a plate. How thick is it 40 cm behind it, in millimeters?",
+          "number": 6,
+          "unit": "mm",
+          "hint": "The thickness grows with the root of the distance.",
+          "why": "4 times the distance, $\\sqrt{4} = 2$ times the thickness: 6 mm."
+        },
+        {
+          "ask": "The wind along a plate gets faster, and the layer stays laminar. What happens to its thickness at one place?",
+          "options": [
+            "It gets thinner",
+            "It stays the same",
+            "It gets thicker"
+          ],
+          "right": 0,
+          "why": [
+            "The air passes sooner, so fewer layers of it have been slowed down.",
+            "$\\sqrt{Re_x}$ stands under the line, and it grows with the speed.",
+            "The drag grows, but the slowed part has less time to spread."
+          ],
+          "fixed": true
+        },
+        {
+          "ask": "A car drives for an hour, and fine dust still lies on it. What helps the dust to stay?",
+          "options": [
+            "Right at the surface the air hardly moves",
+            "The air flows only above the car's roof",
+            "The dust is as fast as the wind"
+          ],
+          "right": 0,
+          "why": [
+            "Fine grains lie deep inside the boundary layer, where the wind is weak.",
+            "It flows along all sides of the car.",
+            "It rests on the car. Seen from the car, the air moves and the dust doesn't."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Air with ν = 0.000015 m²/s flows at 3 m/s along a plate. What is the Reynolds number 0.5 m behind the front edge?",
+          "number": 100000,
+          "hint": "$U x / \\nu$",
+          "why": "$3 \\cdot 0.5 \\div 0.000015 = 100\\,000$: a laminar layer."
+        },
+        {
+          "ask": "On a flat plate Re = 10 000 at 0.20 m from the front edge. How thick is the laminar layer there, in millimeters? Take the factor 5.0.",
+          "number": 10,
+          "unit": "mm",
+          "hint": "$\\sqrt{10\\,000} = 100$",
+          "why": "$5.0 \\cdot 0.20 \\div 100 = 0.010$ m = 10 mm."
+        },
+        {
+          "ask": "The layer on a plate turns turbulent at about Re = 500 000. At what distance from the front edge is that, in meters, in air at 15 m/s with ν = 0.000015 m²/s?",
+          "number": 0.5,
+          "unit": "m",
+          "hint": "$x = Re \\cdot \\nu \\div U$",
+          "why": "$500\\,000 \\cdot 0.000015 \\div 15 = 0.5$ m."
+        },
+        {
+          "ask": "At one place on a plate the laminar layer is 6 mm thick. How many millimeters is it thick there when the air flows 9 times as fast and the layer stays laminar?",
+          "number": 2,
+          "unit": "mm",
+          "hint": "The thickness goes with $1 / \\sqrt{U}$.",
+          "why": "$6 \\div \\sqrt{9} = 2$ mm."
+        },
+        {
+          "ask": "Where on a flat plate does a laminar flow pull hardest at each square centimeter?",
+          "options": [
+            "Near the front edge",
+            "Near the far end",
+            "Everywhere the same"
+          ],
+          "right": 0,
+          "why": [
+            "There the layer is thin, and the speed rises steeply from zero.",
+            "There the layer is thickest, and the speed rises gently.",
+            "The drag falls with $1/\\sqrt{x}$ along the plate."
+          ]
+        },
+        {
+          "ask": "A thin tube measures the speed of the wind on a wing, pushed closer and closer to the surface. What will it show?",
+          "options": [
+            "Less and less, toward zero",
+            "The same speed down to the surface",
+            "More and more, because the wing speeds the air up"
+          ],
+          "right": 0,
+          "why": [
+            "On a surface that stands still, the air right at it stands still too.",
+            "That would hold for a gas without viscosity.",
+            "A wing can speed the air up further out. Within the layer the speed falls toward the surface."
+          ]
+        }
+      ],
+      "keep": "At a wall the flow stands still. The layer in which it gets up to speed grows along the wall, and is thinner the faster the flow.",
+      "sources": [
+        "C. Wassgren, Notes on Thermodynamics, Fluid Mechanics, and Gas Dynamics (Purdue University), chapter 9: the Blasius solution, equations 9.61 to 9.69",
+        "Wikipedia: Boundary layer thickness (the 99% thickness of a laminar layer on a flat plate)"
+      ]
+    }
+  ]
+}
