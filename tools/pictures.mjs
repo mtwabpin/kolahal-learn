@@ -16,6 +16,8 @@ import { ROOT, courses, solid } from './data.mjs';
 
 const WANTED = {
   'first/clock': 'clock-two-rounds',
+  'first/count': 'count-basket', 'first/plus-minus': 'how-many-more', 'first/tens': 'tens-build', 'first/shapes': 'shapes-build', 'first/measure': 'measure-heavy', 'first/year': 'year-tree', 'first/growing': 'growing-butterfly', 'first/body': 'body-five-senses', 'first/try-it': 'try-it-shadow', 'first/robot': 'robot-again', 'primary/times-tables': 'times-cut-in-two', 'primary/times-on-paper': 'multiply-four-parts',
+  'primary/around-inside': 'inside-fill-a-box', 'primary/turning': 'turning-lay-protractor', 'primary/measuring': 'measuring-balloon-units', 'primary/time-sums': 'time-past-noon', 'primary/charts': 'charts-level', 'primary/grid': 'grid-mirror',
   'math/algebra': 'equation-as-balance', 'math/trigonometry': 'trig-sine-wave', 'math/derivatives': 'growing-square', 'math/integrals': 'area-between',
   'physics/forces': 'friction-crate', 'biology/cells': 'cell-parts', 'programming/basics': 'loop-turtle', 'programming/copy-on-write': 'cow-tree',
   'engineering-physics/damping': 'damping-two-pendulums', 'engineering-physics/interference': 'interference-newtons-rings',

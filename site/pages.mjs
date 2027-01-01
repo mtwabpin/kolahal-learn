@@ -77,7 +77,7 @@ const items = (chapter, from, now) => `<ol class="items">${chapter.lessons.map((
 
 export function home({ courses, pictures, first }) {
   // The subjects for engineers are one word here, and the first steps have a sentence of their own. The cards below name each.
-  const young = courses.find((c) => c.id === 'first'), names = [...new Set(courses.filter((c) => c !== young).map((c) => (c.id.startsWith('engineering') ? 'engineering' : c.title.toLowerCase())))];
+  const young = courses.find((c) => c.id === 'first'), names = [...new Set(courses.filter((c) => c !== young && c.id !== 'primary').map((c) => (c.id.startsWith('engineering') ? 'engineering' : c.title.toLowerCase())))];
   return `<div class="hello">
 <div class="intro">
 <h1>Lessons in ${list(names)}</h1>
