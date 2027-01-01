@@ -1,0 +1,272 @@
+{
+  "id": "encrypted",
+  "title": "Encrypted connections",
+  "about": "How a browser and a site agree on a key, and how you know that it is the right site",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "encrypted-hello",
+      "title": "Hello, and a share of the key",
+      "about": "Send a number one message earlier, and save a whole trip",
+      "minutes": 4,
+      "plain": "TLS handshake",
+      "also": ["tls 1.3", "ssl", "https handshake", "client hello", "key share", "session key", "how https works"],
+      "needs": ["secret-with-numbers", "opening-a-page"],
+      "guess": {
+        "ask": "A browser opens an encrypted connection to a site it has never met. How does it get the key?",
+        "options": ["The site sends it the key", "Each sends a number, and both work the key out", "The key came with the browser"],
+        "right": 1,
+        "then": "A key that is sent could be copied on the way. So only numbers are sent from which nobody else can work it out."
+      },
+      "move": {
+        "visual": "computers-encrypted-hello",
+        "say": "Time runs down. Each side keeps a secret and sends a number made from it: [a:13] and [b:11]. From its own secret and the other's number each works out the [d:key], 4.",
+        "tasks": [
+          { "check": "early", "ask": "Pull the browser's [a:13] up into its first hello.", "done": "The site has the key as soon as it hears from the browser. Its certificate now travels locked, and the request leaves one trip there and back sooner." },
+          { "check": "changed", "ask": "Somebody changes the hello on the way. Choose **Hello changed**, and see how far the two get.", "done": "The two compare what was said. It isn't the same on both sides, so the connection ends before any request is sent." }
+        ]
+      },
+      "name": {
+        "text": [
+          "These first messages are the **handshake**. Each side makes up a secret and sends a number made from it, its **key share**. Everyone may see the shares. Without one of the two secrets they don't lead to the [d:key], as \"[[secret-with-numbers]]\" shows.",
+          "In the older order the browser first asked which methods the site knows. In **TLS 1.3** it guesses one and sends its share at once. That saves a trip, and everything from the certificate on is locked.",
+          "The **check** is a fingerprint of all that was said so far, made with the key. So nobody on the way can change a word unnoticed. Whether the other side really is the site, the certificate shows: \"[[encrypted-chain]]\"."
+        ],
+        "terms": [["Handshake", "The first messages, with which two sides agree on methods and a key"], ["Key share", "A number made from a secret, sent openly, from which the other side makes the key"], ["TLS", "Transport Layer Security: the rules for encryption behind https"]],
+        "more": [
+          "The numbers are tiny. Real shares have about 77 digits in the method with curves, and 617 or more in the one shown here.",
+          "A wrong guess costs a trip, as the site asks for another share. Connecting comes before all this and isn't drawn. In TLS 1.3 the hellos also go into the keys, so a changed one shows up at the first locked message."
+        ]
+      },
+      "keep": "The key is never sent. Each side sends a share, and as soon as the shares have crossed, everything else can be locked.",
+      "questions": [
+        { "ask": "One trip there and back takes 80 ms, and the connection is open already. With TLS 1.3 the request leaves after one trip, in the older order after two. How many milliseconds sooner does it leave?", "number": 80, "unit": "ms", "hint": "How many trips are saved?", "why": "One trip is saved: 2 · 80 − 80 = 80 ms." },
+        { "ask": "Somebody records a whole handshake, both key shares too. Why can't they work out the key?", "options": ["They lack the secrets that the shares were made from", "The shares were locked with the key", "A recording comes too late: the key has changed by then"], "right": 0, "why": ["Each side uses its own secret with the other's share. Neither secret was sent.", "There was no key yet when they were sent. They are open to all.", "The recording was made with that key. It would open if the key could be worked out."] },
+        { "ask": "In TLS 1.3 the browser sends its key share before it knows which methods the site has. Why?", "options": ["So that nobody can read the share", "Because a site can't make a share", "If the guess is right, a whole trip is saved"], "right": 2, "why": ["It can be read, and that does no harm.", "The site makes one of its own for each connection.", "And if it is wrong, the site asks for another share, as if the browser had asked first."] },
+        { "ask": "Somebody on the way strikes the strongest method from the browser's list, so that the two take a weaker one. What gives it away?", "options": ["The hello arrives later than usual", "Both sides check a fingerprint of everything that was said", "Nothing, since the hello isn't locked"], "right": 1, "why": ["Times differ from message to message. They prove nothing.", "The browser's fingerprint is made from the list it sent, the site's from the list it got. So the two differ.", "It can be read and changed. But the change comes out before any request is sent."] }
+      ],
+      "practice": [
+        { "ask": "One trip there and back takes 60 ms. In a TLS 1.3 handshake the browser has guessed the wrong method, and the site asks for another share. After how many milliseconds can the request leave, counted from the first hello?", "number": 120, "unit": "ms", "hint": "One trip for the wrong guess, one for the right share.", "why": "2 · 60 = 120 ms." },
+        { "ask": "Over a geostationary satellite one trip there and back takes 600 ms. Connecting takes one trip, the TLS 1.3 handshake one, the request and its answer one. After how many milliseconds does the answer arrive?", "number": 1800, "unit": "ms", "hint": "Three trips, one after the other.", "why": "3 · 600 = 1800 ms." },
+        { "ask": "Key shares are made by multiplying with 3 and keeping the remainder after dividing by 17. Your secret is 3, so you take 3 · 3 · 3. Which share do you send?", "number": 10, "hint": "27 is more than 17.", "why": "3 · 3 · 3 = 27, and 27 − 17 = 10." },
+        { "ask": "What travels locked in a TLS 1.3 handshake?", "options": ["The browser's hello", "The browser's key share", "The site's certificate"], "right": 2, "why": ["There is no key yet when it is sent.", "It is part of the first hello, which is open.", "It is sent after both shares, when the site has the key already."] },
+        { "ask": "What is a key share?", "options": ["A half of the key's digits", "A number made from a secret, which everyone may see", "The key, locked with a password"], "right": 1, "why": ["No piece of the key is sent.", "The other side puts it together with its own secret, and gets the key.", "The key isn't sent, not even locked."] },
+        { "ask": "In a TLS 1.3 handshake the browser sends its key share first, and the site answers with its own. In what order do the two get the key?", "options": ["The site gets it first, then the browser", "Both have it before anything is sent", "Only the browser gets it"], "right": 0, "why": ["The browser's share arrives first, and then the site's. Each needs the other's share and its own secret.", "Then each would have only its own secret.", "Both make the same key, each in its own way."] }
+      ],
+      "sources": ["RFC 9846: TLS 1.3, sections 1.3, 2 and 2.1. Since July 2026 it stands in the place of RFC 8446, with the same version of TLS", "RFC 5246: TLS 1.2, section 7.3, for the older order", "RFC 7919: Finite Field Diffie-Hellman Parameters for TLS, appendix A.1, for the size of real shares"]
+    },
+    {
+      "id": "encrypted-chain",
+      "title": "A chain of signatures",
+      "about": "Hang the missing certificate in, and let the days pass",
+      "minutes": 5,
+      "plain": "Certificate chain",
+      "also": ["certificate authority", "root certificate", "x.509", "ssl certificate", "intermediate certificate", "pki", "certificate expired", "not secure warning"],
+      "needs": ["safe-signature"],
+      "until": "2029",
+      "guess": {
+        "ask": "A site shows a certificate: \"This key belongs to garden.example. Signed: Mill.\" How does your browser know whether to believe it?",
+        "options": ["It knows the name Mill", "It asks the site whether it is true", "It checks the signature, and who vouches for Mill"],
+        "right": 2,
+        "then": "Anyone can write a name. The signature can be checked with Mill's key, Mill's own certificate with the next key, up to one that was on the device already."
+      },
+      "move": {
+        "visual": "computers-encrypted-chain",
+        "say": "Each certificate says whose a key is, and is signed by the one above it. Its [b:signature] opens only with that one's key. Hang one of the three into the gap. The [d:bars] show on which days each is valid.",
+        "tasks": [
+          { "check": "whole", "ask": "Find the one that makes the chain whole, on a day when all are valid.", "done": "Both signatures open to the fingerprint of what they sign, and the chain ends at a root that was on your device already." },
+          { "check": "same", "ask": "Hang in the **other** one that is called Mill.", "done": "The names are the same, but it has another key, and neither signature fits. Anyone can write a name. To sign as Oak, one needs Oak's secret key." },
+          { "check": "old", "ask": "Hang the right one back in, and pull the [e:day] until the chain isn't accepted any more.", "done": "All signatures still fit. But the site's own certificate has run out, so the site should have got a new one in time." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **certificate** is a signed statement: this public key belongs to this name. **Certificate authorities** sign them for others. Your device or browser comes with a list of those it trusts, the **roots**.",
+          "A root's secret key is kept locked away. It signs for a few helpers in the middle, and they sign for the sites. The browser checks each signature, each date, and that the site's name is the one you asked for.",
+          "A certificate is no secret, and anyone can copy one. So the site must also show that it has the secret key that belongs to it: it signs the handshake of this one connection, \"[[encrypted-hello]]\"."
+        ],
+        "formula": "\\b{126}^{3} \\text{ mod } 187 = 37",
+        "terms": [["Certificate", "A signed statement that a key belongs to a name"], ["Certificate authority", "Checks names and signs certificates"], ["Root", "An authority whose key is on your device already"]],
+        "more": [
+          "The signatures are real ones (RSA) with tiny keys. Real keys of this kind have 617 digits or more, and a fingerprint has 256 bits or more, not two digits.",
+          "The names and days are made up. Since March 2026 a site's certificate may be valid for 200 days at most, from March 2027 for 100 and from March 2029 for 47. Browsers also check whether the middle one may sign for others, and whether one was withdrawn."
+        ]
+      },
+      "keep": "A certificate counts only if every signature above it fits, up to a root that your device already trusts.",
+      "questions": [
+        { "ask": "A false site shows a copy of your bank's real certificate. Why does the browser still notice?", "options": ["A copy of a certificate looks different", "The false site can't sign the handshake with the bank's secret key", "The bank gets a message about each copy"], "right": 1, "why": ["It is the same, sign for sign. The bank sends it to every visitor.", "The certificate names the bank's public key. What is signed in this connection has to fit it.", "Nobody tells the bank, and nobody needs to."] },
+        { "ask": "A chain goes from the root to a helper A, from A to a helper B, and from B to the site. The root is on the device already. How many signatures does the browser check in this chain?", "number": 3, "hint": "Each certificate below the root has one.", "why": "On those of A, B and the site. The root needs none: it is trusted because it is on the list." },
+        { "ask": "A root is valid for 4000 more days, the helper in the middle for 40, the site's own certificate for 70. For how many more days is this chain accepted?", "number": 40, "unit": "days", "hint": "One link that has run out is enough to break it.", "why": "The helper's runs out first. After that the site needs a chain with a newer one." },
+        { "ask": "Somebody makes a certificate with the text \"garden.example, signed by Oak\". Oak is a root on your device. What is missing?", "options": ["A signature that opens with Oak's key", "A more exact name", "The lock in the address bar"], "right": 0, "why": ["Only Oak's secret key can make one, and the text alone is worth nothing.", "The name is right. That is the point of the forgery.", "A browser shows such a sign only after the check."] }
+      ],
+      "practice": [
+        { "ask": "Signatures of a tiny key open like this: take the signature to the power of 3, and keep the remainder after dividing by 33. The signature is 7. What does it open to?", "number": 13, "hint": "7 · 7 = 49, which leaves 16. Then multiply by 7 once more.", "why": "16 · 7 = 112, and 112 − 99 = 13." },
+        { "ask": "A certificate is made on day 10 and is valid for 90 days. A program gets a new one when a third of this time is left. On which day?", "number": 70, "hint": "A third of 90 days is 30.", "why": "It ends on day 100, and 100 − 30 = 70." },
+        { "ask": "Why do roots let helpers in the middle sign for the sites?", "options": ["Because the root's key can then stay locked away", "Because a root can sign only once", "Because more signatures make the connection faster"], "right": 0, "why": ["If a helper's key is stolen, the helper can be replaced. A root would have to be taken off every device.", "It can sign as often as it likes.", "Each one more is a little more work."] },
+        { "ask": "A stranger asks you to add their root to the list of your device. What could they do afterwards?", "options": ["Nothing, a root is only a text", "Make certificates that your device accepts", "Read what is stored on your device"], "right": 1, "why": ["It is a key that your device then trusts.", "And for any name they like. So add one only if you know why, as on a device that belongs to your school or work.", "A root gives no access to files. It is about whom your device believes."] },
+        { "ask": "The browser warns: \"This certificate has expired.\" The site is the right one. What has most likely happened?", "options": ["The site has been closed", "Your password was stolen", "The site forgot to renew it in time"], "right": 2, "why": ["Then there would most likely be no answer at all.", "The warning is about the site's certificate, not about you.", "That happens even to large sites. A device whose clock is wrong shows the same warning."] },
+        { "ask": "A site sends its own certificate, but forgets that of the helper in the middle. What can happen?", "options": ["The browser can't find the way to a root and refuses", "The root signs again by itself", "The connection is open to all"], "right": 0, "why": ["Some browsers find the missing one in another way, others stop.", "A root doesn't notice a visit.", "It isn't made at all, or it is made and locked."] }
+      ],
+      "sources": ["RFC 5280: X.509 Public Key Infrastructure, sections 4.2.1.9 and 6.1, on what is checked along a chain", "RFC 9525: Service Identity in TLS, on comparing the name", "CA/Browser Forum: Baseline Requirements for TLS Server Certificates, section 6.3.2, on how long they are valid"]
+    },
+    {
+      "id": "encrypted-name",
+      "title": "Is this name yours?",
+      "about": "Put a note where the name leads, then check a stranger",
+      "minutes": 4,
+      "plain": "Domain validation",
+      "also": ["acme", "get a certificate", "free certificate", "dns challenge", "prove domain ownership", "certificate renewal"],
+      "needs": ["encrypted-chain", "name-to-address"],
+      "until": "2029",
+      "guess": {
+        "ask": "You want a certificate for garden.example. What does the authority ask for in most cases?",
+        "options": ["A copy of your passport", "A number, put where the name leads", "A promise to be honest"],
+        "right": 1,
+        "then": "The certificate says that a key belongs to a name. So the check is about who controls the name, and a program can do that."
+      },
+      "move": {
+        "visual": "computers-encrypted-name",
+        "say": "An authority gives out certificates. It hands over a [b:note] with a number, and looks for it at garden.example, from several places in the world. The name leads to your server.",
+        "tasks": [
+          { "check": "yours", "ask": "Lay the [b:note] on your server.", "done": "Each place that looks follows the name and finds the note there. Nobody has asked who you are, only whether the name is in your hands." },
+          { "check": "one", "ask": "Now **a stranger asks** for your name, and you are the authority. Look **from one place**, and pull your [e:eye] into the region with [c:false directions].", "done": "Here the name leads to the wrong server, and the note is there. Whoever checks from this region alone would be fooled." },
+          { "check": "five", "ask": "Be surer: look **from five places** at once.", "done": "The false directions reach one place at most, and four must see the note. The stranger gets no certificate." }
+        ]
+      },
+      "name": {
+        "text": [
+          "To give out a certificate, an authority checks who controls the **name**. It makes up a number, and the one who asks puts it in a file at that name, or into the name's own entry in the DNS. Then the authority looks.",
+          "A program on the server can do all this in seconds, and again before each certificate runs out. So certificates can be short-lived and free of charge.",
+          "What is checked is the name and nothing else. A certificate doesn't say that a shop delivers, or that a name that looks like your bank's is your bank: \"[[safe-phishing]]\".",
+          "Directions in the internet can be false for a whole region, by mistake or on purpose. So the authority looks from places far apart, and nearly all must see the same."
+        ],
+        "terms": [["Domain validation", "The check that someone controls a name, before a certificate for it is signed"], ["Certificate authority", "An organization that checks names and signs certificates"]],
+        "more": [
+          "Since December 2026 the rules ask for the authority's own look and at least five more, 500 km or more apart. With five, one of them may see something else; with six or more, two. The drawing shows only these five.",
+          "The real number is long and random, and it is tied to the account of whoever asks. Some certificates also name a company, which was checked too. The encryption is the same."
+        ]
+      },
+      "keep": "A certificate proves that someone controlled the name, not that they are honest.",
+      "questions": [
+        { "ask": "An authority looks from six far places, and two of them may see something else. How many must see the number at least?", "number": 4, "hint": "Six without the two.", "why": "6 − 2 = 4." },
+        { "ask": "A shop has a valid certificate for its name. It takes your money and never sends anything. Did the authority make a mistake?", "options": ["Yes, it should have tried the shop", "No, it checked only who controls the name", "Yes, a certificate promises a refund"], "right": 1, "why": ["It doesn't look at what is sold under a name.", "The way to the shop was safe from others. That says nothing about the shop.", "It promises nothing but that a key belongs to a name."] },
+        { "ask": "You move garden.example to a new server, and the name leads there now. You need a certificate. Where does the number have to be found?", "options": ["At the old server, as it is known", "At the new server", "On your phone"], "right": 1, "why": ["The name doesn't lead there any more, so nobody would look there.", "The authority follows the name, as every visitor does.", "The name doesn't lead to your phone."] },
+        { "ask": "Why does an authority look from several countries, and not only from its own computer room?", "options": ["Because it is faster", "Because each country has its own certificates", "Because false directions often reach only one region"], "right": 2, "why": ["It is more work.", "One certificate is valid everywhere.", "To fool nearly all places at once, they would have to be false in many regions."] }
+      ],
+      "practice": [
+        { "ask": "A program gets a new certificate every 60 days. How many does it get in 360 days?", "number": 6, "hint": "360 ÷ 60", "why": "360 ÷ 60 = 6. By hand, one of them would be forgotten sooner or later." },
+        { "ask": "An authority looks from five far places, and at most one may see something else. Two of the five don't find the number. What happens?", "options": ["It gives out the certificate, as three found it", "It gives out no certificate", "It gives out a certificate for three regions"], "right": 1, "why": ["Three is more than half, but the rule asks for four.", "Two that disagree are too many. Whoever asked can try again.", "A certificate is for a name, not for a region."] },
+        { "ask": "Somebody gets into the account in which your name garden.example is managed. What can they do?", "options": ["Nothing, as they don't have your server", "Only read the name", "Let the name lead to their own server, and get a certificate for it"], "right": 2, "why": ["They don't need it, if the name leads elsewhere.", "In that account it is set where the name leads.", "So this account needs a good password and a second key more than most."] },
+        { "ask": "The number for the check can be put into the name's own entry in the DNS. When is that useful?", "options": ["If the name has no web server that can be reached from outside", "If nobody may know the name", "If the certificate should last longer"], "right": 0, "why": ["The authority then asks the DNS for the entry and needs no web page.", "The name has to be looked up for this, so it isn't secret.", "How long it is valid doesn't depend on the way it was checked."] },
+        { "ask": "An authority looks from 12 places, and two may see something else. How many must see the number at least?", "number": 10, "hint": "12 without the two.", "why": "12 − 2 = 10." },
+        { "ask": "What does a certificate for `my-bank-login.example` prove?", "options": ["That it belongs to a bank", "That someone who controls this name has the key", "That the page was read by a person"], "right": 1, "why": ["Anyone can register such a name and get a certificate for it.", "And no more than that. Whether the name is the right one, you have to look yourself.", "It was most likely given out by a program."] }
+      ],
+      "sources": ["RFC 8555: Automatic Certificate Management Environment (ACME), sections 8.3, 8.4 and 10.2", "CA/Browser Forum: Baseline Requirements for TLS Server Certificates, section 3.2.2.9, on looking from several places"]
+    },
+    {
+      "id": "encrypted-today",
+      "title": "A key for today only",
+      "about": "Pull the day a key is stolen, and see what stays safe",
+      "minutes": 4,
+      "plain": "Forward secrecy",
+      "also": ["perfect forward secrecy", "pfs", "ephemeral key", "stolen private key", "recorded traffic", "session key", "harvest now decrypt later"],
+      "needs": ["encrypted-hello"],
+      "guess": {
+        "ask": "Someone records your encrypted connections to a site for a year. Then they steal the site's secret key. What can they read now?",
+        "options": ["Always the whole year", "Only what comes after the theft", "It depends on how the keys were agreed on"],
+        "right": 2,
+        "then": "In the old way the site's key opened every recording. If each connection has a key of its own that is thrown away, the stolen one opens none."
+      },
+      "move": {
+        "visual": "computers-encrypted-today",
+        "say": "Someone has recorded four connections a day to one site, and then steals the site's secret key. Pull the [c:day of the theft], and look at what can be [b:read].",
+        "tasks": [
+          { "check": "stolen", "ask": "**Old way**: the key is stolen on day 6. Pull the theft there.", "done": "All days under the same key can be read. On which of them the key was stolen makes no difference." },
+          { "check": "fresh", "ask": "Change to **Fresh keys**.", "done": "Not one recording opens. What the thief can still do is [c:pose as the site], from the theft until only the next key counts." },
+          { "check": "soon", "ask": "Keep **Fresh keys**, and protect the visitors: the stolen key should count for one day only.", "done": "After a theft, the key has to be changed at once. What was recorded before is safe all the same." }
+        ]
+      },
+      "name": {
+        "text": [
+          "In the **old way** the browser made up a key and sent it locked with the site's public key. So the site's secret key opened that message, and with it all the rest. It did so for every connection, even years later.",
+          "With **fresh keys** both sides make new secrets for each connection and delete them afterwards, as in \"[[encrypted-hello]]\". The site's own key is used only to sign, to show that it is the site. It opens nothing.",
+          "This is called **forward secrecy**: what is secret today stays secret, even if the site's key is stolen later. TLS 1.3 has dropped the old way."
+        ],
+        "terms": [["Forward secrecy", "A key stolen later doesn't open what was recorded before"], ["Session key", "The key of one connection, deleted after it"]],
+        "more": [
+          "The days and the four connections are made up. In practice a stolen key is of use until its certificate runs out or is withdrawn, so changing it means both: a new key, and an end to the old certificate.",
+          "There are limits. On a second visit a browser can send its first request at once, and that one message isn't protected in this way. And a large quantum computer could one day work out the secrets from recorded shares, so a second method of another kind is being added."
+        ]
+      },
+      "keep": "If each connection has a fresh key that is deleted afterwards, a key stolen later opens nothing that was recorded.",
+      "questions": [
+        { "ask": "A site uses the old way and the same key for 30 days. Someone records 200 connections a day, and steals the key on the last day. How many can they read?", "number": 6000, "hint": "Each of them was locked with the help of the same key.", "why": "30 · 200 = 6000, those of the first day too." },
+        { "ask": "With fresh keys, someone gets hold of the secrets of one connection out of 500. How many of the 500 can they read?", "number": 1, "hint": "Were those secrets used again?", "why": "Only this one. Each of the others had secrets of its own." },
+        { "ask": "Each connection has a fresh key. Why does the site still need a key that stays the same?", "options": ["To open the old recordings", "To show that it is the site", "To lock the fresh keys"], "right": 1, "why": ["Nobody should be able to do that.", "It signs with this key, and its certificate names it. Without that, anyone could agree on a fresh key with you.", "The fresh keys aren't sent, so there is nothing to lock."] },
+        { "ask": "After a connection, both sides must delete the secrets that its key was made from. Why?", "options": ["To save some space on the device", "To make the next connection faster", "So that no one can steal them"], "right": 2, "why": ["They are only a few dozen bytes.", "New ones have to be made for it, which takes a moment.", "A key that lies around in a file would open the recording after all."] }
+      ],
+      "practice": [
+        { "ask": "A site uses the old way. It gets a new key on day 1 and the next on day 11. Someone records 20 connections a day, and steals the key on day 4. How many can they read?", "number": 200, "hint": "Which days have the same key as day 4?", "why": "Days 1 to 10 have the same key: 10 · 20 = 200." },
+        { "ask": "With fresh keys, a site's key is stolen on day 12. From day 20 on, only its new key counts. On how many days could the thief pose as the site?", "number": 8, "unit": "days", "hint": "Count day 12, but not day 20.", "why": "Days 12 to 19 are 8 days." },
+        { "ask": "With fresh keys, a thief has a site's secret key and ten years of recordings. How many of the recorded connections does this key open?", "number": 0, "hint": "What was the site's key used for?", "why": "None. It only signed. It took no part in making the keys." },
+        { "ask": "In the old way, why doesn't it help to notice the theft quickly?", "options": ["What was recorded before can be read all the same", "The thief gets the new key too", "The recordings are deleted"], "right": 0, "why": ["A new key protects only what comes after it.", "Not if it is made anew on a clean computer.", "They are with the thief, and nobody can delete them there."] },
+        { "ask": "What does forward secrecy promise?", "options": ["That a site's key can't be stolen", "That a key stolen later doesn't open earlier connections", "That nobody can see which site you visit"], "right": 1, "why": ["Every key can be stolen. It is about what happens then.", "The key of each connection is gone by then.", "The addresses on the packets stay open."] },
+        { "ask": "A thief has a site's signing key and isn't noticed. All connections use fresh keys. What is the danger?", "options": ["There is none", "They can read all old connections", "They can pose as the site to visitors"], "right": 2, "why": ["The recordings are safe, but the connections from now on are not.", "The signing key doesn't open them.", "For that they also have to get in the way of the packets. So the key has to be changed at once."] }
+      ],
+      "sources": ["RFC 9846: TLS 1.3, section 1.3, on dropping the old way, and appendix F.1, on forward secrecy and the first message of a second visit", "RFC 5246: TLS 1.2, sections 7.4.7.1 and 8.1.1, for the old way"]
+    },
+    {
+      "id": "encrypted-sealed",
+      "title": "Locked isn't sealed",
+      "about": "Turn a locked digit, and see whether the receiver notices",
+      "minutes": 4,
+      "plain": "Authenticated encryption",
+      "also": ["aead", "message authentication code", "mac", "integrity", "tampering", "bit flipping", "aes-gcm", "stream cipher"],
+      "needs": ["picture-and-key", "encrypted-hello"],
+      "guess": {
+        "ask": "An amount of money is sent encrypted. Someone on the way doesn't have the key. Can they change the amount?",
+        "options": ["No, they can't even read it", "Yes, unless the message is also sealed", "Only if they guess the key"],
+        "right": 1,
+        "then": "Changing and reading are two things. With some methods each place is locked by itself, and turning a locked place turns the open one with it."
+      },
+      "move": {
+        "visual": "computers-encrypted-sealed",
+        "say": "You send the number [a:0150]. To each digit a [d:key digit] is added, and of 10 or more only the last digit stays. Test this lock: pull a digit **on the way** up or down, and see what arrives.",
+        "tasks": [
+          { "check": "nine", "ask": "Turn the first locked digit one step down. What arrives?", "done": "It arrives as 9150. One step on the locked digit is one step on the open one. That took no key, and the receiver notices nothing. This lock isn't enough." },
+          { "check": "sealed", "ask": "Choose **Locked and sealed**, with a digit changed on the way.", "done": "The [b:seal] was made for other digits. So the message is thrown away before anyone unlocks it." },
+          { "check": "back", "ask": "Turn the digits until the message is taken as it was sent.", "done": "Every digit has to be as it was sent. What arrives now is the number 0150, and that can be relied on." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Encrypting hides a message. It doesn't by itself keep others from **changing** it. Where each place is locked on its own, a change on the way comes out at the same place of the open text, even if whoever made it could read nothing.",
+          "A **seal** protects against that: a short number worked out from the locked message and a secret key. Whoever gets the message works it out again and compares. Without the key nobody can make the seal that fits a changed message.",
+          "TLS 1.3 has only methods that lock and seal in one. The messages are counted too, so one that is repeated, left out or moved to another place doesn't fit either. Then the connection ends."
+        ],
+        "formula": ["\\a{0} + \\d{7} = 7", "(7 - 1) - \\d{7} = -1 \\to 9"],
+        "terms": [["Seal", "In books a message authentication code (MAC) or tag: it shows that nothing was changed"], ["Authenticated encryption", "A method that locks and seals at once"]],
+        "more": [
+          "The seal here is a small model with five digits. Real ones are built in other ways and mostly have 128 bits, about 39 digits. Both ends have the key for the seal, so it doesn't prove to others who wrote something. A signature does: \"[[safe-signature]]\".",
+          "How long a message is can be seen in spite of lock and seal: \"[[hiding-locked-size]]\"."
+        ]
+      },
+      "keep": "A lock keeps others from reading, a seal from changing. A connection needs both.",
+      "questions": [
+        { "ask": "Digits are locked by adding a key digit and keeping the last digit of the result. The open digit is 7, the key digit 6. What is the locked digit?", "number": 3, "hint": "7 + 6 is more than 10.", "why": "7 + 6 = 13, and its last digit is 3." },
+        { "ask": "Digits are locked by adding a key digit and keeping the last digit of the result. The open digit is 4. On the way someone raises the locked digit by 2. What does it become when it is unlocked?", "number": 6, "hint": "The same key digit is taken away again. What is left of the change?", "why": "The key digit cancels out, and the 2 stay: 4 + 2 = 6." },
+        { "ask": "A message arrives with a seal that doesn't fit. What should the receiver do?", "options": ["Throw it away", "Read it, but carefully", "Repair the seal"], "right": 0, "why": ["Something was changed, or broken on the way. Nobody can tell which part is still right.", "It may say what somebody else wants it to say.", "With a new seal the changed message would look right."] },
+        { "ask": "Why can't someone on the way change the message and then make a new seal for it?", "options": ["There is no time for that", "They lack the secret key for it", "A seal can't be calculated"], "right": 1, "why": ["A computer would need far less than a second.", "The seal depends on the message and on the key.", "Both ends calculate it, for each message."] }
+      ],
+      "practice": [
+        { "ask": "A digit is locked by adding the key digit 8 and keeping the last digit. The locked digit is 2. What is the open digit?", "number": 4, "hint": "Which digit plus 8 ends in 2?", "why": "4 + 8 = 12, and its last digit is 2." },
+        { "ask": "A tiny seal is the sum of the digits times 7, and of that the remainder after dividing by 10. Which seal does 123 get?", "number": 2, "hint": "The digits add up to 6.", "why": "6 · 7 = 42, and the remainder is 2." },
+        { "ask": "A seal is the sum of all digits. Someone changes 0150 to 0510. What happens?", "options": ["The seal still fits", "The seal no longer fits", "The number can't be read"], "right": 0, "why": ["Both add up to 6, so this seal is useless. A good one depends on each digit's place, and on a secret key.", "The sum is the same.", "It is about the change, not about reading."] },
+        { "ask": "Someone records a sealed message \"open the door\" and sends it again the next day. What stops them?", "options": ["The seal can't be copied at all", "Each message has its own number", "The words are open to read"], "right": 1, "why": ["It can be copied along with the message.", "It goes into the lock and seal, so a repeated message doesn't fit. A new connection also has a new key.", "They are locked. That doesn't stop anyone from repeating them."] },
+        { "ask": "What does a seal not do?", "options": ["Show that something was changed", "Hide the text", "Protect each single digit"], "right": 1, "why": ["That is what it is for.", "For that there is the lock. A sealed message without a lock can be read by all.", "It is worked out from all of them."] },
+        { "ask": "A seal has two digits, from 00 to 99, and all are equally likely. Someone guesses a seal for a changed message. What is the chance that it fits, in percent?", "number": 1, "unit": "%", "hint": "How many seals are there?", "why": "1 of 100. With 128 bits it is so small that guessing is hopeless." }
+      ],
+      "sources": ["RFC 9846: TLS 1.3, sections 1.3, 5.2 and 5.3, on sealing and counting", "RFC 5116: An Interface and Algorithms for Authenticated Encryption"]
+    }
+  ]
+}
