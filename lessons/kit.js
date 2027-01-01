@@ -576,6 +576,9 @@ class Stage {
       finger = e.pointerId;
       try { box.setPointerCapture(finger); } catch { /* a finger that is gone already */ }
       [from, start] = [at(), [e.clientX, e.clientY]];
+      // Two fingers can hold two things: held is over when the last one lets go. A first finger starts anew.
+      if (e.isPrimary || !this.fingers) this.fingers = new Set();
+      this.fingers.add(finger);
       this.held = true;
     });
     box.addEventListener('pointermove', (e) => {
@@ -585,7 +588,13 @@ class Stage {
       this.update();
     });
     for (const end of ['pointerup', 'pointercancel']) {
-      box.addEventListener(end, (e) => { if (e.pointerId === finger) { finger = null; this.held = false; this.update(); } });
+      box.addEventListener(end, (e) => {
+        if (e.pointerId !== finger) return;
+        finger = null;
+        this.fingers.delete(e.pointerId);
+        this.held = this.fingers.size > 0;
+        this.update();
+      });
     }
     this.box.append(box);
     this.again.push(again);
