@@ -1,0 +1,798 @@
+{
+  "id": "machines-electric",
+  "title": "Transformers, motors and supplies",
+  "about": "What they lose, why they turn, and how a voltage is made to order",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "transformer-losses",
+      "title": "What a real transformer loses",
+      "about": "Heat in the iron, heat in the copper",
+      "minutes": 5,
+      "guess": {
+        "ask": "A transformer stays in the socket all night, with nothing connected to it. Does it take any power?",
+        "options": [
+          "No",
+          "Yes, a little",
+          "Yes, as much as under load"
+        ],
+        "right": 1,
+        "then": "The field in its iron goes back and forth all night, and that alone costs power."
+      },
+      "move": {
+        "visual": "engineering-transformer-real",
+        "say": "Power flows in from the left. Pull the [a:point] to change what the load takes, and see how much turns to heat on the way.",
+        "tasks": [
+          {
+            "check": "open",
+            "ask": "Pull the power out down to 0.",
+            "done": "The meter still shows 50 W: the loss in the [b:iron]. This is the **open-circuit test**."
+          },
+          {
+            "check": "short",
+            "ask": "Choose the short circuit. Raise the voltage until 10 A flow.",
+            "done": "50 V are enough. So the iron takes next to nothing, and the 200 W are the loss in the [c:copper]."
+          },
+          {
+            "check": "best",
+            "ask": "Back to the load. Find where both losses are equal.",
+            "done": "At half of the full load. Here the efficiency is highest, about 98%."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The [b:iron] has **hysteresis** loss, since its magnetism is turned around twice in each period, and **eddy currents**, which the field drives in the iron itself. Both depend on the voltage and not on the load. Thin insulated sheets keep these small.",
+          "The [c:copper] loss is the heat in the windings. It grows with the square of the current, so with $x$ times the full load it is $x^2$ times as large.",
+          "**Efficiency** is the power out divided by the power in. It is highest where both losses are equal."
+        ],
+        "formula": [
+          "P_\\text{loss} = \\b{P_\\text{Fe}} + x^2 \\cdot \\c{P_\\text{Cu}}",
+          "\\eta = \\frac{x \\cdot S}{x \\cdot S + \\b{P_\\text{Fe}} + x^2 \\cdot \\c{P_\\text{Cu}}}",
+          "x_\\text{best} = \\sqrt{\\frac{\\b{P_\\text{Fe}}}{\\c{P_\\text{Cu}}}}"
+        ],
+        "terms": [
+          [
+            "Rated power $S$",
+            "What it may pass on all day, in volt-amperes. Here 10 kVA"
+          ],
+          [
+            "Short-circuit voltage",
+            "The part of the full voltage that drives the full current through a short circuit. Here 5%"
+          ]
+        ],
+        "more": [
+          "The load is a resistance. The fall of the output voltage under load, and the small current that magnetizes the iron, are left out."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "At full load the copper of a transformer takes 800 W. How much does it take at half load?",
+          "number": 200,
+          "unit": "W",
+          "hint": "The loss goes with the square of the current.",
+          "why": "$\\left(\\frac{1}{2}\\right)^2 \\cdot 800 = 200$ W."
+        },
+        {
+          "ask": "Which test tells the loss in the iron?",
+          "options": [
+            "A few percent of the voltage, with the other coil shorted",
+            "The full voltage on one coil, and nothing connected to the other",
+            "A direct voltage on one coil"
+          ],
+          "right": 1,
+          "why": [
+            "That gives the loss in the copper. The field in the iron is far too small.",
+            "The iron has its full field, and the small current hardly warms the copper.",
+            "A steady field causes no such loss. The coil would only get hot."
+          ]
+        },
+        {
+          "ask": "A transformer loses 90 W in the iron. Its copper loses 360 W at full load. At what part of the full load is its efficiency highest, in percent?",
+          "number": 50,
+          "unit": "%",
+          "hint": "$\\sqrt{\\frac{90}{360}}$",
+          "why": "$\\sqrt{\\frac{90}{360}} = \\sqrt{\\frac{1}{4}} = 0.5$, so 50%. Then the copper takes 90 W too."
+        },
+        {
+          "ask": "A core made of one solid block of iron gets far hotter than one of thin insulated sheets. Why?",
+          "options": [
+            "Large loops of current can flow in the block",
+            "The block is magnetized more strongly",
+            "More current flows in the copper coil around a solid block"
+          ],
+          "right": 0,
+          "why": [
+            "The changing field drives them. Between the sheets their way is cut.",
+            "The field is about the same, as the voltage sets it.",
+            "The heat is made in the iron itself, and it is there without any load too."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A transformer passes on 2000 W. Its iron takes 15 W and its copper 35 W. What is its efficiency in percent? Round to tenths.",
+          "number": 97.6,
+          "within": 0.05,
+          "unit": "%",
+          "hint": "The power in is 2000 W and all losses.",
+          "why": "$\\frac{2000}{2050} \\approx 0.976$, so 97.6%."
+        },
+        {
+          "ask": "The iron of a transformer takes 100 W, day and night. How much energy is that in one year of 8760 hours, in kWh?",
+          "number": 876,
+          "unit": "kWh",
+          "hint": "Power times time. 100 W = 0.1 kW.",
+          "why": "0.1 kW · 8760 h = 876 kWh."
+        },
+        {
+          "ask": "In the short-circuit test 40 V drive 8 A, and the meter shows 160 W. How large is the resistance of the windings, seen from this side, in Ω?",
+          "number": 2.5,
+          "unit": "Ω",
+          "hint": "$P = R \\cdot I^2$",
+          "why": "$R = \\frac{160}{8^2} = 2.5$ Ω. The 40 V divided by 8 A give 5 Ω, which also has the part of the stray field in it."
+        },
+        {
+          "ask": "The copper of a transformer takes 200 W at full load. How much at 125% of it? Round to a whole number.",
+          "number": 313,
+          "within": 0.5,
+          "unit": "W",
+          "hint": "$1.25^2$ times as much.",
+          "why": "$1.25^2 \\cdot 200 = 312.5$ W. A quarter more load makes over half more heat."
+        },
+        {
+          "ask": "Full load is 10 kW, the iron takes 50 W and the copper 200 W at full load. What is the efficiency at a load of 1 kW, in percent? Round to tenths.",
+          "number": 95.1,
+          "within": 0.05,
+          "unit": "%",
+          "hint": "At a tenth of the load the copper takes a hundredth of 200 W.",
+          "why": "The losses are 50 W + 2 W. $\\frac{1000}{1052} \\approx 0.951$, so 95.1%."
+        },
+        {
+          "ask": "A transformer in a village is lightly loaded most of the day. What should it have above all?",
+          "options": [
+            "A small loss in the copper",
+            "As many turns as possible",
+            "A small loss in the iron"
+          ],
+          "right": 2,
+          "why": [
+            "With little load that one is tiny anyway.",
+            "More turns alone make the copper longer, and say nothing about the heat.",
+            "That loss goes on for all 24 hours, whatever the load is."
+          ]
+        }
+      ],
+      "keep": "Iron costs power all the time, copper with the square of the load.",
+      "sources": [
+        "S. J. Chapman, Electric Machinery Fundamentals, chapter on transformers",
+        "A. E. Fitzgerald, C. Kingsley, S. D. Umans, Electric Machinery, chapter on transformers"
+      ]
+    },
+    {
+      "id": "motor-turning-field",
+      "title": "A field that turns",
+      "about": "Three coils at rest, and a rotor that runs behind",
+      "minutes": 5,
+      "guess": {
+        "ask": "A motor has no magnets, and no wire leads to its rotor. What turns it?",
+        "options": [
+          "A field that goes around",
+          "A spring",
+          "A falling weight"
+        ],
+        "right": 0,
+        "then": "Three coils are fed one after another. Their fields add up to one that turns."
+      },
+      "move": {
+        "visual": "engineering-motor-turning-field",
+        "say": "Three coils, three currents. Pull the [d:time] and watch the thin arrows add up to the [d:field]. When the motor runs, speeds are in turns per minute.",
+        "tasks": [
+          {
+            "check": "down",
+            "ask": "Pull the time until the field points straight down.",
+            "done": "Half a period, half a turn, equally strong all the way."
+          },
+          {
+            "check": "other",
+            "ask": "Swap two wires, and go to a quarter of a period.",
+            "done": "It turns to the left now. So two swapped wires reverse a motor."
+          },
+          {
+            "check": "slip",
+            "ask": "Wires back, and let it run. Load the shaft until the slip is 10%.",
+            "done": "The field passes the slower rotor and drives [e:currents] in its bars. They pull."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Three coils, a third of a turn apart, carry three currents, a third of a period apart. Together they make a [d:field] of constant strength that turns. Its speed is the **synchronous speed** $n_s$, set by the frequency $f$ and the number $p$ of pole pairs.",
+          "In an **induction motor** the field passes over the [e:bars of the rotor] and induces currents in them. The field pushes on these currents, and so drags the rotor along.",
+          "At the same speed nothing would pass by: no current and no pull. The part by which the rotor is slower is the **slip** $s$."
+        ],
+        "formula": [
+          "\\d{n_s} = \\frac{f}{p}",
+          "s = \\frac{\\d{n_s} - \\e{n}}{\\d{n_s}}"
+        ],
+        "terms": [
+          [
+            "Pole pairs $p$",
+            "Pairs of north and south that the field has around the rotor. In the drawing 1"
+          ]
+        ],
+        "more": [
+          "The motor is shown about 125 times slower than it is at 50 Hz. Its pull follows a common approximation (Kloss), at most 29 N·m at 25% slip. Above that load it stops, and then large currents heat it. At rest it pulls with only 14 N·m, so it starts again only with a smaller load. At their rated load, most real motors have a slip of 1 to 5%, large ones the least."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A motor with 2 pole pairs runs on 50 Hz. How many turns does its field make in a minute?",
+          "number": 1500,
+          "unit": "per minute",
+          "hint": "$\\frac{f}{p}$ gives turns in a second.",
+          "why": "$\\frac{50}{2} = 25$ turns a second, and $25 \\cdot 60 = 1500$ a minute."
+        },
+        {
+          "ask": "The field makes 1500 turns a minute and the rotor 1440. What is the slip in percent?",
+          "number": 4,
+          "unit": "%",
+          "hint": "What is missing, divided by the speed of the field.",
+          "why": "$\\frac{1500 - 1440}{1500} = 0.04$, so 4%."
+        },
+        {
+          "ask": "Why can an induction motor never pull a load at exactly the speed of its field?",
+          "options": [
+            "Then the friction would be too large",
+            "Then the coils would get too little voltage",
+            "Then no current would flow in its rotor"
+          ],
+          "right": 2,
+          "why": [
+            "Without any friction it would still be slower as soon as it has to pull.",
+            "Their voltage comes from the mains and stays as it is.",
+            "Without a field that passes over the bars nothing is induced, and nothing pulls."
+          ]
+        },
+        {
+          "ask": "A saw turns the wrong way after its plug for three phases was repaired. What helps?",
+          "options": [
+            "Turning the order of all three on by one place",
+            "Swapping any two of the three wires",
+            "Starting it with a push the other way"
+          ],
+          "right": 1,
+          "why": [
+            "L2, L3, L1 follow each other as before. The field turns as before.",
+            "Then the currents follow each other in the other order, and the field turns the other way.",
+            "The field would brake it and pull it back to the old direction."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In the United States the mains have 60 Hz. How fast does the field of a motor with 2 pole pairs turn, in turns per minute?",
+          "number": 1800,
+          "unit": "per minute",
+          "hint": "$\\frac{60}{2}$ turns in each second.",
+          "why": "$\\frac{60}{2} \\cdot 60 = 1800$ per minute."
+        },
+        {
+          "ask": "A motor at 50 Hz with 3 pole pairs has a slip of 5%. How many turns per minute does its rotor make?",
+          "number": 950,
+          "unit": "per minute",
+          "hint": "First the speed of the field: 50 ÷ 3 · 60.",
+          "why": "The field makes 1000 per minute, and $0.95 \\cdot 1000 = 950$."
+        },
+        {
+          "ask": "A motor on 50 Hz runs at 2910 turns per minute under load. How many pole pairs does it have?",
+          "number": 1,
+          "hint": "Its field is a little faster: 3000, 1500, 1000 or 750.",
+          "why": "The next faster speed of a field is 3000 per minute, with 1 pair. The slip is 3%."
+        },
+        {
+          "ask": "The currents in the rotor have the frequency $s \\cdot f$. How many hertz is that at 50 Hz and a slip of 4%?",
+          "number": 2,
+          "unit": "Hz",
+          "hint": "$0.04 \\cdot 50$",
+          "why": "0.04 · 50 = 2 Hz: the field passes over each bar twice a second."
+        },
+        {
+          "ask": "What is the slip of a motor in the moment when it is switched on and its rotor still stands, in percent?",
+          "number": 100,
+          "unit": "%",
+          "hint": "Put $n = 0$ into $\\frac{n_s - n}{n_s}$.",
+          "why": "$\\frac{n_s - 0}{n_s} = 1$, so 100%. The rotor's currents are large then, which is why such motors draw so much at the start."
+        },
+        {
+          "ask": "A converter feeds an induction motor with 25 Hz in place of 50 Hz. What happens to its speed?",
+          "options": [
+            "It stays, but the motor pulls less",
+            "It is about halved",
+            "It doubles"
+          ],
+          "right": 1,
+          "why": [
+            "The speed follows the frequency.",
+            "The field turns half as fast, and the rotor follows with a small slip.",
+            "Fewer periods a second mean fewer turns a second."
+          ]
+        }
+      ],
+      "keep": "Three currents make a field that turns, and the rotor follows a little slower.",
+      "sources": [
+        "S. J. Chapman, Electric Machinery Fundamentals, chapters on AC machines and induction motors",
+        "A. E. Fitzgerald, C. Kingsley, S. D. Umans, Electric Machinery, chapter on polyphase induction machines"
+      ]
+    },
+    {
+      "id": "motor-dc-speed",
+      "title": "A motor that holds its own voltage back",
+      "about": "Speed, torque and the back voltage of a DC motor",
+      "minutes": 5,
+      "guess": {
+        "ask": "You hold the shaft of a running motor so firmly that it stops. What does its current do?",
+        "options": [
+          "It drops to 0",
+          "It stays the same",
+          "It gets many times larger"
+        ],
+        "right": 2,
+        "then": "A motor that turns makes a voltage against its source. One that stands makes none."
+      },
+      "move": {
+        "visual": "engineering-motor-dc-line",
+        "say": "The motor winds up a weight. Pull the [b:weight] larger or smaller. The column shows who gets the 24 V of the source.",
+        "tasks": [
+          {
+            "check": "free",
+            "ask": "Take the weight off completely.",
+            "done": "The [d:back voltage] of the fast motor is as large as the source. No current flows."
+          },
+          {
+            "check": "stall",
+            "ask": "Make the weight so large that the motor stands still.",
+            "done": "No back voltage now. All 24 V lie on the [c:winding]: 24 A, and 576 W of heat."
+          },
+          {
+            "check": "power",
+            "ask": "Find the weight that is lifted with the most power, the [b:area] under the line.",
+            "done": "Half of the torque and half of the speed: 144 W. As much again becomes heat."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The torque $T$ of a motor with permanent magnets goes with the current, and the [d:back voltage] $E$ goes with the speed $\\omega$. Both have the same constant $k$.",
+          "Kirchhoff's law for voltages (see \"Circuits: laws\") shares out the source: $V = \\c{R \\cdot I} + \\d{E}$. Solved for the speed this is a straight line that falls with the torque.",
+          "More voltage moves the line up without changing how steep it is. So a motor's speed is set by its voltage."
+        ],
+        "formula": [
+          "T = k \\cdot I",
+          "\\d{E} = k \\cdot \\omega",
+          "\\omega = \\frac{V}{k} - \\frac{R}{k^2} \\cdot T"
+        ],
+        "terms": [
+          [
+            "Stall torque",
+            "The torque at speed 0: $\\frac{k \\cdot V}{R}$"
+          ]
+        ],
+        "more": [
+          "Here $k$ = 0.1 V·s (the same as 0.1 N·m/A) and $R$ = 1 Ω. Friction is left out, so the free motor needs no current. At half of the speed the efficiency is only 50%. Motors are built to run near the top of the line, with a small part of the stall torque."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A motor on 12 V has a winding of 0.5 Ω. At its present speed the back voltage is 10 V. What current flows, in A?",
+          "number": 4,
+          "unit": "A",
+          "hint": "What is left for the winding is 12 V − 10 V.",
+          "why": "$\\frac{12 - 10}{0.5} = 4$ A."
+        },
+        {
+          "ask": "Why does a cordless drill get hot quickly when its bit is stuck?",
+          "options": [
+            "The back voltage becomes very large",
+            "Without back voltage the full voltage drives a very large current",
+            "All of its friction is now in the gears"
+          ],
+          "right": 1,
+          "why": [
+            "It is 0 when nothing turns.",
+            "And the heat in the winding goes with the square of the current.",
+            "The gears stand still. The heat comes from the winding."
+          ]
+        },
+        {
+          "ask": "The same motor stands still on its 12 V, with 0.5 Ω in the winding. What current flows, in A?",
+          "number": 24,
+          "unit": "A",
+          "hint": "There is no back voltage now.",
+          "why": "$\\frac{12}{0.5} = 24$ A, 6 times as much as at its speed before."
+        },
+        {
+          "ask": "You double the voltage of a motor, and the torque of the load stays the same. What happens to the current?",
+          "options": [
+            "It stays the same",
+            "It doubles",
+            "It is halved"
+          ],
+          "right": 0,
+          "why": [
+            "The torque asks for it: I = T ÷ k. The motor turns faster, so the back voltage takes up the rest.",
+            "Only for a moment. Then the motor is faster, and its back voltage is larger.",
+            "Then the motor couldn't hold the load any more."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A motor has k = 0.05 N·m/A. What torque does it give at 6 A, in N·m?",
+          "number": 0.3,
+          "unit": "N·m",
+          "hint": "$T = k \\cdot I$",
+          "why": "0.05 · 6 = 0.3 N·m."
+        },
+        {
+          "ask": "A motor with k = 0.1 V·s runs without load on 24 V. What is its angular speed in rad/s, if friction is left out?",
+          "number": 240,
+          "unit": "rad/s",
+          "hint": "Without load the back voltage is 24 V.",
+          "why": "$\\omega = \\frac{24}{0.1} = 240$ rad/s, about 2290 turns per minute."
+        },
+        {
+          "ask": "The stall torque of a motor is 2.0 N·m, and without load it reaches 300 rad/s. What is the most power it can give, in W?",
+          "number": 150,
+          "unit": "W",
+          "hint": "At half of the torque and half of the speed.",
+          "why": "1.0 N·m · 150 rad/s = 150 W."
+        },
+        {
+          "ask": "A motor on 24 V takes 3 A. Its winding has 1 Ω. What part of the power is turned into motion, in percent? Round to tenths.",
+          "number": 87.5,
+          "within": 0.05,
+          "unit": "%",
+          "hint": "The back voltage is 21 V.",
+          "why": "Of 24 V · 3 A = 72 W, 21 V · 3 A = 63 W become motion. $\\frac{63}{72} = 0.875$."
+        },
+        {
+          "ask": "The speed of a motor is 200 rad/s on 20 V without load. On what voltage does it reach 50 rad/s without load?",
+          "number": 5,
+          "unit": "V",
+          "hint": "Speed and voltage go together in the same ratio.",
+          "why": "$\\frac{50}{200} \\cdot 20 = 5$ V."
+        },
+        {
+          "ask": "An electric car rolls downhill and turns its motor faster than its voltage alone would. What happens?",
+          "options": [
+            "The motor takes an especially large current from the battery",
+            "The back voltage is the larger one, and current flows back to the battery",
+            "Nothing, because a motor can only take power"
+          ],
+          "right": 1,
+          "why": [
+            "That happens when it stands, not when it is fast.",
+            "The motor works as a generator now, and brakes the car.",
+            "Each motor of this kind is a generator too."
+          ]
+        }
+      ],
+      "keep": "A fast motor makes a voltage against its source and takes little current. A stuck one takes a lot.",
+      "sources": [
+        "S. J. Chapman, Electric Machinery Fundamentals, chapter on DC motors and generators",
+        "P. Horowitz, W. Hill, The Art of Electronics"
+      ]
+    },
+    {
+      "id": "supply-opamp-rules",
+      "title": "An amplifier with two rules",
+      "about": "How two resistors set the gain of an op-amp",
+      "minutes": 5,
+      "guess": {
+        "ask": "An amplifier multiplies by about 100 000. How do you get exactly 5 from it?",
+        "options": [
+          "A weaker battery",
+          "Lead a part of the output back",
+          "Cool it"
+        ],
+        "right": 1,
+        "then": "Then only the ratio of two resistors counts."
+      },
+      "move": {
+        "visual": "engineering-supply-opamp",
+        "say": "Below, height is voltage. Pull the [a:input] up and down, and the right end of the second [f:resistor] sideways.",
+        "tasks": [
+          {
+            "check": "minus",
+            "ask": "With 2 V at the input, get −10 V at the output.",
+            "done": "A lever about the [e:− input], held at 0 V. An arm 5 times as long moves 5 times as far."
+          },
+          {
+            "check": "clip",
+            "ask": "Pull the input so far that the output can't follow.",
+            "done": "It stops at its supply of 12 V, and the − input is no longer held."
+          },
+          {
+            "check": "plus",
+            "ask": "Lead the input to **+**. Turn 3 V into 9 V.",
+            "done": "The left end is at 0 V now, and the − input follows the + input."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Two rules are enough for most circuits with an **op-amp** whose output leads back to its − input (**negative feedback**). One: no current flows into the inputs. Two: the output goes wherever it must so that both inputs have the same voltage.",
+          "By the first rule the same current flows through both resistors. So the voltage changes evenly along them, which is the straight line. By the second rule its middle point is held.",
+          "The output then follows from similar triangles. $G$ is the **gain**, [d:out] divided by [a:in]."
+        ],
+        "formula": [
+          "\\text{in at } -: \\; G = -\\frac{R_2}{R_1}",
+          "\\text{in at } +: \\; G = 1 + \\frac{R_2}{R_1}"
+        ],
+        "terms": [
+          [
+            "Virtual ground",
+            "The − input of the first circuit: at 0 V, though no wire leads from there to ground"
+          ]
+        ],
+        "more": [
+          "The rules are for an ideal op-amp. A real one needs a tiny difference between its inputs, and a tiny current. Many reach only to within a volt or so of their supply, and the faster the signal, the less gain is left."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In an inverting amplifier $R_1$ is 2 kΩ and $R_2$ is 20 kΩ. The input is at 0.3 V. What is the output, in V?",
+          "number": -3,
+          "unit": "V",
+          "hint": "The gain is $-\\frac{R_2}{R_1}$.",
+          "why": "The gain is −10, and $-10 \\cdot 0.3 = -3$ V."
+        },
+        {
+          "ask": "A non-inverting amplifier should have a gain of 11. $R_1$ is 1 kΩ. How large must $R_2$ be, in kΩ?",
+          "number": 10,
+          "unit": "kΩ",
+          "hint": "$1 + \\frac{R_2}{R_1} = 11$",
+          "why": "$\\frac{R_2}{R_1} = 10$, so 10 kΩ."
+        },
+        {
+          "ask": "In the inverting circuit the input is at 2 V and R₁ is 1 kΩ. What current flows through R₂?",
+          "options": [
+            "None, because no current flows into the amplifier",
+            "It can't be told without R₂",
+            "2 mA, the same as through R₁"
+          ],
+          "right": 2,
+          "why": [
+            "For that very reason all of it has to go on through R₂.",
+            "R₂ only sets what voltage the output needs to draw this current.",
+            "R₁ has 2 V on it, as the − input is at 0 V. None of its current goes into the amplifier."
+          ]
+        },
+        {
+          "ask": "An op-amp with a supply of ±12 V and a gain of −5 gets 3 V at its input. What does its output show?",
+          "options": [
+            "About −12 V",
+            "−15 V",
+            "0 V"
+          ],
+          "right": 0,
+          "why": [
+            "It would need −15 V, and it stops at its supply.",
+            "It can't give more than its supply has.",
+            "It doesn't switch off. It stays at the limit."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A microphone gives 20 mV. An amplifier without inversion has R₁ = 1 kΩ and R₂ = 99 kΩ. What is the output in V?",
+          "number": 2,
+          "unit": "V",
+          "hint": "$1 + \\frac{99}{1}$",
+          "why": "The gain is 100, and 100 · 0.02 V = 2 V."
+        },
+        {
+          "ask": "In an inverting amplifier the input is at 1.5 V and R₁ is 10 kΩ. What current flows through R₁, in mA?",
+          "number": 0.15,
+          "unit": "mA",
+          "hint": "The other end of R₁ is held at 0 V.",
+          "why": "$\\frac{1.5 \\text{ V}}{10 \\text{ kΩ}} = 0.15$ mA."
+        },
+        {
+          "ask": "The output of an op-amp is joined to its − input by a wire. 4.2 V are at the + input. What is the output, in V?",
+          "number": 4.2,
+          "unit": "V",
+          "hint": "Both inputs have the same voltage.",
+          "why": "The − input is the output here, and it is held at 4.2 V. This is a **follower**: it gives much current and asks the source for next to none."
+        },
+        {
+          "ask": "An op-amp makes the difference of its inputs 100 000 times as large. Its output is at 10 V. How large is the difference, in µV?",
+          "number": 100,
+          "unit": "µV",
+          "hint": "Divide 10 V by 100 000.",
+          "why": "$\\frac{10}{100\\,000} = 0.0001$ V = 100 µV. So the two inputs are as good as equal."
+        },
+        {
+          "ask": "Two sources of 1 V and 2 V each go through 10 kΩ to the − input. From the output 10 kΩ lead back. The + input is at 0 V. What is the output, in V?",
+          "number": -3,
+          "unit": "V",
+          "hint": "Add the two currents. Both go on through the last resistor.",
+          "why": "0.1 mA + 0.2 mA = 0.3 mA, and $-0.3 \\text{ mA} \\cdot 10 \\text{ kΩ} = -3$ V. The circuit adds."
+        },
+        {
+          "ask": "The output is led back to the + input by mistake, and not to the − input. What happens?",
+          "options": [
+            "Nothing changes, the two inputs are alike",
+            "The gain becomes exactly 1",
+            "The output runs to one of its limits and stays there"
+          ],
+          "right": 2,
+          "why": [
+            "They have opposite effects on the output.",
+            "For that the output has to lead to the − input.",
+            "Each small difference is made larger and comes back with the same sign."
+          ]
+        }
+      ],
+      "keep": "With feedback, an op-amp holds its inputs equal, and two resistors set the gain.",
+      "sources": [
+        "P. Horowitz, W. Hill, The Art of Electronics, chapter on operational amplifiers",
+        "A. S. Sedra, K. C. Smith, Microelectronic Circuits, chapter on operational amplifiers"
+      ]
+    },
+    {
+      "id": "supply-chopper",
+      "title": "Chopping instead of burning",
+      "about": "From 20 V to 5 V with a switch and a coil",
+      "minutes": 5,
+      "guess": {
+        "ask": "How do you turn 20 V into 5 V without much heat?",
+        "options": [
+          "Put a resistor in the way",
+          "Switch on for a quarter of the time",
+          "Use longer wires"
+        ],
+        "right": 1,
+        "then": "A resistor turns three quarters to heat. A switch takes next to nothing."
+      },
+      "move": {
+        "visual": "engineering-supply-buck",
+        "say": "First the rest is burned in a resistance. Pull the [d:voltage] at the load. Then try a switch in its place.",
+        "tasks": [
+          {
+            "check": "burn",
+            "ask": "Set the voltage at the load to 5 V.",
+            "done": "The load gets 10 W, and 30 W become heat."
+          },
+          {
+            "check": "chop",
+            "ask": "Choose \"Chop\", and pull the [b:pulse] until the load has 5 V again.",
+            "done": "A quarter of the time gives a quarter of 20 V. The coil keeps the current flowing."
+          },
+          {
+            "check": "smooth",
+            "ask": "Halve the up and down of the [e:current], still at 5 V.",
+            "done": "Twice as many pulses, so only half the time to rise and fall."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **buck converter**. The part $D$ of each period in which the switch is closed is the **duty cycle**. Behind the switch the voltage is $V$ or 0, and the [d:load] gets its average.",
+          "While the switch is closed, the [e:current] in the coil rises. Once it opens, the coil drives the current on, around through the diode, and the current falls. In balance it rises as much as it falls.",
+          "How far it moves, the **ripple** $\\Delta I$, gets smaller with a larger coil $L$ or a higher frequency $f$."
+        ],
+        "formula": [
+          "\\d{V_\\text{out}} = D \\cdot V",
+          "\\e{\\Delta I} = \\frac{(V - \\d{V_\\text{out}}) \\cdot D}{L \\cdot f}"
+        ],
+        "more": [
+          "The coil has 15 µH and the load 2.5 Ω. Switch, diode and coil are taken to be without loss. Good real converters reach 90% and more, often with a second transistor in place of the diode. The capacitor takes up the ripple, so the load gets a steady current.",
+          "The same in the other direction, from a low voltage to a higher one, is a boost converter: a coil, a switch and a diode in another order."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A buck converter is fed with 12 V and its switch is closed for 25% of the time. What voltage does it give?",
+          "number": 3,
+          "unit": "V",
+          "hint": "$D \\cdot V$",
+          "why": "0.25 · 12 V = 3 V."
+        },
+        {
+          "ask": "What does the coil do while the switch is open?",
+          "options": [
+            "It stops the current",
+            "It keeps the current flowing",
+            "It charges the source again"
+          ],
+          "right": 1,
+          "why": [
+            "A coil works against each change of its current, and so against a stop as well.",
+            "It spends the energy stored in its field. The current goes around through the diode and gets a little smaller.",
+            "The switch is open, so nothing gets back there."
+          ]
+        },
+        {
+          "ask": "A resistance lowers 12 V to 3 V for a lamp that takes 2 A. How much power becomes heat in the resistance, in W?",
+          "number": 18,
+          "unit": "W",
+          "hint": "The resistance has 9 V on it.",
+          "why": "(12 V − 3 V) · 2 A = 18 W, and the lamp gets only 6 W."
+        },
+        {
+          "ask": "Why does a switch lose so little, closed or open?",
+          "options": [
+            "Closed it has hardly any voltage, and open it has no current",
+            "It is made of a better metal than a resistor",
+            "It is too small to get hot"
+          ],
+          "right": 0,
+          "why": [
+            "Power is voltage times current, and one of the two is always near 0.",
+            "What counts is that it is never half open for long.",
+            "Small parts get hot all the sooner."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "An electric bike has a battery of 48 V. A converter makes 12 V for the lamp. What duty cycle does it need, in percent?",
+          "number": 25,
+          "unit": "%",
+          "hint": "$D = \\frac{V_\\text{out}}{V}$",
+          "why": "$\\frac{12}{48} = 0.25$, so 25%."
+        },
+        {
+          "ask": "A converter takes 20 V and gives 5 V at 4 A, without loss. What current does it draw from the source on average, in A?",
+          "number": 1,
+          "unit": "A",
+          "hint": "The power is the same on both sides.",
+          "why": "5 V · 4 A = 20 W, and 20 W ÷ 20 V = 1 A. The voltage is a quarter, and the current 4 times as large."
+        },
+        {
+          "ask": "A converter runs at 500 kHz. How long is one period, in µs?",
+          "number": 2,
+          "unit": "µs",
+          "hint": "1 divided by the frequency.",
+          "why": "$\\frac{1}{500\\,000 \\text{ Hz}} = 2 \\cdot 10^{-6}$ s = 2 µs."
+        },
+        {
+          "ask": "A converter from 12 V to 6 V has a coil of 10 µH and runs at 300 kHz. What is the ripple of its current, in A?",
+          "number": 1,
+          "unit": "A",
+          "hint": "$D$ is 0.5. Put it into $\\frac{(V - V_\\text{out}) \\cdot D}{L \\cdot f}$.",
+          "why": "$\\frac{6 \\cdot 0.5}{10 \\cdot 10^{-6} \\cdot 300 \\cdot 10^3} = \\frac{3}{3} = 1$ A."
+        },
+        {
+          "ask": "A converter gives 10 W and has an efficiency of 92%. How much power becomes heat, in W? Round to hundredths.",
+          "number": 0.87,
+          "within": 0.01,
+          "unit": "W",
+          "hint": "The power in is 10 W ÷ 0.92.",
+          "why": "$\\frac{10}{0.92} \\approx 10.87$ W go in, so 0.87 W become heat."
+        },
+        {
+          "ask": "Chargers are much smaller today than 30 years ago. What made that possible?",
+          "options": [
+            "Phones need less power today",
+            "They switch far more often in a second",
+            "They use thicker wire"
+          ],
+          "right": 1,
+          "why": [
+            "They take more, and are charged faster.",
+            "Each pulse carries less energy, so small coils and transformers are enough.",
+            "That would make them larger."
+          ]
+        }
+      ],
+      "keep": "A switch and a coil lower a voltage with hardly any heat.",
+      "sources": [
+        "P. Horowitz, W. Hill, The Art of Electronics, chapter on voltage regulation and power conversion",
+        "R. W. Erickson, D. Maksimović, Fundamentals of Power Electronics"
+      ]
+    }
+  ]
+}
