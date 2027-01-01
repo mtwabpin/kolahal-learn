@@ -62,7 +62,7 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
       data[key] = { url: `${path}?v=${hash(content)}`, files };
       list.push({ key, id: l.id, title: bare(l.title), plain: l.plain, about: bare(l.about), minutes: l.minutes, solid: is3d, subject: course.title, chapter: bare(chapter.title),
         questions: l.young ? 0 : l.questions.length + l.practice.length, data: data[key].url, picture: chapter.picture && `pictures/${chapter.picture}.svg?v=${hash(pictures[chapter.picture])}` });
-      for (const [t, d] of l.name.terms ?? []) terms.push({ sign: /^(\[\w:)?\$/.test(t), term: bare(t), meaning: bare(d), key, subject: course.title });
+      for (const [t, d] of l.name.terms ?? []) terms.push({ sign: /^(\[\w:)?\$/.test(t) || bare(t).length === 1, term: bare(t), meaning: bare(d), key, subject: course.title });
     });
     if (chapter.picture) put(`pictures/${chapter.picture}.svg`, pictures[chapter.picture]);
   }
