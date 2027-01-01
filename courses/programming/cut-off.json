@@ -1,0 +1,964 @@
+{
+  "id": "cut-off",
+  "title": "Divide and cut off",
+  "about": "Find an answer among very many, by throwing away most of them unseen",
+  "level": "Grades 10 and up",
+  "lessons": [
+    {
+      "id": "cut-halve-answer",
+      "title": "Halve the answer, not the list",
+      "about": "Pull a note as narrow as it can be, in five tries",
+      "minutes": 5,
+      "plain": "Binary search on the answer",
+      "also": [
+        "binary search the answer",
+        "bisection",
+        "monotone predicate",
+        "smallest value that works",
+        "parametric search",
+        "koko eating bananas",
+        "word wrap"
+      ],
+      "needs": [
+        "sorted-search"
+      ],
+      "guess": {
+        "ask": "A program looks for the narrowest column in which a text fits into 20 lines. It can only try a width and count the lines. Which widths does it have to try?",
+        "options": [
+          "All of them, from narrow to wide",
+          "A few: each try rules out half of the rest",
+          "Only the widest one"
+        ],
+        "right": 1,
+        "then": "If a width is too narrow, all narrower ones are too. If it fits, no wider one can be the narrowest. So each try in the middle does away with half of the widths that are left."
+      },
+      "move": {
+        "visual": "programming-cut-halve",
+        "say": "A note has to fit into 4 lines, and be as narrow as possible. Pull its [e:right edge] and let go to try a width. The strip keeps what each try has shown.",
+        "tasks": [
+          {
+            "check": "both",
+            "ask": "Let go at one width that is too narrow, and at one where the note fits.",
+            "done": "Much of the strip is clear. Everything left of a width that is too narrow is [c:too narrow] as well. Everything right of one that fits [d:fits] too."
+          },
+          {
+            "check": "narrow",
+            "ask": "Find the narrowest width for 4 lines. The small triangle shows the middle of what is open.",
+            "done": "It is 28 letters. At 27 the note needs 5 lines, and that is the proof that nothing narrower will do."
+          },
+          {
+            "check": "few",
+            "ask": "Take 5 lines, and find the narrowest width with at most 5 tries.",
+            "done": "It is 23 letters. Always halved at the middle, 32 answers become one in five tries."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Nobody gave you a sorted list here. But the **answers** are in order: first all widths that are [c:too narrow], then all that [d:fit]. You look for the place where it changes. A try in the middle shows on which side of it you are, and half of the answers are gone.",
+          "So a hard question, \"what is the smallest width?\", becomes a few simpler ones: \"does this width do?\" It works when one thing holds: if a width fits, every larger one fits too. This is called **binary search on the answer**."
+        ],
+        "code": [
+          "low, high = 12, 44",
+          "while high - low > 1:",
+          "    mid = (low + high) // 2",
+          "    if fits(mid):",
+          "        high = mid",
+          "    else:",
+          "        low = mid",
+          "print(high)"
+        ],
+        "terms": [
+          [
+            "`fits(mid)`",
+            "A function that tries one width and says yes or no"
+          ]
+        ],
+        "more": [
+          "At the start, 12 stands for \"too narrow\" and 44 for \"fits\". The widths from 13 to 44 are the possible answers.",
+          "The same way finds the smallest truck that does all trips in a week, or the slowest speed that is still in time. Each of these has a yes or no that changes only once. In \"[[sorted-search]]\" a look compares names, here it tries an answer."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Boxes have to go to a shop in at most 6 trips. A truck of 9 tons is too small for that. What does this say about a truck of 7 tons?",
+          "options": [
+            "It may still do",
+            "It is too small too",
+            "It needs exactly 6 trips"
+          ],
+          "right": 1,
+          "why": [
+            "Whatever fits into 7 tons fits into 9 tons too. So if 7 tons did, 9 tons would.",
+            "A smaller truck never needs fewer trips for the same boxes. So 7 tons need not be tried.",
+            "Then 9 tons would do with 6 trips as well, and they don't."
+          ]
+        },
+        {
+          "ask": "The answer is one of 64 possible widths. Each try leaves half of them. How many tries are needed until one is left?",
+          "number": 6,
+          "hint": "Halve 64 until you get 1.",
+          "why": "64, 32, 16, 8, 4, 2, 1: that is six halvings."
+        },
+        {
+          "ask": "You look for an answer by trying the middle and leaving out one half. For which question does this fail?",
+          "options": [
+            "The smallest pump that empties a pool in one day",
+            "The warmest hour of a day",
+            "The shortest ladder that reaches a window"
+          ],
+          "right": 1,
+          "why": [
+            "If one pump does it, every stronger one does too. So it changes only once.",
+            "A yes or no that changes once is missing: from one hour you can't tell on which side a warmer one is.",
+            "If one ladder reaches it, every longer one does too. So it changes only once."
+          ]
+        },
+        {
+          "ask": "A program looks for the smallest speed that is in time. 20 km/h is too slow, 60 km/h is enough. It tries the middle, and that is enough. Which speed does it try next?",
+          "number": 30,
+          "hint": "The answer is now above 20 and at most what was tried.",
+          "why": "The middle of 20 and 60 is 40, and it is enough. The middle of 20 and 40 is 30.",
+          "unit": "km/h"
+        }
+      ],
+      "practice": [
+        {
+          "ask": "There are 1000 possible answers, and each try in the middle leaves at most half of them. How many tries are enough in any case?",
+          "number": 10,
+          "hint": "Which power of 2 is the first one over 1000?",
+          "why": "$2^{10} = 1024$ is the first power of 2 that isn't smaller than 1000."
+        },
+        {
+          "ask": "What does this program print?",
+          "number": 8,
+          "hint": "The program looks for the smallest number whose square is at least 50.",
+          "why": "The middles are 10, 5, 7 and 8. 10 · 10 and 8 · 8 are at least 50, 5 · 5 and 7 · 7 are not. So low ends at 7 and high at 8.",
+          "code": [
+            "low, high = 0, 20",
+            "while high - low > 1:",
+            "    mid = (low + high) // 2",
+            "    if mid * mid >= 50:",
+            "        high = mid",
+            "    else:",
+            "        low = mid",
+            "print(high)"
+          ]
+        },
+        {
+          "ask": "Loads of 4, 3, 5 and 2 tons go to a shop in this order. A truck of 7 tons takes as many as fit, then drives. How many trips does it need?",
+          "number": 2,
+          "hint": "Put the loads into the truck one by one. When does the next one no longer fit?",
+          "why": "4 + 3 = 7 is one trip, 5 + 2 = 7 the other."
+        },
+        {
+          "ask": "A program looks for the narrowest column that a text fits into. What proves that it is 28 letters wide?",
+          "options": [
+            "28 fits, and 27 doesn't",
+            "28 is the middle of all widths",
+            "28 fits, and 29 fits as well"
+          ],
+          "right": 0,
+          "why": [
+            "If 27 is too narrow, all below it are too. So nothing under 28 is left.",
+            "Where the middle lies says nothing about the text.",
+            "That 29 fits follows from 28. It doesn't say that 27 is too narrow."
+          ]
+        },
+        {
+          "ask": "Each try takes one minute, and there are a million possible answers in order, first all that fail, then all that do. About how long does halving take?",
+          "options": [
+            "20 minutes",
+            "1000 minutes",
+            "Half a million minutes"
+          ],
+          "right": 0,
+          "why": [
+            "$2^{20}$ is a little more than a million, so 20 tries are enough.",
+            "Halving is much quicker: after ten tries, only about 1000 answers are left, and ten more do the rest.",
+            "That is how long it takes on average to try one after the other."
+          ]
+        },
+        {
+          "ask": "Somebody halves the answer, but larger values sometimes fail although smaller ones do. What can happen?",
+          "options": [
+            "It only takes longer",
+            "The result can be wrong",
+            "The program never ends"
+          ],
+          "right": 1,
+          "why": [
+            "It takes as many tries as before. The trouble is what they say.",
+            "A try rules out one side, and the smallest value that does can lie on that side.",
+            "The range still gets smaller with each try, so it ends."
+          ]
+        }
+      ],
+      "keep": "If every answer above some point works and none below it does, try the middle: each try halves what is left.",
+      "sources": [
+        "cp-algorithms.com: Binary search, \"Search on arbitrary predicate\" and \"Binary search on the answer\"",
+        "Python documentation: bisect, Array bisection algorithm"
+      ]
+    },
+    {
+      "id": "cut-take-back",
+      "title": "Try, and take it back",
+      "about": "Queens on a board, and whole pieces of a tree that go",
+      "minutes": 5,
+      "plain": "Backtracking",
+      "also": [
+        "backtracking",
+        "n queens",
+        "eight queens puzzle",
+        "sudoku solver",
+        "depth-first search",
+        "pruning",
+        "constraint"
+      ],
+      "needs": [
+        "recursion-tree"
+      ],
+      "guess": {
+        "ask": "A program fills in a sudoku, one square after the other. After ten numbers, no number fits into the next square. What should it do?",
+        "options": [
+          "Change its last number and go on from there",
+          "Start again with an empty sudoku",
+          "Leave the square empty and go on"
+        ],
+        "right": 0,
+        "then": "The numbers before the last one may still be right. Only when nothing else fits at the last place either does it go back one place more."
+      },
+      "move": {
+        "visual": "programming-cut-queens",
+        "say": "One queen for each row, and none may attack another, straight or diagonally. Tap a square in the row at the [e:arrow]. The strip below stands for all boards.",
+        "tasks": [
+          {
+            "check": "stuck",
+            "ask": "Put the first queen in the top left corner. Go on until a row has no free square.",
+            "done": "The queens above leave no room here. So no board that begins like this can be right."
+          },
+          {
+            "check": "four",
+            "ask": "Take back as much as you need, and place all 4 queens.",
+            "done": "All four stand. In the strip, each [c:red] piece is a part of the boards that nobody has to look at, because its first queens attack each other or leave no room."
+          },
+          {
+            "check": "six",
+            "ask": "Take 6 queens. Find a board yourself, or let the rule do it.",
+            "done": "Of 46 656 ways to put a queen in each row, only 4 are right. The rule finds one after placing 31 queens."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The rule needs no idea of chess. Take the next free square. If there is none, take the last queen back and move it on. This is called **backtracking**: build an answer piece by piece, and turn round as soon as it can't be finished.",
+          "The strip shows why this saves so much. Its first row is cut by the place of the first queen, each piece again by the second, and so on. An attack in row 2 takes away everything under it at once. The earlier a mistake is seen, the larger the piece that goes."
+        ],
+        "code": [
+          "def place(put):",
+          "    if len(put) == n:",
+          "        return put",
+          "    for c in range(n):",
+          "        if free(put, c):",
+          "            done = place(put + [c])",
+          "            if done:",
+          "                return done",
+          "    return None"
+        ],
+        "terms": [
+          [
+            "`free(put, c)`",
+            "Whether column c of the next row isn't attacked"
+          ],
+          [
+            "`return None`",
+            "No square did: the call before this one goes on with its next column"
+          ]
+        ],
+        "more": [
+          "A queen attacks along her row, her column and both diagonals. Since each row gets one queen, only the columns and diagonals have to be checked.",
+          "Backtracking doesn't make every puzzle quick. The work can still grow very fast with the size, as \"[[growth-of-work]]\" shows. How much is cut off depends on the puzzle and on the order of the tries."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A lock has 3 wheels with 5 digits each. You know: the first digit isn't 2. How many of the 125 settings does this rule out at once?",
+          "number": 25,
+          "hint": "How many settings begin with a 2?",
+          "why": "After the 2 there are 5 · 5 = 25 ways to go on. All of them are gone."
+        },
+        {
+          "ask": "A program builds a plan step by step. Step 3 breaks a rule that no later step can mend. What does backtracking do?",
+          "options": [
+            "It finishes the plan and checks it at the end",
+            "It takes step 3 back and tries another one",
+            "It starts again at step 1"
+          ],
+          "right": 1,
+          "why": [
+            "Then it would finish very many plans that can't be right.",
+            "Steps 1 and 2 may be right. Only when no step 3 is left does it take step 2 back.",
+            "Then all that was learned about steps 1 and 2 would be lost."
+          ]
+        },
+        {
+          "ask": "Two rules of a puzzle can be checked: one after the 2nd choice, the other only after the 9th. Which one cuts off more when it is broken?",
+          "options": [
+            "The one after the 2nd choice",
+            "The one after the 9th choice",
+            "Both the same"
+          ],
+          "right": 0,
+          "why": [
+            "All ways to make the later choices are gone with it.",
+            "By then most of the choices have been made. Few ways are left below.",
+            "The piece that goes is larger the earlier the rule is broken."
+          ],
+          "fixed": true
+        },
+        {
+          "ask": "On a board of 4 by 4, a queen stands in row 1, column 2. How many squares of row 2 are free?",
+          "number": 1,
+          "hint": "In the next row she attacks her own column and the two beside it.",
+          "why": "Columns 1, 2 and 3 are attacked. Only column 4 is free."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "On a board of 6 by 6, a queen stands in the corner at row 1, column 1. How many squares of row 2 are free?",
+          "number": 4,
+          "hint": "Which columns does she reach in the next row?",
+          "why": "She attacks columns 1 and 2. Columns 3, 4, 5 and 6 are free."
+        },
+        {
+          "ask": "8 queens stand on a board of 8 by 8, one in each row. How many choices of a column are there for the first two rows together, if attacks don't count?",
+          "number": 64,
+          "hint": "For each place in row 1 there are all places in row 2.",
+          "why": "8 · 8 = 64."
+        },
+        {
+          "ask": "A tree of tries has 3 branches at every point and is 4 levels deep. One branch of the first level is cut off. How many of the 81 ends are left?",
+          "number": 54,
+          "hint": "How many ends belong to one branch of the first level?",
+          "why": "Each branch of the first level has 3 · 3 · 3 = 27 ends. 81 − 27 = 54."
+        },
+        {
+          "ask": "When does backtracking know that a puzzle has no solution?",
+          "options": [
+            "When it has to take something back",
+            "When it has tried longer than usual",
+            "When all first choices have been tried to their end"
+          ],
+          "right": 2,
+          "why": [
+            "That happens on the way to most solutions too.",
+            "Time says nothing. The solution could be in the next piece.",
+            "Then nothing of the tree is left, and no board was missed."
+          ]
+        },
+        {
+          "ask": "What makes backtracking look at less?",
+          "options": [
+            "Filling the place with the fewest possible values first",
+            "Checking the rules only at the end",
+            "Going back to the start after each mistake"
+          ],
+          "right": 0,
+          "why": [
+            "If only two values are possible there, the tree has only two branches at this point. That often helps a lot.",
+            "Then nothing is cut off before the end.",
+            "Then the same tries are made again."
+          ]
+        },
+        {
+          "ask": "A call of this function gives back `None`. What does the call before it do?",
+          "options": [
+            "It tries its next c",
+            "It gives back `None` at once",
+            "It starts again with c = 0"
+          ],
+          "right": 0,
+          "why": [
+            "The loop goes on. Only after the last c does it give back None as well.",
+            "Only if no c is left.",
+            "The loop keeps its place, so no c is tried twice."
+          ],
+          "code": [
+            "for c in range(n):",
+            "    if free(put, c):",
+            "        done = place(put + [c])",
+            "        if done:",
+            "            return done",
+            "return None"
+          ]
+        }
+      ],
+      "keep": "Build an answer piece by piece. As soon as it can't be finished, take the last piece back: all that could have followed it is gone too.",
+      "sources": [
+        "Jeff Erickson: Algorithms, chapter 2, Backtracking",
+        "Wikipedia: Backtracking",
+        "Wikipedia: Eight queens puzzle (number of solutions)"
+      ]
+    },
+    {
+      "id": "cut-cant-win",
+      "title": "Cut what can't win",
+      "about": "Open few cards, and still be certain which bag is best",
+      "minutes": 5,
+      "plain": "Alpha-beta pruning",
+      "also": [
+        "alpha beta",
+        "alpha-beta",
+        "minimax",
+        "game tree",
+        "chess engine",
+        "pruning",
+        "adversarial search"
+      ],
+      "needs": [
+        "cut-take-back",
+        "wins-tic-tac-toe"
+      ],
+      "guess": {
+        "ask": "You can have 10 coins for certain from one offer. In a second offer, the other side decides what you get, and one possibility is 4 coins. What do you have to know about the other possibilities of the second offer?",
+        "options": [
+          "All of them",
+          "Only the largest",
+          "Nothing"
+        ],
+        "right": 2,
+        "then": "The other side can always give you the 4, so the second offer gives you 4 at most. That is less than 10, whatever else there is."
+      },
+      "move": {
+        "visual": "programming-cut-bags",
+        "say": "You will choose a bag. Then the other side gives you the **smallest** card in it. Tap cards to open them, and find the bag that gives you the most.",
+        "tasks": [
+          {
+            "check": "cut",
+            "ask": "Open all of bag A. Then open cards of bag B until it is clear that B can't win.",
+            "done": "A gives 7. One card in B is lower than that, so B gives less, whatever its other cards are."
+          },
+          {
+            "check": "sure",
+            "ask": "Go on until it is certain which bag is the best.",
+            "done": "C gives 10. In each other bag, one card below 10 is enough to leave it."
+          },
+          {
+            "check": "seven",
+            "ask": "You know the cards now. Close them, and be certain again with only 7 cards.",
+            "done": "Four cards for the best bag, and one low card for each of the other three. With fewer it can't be certain."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Two things are kept: what you have [d:for certain], and what a bag can give **at most**. Each card that is opened lowers what its bag can give. As soon as that isn't more than what is certain, the rest of the bag can stay closed. The result is exactly the same as with all cards open.",
+          "Games are searched like this: your move is the bag, the answer of the other side is the card. If one answer already refutes a move, the other answers needn't be looked at. This is called **alpha-beta pruning**. It saves most when good moves and strong answers are looked at first."
+        ],
+        "formula": "\\text{at best: } n + (n - 1) \\text{ of } n^2 \\text{ cards}",
+        "terms": [
+          [
+            "Alpha and beta",
+            "What you have for certain, and what the other side will allow at most"
+          ],
+          [
+            "Pruning",
+            "Cutting branches off a tree, as a gardener does"
+          ]
+        ],
+        "more": [
+          "The formula is for n bags of n cards with different numbers: all n cards of the best bag, and one of each other bag. Here it is 4 + 3 = 7 of 16.",
+          "With more moves ahead, the same cut is made at every level. In the best order, a program can look about twice as many moves ahead in the same time. In a bad order nothing is saved.",
+          "How such a tree is worked out from its end is in \"[[wins-tic-tac-toe]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Bag A gives 8 for certain. In bag B a 5 was opened, and three cards are closed. The other side gives you the smallest card of a bag. What is known about B?",
+          "options": [
+            "It gives 5 exactly",
+            "It gives 5 at most",
+            "It gives 5 at least"
+          ],
+          "right": 1,
+          "why": [
+            "A closed card could be lower still.",
+            "So B can't be better than A, and its other cards can stay closed.",
+            "The smallest card can't be more than a 5 that is there."
+          ]
+        },
+        {
+          "ask": "There are 6 bags with 6 different cards each, and you get the smallest card of the bag you choose. With the best luck, how many cards have to be opened to be certain which bag is best?",
+          "number": 11,
+          "hint": "The best bag has to be opened completely. How many cards does each other bag need?",
+          "why": "6 cards of the best bag, and one of each of the other 5: 6 + 5 = 11, out of 36."
+        },
+        {
+          "ask": "Which order of looking at the moves of a game saves the most?",
+          "options": [
+            "The worst moves first",
+            "The best moves first",
+            "The order makes no difference"
+          ],
+          "right": 1,
+          "why": [
+            "Then little is certain for a long time, and little can be cut off.",
+            "Then much is certain early, and one strong answer is enough to leave another move.",
+            "The result is the same, but the number of looks isn't."
+          ]
+        },
+        {
+          "ask": "You have 9 for certain. The cards of another bag are 15, 12, 9, 4 and 11, opened in this order. You get the smallest card of a bag. How many have to be opened until it is clear that the bag can't give you more than 9?",
+          "number": 3,
+          "hint": "Stop as soon as the bag gives at most 9.",
+          "why": "15 and 12 leave it open. With the 9 the bag gives 9 at most, which isn't more than you have."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Three bags have the cards 4, 9, 6 and 8, 5, 7 and 3, 10, 12. You choose a bag, and the other side gives you its smallest card. What do you get with the best choice?",
+          "number": 5,
+          "hint": "Find the smallest card of each bag.",
+          "why": "The smallest cards are 4, 5 and 3. The best of these is 5."
+        },
+        {
+          "ask": "In a game you have 30 moves, and the other side has 30 answers to each. In how many ways can one move of each side go?",
+          "number": 900,
+          "hint": "For each of your moves there are all the answers.",
+          "why": "30 · 30 = 900."
+        },
+        {
+          "ask": "In a game you have 30 moves, and the other side has 30 answers to each. In the best order, one move is looked at with all its answers, and each other move with one. How many answers are looked at?",
+          "number": 59,
+          "hint": "One move takes 30 looks. How many other moves are there?",
+          "why": "30 + 29 = 59 in place of 900."
+        },
+        {
+          "ask": "A program cuts off all branches that can't be better than what is certain. How does its choice compare with that of a program that looks at everything?",
+          "options": [
+            "It is as good",
+            "It is a little worse",
+            "It is better"
+          ],
+          "right": 0,
+          "why": [
+            "Only what can't change the result was left out.",
+            "That would be so if it cut by a guess. Here each cut is proven.",
+            "Looking at everything already finds the best."
+          ]
+        },
+        {
+          "ask": "You look for the cheapest trip. One trip costs 300 coins. Another costs 320 for its first half already, and no part of a trip costs less than nothing. What can you do?",
+          "options": [
+            "Work out its second half first",
+            "Leave it",
+            "Wait until all trips are known"
+          ],
+          "right": 1,
+          "why": [
+            "Whatever it costs, the whole trip will be 320 coins at least.",
+            "It can't get cheaper than 320, so it can't beat 300.",
+            "The other trips don't make this one cheaper."
+          ]
+        },
+        {
+          "ask": "A game program leaves out moves that can't be better than what is certain. How much does that save if it looks at everything in the worst order?",
+          "options": [
+            "Half of the work",
+            "Nothing",
+            "All but the square root"
+          ],
+          "right": 1,
+          "why": [
+            "There is an order in which nothing at all is cut.",
+            "If each move is better than all before it, and the strongest answer to it comes last, every answer is looked at.",
+            "That is about what is left to do in the best order."
+          ]
+        }
+      ],
+      "keep": "Keep the best that is certain. What can't be better than that, whatever else comes, needn't be looked at.",
+      "sources": [
+        "Wikipedia: Alpha-beta pruning",
+        "Donald E. Knuth and Ronald W. Moore: An Analysis of Alpha-Beta Pruning. Artificial Intelligence, 1975"
+      ]
+    },
+    {
+      "id": "cut-two-fingers",
+      "title": "Two fingers on one list",
+      "about": "Find two numbers with a given sum, in nine looks",
+      "minutes": 5,
+      "plain": "Two pointers",
+      "also": [
+        "two pointers",
+        "two pointer technique",
+        "two sum",
+        "pair with given sum",
+        "sorted array",
+        "2sum",
+        "3sum"
+      ],
+      "needs": [
+        "sorted-search",
+        "growth-of-work"
+      ],
+      "guess": {
+        "ask": "You look for two numbers with the sum 100 in a sorted list. The smallest and the largest together make 90. What follows?",
+        "options": [
+          "The smallest number isn't part of the pair",
+          "The largest number isn't part of the pair",
+          "There is no such pair"
+        ],
+        "right": 0,
+        "then": "Even with the largest number, the smallest gives only 90. With any other it gives no more. So the smallest can be crossed out."
+      },
+      "move": {
+        "visual": "programming-cut-fingers",
+        "say": "Two numbers with the sum 50 are wanted. Each pair has a field below. Pull the two [e:fingers] and let go: one look can rule out many pairs.",
+        "tasks": [
+          {
+            "check": "pair",
+            "ask": "Find two numbers with the sum 50. If the sum is [a:too small], move the left finger on. If it is [b:too large], move the right one back.",
+            "done": "13 + 37 = 50. Most of the 45 pairs never had to be added up."
+          },
+          {
+            "check": "none",
+            "ask": "Now the sum 55. Rule out all pairs with at most 9 looks.",
+            "done": "No pair makes 55: every field is ruled out. One by one, it would take 45 sums."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Say the sum is [a:too small]. The right finger is on the largest number that is left. So with every other partner the left number gives even less, and it can go. If the sum is [b:too large], the right number can go for the same reason.",
+          "So each look takes away one **number**, and all its pairs with it. With n numbers there are at most n − 1 looks. It works because the list is sorted: then you know which way the sum goes before you look."
+        ],
+        "formula": "n - 1 \\text{ looks in place of } \\frac{n \\cdot (n-1)}{2}",
+        "code": [
+          "left, right = 0, len(a) - 1",
+          "while left < right:",
+          "    s = a[left] + a[right]",
+          "    if s == goal:",
+          "        break",
+          "    if s < goal:",
+          "        left += 1",
+          "    else:",
+          "        right -= 1"
+        ],
+        "more": [
+          "If the list isn't sorted, it has to be sorted first for this way. That takes longer than the walk with two fingers, and is still much quicker than all pairs for a long list.",
+          "If you don't follow the rule and move a finger further than one step, pairs in between stay open. The fields show them."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a sorted list, the left finger is on 12, the right one on 70, and all outside is ruled out. You look for the sum 90. What is the next step?",
+          "options": [
+            "Move the left finger one to the right",
+            "Move the right finger one to the left",
+            "Move both"
+          ],
+          "right": 0,
+          "why": [
+            "82 is too small, and 12 has no larger partner left. So 12 can go.",
+            "Then the sum gets smaller still.",
+            "Then pairs with 70 are lost that were not ruled out."
+          ]
+        },
+        {
+          "ask": "A sorted list has 1000 numbers. Two fingers start at its ends, and each look moves one of them by one place. How many looks are there at most until they meet?",
+          "number": 999,
+          "hint": "How many steps apart are they at the start?",
+          "why": "They are 999 places apart, and each look brings them one place nearer. All pairs would be 499 500."
+        },
+        {
+          "ask": "The list is 2, 5, 9, 14, 20. Two fingers start at its ends and look for the sum 19. How many looks does it take, with the one that finds the pair?",
+          "number": 3,
+          "hint": "Begin with 2 + 20. Is it too large or too small?",
+          "why": "2 + 20 = 22 is too large. 2 + 14 = 16 is too small. 5 + 14 = 19."
+        },
+        {
+          "ask": "Two fingers look for a pair with a given sum. Why does the list have to be sorted?",
+          "options": [
+            "Equal numbers would be counted twice",
+            "Only then is it clear which finger to move",
+            "Only then can the numbers be added"
+          ],
+          "right": 1,
+          "why": [
+            "Equal numbers can be in a sorted list too.",
+            "In a list without order, the next number can be larger or smaller, so nothing can be ruled out.",
+            "Numbers can be added in any order."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many pairs of two different places are there in a list of 20 numbers?",
+          "number": 190,
+          "hint": "Each of the 20 has 19 partners, and each pair is counted twice.",
+          "why": "20 · 19 ÷ 2 = 190."
+        },
+        {
+          "ask": "In the list 1, 4, 6, 11, 15, two numbers have the sum 17. Which is the larger one?",
+          "number": 11,
+          "hint": "Start with 1 and 15.",
+          "why": "1 + 15 = 16 is too small, 4 + 15 = 19 too large, 4 + 11 = 15 too small, 6 + 11 = 17."
+        },
+        {
+          "ask": "What does this program print?",
+          "number": 2,
+          "hint": "Write down left and right after each round.",
+          "why": "3 + 30 is too large, so right becomes 3. 3 + 20 is too small, so left becomes 1. 8 + 20 is too small, so left becomes 2. 10 + 20 = 30, and the loop ends.",
+          "code": [
+            "a = [3, 8, 10, 20, 30]",
+            "left, right = 0, 4",
+            "while a[left] + a[right] != 30:",
+            "    if a[left] + a[right] < 30:",
+            "        left += 1",
+            "    else:",
+            "        right -= 1",
+            "print(left)"
+          ]
+        },
+        {
+          "ask": "Two fingers look for a pair with a given sum in a sorted list, and their sum is too large. Why can the right number be crossed out?",
+          "options": [
+            "It is larger than the sum that is wanted",
+            "It was looked at already",
+            "Even its smallest partner that is left gives too much"
+          ],
+          "right": 2,
+          "why": [
+            "It need not be. 40 + 20 is too large for 50, though 40 isn't.",
+            "A look at one pair says nothing about other pairs by itself.",
+            "With any other partner that is left the sum is at least as large."
+          ]
+        },
+        {
+          "ask": "Two sorted piles of cards are to be joined into one sorted pile. How do two fingers help?",
+          "options": [
+            "One finger on each pile: take the smaller card and move that finger on",
+            "Both fingers on the first pile",
+            "One at the top and one at the bottom of the first pile"
+          ],
+          "right": 0,
+          "why": [
+            "That is how merge sort joins its halves. Each card is taken once.",
+            "Then nothing is known about the second pile.",
+            "Then nothing is known about the second pile."
+          ]
+        },
+        {
+          "ask": "In a list of 1000 numbers, no pair has the wanted sum. How does the walk with two fingers show that?",
+          "options": [
+            "It doesn't: it only finds pairs",
+            "The fingers meet without having found one",
+            "It starts again and finds nothing a second time"
+          ],
+          "right": 1,
+          "why": [
+            "Each step rules out a number with a reason. So it shows a no as well.",
+            "By then every number but one has been ruled out with all its partners.",
+            "A second walk would be the same as the first."
+          ]
+        }
+      ],
+      "keep": "In a sorted list, start at both ends. If the sum is too small, move the left finger; if it is too large, the right one.",
+      "sources": [
+        "USACO Guide: Two Pointers (Sum of Two Values)",
+        "Wikipedia: 3SUM"
+      ]
+    },
+    {
+      "id": "cut-window-slides",
+      "title": "A window that slides",
+      "about": "The most songs in a row that fit into 18 minutes",
+      "minutes": 5,
+      "plain": "Sliding window",
+      "also": [
+        "sliding window",
+        "longest subarray",
+        "subarray sum",
+        "contiguous",
+        "two pointers same direction",
+        "caterpillar method",
+        "rate limit"
+      ],
+      "needs": [
+        "cut-two-fingers"
+      ],
+      "guess": {
+        "ask": "A program knows how much rain fell from Monday to Sunday. Now it wants the sum from Tuesday to the next Monday. What is the least work?",
+        "options": [
+          "Add up the seven days again",
+          "Take the first Monday away and add the new one",
+          "Double the old sum"
+        ],
+        "right": 1,
+        "then": "Six of the seven days are in both sums. Only what leaves and what comes in has to be counted."
+      },
+      "move": {
+        "visual": "programming-cut-window",
+        "say": "Each column is a song, and its number the minutes. You have 18 minutes, and want as many songs **in a row** as possible. Pull the two [e:edges] of the window.",
+        "tasks": [
+          {
+            "check": "over",
+            "ask": "Pull the right edge until the songs take more than 18 minutes.",
+            "done": "Too much. A window that is still longer to the right can only take more time, so this beginning is finished."
+          },
+          {
+            "check": "fits",
+            "ask": "Now pull the left edge to the right until the songs fit again.",
+            "done": "Songs left the window on the left. The minutes of those that stayed needn't be added up again."
+          },
+          {
+            "check": "best",
+            "ask": "Go on like this to the end: right edge on, left edge only when it is too much. Find 5 songs that fit.",
+            "done": "The last five songs: 3 + 2 + 4 + 3 + 6 = 18."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The window creeps like a caterpillar. Its right edge takes in one song after the other. When the time is over the limit, the left edge lets songs go until it fits. For each right end you then have the longest stretch that ends there, and the longest of these is the answer.",
+          "Neither edge ever goes back. With n songs, each edge moves at most n times. That makes at most 2 · n steps, while there are about half of $n^2$ stretches. This works because no song has less than 0 minutes: a longer window never takes less time."
+        ],
+        "code": [
+          "left = total = best = 0",
+          "for right in range(len(songs)):",
+          "    total += songs[right]",
+          "    while total > limit:",
+          "        total -= songs[left]",
+          "        left += 1",
+          "    best = max(best, right-left+1)"
+        ],
+        "more": [
+          "With numbers below 0 it fails: a window that is too large could fit again when it grows. Then other ways are needed.",
+          "In \"[[cut-two-fingers]]\" the fingers come toward each other. Here both go the same way. A window of fixed width slides too: one comes in, one goes out.",
+          "Songs and minutes are made up."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Seven numbers in a window have the sum 40. The window slides by one place: 9 leaves it, and 4 comes in. What is the sum now?",
+          "number": 35,
+          "hint": "Take away what leaves, add what comes in.",
+          "why": "40 − 9 + 4 = 35."
+        },
+        {
+          "ask": "A window slides along numbers above 0, and their sum in it must stay under a limit. Now it is over. Why doesn't the right edge go on?",
+          "options": [
+            "With more numbers it would be over the limit even more",
+            "The right edge is at its end",
+            "The window would be too wide to count"
+          ],
+          "right": 0,
+          "why": [
+            "So first the left edge has to let something go.",
+            "Not yet: it goes on later, when the window fits again.",
+            "The width is no trouble. The sum is."
+          ]
+        },
+        {
+          "ask": "A list has 500 numbers. Both edges of a window start at its left end and only ever move to the right, one place at a time. How many moves are there at most?",
+          "number": 1000,
+          "hint": "How many moves can each edge make?",
+          "why": "Each edge moves at most 500 times: 500 + 500 = 1000. Stretches there are 125 250."
+        },
+        {
+          "ask": "A window slides along a list, and its edges never go back. For which task does this fail?",
+          "options": [
+            "The longest run of days with at most 50 mm of rain in all",
+            "The longest stretch of text with no letter twice",
+            "The longest run of bookings, in and out, with at most 50 coins in all"
+          ],
+          "right": 2,
+          "why": [
+            "Rain is never below 0, so a longer run never has less.",
+            "A longer stretch never loses a letter that is there twice, so it works.",
+            "Money that goes out makes the sum smaller. A run that is over the limit can fit again when it gets longer."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The songs 5, 4, 3, 2, 6 and 1 are in this order, in minutes. How many songs in a row fit into 12 minutes at most?",
+          "number": 4,
+          "hint": "Let the window take songs from the left, and let the first go when it is too much.",
+          "why": "5 + 4 + 3 = 12 are three. 4 + 3 + 2 = 9 are three. 3 + 2 + 6 + 1 = 12 are four."
+        },
+        {
+          "ask": "What does this program print?",
+          "number": 3,
+          "hint": "Follow total and left. When does the while loop run?",
+          "why": "2 fits, 2 + 3 = 5 fits. With 4 it is 9, so 2 and then 3 leave. 4 + 1 = 5 fits, 4 + 1 + 1 = 6 as well: three numbers.",
+          "code": [
+            "a = [2, 3, 4, 1, 1]",
+            "left = total = best = 0",
+            "for right in range(len(a)):",
+            "    total += a[right]",
+            "    while total > 6:",
+            "        total -= a[left]",
+            "        left += 1",
+            "    best = max(best, right-left+1)",
+            "print(best)"
+          ]
+        },
+        {
+          "ask": "The mean of the last 5 days was 20 °C. The oldest day, with 15 °C, leaves, and a day with 25 °C comes in. What is the new mean?",
+          "number": 22,
+          "hint": "What is the sum of the 5 days before and after?",
+          "why": "The sum was 100. 100 − 15 + 25 = 110, and 110 ÷ 5 = 22.",
+          "unit": "°C"
+        },
+        {
+          "ask": "A site allows 100 calls in any 60 seconds from one person. What does it have to keep?",
+          "options": [
+            "The times of the calls in the last 60 seconds",
+            "The times of all calls ever made",
+            "Only the time of the very last call"
+          ],
+          "right": 0,
+          "why": [
+            "Older calls have left the window and can be forgotten.",
+            "Calls from longer ago play no part any more.",
+            "From that it can't tell how many there were."
+          ]
+        },
+        {
+          "ask": "The longest stretch without a letter twice is wanted in \"abcab\". The window holds \"abc\", and the next letter is \"a\". What does the window do?",
+          "options": [
+            "It starts again after the second a",
+            "It lets the first a go and takes the new one",
+            "It stops, for no longer one can come"
+          ],
+          "right": 1,
+          "why": [
+            "Then \"bc\" would be lost, which can still be used.",
+            "The window is now \"bca\", with no letter twice.",
+            "Further on, a longer one could come. This is known only at the end."
+          ]
+        },
+        {
+          "ask": "In a program there is a loop in a loop. Why can it still take only about 2 · n steps?",
+          "options": [
+            "The inner loop goes on where it stopped and never goes back",
+            "The inner loop never runs",
+            "A loop in a loop always takes 2 · n steps"
+          ],
+          "right": 0,
+          "why": [
+            "So all its rounds together are at most n, not n for each round of the outer one.",
+            "It runs when the window is over its limit.",
+            "If the inner loop starts again each time, it can take n · n steps."
+          ]
+        }
+      ],
+      "keep": "If a longer stretch never costs less, let the right edge go on, and the left one follow only when it is too much.",
+      "sources": [
+        "USACO Guide: Two Pointers (Books, sliding window)",
+        "Python documentation: collections.deque, moving average"
+      ]
+    }
+  ]
+}
