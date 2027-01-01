@@ -1,0 +1,900 @@
+{
+  "id": "pattern-machines",
+  "title": "Machines that read patterns",
+  "about": "Circles and arrows that read a text once, and why some patterns take forever",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "pattern-circles-arrows",
+      "title": "A machine of circles and arrows",
+      "about": "Pull the arrows until every text is judged right",
+      "minutes": 6,
+      "plain": "Finite automaton",
+      "also": [
+        "dfa",
+        "deterministic finite automaton",
+        "state machine",
+        "finite state machine",
+        "fsm",
+        "states and transitions",
+        "theory of computation"
+      ],
+      "needs": [
+        "text-patterns"
+      ],
+      "guess": {
+        "ask": "A program reads a text of a million letters a and b. At the end it should say whether the number of b is even. What does it have to remember on the way?",
+        "options": [
+          "All the letters",
+          "How many b there were so far",
+          "Only whether the number so far is even or odd"
+        ],
+        "right": 2,
+        "then": "Each b turns even into odd and odd into even. Two states are enough, however long the text is."
+      },
+      "move": {
+        "visual": "programming-machine-build",
+        "say": "Each circle has one arrow for [a:a] and one for [b:b]. Pull a letter onto the circle its arrow should lead to. A text fits if the point is at the [d:end] after its last letter.",
+        "tasks": [
+          {
+            "check": "last",
+            "ask": "Texts with a b at the end should fit. Pull the letters until all 254 texts are right.",
+            "done": "Now each circle stands for an answer: the last letter was a b, or it wasn't. What came before is forgotten."
+          },
+          {
+            "check": "even",
+            "ask": "Now an even number of b should fit. Here the start is also the end.",
+            "done": "Each b changes the circle, and each a leads back to the same one. The machine knows whether the number is even, not how large it is."
+          },
+          {
+            "check": "two",
+            "ask": "Three circles: only texts that end in ab should fit.",
+            "done": "The circles stand for: nothing of ab yet, a as the last letter, and ab as the last two."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Such a machine is a **finite automaton**. It has a fixed number of circles, its **states**, and one arrow from each state for each letter. The state it is in is all that it remembers of the text.",
+          "So to build one, ask what has to be known of the text so far, and give each answer a state. For \"even number of b\" there are two answers. Then ask for each state where each letter leads."
+        ],
+        "code": [
+          "go = [[1, 0], [1, 2], [1, 0]]",
+          "state = 0",
+          "for c in text:",
+          "    state = go[state][\"ab\".index(c)]",
+          "print(state == 2)  # ends in ab?"
+        ],
+        "terms": [
+          [
+            "State",
+            "What a machine remembers at a moment, drawn as a circle"
+          ],
+          [
+            "Automaton",
+            "A machine that goes from state to state by fixed rules"
+          ]
+        ],
+        "more": [
+          "The drawing tries all texts of 1 to 7 letters, 254 of them. For each of the three jobs exactly one way to set the arrows gets them all right. In the code, each pair says where a and b lead from the circles 0, 1 and 2.",
+          "A program that cuts source code into words can be built on such a machine, as in \"[[compiler-words]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A machine reads texts of a and b. Those with at least one b should fit. How many circles does it need at least?",
+          "number": 2,
+          "hint": "What are the possible answers to \"was there a b\"?",
+          "why": "One for \"no b yet\" and one for \"there was a b\". The second one is never left again."
+        },
+        {
+          "ask": "A machine should accept the texts in which the number of b can be divided by 3. How many circles does it need at least?",
+          "number": 3,
+          "hint": "What can be left over when you divide by 3?",
+          "why": "One for each remainder: 0, 1 and 2. A b leads to the next one, and from 2 back to 0."
+        },
+        {
+          "ask": "A machine has two circles, S and E. It starts in S, and E is the end. The letter a leads from S to E and from E to S. The letter b leads back to the same circle. Which text fits?",
+          "options": [
+            "babb",
+            "aab",
+            "bb"
+          ],
+          "right": 0,
+          "why": [
+            "There is one a, and it leads from S to E. The b change nothing.",
+            "The first a leads to E, and the second one back to S.",
+            "Without an a the machine stays in S."
+          ]
+        },
+        {
+          "ask": "A machine finds texts that end in ab. The last letter it read was an a. Now another a comes. What should it remember after that?",
+          "options": [
+            "That the last letter was an a",
+            "Nothing, it has to start over",
+            "That ab was found"
+          ],
+          "right": 0,
+          "why": [
+            "The second a can be the beginning of ab as well as the first one.",
+            "Then it would miss the ab in aab.",
+            "There was no b yet."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A machine has 5 circles and reads the 26 small letters. From each circle there is one arrow for each letter. How many arrows are there?",
+          "number": 130,
+          "hint": "How many arrows leave one circle?",
+          "why": "5 · 26 = 130."
+        },
+        {
+          "ask": "A machine has 2 circles and reads the letters a and b. Each of its arrows can lead to either circle. In how many ways can the arrows be set?",
+          "number": 16,
+          "hint": "How many arrows are there, and how many choices for each?",
+          "why": "There are 4 arrows with 2 choices each: 2 · 2 · 2 · 2 = 16."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "go = [[0, 1], [1, 0]]",
+            "s = 0",
+            "for c in [1, 0, 1, 1]:",
+            "    s = go[s][c]",
+            "print(s)"
+          ],
+          "number": 1,
+          "hint": "What does a 1 do to s, and what does a 0 do?",
+          "why": "A 1 changes s, and a 0 leaves it. There are three 1, so s goes from 0 to 1, to 0, to 1."
+        },
+        {
+          "ask": "Two different texts have led the same machine to the same circle. Now the same letters follow for both. What can be said about the end?",
+          "options": [
+            "Both fit, or neither of them does",
+            "The shorter one fits, and the longer one doesn't",
+            "It depends on how the two texts began"
+          ],
+          "right": 0,
+          "why": [
+            "From one circle the same letters lead to the same place.",
+            "The machine doesn't know how long a text was.",
+            "How they began is forgotten. Only the circle counts."
+          ]
+        },
+        {
+          "ask": "A lock opens as soon as the last four digits typed are 2580. What does it have to remember after each digit?",
+          "options": [
+            "With how much of the beginning of 2580 the digits so far end",
+            "All digits that were typed",
+            "Only the last digit that was typed"
+          ],
+          "right": 0,
+          "why": [
+            "Nothing of it, 2, 25, 258 or all of it: five circles are enough.",
+            "What lies more than four digits back can't matter any more.",
+            "After an 8 it has to know whether 25 came before it."
+          ]
+        },
+        {
+          "ask": "Texts should fit if their number of letters can be divided by 5. How many circles does the machine need at least?",
+          "number": 5,
+          "hint": "Which remainders are there?",
+          "why": "One for each remainder from 0 to 4, in a ring."
+        }
+      ],
+      "keep": "A machine of circles and arrows remembers only the circle it is in. So give each thing it has to know a circle of its own.",
+      "sources": [
+        "Jeff Erickson, Algorithms, the additional notes Models of Computation, lecture 3: Finite-State Machines",
+        "Russ Cox, Regular Expression Matching Can Be Simple And Fast, 2007"
+      ]
+    },
+    {
+      "id": "pattern-many-places",
+      "title": "In many places at once",
+      "about": "Follow every possible way through a text together",
+      "minutes": 5,
+      "plain": "Nondeterministic automaton (NFA)",
+      "also": [
+        "nfa",
+        "nondeterminism",
+        "thompson construction",
+        "regex engine",
+        "simulate an nfa",
+        "parallel states"
+      ],
+      "needs": [
+        "pattern-circles-arrows"
+      ],
+      "guess": {
+        "ask": "A pattern says: any letters, then a b, then two more letters. A program reads abaabab from the left and meets the first b. Is this the b that is meant?",
+        "options": [
+          "Yes, it is the first one",
+          "It can't know yet, so it follows both possibilities",
+          "No, it is never the first one"
+        ],
+        "right": 1,
+        "then": "One point waits for a later b, and another one goes on from here. At the end, the program looks whether one of them has arrived."
+      },
+      "move": {
+        "visual": "programming-machine-many",
+        "say": "With a b the point at the top can stay or go on, so there are two points after it. Pull the [e:reader] through the text.",
+        "tasks": [
+          {
+            "check": "read",
+            "ask": "Read the text to its last letter.",
+            "done": "A point stands at the [d:end], so the text fits: its third letter from the end is a b. Other points may still be on their way."
+          },
+          {
+            "check": "four",
+            "ask": "Change letters until all four places have a point at the same time.",
+            "done": "That takes three b in a row. There are never more points than places, however long the text is."
+          },
+          {
+            "check": "none",
+            "ask": "Read to the last letter with a text that doesn't fit.",
+            "done": "The third letter from the end is an a. All ways were followed together, so there is none left to try."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "If two arrows leave a place with the same letter, the machine is **nondeterministic**. A text fits if at least one way through the machine stops at the end.",
+          "A program doesn't have to guess which way. It keeps a list of all places that have a point, and moves all of them with each letter. The list is never longer than the number of places. So the time grows in step with the length of the text."
+        ],
+        "code": [
+          "here = {0}",
+          "for c in \"abaabab\":",
+          "    on = {p + 1 for p in here",
+          "          if p in (1, 2)}",
+          "    here = {0} | on",
+          "    if c == \"b\":",
+          "        here.add(1)",
+          "print(3 in here)  # True"
+        ],
+        "terms": [
+          [
+            "Nondeterministic",
+            "The next step isn't fixed: several arrows may fit the same letter"
+          ]
+        ],
+        "more": [
+          "As a regular expression this pattern is `[ab]*b[ab][ab]`. From every pattern that is built with letters, brackets, `|`, `*`, `+` and `?`, a program can make such a machine, with a number of places that grows in step with the length of the pattern.",
+          "A pattern that refers back to what a group has found, such as `(a+)b\\1`, needs more than such a machine."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A machine that can be in many places at once has 12 places. How many points can it have at most at the same time?",
+          "number": 12,
+          "hint": "What happens when two points get to the same place?",
+          "why": "One for each place. Two points in one place would go on in the same way, so one is enough."
+        },
+        {
+          "ask": "A machine that can be in many places at once has read the last letter. It has three points, and one of them is at the end. Does the text fit?",
+          "options": [
+            "Yes, one point at the end is enough",
+            "No, most points are somewhere else",
+            "Only if the other two get there as well"
+          ],
+          "right": 0,
+          "why": [
+            "It shows that there is a way through the machine for this text.",
+            "It isn't a vote. One way that works is enough.",
+            "The text is over, so no point moves any more."
+          ]
+        },
+        {
+          "ask": "A pattern says: any letters, then a b, then one more letter. Its machine has three places: the start, one after the b, and the end. The text is bb. How many points are there after it?",
+          "number": 3,
+          "hint": "One point stays at the start. Where are the two that left it?",
+          "why": "One stays at the start, the one from the first b is at the end, and the one from the second b is in the place after the b."
+        },
+        {
+          "ask": "A machine has 12 places, and a text has 1000 letters. With each letter, each point is moved once. How many moves is that at most?",
+          "number": 12000,
+          "hint": "How many points can there be for each letter?",
+          "why": "12 · 1000 = 12 000."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A pattern says: any letters, then a b, then four more letters. How many places does its machine have, with the start and the end?",
+          "number": 6,
+          "hint": "The start, a place after the b, and one for each letter that follows.",
+          "why": "1 + 1 + 4 = 6."
+        },
+        {
+          "ask": "A pattern says: any letters, then a b, then two more letters. Its machine has four places in a row. The text is babb. How many points are there after it?",
+          "number": 3,
+          "hint": "A point stays at the start. Look at the last three letters: each b among them has a point.",
+          "why": "The last three letters are a, b, b. Two points come from the two b, and one is at the start. The point from the first b has run out."
+        },
+        {
+          "ask": "How many texts of 5 letters, made of a and b, have a b as the third letter from the end?",
+          "number": 16,
+          "hint": "One letter is fixed. How many are free?",
+          "why": "Four letters are free, with two choices each: 2 · 2 · 2 · 2 = 16."
+        },
+        {
+          "ask": "In a machine that follows many ways at once, two points get to the same place with the same letter. What does the program do?",
+          "options": [
+            "It keeps one of them",
+            "It keeps both, since they came by different ways",
+            "It stops, since the text has two meanings"
+          ],
+          "right": 0,
+          "why": [
+            "From one place both would go the same ways from now on.",
+            "Then the points could become more and more. The way behind them doesn't matter for the answer.",
+            "Several ways are allowed. The question is only whether one of them works."
+          ]
+        },
+        {
+          "ask": "Which text fits the pattern: any letters, then a b, then two more letters?",
+          "options": [
+            "aabab",
+            "abaaa",
+            "aaabb"
+          ],
+          "right": 0,
+          "why": [
+            "The third letter from the end is a b.",
+            "The third letter from the end is an a.",
+            "The third letter from the end is an a."
+          ]
+        },
+        {
+          "ask": "A machine has several points. One of them is in a place that has no arrow for the next letter. What does that mean?",
+          "options": [
+            "This way is over, and the others go on",
+            "The text doesn't fit",
+            "The point waits for a letter that has an arrow"
+          ],
+          "right": 0,
+          "why": [
+            "Only the one way has failed.",
+            "Another point can still get to the end.",
+            "Each letter has to be used. A point that can't use it is gone."
+          ]
+        }
+      ],
+      "keep": "Where a machine has a choice, follow all ways together, with one point for each place it could be in.",
+      "sources": [
+        "Jeff Erickson, Algorithms, the additional notes Models of Computation, lecture 4: Nondeterministic Automata",
+        "Russ Cox, Regular Expression Matching Can Be Simple And Fast, 2007"
+      ]
+    },
+    {
+      "id": "pattern-sets-become-one",
+      "title": "From many points to one",
+      "about": "Type letters, and a larger machine is drawn as it is found",
+      "minutes": 5,
+      "plain": "Subset construction",
+      "also": [
+        "powerset construction",
+        "nfa to dfa",
+        "convert nfa to dfa",
+        "determinization",
+        "exponential blow-up",
+        "lazy dfa"
+      ],
+      "needs": [
+        "pattern-many-places"
+      ],
+      "guess": {
+        "ask": "A machine with 4 places can have points in several of them at once. Can a machine with only one point do the same job?",
+        "options": [
+          "No, it would have to guess",
+          "Only for short texts",
+          "Yes, if it has a circle for each set of places"
+        ],
+        "right": 2,
+        "then": "The one point then says: \"the others are now in these places\". Nothing has to be guessed."
+      },
+      "move": {
+        "visual": "programming-machine-sets",
+        "say": "The small machine has several points. Press a or b, and each set of places with a point gets a circle of its own below. Dashed arrows are still missing.",
+        "tasks": [
+          {
+            "check": "all",
+            "ask": "Type letters until no arrow is missing: 4 circles and 8 arrows.",
+            "done": "Whatever you type now, you get to one of these 4 circles. A single point there says where all the points above are."
+          },
+          {
+            "check": "eight",
+            "ask": "Now the third letter from the end has to be a b. Find all 8 circles.",
+            "done": "One more place in the small machine, and twice as many circles in the large one. Each stands for the last three letters."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "To manage with one point, give each set of places that can come up a circle of its own. This is the **subset construction**. In the new machine each letter has one arrow, so a program makes one step for each letter.",
+          "The price can be the size. If the k-th letter from the end has to be a b, the small machine has $k + 1$ places and the large one $2^k$ circles. For the tenth letter that is 11 and 1024. No machine with one point can do it with fewer, as it has to know the last k letters."
+        ],
+        "formula": "2^{10} = 1024",
+        "terms": [
+          [
+            "Deterministic",
+            "The next step is fixed: one arrow from each state for each letter"
+          ]
+        ],
+        "more": [
+          "A set of n places has $2^n$ subsets, so the large machine never has more than $2^n$ circles. For many patterns far fewer come up.",
+          "Some programs make a circle only when a text gets there for the first time, as this drawing does. Then a text of n letters makes n new circles at most."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A machine that can be in many places at once has 5 places. How many sets of these places are there, with the empty one?",
+          "number": 32,
+          "hint": "Each place is in the set or it isn't.",
+          "why": "2 · 2 · 2 · 2 · 2 = 32. So the machine with one point never needs more circles than that."
+        },
+        {
+          "ask": "The sixth letter from the end has to be a b, in texts of a and b. How many circles does the smallest machine with a single point have?",
+          "number": 64,
+          "hint": "It has to know the last 6 letters.",
+          "why": "$2^6 = 64$, one for each way the last six letters can look."
+        },
+        {
+          "ask": "Why don't programs turn every pattern into the large machine with one point before they start?",
+          "options": [
+            "It can have very many circles, and a text may need only a few of them",
+            "It gives other answers than the small one",
+            "It has to read each letter several times"
+          ],
+          "right": 0,
+          "why": [
+            "Making them all could take longer than reading the text.",
+            "Both accept the same texts.",
+            "It makes one step for each letter."
+          ]
+        },
+        {
+          "ask": "In the large machine a circle stands for a set of places of the small one. When is such a circle an end?",
+          "options": [
+            "If one of its places is the end",
+            "Only if all its places are ends",
+            "If it has more than half of the places"
+          ],
+          "right": 0,
+          "why": [
+            "One point that has arrived is enough, and the circle says that there is one.",
+            "The other points don't matter when one has arrived.",
+            "How many places there are says nothing about the end."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The third letter from the end has to be a b. The machine with one point has 8 circles and reads the letters a and b. How many arrows does it have?",
+          "number": 16,
+          "hint": "How many arrows leave each circle?",
+          "why": "8 · 2 = 16."
+        },
+        {
+          "ask": "The k-th letter from the end has to be a b, in texts of a and b. The smallest machine with one point has 256 circles. What is k?",
+          "number": 8,
+          "hint": "How many times do you double 1 to get 256?",
+          "why": "$2^8 = 256$."
+        },
+        {
+          "ask": "A program makes a circle of the large machine only when a text gets there. It starts in one circle and reads 500 letters. How many circles are there at most after that?",
+          "number": 501,
+          "hint": "Each letter can make one at most. What was there before?",
+          "why": "The start and at most one more for each letter: 501."
+        },
+        {
+          "ask": "The second letter from the end has to be a b. A machine has a circle for each pair of last letters: aa, ab, ba, bb. How many of these circles are ends?",
+          "number": 2,
+          "hint": "Which letter of a pair is the second from the end?",
+          "why": "ba and bb, those that begin with b."
+        },
+        {
+          "ask": "What does one circle of the machine from the subset construction stand for?",
+          "options": [
+            "A set of places that have a point at the same time",
+            "One place of the small machine",
+            "One letter of the text"
+          ],
+          "right": 0,
+          "why": [
+            "So one point can say where many are.",
+            "Then it would need a guess again.",
+            "Letters belong to the arrows."
+          ]
+        },
+        {
+          "ask": "Texts are made of a and b. For which of these does the smallest machine with one point have the most circles?",
+          "options": [
+            "The eighth letter from the end is a b",
+            "The eighth letter from the start is a b",
+            "The text has exactly eight letters"
+          ],
+          "right": 0,
+          "why": [
+            "It doesn't know when the end comes, so it has to keep the last eight letters: 256 circles.",
+            "It counts to eight, looks at one letter, and is done: about ten circles.",
+            "Counting to eight takes about ten circles."
+          ]
+        }
+      ],
+      "keep": "Many points can become one, with a circle for each set of places. Then each letter is one step, but there can be very many circles.",
+      "sources": [
+        "Jeff Erickson, Algorithms, the additional notes Models of Computation, lecture 4: Nondeterministic Automata",
+        "Wikipedia, Powerset construction, the section Complexity",
+        "Russ Cox, Regular Expression Matching Can Be Simple And Fast, 2007"
+      ]
+    },
+    {
+      "id": "pattern-cannot-count",
+      "title": "What it can't count",
+      "about": "Stairs of brackets that hit the ceiling of a machine",
+      "minutes": 5,
+      "plain": "Languages that aren't regular",
+      "also": [
+        "balanced brackets",
+        "matching parentheses",
+        "pumping lemma",
+        "pigeonhole",
+        "regular language",
+        "parse html with regex",
+        "nested brackets regex"
+      ],
+      "needs": [
+        "pattern-circles-arrows"
+      ],
+      "guess": {
+        "ask": "A machine with 100 circles checks whether every bracket that opens is closed again, as in ((())). If one closes too many, it stops. Up to how many brackets inside each other can it be right?",
+        "options": [
+          "Up to 99",
+          "Up to any number",
+          "It can't check brackets at all"
+        ],
+        "right": 0,
+        "then": "It has one circle for each number of open brackets from 0 to 99. For 100 there is none left."
+      },
+      "move": {
+        "visual": "programming-machine-stairs",
+        "say": "Each ( is a step up, and each ) a step down. Pull the [b:top] for more brackets that open, and the [e:end] for more that close. The [a:machine] has one circle for each height, up to its last one.",
+        "tasks": [
+          {
+            "check": "three",
+            "ask": "Make a text that opens three brackets and closes them all.",
+            "done": "((())) fits, and the machine says so too. On the way, its circle stood for how many were open."
+          },
+          {
+            "check": "fooled",
+            "ask": "Now get the machine to say \"it fits\" while a bracket is still open.",
+            "done": "The stairs went higher than its last circle. From there on it knew of fewer open brackets than there are, and it was down too early."
+          },
+          {
+            "check": "again",
+            "ask": "Give it 7 circles, and get it to say \"it fits\" while a bracket is still open.",
+            "done": "With 7 circles it is right up to 6 open brackets. The seventh is one too many."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "When two texts lead to the same circle, they are the same for the machine from then on. But after four open brackets another number has to be closed than after five. If both lead to one circle, one of them gets a wrong answer.",
+          "This is so however the arrows are set. With N circles, the texts with 0, 1, 2 and up to N open brackets are N + 1 texts, so two of them have to share a circle. To be right at any depth, a program needs a memory that can grow: a number that it counts up and down, or a stack as in \"[[stack-and-queue]]\" if there are several kinds of brackets."
+        ],
+        "code": [
+          "depth = 0",
+          "for c in text:",
+          "    depth += 1 if c == \"(\" else -1",
+          "    if depth < 0: break",
+          "print(depth == 0)"
+        ],
+        "terms": [
+          [
+            "Regular",
+            "What a machine with a fixed number of states can tell apart, and what a regular expression in the strict sense can describe"
+          ]
+        ],
+        "more": [
+          "If more brackets close than were opened, this machine has no arrow and stops: a cross in the drawing. If each circle has to have an arrow for each letter, such texts need one more circle.",
+          "In many programs, patterns can do more than that: some can call themselves, or refer back to what was found. They are no longer regular in the strict sense, and need more than such a machine."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A machine for brackets has 12 circles, one for each number of open brackets, beginning with 0. How many brackets can be open at the same time before it goes wrong?",
+          "number": 11,
+          "hint": "Which number does its last circle stand for?",
+          "why": "The circles stand for 0 to 11."
+        },
+        {
+          "ask": "Which of these can a machine with a fixed number of circles check, for texts of any length?",
+          "options": [
+            "Whether the number of a can be divided by 7",
+            "Whether there are as many a as b",
+            "Whether the text is the same read backward"
+          ],
+          "right": 0,
+          "why": [
+            "Seven circles in a ring are enough.",
+            "The difference can get as large as you like, and each size would need its own circle.",
+            "For that it would have to keep the whole first half."
+          ]
+        },
+        {
+          "ask": "For a certain machine, the texts (( and (((( lead to the same circle. Now )) follows in both. What does the machine say?",
+          "options": [
+            "The same for both, so it is wrong about one of them",
+            "That only the first one is complete",
+            "That two brackets are missing in the second one"
+          ],
+          "right": 0,
+          "why": [
+            "From one circle the same letters lead to the same place. But only (()) is complete.",
+            "To say that, it would have to tell the two texts apart, and it no longer can.",
+            "It no longer knows that there were four."
+          ]
+        },
+        {
+          "ask": "A machine has 5 circles. Each text leads to one of them. How many different texts are needed to be certain that two of them end in the same circle?",
+          "number": 6,
+          "hint": "With 5 texts, each could have a circle of its own.",
+          "why": "6 texts for 5 circles: at least two share one."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many brackets are open at the same time at most in (()(()))?",
+          "number": 3,
+          "hint": "Count up at each ( and down at each ).",
+          "why": "The heights are 1, 2, 1, 2, 3, 2, 1, 0. The largest is 3."
+        },
+        {
+          "ask": "Brackets can be up to 20 deep. A machine has one circle for each number of open brackets, and one for none. How many circles is that?",
+          "number": 21,
+          "hint": "Count the 0 too.",
+          "why": "From 0 to 20 there are 21 numbers."
+        },
+        {
+          "ask": "A machine for brackets has 6 circles, for 0 to 5 open ones. In the last one it stays when another bracket opens. Now 9 brackets open. After how many that close does it believe that all are closed?",
+          "number": 5,
+          "hint": "In which circle is it after the 9 brackets?",
+          "why": "It is in the circle for 5. So after 5 it is back at 0, although 4 are still open."
+        },
+        {
+          "ask": "In HTML, boxes can lie in boxes, as deep as you like. Why can't a regular expression in the strict sense check that each one is closed?",
+          "options": [
+            "It would need a circle for each depth, and there is no greatest depth",
+            "The signs < and > can't be in a pattern",
+            "The names of the boxes are too long"
+          ],
+          "right": 0,
+          "why": [
+            "Whatever number of circles it has, a page can be deeper.",
+            "They are letters like others.",
+            "A name of any fixed length can be read by such a machine."
+          ]
+        },
+        {
+          "ask": "In a text, ( and [ have to be closed in the right order, as in ([]). What does a program have to keep while it reads?",
+          "options": [
+            "All open brackets in their order",
+            "How many of each kind are open",
+            "Only the one that was opened last"
+          ],
+          "right": 0,
+          "why": [
+            "The last one opened has to be closed first, and then the one before it counts.",
+            "Then ([)] would pass, since the numbers are right.",
+            "When that one is closed, it has to know which one is next."
+          ]
+        },
+        {
+          "ask": "A form allows brackets that are at most 3 deep. Can a machine with a fixed number of circles check that?",
+          "options": [
+            "Yes, a circle for each depth from 0 to 3 is enough",
+            "No, it can never check brackets",
+            "Only if the text is short"
+          ],
+          "right": 0,
+          "why": [
+            "If another bracket opens in the last one, there is no arrow and the text doesn't fit.",
+            "With a greatest depth the numbers to remember have an end.",
+            "The length doesn't matter, only the depth does."
+          ]
+        }
+      ],
+      "keep": "A machine with a fixed number of circles can't count without an end: sooner or later two different counts share a circle.",
+      "sources": [
+        "Jeff Erickson, Algorithms, the additional notes Models of Computation, lecture 3: Finite-State Machines, section 3.8.2: Fooling Sets",
+        "Russ Cox, Regular Expression Matching Can Be Simple And Fast, 2007"
+      ]
+    },
+    {
+      "id": "pattern-takes-forever",
+      "title": "A pattern that takes forever",
+      "about": "Add one letter, and the work doubles",
+      "minutes": 5,
+      "plain": "Catastrophic backtracking",
+      "also": [
+        "redos",
+        "regular expression denial of service",
+        "slow regex",
+        "regex hangs",
+        "nested quantifiers",
+        "backtracking",
+        "evil regex"
+      ],
+      "needs": [
+        "pattern-many-places",
+        "growth-of-work"
+      ],
+      "guess": {
+        "ask": "The pattern `(a+)+b` asks for groups of a, and then a b. A program tries it on 30 letters a with no b after them. In how many ways can it try?",
+        "options": [
+          "In 30",
+          "In about 900",
+          "In more than 1 000 000 000"
+        ],
+        "right": 2,
+        "then": "The letters can be cut into groups in very many ways. As none of them fits, it goes through all of them."
+      },
+      "move": {
+        "visual": "programming-machine-forever",
+        "say": "The pattern wants groups of a, and then a b that isn't there. Each row is a way to cut the letters into groups that the program tries in vain. Pull the [e:end of the text].",
+        "tasks": [
+          {
+            "check": "eight",
+            "ask": "Pull the text to 8 letters.",
+            "done": "255 tries, and none fits. With 7 letters it is 127: each extra letter doubles the rows and adds one."
+          },
+          {
+            "check": "day",
+            "ask": "Pull on until the tries take longer than a day.",
+            "done": "More than a million million tries, for a text that is shorter than this sentence."
+          },
+          {
+            "check": "short",
+            "ask": "Take 40 letters or more, and choose the pattern `a+b`.",
+            "done": "It fits the same texts. But now there is only one group, and there are as many tries as letters."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Many languages, Python and JavaScript among them, try a pattern by **going back**, called backtracking: take as many letters as you can, and if the rest doesn't fit, give one back and try again. With a repetition inside a repetition, the same letters can be shared out in many ways. If nothing fits, all of them are tried.",
+          "A machine as in \"[[pattern-many-places]]\" follows all ways together, so it reads each letter once.",
+          "So write a pattern in such a way that each letter can be taken in one way only. `(\\d+,)*` is fine, as a comma has to stand between two groups. `(\\d+,?)*` isn't: without the comma, the digits can be cut anywhere."
+        ],
+        "formula": "2^n - 1",
+        "code": [
+          "import re",
+          "re.match(r\"(a+)+b\", \"a\" * 30) # slow",
+          "re.match(r\"a+b\", \"a\" * 30)    # fast"
+        ],
+        "terms": [
+          [
+            "ReDoS",
+            "An attack with a text that keeps a pattern busy, so that a server has no time for others"
+          ]
+        ],
+        "more": [
+          "A try is counted each time the program looks for the b. In Python and in a JavaScript engine the time of `(a+)+b` doubled with each letter when it was measured for this lesson.",
+          "Go's package `regexp` and Rust's crate `regex` search without going back in this way, and their time grows in step with the text. In Python, `a++` (from version 3.11) never gives a letter back."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A bad pattern needs twice the time for each extra letter. For 20 letters it takes 1 second. How many seconds does it take for 30 letters?",
+          "number": 1024,
+          "hint": "How many times is the time doubled?",
+          "why": "Ten times: $2^{10} = 1024$ seconds, about 17 minutes."
+        },
+        {
+          "ask": "Each pattern is tried from the start of a text of 40 digits that has no semicolon. The program goes back when something doesn't fit. Which pattern takes very long?",
+          "options": [
+            "`(\\d+)*;`",
+            "`\\d+;`",
+            "`\\d+,\\d+;`"
+          ],
+          "right": 0,
+          "why": [
+            "A repetition inside a repetition: the digits can be cut into groups in very many ways.",
+            "There is one group only, so 40 tries at most.",
+            "The comma isn't there. The digits before it can be given back one by one, and that is all."
+          ]
+        },
+        {
+          "ask": "The pattern `(a+)+b` is tried on a text of 30 letters a **with** a b at the end. What happens?",
+          "options": [
+            "It is done quickly",
+            "It takes as long as without the b",
+            "It never ends"
+          ],
+          "right": 0,
+          "why": [
+            "The first try takes all the a into one group, and then the b is there.",
+            "All ways are tried only if none of them fits.",
+            "Even without the b there is an end, only a late one."
+          ]
+        },
+        {
+          "ask": "The pattern `(a+)+b` is tried on a text of n letters a without a b. That makes $2^n - 1$ tries. How many is that for 5 letters?",
+          "number": 31,
+          "hint": "What is 2 · 2 · 2 · 2 · 2?",
+          "why": "32 − 1 = 31."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In how many ways can 4 letters in a row be cut into groups? All letters are used, and one group of 4 counts too.",
+          "number": 8,
+          "hint": "There are 3 places between the letters. At each one there is a cut, or there isn't.",
+          "why": "2 · 2 · 2 = 8."
+        },
+        {
+          "ask": "The pattern `a+b` is tried from the start of a text of 12 letters a without a b. It takes all letters, looks for the b, gives one back, looks again, and so on, until one a is left. How many times does it look for the b?",
+          "number": 12,
+          "hint": "The group has 12 letters first, and 1 in the end.",
+          "why": "With 12, 11, 10 and so on down to 1 letter: 12 times."
+        },
+        {
+          "ask": "A pattern needs 1023 tries for 10 letters. For each extra letter, the number doubles and grows by one. How many tries are needed for 11 letters?",
+          "number": 2047,
+          "hint": "Double it first.",
+          "why": "2 · 1023 + 1 = 2047."
+        },
+        {
+          "ask": "The pattern `(\\w+)*!` can take very long. `\\w` is a letter or a digit. Which pattern fits the same texts, without this trouble?",
+          "options": [
+            "`\\w*!`",
+            "`(\\w*)*!`",
+            "`((\\w+))*!`"
+          ],
+          "right": 0,
+          "why": [
+            "One repetition only: each letter can be taken in one way.",
+            "There is still a repetition inside a repetition.",
+            "More brackets don't change it: the two repetitions are still there."
+          ]
+        },
+        {
+          "ask": "A website checks names that anyone can send with a pattern that has a repetition inside a repetition. What is a good protection?",
+          "options": [
+            "Rewrite the pattern, and limit the length of a name",
+            "Try the pattern with a list of real names",
+            "Check each name twice"
+          ],
+          "right": 0,
+          "why": [
+            "Then no text can be cut in many ways, and none is very long.",
+            "Real names may all be quick. An attacker sends one that is made to be slow.",
+            "That only doubles the time."
+          ]
+        },
+        {
+          "ask": "Why can such a pattern pass all tests and still bring a server to a stop later?",
+          "options": [
+            "Texts that fit are often found quickly, and tests may have no long one that nearly fits",
+            "A server calculates more slowly than the computer with the tests",
+            "Its answers were wrong in the tests already"
+          ],
+          "right": 0,
+          "why": [
+            "It gets slow when a long text almost fits and then doesn't.",
+            "That can be, but a slower computer doesn't make seconds into days.",
+            "Its answers are right. Only the time is the trouble."
+          ]
+        }
+      ],
+      "keep": "A repetition inside a repetition can double the work with each letter. Write patterns so that each letter can be taken in one way only.",
+      "sources": [
+        "Russ Cox, Regular Expression Matching Can Be Simple And Fast, 2007",
+        "OWASP, Regular expression Denial of Service (ReDoS)",
+        "Python documentation, the module re: possessive quantifiers",
+        "Go documentation, the package regexp: Overview",
+        "Rust documentation, the crate regex: Overview"
+      ]
+    }
+  ]
+}
