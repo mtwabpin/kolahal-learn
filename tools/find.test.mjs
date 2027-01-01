@@ -44,7 +44,7 @@ test('when no lesson has all the words, those with some are named as such', () =
   is.ok(part && hits.length && hits.length <= 8);
 });
 test('the plugin finds the same lessons in the same order', () => {
-  const p = phone(), named = (q) => p.run(`find ${q}`).page.cards[0].items.map((x) => x.tap.args.split(' ')[1]);
+  const p = phone(), named = (q) => p.run(`find ${q}`).page.cards[0].items.filter((x) => x.tap.args.startsWith('lesson ')).map((x) => x.tap.args.split(' ')[1]);
   const other = [];
   for (const [q, want] of words) {
     const a = site.look(q), full = a.hits.filter((h) => !h.text).map((h) => all[h.i].lesson.id).slice(0, 40), b = named(q);

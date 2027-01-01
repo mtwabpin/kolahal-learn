@@ -106,7 +106,7 @@ function near(typed, words) {
  */
 function score(phrases, fits) {
   const n = fits.length, each = new Array(n).fill(0);
-  let best = 0, at = -1, most = 0, term = -1;
+  let best = 0, at = -1, most = 0, term = -1, more = 0;
   for (let p = 0; p < phrases.length; p++) {
     // A chapter's name is the same for all its lessons: a guess isn't enough there, nor engineering for engine.
     const [field, words, size] = phrases[p], weight = FIELDS[field];
@@ -124,13 +124,15 @@ function score(phrases, fits) {
     if (!found) continue;
     // All words in one phrase count more than the same words here and there, and a short phrase more than a long one.
     const value = (weight * sum * (0.7 + 0.3 * Math.min(1, hit / size)) * (found === n ? 1 : 0.6)) / n;
+    // When its chapter has the words too, they are what the lesson is about: those on gravity come before one on a center of gravity.
+    if (field === 'chapter' && found === n && best > value) more = 1.5;
     if (value > best) { best = value; at = p; }
     if (field === 'term' && found === n && value > most) { most = value; term = p; }
   }
   // The words for the search are never shown. Where the lesson explains the same word, that says why it is here.
   if (term >= 0 && phrases[at][0] === 'also') at = term;
   const all = each.filter(Boolean).length;
-  return all ? { all, score: Math.max(best, (each.reduce((a, b) => a + b, 0) / n) * 0.65), at, each } : null;
+  return all ? { all, score: Math.max(best, (each.reduce((a, b) => a + b, 0) / n) * 0.65) + more, at, each } : null;
 }
 /**
  * The lessons in the order they are shown, from { i, …score }: those with all [n] words, best first. When there are none, those with some of them, and
@@ -155,5 +157,15 @@ function together(list, n, texts) {
   if (more.length) { const there = new Set(more.map((s) => s.i)); return { hits: [...more, ...some.filter((s) => !there.has(s.i)).slice(0, Math.max(3, 8 - more.length))], part: false }; }
   return { hits: some.slice(0, 8), part: some.length > 0 };
 }
+/** Of things with a title and a sentence, such as paths, those with all words: { above, below }, places in [list]. Above are those with all of them in the title. */
+function titled(list, text) {
+  const typed = wanted(text).map((t) => [t, stem(t)]), above = [], below = [];
+  const has = (words, [t, s]) => words.some((w) => stem(w) === s || (t.length > 1 && w.startsWith(t)) || (s.length > 3 && w.startsWith(s)));
+  if (typed.length) list.forEach((p, i) => {
+    const title = wordsOf(p.title), all = [...title, ...wordsOf(p.about)];
+    if (typed.every((t) => has(title, t))) above.push(i); else if (typed.every((t) => has(all, t))) below.push(i);
+  });
+  return { above, below };
+}
 
-if (typeof module !== 'undefined') module.exports = { FIELDS, EMPTY, stem, wordsOf, sizeOf, wanted, near, score, together };
+if (typeof module !== 'undefined') module.exports = { FIELDS, EMPTY, stem, wordsOf, sizeOf, wanted, near, score, together, titled };
