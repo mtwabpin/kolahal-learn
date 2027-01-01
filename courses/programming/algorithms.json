@@ -117,6 +117,193 @@
       "sources": ["Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 1.1: Basic Programming Model (binary search)", "Python documentation, bisect: Array bisection algorithm"]
     },
     {
+      "id": "bubble-sort",
+      "title": "Swapping neighbors",
+      "about": "Pull a frame up a column, again and again",
+      "minutes": 5,
+      "plain": "Bubble sort",
+      "also": [
+        "bubblesort",
+        "sorting by swapping",
+        "sinking sort",
+        "swap adjacent",
+        "sorting algorithm",
+        "simple sorting",
+        "passes"
+      ],
+      "needs": [
+        "list-insert"
+      ],
+      "guess": {
+        "ask": "Six numbers stand in a row. You go through it once and swap two neighbors whenever the left one is larger. What is certain after that?",
+        "options": [
+          "All six are in order",
+          "The largest one is at the end",
+          "The smallest one is at the start"
+        ],
+        "right": 1,
+        "then": "Once the largest is reached, it is swapped on with each step. The others can still be out of order."
+      },
+      "move": {
+        "visual": "programming-bubble-passes",
+        "say": "Six bubbles, the first place at the bottom. Pull the [e:frame] upward. Of the two in it, the larger one goes up. Each pass has a column of its own.",
+        "tasks": [
+          {
+            "check": "once",
+            "ask": "Pull the frame from the bottom to the top once.",
+            "done": "The [b:6] is at the top. As soon as the frame had it, it took it along. The line shows its way."
+          },
+          {
+            "check": "mixed",
+            "ask": "Stay with **Mixed**, and go on, pass after pass, until all are in order.",
+            "done": "Each pass brought one more to its place at the top, in the [d:green] part. So each pass can be one shorter."
+          },
+          {
+            "check": "large",
+            "ask": "Choose **6 first**, and sort it.",
+            "done": "2 passes. The [b:6] rode all the way up in the first. The second found nothing to swap, so the work is done."
+          },
+          {
+            "check": "small",
+            "ask": "Now **1 last**. Again only one bubble is out of place.",
+            "done": "5 passes. The [a:1] can go down by only one place in each. On the way up, one pass can carry a value all the way. On the way down it can't."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is **bubble sort**: go through the row, compare neighbors, and swap them if they are in the wrong order. Then again, until a pass swaps nothing. The large values rise like bubbles.",
+          "The way through is always the same, so a value that has to go back moves one place in each pass. In the worst case that makes as many comparisons as in [[insertion-sort]]:"
+        ],
+        "formula": "(n - 1) + \\dots + 2 + 1 = \\frac{n \\cdot (n - 1)}{2}",
+        "code": [
+          "def bubble_sort(row):",
+          "    n = len(row)",
+          "    for end in range(n - 1, 0, -1):",
+          "        swapped = False",
+          "        for i in range(end):",
+          "            a, b = row[i], row[i + 1]",
+          "            if a > b:",
+          "                row[i] = b",
+          "                row[i + 1] = a",
+          "                swapped = True",
+          "        if not swapped:",
+          "            break"
+        ],
+        "terms": [
+          [
+            "Pass",
+            "One way through the row, from the first pair to the last that isn't sorted yet"
+          ]
+        ],
+        "more": [
+          "Bubble sort is taught because it is short and each step can be seen. In practice other ways are used: it swaps a value many times until it is in its place. [[merge-sort]] needs far fewer comparisons for long rows.",
+          "The program stops after a pass without a swap. Some versions leave that out, and then make all passes even for a row that is in order."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The row 5, 2, 8, 3 is sorted with bubble sort. How does it stand after the first pass?",
+          "options": [
+            "2, 5, 3, 8",
+            "2, 3, 5, 8",
+            "2, 5, 8, 3"
+          ],
+          "right": 0,
+          "why": [
+            "5 and 2 are swapped, 5 and 8 are not, 8 and 3 are.",
+            "That is the end. One pass brings only the largest to its place for certain.",
+            "The last pair is compared too: 8 is larger than 3."
+          ]
+        },
+        {
+          "ask": "Six numbers stand in order already. Bubble sort stops after a pass without a swap. How many comparisons does it make?",
+          "number": 5,
+          "hint": "How many pairs of neighbors are there?",
+          "why": "One pass with 5 pairs, and no swap."
+        },
+        {
+          "ask": "Seven numbers stand backward, from the largest to the smallest. Each pass of bubble sort is one comparison shorter than the one before. How many comparisons does it make?",
+          "number": 21,
+          "hint": "The first pass has 6 pairs, the next one 5.",
+          "why": "6 + 5 + 4 + 3 + 2 + 1 = 21."
+        },
+        {
+          "ask": "A long row is in order, only its smallest value stands at the very end. Bubble sort goes from the start to the end in each pass. What happens?",
+          "options": [
+            "It takes many passes, one for each place the value has to go back",
+            "It takes two passes, as only one value is out of place",
+            "It never gets to its place"
+          ],
+          "right": 0,
+          "why": [
+            "It is swapped once in each pass, with the neighbor before it.",
+            "That would be so for the largest value at the start, which is taken along.",
+            "It comes one place closer each time, and gets there."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The row 4, 1, 3, 2 is sorted with bubble sort. How many swaps are made in all?",
+          "number": 4,
+          "hint": "First pass: 4 is swapped with each of the others. What is left then?",
+          "why": "Three swaps bring the 4 to the end: 1, 3, 2, 4. Then 3 and 2 are swapped. Together 4."
+        },
+        {
+          "ask": "The row 7, 2, 5, 4 goes through one pass of bubble sort. Which number is in the third place then?",
+          "number": 4,
+          "hint": "The 7 moves on with each step.",
+          "why": "The 7 is swapped with 2, 5 and 4: 2, 5, 4, 7."
+        },
+        {
+          "ask": "How many comparisons does the first pass of bubble sort make with 40 numbers?",
+          "number": 39,
+          "hint": "It compares each number with the next one.",
+          "why": "40 numbers have 39 pairs of neighbors."
+        },
+        {
+          "ask": "Bubble sort for 5 numbers makes 1 swap in the first pass and none in the second. The second pass is one comparison shorter. How many comparisons are made in all?",
+          "number": 7,
+          "hint": "How many pairs of neighbors do 5 numbers have?",
+          "why": "4 in the first pass and 3 in the second. Then it stops."
+        },
+        {
+          "ask": "How does bubble sort know that it is done before all passes are made?",
+          "options": [
+            "A pass went by without a swap",
+            "The largest value is at the end",
+            "It has made as many swaps as there are values"
+          ],
+          "right": 0,
+          "why": [
+            "Then no value is larger than the one after it, all the way through.",
+            "That is so after the first pass already.",
+            "The number of swaps depends on how the values stood at the start."
+          ]
+        },
+        {
+          "ask": "Three values have been through two passes of bubble sort. What is certain?",
+          "options": [
+            "They are in order",
+            "Only the largest is in its place",
+            "Nothing"
+          ],
+          "right": 0,
+          "why": [
+            "The two largest are in their places, so only the first place is left for the smallest.",
+            "That is so after one pass. The second brings the next one.",
+            "Each pass brings one more value to its place."
+          ]
+        }
+      ],
+      "keep": "Bubble sort swaps neighbors, pass after pass. Each pass brings one more value to its place at the end.",
+      "sources": [
+        "Wikipedia, Bubble sort",
+        "Owen Astrachan, Bubble Sort: An Archaeological Algorithmic Analysis (2003)"
+      ]
+    },
+    {
       "id": "insertion-sort",
       "title": "Sorting one by one",
       "about": "Pull each bar to its place, and count",
