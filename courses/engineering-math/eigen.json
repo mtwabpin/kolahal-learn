@@ -1,0 +1,805 @@
+{
+  "id": "eigen",
+  "title": "Eigenvalues and systems",
+  "about": "Directions that stay, and what they say about growth, swings and ellipses",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "eigen-direction",
+      "title": "Directions that stay: eigenvectors",
+      "about": "Turn an arrow until its image lies on the same line",
+      "minutes": 5,
+      "guess": {
+        "ask": "A matrix turns and stretches arrows. Are there arrows that it doesn't turn?",
+        "options": [
+          "No, it turns all of them",
+          "Yes, on a few special lines",
+          "Only an arrow without a length"
+        ],
+        "right": 1,
+        "then": "Most arrows are turned. On special lines they only get longer or shorter."
+      },
+      "move": {
+        "visual": "engineering-math-eigen-stay",
+        "say": "Turn the arrow [a:v] by its tip. The arrow [c:Av] is what the matrix makes of it.",
+        "tasks": [
+          {
+            "check": "longer",
+            "ask": "Turn [a:v] until [c:Av] lies on the same line and is longer.",
+            "done": "This arrow is only stretched, to twice its length. So is every other one on the green line."
+          },
+          {
+            "check": "shorter",
+            "ask": "One more line stays. Find it.",
+            "done": "Here the arrow gets half as long."
+          },
+          {
+            "check": "back",
+            "ask": "Take matrix B. Turn [a:v] until the image points backward.",
+            "done": "The factor is −1. The arrow is turned around, but stays on its line."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "An arrow that stays on its line is an **eigenvector** of the matrix. The number it is multiplied by is its **eigenvalue** $\\d{\\lambda}$ (lambda). \"Eigen\" is German for \"own\".",
+          "Any multiple of an eigenvector is one too, with the same $\\d{\\lambda}$. So it is the line that counts, not the length. The arrow without a length is left out: it would fit every $\\d{\\lambda}$.",
+          "Below 0 the arrow turns around, and at 0 it is crushed to a point."
+        ],
+        "formula": [
+          "A \\, \\a{\\vec{v}} = \\d{\\lambda} \\, \\a{\\vec{v}}",
+          "\\matrix{1.5 & 1 \\\\ 0.5 & 1} \\a{\\matrix{2 \\\\ 1}} = \\matrix{4 \\\\ 2} = \\d{2} \\, \\a{\\matrix{2 \\\\ 1}}"
+        ],
+        "more": [
+          "A plane has at most two such lines, unless the matrix stretches everything alike. Some matrices have only one, and some have none, such as a quarter turn."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "$A = \\matrix{4 & 1 \\\\ 2 & 3}$ has the eigenvector $\\matrix{1 \\\\ 1}$. What is its eigenvalue?",
+          "number": 5,
+          "hint": "Multiply the matrix by the vector, and compare.",
+          "why": "$A \\matrix{1 \\\\ 1} = \\matrix{5 \\\\ 5}$, which is 5 times the vector."
+        },
+        {
+          "ask": "Which one is an eigenvector of $\\matrix{2 & 0 \\\\ 0 & 3}$?",
+          "options": [
+            "(1, 0)",
+            "(1, 1)",
+            "(2, 3)"
+          ],
+          "right": 0,
+          "why": [
+            "It becomes (2, 0), which is 2 times (1, 0).",
+            "It becomes (2, 3), which lies on another line.",
+            "It becomes (4, 9), which lies on another line."
+          ]
+        },
+        {
+          "ask": "A matrix turns the whole plane by 90°. How many lines through the middle stay?",
+          "options": [
+            "None",
+            "One",
+            "Two"
+          ],
+          "right": 0,
+          "why": [
+            "Each arrow ends at a right angle to where it was, so none stays on its line.",
+            "A line through the middle is turned too, by 90°.",
+            "Both axes change places, so neither stays."
+          ],
+          "fixed": true
+        },
+        {
+          "ask": "$\\vec{v}$ is an eigenvector with the eigenvalue 3. What is $A (2\\vec{v})$?",
+          "options": [
+            "$3\\vec{v}$",
+            "$6\\vec{v}$",
+            "$9\\vec{v}$"
+          ],
+          "right": 1,
+          "why": [
+            "That is $A\\vec{v}$. The arrow here is twice as long.",
+            "$2 \\cdot 3\\vec{v} = 3 \\cdot (2\\vec{v})$, so $2\\vec{v}$ has the eigenvalue 3 as well.",
+            "That would be $A$ used twice on $\\vec{v}$."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the eigenvalue of $\\matrix{2 \\\\ -1}$ for the matrix $\\matrix{1 & 2 \\\\ 2 & 4}$?",
+          "number": 0,
+          "hint": "Work out the product first.",
+          "why": "The product is (2 − 2, 4 − 4) = (0, 0). The arrow is crushed, so the eigenvalue is 0."
+        },
+        {
+          "ask": "A matrix mirrors the plane at the $x$ axis. What is the eigenvalue of the arrow $(0, 1)$?",
+          "number": -1,
+          "hint": "Where does the arrow go?",
+          "why": "It becomes (0, −1), on the same line but backward."
+        },
+        {
+          "ask": "$\\matrix{1 \\\\ 3}$ is an eigenvector of $\\matrix{5 & -1 \\\\ 3 & 1}$. What is its eigenvalue?",
+          "number": 2,
+          "hint": "The first row times the vector is enough.",
+          "why": "The product is (5 − 3, 3 + 3) = (2, 6), which is 2 times (1, 3)."
+        },
+        {
+          "ask": "$(6, y)$ is an eigenvector of $\\matrix{1.5 & 1 \\\\ 0.5 & 1}$ with the eigenvalue 2. What is $y$?",
+          "number": 3,
+          "hint": "The first row gives $1.5 \\cdot 6 + y = 2 \\cdot 6$.",
+          "why": "From the first row: $9 + y = 12$, so $y = 3$. The second row fits too: $3 + 3 = 6$."
+        },
+        {
+          "ask": "Which arrows are eigenvectors of $\\matrix{2 & 1 \\\\ 0 & 2}$?",
+          "options": [
+            "Only those along the $x$ axis",
+            "Those along both axes",
+            "All of them"
+          ],
+          "right": 0,
+          "why": [
+            "(1, 0) becomes (2, 0). Every other arrow is pushed to the side.",
+            "(0, 1) becomes (1, 2), which is another line.",
+            "Only a matrix that stretches everything alike, such as $\\matrix{2 & 0 \\\\ 0 & 2}$, does that."
+          ]
+        },
+        {
+          "ask": "A ball is turned in space by 40° around some axis. Which arrow is an eigenvector of this turn, and with what eigenvalue?",
+          "options": [
+            "One along the axis, with 1",
+            "One across the axis, with 40",
+            "None, because everything turns"
+          ],
+          "right": 0,
+          "why": [
+            "The axis stays where it is, and nothing on it gets longer.",
+            "An arrow across the axis is turned, so it leaves its line.",
+            "The axis itself doesn't turn."
+          ]
+        }
+      ],
+      "keep": "An eigenvector stays on its line. The eigenvalue is the number it is multiplied by.",
+      "sources": [
+        "G. Strang, Introduction to Linear Algebra, chapter 6: Eigenvalues and Eigenvectors"
+      ]
+    },
+    {
+      "id": "eigen-equation",
+      "title": "How to find eigenvalues",
+      "about": "Take λ off the diagonal until the area is gone",
+      "minutes": 5,
+      "guess": {
+        "ask": "If $A\\vec{v} = \\lambda\\vec{v}$, then $A - \\lambda I$ crushes $\\vec{v}$ to a point. What does it do to areas?",
+        "options": [
+          "It leaves them as they are",
+          "It makes all of them 0",
+          "It only turns them over"
+        ],
+        "right": 1,
+        "then": "The whole plane ends on a line. So area = 0 is an equation for $\\lambda$."
+      },
+      "move": {
+        "visual": "engineering-math-eigen-flat",
+        "say": "The [a:first] and the [b:second column] of $A - \\e{\\lambda} I$ make a parallelogram. Pull [e:λ] along its axis. The curve is the area.",
+        "tasks": [
+          {
+            "check": "flat",
+            "ask": "Pull [e:λ] until the parallelogram is flat.",
+            "done": "Both columns lie on one line: the area is 0. This λ is an eigenvalue of A."
+          },
+          {
+            "check": "both",
+            "ask": "Find the second one.",
+            "done": "2 and 5. Between them the area is below 0: the parallelogram is turned over."
+          },
+          {
+            "check": "least",
+            "ask": "Take matrix B, and make its area as small as you can.",
+            "done": "It is 1, and never 0. B turns every arrow, so it has no real eigenvalue."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "$I$ is the matrix that changes nothing, with 1 on its diagonal. So $A - \\lambda I$ is $A$ with $\\lambda$ taken off both numbers there.",
+          "The area is the determinant. Set to 0 it is the **characteristic equation**. For 2 by 2 it is quadratic, and needs only the sum of the diagonal, the **trace**, and the determinant of $A$.",
+          "Then put each $\\lambda$ in to find its eigenvector. For $\\lambda = 5$ the first row says $-x + y = 0$, so it is $(1, 1)$."
+        ],
+        "formula": [
+          "\\d{\\det(A - \\lambda I) = 0}",
+          "\\lambda^2 - (a + d) \\, \\lambda + (ad - bc) = 0",
+          "\\lambda^2 - 7\\lambda + 10 = 0 \\Rightarrow \\lambda = 2, \\, 5"
+        ],
+        "more": [
+          "The eigenvalues add up to the trace, and multiplied they give the determinant: a quick check. Matrix B has $\\lambda = 3 \\pm i$. Complex eigenvalues belong to a turn, often with a stretch."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What is the larger eigenvalue of $\\matrix{1 & 2 \\\\ 4 & 3}$?",
+          "number": 5,
+          "hint": "The trace is 4, the determinant 3 − 8 = −5.",
+          "why": "$\\lambda^2 - 4\\lambda - 5 = 0$ $= (\\lambda - 5)(\\lambda + 1)$, so 5 and −1."
+        },
+        {
+          "ask": "What are the eigenvalues of $\\matrix{2 & 7 \\\\ 0 & 3}$?",
+          "options": [
+            "2 and 3",
+            "2 and 7",
+            "5 and 6"
+          ],
+          "right": 0,
+          "why": [
+            "$(2 - \\lambda)(3 - \\lambda) - 7 \\cdot 0 = 0$. With a 0 in the corner they stand on the diagonal.",
+            "7 is not on the diagonal, and it falls out because it is multiplied by 0.",
+            "These are the trace and the determinant."
+          ]
+        },
+        {
+          "ask": "A 2 by 2 matrix has the eigenvalues 2 and 6. What is its determinant?",
+          "number": 12,
+          "hint": "The eigenvalues multiplied.",
+          "why": "2 · 6 = 12. Areas are stretched by 2 in one direction and by 6 in another."
+        },
+        {
+          "ask": "A matrix has the determinant 0. What does that say about its eigenvalues?",
+          "options": [
+            "All of them are 0",
+            "At least one of them is 0",
+            "It has none"
+          ],
+          "right": 1,
+          "why": [
+            "One is enough to make the product 0.",
+            "With $\\lambda = 0$ the characteristic equation is $\\det A = 0$.",
+            "0 is an eigenvalue like any other. Only the zero vector isn't an eigenvector."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the smaller eigenvalue of $\\matrix{2 & 3 \\\\ 3 & 2}$?",
+          "number": -1,
+          "hint": "$(2 - \\lambda)^2 - 9 = 0$.",
+          "why": "$(2 - \\lambda)^2 = 9$, so $\\lambda = 2 \\pm 3$: 5 and −1."
+        },
+        {
+          "ask": "A 3 by 3 matrix has the trace 10. Two of its eigenvalues are 2 and 3. What is the third?",
+          "number": 5,
+          "hint": "The sum of all eigenvalues is the trace.",
+          "why": "10 − 2 − 3 = 5. That the eigenvalues add up to the trace holds for every size."
+        },
+        {
+          "ask": "What is the larger eigenvalue of $\\matrix{0 & 1 \\\\ -6 & 5}$?",
+          "number": 3,
+          "hint": "The trace is 5, the determinant 6.",
+          "why": "$\\lambda^2 - 5\\lambda + 6 = 0$ gives 2 and 3."
+        },
+        {
+          "ask": "The characteristic equation is $\\lambda^2 - 6\\lambda + 25 = 0$. Its solutions are $3 \\pm b \\, i$. What is $b$?",
+          "number": 4,
+          "hint": "Use $\\lambda = 3 \\pm \\sqrt{9 - 25}$.",
+          "why": "$\\lambda = 3 \\pm \\sqrt{9 - 25}$ $= 3 \\pm \\sqrt{-16}$ $= 3 \\pm 4i$."
+        },
+        {
+          "ask": "$\\matrix{4 & 1 \\\\ 2 & 3}$ has the eigenvalue 2. Which vector belongs to it?",
+          "options": [
+            "(1, 1)",
+            "(1, −2)",
+            "(1, 2)"
+          ],
+          "right": 1,
+          "why": [
+            "It becomes (5, 5). That is the one for 5.",
+            "The first row of $A - 2I$ says $2x + y = 0$. It becomes (2, −4).",
+            "It becomes (6, 8), which lies on another line."
+          ]
+        },
+        {
+          "ask": "4 is an eigenvalue of $A$. Does $A - 4I$ have an inverse?",
+          "options": [
+            "Yes, always",
+            "No",
+            "Only if $\\det A$ isn't 0"
+          ],
+          "right": 1,
+          "why": [
+            "Its determinant is 0.",
+            "It crushes an eigenvector to 0. No matrix can bring it back from there.",
+            "What counts is the determinant of $A - 4I$, not that of $A$."
+          ]
+        }
+      ],
+      "keep": "λ is an eigenvalue exactly when $A - \\lambda I$ flattens every area to 0.",
+      "sources": [
+        "G. Strang, Introduction to Linear Algebra, chapter 6: Eigenvalues and Eigenvectors"
+      ]
+    },
+    {
+      "id": "eigen-powers",
+      "title": "The same step a hundred times",
+      "about": "Bikes between two stations, and powers of a matrix",
+      "minutes": 5,
+      "guess": {
+        "ask": "Each day 20% of the bikes at North go to South, and 30% of those at South to North. How are 100 bikes shared in the end?",
+        "options": [
+          "50 and 50",
+          "60 at North, 40 at South",
+          "All at North"
+        ],
+        "right": 1,
+        "then": "With 60 and 40, 12 bikes go each way every day."
+      },
+      "move": {
+        "visual": "engineering-math-eigen-shares",
+        "say": "Pull the [e:point] to share out the bikes at the start. Each row below is a day later.",
+        "tasks": [
+          {
+            "check": "steady",
+            "ask": "Find a start after which nothing changes.",
+            "done": "An eigenvector with the eigenvalue 1. From now on a [c:red] line shows how far a day is off."
+          },
+          {
+            "check": "third",
+            "ask": "Start so that North has 65 bikes on day 3.",
+            "done": "From 100. What is too many is halved each day: 40, 20, 10, 5."
+          },
+          {
+            "check": "other",
+            "ask": "Take \"Most move\", and give North 60 bikes on day 1.",
+            "done": "From 0: first 40 too few, then 20 too many. The factor is −0.5."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Split the start into eigenvectors: a steady part, and a [c:rest] that moves bikes from one station to the other. Each day the first is multiplied by 1, the [c:rest] by 0.5. So $n$ days are only a power of a number.",
+          "With the eigenvectors as the columns of $P$ and the eigenvalues on the diagonal of $D$, this is called **diagonalizing**.",
+          "In the long run the eigenvalue of the largest size wins. PageRank, with which Google began to rate web pages by their links, is such an eigenvector: the share of time that somebody who keeps clicking on links at random spends on each page."
+        ],
+        "formula": [
+          "\\matrix{100 \\\\ 0} = \\matrix{60 \\\\ 40} + 40 \\, \\c{\\matrix{1 \\\\ -1}}",
+          "A^n \\matrix{100 \\\\ 0} = \\matrix{60 \\\\ 40} + 40 \\cdot 0.5^n \\, \\c{\\matrix{1 \\\\ -1}}",
+          "A = P D P^{-1} \\Rightarrow A^n = P D^n P^{-1}"
+        ],
+        "more": [
+          "The numbers are averages, so half a bike is fine. A matrix with too few eigenvectors, such as $\\matrix{2 & 1 \\\\ 0 & 2}$, can't be diagonalized. For the ranking, the clicker now and then jumps to any page, so that there is exactly one steady share."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A share is 40 above its steady value, and the second eigenvalue is 0.5. How far above is it after 5 days?",
+          "number": 1.25,
+          "hint": "Halve it five times.",
+          "why": "40 · 0.5⁵ = 40 ÷ 32 = 1.25."
+        },
+        {
+          "ask": "$A\\vec{v} = 3\\vec{v}$. By what number does $A^4$ multiply $\\vec{v}$?",
+          "number": 81,
+          "hint": "Use the matrix four times, one after another.",
+          "why": "Each time by 3, so $3^4 = 81$."
+        },
+        {
+          "ask": "A matrix has the eigenvalues 2 and 0.5, and is used again and again on a vector that is a mix of both eigenvectors. Where does it point in the end?",
+          "options": [
+            "Along the eigenvector for 2",
+            "Along the eigenvector for 0.5",
+            "The way it pointed at the start"
+          ],
+          "right": 0,
+          "why": [
+            "This part doubles each time, and the other one fades away.",
+            "This part is halved each time, so it vanishes.",
+            "Only an eigenvector keeps its direction. A mix is bent toward the stronger one."
+          ]
+        },
+        {
+          "ask": "$A = P D P^{-1}$, with 2 and −1 on the diagonal of $D$. What are the eigenvalues of $A^6$?",
+          "options": [
+            "64 and 1",
+            "64 and −1",
+            "12 and −6"
+          ],
+          "right": 0,
+          "why": [
+            "$2^6 = 64$ and $(-1)^6 = 1$.",
+            "Six times a change of sign is no change.",
+            "They are raised to the power, not multiplied by it."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Three web pages: A links to B and to C, B links only to C, C links only to A. Somebody clicks on a link at random, again and again. What percentage of the time is spent on B?",
+          "number": 20,
+          "unit": "%",
+          "hint": "In the steady state B has half as much as A, and A has as much as C.",
+          "why": "B gets half of A. C gets half of A and all of B, which is as much as A. So 2 : 1 : 2, and B has 1 of 5 parts."
+        },
+        {
+          "ask": "Beetles: each adult has 3 young a year, half of the young are adults a year later, and half of the adults live on. So the matrix is $\\matrix{0 & 3 \\\\ 0.5 & 0.5}$. By what factor do they grow each year in the long run?",
+          "number": 1.5,
+          "hint": "The factor is the eigenvalue of the largest size.",
+          "why": "$\\lambda^2 - 0.5\\lambda - 1.5 = 0$ gives 1.5 and −1. The larger one wins."
+        },
+        {
+          "ask": "A share is 40 below its steady value, and the second eigenvalue is −0.5. How far above the steady value is it after 3 days?",
+          "number": 5,
+          "hint": "$(-0.5)^3 = -0.125$.",
+          "why": "−40 · (−0.5)³ = 5. The sign changes each day."
+        },
+        {
+          "ask": "Each day 10% of the bikes at North go to South, and 40% of those at South to North. How many of 100 bikes are at North in the end?",
+          "number": 80,
+          "hint": "In the end as many go one way as the other.",
+          "why": "$0.1 \\cdot n = 0.4 \\cdot (100 - n)$ gives $n = 80$. Then 8 go each way."
+        },
+        {
+          "ask": "Which second eigenvalue brings a share to its steady value the fastest?",
+          "options": [
+            "0.9",
+            "0.5",
+            "−0.1"
+          ],
+          "right": 2,
+          "why": [
+            "Each day 90% of the distance is left.",
+            "Each day half of the distance is left.",
+            "Only a tenth of the distance is left each day, on the other side."
+          ]
+        },
+        {
+          "ask": "Why is $A^{100}$ little work once $A = P D P^{-1}$ is known?",
+          "options": [
+            "Only the two numbers in $D$ are raised to the power 100",
+            "All four numbers of $A$ are raised to the power 100",
+            "$A^{100}$ is the same as $A$"
+          ],
+          "right": 0,
+          "why": [
+            "Each $P^{-1}$ meets a $P$ and both vanish. Two products of matrices are left.",
+            "A matrix isn't raised to a power number by number.",
+            "That holds only for a few matrices, such as those with the eigenvalues 1 and 0."
+          ]
+        }
+      ],
+      "keep": "Along an eigenvector, a hundred steps of a matrix are a power of one number.",
+      "sources": [
+        "G. Strang, Introduction to Linear Algebra, chapter 6: Eigenvalues and Eigenvectors",
+        "L. Page, S. Brin, R. Motwani, T. Winograd, The PageRank Citation Ranking: Bringing Order to the Web, Stanford, 1999"
+      ]
+    },
+    {
+      "id": "eigen-phase-plane",
+      "title": "Two equations that pull at each other",
+      "about": "Node, saddle and spiral in the phase plane",
+      "minutes": 5,
+      "guess": {
+        "ask": "$x$ and $y$ change each other: $x' = px + y$ and $y' = rx + py$. What decides whether $x$ and $y$ swing?",
+        "options": [
+          "Where they start",
+          "The eigenvalues of the matrix",
+          "Which of them is larger"
+        ],
+        "right": 1,
+        "then": "The eigenvalues of $\\matrix{p & 1 \\\\ r & p}$ say it for every start at once."
+      },
+      "move": {
+        "visual": "engineering-math-eigen-flow",
+        "say": "Above, $(x, y)$ runs along the [a:blue] path. Drag its [a:start], and on the map below the [e:point] that sets $p$ and $r$.",
+        "tasks": [
+          {
+            "check": "spiral",
+            "ask": "Move the [e:point] so that the path swings and dies away.",
+            "done": "λ is complex, which makes it swing. Its real part is below 0, so it dies away."
+          },
+          {
+            "check": "ring",
+            "ask": "Let it go round forever.",
+            "done": "The real part of λ is 0: nothing fades or grows."
+          },
+          {
+            "check": "into",
+            "ask": "Make a saddle. Drag the [a:start] to where arrows point in, until the path ends in the middle.",
+            "done": "On the [d:dashed] line with λ below 0. Beside it, the point is carried away."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The plane of $x$ and $y$ is the **phase plane**. On an eigenvector the arrows point along the line, so a start there stays on it, and grows or shrinks as $e^{\\lambda t}$. Every other path is a sum of two such moves."
+        ],
+        "formula": [
+          "\\matrix{x' \\\\ y'} = A \\matrix{x \\\\ y}",
+          "\\a{\\matrix{x \\\\ y}} = c_1 \\, \\d{\\vec{v}_1} \\, e^{\\lambda_1 t} + c_2 \\, \\d{\\vec{v}_2} \\, e^{\\lambda_2 t}"
+        ],
+        "terms": [
+          [
+            "Node",
+            "Both λ real with the same sign. Below 0 all comes in, above 0 all goes out"
+          ],
+          [
+            "Saddle",
+            "One λ above 0 and one below. In along one line, out along the other"
+          ],
+          [
+            "Spiral",
+            "$\\lambda = a \\pm bi$. One round takes $2\\pi / b$, and it grows or fades as $e^{at}$"
+          ]
+        ],
+        "more": [
+          "Here λ is $p \\pm \\sqrt{r}$. An equation with $y''$ becomes two such equations when $y'$ gets a name of its own, so the weight on a spring with damping is in this picture too. If λ comes up twice, a term with $t \\, e^{\\lambda t}$ may join."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The eigenvalues are −1 and −3. What does the phase plane show?",
+          "options": [
+            "A node, all goes in",
+            "A saddle",
+            "A spiral"
+          ],
+          "right": 0,
+          "why": [
+            "Both are real and below 0, so every part fades.",
+            "For that one of them has to be above 0.",
+            "Real eigenvalues don't turn anything."
+          ]
+        },
+        {
+          "ask": "$\\lambda = 0.2 \\pm 3i$. What happens to a start near the middle?",
+          "options": [
+            "It swings and grows",
+            "It swings and dies away",
+            "It grows without swinging"
+          ],
+          "right": 0,
+          "why": [
+            "The real part, 0.2, is above 0, and the 3 says how often it goes round.",
+            "For that the real part has to be below 0.",
+            "The imaginary part isn't 0, so it turns."
+          ]
+        },
+        {
+          "ask": "$\\lambda = \\pm 2i$, with the time in seconds. How many seconds does one round take? Round to two decimals.",
+          "number": 3.14,
+          "within": 0.011,
+          "unit": "s",
+          "hint": "A full round is $2\\pi$.",
+          "why": "The swing is made of $\\cos 2t$ and $\\sin 2t$, and a round is $2\\pi$: $2\\pi \\div 2 = 3.14$ s."
+        },
+        {
+          "ask": "The eigenvalues are 2 and −1. Where do almost all paths end?",
+          "options": [
+            "In the middle",
+            "Far away, along the eigenvector for 2",
+            "Far away, along the eigenvector for −1"
+          ],
+          "right": 1,
+          "why": [
+            "Only starts exactly on the line for −1 get there.",
+            "The part for 2 grows, and the other one fades.",
+            "This part shrinks. It is the line along which one comes in."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$x' = y$ and $y' = 4x$. What is the eigenvalue above 0?",
+          "number": 2,
+          "hint": "The matrix is $\\matrix{0 & 1 \\\\ 4 & 0}$.",
+          "why": "$\\lambda^2 - 4 = 0$ gives 2 and −2: a saddle."
+        },
+        {
+          "ask": "$\\lambda = -0.5 \\pm 3i$, with the time in seconds. After how many seconds has the swing shrunk to $1/e$, about 37%?",
+          "number": 2,
+          "unit": "s",
+          "hint": "Find $t$ with $e^{-0.5t} = e^{-1}$.",
+          "why": "The size goes as $e^{-0.5t}$, and $0.5 \\cdot 2 = 1$. The 3 only says how fast it turns."
+        },
+        {
+          "ask": "$y'' + 5y' + 6y = 0$ has two eigenvalues. Which one says how the rest fades in the end, because it is the slower one?",
+          "number": -2,
+          "hint": "Solve $\\lambda^2 + 5\\lambda + 6 = 0$. The slower one is closer to 0.",
+          "why": "$\\lambda^2 + 5\\lambda + 6 = 0$ gives −2 and −3. $e^{-3t}$ is gone first."
+        },
+        {
+          "ask": "A start lies on an eigenvector with $\\lambda = -0.7$ per second, 10 away from the middle. How far is it after 1 second? Round to one decimal.",
+          "number": 5,
+          "within": 0.05,
+          "hint": "$10 \\cdot e^{-0.7}$, and $e^{-0.7}$ is about 0.497.",
+          "why": "$10 \\cdot e^{-0.7} = 4.97$, so about 5.0. It is halved each second, because $\\ln 2$ is about 0.7."
+        },
+        {
+          "ask": "A 2 by 2 matrix has a trace below 0 and a determinant above 0. What does that say about the middle?",
+          "options": [
+            "Every start ends there",
+            "It is a saddle",
+            "Every start leaves it"
+          ],
+          "right": 0,
+          "why": [
+            "Real eigenvalues have the same sign and a sum below 0, so both are below 0. Complex ones have half the trace as their real part.",
+            "A saddle has a determinant below 0.",
+            "For that the trace has to be above 0."
+          ]
+        },
+        {
+          "ask": "A pencil stands on its tip and may lean to one side or the other. What kind of point is upright and at rest, in the plane of angle and turning speed, without friction?",
+          "options": [
+            "A saddle",
+            "A spiral that goes in",
+            "A node that goes in"
+          ],
+          "right": 0,
+          "why": [
+            "Close to upright the angle has an acceleration in proportion to it, so λ is one number with plus and with minus.",
+            "Then a pencil that leans would swing back.",
+            "Then every pencil would stand up by itself."
+          ]
+        }
+      ],
+      "keep": "The real part of an eigenvalue says whether it grows or fades, the imaginary part whether it swings.",
+      "sources": [
+        "W. E. Boyce, R. C. DiPrima, Elementary Differential Equations and Boundary Value Problems, chapters on linear systems and on the phase plane",
+        "G. Strang, Introduction to Linear Algebra, chapter 6: Eigenvalues and Eigenvectors"
+      ]
+    },
+    {
+      "id": "eigen-principal-axes",
+      "title": "Symmetric matrices and the ellipse",
+      "about": "Turn the axes until the mixed term is gone",
+      "minutes": 5,
+      "guess": {
+        "ask": "$5x^2 + 4xy + 2y^2 = 6$ is a slanting ellipse. What in the equation makes it slant?",
+        "options": [
+          "The 6 on the right",
+          "That $x^2$ and $y^2$ have different numbers",
+          "The mixed term $4xy$"
+        ],
+        "right": 2,
+        "then": "Turn the axes with the ellipse, and the mixed term is gone. What is left are the eigenvalues."
+      },
+      "move": {
+        "visual": "engineering-math-eigen-axes",
+        "say": "Turn both axes by the tip of [a:u]. The equation below is always that of the same curve, in the turned coordinates [a:u] and [b:v].",
+        "tasks": [
+          {
+            "check": "clean",
+            "ask": "Turn the axes until the [c:mixed number] is 0.",
+            "done": "Only squares are left. The axes lie on those of the ellipse."
+          },
+          {
+            "check": "other",
+            "ask": "There is another place like this. Find it.",
+            "done": "A quarter turn away, 6 and 1 have changed places. Their sum is always 7."
+          },
+          {
+            "check": "open",
+            "ask": "Take the second curve, and clear its mixed number too.",
+            "done": "3 and −1: one plus and one minus give an open curve, a hyperbola."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The equation fits into a matrix when the mixed number is shared out in two halves. Such a matrix is **symmetric**: mirrored at its diagonal it is the same.",
+          "A symmetric matrix always has real eigenvalues, and eigenvectors at right angles to each other, the **principal axes**. Along them the curve needs only squares, with the eigenvalues as numbers.",
+          "On the axis [a:u] the ellipse is $\\sqrt{6 / \\lambda}$ from the middle. So the long axis belongs to the small eigenvalue."
+        ],
+        "formula": [
+          "5x^2 + \\c{4}xy + 2y^2",
+          "= \\matrix{x & y} \\matrix{5 & \\c{2} \\\\ \\c{2} & 2} \\matrix{x \\\\ y}",
+          "= \\a{\\lambda_1} u^2 + \\b{\\lambda_2} v^2 = \\a{6} u^2 + \\b{1} v^2"
+        ],
+        "more": [
+          "The same turn finds the directions in a loaded beam in which it is only pulled and pressed, the axes around which a body can spin without wobbling, and the direction in which measured points are spread the most."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "$3x^2 + 8xy - y^2$ is written with a symmetric matrix. Which number stands in both corners beside the diagonal?",
+          "number": 4,
+          "hint": "Both corners together give 8.",
+          "why": "$8xy$ is shared out as $4xy + 4yx$."
+        },
+        {
+          "ask": "In turned coordinates an ellipse is $4u^2 + 9v^2 = 36$. How far is it from the middle to its farthest point?",
+          "number": 3,
+          "hint": "The smaller number belongs to the longer axis.",
+          "why": "With $v = 0$: $u^2 = 9$, so 3. Along $v$ it is only 2."
+        },
+        {
+          "ask": "A symmetric matrix has two different eigenvalues, and (3, 1) is one of its eigenvectors. Which one is another?",
+          "options": [
+            "(1, 3)",
+            "(−1, 3)",
+            "(3, −1)"
+          ],
+          "right": 1,
+          "why": [
+            "$3 \\cdot 1 + 1 \\cdot 3 = 6$, so it doesn't stand at a right angle.",
+            "$3 \\cdot (-1) + 1 \\cdot 3 = 0$: a right angle.",
+            "$3 \\cdot 3 - 1 = 8$, so it doesn't stand at a right angle."
+          ]
+        },
+        {
+          "ask": "The eigenvalues are 5 and −2. What is the curve $5u^2 - 2v^2 = 10$?",
+          "options": [
+            "An ellipse",
+            "A hyperbola",
+            "A circle"
+          ],
+          "right": 1,
+          "why": [
+            "For that both eigenvalues have to be above 0.",
+            "However large $v$ gets, there is a $u$ for it. The curve never closes.",
+            "For that both eigenvalues have to be equal and above 0."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the larger eigenvalue of $\\matrix{2 & 2 \\\\ 2 & 5}$?",
+          "number": 6,
+          "hint": "The trace is 7, the determinant 10 − 4 = 6.",
+          "why": "$\\lambda^2 - 7\\lambda + 6 = 0$ gives 6 and 1."
+        },
+        {
+          "ask": "How long is the shorter half axis of the ellipse $3x^2 + 2xy + 3y^2 = 8$? Round to two decimals.",
+          "number": 1.41,
+          "within": 0.011,
+          "hint": "It belongs to the larger eigenvalue, and is $\\sqrt{8 / \\lambda}$.",
+          "why": "The eigenvalues of $\\matrix{3 & 1 \\\\ 1 & 3}$ are 4 and 2. The shorter one is $\\sqrt{8 \\div 4} = 1.41$."
+        },
+        {
+          "ask": "At a point in a steel sheet the stress is $\\matrix{80 & 40 \\\\ 40 & 20}$ MPa. What is the largest principal stress, in MPa?",
+          "number": 100,
+          "unit": "MPa",
+          "hint": "The determinant is 1600 − 1600 = 0.",
+          "why": "$\\lambda^2 - 100\\lambda + 0 = 0$, so 100 and 0. In one direction there is only pull, and across it nothing."
+        },
+        {
+          "ask": "In turned axes, the numbers of $u^2$ and $v^2$ add up to 7 at every angle. At one angle that of $u^2$ is 5.5. What is that of $v^2$?",
+          "number": 1.5,
+          "hint": "Their sum is the trace.",
+          "why": "7 − 5.5 = 1.5. The sum is the trace, and turning the axes doesn't change it."
+        },
+        {
+          "ask": "Both eigenvalues of a symmetric matrix $A$ are above 0. What does $z = \\matrix{x & y} A \\matrix{x \\\\ y}$ look like?",
+          "options": [
+            "A bowl, lowest in the middle",
+            "A saddle",
+            "A hill, highest in the middle"
+          ],
+          "right": 0,
+          "why": [
+            "It is $\\lambda_1 u^2 + \\lambda_2 v^2$, which is above 0 everywhere but in the middle.",
+            "For that the eigenvalues need different signs.",
+            "For that both have to be below 0."
+          ]
+        },
+        {
+          "ask": "Why do engineers look for the principal axes of the stress in a part?",
+          "options": [
+            "Along them there is only pull or pressure, no shear",
+            "Along them there is no stress",
+            "Along them the part is the thickest"
+          ],
+          "right": 0,
+          "why": [
+            "The numbers beside the diagonal are the shear, and they are 0 there.",
+            "The largest pull is found along one of them.",
+            "They come from the load, not only from the shape."
+          ]
+        }
+      ],
+      "keep": "On the axes of a symmetric matrix there is only stretching, and no mixed term.",
+      "sources": [
+        "G. Strang, Introduction to Linear Algebra, chapter 6: Eigenvalues and Eigenvectors",
+        "R. C. Hibbeler, Mechanics of Materials, chapter on stress transformation"
+      ]
+    }
+  ]
+}
