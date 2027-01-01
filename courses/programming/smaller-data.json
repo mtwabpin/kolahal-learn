@@ -1,0 +1,504 @@
+{
+  "id": "smaller-data",
+  "title": "Smaller, and safe from errors",
+  "about": "How files get small, and how a wrong bit is noticed and mended",
+  "level": "Grades 8 to 12",
+  "lessons": [
+    {
+      "id": "run-length",
+      "title": "Counting repeats",
+      "about": "Write how often, not every single cell",
+      "minutes": 5,
+      "guess": {
+        "ask": "Two pictures have the same number of cells: a house under a clear sky, and one where every cell has a color by chance. Which can be written down in a shorter way?",
+        "options": ["The house", "The one with the chance colors", "Both take the same"],
+        "right": 0,
+        "then": "\"Ten times sky\" is short. Where no color repeats, there is nothing to count together."
+      },
+      "move": {
+        "visual": "programming-run-counter",
+        "say": "Paint with your finger. Beside each row you see its runs: how many cells of one color follow each other. A run takes 2 bytes, one for the number and one for the color.",
+        "tasks": [
+          { "check": "wipe", "ask": "Four specks of dust are in the [a:sky]. Choose **Sky** and paint over them.", "done": "Each speck had cut one run into three. Two runs more are 4 bytes more." },
+          { "check": "turn", "ask": "Choose **Fence**. It takes 200 bytes for 100 cells. Get it down to 20, without painting.", "done": "The same cells, read in the other direction. Now each row is one single run." },
+          { "check": "edge", "ask": "Back to the house. Paint one cell another color so that the number of bytes stays the same.", "done": "There are as many runs as before. Where two runs meet, one can get longer and the other shorter." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is **run-length encoding**. A run is a stretch of the same value, and it is written as how many and what. From the runs every cell can be put back as it was. Such a way is called **lossless**.",
+          "It pays off where things repeat: in drawings, icons and scanned pages. Where neighbors differ, it makes the data larger. Then a program leaves them as they are."
+        ],
+        "code": ["runs = []", "for color in row:", "    if runs and runs[-1][1] == color:", "        runs[-1][0] += 1", "    else:", "        runs.append([1, color])"],
+        "terms": [
+          ["Compress", "To write the same data with fewer bytes"],
+          ["Lossless", "Everything comes back exactly as it was"]
+        ],
+        "more": ["One byte can hold numbers up to 255, so a longer run is written as two or more. Fax machines count runs too, and give common lengths a shorter code. That is the idea of the next lesson."]
+      },
+      "questions": [
+        {
+          "ask": "A row has 5 white cells, then 4 black ones, then 3 white ones. A run takes 2 bytes. How many bytes does the row take?",
+          "number": 6,
+          "hint": "How many runs are there?",
+          "why": "Three runs, with 2 bytes each: 3 · 2 = 6. Cell by cell it would be 12."
+        },
+        {
+          "ask": "In a row of 16 cells, black and white take turns with every cell. How many bytes do its runs take, with 2 bytes for each?",
+          "number": 32,
+          "hint": "Every cell is a run of its own.",
+          "why": "16 runs of length 1, and 16 · 2 = 32. That is twice as many as the 16 cells."
+        },
+        {
+          "ask": "Which picture gets the smallest with run-length encoding, if all have the same size?",
+          "options": ["A photo of a meadow", "A drawing with large areas of one color", "A board where every second cell is black"],
+          "right": 1,
+          "why": ["Grass has other shades in each cell, so the runs are short.", "Large areas make long runs, and few of them.", "Each cell is a run of its own. This gets larger."]
+        },
+        {
+          "ask": "A row has 20 cells, and each takes 1 byte. A run takes 2 bytes. What is the largest number of runs with which the row still gets smaller?",
+          "number": 9,
+          "hint": "With how many runs is it exactly 20 bytes?",
+          "why": "10 runs take 20 bytes, which is the same. 9 runs take 18."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many runs are in this row? W is a white cell and B a black one: WWWWWWBBWWWWBBB",
+          "number": 4,
+          "hint": "Count how often the letter changes, and add 1.",
+          "why": "6 W, 2 B, 4 W, 3 B: four runs."
+        },
+        {
+          "ask": "A row was written as 4A 1B 3A 12C. How many cells does it have?",
+          "number": 20,
+          "hint": "The numbers say how many cells each run has.",
+          "why": "4 + 1 + 3 + 12 = 20."
+        },
+        {
+          "ask": "You write the word MISSISSIPPI as runs, each as a number and a letter: 1M 1I 2S and so on. How many signs is that in all?",
+          "number": 16,
+          "hint": "The runs are M, I, SS, I, SS, I, PP, I.",
+          "why": "8 runs with 2 signs each are 16. The word has only 11 letters, so it got longer."
+        },
+        {
+          "ask": "A white picture of 10 by 10 cells has one black line, 1 cell wide, from top to bottom. A run takes 2 bytes. How many bytes is it when the picture is turned, so that the line lies flat in one row?",
+          "number": 20,
+          "hint": "How many colors does each row have then?",
+          "why": "Each of the 10 rows has one color, so 10 runs, and 10 · 2 = 20. Before, each row had three runs, or two with the line at an edge."
+        },
+        {
+          "ask": "A scanned line of 1728 dots is all white. As single dots it takes 216 bytes. As one run it takes 2 bytes here, for the number and the color together. How many times smaller is that?",
+          "number": 108,
+          "hint": "Divide the old size by the new one.",
+          "why": "216 ÷ 2 = 108. The 2 bytes are 16 bits: 1 is enough for black or white, and 15 are left for the number."
+        },
+        {
+          "ask": "A picture was saved with run-length encoding and is opened again. What has changed in it?",
+          "options": ["Nothing, every cell is as before", "Small dots are gone", "The colors are a little paler"],
+          "right": 0,
+          "why": ["The runs say exactly which color each cell has.", "A small dot is a short run, and it is written down like the others.", "The color is kept with each run, unchanged."]
+        }
+      ],
+      "keep": "What repeats can be written as how many and what. Where nothing repeats, that makes it longer.",
+      "sources": ["David Salomon, Data Compression: The Complete Reference, on run-length encoding", "ITU-T Recommendation T.4: Standardization of Group 3 facsimile terminals"]
+    },
+    {
+      "id": "huffman-codes",
+      "title": "Short codes for common letters",
+      "about": "Join letters to a tree that saves bits",
+      "minutes": 6,
+      "guess": {
+        "ask": "In Morse code, E is a single dot, but Q takes four signs. Why not the other way round?",
+        "options": ["E is a vowel, and vowels are short", "E comes up far more often than Q", "E comes earlier in the alphabet"],
+        "right": 1,
+        "then": "What is sent often should be short. What is rare may be long, since it hardly adds anything."
+      },
+      "move": {
+        "visual": "programming-join-the-rare",
+        "say": "Pull one ball onto another: they join, and their counts are added. Go on until all hang on one tree. The way down to a letter is its code, 0 for left and 1 for right.",
+        "tasks": [
+          { "check": "any", "ask": "Join all five letters to one tree, in any order.", "done": "Each letter has a code now, with as many bits as it has steps above it. The word stands below, written with them." },
+          { "check": "best", "ask": "Press **Start again**, and find a tree that needs only 23 bits. Which letters should be far down?", "done": "[a:A] has 1 bit, and nothing is longer than the codes of C and D. Always joining the two smallest counts leads here." },
+          { "check": "worst", "ask": "Now make a tree that is worse than 3 bits for each letter, so more than 33.", "done": "A was joined early, so it hangs far down. Each A costs 3 or 4 bits, and there are five of them." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **Huffman code**. The rule is short: join the two smallest counts, again and again, until one tree is left. David Huffman showed in 1952 that no other tree needs fewer bits.",
+          "No gaps are needed between the codes. All letters are at the ends of the tree, so no code is the beginning of another. Whoever reads goes down from the top, bit by bit, and at a letter begins at the top again."
+        ],
+        "formula": "5 \\cdot 1 + (2 + 2 + 1 + 1) \\cdot 3 = 23",
+        "terms": [
+          ["Code", "The bits that stand for one letter"],
+          ["Prefix", "The beginning of something. In a prefix code, no code is the beginning of another"]
+        ],
+        "more": ["There are several trees with 23 bits. The formula is for the one where A has 1 bit and all others have 3. The codes have to be sent along with the text, so a very short text gains nothing. ZIP files first look for pieces that came before and write only where they were. Then they use Huffman codes. JPEG pictures use them too."]
+      },
+      "questions": [
+        {
+          "ask": "The codes are A = 0, B = 10 and C = 11. What does 010110 say?",
+          "options": ["ABCA", "ABBA", "ACBA"],
+          "right": 0,
+          "why": ["0 is A, 10 is B, 11 is C, and 0 is A.", "That would be 010100.", "That would be 011100."]
+        },
+        {
+          "ask": "A text has X 6 times, Y 3 times and Z once. The codes have 1 bit for X, 2 for Y and 2 for Z. How many bits does the text take?",
+          "number": 14,
+          "hint": "For each letter: how often, times how many bits.",
+          "why": "6 · 1 + 3 · 2 + 1 · 2 = 6 + 6 + 2 = 14."
+        },
+        {
+          "ask": "Four letters have the counts 9, 7, 4 and 2. Two are joined first by Huffman's rule. What is the count of the new ball?",
+          "number": 6,
+          "hint": "The rule takes the two smallest.",
+          "why": "4 + 2 = 6. Next, 6 and 7 are joined."
+        },
+        {
+          "ask": "Someone chooses the codes A = 0, B = 01 and C = 1. What goes wrong?",
+          "options": ["01 can be B, or A and then C", "B is longer than the others", "No code begins with 11"],
+          "right": 0,
+          "why": ["A is the beginning of B, so nobody can tell where a letter ends.", "Different lengths are the point of it, and no fault.", "That is no fault. Two C in a row make 11."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Four letters come up 4, 2, 1 and 1 times in a text. Their codes have 1, 2, 3 and 3 bits. How many bits does the text take?",
+          "number": 14,
+          "hint": "Multiply each count by its number of bits, then add up.",
+          "why": "4 · 1 + 2 · 2 + 1 · 3 + 1 · 3 = 4 + 4 + 3 + 3 = 14. With 2 bits each it would be 16."
+        },
+        {
+          "ask": "A text has 100 letters of four kinds: 70, 10, 10 and 10 of them. The codes have 1, 2, 3 and 3 bits. How many bits are saved against 2 bits for each letter?",
+          "number": 50,
+          "hint": "First work out both sizes.",
+          "why": "70 + 20 + 30 + 30 = 150 bits against 200. That saves 50."
+        },
+        {
+          "ask": "The codes are T = 0, E = 10, A = 110 and S = 111. What does 111101100 say?",
+          "options": ["SEAT", "EAST", "TEAS"],
+          "right": 0,
+          "why": ["111 is S, 10 is E, 110 is A and 0 is T.", "EAST would begin with 10.", "TEAS would begin with 0."]
+        },
+        {
+          "ask": "A text has 6 different letters. How often must two be joined until there is one tree?",
+          "number": 5,
+          "hint": "Each time, there is one piece fewer.",
+          "why": "From 6 pieces to 1 is five joins."
+        },
+        {
+          "ask": "In a text, 8 different letters all come up equally often. How many bits does a Huffman code give each of them?",
+          "number": 3,
+          "hint": "The tree splits evenly: 8, 4, 2, 1.",
+          "why": "Three levels make 2 · 2 · 2 = 8 ends. When all are equally common, nothing is saved against 3 bits for each."
+        },
+        {
+          "ask": "A message of 5 letters is packed with a Huffman code made for it, and the file is larger than before. Why?",
+          "options": ["The list of codes has to be in the file too", "Short texts have no common letters", "Huffman's rule doesn't find the best tree for so few letters"],
+          "right": 0,
+          "why": ["Without the list nobody could read it. It takes more room than the few letters save.", "They can have some. AAAAB has one.", "It finds the best tree for any counts."]
+        }
+      ],
+      "keep": "Give common things short codes and rare things long ones. The best tree comes from always joining the two rarest.",
+      "sources": ["Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 5.5: Data Compression", "David A. Huffman, A Method for the Construction of Minimum-Redundancy Codes, Proceedings of the IRE, 1952", "RFC 1951: DEFLATE Compressed Data Format Specification"]
+    },
+    {
+      "id": "jpeg-blocks",
+      "title": "What a JPEG leaves out",
+      "about": "Build a picture from fewer wave patterns",
+      "minutes": 6,
+      "guess": {
+        "ask": "A camera takes a photo with 36 million bytes. The JPEG file has only 4 million. Where is the rest?",
+        "options": ["It is packed, and all of it comes back", "It was left out, where eyes hardly notice", "Only every ninth dot was kept"],
+        "right": 1,
+        "then": "The picture has as many dots as before. But fine detail is kept only roughly, and it doesn't come back."
+      },
+      "move": {
+        "visual": "programming-wave-blocks",
+        "say": "Each block of 8 by 8 cells is a mix of the 64 patterns in the table, from soft at the top left to fine at the bottom right. Pull the [e:point] to leave out the finest. The right picture is made of the rest.",
+        "tasks": [
+          { "check": "one", "ask": "Keep only 1 of the 64.", "done": "Each block is a single gray, its average. Now you see the 36 blocks the picture is made of." },
+          { "check": "hills", "ask": "A cell can be 0 for black up to 100 for white. With **Hills**: keep as few patterns as you can, with the cells off by less than 1 on average.", "done": "10 of 64 are enough. Soft shapes hardly need the fine waves." },
+          { "check": "letters", "ask": "Choose **Letters**, and do the same: as few patterns as you can, off by less than 1.", "done": "58 of 64. A sharp edge needs nearly all waves, also the finest." }
+        ]
+      },
+      "name": {
+        "text": [
+          "**JPEG** is made for photos. It takes the picture apart into blocks of 8 by 8. A wave pattern goes from light to dark and back, slowly in the soft ones and with every cell in the finest. Laid over each other in the right [e:amounts] $\\e{a_1}$, $\\e{a_2}$ and so on, they give the block. JPEG writes down these amounts. In most blocks of a photo the fine waves are weak, and they can be kept roughly or not at all.",
+          "This is **lossy**: what was left out doesn't come back. If too much is missing, you see the blocks, and gray smudges beside sharp edges."
+        ],
+        "formula": "\\text{block} = \\e{a_1} \\cdot \\text{wave}_1 + \\e{a_2} \\cdot \\text{wave}_2 + …",
+        "terms": [
+          ["Lossy", "Smaller, because something is left out for good"],
+          ["Pixel", "One dot of a picture. In the drawing it is one cell"]
+        ],
+        "more": ["A real JPEG doesn't cut along a slanted line. It rounds the amounts, more roughly for the fine waves, and most of those become 0. The zeros are then counted as runs, and the rest gets Huffman codes. Colors are kept more roughly than brightness, because eyes see them less sharply."]
+      },
+      "questions": [
+        {
+          "ask": "A picture has 800 by 600 pixels. How many blocks of 8 by 8 is that?",
+          "number": 7500,
+          "hint": "How many blocks stand side by side, and how many on top of each other?",
+          "why": "800 ÷ 8 = 100 and 600 ÷ 8 = 75. And 100 · 75 = 7500."
+        },
+        {
+          "ask": "You want to save a picture of a page with small black letters. Which is the better choice?",
+          "options": ["JPEG, kept very small", "A lossless format such as PNG", "JPEG, because letters are only black and white"],
+          "right": 1,
+          "why": ["At the sharp edges you would see smudges.", "The edges stay sharp, and the white areas pack well without any loss.", "Black right beside white is the hardest case for waves."]
+        },
+        {
+          "ask": "From a block of 64 numbers, a program keeps 16 and leaves out the others. How many percent of the numbers are kept?",
+          "number": 25,
+          "unit": "%",
+          "hint": "What part of 64 is 16?",
+          "why": "16 of 64 is a quarter, and that is 25%."
+        },
+        {
+          "ask": "You save a JPEG with low quality. Later you open that file and save it once more with the highest quality. Is it as good as at first?",
+          "options": ["Yes, the high quality brings the detail back", "No, what was left out the first time is gone", "Yes, if the file is as large as the first one"],
+          "right": 1,
+          "why": ["It can only keep well what is still there.", "The file holds nothing from which the detail could be worked out.", "A large file can hold a bad picture, too."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A block is the same gray in all 64 cells. How many of the 64 patterns does it need?",
+          "number": 1,
+          "hint": "One of the patterns has no wave at all.",
+          "why": "The first pattern is the same everywhere. All others have the amount 0."
+        },
+        {
+          "ask": "A photo has 4000 by 3000 pixels with 3 bytes each: 36 million bytes. Its JPEG file has 4 million bytes. How many times smaller is it?",
+          "number": 9,
+          "hint": "Divide the one size by the other.",
+          "why": "36 ÷ 4 = 9."
+        },
+        {
+          "ask": "A small picture has 80 by 40 pixels. How many blocks of 8 by 8 is that?",
+          "number": 50,
+          "hint": "Work out the two sides first.",
+          "why": "80 ÷ 8 = 10 and 40 ÷ 8 = 5, and 10 · 5 = 50."
+        },
+        {
+          "ask": "In a picture with 50 blocks, 10 numbers are kept for each block. How many numbers is that in all?",
+          "number": 500,
+          "hint": "The same number for each block.",
+          "why": "50 · 10 = 500. Before, there were 50 · 64 = 3200."
+        },
+        {
+          "ask": "Three pictures are saved as JPEG with the same low quality. In which one do you notice it most?",
+          "options": ["A foggy morning", "A plan with thin black lines on white", "A clear evening sky"],
+          "right": 1,
+          "why": ["Fog is soft, so the fine waves are weak anyway.", "Thin lines are all sharp edges, and around them smudges show.", "It changes slowly from one color to another."]
+        },
+        {
+          "ask": "Which of these must never be packed in a lossy way?",
+          "options": ["A program", "A holiday photo", "A song for listening on the way"],
+          "right": 0,
+          "why": ["A single changed bit can be another command.", "Here a little less detail is hardly noticed.", "Lossy formats such as MP3 leave out what ears hardly notice."]
+        }
+      ],
+      "keep": "JPEG writes blocks as sums of waves and keeps the fine ones only roughly. That suits photos, not letters or lines.",
+      "sources": ["ITU-T Recommendation T.81 | ISO/IEC 10918-1: Digital compression and coding of continuous-tone still images", "Gregory K. Wallace, The JPEG Still Picture Compression Standard, Communications of the ACM, 1991"]
+    },
+    {
+      "id": "parity-bit",
+      "title": "One extra bit notices an error",
+      "about": "Flip a bit on the way, and see who notices",
+      "minutes": 5,
+      "guess": {
+        "ask": "At the till, a scanner misreads one digit of a barcode. It doesn't show a wrong product, it reads again. How can it tell?",
+        "options": ["It looks the number up, and no product has it", "The last digit no longer fits the others", "It always reads twice"],
+        "right": 1,
+        "then": "The last digit is worked out from the others. It says nothing about the product, it is there only to check them."
+      },
+      "move": {
+        "visual": "programming-extra-bit",
+        "say": "Above is what is sent, below what arrives. Tap a bit above to change it. Pull the [e:flash] to a bit and let go: that one is flipped on the way.",
+        "tasks": [
+          { "check": "ready", "ask": "Write a C, 1000011. Then set the [b:check bit] so that the number of ones is even.", "done": "C has three ones, and the check bit makes it four. Receiver and sender have agreed on even." },
+          { "check": "one", "ask": "Now let the flash hit one bit.", "done": "The number of ones is odd, so the receiver knows that something is wrong. Which bit it was, it can't tell." },
+          { "check": "two", "ask": "Cause an error that the receiver doesn't notice.", "done": "A second flip makes the number of ones even again. Every even number of errors slips through." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Whether a number is even or odd is its **parity**, and the extra bit is a **parity bit**. Each flipped bit changes the number of ones by 1, up or down. So one error always turns even into odd.",
+          "The receiver can only ask for the message again. Barcodes, bank account numbers and book numbers have **check digits**, which work in a similar way."
+        ],
+        "formula": "\\a{1 + 0 + 0 + 0 + 0 + 1 + 1} + \\b{1} = 4",
+        "terms": [
+          ["Check bit", "A bit that is worked out from the others, to notice errors"],
+          ["Flip", "To make a 1 of a 0, or a 0 of a 1"]
+        ],
+        "more": ["In most countries the barcode on goods has 13 digits. They are multiplied by 1 and 3 in turn and added up, and the last digit makes the sum a multiple of 10. Networks and disks use longer checks, which miss far fewer errors."]
+      },
+      "questions": [
+        {
+          "ask": "The 7 bits are 1101101. The number of ones should be even. What is the check bit?",
+          "number": 1,
+          "hint": "Count the ones in the 7 bits.",
+          "why": "There are 5 ones, and one more makes 6."
+        },
+        {
+          "ask": "8 bits arrive, and the number of ones is even, as agreed. What does the receiver know?",
+          "options": ["There was no error", "There was no error, or an even number of them", "The check bit is right, but the others may be wrong"],
+          "right": 1,
+          "why": ["Two errors would look the same.", "2, 4, 6 or 8 flips leave the parity as it was.", "The parity says nothing about single bits, the check bit included."]
+        },
+        {
+          "ask": "Three bits are flipped on the way. Does the receiver notice?",
+          "options": ["Yes", "No", "Only if the check bit is among them"],
+          "right": 0,
+          "why": ["Each flip turns even into odd or back. After three it is odd.", "That is so with two or four.", "All bits count alike, the check bit too."]
+        },
+        {
+          "ask": "In a code, all digits together must add up to a multiple of 10. The first four are 4, 7, 2 and 5. What is the check digit?",
+          "number": 2,
+          "hint": "Add the four up. How much is missing to the next multiple of 10?",
+          "why": "4 + 7 + 2 + 5 = 18, and 2 more make 20."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The letter A is 1000001. The number of ones should be even. What is the check bit?",
+          "number": 0,
+          "hint": "Is the number of ones even already?",
+          "why": "It has 2 ones, which is even. So nothing is added."
+        },
+        {
+          "ask": "After every 7 bits of a message, 1 check bit is sent. The message has 700 bits. How many bits are sent in all?",
+          "number": 800,
+          "hint": "How many groups of 7 are there?",
+          "why": "100 groups, each with 1 bit more: 700 + 100 = 800."
+        },
+        {
+          "ask": "In a barcode the digits are multiplied by 1, 3, 1, 3 in turn and added up. The check digit makes the sum a multiple of 10. The digits are 2, 5, 1 and 3. What is the check digit?",
+          "number": 3,
+          "hint": "2 · 1 + 5 · 3 + 1 · 1 + 3 · 3",
+          "why": "2 + 15 + 1 + 9 = 27, and 3 more make 30."
+        },
+        {
+          "ask": "Someone types a code and swaps two digits that stand side by side, 47 in place of 74. The rule is only: the sum is a multiple of 10. Is it noticed?",
+          "options": ["No, the sum stays the same", "Yes, the sum changes", "Only if one of the digits is 0"],
+          "right": 0,
+          "why": ["4 + 7 is 7 + 4. Barcodes multiply every second digit by 3, and so most swaps are noticed.", "The same digits are added, only in another order.", "With a 0 the sum stays the same, too."]
+        },
+        {
+          "ask": "These 8 bits arrive: 01110110. The sender made the number of ones even. What can you say?",
+          "options": ["At least one bit is wrong", "Nothing is wrong", "The last bit is wrong"],
+          "right": 0,
+          "why": ["It has 5 ones, which is odd.", "Count again: 5 ones are odd.", "It could be any of the eight."]
+        },
+        {
+          "ask": "A message has 6 ones with its check bit. On the way one of the ones becomes a 0. How many ones arrive?",
+          "number": 5,
+          "hint": "One of the ones is gone.",
+          "why": "6 − 1 = 5, which is odd. The error is noticed."
+        }
+      ],
+      "keep": "One extra bit that makes the ones even notices any single error. Which bit is wrong, it can't say.",
+      "sources": ["Andrew S. Tanenbaum, David J. Wetherall, Computer Networks, section on error detection and correction", "GS1 General Specifications, section on check digit calculations"]
+    },
+    {
+      "id": "mend-a-bit",
+      "title": "Finding the wrong bit",
+      "about": "Three circles that point to an error",
+      "minutes": 6,
+      "guess": {
+        "ask": "The bottom right corner of a QR code is torn off, and a phone still reads it correctly. How can that be?",
+        "options": ["It guesses what was in the corner", "The code holds more than the message needs", "The corners of a QR code are empty"],
+        "right": 1,
+        "then": "Extra bits are spread over the code. They are chosen so that missing ones can be worked out again."
+      },
+      "move": {
+        "visual": "programming-three-circles",
+        "say": "The round bits are the message. The square ones are check bits, one for each circle. Tap a bit to flip it.",
+        "tasks": [
+          { "check": "even", "ask": "Set the three square check bits so that each circle has an even number of ones.", "done": "Now each circle is even. The message 1010 can be sent, with its three check bits." },
+          { "check": "mend", "ask": "Press **One error**. One bit is flipped on the way. Find it, and flip it back.", "done": "The wrong bit is in all the circles that were odd, and in none that was even. There is only one such place." },
+          { "check": "fooled", "ask": "Press **Two errors**. Flip the one bit that makes all circles even again. Is the message right?", "done": "All circles are even, but this isn't what was sent. With two errors, the circles point to a wrong place." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **Hamming code**, which Richard Hamming published in 1950. Each circle is a parity check, and the three overlap so that every bit has a place of its own. Three circles, each even or odd, make 8 cases: no error, or one of the 7 bits.",
+          "So the receiver can mend one wrong bit without asking. The price is 3 more bits for 4. QR codes use a stronger code with the same aim: depending on the level, about 7% to 30% of it may be damaged."
+        ],
+        "formula": "2^3 = 8 = 1 + 7",
+        "terms": [
+          ["Error correction", "To work out from extra bits what was sent, though some of it arrived wrong"],
+          ["Redundant", "More than is needed for the message alone"]
+        ],
+        "more": ["If two bits are wrong, this code mends the wrong place. One more check bit over all seven can at least notice that there were two. QR codes, CDs and space probes use Reed-Solomon codes, which work on groups of bits, so that a scratch or a missing corner counts as few errors. Not every part of a QR code can be missing: without its large squares, many phones don't find it."]
+      },
+      "questions": [
+        {
+          "ask": "Circles A and B have an odd number of ones, and C an even one. There is one error. Which bit is it?",
+          "options": ["The one that is in A and B, but not in C", "The one in the middle, in all three circles", "The check bit of C"],
+          "right": 0,
+          "why": ["It is the only place that touches A and B and leaves C alone.", "Then C would be odd as well.", "Then only C would be odd."]
+        },
+        {
+          "ask": "Only circle C is odd, and there is one error. What is wrong?",
+          "options": ["The check bit of C", "The bit in the middle", "One of the four bits of the message"],
+          "right": 0,
+          "why": ["It is the only bit that is in C alone. The message itself is right.", "Then all three circles would be odd.", "Each bit of the message is in two circles or more, so more than one would be odd."]
+        },
+        {
+          "ask": "With 4 check bits there are 2 · 2 · 2 · 2 = 16 cases. One of them means: no error. For how many bits can the others point to an error?",
+          "number": 15,
+          "hint": "Each case but one belongs to a bit.",
+          "why": "16 − 1 = 15 bits, the 4 check bits among them."
+        },
+        {
+          "ask": "Another way: each bit is sent three times, and the receiver takes what comes up more often. How many bits are sent for a message of 4 bits?",
+          "number": 12,
+          "hint": "Three for each bit.",
+          "why": "4 · 3 = 12. The Hamming code needs 7 for the same, and also mends one error."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A code sends 7 bits for every 4 bits of a message. How many bits are sent for a message of 1000 bits?",
+          "number": 1750,
+          "hint": "How many groups of 4 are in 1000?",
+          "why": "250 groups, and 250 · 7 = 1750."
+        },
+        {
+          "ask": "Three bits of a message lie in circle A. They are 1, 1 and 1. The number of ones in the circle should be even. What is its check bit?",
+          "number": 1,
+          "hint": "How many ones are there without it?",
+          "why": "Three ones are odd, and a fourth makes them even."
+        },
+        {
+          "ask": "In the code with three overlapping circles, all three are odd. There is one error. Where is it?",
+          "options": ["In the bit that lies in all three circles", "In all three check bits", "It can't be told"],
+          "right": 0,
+          "why": ["It is the only single bit that touches all three.", "That would be three errors.", "With one error, the circles always tell it."]
+        },
+        {
+          "ask": "A code has 15 bits in all, and 4 of them are check bits. How many bits are left for the message?",
+          "number": 11,
+          "hint": "All bits without the check bits.",
+          "why": "15 − 4 = 11. Longer groups need fewer check bits for each bit of the message."
+        },
+        {
+          "ask": "Each bit is sent three times. For one of them, 0, 1, 0 arrives. What was it most likely?",
+          "number": 0,
+          "hint": "Which one is there more often?",
+          "why": "Two of three say 0. For it to be a 1, two errors would be needed."
+        },
+        {
+          "ask": "Where does it matter most that the receiver can mend errors without asking again?",
+          "options": ["With a space probe, where an answer takes hours", "Between two devices on one desk", "With a letter that is read aloud to you"],
+          "right": 0,
+          "why": ["Asking again would take hours, and the probe may no longer have the data.", "There, asking again takes less than a blink.", "You can ask, and hear it again at once."]
+        }
+      ],
+      "keep": "Checks that overlap do more than notice an error: which of them fail tells where it is, so it can be mended.",
+      "sources": ["Richard W. Hamming, Error Detecting and Error Correcting Codes, Bell System Technical Journal, 1950", "ISO/IEC 18004: QR Code bar code symbology specification, error correction levels"]
+    }
+  ]
+}
