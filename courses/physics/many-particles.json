@@ -1,0 +1,720 @@
+{
+  "id": "many-particles",
+  "title": "Many particles at once",
+  "about": "Counting ways, and what follows for heat, speed and magnets",
+  "level": "First year of university",
+  "lessons": [
+    {
+      "id": "many-count-ways",
+      "title": "Counting the ways",
+      "about": "Flip four atoms, and find all ways to get the same total",
+      "minutes": 5,
+      "plain": "Microstates and macrostates",
+      "also": [
+        "microstate",
+        "macrostate",
+        "multiplicity",
+        "boltzmann formula",
+        "s = k ln w",
+        "statistical mechanics",
+        "statistical physics",
+        "spin up spin down"
+      ],
+      "needs": ["heat-chance-entropy", "logarithm-slide-rule"],
+      "guess": {
+        "ask": "You toss four coins. Which result is the most likely one?",
+        "options": [
+          "Two heads and two tails, in any order",
+          "Heads, heads, heads, heads, in this order",
+          "Any number of heads, from none to four, is equally likely"
+        ],
+        "right": 0,
+        "then": "Each single order is equally likely. But two heads and two tails come in 6 orders, and four heads in only one."
+      },
+      "move": {
+        "visual": "physics-many-count-ways",
+        "say": "Four atoms point [a:up] or [b:down]. Each cell below is one way they can all stand, in the column of its number of ups. Tap an atom to flip it.",
+        "tasks": [
+          { "check": "one", "ask": "Find all ways in which exactly 1 atom points up.", "done": "There are 4 ways, as each of the four atoms can be the one. The total \"1 up\" doesn't say which of them it is." },
+          { "check": "two", "ask": "Now find all ways with 2 up.", "done": "There are 6 ways. No other total has as many: they are 1, 4, 6, 4 and 1, which makes 16." },
+          { "check": "chance", "ask": "Flip all atoms by chance, 1600 times.", "done": "Each single way came about equally often. But \"2 up\" came about 6 times as often as \"4 up\", because it has 6 ways." }
+        ]
+      },
+      "name": {
+        "text": [
+          "One exact way for all atoms is a **microstate**. What is seen from outside, here the number of ups, is a **macrostate**. The number of ways that belong to it is called $W$.",
+          "If all single ways are equally likely, a macrostate is as likely as it has ways. The **entropy** $S$ measures $W$ by its logarithm.",
+          "Why a logarithm? Put a second set of four atoms beside the first. Each way of one goes with every way of the other: with 2 up in both, $6 \\cdot 6 = 36$ ways. The ways multiply, and the logarithm makes the entropies add."
+        ],
+        "formula": ["S = k \\cdot \\ln W", "\\ln(W_1 \\cdot W_2) = \\ln W_1 + \\ln W_2"],
+        "terms": [
+          ["$k$", "Boltzmann constant: $1.38 \\cdot 10^{-23}$ J/K"],
+          ["$W$", "How many microstates belong to a macrostate"]
+        ],
+        "more": [
+          "That all ways are equally likely is the basic assumption of statistical physics, for an isolated system in equilibrium whose ways all have the same energy. Here up and down are taken to cost the same. The chance flips come from a fixed list of random numbers, so they are the same each time the lesson is opened."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Five atoms each point up or down. In how many ways can exactly 1 of them point up?",
+          "number": 5,
+          "hint": "Which atom is the one that points up?",
+          "why": "Each of the 5 atoms can be the one, so there are 5 ways."
+        },
+        {
+          "ask": "Six atoms each point up or down, each independently of the others. How many microstates are there in all?",
+          "number": 64,
+          "hint": "Two for each atom, and they multiply.",
+          "why": "$2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 2^6 = 64$."
+        },
+        {
+          "ask": "Ten coins lie in a row after a fair toss. Which exact order is more likely: HHHHHHHHHH or HTTHHTHTTH?",
+          "options": ["The first one", "The second one", "Both are equally likely"],
+          "right": 2,
+          "why": [
+            "It looks special, but it is one exact order out of 1024, like any other.",
+            "It looks like chance because many orders look like it. This exact one is still 1 out of 1024.",
+            "Each exact order has a chance of 1 in 1024. Only the total \"5 heads\" is more likely than \"10 heads\"."
+          ]
+        },
+        {
+          "ask": "A block has the entropy $S$. A second one in exactly the same state is put beside it. What holds for both together?",
+          "options": ["The ways multiply, and the entropy is $2S$", "The ways double, and the entropy is $2S$", "The ways multiply, and the entropy is $S^2$"],
+          "right": 0,
+          "why": [
+            "Each way of one goes with each way of the other, and the logarithm turns this into a sum.",
+            "Each of the $W$ ways of one goes with all $W$ ways of the other. That is $W^2$, not $2W$.",
+            "The logarithm of a product is a sum, so the entropies add."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Four atoms each point up or down, all 16 ways equally likely. What is the chance that exactly 1 points up, in percent?",
+          "number": 25,
+          "unit": "%",
+          "hint": "In how many of the 16 ways is one atom up?",
+          "why": "4 of 16 ways: 4 ÷ 16 = 0.25, or 25%."
+        },
+        {
+          "ask": "One system has 5 microstates, and a separate one has 8. How many microstates do they have together?",
+          "number": 40,
+          "hint": "Each of the 5 goes with each of the 8.",
+          "why": "5 · 8 = 40."
+        },
+        {
+          "ask": "Five coins are tossed. In how many orders do exactly 2 of them show heads?",
+          "number": 10,
+          "hint": "Choose the first head in 5 ways and the second in 4. Then each pair is counted twice.",
+          "why": "5 · 4 ÷ 2 = 10."
+        },
+        {
+          "ask": "What does a macrostate of many atoms say?",
+          "options": ["What can be seen from outside, such as a total", "Exactly how each atom stands", "Which microstate comes next"],
+          "right": 0,
+          "why": ["Such a total can belong to very many exact ways.", "That is a microstate.", "It says nothing about the order in which they follow each other."]
+        },
+        {
+          "ask": "A macrostate has only one microstate. What is its entropy by $S = k \\cdot \\ln W$?",
+          "options": ["Zero", "The value of $k$", "It can't be said"],
+          "right": 0,
+          "why": ["$\\ln 1 = 0$, so $S = 0$.", "$\\ln W$ would have to be 1 for that, so $W$ about 2.7.", "The formula holds for $W = 1$ too."]
+        },
+        {
+          "ask": "By what is the number of ways of a system multiplied when its entropy grows by $k \\cdot \\ln 2$?",
+          "options": ["By 2", "By $k$", "By $\\ln 2$"],
+          "right": 0,
+          "why": "$k \\cdot \\ln(2W) = k \\cdot \\ln W + k \\cdot \\ln 2$. So this step belongs to twice as many ways.",
+          "hint": "Write $\\ln(2W)$ as a sum."
+        }
+      ],
+      "keep": "If all single ways are equally likely, the total with the most ways is seen most often. Entropy measures that number by its logarithm.",
+      "sources": [
+        "OpenStax, College Physics 2e, section 15.7: Statistical Interpretation of Entropy and the Second Law of Thermodynamics",
+        "Wikipedia, Binomial distribution"
+      ]
+    },
+    {
+      "id": "many-middle-wins",
+      "title": "Why the middle wins",
+      "about": "Close a band around one half, for more and more atoms",
+      "minutes": 6,
+      "plain": "Fluctuations, the law of large numbers",
+      "also": ["fluctuation", "square root of n", "1/sqrt(n)", "equilibrium", "why does air spread evenly", "thermodynamic limit", "large numbers"],
+      "needs": ["many-count-ways", "binomial-ball-and-pins"],
+      "guess": {
+        "ask": "Could all the air in a room gather in one half of it by chance?",
+        "options": ["No, a law of motion forbids it", "Yes, but there are so few such ways that it is never seen", "Yes, it happens for a moment every few years"],
+        "right": 1,
+        "then": "Each molecule can be in either half. For all of them to be in the same one is a tiny part of all ways."
+      },
+      "move": {
+        "visual": "physics-many-middle-wins",
+        "say": "Each atom is in the left or right half of a box. The [a:hill] shows how many ways there are for each share on the left. Pull the [d:band] around one half.",
+        "tasks": [
+          { "check": "hundred", "ask": "Take 100 atoms. Make the [d:band] as narrow as you can, so that it still holds at least 95% of all ways.", "done": "About 10% to each side is needed. With 100 atoms, 41 or 58 of them on the left is nothing special." },
+          { "check": "more", "ask": "Do the same for 400 atoms.", "done": "About 5% to each side: half as wide, with 4 times as many atoms." },
+          { "check": "many", "ask": "And for 10 000 atoms.", "done": "About 1% to each side is enough. The [a:hill] has become a needle: nearly all ways are close to one half." }
+        ]
+      },
+      "name": {
+        "text": [
+          "For $N$ atoms that don't care about each other, the number on the left has a **standard deviation** of half the root of $N$. Two of these to each side hold about 95% of all ways. As a share of all atoms, this band is $1/\\sqrt{N}$.",
+          "The number on the left scatters more when there are more atoms, but the **share** scatters less. In a liter of air there are more than $10^{22}$ molecules: its band is thinner than one part in $10^{11}$.",
+          "So large things seem to follow fixed laws. Nothing pulls the atoms to the middle. Nearly all ways are there."
+        ],
+        "formula": ["\\d{\\text{band}} \\approx \\pm \\frac{1}{\\sqrt{N}}"],
+        "terms": [
+          ["$N$", "How many atoms there are in the box"],
+          ["Fluctuation", "A chance deviation from the average"]
+        ],
+        "more": [
+          "The hill is the binomial distribution, calculated exactly and drawn with its top always equally high. The 60 moments are drawn by chance from a fixed list. Each is an independent look: in a real gas one has to wait a little between two looks. Atoms that attract or repel each other can scatter more or less."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A box has 2500 independent gas atoms. The share in its left half is within 50% ± a band in about 95% of all ways. By the rule $1/\\sqrt{N}$, how wide is the band to each side, in percent?",
+          "number": 2,
+          "unit": "%",
+          "hint": "$\\sqrt{2500} = 50$. What is 1 ÷ 50 in percent?",
+          "why": "$\\frac{1}{50} = 0.02$, or 2%."
+        },
+        {
+          "ask": "A box first holds 100 gas atoms, then 10 000. What happens to the scatter of the number of atoms in its left half, from look to look?",
+          "options": [
+            "The number scatters more, and its share of all atoms scatters less",
+            "The number and the share both scatter less",
+            "The number and the share both scatter more"
+          ],
+          "right": 0,
+          "why": [
+            "The number typically scatters by half the root of $N$: 5, then 50. As a share of all atoms this is 5%, then 0.5%.",
+            "Only the share scatters less. The number grows from about 5 to about 50.",
+            "The number does. But 50 of 10 000 is a smaller share than 5 of 100."
+          ]
+        },
+        {
+          "ask": "The share of atoms in the left half of a box scatters by a certain amount. By what number must you multiply the number of atoms so that it scatters only a third as much?",
+          "number": 9,
+          "hint": "The scatter of the share goes with $1/\\sqrt{N}$.",
+          "why": "$\\sqrt{9} = 3$, so 9 times as many atoms make the scatter of the share 3 times smaller."
+        },
+        {
+          "ask": "Gas starts in the left half of a box, and a wall is taken away. Why does it stay spread over both halves afterward?",
+          "options": ["Nearly all ways are spread out", "The atoms repel each other into the free half", "Each atom stops when it is in the right place"],
+          "right": 0,
+          "why": [
+            "The atoms go on moving at random. There are so many more spread ways that nothing else is seen.",
+            "It happens too when the atoms hardly act on each other.",
+            "The atoms never stop. They keep changing sides."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A box has 1 000 000 independent gas atoms. In about 95% of all ways, the share on the left is within a band around 50%. By the rule $1/\\sqrt{N}$, how wide is this band to each side, in percent?",
+          "number": 0.1,
+          "unit": "%",
+          "hint": "The root of 1 000 000 is 1000.",
+          "why": "$\\frac{1}{1000} = 0.001$, or 0.1%."
+        },
+        {
+          "ask": "100 independent atoms are each in the left or the right half of a box. What is the standard deviation of the number on the left?",
+          "number": 5,
+          "unit": "atoms",
+          "hint": "It is half the root of $N$.",
+          "why": "$\\frac{1}{2} \\cdot \\sqrt{100} = 5$."
+        },
+        {
+          "ask": "Ten atoms are each in the left or right half of a box by chance. In how many of all ways are all ten on the left?",
+          "number": 1,
+          "hint": "Where does each single atom have to be?",
+          "why": "Each one has only one place to be, so there is 1 way, out of 1024."
+        },
+        {
+          "ask": "Somebody tosses a fair coin 10 000 times and gets 5050 heads. What can be said?",
+          "options": ["This is within the usual scatter", "The coin can't be fair", "The next tosses must bring more tails"],
+          "right": 0,
+          "why": [
+            "The standard deviation is half of 100, so 50. This is one standard deviation off.",
+            "A fair coin is off by this much or more about one time in three.",
+            "The coin has no memory. Later tosses only make this surplus a smaller share."
+          ]
+        },
+        {
+          "ask": "Which of these scatters by the smallest share of itself, when looked at again and again?",
+          "options": ["The pressure of the air on a window", "The number of atoms in the left half of a box with 20 atoms", "The number of heads in 100 tosses"],
+          "right": 0,
+          "why": [
+            "So many molecules hit the window in each moment that the scatter is a tiny part of the whole.",
+            "With 20 atoms, the usual scatter is about 2 of 10.",
+            "With 100 tosses, the usual scatter is 5 of 50."
+          ]
+        },
+        {
+          "ask": "What makes the hill of ways so narrow for very many atoms?",
+          "options": ["Chance deviations to both sides mostly cancel", "Atoms push each other toward the middle", "Large numbers of atoms move more slowly"],
+          "right": 0,
+          "why": [
+            "To be far off, far more atoms than usual would have to be on the same side by chance.",
+            "The count of ways needs no force between the atoms.",
+            "How fast an atom moves depends on its mass and the temperature, not on how many there are."
+          ]
+        }
+      ],
+      "keep": "The more independent atoms a box has, the closer their share in one half stays to 50%. The scatter of this share goes with 1/√N.",
+      "sources": [
+        "Wikipedia, Binomial distribution: variance, and its approximation by a normal distribution",
+        "OpenStax, College Physics 2e, section 15.7: Statistical Interpretation of Entropy and the Second Law of Thermodynamics"
+      ]
+    },
+    {
+      "id": "many-boltzmann",
+      "title": "The price of energy",
+      "about": "Lift one atom, and see how many ways are left for the rest",
+      "minutes": 6,
+      "plain": "Boltzmann factor",
+      "also": ["boltzmann distribution", "kt", "e^-e/kt", "heat bath", "canonical ensemble", "thermal energy", "partition function", "occupation of levels"],
+      "needs": ["many-count-ways", "growth-ln-area"],
+      "guess": {
+        "ask": "Many atoms share energy by chance, and each may have any amount. How much energy is it most likely to find in one single atom?",
+        "options": ["None, or hardly any", "Exactly the average", "Twice the average"],
+        "right": 0,
+        "then": "The less one atom takes, the more is left for all others, and the more ways they have to share it."
+      },
+      "move": {
+        "visual": "physics-many-boltzmann",
+        "say": "One [a:atom] gets its energy in packets from 100 others. Pull it up the steps. The [d:bars] show what part of their ways the others keep.",
+        "tasks": [
+          { "check": "one", "ask": "There are 100 packets in all. Lift the [a:atom] by 1 step.", "done": "One packet less for the others, and only about half of their ways are left. So the atom is about half as likely to be here as at the bottom." },
+          { "check": "three", "ask": "Lift it to step 3.", "done": "Each further packet again costs about half: $\\frac{1}{2} \\cdot \\frac{1}{2} \\cdot \\frac{1}{2}$ is about an eighth." },
+          { "check": "warm", "ask": "Leave it on step 3. Add [b:packets], until at least 50% of the ways are left there.", "done": "Now it is warmer. Where there are many packets, 3 fewer matter less, so the high steps are reached more often." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The atom alone has one way to stand on each step. What counts is the [d:ways] of its surroundings. Each packet they give away divides these by about the same factor. The same factor again and again is an exponential function.",
+          "This is the **Boltzmann factor**. It says how much rarer a state with the energy $\\a{E}$ is than one with the energy 0. The measure for it is $kT$: each further $kT$ of energy makes a state about 2.7 times rarer.",
+          "At 300 K, $kT$ is $4.1 \\cdot 10^{-21}$ J, or about 0.026 eV. Warm means a large $kT$: energy gets cheaper."
+        ],
+        "formula": ["\\frac{p(\\a{E})}{p(0)} = e^{-\\frac{\\a{E}}{kT}}"],
+        "terms": [
+          ["$E$", "The energy of one state of the atom"],
+          ["$kT$", "Boltzmann constant times the temperature in kelvin"]
+        ],
+        "more": [
+          "The model is an Einstein solid: 100 atoms that each hold any number of equal packets, with all ways counted exactly. With so few atoms the factor changes a little from step to step. For very large surroundings it stays the same.",
+          "The factor compares single states. Where several states have the same energy, each of them counts. The rule holds in equilibrium. For a case without it, see \"[[laser-inversion]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Each packet of energy that an atom takes halves the ways of its surroundings. How many times rarer is a state with 5 packets than the one with none?",
+          "number": 32,
+          "hint": "Halve five times.",
+          "why": "$2^5 = 32$."
+        },
+        {
+          "ask": "Two single states of an atom differ in energy by $E$. The temperature rises. What happens to the share of atoms in the upper state, compared with the lower one?",
+          "options": ["It grows, but stays below 1", "It gets smaller", "It grows above 1"],
+          "right": 0,
+          "why": [
+            "$e^{-E/kT}$ comes closer to 1 as $T$ grows, and never passes it.",
+            "$E/kT$ gets smaller when $T$ grows, and so $e^{-E/kT}$ grows.",
+            "In equilibrium a higher state is never fuller than a lower one. Lasers need energy from outside for that."
+          ]
+        },
+        {
+          "ask": "A state is 20 times rarer than the ground state at some temperature. Another state has twice its energy. How many times rarer than the ground state is that one?",
+          "number": 400,
+          "hint": "Twice the energy means: the same factor twice.",
+          "why": "20 · 20 = 400."
+        },
+        {
+          "ask": "Why is a high energy rare for one atom in warm surroundings?",
+          "options": [
+            "It leaves fewer ways for all others to share the rest",
+            "The atom pulls itself down to the lowest energy",
+            "High states are too small for most atoms"
+          ],
+          "right": 0,
+          "why": [
+            "Each packet in this atom is missing in the surroundings, and that costs them most of their ways.",
+            "No force is needed. Energy goes in and out all the time, and only the number of ways decides.",
+            "States have no size that an atom must fit into."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In a model of air that is equally warm everywhere, the pressure halves every 6 km. What percentage of the pressure at the ground is left at 18 km?",
+          "number": 12.5,
+          "unit": "%",
+          "hint": "How many times is it halved?",
+          "why": "18 km are 3 times 6 km: half of half of half is 1/8 = 12.5%. This is a Boltzmann factor too, with the energy $mgh$."
+        },
+        {
+          "ask": "At 300 K the value of $kT$ is about 0.026 eV. What is it at 600 K, in eV?",
+          "number": 0.052,
+          "unit": "eV",
+          "hint": "$kT$ is proportional to the temperature in kelvin.",
+          "why": "2 · 0.026 = 0.052 eV."
+        },
+        {
+          "ask": "A state lies $2 \\cdot kT$ above the ground state. What percentage of the ground state's atoms does it have, if both are single states? Use $e^{-1} = 0.37$, and round to whole percent.",
+          "number": 14,
+          "unit": "%",
+          "hint": "The factor for each $kT$ is 0.37. Take it twice.",
+          "why": "0.37 · 0.37 = 0.137, or about 14%.",
+          "within": 0.5
+        },
+        {
+          "ask": "In which case are nearly all atoms in the lowest state?",
+          "options": [
+            "$kT$ is much smaller than the step to the next state",
+            "$kT$ is much larger than the step to the next state",
+            "$kT$ is equal to the step to the next state"
+          ],
+          "right": 0,
+          "why": [
+            "Then the factor $e^{-E/kT}$ is nearly 0 for all higher states.",
+            "Then the factor is nearly 1, and many states are about equally full.",
+            "Then the next state still has 37% as many as the lowest."
+          ]
+        },
+        {
+          "ask": "Two single states have the same energy. How are they filled in equilibrium?",
+          "options": ["Equally", "The first one more", "That depends on the temperature"],
+          "right": 0,
+          "why": [
+            "The difference in energy is 0, and $e^0 = 1$.",
+            "Nothing makes one of them the first.",
+            "The factor is $e^{-0} = 1$ at every temperature above zero."
+          ]
+        },
+        {
+          "ask": "What does $kT$ stand for?",
+          "options": ["A measure of energy that says how steeply states get rarer", "The highest energy that one atom can have", "The energy of the lowest state"],
+          "right": 0,
+          "why": [
+            "For each $kT$ of energy, a state gets about 2.7 times rarer.",
+            "Higher energies occur, but each is rarer than the one below.",
+            "The lowest state can have any energy. Only differences count."
+          ]
+        }
+      ],
+      "keep": "At a fixed temperature, each further portion of energy makes a state rarer by the same factor. The warmer it is, the weaker the factor.",
+      "sources": [
+        "Wikipedia, Boltzmann distribution: the ratio of two states",
+        "Wikipedia, Einstein solid: the number of ways to share the packets",
+        "Wikipedia, Scale height: air pressure at one temperature"
+      ]
+    },
+    {
+      "id": "many-speeds",
+      "title": "How fast are the molecules?",
+      "about": "Pull a shell through a cloud of velocities",
+      "minutes": 6,
+      "plain": "Maxwell-Boltzmann distribution",
+      "also": [
+        "maxwell distribution",
+        "speed of air molecules",
+        "most probable speed",
+        "root mean square speed",
+        "velocity space",
+        "kinetic theory of gases",
+        "how fast do atoms move"
+      ],
+      "needs": ["many-boltzmann", "heat-particles-move"],
+      "guess": {
+        "ask": "About how fast are most nitrogen molecules in the air of a warm room?",
+        "options": ["A few meters per second, like a breeze", "Several hundred meters per second, faster than sound", "Nearly as fast as light"],
+        "right": 1,
+        "then": "The most frequent speed is about 420 m/s at 300 K. They hit each other all the time, so each one gets nowhere fast."
+      },
+      "move": {
+        "visual": "physics-many-speeds",
+        "say": "Each [a:dot] is the velocity of one molecule: the farther from the cross, the faster. Pull the [d:shell] along the curve. It catches all that are equally fast.",
+        "tasks": [
+          { "check": "most", "ask": "For nitrogen at 300 K, pull the [d:shell] to where it holds the most molecules.", "done": "The most frequent speed is about 420 m/s. Sound in this air goes at about 350 m/s." },
+          { "check": "middle", "ask": "Now close the shell around the cross in the middle.", "done": "The dots are densest here. But so small a shell has room for hardly any of them, so very slow molecules are rare." },
+          { "check": "twice", "ask": "Pull the [d:shell] to 840 m/s, twice as fast. Then warm the gas until the top of the curve is there.", "done": "It takes about 1200 K, which is 4 times the temperature for twice the speed." },
+          { "check": "light", "ask": "Take helium at 300 K, and find its most frequent speed.", "done": "About 1100 m/s. Helium atoms have a seventh of the mass of a nitrogen molecule, and are 2.6 times as fast." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Energy of motion is $\\frac{1}{2}mv^2$. So by the Boltzmann factor each single fast velocity is rarer than a slow one, and the cloud is densest in the middle.",
+          "But \"how fast\" doesn't ask for the direction. All directions of one speed form a [d:shell], and its area grows with $v^2$. More and more room, with thinner and thinner filling: that makes a curve with a top.",
+          "The top lies at $v_p$. Four times the temperature gives twice the speed, and four times the mass half of it."
+        ],
+        "formula": ["f(v) = \\text{const} \\cdot \\d{v^2} \\cdot \\a{e^{-\\frac{mv^2}{2kT}}}", "v_p = \\sqrt{\\frac{2kT}{m}}"],
+        "terms": [
+          ["$f(v)$", "The share of molecules for each 1 m/s of speed"],
+          ["$v_p$", "The most frequent speed"],
+          ["$m$", "The mass of one molecule"]
+        ],
+        "more": [
+          "The cloud has three directions and is drawn flat, as 700 velocities drawn by chance from a fixed list. So dots of the shell can lie inside its ring. The share is calculated from the curve, for a shell 100 m/s thick. The average speed is 1.13 times $v_p$. The root of the mean square is 1.22 times $v_p$: it belongs to the average energy. This holds for gases that aren't too dense or too cold."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The most frequent speed in a gas is 400 m/s at 300 K. What is it at 1200 K?",
+          "number": 800,
+          "unit": "m/s",
+          "hint": "The speed goes with the root of the temperature in kelvin.",
+          "why": "4 times the temperature, and $\\sqrt{4} = 2$: 2 · 400 = 800 m/s."
+        },
+        {
+          "ask": "Hydrogen molecules have a mass of 2 units, oxygen molecules 32. Both gases are equally warm. How many times as fast as oxygen is hydrogen, by the most frequent speed?",
+          "number": 4,
+          "hint": "By what factor do the masses differ? Take its root.",
+          "why": "32 ÷ 2 = 16, and $\\sqrt{16} = 4$."
+        },
+        {
+          "ask": "In a gas, each direction is equally likely, and the single most likely velocity is zero. Why is the most frequent speed still not zero?",
+          "options": [
+            "There is more and more room for directions at higher speeds",
+            "Molecules at rest are pushed out of the gas",
+            "The slowest molecules can't be measured"
+          ],
+          "right": 0,
+          "why": [
+            "A shell of velocities with the same speed has an area that grows with $v^2$. Around zero it is tiny.",
+            "Slow ones stay in the gas, and their next hit makes them faster.",
+            "They are rare. This has nothing to do with measuring."
+          ]
+        },
+        {
+          "ask": "Nitrogen and helium are mixed and equally warm. What do their molecules have in common?",
+          "options": ["The average energy of motion", "The average speed", "The most frequent speed"],
+          "right": 0,
+          "why": [
+            "It depends only on the temperature. So the lighter ones have to be faster.",
+            "Helium is about 2.6 times as fast.",
+            "It is about 420 m/s for nitrogen at 300 K, and about 1100 m/s for helium."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The most frequent speed in a gas is 500 m/s. By cooling it drops to 250 m/s. The gas had 800 K before. What is its temperature now, in kelvin?",
+          "number": 200,
+          "unit": "K",
+          "hint": "Half the speed: which part of the temperature?",
+          "why": "The speed goes with $\\sqrt{T}$, so half the speed is a quarter of the temperature: 800 ÷ 4 = 200 K."
+        },
+        {
+          "ask": "The molecules of a gas are 9 times as heavy as those of another that is equally warm. The light ones have a most frequent speed of 1200 m/s. What is it for the heavy ones?",
+          "number": 400,
+          "unit": "m/s",
+          "hint": "The speed goes with $1/\\sqrt{m}$.",
+          "why": "$\\sqrt{9} = 3$, and 1200 ÷ 3 = 400 m/s."
+        },
+        {
+          "ask": "The average speed in a gas is 1.13 times the most frequent one. What is the average speed if the most frequent one is 400 m/s?",
+          "number": 452,
+          "unit": "m/s",
+          "hint": "Multiply the two.",
+          "why": "1.13 · 400 = 452 m/s."
+        },
+        {
+          "ask": "A gas is warmed in a closed bottle. How does the curve of its speeds change?",
+          "options": [
+            "Its top moves to higher speeds and gets lower",
+            "Its top moves to higher speeds and gets higher",
+            "The whole curve keeps its shape and its height and moves over"
+          ],
+          "right": 0,
+          "why": [
+            "The area under it stays 1, as it counts all molecules. A wider curve has to be lower.",
+            "Then the area under it would grow, but the molecules are still the same ones.",
+            "It starts at zero speed at every temperature, so it gets wider."
+          ]
+        },
+        {
+          "ask": "Most molecules of air are faster than sound. Why does a smell still take long to cross a room with still air?",
+          "options": ["They hit others all the time and change direction", "Smells are made of slower light", "They stop after a few meters"],
+          "right": 0,
+          "why": [
+            "Between two hits they go far less than a thousandth of a millimeter, so their way is a zigzag.",
+            "A smell is molecules in the air, not light.",
+            "They never stop. Each hit only changes their speed and direction."
+          ]
+        },
+        {
+          "ask": "Water in a puddle dries at 20 °C, far below its boiling point. What does the curve of speeds have to do with it?",
+          "options": [
+            "Some molecules are always much faster than most, and can leave",
+            "All molecules are equally fast, and leave together",
+            "The slowest molecules leave first"
+          ],
+          "right": 0,
+          "why": [
+            "The curve has a long tail. Molecules from there have enough energy to get away from the others.",
+            "Their speeds differ widely at every temperature.",
+            "It takes energy to get away, so the fast ones leave. What stays gets cooler."
+          ]
+        }
+      ],
+      "keep": "In a gas, most molecules are neither very slow nor very fast. Four times the temperature in kelvin gives twice the speed.",
+      "sources": ["OpenStax, University Physics Volume 2, section 2.4: Distribution of Molecular Speeds", "Wikipedia, Maxwell-Boltzmann distribution"]
+    },
+    {
+      "id": "many-agree",
+      "title": "When spins agree",
+      "about": "Warm a field of small magnets until their order breaks",
+      "minutes": 6,
+      "plain": "Ising model and phase transition",
+      "also": [
+        "ising",
+        "phase transition",
+        "curie temperature",
+        "curie point",
+        "critical point",
+        "onsager",
+        "ferromagnetism",
+        "metropolis algorithm",
+        "monte carlo",
+        "order parameter"
+      ],
+      "needs": ["many-boltzmann"],
+      "guess": {
+        "ask": "Iron that is a magnet is heated slowly. What happens to its magnetism?",
+        "options": [
+          "It falls evenly and reaches zero only when the iron melts",
+          "It falls faster and faster, and is gone at a fixed temperature",
+          "It grows, as the atoms move more"
+        ],
+        "right": 1,
+        "then": "At about 770 °C the order of the atoms breaks down. The iron is still solid: it melts only at more than 1500 °C."
+      },
+      "move": {
+        "visual": "physics-many-agree",
+        "say": "Each small square is a magnet that points [a:up] or [b:down]. It saves energy when it points as its neighbors do. Pull the [c:temperature].",
+        "tasks": [
+          { "check": "apart", "ask": "Warm it to 3 or more, and wait until neither side [d:leads] by much.", "done": "The order is gone. Yet more than half of all neighbors still agree: they feel each other, but only over a short distance." },
+          { "check": "edge", "ask": "Now set it close to 2.27, where the dashed line is, and watch for a while.", "done": "Patches of very different sizes come and go. Here a small change of temperature decides between order and none." },
+          { "check": "again", "ask": "Cool it to 1.7 or less.", "done": "Neighbors agree again, in large areas. Which side wins is up to chance, and two areas can stay side by side for a long time." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Two neighbors that agree have a lower energy than two that don't, by $2J$. Alone, this would line up all. But there are far more disordered ways than ordered ones, and the warmer it is, the less the energy counts, by the Boltzmann factor.",
+          "The order doesn't fade evenly. Below a **critical temperature** $T_c$ one side leads although nothing from outside prefers it. Above it, in a large field, the lead is zero. This is a **phase transition**.",
+          "Real magnets do so too: iron at about 770 °C, nickel at about 354 °C. It is called the Curie temperature: see \"[[three-magnetic-answers]]\"."
+        ],
+        "formula": ["T_c = \\frac{2J}{k \\cdot \\ln(1 + \\sqrt{2})} \\approx 2.27 \\cdot \\frac{J}{k}"],
+        "terms": [
+          ["$J$", "Measures how strongly two neighbors act on each other"],
+          ["Lead", "By how much one side is ahead, as a share of all"]
+        ],
+        "more": [
+          "This is the Ising model in a plane: 80 by 44 magnets, each with four neighbors, and opposite edges joined. The temperature is given in units of $J/k$. In each step one magnet is flipped or not by the Metropolis rule.",
+          "The dashed curve is the exact result for an endless plane. A field this small still has some lead above $T_c$. In a single row of magnets there is no such order above zero. Real iron has three dimensions, and needs more than this model."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a square field of magnets, one points up. Three of its four neighbors point up and one down. Two that agree count $-J$, two that don't $+J$. By how many $J$ does the energy grow if it flips?",
+          "number": 4,
+          "unit": "$J$",
+          "hint": "Add up the four pairs before and after.",
+          "why": "Before: −3 + 1 = −2. After the flip: +3 − 1 = +2. The energy grows by 4 $J$."
+        },
+        {
+          "ask": "A large field of such magnets is well above its critical temperature, with no field from outside. What is seen?",
+          "options": [
+            "Both directions are equally frequent, and near neighbors still often agree",
+            "Both directions are equally frequent, and neighbors don't feel each other at all",
+            "One direction leads a little"
+          ],
+          "right": 0,
+          "why": [
+            "The energy between neighbors still counts, but it reaches only a short way.",
+            "They still save energy by agreeing, so they agree in more than half of all pairs.",
+            "A large field has no lead above the critical temperature, apart from small chance deviations."
+          ]
+        },
+        {
+          "ask": "Nothing from outside prefers up or down. Why does a field of magnets that is cooled below its critical temperature still end up with one side ahead?",
+          "options": ["A chance lead grows, because neighbors follow each other", "Up has a lower energy than down", "The colder magnets stop where they happen to be"],
+          "right": 0,
+          "why": [
+            "Both sides are equally good. Once one is ahead by chance, it wins over its neighbors.",
+            "Turned around as a whole, the field has the same energy.",
+            "If they stopped in disorder, neither side would lead by much. They line up because they go on flipping."
+          ]
+        },
+        {
+          "ask": "Which change is a phase transition of the same kind: a property that is zero on one side of a fixed temperature and grows from there on the other?",
+          "options": ["Nickel gets magnetic when it cools below 354 °C", "A metal rod gets a little shorter when it cools", "Tea gets cold in a room"],
+          "right": 0,
+          "why": [
+            "Above 354 °C its own magnetism is zero. Below, it is there.",
+            "Its length changes a little with every degree, without a special temperature.",
+            "It follows the room evenly, without a special temperature."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Each magnet in a field points up or down by chance, with no effect on the others. What percentage of neighbors agree, on average?",
+          "number": 50,
+          "unit": "%",
+          "hint": "The first one points somewhere. How likely is it that the second does the same?",
+          "why": "Whatever the first does, the second does the same in half of all cases."
+        },
+        {
+          "ask": "In a field of 1000 magnets, 800 point up and 200 down. The lead is the difference, as a share of all. What is it in percent?",
+          "number": 60,
+          "unit": "%",
+          "hint": "800 − 200, as a share of 1000.",
+          "why": "600 of 1000 are 60%."
+        },
+        {
+          "ask": "In a square field, a magnet points up and all four neighbors do too. Each pair counts $-J$ if it agrees and $+J$ if not. By how many $J$ does the energy grow if this one flips?",
+          "number": 8,
+          "unit": "$J$",
+          "hint": "From −4 to what?",
+          "why": "From −4 to +4: by 8 $J$. Such flips are rare in the cold."
+        },
+        {
+          "ask": "In this model the critical temperature is $2.27 \\cdot J/k$. In another material $J$ is three times as large. What is its critical temperature, in units of the first $J/k$? Round to two places.",
+          "number": 6.81,
+          "hint": "The critical temperature is proportional to $J$.",
+          "why": "3 · 2.27 = 6.81. Where neighbors act more strongly on each other, the order lasts up to a higher temperature.",
+          "within": 0.02
+        },
+        {
+          "ask": "What works against the order in a warm magnet?",
+          "options": ["There are far more disordered ways than ordered ones", "Warm atoms repel each other more strongly", "Gravity pulls half of them down"],
+          "right": 0,
+          "why": [
+            "With more heat, the energy of agreeing counts less, and the number of ways decides.",
+            "The model works without this. Its neighbors act on each other equally at all temperatures.",
+            "The small magnets' directions have nothing to do with gravity here."
+          ]
+        },
+        {
+          "ask": "A nail of iron hangs on a magnet and is heated until it glows brightly, above 770 °C. What happens?",
+          "options": ["It falls off, as its order is lost", "It holds more firmly", "It holds until it melts"],
+          "right": 0,
+          "why": [
+            "Above this temperature the attraction is far too weak to carry it.",
+            "Heat works against the order that the attraction needs.",
+            "It loses its order at about 770 °C, and iron melts only at more than 1500 °C."
+          ]
+        }
+      ],
+      "keep": "Magnets that prefer to agree with their neighbors lose their common order at one fixed temperature, the critical one.",
+      "sources": [
+        "Wikipedia, Ising model: the square lattice, its critical temperature, and the Metropolis algorithm",
+        "Wikipedia, Curie temperature: iron, nickel"
+      ]
+    }
+  ]
+}
