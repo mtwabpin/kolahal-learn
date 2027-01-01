@@ -1,0 +1,410 @@
+{
+  "id": "language-model",
+  "title": "How a language model works",
+  "about": "From letters to the next word, and why it can be wrong",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "lm-pieces",
+      "title": "Words in pieces",
+      "about": "Glue letters that often stand together",
+      "minutes": 5,
+      "plain": "Tokens and byte-pair encoding",
+      "also": ["tokenizer", "tokenization", "subword", "bpe", "how many tokens", "counting letters in a word", "large language model", "llm", "chatbot"],
+      "needs": ["ml-next-word"],
+      "guess": {
+        "ask": "A program that writes texts is asked how many times the letter e is in a word, and gives a wrong number. What is a likely reason?",
+        "options": ["It gets numbers and not letters", "It can't count that far", "It reads the word too fast"],
+        "right": 0,
+        "then": "The text is cut into pieces first, and each piece, often a whole word, becomes one number. The letters aren't in that number."
+      },
+      "move": {
+        "visual": "learning-machines-pieces",
+        "say": "This is the whole text that a small model gets. Tap the seam between two letters, and they are glued together everywhere in it.",
+        "tasks": [
+          { "check": "often", "ask": "Find two neighbors that stand together 4 times, and tap the seam between them.", "done": "One tap, and the pair is glued wherever it stands. It is a piece of its own now, with a number." },
+          { "check": "few", "ask": "Get the text down to 34 pieces or fewer, with at most 4 pairs glued.", "done": "Each time the text got shorter by as many pieces as the pair came up. So it is the frequent pairs that are worth a number." },
+          { "check": "unseen", "ask": "The word at the bottom isn't in the text. Glue pairs in the text until it is cut into 3 pieces or fewer.", "done": "A word that never came up, put together from pieces of other words." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Most language models get neither letters nor whole words. They get **tokens**: pieces that came up often in a large text, each with a [e:number] of its own.",
+          "A common way to find them is what you did. All pairs of neighbors are counted, the most frequent one is glued everywhere, and the counting starts over. This is **byte-pair encoding**. Here the 10 letters have the numbers 1 to 10, and the first new piece gets 11.",
+          "So a frequent word is often a single number, and a rare one is several. The number doesn't show which letters are in the piece. That is one reason why such models can miscount letters."
+        ],
+        "formula": ["\\text{slowest} \\to \\text{s} + \\text{low} + \\text{est}", "\\to \\e{6},\\ \\e{12},\\ \\e{14}"],
+        "terms": [
+          ["Token", "A piece of text that a model takes as one thing: a word, a part of one, or a sign"],
+          ["Vocabulary", "All the pieces that a model has a number for"]
+        ],
+        "more": [
+          "The numbers in the formula come out if you glue lo, low, es and est in this order. Ten words are far too few for a real vocabulary. There, many thousands of pairs are glued, in a text of many millions of words, and a piece often includes the space before a word.",
+          "The cut follows what is frequent, not what a grammar calls a part of a word, so it can fall in odd places. A language that had little text in the counting is usually cut into more and shorter pieces."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The pieces of a model's vocabulary are found by gluing. Which two neighbors are glued next?",
+          "options": ["The two that stand together most often", "The two that are longest", "The two that make a word with a meaning"],
+          "right": 0,
+          "why": ["A frequent pair saves the most pieces.", "Length doesn't count. Long pieces come about because their parts are often neighbors.", "Nothing in the counting knows about meaning."]
+        },
+        {
+          "ask": "A text is cut into 100 pieces. The pair \"t\" and \"h\" stands in it 9 times and is glued everywhere. How many pieces are there now?",
+          "number": 91,
+          "hint": "Each time, two pieces become one.",
+          "why": "Each of the 9 places has one piece less: $100 - 9 = 91$."
+        },
+        {
+          "ask": "A model meets a word that wasn't in any text it was trained on. What happens when it is cut into tokens?",
+          "options": ["It is cut into shorter pieces that are known", "It is left out", "It gets a new number at once"],
+          "right": 0,
+          "why": ["In the worst case these are single letters. They all have a number.", "Nothing is left out. That is why pieces are used and not whole words.", "The list of pieces is finished before the training and then stays as it is."]
+        },
+        {
+          "ask": "Which word is most likely a single token in a model for English?",
+          "options": ["because", "zymurgy", "blorptastic"],
+          "right": 0,
+          "why": ["It comes up all the time, so its parts were glued early.", "A real word, but a rare one. Its parts seldom stand together.", "A made-up word. It is cut into pieces."]
+        }
+      ],
+      "practice": [
+        { "ask": "A text has only the word \"banana\", cut into 6 letters. The pair \"a\" and \"n\" is glued everywhere. Into how many pieces is \"banana\" cut then?", "number": 4, "hint": "Write it down: b, a, n, a, n, a.", "why": "b, an, an, a: 4 pieces. The pair came up twice, and $6 - 2 = 4$." },
+        { "ask": "A vocabulary starts with 30 single signs. Then 500 pairs are glued, one after another. How many pieces have a number now?", "number": 530, "hint": "The single signs stay.", "why": "Each glued pair adds one piece, and the signs keep their numbers: $30 + 500 = 530$." },
+        { "ask": "In a small text the pair \"i\" and \"n\" comes up 12 times, and \"q\" and \"u\" 5 times. How many more pieces are saved by gluing \"in\" than by gluing \"qu\"?", "number": 7, "hint": "Each place where a pair stands saves one piece.", "why": "12 pieces saved, or 5: $12 - 5 = 7$." },
+        { "ask": "Why do most language models use pieces of words and not a number for each whole word?", "options": ["Otherwise they would have no number for a word they never met", "Whole words can't be stored in a computer", "Pieces always match the syllables"], "right": 0, "why": ["With pieces, any word can be put together.", "They can. But no list has all names, typing errors and new words.", "They often don't. They follow what is frequent."] },
+        { "ask": "What does a language model see of the letters in a word that is a single token?", "options": ["Nothing directly, only the number of the piece", "Each letter, one after another", "The first and the last letter"], "right": 0, "hint": "What goes into the model is a list of numbers.", "why": "The number stands for the whole piece. What is in it can only be learned in a roundabout way, for example from texts that spell words out." },
+        { "ask": "The same sentence is written in two languages. One of them was rare in the text that the pieces were counted in. What can you expect?", "options": ["The sentence in the rare language is cut into more pieces", "Both are cut into the same number of pieces", "The sentence in the rare language can't be cut"], "right": 0, "why": ["Its pairs were seldom counted, so few of them were glued.", "The count depends on how frequent the pairs were.", "It can: down to single signs, if need be."] }
+      ],
+      "keep": "Most language models read numbers that stand for pieces of text, and don't see the letters themselves.",
+      "sources": [
+        "R. Sennrich, B. Haddow, A. Birch: Neural Machine Translation of Rare Words with Subword Units, 2016, arXiv 1508.07909",
+        "D. Jurafsky, J. H. Martin: Speech and Language Processing, 3rd edition (draft of August 2026), section 2.4, Byte-Pair Encoding",
+        "A. Petrov and others: Language Model Tokenizers Introduce Unfairness Between Languages, 2023, arXiv 2305.15425"
+      ]
+    },
+    {
+      "id": "lm-places",
+      "title": "Words as places",
+      "about": "Put a made-up word where its neighbors fit",
+      "minutes": 5,
+      "plain": "Word embeddings",
+      "also": ["word vectors", "embedding", "skip-gram", "word2vec", "how does a computer know what a word means", "vector space", "semantic similarity"],
+      "needs": ["lm-pieces"],
+      "guess": {
+        "ask": "You read: \"I peeled a ripe zib. It was sweet.\" What is a zib?",
+        "options": ["Probably a fruit", "Probably an animal", "Nobody can say anything about it"],
+        "right": 0,
+        "then": "You know it from the words around it. A model that learns from texts alone has nothing else to go by."
+      },
+      "move": {
+        "visual": "learning-machines-places",
+        "say": "Six words have a place on this map. Pull the made-up word [e:zib]. The bars show which words the model expects beside it, and the framed ones are those that the text has there.",
+        "tasks": [
+          { "check": "fruit", "ask": "Pull zib to a place where [d:ripe] and [d:sweet] together get more than 80%.", "done": "It is on the side of apple and pear now. Nobody told the model that a zib is a fruit." },
+          { "check": "animal", "ask": "Take the second text, in which a zib sleeps and eats. Where is its place now?", "done": "On the side of dog and cat. The word is the same. Its neighbors in the text make the difference." },
+          { "check": "both", "ask": "In the third text it sleeps, and it stops. Find a place where each of these two words gets more than 20%.", "done": "It is between two groups, and words that never stood beside it get a share too. One place doesn't suit a word with two meanings, such as crane, a bird and a machine." }
+        ]
+      },
+      "name": {
+        "text": [
+          "In the model each word is a list of numbers. They are its **place**, also called its **embedding**. Here it is two numbers, so that the places can be drawn.",
+          "At the start all places are random. Then the model guesses, for each word of a text, what stands beside it, and moves the places a little so that the guess gets better. You did that by hand for zib. Words that are used alike end up close together.",
+          "How well two words go together is worked out from their places: multiply number by number, and add. With $(2, 1)$ and $(3, -1)$ the fit is 5. The higher it is, the larger the chance."
+        ],
+        "formula": "\\text{fit} = x_1 \\cdot x_2 + y_1 \\cdot y_2 = 2 \\cdot 3 + 1 \\cdot (-1) = 5",
+        "terms": [
+          ["Embedding", "The list of numbers that stands for a word or a piece of one"],
+          ["Dot product", "Two lists multiplied number by number, and all of it added"]
+        ],
+        "more": [
+          "The six words are trained when this page opens, on 61 invented pairs of neighbors. Each word really has two places: one for when it is asked about, which you see, and one for when it stands beside another. The fit takes one of each. Real models have hundreds or thousands of numbers for each piece, and no direction has a name.",
+          "Close together doesn't mean the same. Hot and cold are used in the same sentences, so they can be neighbors. And the places take on what the texts are like: if they nearly always call a nurse \"she\", the two end up closer."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Two words have nearly the same place in a language model. What does that say about them?",
+          "options": ["They are used in similar sentences", "They are spelled nearly alike", "They mean exactly the same"],
+          "right": 0,
+          "why": ["The places come from the neighbors in the text, and from nothing else.", "The spelling plays no part: cat and car can be far apart.", "Not always. Opposites such as hot and cold are used in similar sentences too."]
+        },
+        {
+          "ask": "A word has the place $(1, 3)$ in a small model, and another $(4, 2)$. What is their fit, the dot product?",
+          "number": 10,
+          "hint": "First number times first number, second times second, then add.",
+          "why": "$1 \\cdot 4 + 3 \\cdot 2 = 4 + 6 = 10$."
+        },
+        {
+          "ask": "Where do the numbers for a word in a language model come from?",
+          "options": ["From training on many texts", "From a dictionary that people typed in", "From the letters of the word"],
+          "right": 0,
+          "why": ["They start at random, and each guess about a neighbor moves them a little.", "No person writes them, and there are far too many.", "Two words with the same letters in another order can have quite different places."]
+        },
+        {
+          "ask": "\"Bank\" is a place for money and the side of a river. A model has one fixed place on its map for the word. Where is that place likely to be?",
+          "options": ["Somewhere between the words for money and those for rivers", "Exactly among the words for money", "It changes with each sentence"],
+          "right": 0,
+          "why": ["Both kinds of neighbors pull at it. Only the words around it in a sentence can tell which one is meant.", "Only if the texts hardly ever spoke of rivers.", "The place on the map is fixed after the training. What changes with the sentence is added later, in the layers above."]
+        }
+      ],
+      "practice": [
+        { "ask": "What is the dot product of $(2, 5)$ and $(3, 1)$?", "number": 11, "hint": "Multiply the first numbers, then the second ones, and add.", "why": "$2 \\cdot 3 + 5 \\cdot 1 = 11$." },
+        { "ask": "In a small model \"ship\" is at $(2, -1)$. As a neighbor, \"sails\" is at $(3, 0)$ and \"barks\" at $(1, 4)$. By how much is the fit of \"ship\" with \"sails\" larger than that with \"barks\"?", "number": 8, "hint": "Work out both fits. One of them is less than zero.", "why": "With \"sails\": $2 \\cdot 3 - 1 \\cdot 0 = 6$. With \"barks\": $2 \\cdot 1 - 1 \\cdot 4 = -2$. The difference is $6 - (-2) = 8$." },
+        { "ask": "A model has 5000 pieces in its vocabulary and 100 numbers for the place of each. How many numbers is that, in thousands?", "number": 500, "unit": "thousand", "hint": "Pieces times numbers for each.", "why": "5 thousand times 100 is 500 thousand." },
+        { "ask": "A made-up word turns up in the sentences \"She tuned her glim\" and \"He plays the glim\". Near which words will a model put it?", "options": ["guitar and violin", "bread and cheese", "glimmer and glimpse"], "right": 0, "why": ["They stand in the same kind of sentence.", "Bread is seldom tuned.", "They look alike, but the places follow the surroundings and not the letters."] },
+        { "ask": "Why can \"hot\" and \"cold\" end up close together on a model's map of words, although they are opposites?", "options": ["They are used in the same kinds of sentences", "The model has confused them", "Both have few letters"], "right": 0, "hint": "Put both into \"The soup is …\".", "why": "The soup is hot, the soup is cold: the neighbors are the same, and the places come from the neighbors." },
+        { "ask": "In the texts for a model, engineers are nearly always called \"he\". What does this do to the word \"engineer\" in the model?", "options": ["Its place shifts toward \"he\"", "Nothing, the model corrects it", "The word is left out"], "right": 0, "why": ["The place takes on what the texts are like, also where they are one-sided.", "Nothing in this kind of training knows that it is one-sided.", "Frequent words get a place like all others."] }
+      ],
+      "keep": "For a language model a word is a place in a space of numbers, and the company it keeps decides where.",
+      "sources": [
+        "T. Mikolov and others: Distributed Representations of Words and Phrases and their Compositionality, 2013, arXiv 1310.4546",
+        "D. Jurafsky, J. H. Martin: Speech and Language Processing, 3rd edition (draft of August 2026), sections 5.4, 5.5 and 5.8"
+      ]
+    },
+    {
+      "id": "lm-attention",
+      "title": "Who looks at whom?",
+      "about": "Exchange one word, and the attention moves",
+      "minutes": 5,
+      "plain": "Attention in a transformer",
+      "also": ["attention", "self-attention", "transformer", "query key value", "softmax", "context", "how does ai understand context"],
+      "needs": ["lm-places"],
+      "guess": {
+        "ask": "\"The box does not fit in the bag. It is too small.\" What is too small?",
+        "options": ["The bag", "The box", "The sentence doesn't say it"],
+        "right": 0,
+        "then": "With \"too big\" it would be the box. A single word at the end decides what \"it\" stands for, so the words have to be connected."
+      },
+      "move": {
+        "visual": "learning-machines-attention",
+        "say": "The last word shares out its attention among all words: the thicker the line, the larger the share. Words in the direction of its [e:asking arrow] get more. The arrow and the places below are chosen by hand.",
+        "tasks": [
+          { "check": "other", "ask": "Exchange [e:big] for **small**.", "done": "One word is different, and most of the attention goes to the bag instead of the box. If something doesn't fit, the bag is what can be too small." },
+          { "check": "even", "ask": "Pull the tip of the [e:arrow] back to the middle.", "done": "An arrow without length asks for nothing in particular. Each of the 12 words and the period gets the same share, about 8%." },
+          { "check": "sure", "ask": "Now pull it out until a single word gets more than 95%.", "done": "The longer the arrow, the more the attention gathers on the word that fits best. The others get little, but never exactly nothing." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is **attention**. The last word has a list of numbers for what it asks, the **query**. Each word has one for what it offers, the **key**. How well they fit is the dot product from [[lm-places]].",
+          "Then the fits become shares. $e$ is raised to each fit, and divided by the sum of all. This is called **softmax**. All shares are above 0 and add up to 1.",
+          "With these shares the word takes something from each of the others into its own numbers. So a crane near a nest ends up with different numbers than a crane at a building site."
+        ],
+        "formula": "\\text{share} = \\frac{e^{\\text{fit}}}{\\text{sum of } e^{\\text{fit}} \\text{ over all words}}",
+        "terms": [
+          ["Transformer", "A network made of layers of attention, with ordinary neurons between them"],
+          ["Softmax", "Turns any list of numbers into shares that add up to 1"]
+        ],
+        "more": [
+          "A real model learns its queries and keys, and they have many more than two numbers. There, every word asks, not only the last one, many times side by side and in many layers. Each layer starts from what the one before has made.",
+          "In most models that write, a word can only look at itself and at what stands before it. The fits are also divided by a fixed number, which is left out here.",
+          "The shares say where numbers were taken from. They aren't a full explanation of why an answer came out as it did."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In one attention step, a word shares out its attention among 5 words. Four of them get 0.1, 0.2, 0.05 and 0.25. What share does the fifth get?",
+          "number": 0.4,
+          "within": 0.001,
+          "hint": "All shares add up to 1.",
+          "why": "The four add up to 0.6, and $1 - 0.6 = 0.4$."
+        },
+        {
+          "ask": "What does attention do in a language model?",
+          "options": ["It lets a word take in something from the words that fit it", "It makes the model read more slowly and carefully", "It marks the words that a person should read"],
+          "right": 0,
+          "why": ["After it, the numbers of a word depend on the whole sentence up to there.", "The word sounds like that. But it is a multiplication and a division, done the same way each time.", "The shares are used inside the model. They aren't a marking for readers."]
+        },
+        {
+          "ask": "The query of a word is $(0, 0)$. How is its attention shared out among 10 words?",
+          "options": ["Each gets 10%", "Nobody gets anything", "The nearest word gets everything"],
+          "right": 0,
+          "why": ["All fits are 0, $e^0 = 1$, and $\\frac{1}{10}$ is 10%.", "The shares always add up to 1, so they can't all be 0.", "How near a word stands in the sentence doesn't come up in the fit as it is worked out here."]
+        },
+        {
+          "ask": "Three words have $e^{\\text{fit}} = 6$, $3$ and $1$. What share does the first one get?",
+          "number": 0.6,
+          "within": 0.001,
+          "hint": "Divide by the sum of all three.",
+          "why": "$\\frac{6}{6 + 3 + 1} = \\frac{6}{10} = 0.6$."
+        }
+      ],
+      "practice": [
+        { "ask": "A query is $(2, 1)$, and the key of a word is $(1, 3)$. What is their fit, the dot product?", "number": 5, "hint": "Multiply number by number, then add.", "why": "$2 \\cdot 1 + 1 \\cdot 3 = 5$." },
+        { "ask": "In an attention step two words have exactly the same fit, and there are no others. What share does each get, as a decimal?", "number": 0.5, "within": 0.001, "hint": "The shares add up to 1.", "why": "Equal fits give equal shares, and $\\frac{1}{2} = 0.5$." },
+        { "ask": "Four words have $e^{\\text{fit}} = 8$, $1$, $0.5$ and $0.5$. What share of the attention does the first get, as a decimal?", "number": 0.8, "within": 0.001, "hint": "The sum of all four goes below the line.", "why": "$\\frac{8}{8 + 1 + 0.5 + 0.5} = \\frac{8}{10} = 0.8$." },
+        { "ask": "A query is made twice as long, in the same direction. What happens to the shares of attention, if the fits were different before?", "options": ["The word with the best fit gets a larger share", "All shares become more alike", "Nothing, only the direction counts"], "right": 0, "why": ["All fits double, so the gaps between them double too, and the best one pulls ahead.", "That happens when the query gets shorter.", "The length counts: with length 0 all shares would be equal."] },
+        { "ask": "\"The dog chased the ball because it was hungry.\" To which word should the attention of \"hungry\" mostly go, if the model is to get the sense right?", "options": ["dog", "ball", "chased"], "right": 0, "why": ["Of the things named, only the dog can be hungry.", "With \"because it was bouncing\" it would be the ball.", "That says what was done, not who is hungry."] },
+        { "ask": "Can a word get a share of exactly 0 from softmax?", "options": ["No, $e$ to any power is above 0", "Yes, if its fit is 0", "Yes, if its fit is below 0"], "right": 0, "why": ["The share can get very small, but not 0.", "$e^0 = 1$, which is well above 0.", "$e^{-2}$ is about 0.14. Small, but not 0."] }
+      ],
+      "keep": "Attention lets each word take in something from the others, in shares that add up to 1. So the numbers of a word depend on its sentence.",
+      "sources": [
+        "A. Vaswani and others: Attention Is All You Need, 2017, arXiv 1706.03762",
+        "D. Jurafsky, J. H. Martin: Speech and Language Processing, 3rd edition (draft of August 2026), section 7.1, Attention"
+      ]
+    },
+    {
+      "id": "lm-temperature",
+      "title": "Cold or warm: the next word",
+      "about": "A wheel of words whose slices change with the heat",
+      "minutes": 4,
+      "plain": "Temperature in sampling",
+      "also": ["temperature", "sampling", "top-k", "top-p", "why does ai give different answers", "randomness", "creativity setting", "greedy decoding"],
+      "needs": ["lm-attention"],
+      "guess": {
+        "ask": "A writing program is asked the same question twice and gives two different answers. Why?",
+        "options": ["It picks the next word by chance", "It has learned something in between", "One of the two is an error in the program"],
+        "right": 0,
+        "then": "It works out a chance for each word, and then draws one. One other word early on, and the rest can go another way."
+      },
+      "move": {
+        "visual": "learning-machines-temperature",
+        "say": "Five words can follow \"The soup is\". The model draws one with this wheel, and the 24 dots are 24 spins. Pull the [e:temperature] up and down.",
+        "tasks": [
+          { "check": "same", "ask": "Make it so cold that all 24 spins give the same word.", "done": "The most likely word, 24 times. That makes the text repeatable, not true: where the model is wrong, it is now wrong again and again." },
+          { "check": "wild", "ask": "Now make it so warm that [e:loud] gets 5% or more.", "done": "The model still rates the words as before. But the slices have become more alike, and nonsense gets its chance." },
+          { "check": "half", "ask": "Find a temperature at which [c:hot] has about half of the wheel.", "done": "Mostly the likely word, and now and then another. How much chance is good depends on what the text is for." }
+        ]
+      },
+      "name": {
+        "text": [
+          "At its end the model has a **score** for each word it knows. Here hot has 4, warm 3, good 2.5, cold 2 and loud 0. The scores are divided by the **temperature** $T$, and softmax makes chances of them, as in [[lm-attention]].",
+          "One word is then drawn by chance and put at the end of the text. With the longer text everything is worked out again, for the word after it. So a whole page is written, one piece at a time.",
+          "If one word is ahead of another by 1 in score, it is $e^{1/T}$ times as likely. At $T = 1$ that is 2.7 times, at $T = 0.5$ it is 7.4 times, and at $T = 2$ only 1.6 times."
+        ],
+        "formula": "\\text{chance} = \\frac{e^{\\text{score}/T}}{\\text{sum over all words}}",
+        "terms": [
+          ["Temperature", "A number that makes the chances more alike or more different. Nothing gets warm"],
+          ["Sampling", "Drawing by chance, a likely word more often than an unlikely one"]
+        ],
+        "more": [
+          "The five words and their scores are made up. A real model has a score for each piece in its vocabulary, many thousands of them. So that a very unlikely piece doesn't slip in, the small slices are often taken off the wheel first.",
+          "You can't divide by a temperature of 0, so the word with the highest score is taken. The name comes from physics, where the same formula says how particles share out their energy in the cold and in the heat."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A language model is set to a very low temperature and asked the same question many times. What are its answers like?",
+          "options": ["They are nearly the same each time", "They are more often true", "They are written more slowly"],
+          "right": 0,
+          "why": ["The word with the highest score takes nearly the whole wheel.", "A low temperature doesn't change the scores. If the highest one belongs to something false, that comes every time.", "The temperature only changes one division."]
+        },
+        {
+          "ask": "A word has a chance of 25%. The next word is drawn 40 times. How many times is it expected to come up?",
+          "number": 10,
+          "hint": "A quarter of the draws.",
+          "why": "$0.25 \\cdot 40 = 10$. It can be a few more or fewer, since it is chance."
+        },
+        {
+          "ask": "In a language model set to an extremely high temperature, how large would the chances of 4 possible words be?",
+          "options": ["All close to 25%", "The best one close to 100%", "All close to 0%"],
+          "right": 0,
+          "why": ["Every score divided by a very large number is close to 0, and $e^0 = 1$ for all four.", "That is what a low temperature does.", "They have to add up to 100%."]
+        },
+        {
+          "ask": "A word with the score 6 is set against one with the score 2. The temperature is 2. What is the difference of the two scores after they are divided by it?",
+          "number": 2,
+          "hint": "Divide both scores first.",
+          "why": "$\\frac{6}{2} - \\frac{2}{2} = 3 - 1 = 2$. Before it was 4, so the chances have moved closer together."
+        }
+      ],
+      "practice": [
+        { "ask": "A language model works with a score of 3 for a word and a temperature of 0.5. What is the score divided by the temperature?", "number": 6, "hint": "Dividing by a half doubles.", "why": "$\\frac{3}{0.5} = 6$. A low temperature stretches the gaps between the scores." },
+        { "ask": "After \"Good\" a model gives \"morning\" 60%, \"evening\" 30% and all other words together the rest. What percentage is the rest?", "number": 10, "unit": "%", "hint": "All chances add up to 100%.", "why": "$100 - 60 - 30 = 10$." },
+        { "ask": "For two words $e^{\\text{score}/T}$ is 9 and 1, and there are no others. What is the chance of the first in percent?", "number": 90, "unit": "%", "hint": "Divide by the sum of the two.", "why": "$\\frac{9}{9 + 1} = 0.9$, which is 90%." },
+        { "ask": "A program is to turn dates into one fixed form, the same way each time. Which temperature suits a language model for that?", "options": ["A low one", "A high one", "It makes no difference"], "right": 0, "why": ["There is one right form, and chance can only do harm.", "Then other forms come up now and then.", "It does: a high one brings in other ways to write it."] },
+        { "ask": "What does the temperature of a language model change?", "options": ["How the scores are turned into chances", "What the model has learned", "How warm the computer gets"], "right": 0, "why": ["The scores are divided by it before one word is drawn.", "All weights stay as they are.", "The name is borrowed from physics. Nothing gets warmer."] },
+        { "ask": "A language model writes a story. Its first word is drawn differently than the last time. Why can the whole story come out different?", "options": ["Each next word depends on all that is there already", "The model learns from its first word", "A new story was stored under that word"], "right": 0, "why": ["With a different beginning the chances of all later words change.", "The weights don't change while it writes.", "No finished stories are looked up. The text comes about one piece at a time."] }
+      ],
+      "keep": "A language model gives each next word a chance and draws one. The temperature says how much the unlikely ones may join in.",
+      "sources": [
+        "D. Jurafsky, J. H. Martin: Speech and Language Processing, 3rd edition (draft of August 2026), section 7.6, Decoding, with 7.6.3 on temperature"
+      ]
+    },
+    {
+      "id": "lm-wrong",
+      "title": "Why it says wrong things well",
+      "about": "Pull stacks of pages, and a faultless sentence turns false",
+      "minutes": 5,
+      "plain": "Hallucination in language models",
+      "also": ["hallucination", "ai makes things up", "false answers", "can i trust a chatbot", "misinformation", "made-up sources", "confabulation"],
+      "needs": ["lm-temperature"],
+      "guess": {
+        "ask": "An answer from a writing program is fluent, polite and without a single mistake in spelling. What does this say about its content?",
+        "options": ["Nothing", "It is probably true", "It was checked by someone"],
+        "right": 0,
+        "then": "Good form is in most of the texts it was trained on. A rare fact may be in none of them. So the form can be right where the fact isn't."
+      },
+      "move": {
+        "visual": "learning-machines-wrong",
+        "say": "This small model only counts, and puts in the most likely number. It goes by the pages about this animal, and by habit: what is mostly written about animals. Each page in a stack says one number.",
+        "tasks": [
+          { "check": "unknown", "ask": "Ask about the **woodlouse**. No page says how many legs it has.", "done": "A faultless sentence, and it is false: a woodlouse has 14 legs. With no page to go by, only the habit is left, and there six comes first." },
+          { "check": "told", "ask": "Pull up the stack of [d:true pages] until the sentence is true.", "done": "With enough pages about it, the fact wins over the habit." },
+          { "check": "misled", "ask": "Leave at least 3 true pages there. Pull up the [c:false ones] until the model is wrong again.", "done": "The true pages are still there. The model weighs what is written, and nothing in it looks at a woodlouse." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A language model first learns to go on with a text in a way that fits. It is measured by texts, not by the world. Every page shows how a sentence is built. A rare fact is on a few pages, or on none.",
+          "What comes out then is called a **hallucination**: a false statement that sounds like a true one. Both come about in the same way, so the tone doesn't tell them apart.",
+          "Many programs today also search for pages first, and are trained further with people's ratings. False statements can get rarer that way, but they still come. So look up what matters. With 3 true pages the chances here are:"
+        ],
+        "formula": ["\\d{\\text{fourteen}}: \\frac{3}{3 + 4} \\approx 43\\%", "\\c{\\text{six}}: \\frac{0 + 4 \\cdot 0.5}{3 + 4} \\approx 29\\%"],
+        "terms": [
+          ["Hallucination", "A false statement by a model that sounds like a true one"]
+        ],
+        "more": [
+          "The pages and the habit are invented. The habit says six in half of all cases and weighs as much as 4 pages. Older models that count words mix in a similar way.",
+          "A large network has no stacks, but rare facts are a weak spot there too. This is even proven for models that only predict text: if their chances match their texts, they make up some facts that nothing else points to, even if no text has an error. Further training can lower that. A young woodlouse has 12 legs until it first sheds its skin."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A language model names a book with author, year and number of pages. The book doesn't exist. How can that be?",
+          "options": ["It wrote what usually stands there", "It looked in the wrong list", "It wanted to deceive people"],
+          "right": 0,
+          "why": ["It has learned from many titles what they look like. That is enough to write one.", "Without a search beside it, it doesn't look anything up. It works out which piece of text is likely.", "There is no aim behind it. A likely text came out, and it happened to be false."]
+        },
+        {
+          "ask": "For which question is a language model most likely to make something up?",
+          "options": ["The name of the first teacher in a small village", "How many days a week has", "What the opposite of \"up\" is"],
+          "right": 0,
+          "why": ["It is on hardly any page, and can't be worked out from anything else.", "That is on countless pages.", "It comes up in many texts, and it follows from how the words are used."]
+        },
+        {
+          "ask": "A small model mixes what it read with a habit, and the habit weighs as much as 4 pages. It has 6 pages that say a spider has eight legs, and the habit gives \"eight\" 15%. What is the chance of \"eight\"? Round to whole percent.",
+          "number": 66,
+          "unit": "%",
+          "within": 0.5,
+          "hint": "$\\frac{6 + 4 \\cdot 0.15}{6 + 4}$",
+          "why": "$\\frac{6 + 0.6}{10} = 0.66$, which is 66%."
+        },
+        {
+          "ask": "Someone asks a language model that can't look anything up: \"Are you sure?\", and it answers: \"Yes, completely.\" What is this worth as a check?",
+          "options": ["Little, the answer is made in the same way as the first one", "A lot, now it has checked it", "It proves that the first answer was wrong"],
+          "right": 0,
+          "why": ["It is again a text that fits. A check needs something from outside: a book, a measurement, a page with a source.", "Nothing was looked up. More text was written.", "It proves nothing in either direction."]
+        }
+      ],
+      "practice": [
+        { "ask": "A model that counts has read a statement on 9 pages and its opposite on 3. By these pages alone, what chance does it give the first statement, in percent?", "number": 75, "unit": "%", "hint": "9 of how many pages in all?", "why": "$\\frac{9}{9 + 3} = 0.75$, which is 75%. Whether the 9 or the 3 pages are right doesn't come up in this." },
+        { "ask": "An invented test: a model answers 200 questions about rare facts, and 30 of the answers are false. What percentage is false?", "number": 15, "unit": "%", "hint": "Divide the false ones by all.", "why": "$\\frac{30}{200} = 0.15$, which is 15%." },
+        { "ask": "A small model mixes the pages about an animal with a habit that weighs as much as 4 pages. It has no page about the animal, and the habit gives \"six\" 50%. What chance does \"six\" get, in percent?", "number": 50, "unit": "%", "hint": "$\\frac{0 + 4 \\cdot 0.5}{0 + 4}$", "why": "Without pages only the habit is left: $\\frac{2}{4} = 0.5$, which is 50%." },
+        { "ask": "A false claim is copied onto thousands of pages, and a model is trained on them. What follows?", "options": ["The model is more likely to repeat the claim", "The model notices the error by the large number", "Nothing, copies don't count"], "right": 0, "why": ["What is written often becomes likely, whether it is true or not.", "A large number looks the same for true and for false claims.", "They do count, unless someone takes them out before the training."] },
+        { "ask": "Which way of using a language model is safest against made-up facts?", "options": ["Give it the text in question, and compare its answer with the text", "Ask it to answer only with true things", "Ask in very polite words"], "right": 0, "why": ["Then the fact is in front of it, and you can check it.", "It can't compare its sentences with the world, so some false ones will still come.", "Polite words don't put the missing fact in front of it."] },
+        { "ask": "Why does a language model make fewer mistakes in grammar than in rare facts?", "options": ["Grammar is in every text, a rare fact in few", "Grammar is simpler than facts", "People typed the grammar rules in"], "right": 0, "why": ["It learns best what its texts show again and again.", "Grammar has very many rules and exceptions. But each page has examples of them.", "Nobody did. It is learned from the texts, like the rest."] }
+      ],
+      "keep": "A language model writes what fits its texts. Fitting well and being true are two different things.",
+      "sources": [
+        "A. T. Kalai, S. S. Vempala: Calibrated Language Models Must Hallucinate, 2023, arXiv 2311.14648",
+        "D. Jurafsky, J. H. Martin: Speech and Language Processing, 3rd edition (draft of August 2026), section 3.6.3, Language Model Interpolation, and section 11.4, Retrieval-Augmented Generation",
+        "K. Shuster and others: Retrieval Augmentation Reduces Hallucination in Conversation, 2021, arXiv 2104.07567",
+        "L. Ouyang and others: Training language models to follow instructions with human feedback, 2022, arXiv 2203.02155",
+        "Wikipedia: Woodlouse, on the number of legs"
+      ]
+    }
+  ]
+}
