@@ -1,0 +1,884 @@
+{
+  "id": "remembering",
+  "title": "Solving by remembering",
+  "about": "Dynamic programming: work out each small answer once, keep it, and build on it",
+  "level": "Grades 10 and up",
+  "lessons": [
+    {
+      "id": "remember-calls",
+      "title": "The same question again and again",
+      "about": "A tree of calls that shrinks when answers are kept",
+      "minutes": 5,
+      "plain": "Memoization",
+      "also": [
+        "memoize",
+        "dynamic programming",
+        "fibonacci",
+        "climbing stairs",
+        "cache results",
+        "overlapping subproblems",
+        "top-down"
+      ],
+      "needs": [
+        "recursion-tree"
+      ],
+      "guess": {
+        "ask": "A short function works out the number 30 from the numbers 29 and 28, each of those from the two before it, and so on down to 1 and 0. It calls itself 2.7 million times. What is all the work?",
+        "options": [
+          "The same answers, worked out again and again",
+          "Adding very large numbers",
+          "Finding the right order"
+        ],
+        "right": 0,
+        "then": "There are only 31 different questions, from 0 to 30. All other calls ask for something that was known already."
+      },
+      "move": {
+        "visual": "programming-remember-calls",
+        "say": "ways(n) counts the ways to go up n stairs, by 1 or 2 at a time. It asks for ways(n − 1) and ways(n − 2). Pull the [e:ring] over the questions.",
+        "tasks": [
+          {
+            "check": "three",
+            "ask": "For 5 stairs: put the ring on a question that is asked exactly 3 times and isn't at the end of a branch.",
+            "done": "ways(2) is worked out 3 times, each time with its two questions below. The answer is 2 each time."
+          },
+          {
+            "check": "six",
+            "ask": "Pull the slider to 6 stairs.",
+            "done": "25 calls in place of 15, for one more stair. With 30 stairs it would be 2 692 537."
+          },
+          {
+            "check": "kept",
+            "ask": "Now keep the answers, with 6 stairs.",
+            "done": "11 calls are left. At a [d:square] the answer is looked up, and the whole branch below it is gone."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The last step up is a step of 1 or of 2. So the ways to stair n are the ways to n − 1 and the ways to n − 2, added. Written as it is, the function asks the same thing over and over, and the work grows by more than half with each stair.",
+          "To keep each answer the first time and look it up after that is called **memoization**. Then each number is worked out once: 30 stairs take 59 calls. Solving a problem from smaller ones whose answers are kept is **dynamic programming**."
+        ],
+        "formula": "\\text{ways}(n) = \\text{ways}(n-1) + \\text{ways}(n-2)",
+        "code": [
+          "kept = {}",
+          "",
+          "def ways(n):",
+          "    if n <= 1:",
+          "        return 1",
+          "    if n not in kept:",
+          "        a, b = ways(n-1), ways(n-2)",
+          "        kept[n] = a + b",
+          "    return kept[n]"
+        ],
+        "terms": [
+          [
+            "Memoization",
+            "From memo, a note: the function keeps notes of its answers"
+          ]
+        ],
+        "more": [
+          "These are the Fibonacci numbers, shifted by one place. For them, two numbers are enough to keep: the last two.",
+          "In Python, the line `@cache` from `functools` above a function does the same."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "`ways(n)` calls `ways(n - 1)` and `ways(n - 2)`. `ways(1)` and `ways(0)` call nothing. No answers are kept. How many calls are made for `ways(4)`, with itself?",
+          "number": 9,
+          "hint": "ways(2) makes 3 calls in all. Work out ways(3) first.",
+          "why": "ways(3) takes 1 + 3 + 1 = 5 calls. ways(4) takes 1 + 5 + 3 = 9."
+        },
+        {
+          "ask": "The ways up the stairs are counted by a function that keeps its answers. 5 stairs take 9 calls, and each stair more adds 2 calls. How many calls do 10 stairs take?",
+          "number": 19,
+          "hint": "How many more stairs are there than 5?",
+          "why": "9 + 5 · 2 = 19. Without keeping answers it would be 177."
+        },
+        {
+          "ask": "For which function is it wrong to keep the answers?",
+          "options": [
+            "One that gives the time of day",
+            "One that gives the square of a number",
+            "One that gives the distance between two towns"
+          ],
+          "right": 0,
+          "why": [
+            "The same question has a different answer later. Keeping is right only if the answer doesn't change.",
+            "The square of 7 is always 49.",
+            "The distance stays the same, as long as the map does."
+          ]
+        },
+        {
+          "ask": "When does it save nothing to keep the answers of a function?",
+          "options": [
+            "When the answers are large",
+            "When no question comes up twice",
+            "When the function calls itself"
+          ],
+          "right": 1,
+          "why": [
+            "A large answer takes more memory. It can still be used again.",
+            "Then no kept answer is ever used.",
+            "It can save very much then, if the same questions come back."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "There are 5 ways up 4 stairs and 8 ways up 5 stairs, by 1 or 2 stairs at a time. How many ways are there up 6 stairs?",
+          "number": 13,
+          "hint": "From which two stairs can the last step come?",
+          "why": "5 + 8 = 13."
+        },
+        {
+          "ask": "You may go up by 1, 2 or 3 stairs at a time. There is 1 way up 1 stair, 2 ways up 2 stairs and 4 ways up 3 stairs. How many ways are there up 4 stairs?",
+          "number": 7,
+          "hint": "The last step comes from stair 3, 2 or 1.",
+          "why": "4 + 2 + 1 = 7."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "a, b = 1, 1",
+            "for i in range(3):",
+            "    a, b = b, a + b",
+            "print(b)"
+          ],
+          "number": 5,
+          "hint": "Write down a and b after each round.",
+          "why": "a and b are 1 and 2, then 2 and 3, then 3 and 5."
+        },
+        {
+          "ask": "A function keeps its answers. It is called with 5, 3, 5, 5, 3, 8, one after the other. How many times does it have to work something out?",
+          "number": 3,
+          "hint": "How many different questions are there?",
+          "why": "For 5, for 3 and for 8. The other three answers are looked up."
+        },
+        {
+          "ask": "What is the price for keeping answers?",
+          "options": [
+            "Answers that are less exact",
+            "More calls than before",
+            "Memory for each answer"
+          ],
+          "right": 2,
+          "why": [
+            "The kept answer is the same one that was worked out.",
+            "There are fewer calls or as many as before.",
+            "Time is traded for memory. If there are very many different questions, that can be too much."
+          ]
+        },
+        {
+          "ask": "`total(n)` adds n to `total(n - 1)`, and keeps its answers. `total(10)` was called before. Now `total(12)` is called. How many sums does it still have to work out?",
+          "number": 2,
+          "hint": "Which of the answers below 12 are known?",
+          "why": "total(11) and total(12). total(10) is looked up."
+        }
+      ],
+      "keep": "If the same question comes up again and again, work it out once and keep the answer.",
+      "sources": [
+        "Jeff Erickson, Algorithms, chapter 3: Dynamic Programming",
+        "Thomas H. Cormen and others, Introduction to Algorithms, chapter Dynamic Programming",
+        "Python documentation, functools: functools.cache"
+      ]
+    },
+    {
+      "id": "remember-streets",
+      "title": "A table that fills itself",
+      "about": "Count the ways through a town from crossing to crossing",
+      "minutes": 5,
+      "plain": "Dynamic programming, bottom-up",
+      "also": [
+        "tabulation",
+        "grid paths",
+        "lattice paths",
+        "unique paths",
+        "number of ways",
+        "dp table"
+      ],
+      "needs": [
+        "remember-calls"
+      ],
+      "guess": {
+        "ask": "In a town with streets like squared paper, you walk 4 blocks to the right and 4 blocks down, in any order, and never back. How many different ways are there?",
+        "options": [
+          "8",
+          "16",
+          "70"
+        ],
+        "right": 2,
+        "then": "4 to the right and 4 down can be mixed in 70 orders. They can be counted with 16 additions."
+      },
+      "move": {
+        "visual": "programming-remember-streets",
+        "say": "You may only walk to the right and down. Each number says how many ways lead to this crossing. Pull the [e:ring], and then the [c:sign] that closes a crossing.",
+        "tasks": [
+          {
+            "check": "twenty",
+            "ask": "Put the ring on a crossing that 20 ways lead to.",
+            "done": "You can come in only from [a:above] or from the [b:left]. So the number is those two added."
+          },
+          {
+            "check": "thirty",
+            "ask": "Close a crossing, so that only 30 ways to the goal are left.",
+            "done": "This crossing stops 40 of the 70 ways. All numbers that changed are [c:marked]: they lie below it and to its right."
+          },
+          {
+            "check": "one",
+            "ask": "Now close a crossing that costs only 1 way.",
+            "done": "Only one way goes through this corner: all the way along one edge and then along the next."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The last step to a crossing comes from above or from the left, and there is no third way in. So its number is the sum of two numbers that are known already, if you go through the town **row by row**. The table fills itself, and each crossing is looked at once.",
+          "Here 16 additions count 70 ways. For 20 by 20 blocks, 400 additions count 137 846 528 820 ways. In \"[[remember-calls]]\" the large question asked for the small ones. Here the small ones come first, and nobody has to ask."
+        ],
+        "code": [
+          "ways = [[1] * 5 for r in range(5)]",
+          "for r in range(1, 5):",
+          "    for c in range(1, 5):",
+          "        above = ways[r-1][c]",
+          "        left = ways[r][c-1]",
+          "        ways[r][c] = above + left",
+          "print(ways[4][4])    # 70"
+        ],
+        "terms": [
+          [
+            "Bottom-up",
+            "From the smallest question to the large one. The other way, with calls and kept answers, is called top-down"
+          ]
+        ],
+        "more": [
+          "Along the upper and the left edge there is only 1 way, so these numbers are there from the start. A closed crossing gets a 0.",
+          "Other tables work the same way with another rule: the smallest of some neighbors plus a price, as in \"[[edit-distance]]\", or the largest."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "You walk through a town only to the right and down. 12 ways lead to the crossing above you, and 9 ways to the one at your left. How many ways lead to your crossing?",
+          "number": 21,
+          "hint": "Each way comes in from one of the two.",
+          "why": "12 + 9 = 21."
+        },
+        {
+          "ask": "You walk 3 blocks to the right and 2 blocks down, in any order, and never back. How many ways are there?",
+          "number": 10,
+          "hint": "Draw the crossings, write 1 along the upper and the left edge, and add.",
+          "why": "The second row is 1, 2, 3, 4 and the third is 1, 3, 6, 10."
+        },
+        {
+          "ask": "In a table, each number is made of the one above and the one at its left. In which order can it not be filled?",
+          "options": [
+            "Row by row, from the lowest row up",
+            "Row by row, from the top down",
+            "Column by column, from the left"
+          ],
+          "right": 0,
+          "why": [
+            "The number above would be missing each time.",
+            "When a number has its turn, the ones above and at the left are there.",
+            "This works as well: the left column is done, and above it is done too."
+          ]
+        },
+        {
+          "ask": "You may go to the right, down, and also slanted to the lower right. 3 ways lead to the crossing above you, 5 to the one at your left, and 2 to the one at the upper left. How many ways lead to your crossing?",
+          "number": 10,
+          "hint": "There are three ways in now.",
+          "why": "3 + 5 + 2 = 10."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "You walk 2 blocks to the right and 2 blocks down, and never back. The crossing in the middle is closed. How many ways are left?",
+          "number": 2,
+          "hint": "The middle crossing gets a 0.",
+          "why": "Only the two ways along the edge are left. Without the closed crossing there are 6."
+        },
+        {
+          "ask": "On a board, each field has a price. You go to the right or down, and pay for each field. The cheapest way to the field above yours costs 8, and to the one at your left 6. Your field costs 3. What does the cheapest way to your field cost?",
+          "number": 9,
+          "hint": "Here the better of the two counts, and not both.",
+          "why": "From the left: 6 + 3 = 9."
+        },
+        {
+          "ask": "In a town with 10 by 10 crossings, the number of ways to each is the sum of the one above and the one at the left. The first row and the first column are all 1, without any sum. How many additions are needed?",
+          "number": 81,
+          "hint": "How many crossings are neither in the first row nor in the first column?",
+          "why": "9 · 9 = 81."
+        },
+        {
+          "ask": "You walk only to the right and down. 6 ways lead to the fountain, and from the fountain 5 ways lead to the station. How many ways to the station go past the fountain?",
+          "number": 30,
+          "hint": "Each way to the fountain can go on in each of the 5 ways.",
+          "why": "6 · 5 = 30."
+        },
+        {
+          "ask": "The ways through a town are counted row by row, each number from those above and at its left. Now you may also walk back to the left and up. Why does this table no longer work?",
+          "options": [
+            "The table would need more columns",
+            "The numbers would depend on each other in a circle",
+            "The numbers would get too large"
+          ],
+          "right": 1,
+          "why": [
+            "The town has as many crossings as before.",
+            "A can't be known without B, and B not without A. No order puts the smaller question first.",
+            "The size of the numbers isn't the problem. If you may walk in circles, there is no end to the ways."
+          ]
+        },
+        {
+          "ask": "A program only wants the number in the last corner of a table. Each number is made of the one above and the one at its left. How much does it have to keep while it works?",
+          "options": [
+            "Only one number",
+            "The whole table",
+            "One row"
+          ],
+          "right": 2,
+          "why": [
+            "For the next row, the numbers of this one are needed.",
+            "This works, but rows that are far above aren't needed any more.",
+            "Each new number takes the place of the one above it, which nobody needs after that."
+          ]
+        }
+      ],
+      "keep": "Begin with the smallest questions. Then each next one is made of answers that are there already.",
+      "sources": [
+        "Jeff Erickson, Algorithms, chapter 3: Dynamic Programming",
+        "Thomas H. Cormen and others, Introduction to Algorithms, chapter Dynamic Programming"
+      ]
+    },
+    {
+      "id": "remember-pack",
+      "title": "What goes in the backpack?",
+      "about": "Pack the most valuable things, and see how a table does it",
+      "minutes": 6,
+      "plain": "The knapsack problem",
+      "also": [
+        "knapsack",
+        "0/1 knapsack",
+        "rucksack problem",
+        "packing problem",
+        "subset sum",
+        "optimization"
+      ],
+      "needs": [
+        "remember-streets",
+        "greedy-coins"
+      ],
+      "guess": {
+        "ask": "You have packed the most valuable things that a 10 kg backpack can carry. Now it can carry 11 kg. What can happen to the best choice?",
+        "options": [
+          "The same things stay in it, whatever else comes",
+          "It can be made of entirely different things",
+          "It can't change for only 1 kg"
+        ],
+        "right": 1,
+        "then": "One kilogram more can let a pair of things fit that didn't fit before, with none of the old ones among them."
+      },
+      "move": {
+        "visual": "programming-remember-pack",
+        "say": "Each thing is as high as it is heavy, and its [b:area] is what it is worth. Pull things into the [d:backpack], or out of it.",
+        "tasks": [
+          {
+            "check": "ten",
+            "ask": "Fill the backpack for 10 kg with the highest worth there is.",
+            "done": "A and C, worth 48. E has the most worth for each kilogram, but it would leave 3 kg that nothing fits into."
+          },
+          {
+            "check": "eleven",
+            "ask": "Now it carries 11 kg. Find the best for that.",
+            "done": "B and E, worth 59. For 1 kg more, everything in it is different."
+          },
+          {
+            "check": "twelve",
+            "ask": "Set 12 kg, and pack the best again. Then look at the table below.",
+            "done": "A and E, worth 65. In the table: without E it is 48. With E it is 40, plus the best for the 5 kg that are left: 25."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "For each thing there is one question: **leave it or take it**. If you leave it, the best is what it was without this thing. If you take it, you get its worth, and the best for the weight that is left. The larger of the two goes into the table.",
+          "So the table has a row for each thing and a column for each limit. Trying out all choices doubles the work with each thing: 30 things make 1 073 741 824 choices. The table for 30 things and limits from 0 to 10 kg has 330 numbers, and each needs two looks at the row above."
+        ],
+        "formula": [
+          "\\d{\\text{best}} = \\text{the larger of } \\a{\\text{leave}} \\text{ and } \\b{\\text{take}}",
+          "\\b{\\text{take}} = \\text{worth} + \\a{\\text{best for the rest}}"
+        ],
+        "code": [
+          "best = [0] * (limit + 1)",
+          "for kg, worth in things:",
+          "    for l in range(limit, kg-1, -1):",
+          "        take = worth + best[l - kg]",
+          "        best[l] = max(best[l], take)"
+        ],
+        "more": [
+          "The program keeps only one row and goes through it from the right. So each thing is used once at most: `best[l - kg]` is still the number without it.",
+          "The weights have to be whole numbers, and not too large: a limit in grams would make the table 1000 times as wide. With few things and many kilograms, trying out all choices can be less work."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A backpack carries 9 kg. Without the lamp, the best worth is 50 for 9 kg and 25 for 5 kg. The lamp weighs 4 kg and is worth 30. What is the best worth for 9 kg, if the lamp may be taken?",
+          "number": 55,
+          "hint": "What is left for other things if the lamp is in?",
+          "why": "Leave it: 50. Take it: 30 and the best for the other 5 kg, 25. That makes 55."
+        },
+        {
+          "ask": "Each of 10 things can be taken or left. How many choices are there in all, with the one where nothing is taken?",
+          "number": 1024,
+          "hint": "Each thing doubles the number of choices.",
+          "why": "2 multiplied 10 times: 1024."
+        },
+        {
+          "ask": "Someone writes the limit of a backpack in grams in place of kilograms, so 10 000 in place of 10. The table has a column for each whole number up to the limit. What happens to it?",
+          "options": [
+            "It gets about 1000 times as wide",
+            "It stays the same, as the weight is the same",
+            "It gets 1000 rows more"
+          ],
+          "right": 0,
+          "why": [
+            "The work depends on the size of the number, and not only on how many things there are.",
+            "The backpack is the same, but the table has a column for each gram.",
+            "There is a row for each thing, and there are as many things as before."
+          ]
+        },
+        {
+          "ask": "Each thing exists once. To see what taking it would bring, the program looks up the best for the weight that is left. In which row does it look?",
+          "options": [
+            "In the last row of the table",
+            "In the one without this thing",
+            "In the one with this thing"
+          ],
+          "right": 1,
+          "why": [
+            "The last row isn't known yet.",
+            "So the thing can't be packed a second time.",
+            "There the thing may be in already, and it would be taken twice."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A bag carries 8 kg. There are three things: 3 kg worth 20, 4 kg worth 30, 5 kg worth 35. What is the highest worth that fits in?",
+          "number": 55,
+          "hint": "Which pairs weigh 8 kg or less?",
+          "why": "3 kg and 5 kg: 20 + 35 = 55. 3 kg and 4 kg give 50, and 4 kg and 5 kg are too heavy."
+        },
+        {
+          "ask": "A table for packing has a row for each of 20 things and a column for each limit from 0 to 50 kg. How many numbers are in it?",
+          "number": 1020,
+          "hint": "How many limits are there from 0 to 50?",
+          "why": "51 limits and 20 things: 51 · 20 = 1020. All choices of 20 things are more than a million."
+        },
+        {
+          "ask": "There are four songs of 3, 5, 6 and 9 minutes. Each is played once at most, and there are 13 minutes. How many of these minutes can be filled at most?",
+          "unit": "min",
+          "number": 12,
+          "hint": "Try pairs, and then three songs.",
+          "why": "3 + 9 = 12. Three songs take at least 14 minutes."
+        },
+        {
+          "ask": "The best worth is 65 for a limit of 12 kg, and 65 for 13 kg as well. What does that say?",
+          "options": [
+            "There is a mistake in the table",
+            "The best choice for 13 kg weighs 13 kg",
+            "One kilogram more brings nothing here"
+          ],
+          "right": 2,
+          "why": [
+            "The numbers in a row never get smaller to the right, but they can stay the same.",
+            "It can weigh less: what fits for 12 kg also fits for 13.",
+            "No choice that weighs exactly 13 kg is worth more than 65."
+          ]
+        },
+        {
+          "ask": "Each kind of thing can be taken as many times as you like: 3 kg worth 10, and 5 kg worth 18. The bag carries 11 kg. What is the highest worth?",
+          "number": 38,
+          "hint": "Try none, one and two of the things with 5 kg.",
+          "why": "One of 5 kg and two of 3 kg: 18 + 20 = 38. Two of 5 kg give 36."
+        },
+        {
+          "ask": "Rice, sugar and flour can be filled into a bag in any amount, up to its limit. Which rule gives the highest worth?",
+          "options": [
+            "First what is worth most per kilogram",
+            "First what there is least of",
+            "The same amount of each"
+          ],
+          "right": 0,
+          "why": [
+            "No gaps are left here, as everything can be divided. So the greedy way is the best one.",
+            "How much there is says nothing about its worth.",
+            "Each kilogram of something cheaper takes the place of something better."
+          ]
+        }
+      ],
+      "keep": "For each thing, compare two numbers: the best without it, and its worth plus the best for the room that is left.",
+      "sources": [
+        "Jon Kleinberg, Éva Tardos, Algorithm Design, chapter 6: Dynamic Programming",
+        "Thomas H. Cormen and others, Introduction to Algorithms, chapter Dynamic Programming"
+      ]
+    },
+    {
+      "id": "remember-way-back",
+      "title": "The way back through the table",
+      "about": "Make a picture narrower, and its house stays as it is",
+      "minutes": 6,
+      "plain": "Traceback, seam carving",
+      "also": [
+        "seam carving",
+        "content-aware scaling",
+        "liquid rescale",
+        "backtrace",
+        "reconstruct the solution",
+        "resize a picture",
+        "minimum path sum"
+      ],
+      "needs": [
+        "remember-streets"
+      ],
+      "guess": {
+        "ask": "Lines run through a picture from top to bottom. A table says for each pixel what the cheapest line from the top down to it costs. How do you find the cheapest line itself?",
+        "options": [
+          "Go up from the smallest sum in the last row",
+          "Go down from the cheapest pixel in the first row",
+          "Try out all lines with this cost"
+        ],
+        "right": 0,
+        "then": "Each sum was made from the smallest of the three above it. So one can go back from sum to sum, up to the first row."
+      },
+      "move": {
+        "visual": "programming-remember-seam",
+        "say": "The [c:line] is the cheapest one from the top edge to the [e:point]. A pixel costs more the more its neighbors differ. Pull the point along the lower edge.",
+        "tasks": [
+          {
+            "check": "around",
+            "ask": "Put the point below the house, and see where the line goes up.",
+            "done": "Edges are expensive, so the line makes a detour beside the house. It follows the table up, pixel by pixel."
+          },
+          {
+            "check": "cheap",
+            "ask": "The bars below show the last row of the table, from the smallest sum on. Pull the point to the lowest one.",
+            "done": "This is the cheapest of all lines through the picture, and nobody had to try them out."
+          },
+          {
+            "check": "narrow",
+            "ask": "Take out the cheapest line 40 times.",
+            "done": "A third of the picture is gone. The house and the tree look much as before, because only sky and grass were taken out."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The table is filled from top to bottom: the **price of a pixel plus the smallest of the three sums above it**. The last row says what the cheapest line costs. It doesn't say where the line runs.",
+          "For that, one goes **back**: from the smallest sum in the last row to the smallest of the three above it, and so on up to the first row. In this way, such a table gives the solution and not only its cost: the things in the backpack, or the changes from one word to another.",
+          "The picture has 120 · 64 = 7680 pixels. Each is looked at once on the way down, and the way back takes 63 steps."
+        ],
+        "code": [
+          "x = last.index(min(last))",
+          "way = [x]",
+          "for row in reversed(table[:-1]):",
+          "    a, b = max(x-1, 0), x+2",
+          "    best = min(row[a:b])",
+          "    x = row.index(best, a)",
+          "    way.append(x)"
+        ],
+        "terms": [
+          [
+            "Seam",
+            "The name for such a line. Making a picture narrower in this way is called seam carving"
+          ]
+        ],
+        "more": [
+          "The price here is the difference in brightness between the left and the right neighbor, plus that between the upper and the lower one. `last` is the last row of the table.",
+          "It doesn't work for every picture: if there is no calm part, the lines go through things that matter, such as faces."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a table for the cheapest line from top to bottom, the three sums above a pixel are 14, 9 and 11. The pixel itself costs 5. Which sum does it get?",
+          "number": 14,
+          "hint": "The line comes from the best of the three.",
+          "why": "9 + 5 = 14."
+        },
+        {
+          "ask": "The way back through a table has come to a pixel. The sums above it are 7 at the upper left, 9 right above, and 6 at the upper right. Where does it go?",
+          "fixed": true,
+          "options": [
+            "To the upper left",
+            "Straight up",
+            "To the upper right"
+          ],
+          "right": 2,
+          "why": [
+            "7 is more than 6.",
+            "9 is the largest of the three.",
+            "6 is the smallest, so the sum of this pixel was made from it."
+          ]
+        },
+        {
+          "ask": "Somebody begins in the first row at the cheapest pixel, and always goes on to the cheapest of the three below. Why isn't this the cheapest line for sure?",
+          "options": [
+            "It takes more steps than the other way",
+            "It can't see what will be expensive farther down",
+            "It comes out at the wrong edge"
+          ],
+          "right": 1,
+          "why": [
+            "Each line has one pixel in each row, so they are all of the same length.",
+            "A cheap beginning can lead to where every way on is expensive. The table has the whole way in each sum.",
+            "It ends at the lower edge too."
+          ]
+        },
+        {
+          "ask": "A picture is 400 pixels wide and 300 high. One line from top to bottom is taken out, with one pixel in each row. How many pixels does the picture lose?",
+          "number": 300,
+          "hint": "How many rows are there?",
+          "why": "One pixel in each of the 300 rows. It is 399 wide after that."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "There are coins of 1, 3 and 4. The fewest coins are 2 for the amount 2, 1 for 3, 2 for 5 and 2 for 6. You go back from 6, by one coin. Which coin do you take?",
+          "number": 3,
+          "hint": "Taking a coin leads to 5, to 3 or to 2. Which of these needs 1 coin less than 6?",
+          "why": "6 − 3 = 3, which needs 1 coin. 5 and 2 need 2 coins each."
+        },
+        {
+          "ask": "Three rows of prices: 1, 4, 3, then 2, 8, 1, then 5, 1, 9. A line goes from top to bottom, and in each row it goes straight down or one place to the side. What does the cheapest line cost?",
+          "number": 4,
+          "hint": "Work out the sums of the second row first.",
+          "why": "The sums are 3, 9, 4 in the second row and 8, 4, 13 in the third. The line is 1, 2, 1."
+        },
+        {
+          "ask": "To save memory, a program keeps only the last row of sums and throws the others away. What can it no longer tell?",
+          "options": [
+            "What the cheapest line costs",
+            "At which place the cheapest line ends",
+            "Where the cheapest line runs"
+          ],
+          "right": 2,
+          "why": [
+            "That is the smallest number in the last row.",
+            "It ends below the smallest number in the last row.",
+            "For the way back, the sums of the rows above are needed."
+          ]
+        },
+        {
+          "ask": "A picture is full of faces from edge to edge. The cheapest lines are taken out until it is half as wide. What is to be expected?",
+          "options": [
+            "Some faces get bent or cut",
+            "The faces stay as they are",
+            "The program finds no line"
+          ],
+          "right": 0,
+          "why": [
+            "There is no calm part that could be taken out, so the lines have to run through faces.",
+            "They would stay only if the lines found room beside them.",
+            "There is always a cheapest line, even if it is expensive."
+          ]
+        },
+        {
+          "ask": "A picture is 200 pixels wide and 100 high. For each pixel, a program looks at 3 sums above it. How many looks is that in all, if the edges and the first row are counted like all others?",
+          "number": 60000,
+          "hint": "How many pixels are there?",
+          "why": "200 · 100 = 20 000 pixels, and 3 looks for each."
+        },
+        {
+          "ask": "Two numbers in the last row of a table for the cheapest line are equally small, and smaller than all others. What does that mean?",
+          "options": [
+            "The cheapest line ends between the two",
+            "At least two different lines are equally cheap",
+            "There is a mistake in the table"
+          ],
+          "right": 1,
+          "why": [
+            "A line ends at a pixel, and both of these are good ends.",
+            "They end at different places, so they are two lines. Either one is right.",
+            "Two different ways can cost the same."
+          ]
+        }
+      ],
+      "keep": "The table says what the best costs. Go back through it from the end, and it shows how to get it.",
+      "sources": [
+        "Shai Avidan, Ariel Shamir, Seam Carving for Content-Aware Image Resizing, ACM Transactions on Graphics 26 (3), 2007",
+        "Thomas H. Cormen and others, Introduction to Algorithms, chapter Dynamic Programming"
+      ]
+    },
+    {
+      "id": "remember-enough",
+      "title": "What has to be remembered",
+      "about": "Five days of pay, and a plan that gets stuck",
+      "minutes": 6,
+      "plain": "State and optimal substructure",
+      "also": [
+        "house robber",
+        "optimal substructure",
+        "dp state",
+        "when to use dynamic programming",
+        "weighted independent set",
+        "principle of optimality"
+      ],
+      "needs": [
+        "remember-pack"
+      ],
+      "guess": {
+        "ask": "You may work on any day, but never on two days in a row. A program keeps only the best plan up to today, and makes tomorrow's plan from it. Does it always find the best plan for the week?",
+        "options": [
+          "Yes, the best comes from the best",
+          "Not always",
+          "No, never"
+        ],
+        "right": 1,
+        "then": "The best plan up to today may have worked today. Then it blocks tomorrow, and a plan that is a little worse would have been the better start."
+      },
+      "move": {
+        "visual": "programming-remember-days",
+        "say": "Never work on two days in a row. Pull the pay of each day up or down. The program makes a plan: the [d:green] days.",
+        "tasks": [
+          {
+            "check": "wrong",
+            "ask": "Keep one plan. Find a pay with which it isn't the best plan.",
+            "done": "Keeping only the plan that looked best each day didn't lead to the best for all five."
+          },
+          {
+            "check": "right",
+            "ask": "Leave the days as they are, and let the program keep two plans.",
+            "done": "Now it is right. It keeps the best that works on this day, and the best that rests, even if that one has less so far."
+          },
+          {
+            "check": "pause",
+            "ask": "With two plans: find a pay with which it is best to rest on two days in a row.",
+            "done": "To work every other day isn't always the best. Two days of rest in a row can be the price for two days that pay well."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "What a later day needs to know about the days before is called the **state**. Here the pay so far isn't enough: it also matters whether yesterday was a day of work. For each state, the best is kept, and nothing else.",
+          "Remembering works if three things are true. The answer is made of answers to **smaller questions**. They come in an order **without a circle**. And what is kept says **all that matters later**.",
+          "Sometimes too much matters later. On a round trip, one has to know which towns were visited, and each town doubles the number of cases."
+        ],
+        "formula": [
+          "\\d{\\text{works}} = \\a{\\text{rests}}_{\\text{yesterday}} + \\text{pay}",
+          "\\a{\\text{rests}} = \\text{larger of yesterday's two}"
+        ],
+        "code": [
+          "works, rests = 0, 0",
+          "for p in pay:",
+          "    new = rests + p",
+          "    rests = max(works, rests)",
+          "    works = new",
+          "print(max(works, rests))"
+        ],
+        "terms": [
+          [
+            "Optimal substructure",
+            "The best solution is made of best solutions of its parts"
+          ]
+        ],
+        "more": [
+          "For 5 days there are 13 plans that keep the rule, and for 30 days 2 178 309. The program works out two numbers for each day, which makes 60.",
+          "The program with one plan gives up yesterday's work if today pays more. It is also right to keep one number for each day, and look back two days."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Three days pay 5, 9 and 6 coins. You may not work on two days in a row. How many coins can you get at most?",
+          "number": 11,
+          "hint": "Compare the middle day with the two others together.",
+          "why": "5 + 6 = 11, which is more than 9."
+        },
+        {
+          "ask": "You never work on two days in a row. Up to yesterday, the best plan that works yesterday has 15 coins, and the best that rests yesterday has 12. Today pays 7. How many coins has the best plan that works today?",
+          "number": 19,
+          "hint": "Which of yesterday's plans may go on with a day of work?",
+          "why": "Only the one that rested yesterday: 12 + 7 = 19."
+        },
+        {
+          "ask": "You never work on two days in a row. Up to yesterday, the best plan that works yesterday has 19 coins, and the best that rests yesterday has 15. How many coins has the best plan that rests today?",
+          "number": 19,
+          "hint": "After which of the two may you rest?",
+          "why": "A day of rest may follow both. So the larger one counts: 19."
+        },
+        {
+          "ask": "Another rule: never work on three days in a row. What does a program have to know about the days before, beside the pay so far?",
+          "options": [
+            "Only whether yesterday was a day of work",
+            "The whole plan, day by day",
+            "How many days in a row were worked up to yesterday"
+          ],
+          "right": 2,
+          "why": [
+            "If yesterday was work, it also matters whether the day before it was.",
+            "That would be enough, but most of it doesn't matter for tomorrow.",
+            "0, 1 or 2 days: that makes three states, and for each the best is kept."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Four days pay 4, 1, 1 and 5 coins. You may not work on two days in a row. How many coins can you get at most?",
+          "number": 9,
+          "hint": "Two days of rest in a row are allowed.",
+          "why": "The first and the last day: 4 + 5 = 9."
+        },
+        {
+          "ask": "Five days pay 2, 7, 9, 3 and 1 coins. You may not work on two days in a row. How many coins can you get at most?",
+          "number": 12,
+          "hint": "Write down two numbers for each day: the best that works, and the best that rests.",
+          "why": "2 + 9 + 1 = 12. With the 7 it is at most 7 + 3 = 10."
+        },
+        {
+          "ask": "A round trip goes to each of some towns once, and is to be as short as possible. What does a program have to keep in mind on the way, beside the length so far?",
+          "options": [
+            "Where it is, and which towns it has visited",
+            "Only where it is",
+            "Only how many towns it has visited"
+          ],
+          "right": 0,
+          "why": [
+            "Both decide how the trip can go on. The order in which the towns were visited doesn't matter any more.",
+            "Then it might go to a town twice, or leave one out.",
+            "The number doesn't say which towns are still to come."
+          ]
+        },
+        {
+          "ask": "A trip goes to 12 towns. Each of them was visited already or not. How many different cases are there?",
+          "number": 4096,
+          "hint": "Each town doubles the number of cases.",
+          "why": "2 multiplied 12 times: 4096. With 30 towns it would be more than a thousand million."
+        },
+        {
+          "ask": "You look for the longest way from A to C that visits no place twice, and it goes over B. Is its first part always the longest way from A to B?",
+          "options": [
+            "Yes, or the whole way could be made longer",
+            "No, that one may use places needed after B",
+            "Yes, as for the shortest way"
+          ],
+          "right": 1,
+          "why": [
+            "A longer first part may visit places that the second part needs.",
+            "The two parts share their places, so they can't be chosen one by one. What was visited would belong to the state.",
+            "For the shortest way it is true: a shorter first part would make the whole way shorter."
+          ]
+        },
+        {
+          "ask": "A program keeps two numbers for each day: the best plan that works and the best that rests. How many numbers does it work out for 30 days?",
+          "number": 60,
+          "hint": "Two for each day.",
+          "why": "30 · 2 = 60. There are more than 2 million plans that never work on two days in a row."
+        }
+      ],
+      "keep": "Keep the best for each case that makes a difference later. One best alone can lead to a dead end.",
+      "sources": [
+        "Thomas H. Cormen and others, Introduction to Algorithms, chapter Dynamic Programming",
+        "Jeff Erickson, Algorithms, chapter 3: Dynamic Programming",
+        "Jon Kleinberg, Éva Tardos, Algorithm Design, chapter 6: Dynamic Programming"
+      ]
+    }
+  ]
+}
