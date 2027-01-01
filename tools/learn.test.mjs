@@ -39,6 +39,9 @@ const count = (p, table) => p.db.query(`SELECT count(*) AS n FROM ${table}`)[0].
 const web = (said) => (said.page?.cards ?? []).filter((c) => c.kind === 'web');
 /** Everything a person reads on what was shown, without the card of a lesson and the switch itself. */
 const reads = (said) => JSON.stringify([said.page && { ...said.page, cards: said.page.cards.filter((c) => c.kind !== 'web' && c.kind !== 'toggles') }, said.widget, said.log]);
+/** A text without the names and short descriptions of lessons and chapters: one may be called "A fair test". What is left is what the plugin itself says. */
+const names = all.flatMap((s) => [s, ...s.chapters, ...s.chapters.flatMap((c) => c.lessons)]).flatMap((x) => [x.title, x.about, x.plain]).filter(Boolean).map((t) => JSON.stringify(t).slice(1, -1)).sort((a, b) => b.length - a.length);
+const itself = (text) => names.reduce((t, name) => t.replaceAll(name, ''), text);
 
 test('a lesson is done without an answer, and then nothing of it comes back', () => {
   const p = phone();
@@ -67,8 +70,7 @@ test('with questions turned off nothing asks: not the pages, the review, practic
   is.ok(on.footer.length <= 60, 'Kolahal cuts a footer after 60 characters');
   for (const [line, event] of [[''], [`subject ${subject}`], ['subject first'], ['learners'], ['', { name: 'widget' }], [`find ${one.title}`]]) {
     const said = p.run(line, event);
-    // A title of a lesson may have the word. What the plugin itself says hasn't.
-    is.doesNotMatch(reads(said), /\b(questions? |review|practice|guess|quiz)/i, line || 'home');
+    is.doesNotMatch(itself(reads(said)), /\b(questions? |review|practice|guess|quiz)/i, line || 'home');
     is.equal(web(said).length, 0);
   }
   for (const line of ['review', `practice ${subject}`]) { const said = p.run(line); is.equal(web(said).length, 0, line); is.match(reads(said), /Questions are off/); }

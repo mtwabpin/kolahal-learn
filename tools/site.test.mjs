@@ -112,5 +112,6 @@ test('the switch for questions is near the top of You, and what belongs to them 
   is.match(you, /Off: lessons are pages to read and try, and nothing asks you anything/);
   is.match(css, /\.no-questions \.asks \{ display: none/);
   for (const { f, html } of pages.filter(({ html }) => html.includes('class="nav"'))) is.match(html, /<a class="asks"[^>]*data-for="review"/, f);
-  for (const f of ['index.html', 'about/index.html']) is.doesNotMatch(read(f).replace(/<script>.*?<\/script>/g, ''), /\b(guess|test)\b/i, f);
+  // The list of chapters on About may have the words: one is called "A fair test".
+  for (const f of ['index.html', 'about/index.html']) is.doesNotMatch(read(f).replace(/<script>.*?<\/script>/g, '').replace(/<h2>The lessons<\/h2>\s*<ul>.*?<\/ul>/s, ''), /\b(guess|test)\b/i, f);
 });
