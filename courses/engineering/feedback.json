@@ -1,0 +1,870 @@
+{
+  "id": "feedback",
+  "title": "Feedback and control",
+  "about": "Measure, compare, correct: the three parts of a controller, and what a delay does to it",
+  "level": "Second year of engineering",
+  "lessons": [
+    {
+      "id": "feedback-shower",
+      "title": "The tap turned too far",
+      "about": "Hold the water at 38 °C, by hand and by itself",
+      "minutes": 5,
+      "plain": "Closed-loop control",
+      "also": ["control loop", "feedback loop", "open loop", "setpoint", "thermostat", "shower too hot", "control engineering", "controller", "cybernetics"],
+      "guess": {
+        "ask": "The shower is cold. Somebody turns the tap toward hot until the water feels right, and lets go. A moment later it is far too hot. Why?",
+        "options": [
+          "The water that feels right left the tap some time ago",
+          "The tap turns on by itself",
+          "Hot water needs longer through the pipe than cold water"
+        ],
+        "right": 0,
+        "then": "What you feel is old news. The water behind it in the pipe is hotter, as the tap was turned on and on."
+      },
+      "move": {
+        "visual": "engineering-feedback-shower",
+        "say": "The water needs 2 s from the tap to the head. Turn the [a:lever], and watch what arrives.",
+        "tasks": [
+          {
+            "check": "warm",
+            "ask": "Bring the water on the head to 38 °C, and keep it there.",
+            "done": "Each turn shows only 2 s later. Whoever keeps turning until it feels right turns too far."
+          },
+          {
+            "check": "back",
+            "ask": "Open the hot tap in the kitchen. Bring the shower back to 38 °C by hand.",
+            "done": "The same 38 °C, but with the lever at another place. Only the measured temperature told you where."
+          },
+          {
+            "check": "self",
+            "ask": "Now let it run by itself, and open or close the kitchen tap.",
+            "done": "It did what your hand did: it measured, compared and corrected."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "**Measure** with the skin, **compare** with what you want, **correct** at the tap. The correction changes what is measured next, so this is a closed loop. It is called **feedback**.",
+          "The difference is the **error**. In these lessons it is always the wanted value minus the measured one. If it is positive, the tap turns toward hot: the correction works against the error. That is **negative feedback**.",
+          "A lever that is set once and left alone is an **open loop**. It doesn't notice that the kitchen takes hot water. A closed loop doesn't know the reason either, but it sees the effect, and that is enough."
+        ],
+        "formula": [
+          "\\e{e} = \\d{r} - \\c{y}"
+        ],
+        "terms": [
+          [
+            "$r$",
+            "The wanted value, also called setpoint or reference"
+          ],
+          [
+            "$y$",
+            "The measured value"
+          ],
+          [
+            "Disturbance",
+            "What changes the result from outside, such as the tap in the kitchen"
+          ]
+        ],
+        "more": [
+          "The drawing takes 60 °C and 10 °C for the two pipes, always the same flow in the pipe to the head, and a kitchen that takes 40% of the hot water. By itself, the lever turns a little for each degree and second that the error lasts. A real thermostatic tap measures inside the tap, so it waits much less for the news."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "An oven should be at 180 °C, and its sensor measures 172 °C. How large is the error, wanted minus measured, in °C?",
+          "number": 8,
+          "unit": "°C",
+          "hint": "$e = r - y$",
+          "why": "180 − 172 = 8 °C. It is positive, so the oven has to heat."
+        },
+        {
+          "ask": "Which of these is a closed loop?",
+          "options": [
+            "A cyclist who steers along a white line",
+            "A lawn sprinkler that runs each morning from 6 to 7",
+            "A microwave oven that runs for two minutes"
+          ],
+          "right": 0,
+          "why": [
+            "The eyes measure how far off the line the bicycle is, and the hands correct it.",
+            "It runs in the rain too: it doesn't measure how wet the lawn is.",
+            "It stops after the time that was set, however warm the food is."
+          ]
+        },
+        {
+          "ask": "Somebody opens the door of an oven with a thermostat. Why does the oven heat more, although it knows nothing about the door?",
+          "options": [
+            "It measures the lower temperature that follows",
+            "It always heats more after some time",
+            "Cold air uses less heat than hot air"
+          ],
+          "right": 0,
+          "why": [
+            "The cause doesn't matter to a closed loop: the error shows its effect.",
+            "If the door stays shut, it doesn't. What counts is the temperature.",
+            "The cold air that comes in has to be warmed, which takes more heat."
+          ]
+        },
+        {
+          "ask": "A strong room heater with a high gain was connected the wrong way round: the larger the error, wanted minus measured, the less it heats. The room is a little too cold. What follows?",
+          "options": [
+            "It gets colder until the heater is off",
+            "It stays a little too cold",
+            "It swings around the wanted temperature"
+          ],
+          "right": 0,
+          "why": [
+            "Less heat makes it colder, the error grows, and it heats still less. With a high gain the heat falls faster than the loss of the room does, so nothing stops it. Such a loop drives the error on: positive feedback.",
+            "The heater gives less now than before, so the temperature can't stay where it was.",
+            "For a swing it would have to come back. Nothing pushes it back here."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A tap mixes equal amounts of water of 60 °C and 10 °C. How warm is the mixture, in °C?",
+          "number": 35,
+          "unit": "°C",
+          "hint": "Halfway between the two.",
+          "why": "(60 + 10) ÷ 2 = 35 °C."
+        },
+        {
+          "ask": "A tap mixes 3 L of water of 60 °C with 2 L of 10 °C. How warm is the mixture, in °C?",
+          "number": 40,
+          "unit": "°C",
+          "hint": "Weigh each temperature with its liters, and divide by all liters.",
+          "why": "(3 · 60 + 2 · 10) ÷ 5 = 200 ÷ 5 = 40 °C."
+        },
+        {
+          "ask": "The pipe from a tap to a shower head holds 0.9 L. Each second, 0.15 L flow through it. After how many seconds does a turn of the tap show at the head?",
+          "number": 6,
+          "unit": "s",
+          "hint": "The whole water in the pipe has to go out first.",
+          "why": "0.9 ÷ 0.15 = 6 s."
+        },
+        {
+          "ask": "A refrigerator should be at 4 °C and is at 7 °C. What is the error, wanted minus measured, in °C? It can be less than zero.",
+          "number": -3,
+          "unit": "°C",
+          "hint": "4 − 7",
+          "why": "4 − 7 = −3 °C. It is negative: the refrigerator has to cool."
+        },
+        {
+          "ask": "The water in a shower takes 5 s from the tap to the head. How do you reach the right temperature without passing it by far?",
+          "options": [
+            "Turn a little, wait 5 s, then turn again",
+            "Turn on as long as it feels too cold",
+            "Turn to and fro quickly"
+          ],
+          "right": 0,
+          "why": [
+            "Then each turn is judged by the water that belongs to it.",
+            "What is felt is 5 s old. By the time it feels right, much hotter water is on its way.",
+            "Then hot and cold water follow each other, and nobody knows which turn did what."
+          ]
+        },
+        {
+          "ask": "What is missing in an open loop?",
+          "options": [
+            "A measurement of the result",
+            "A wanted value",
+            "Something that acts, such as a heater or a valve"
+          ],
+          "right": 0,
+          "why": [
+            "So it can't notice when a disturbance changes the result.",
+            "A timer is set by somebody who wants something. What is missing is a look at what came of it.",
+            "It does act, but without looking at the result."
+          ]
+        }
+      ],
+      "keep": "A closed loop measures the result, compares it with what is wanted, and corrects. So it also answers to disturbances that nobody foresaw.",
+      "sources": [
+        "Wikipedia: Control loop (open loop and closed loop)",
+        "K. J. Åström, R. M. Murray, Feedback Systems, 2nd edition, chapter 1: Introduction"
+      ]
+    },
+    {
+      "id": "feedback-offset",
+      "title": "Always a little too cold",
+      "about": "Why a heater that follows the error never quite gets there",
+      "minutes": 6,
+      "plain": "Proportional control, steady-state error",
+      "also": ["p controller", "proportional controller", "offset", "droop", "loop gain", "steady state error", "proportional band", "kp", "radiator valve"],
+      "needs": ["feedback-shower"],
+      "guess": {
+        "ask": "A heater gives the more heat, the more degrees are missing. Outside it is cold, and the room should have 22 °C. Where does it settle?",
+        "options": [
+          "At 22 °C",
+          "A little below 22 °C",
+          "A little above 22 °C"
+        ],
+        "right": 1,
+        "then": "At 22 °C nothing would be missing, so the heater would give nothing, and the room would cool down."
+      },
+      "move": {
+        "visual": "engineering-feedback-room",
+        "say": "The [a:blue line] is the heat that the house loses, the [c:red line] what the heater gives. Where they meet, the room settles. Pull the points on the axis.",
+        "tasks": [
+          {
+            "check": "cold",
+            "ask": "Make it cold outside: −8 °C.",
+            "done": "The room is 6° short now. The heater needs these [b:missing degrees]: without them it gives nothing."
+          },
+          {
+            "check": "strong",
+            "ask": "Get the room to within 1.5° of the wanted 22 °C with the gain.",
+            "done": "The steeper the heater's line, the closer to 22 °C they meet. A little is still missing."
+          },
+          {
+            "check": "shift",
+            "ask": "Set the gain back to 0.4. Get 22 °C in the room by asking for more.",
+            "done": "It fits for this night. When the weather changes, it is wrong again."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A controller whose output is proportional to the error is a **P controller**. $K_p$ is its **gain**. Without an error it gives nothing, so as long as the room needs heat, an error is left: the **offset**.",
+          "The room settles where both lines meet. If it is warmer than that, it loses more than it gets, and if it is colder, less. So it comes back to this point from both sides.",
+          "$K$, the **loop gain**, compares the heater with the loss of the house. With $K = 4$ a fifth of the way from outside to wanted is missing, with $K = 19$ a twentieth. More gain makes the offset smaller, but where news arrives late, it also makes the loop swing: see \"[[feedback-late]]\"."
+        ],
+        "formula": [
+          "\\b{e} = \\frac{\\c{r} - \\a{d}}{1 + K}, \\quad K = \\frac{K_p}{k}"
+        ],
+        "terms": [
+          [
+            "$d$",
+            "The temperature outside"
+          ],
+          [
+            "$k$",
+            "What the house loses for each degree between inside and outside, here 0.1 kW"
+          ]
+        ],
+        "more": [
+          "The heater gives $K_p \\, e$ and the house loses $k \\, (r - e - d)$. Set equal, this gives the formula. It holds as long as the heater isn't at its limit, which is 4 kW here. The house is a model with one temperature and made-up numbers. What the third task does by hand is called **bias** or manual reset."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A house loses 0.1 kW for each degree between inside and outside. Its heater gives 0.9 kW for each missing degree. Wanted are 20 °C, outside it is 0 °C. How many degrees are missing in the end?",
+          "number": 2,
+          "unit": "°C",
+          "hint": "$K = 0.9 \\div 0.1 = 9$",
+          "why": "$\\frac{20 - 0}{1 + 9} = 2$ °C. The room has 18 °C, the heater gives 1.8 kW, and the house loses 1.8 kW."
+        },
+        {
+          "ask": "A P controller works with the loop gain K = 4. It is doubled to 8. What is left of the offset?",
+          "options": [
+            "A little more than half",
+            "Exactly half",
+            "Nothing"
+          ],
+          "right": 0,
+          "why": [
+            "The offset goes with $\\frac{1}{1 + K}$: from a fifth to a ninth. That is 5/9 of what it was.",
+            "It would be half if the offset went with 1/K. The 1 in the denominator matters here.",
+            "It gets smaller with each increase of the gain, but the heater still needs an error to give heat."
+          ]
+        },
+        {
+          "ask": "Without its P controller, the measured value of a loop stays at 0. The wanted value is 1, and the loop gain is 24. Where does the measured value settle? Two decimals.",
+          "number": 0.96,
+          "hint": "$e = \\frac{1}{1 + K}$",
+          "why": "$e = 1 \\div 25 = 0.04$, so it settles at $1 - 0.04 = 0.96$."
+        },
+        {
+          "ask": "Why does a P controller leave an error while the room needs heat?",
+          "options": [
+            "Its output comes from the error alone: no error, no heat",
+            "Its sensor always measures too much",
+            "It reacts too slowly to reach the value in time"
+          ],
+          "right": 0,
+          "why": [
+            "To give steady heat, it needs a steady error.",
+            "It happens with an exact sensor too.",
+            "However long one waits, the error stays. It is a matter of balance, not of time."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A room with a P controller should have 22 °C. Outside it is −8 °C, and the loop gain is 9. What temperature does the room reach, in °C?",
+          "number": 19,
+          "unit": "°C",
+          "hint": "First the offset: $30 \\div 10$.",
+          "why": "(22 + 8) ÷ (1 + 9) = 3 °C are missing, so 22 − 3 = 19 °C."
+        },
+        {
+          "ask": "The offset of a P controller should be a fiftieth of the distance between wanted and outside. Which loop gain does that take?",
+          "number": 49,
+          "hint": "$1 + K = 50$",
+          "why": "K = 50 − 1 = 49."
+        },
+        {
+          "ask": "A heater gives 0.5 kW for each missing degree. To hold its temperature, the room needs 1.5 kW. How many degrees are missing?",
+          "number": 3,
+          "unit": "°C",
+          "hint": "1.5 kW divided by what one degree brings.",
+          "why": "1.5 ÷ 0.5 = 3 °C."
+        },
+        {
+          "ask": "A float opens the valve of a tank in proportion: for each centimeter that the water is too low, 2 L flow in each minute. Somebody takes out 6 L each minute. How many centimeters too low does the water settle?",
+          "number": 3,
+          "unit": "cm",
+          "hint": "As much has to flow in as out.",
+          "why": "6 ÷ 2 = 3 cm."
+        },
+        {
+          "ask": "On a cold night, somebody sets a room with a P controller 3° higher, and so it has exactly the right temperature. The next day is mild. What happens?",
+          "options": [
+            "The room gets too warm",
+            "The room gets too cold",
+            "It stays right"
+          ],
+          "right": 0,
+          "why": [
+            "The house loses less now, so less is missing. The 3° that were added are too much.",
+            "For that the house would have to lose more than in the night.",
+            "The added degrees fit only the loss of that night."
+          ]
+        },
+        {
+          "ask": "A P controller heats a room. When is its offset zero?",
+          "options": [
+            "When it is as warm outside as the room should be",
+            "When the loop gain is greater than 1",
+            "When one waits long enough"
+          ],
+          "right": 0,
+          "why": [
+            "Then the house loses nothing, and no heat is needed.",
+            "The offset is the distance divided by 1 + K. For any gain something is left while heat is needed.",
+            "The offset is what is left in the end, not what is left on the way."
+          ]
+        }
+      ],
+      "keep": "A controller that gives in proportion to the error gives nothing without one. More gain makes the error that is left smaller, but not zero.",
+      "sources": [
+        "K. Iqbal, Introduction to Control Systems (LibreTexts), section 4.3: Steady-State Error Improvement",
+        "Wikipedia: Proportional–integral–derivative controller (steady-state error)"
+      ]
+    },
+    {
+      "id": "feedback-sum",
+      "title": "A ghost car that pulls",
+      "about": "Adding up past errors until none is left",
+      "minutes": 6,
+      "plain": "Integral control",
+      "also": ["pi controller", "integral action", "integrator", "cruise control", "integral windup", "anti-windup", "reset time", "ki", "accumulated error"],
+      "needs": ["feedback-offset", "spring-swing"],
+      "guess": {
+        "ask": "A cruise control pushes in proportion to the speed error, and also in proportion to the sum of all speed errors so far. The car is on a long, even hill. What speed does it have in the end?",
+        "options": [
+          "The speed that was set",
+          "A little less",
+          "It swings forever"
+        ],
+        "right": 0,
+        "then": "As long as the car is too slow, the sum grows, and with it the push. The sum stays the same only when nothing is missing."
+      },
+      "move": {
+        "visual": "engineering-feedback-ghost",
+        "say": "The dashed ghost car always drives at the wanted 25 m/s. A [d:spring] pulls the [a:car] toward it. Pull the road up at its right end.",
+        "tasks": [
+          {
+            "check": "climb",
+            "ask": "Make a hill of 6%, and wait until the car has its speed again.",
+            "done": "25 m/s again, but 12 m behind the ghost. The stretched spring gives the 600 N that the hill takes."
+          },
+          {
+            "check": "half",
+            "ask": "Stay on the hill, and halve this distance with the spring.",
+            "done": "With 100 N/m, 6 m are enough for the same 600 N."
+          },
+          {
+            "check": "level",
+            "ask": "Make the road level again, and wait.",
+            "done": "To catch up, the car had to drive faster than 25 m/s for a while."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "While the car is 1 m/s too slow, it falls back 1 m each second. So its distance to the ghost is the **sum of all errors**, the [d:area] in the diagram. Mathematically it is the integral of the error.",
+          "The **I part** of a controller pushes in proportion to this sum, like a spring. It still pushes when the error is zero. So the force for the hill is there, and no speed is missing: the offset is gone.",
+          "The price: a sum goes away only through errors of the other sign. So when the hill ends, the car has to go past the wanted speed for a while. And the stiffer the spring, the more it swings."
+        ],
+        "formula": [
+          "u = K_p \\, e + \\d{K_i \\int e \\, dt}"
+        ],
+        "terms": [
+          [
+            "$u$",
+            "What the controller gives, here the force on the car"
+          ],
+          [
+            "PI controller",
+            "One with a P part and an I part"
+          ],
+          [
+            "Windup",
+            "The sum grows on while the engine is at its limit already. Then it takes a long time to go away. Good controllers stop adding there"
+          ]
+        ],
+        "more": [
+          "The car has 1000 kg, and g is taken as 10 m/s². The P part and the air together give 300 N for each m/s of difference. The drag at 25 m/s is left out. The engine has no limit here. The road is drawn 4 times as steep as it is, and the time runs 6 times as fast. The spring is $K_i$: a PI controller moves the car exactly as a spring and a damper between it and the ghost would."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A cruise control pushes with 40 N for each meter of added-up error. A hill takes 800 N. How large is the sum in the end, in meters?",
+          "number": 20,
+          "unit": "m",
+          "hint": "The I part has to give all of the 800 N.",
+          "why": "800 ÷ 40 = 20 m."
+        },
+        {
+          "ask": "A car is 2 m/s too slow for 3 s, and then 1 m/s too slow for 4 s. How large is the sum of its errors, in meters?",
+          "number": 10,
+          "unit": "m",
+          "hint": "Speed times time, for each part.",
+          "why": "2 · 3 + 1 · 4 = 10 m. So far it is behind a car that kept the wanted speed."
+        },
+        {
+          "ask": "A loop with a PI controller has settled. The error is zero, and a motor has to push steadily. Where does this push come from?",
+          "options": [
+            "From the I part, which keeps its sum",
+            "From the P part",
+            "From nowhere: at zero error a controller gives nothing"
+          ],
+          "right": 0,
+          "why": [
+            "The sum stays as it is when nothing is added. It holds what it has collected.",
+            "The P part is proportional to the error, and that is zero.",
+            "This holds for a P controller, but not for one with a sum."
+          ]
+        },
+        {
+          "ask": "A pump with a PI controller fills a large tank. For a long time it runs at its limit and the tank isn't full yet. What happens if the controller adds up the error all the time?",
+          "options": [
+            "The level goes far past the wanted one",
+            "The level stops short of the wanted one",
+            "The pump runs faster than its limit"
+          ],
+          "right": 0,
+          "why": [
+            "The sum has become very large. It takes a long time above the wanted level until it is gone again.",
+            "At the wanted level the large sum still pushes: the pump runs on.",
+            "The controller asks for more, but the pump can't give it. So the sum grows without effect."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A car is 3 m/s too slow for 5 s, and then 1 m/s too fast for 6 s. How large is the sum of its errors (wanted minus measured), in meters?",
+          "number": 9,
+          "unit": "m",
+          "hint": "Too fast counts as negative.",
+          "why": "3 · 5 − 1 · 6 = 15 − 6 = 9 m."
+        },
+        {
+          "ask": "A PI controller has $K_p = 300$ N per m/s and $K_i = 50$ N/m. The error is 0.5 m/s now, and the sum of the errors 8 m. What force does it give, in newtons?",
+          "number": 550,
+          "unit": "N",
+          "hint": "Work out both parts, and add them.",
+          "why": "300 · 0.5 + 50 · 8 = 150 + 400 = 550 N."
+        },
+        {
+          "ask": "The I part of a heater gives 0.1 kW for each degree that was missing for an hour. In the end the heater has to give 1.2 kW with no error left. How large is the sum of the errors then, in degree hours?",
+          "number": 12,
+          "hint": "1.2 kW divided by what one degree hour brings.",
+          "why": "1.2 ÷ 0.1 = 12 degree hours, for example 3 degrees for 4 hours."
+        },
+        {
+          "ask": "An I part of 40 N/m pulls a car of 1000 kg toward its ghost, like a spring. What is the natural frequency $\\omega_0 = \\sqrt{\\frac{K_i}{m}}$, per second, as for a weight on a spring?",
+          "number": 0.2,
+          "unit": "per s",
+          "hint": "First 40 ÷ 1000.",
+          "why": "$\\sqrt{0.04} = 0.2$ per second."
+        },
+        {
+          "ask": "A cruise control with a P part only is 2 km/h too slow on a long hill. It gets an I part too, set so that it doesn't swing up. How much is missing on the same hill in the end?",
+          "options": [
+            "Nothing",
+            "1 km/h",
+            "2 km/h as before"
+          ],
+          "right": 0,
+          "why": [
+            "While something is missing, the sum grows and pushes more.",
+            "The I part doesn't stop at half: at 1 km/h the sum would still grow.",
+            "The sum adds force until nothing is missing."
+          ]
+        },
+        {
+          "ask": "The sum in an I part is positive and much larger than needed. What makes it smaller?",
+          "options": [
+            "A time with negative errors",
+            "A time with an error of zero",
+            "A larger wanted value"
+          ],
+          "right": 0,
+          "why": [
+            "Only what is negative takes something away. So the value has to be past the wanted one for a while.",
+            "Then nothing is added and nothing is taken away: the sum stays.",
+            "That makes the error more positive, and the sum grows faster."
+          ]
+        }
+      ],
+      "keep": "A controller that adds up the errors pushes on until none is left. To lose a sum that is too large, it goes past the wanted value.",
+      "sources": [
+        "Wikipedia: Proportional–integral–derivative controller (integral term, integral windup)",
+        "K. Iqbal, Introduction to Control Systems (LibreTexts), section 4.3: Steady-State Error Improvement"
+      ]
+    },
+    {
+      "id": "feedback-ahead",
+      "title": "Brake before you are there",
+      "about": "A motor that looks at the slope of the error",
+      "minutes": 6,
+      "plain": "Derivative control, PID",
+      "also": ["pid controller", "pid tuning", "derivative action", "overshoot", "servo", "robot arm", "damping ratio", "kp ki kd", "drone control"],
+      "needs": ["feedback-offset", "damping-door-closer"],
+      "guess": {
+        "ask": "A motor turns a heavy arm to a mark, without friction. It pulls the more, the farther the arm is from the mark. What does the arm do?",
+        "options": [
+          "It stops at the mark",
+          "It swings to and fro around the mark",
+          "It stops a little before the mark"
+        ],
+        "right": 1,
+        "then": "At the mark the pull is zero, but the arm arrives there with its greatest speed. So it swings on, and the same comes from the other side."
+      },
+      "move": {
+        "visual": "engineering-feedback-arm",
+        "say": "A motor turns the [a:arm] to the mark. It pulls as if the arm were where it [b:will be] soon. Pull the time along the curve, and change how far it looks ahead.",
+        "tasks": [
+          {
+            "check": "little",
+            "ask": "Set the shortest look ahead with which the arm goes past the mark by less than 3°.",
+            "done": "1.4 s. It passes by 2.8°, which is 4.6% of the 60° it came from. The damping ratio is 0.7."
+          },
+          {
+            "check": "rests",
+            "ask": "Pull the time to where the motor rests although the arm isn't at the mark yet.",
+            "done": "Up to here the motor sped the arm up. From here on it brakes, before the arm is there."
+          },
+          {
+            "check": "none",
+            "ask": "Set the shortest look ahead with which the arm doesn't pass the mark at all.",
+            "done": "2 s: critical damping, as in \"[[damping-door-closer]]\". With a still longer look ahead it only takes longer."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **D part** of a controller looks at the slope of the error. Now plus slope times $T_d$ is the [b:end of the tangent]: where the error will be after the time $T_d$, if it goes on like this.",
+          "So the pull changes sides while the arm is still on its way. Without the D part the arm would swing forever here. With it the swing is damped, as by friction.",
+          "P, I and D together are the **PID controller**: it looks at the error now, at its past, and at where it is going."
+        ],
+        "formula": [
+          "u = K_p \\left( e + \\b{T_d \\frac{de}{dt}} \\right) + K_i \\int e \\, dt",
+          "\\zeta = \\frac{\\omega_0 T_d}{2}, \\quad \\text{overshoot} = e^{-\\pi \\zeta / \\sqrt{1 - \\zeta^2}}"
+        ],
+        "terms": [
+          [
+            "$\\zeta$",
+            "The damping ratio: 0 swings forever, 1 is critical damping"
+          ],
+          [
+            "Overshoot",
+            "How far the first swing goes past the wanted value, as a fraction of the distance it had to go. The e in its formula is 2.718…, not the error"
+          ]
+        ],
+        "more": [
+          "The angle is counted from the mark, so the error is minus the angle. The arm has no friction, the motor no limit and no I part, and $\\omega_0$ is 1 per second. Measured values always flicker a little, and the slope of a flicker is steep. So a real D part is filtered, and often it isn't used at all."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The error of an arm is 10° now and shrinks by 8° each second. The controller looks 2 s ahead. Which error does it expect then, in degrees? It can be less than zero.",
+          "number": -6,
+          "unit": "°",
+          "hint": "$10 - 8 \\cdot 2$",
+          "why": "10 − 16 = −6°. The sign has changed, so the motor already brakes."
+        },
+        {
+          "ask": "With a damping ratio of 0.5 the overshoot is about 16%. An arm turns by 50° to its mark. By how many degrees does it go past?",
+          "number": 8,
+          "unit": "°",
+          "hint": "16% of 50.",
+          "why": "0.16 · 50 = 8°."
+        },
+        {
+          "ask": "A sensor flickers a little and quickly around the true value. Which part of a PID controller makes the motor tremble most from it?",
+          "options": [
+            "The D part",
+            "The I part",
+            "None: all parts only see the average"
+          ],
+          "right": 0,
+          "why": [
+            "A quick flicker is small, but its slope is steep.",
+            "The sum hardly moves: what the flicker adds it takes away at once.",
+            "A controller works with each measured value, and not with the average."
+          ]
+        },
+        {
+          "ask": "An arm is stuck 5° before its mark and doesn't move. What does the D part of its controller give?",
+          "options": [
+            "Nothing",
+            "A steady pull toward the mark",
+            "A pull that grows with time"
+          ],
+          "right": 0,
+          "why": [
+            "The error doesn't change, so its slope is zero.",
+            "This is what the P part does.",
+            "This is what the I part does: it adds up the 5° for as long as they last."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A loop has $\\omega_0 = 2$ per second and looks $T_d = 0.5$ s ahead. How large is its damping ratio $\\zeta = \\frac{\\omega_0 T_d}{2}$?",
+          "number": 0.5,
+          "hint": "2 · 0.5, divided by 2.",
+          "why": "2 · 0.5 ÷ 2 = 0.5."
+        },
+        {
+          "ask": "An arm has $\\omega_0 = 4$ per second. How far must its motor look ahead for critical damping, $\\zeta = \\frac{\\omega_0 T_d}{2} = 1$? In seconds.",
+          "number": 0.5,
+          "unit": "s",
+          "hint": "$T_d = \\frac{2}{\\omega_0}$",
+          "why": "2 ÷ 4 = 0.5 s."
+        },
+        {
+          "ask": "A PD controller gives $K_p \\left( e + T_d \\frac{de}{dt} \\right)$ with $K_p = 10$ and $T_d = 1$ s. The error is 4 and changes by −3 each second. What does it give?",
+          "number": 10,
+          "hint": "First the bracket.",
+          "why": "10 · (4 − 3 · 1) = 10 · 1 = 10."
+        },
+        {
+          "ask": "An error is 1 now and grows by 2 each second. Which error does a D part with a look ahead of 3 s expect?",
+          "number": 7,
+          "hint": "Now plus slope times time.",
+          "why": "1 + 2 · 3 = 7. So it corrects far more strongly than the error alone would ask for."
+        },
+        {
+          "ask": "A loop with a P part and a D part settles without a swing, but a steady offset is left. What helps?",
+          "options": [
+            "An I part",
+            "More D",
+            "A longer look ahead"
+          ],
+          "right": 0,
+          "why": [
+            "It adds up the offset until it is gone.",
+            "When nothing moves, the D part gives nothing, however large it is.",
+            "That is more D again. The slope of a steady offset is zero."
+          ]
+        },
+        {
+          "ask": "A driver comes up to a red light. What in the driving is like the D part of a controller?",
+          "options": [
+            "To brake earlier, the faster the line comes closer",
+            "To brake only when the line is reached",
+            "To brake a little harder after each red light that was missed"
+          ],
+          "right": 0,
+          "why": [
+            "What counts is where the car will be soon, and not only where it is.",
+            "That looks only at the error now, and the car rolls over the line.",
+            "That learns from past errors, more like a sum."
+          ]
+        }
+      ],
+      "keep": "The slope of the error tells where things are going. A controller that looks at it brakes in time.",
+      "sources": [
+        "Wikipedia: Proportional–integral–derivative controller (derivative term)",
+        "Wikipedia: Overshoot (signal) (formula for a second-order system)",
+        "K. J. Åström, R. M. Murray, Feedback Systems, 2nd edition, chapter 11: PID Control"
+      ]
+    },
+    {
+      "id": "feedback-late",
+      "title": "News from the end of the belt",
+      "about": "How a delay turns a correction into a swing",
+      "minutes": 6,
+      "plain": "Dead time in a control loop",
+      "also": ["time delay", "transport delay", "dead time", "lag", "ultimate gain", "ziegler nichols", "latency", "delay differential equation", "bullwhip effect"],
+      "needs": ["feedback-shower", "feedback-offset"],
+      "guess": {
+        "ask": "Grain runs over a long belt into a bin. The gate at the start of the belt opens the more, the lower the level in the bin is. What may happen if the belt gets longer?",
+        "options": [
+          "The level swings up and down",
+          "The level settles lower than before",
+          "The bin fills more slowly, but otherwise nothing changes"
+        ],
+        "right": 0,
+        "then": "When the bin is full enough, the belt is still loaded with too much grain. When it is too full, too little is on its way."
+      },
+      "move": {
+        "visual": "engineering-feedback-belt",
+        "say": "The [e:gate] opens when the [a:level] in the bin is low. But its grain arrives only after its way along the belt. Pull the gate.",
+        "tasks": [
+          {
+            "check": "swings",
+            "ask": "Leave the gain at 0.4. Move the gate away until the level keeps swinging.",
+            "done": "With 4 s or more, each correction arrives when it no longer fits."
+          },
+          {
+            "check": "gentle",
+            "ask": "Leave the gate 4 s away or more. Stop the swing with the gain.",
+            "done": "With news this late, only gentle corrections are possible. The level needs longer to get back."
+          },
+          {
+            "check": "near",
+            "ask": "Take a gain of 0.4 again, and find a place for the gate without a swing.",
+            "done": "At 1 s or less. A short delay allows a quick correction."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The time from a correction to its effect is a **dead time**. In this time the gate goes on giving too much, because it can't see what is already on the belt.",
+          "What counts here is the gain times the delay. Up to $\\frac{1}{e} \\approx 0.37$ the level comes back without a swing. Up to $\\frac{\\pi}{2} \\approx 1.57$ it swings, and the swings die away. Beyond that they grow, until the gate runs into its limits, shut and wide open.",
+          "At the limit, a swing lasts exactly four times as long as the delay. So a steady swing at the limit tells how late the news is."
+        ],
+        "formula": [
+          "\\frac{dy}{dt} = k \\cdot \\left( r - y(t - L) \\right)",
+          "k \\cdot L < \\frac{\\pi}{2}"
+        ],
+        "terms": [
+          [
+            "$L$",
+            "The delay. Twice the delay allows half the gain"
+          ],
+          [
+            "$k$",
+            "The gain: how fast the level is corrected for each meter that is missing"
+          ]
+        ],
+        "more": [
+          "A steady swing $e^{i \\omega t}$ in the equation: $i\\omega = -k \\, e^{-i\\omega L}$. This holds for $\\omega L = \\frac{\\pi}{2}$ and $k = \\omega$, so a swing lasts $\\frac{2\\pi}{\\omega} = 4L$. Coming back like $e^{-at}$ takes $kL = aL \\, e^{-aL}$, at most $\\frac{1}{e}$. Without grain the level falls by 0.3 m each second. At the start it is 0.3 m too low. \"No swing\" is said up to 0.4, where it passes by less than 1 mm."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A P controller fills a bin over a belt: gain 0.5 per second, delay 2 s. The level rises and falls with the difference between what comes in and what goes out. What does it do after a disturbance?",
+          "options": [
+            "It swings, and the swings die away",
+            "It comes back without a swing",
+            "It swings more and more"
+          ],
+          "right": 0,
+          "why": [
+            "0.5 · 2 = 1. That lies between 0.37 and 1.57.",
+            "For that the product would have to be 0.37 or less.",
+            "For that the product would have to be greater than 1.57."
+          ]
+        },
+        {
+          "ask": "A P controller fills a tank through a long pipe. At the limit of stability, the level swings steadily. The delay is 3 s. How long does one swing last, in seconds?",
+          "number": 12,
+          "unit": "s",
+          "hint": "Four times the delay.",
+          "why": "4 · 3 = 12 s."
+        },
+        {
+          "ask": "A level is controlled with a gain of 0.6 per second. Then the belt is made twice as long. Which gain gives a loop that is as far from its limit as before?",
+          "number": 0.3,
+          "unit": "per s",
+          "hint": "The product of gain and delay has to stay the same.",
+          "why": "Twice the delay, half the gain: 0.3 per second."
+        },
+        {
+          "ask": "In a rolling mill, a sensor measures how thick the sheet is, and the rolls are corrected. Where should the sensor be?",
+          "options": [
+            "Close behind the rolls",
+            "Far behind, where the sheet has cooled",
+            "Where it is doesn't matter, if it is exact"
+          ],
+          "right": 0,
+          "why": [
+            "The shorter the way to the sensor, the shorter the delay, and the quicker the loop may correct.",
+            "There it would measure what the rolls did long ago.",
+            "An exact value that comes too late makes the loop swing."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A P controller holds the level of a tank, and its corrections arrive 0.5 s late. At which gain do the swings no longer die away? Take 1.57 for π/2, and give it per second, with two decimals.",
+          "number": 3.14,
+          "unit": "per s",
+          "hint": "At the limit, gain times delay is π/2.",
+          "why": "1.57 ÷ 0.5 = 3.14 per second."
+        },
+        {
+          "ask": "A belt is 6 m long and moves at 1.5 m/s. How long is the delay, in seconds?",
+          "number": 4,
+          "unit": "s",
+          "hint": "Distance divided by speed.",
+          "why": "6 ÷ 1.5 = 4 s."
+        },
+        {
+          "ask": "The level in a bin at the end of a belt swings steadily, right at the limit of stability. Each swing lasts 20 s. How long is the delay, in seconds?",
+          "number": 5,
+          "unit": "s",
+          "hint": "One swing is four delays.",
+          "why": "20 ÷ 4 = 5 s."
+        },
+        {
+          "ask": "Ziegler and Nichols had a rule: raise the gain of a P controller until the loop swings steadily, then take half of it. A loop swings steadily at a gain of 0.8. Which gain does the rule give?",
+          "number": 0.4,
+          "hint": "Half of it.",
+          "why": "0.8 ÷ 2 = 0.4."
+        },
+        {
+          "ask": "The level in a bin at the end of a belt swings up. Gain and place of the gate must stay. What helps?",
+          "options": [
+            "A faster belt",
+            "A slower belt",
+            "A larger bin of the same width"
+          ],
+          "right": 0,
+          "why": [
+            "The grain arrives sooner, so the delay gets shorter.",
+            "That makes the delay longer.",
+            "Taller walls change neither the delay nor how fast the level rises."
+          ]
+        },
+        {
+          "ask": "A shop orders each week what is missing in its store. The goods arrive after six weeks, and the stock swings wildly. What helps?",
+          "options": [
+            "Count what is on its way as if it were there",
+            "Order twice what is missing",
+            "Look at the stock every day"
+          ],
+          "right": 0,
+          "why": [
+            "Then the same gap isn't ordered six times.",
+            "That is more gain with the same delay, and the swings get larger.",
+            "The gap is seen sooner, but it is still ordered again and again until the first goods arrive."
+          ]
+        }
+      ],
+      "keep": "A late correction can make a loop swing. The longer the delay, the gentler the corrections have to be.",
+      "sources": [
+        "Z. J. Wang, On the instability and critical damping conditions, kτ = 1/e and kτ = π/2 (arXiv 1404.4763)",
+        "Wikipedia: Delay differential equation (characteristic equation)",
+        "Wikipedia: Ziegler–Nichols method",
+        "K. J. Åström, R. M. Murray, Feedback Systems, 2nd edition, chapter 11: PID Control"
+      ]
+    }
+  ]
+}
