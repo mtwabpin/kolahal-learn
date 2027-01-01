@@ -1,0 +1,813 @@
+{
+  "id": "hash-inside",
+  "title": "Hash tables, inside",
+  "about": "What a dictionary does when keys meet, when it gets full, and when it grows",
+  "level": "Grades 10 and up",
+  "lessons": [
+    {
+      "id": "hash-chains",
+      "title": "Two in one place",
+      "about": "Pull keys into sixteen places, and see how soon two meet",
+      "minutes": 5,
+      "plain": "Separate chaining",
+      "also": [
+        "hash collision",
+        "collision resolution",
+        "linked list buckets",
+        "birthday problem",
+        "load factor",
+        "hash map inside"
+      ],
+      "needs": ["hash-table"],
+      "guess": {
+        "ask": "A hash table has 16 places, and its rule spreads the keys as if by chance. With how many keys is it about as likely as not that two share a place?",
+        "options": ["5", "9", "16"],
+        "right": 0,
+        "fixed": true,
+        "then": "Each new key can meet any of those that are there already. With 5 keys there are 10 pairs, and the chance is about 50%."
+      },
+      "move": {
+        "visual": "programming-hash-chains",
+        "say": "Pull the [e:handle] to the right, and the keys go into the table. The number on each square says how many looks it takes to find that key.",
+        "tasks": [
+          {
+            "check": "meet",
+            "ask": "Pull in as many keys as it takes until two share a place for the first time.",
+            "done": "Most places are still empty, and two keys have met already. [b:The second one] hangs below the first."
+          },
+          {
+            "check": "even",
+            "ask": "Pull in 16 keys: as many as there are places.",
+            "done": "One for each would be possible, but chance doesn't share out evenly. Some places have two or three, others none."
+          },
+          {
+            "check": "all",
+            "ask": "Pull in all 32.",
+            "done": "That is two keys for each place. Some chains are much longer, and yet a key takes about 2 looks on average."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Two keys in one place are a **collision**. With keys that nobody knows in advance they have to be expected, long before the table is full. So a table needs a plan for them.",
+          "One plan is a **chain**: each place keeps a short list. To find a key, work out its place, then go along the chain and compare each key with the one you look for.",
+          "How long that takes depends on how many keys there are for each place, and not on how many there are in all. With a million keys in a million places a search is about as short as with ten in ten."
+        ],
+        "code": [
+          "def find(table, key):",
+          "    i = hash(key) % len(table)",
+          "    for k, value in table[i]:",
+          "        if k == key:",
+          "            return value",
+          "    return None"
+        ],
+        "formula": "\\text{looks} \\approx 1 + \\frac{\\text{keys}}{2 \\cdot \\text{places}}",
+        "more": [
+          "The formula is for a key that is in the table, with a rule that spreads keys as if by chance.",
+          "The keys in the drawing are short texts, such as d1, d2, d3. Their hash is worked out with FNV-1a and then mixed once more. We chose four sets of keys that are near the average."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A hash table with chains has 1000 places and 3000 keys, spread as if by chance. On average, how many keys are in a chain?",
+          "number": 3,
+          "hint": "Share the keys among the places.",
+          "why": "3000 ÷ 1000 = 3."
+        },
+        {
+          "ask": "In a hash table with chains, a key is looked up that isn't there. When does the search end?",
+          "options": [
+            "When it is through the chain of this one place",
+            "When it is through all places",
+            "At the first key that is different"
+          ],
+          "right": 0,
+          "why": [
+            "If the key were in the table, it would have to be in this chain.",
+            "The hash says which place it would have. The others can't have it.",
+            "The one it looks for could be farther down the chain."
+          ]
+        },
+        {
+          "ask": "Why does each entry keep the key, and not only the value?",
+          "options": ["To tell keys apart that share a place", "To work out the place faster", "To keep the chain sorted"],
+          "right": 0,
+          "why": [
+            "Without the key, nobody could say which value of the chain is the right one.",
+            "The place is worked out from the key that is looked for.",
+            "The chain here has the order in which the keys came."
+          ]
+        },
+        {
+          "ask": "A hash table with chains has 100 places and 100 keys. A key that is there takes about 1 + keys / (2 · places) looks. How many is that?",
+          "number": 1.5,
+          "hint": "Put 100 in for both.",
+          "why": "1 + 100 / 200 = 1.5."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Five keys have the hash values 12, 7, 20, 15 and 4. The table has 8 places, and the place is the remainder after dividing by 8. How many keys are in the longest chain?",
+          "number": 3,
+          "hint": "Work out the five remainders.",
+          "why": "12, 20 and 4 leave 4. 7 and 15 leave 7. So the longest chain has 3."
+        },
+        {
+          "ask": "A hash table with chains has 4 places. They have 3, 0, 1 and 2 keys. The first key of a chain takes 1 look, the second 2, and so on. How many looks does a key take on average, if each is looked for once?",
+          "within": 0.01,
+          "number": 1.67,
+          "hint": "Add up the looks of all six keys, then divide by 6. Round to two places.",
+          "why": "(1 + 2 + 3) + 1 + (1 + 2) = 10 looks for 6 keys: 10 / 6 ≈ 1.67."
+        },
+        {
+          "ask": "A hash table has 365 places. How many keys does it take until it is more likely than not that two share a place?",
+          "fixed": true,
+          "options": ["23", "183", "365"],
+          "right": 0,
+          "why": [
+            "This is the birthday problem: with 23 people it is more likely than not that two have the same birthday.",
+            "With 183 keys it is almost certain.",
+            "Only with 366 it is certain, but the chance passes one half much earlier."
+          ]
+        },
+        {
+          "ask": "The number of keys in a hash table with chains has doubled, and so has the number of places. The rule still spreads them well. What about the time to find a key?",
+          "options": ["It stays about the same", "It doubles", "It is halved"],
+          "right": 0,
+          "why": [
+            "There are as many keys for each place as before.",
+            "It would, if the places were still as few.",
+            "The chains are as long as before."
+          ]
+        },
+        {
+          "ask": "A hash table with chains has 50 places, but its rule gives each key the place 7. There are 40 keys. How many keys does a search compare until it knows that a new key is not there?",
+          "number": 40,
+          "hint": "How long is the one chain?",
+          "why": "All 40 are in one chain, and each has to be compared. It is a list then, no longer a table."
+        },
+        {
+          "ask": "A hash table has 16 places and 16 keys, spread as if by chance. What is to be expected?",
+          "options": ["About a third of the places are empty", "Each place has one key", "All keys are in a few places"],
+          "right": 0,
+          "why": [
+            "Each place is missed by one key with the chance 15/16, and by all 16 with about 0.36.",
+            "That is possible, but very unlikely.",
+            "Some places have two or three, but most keys are spread out."
+          ]
+        }
+      ],
+      "keep": "Keys meet long before a table is full. A chain at each place keeps them, and stays short as long as there are enough places.",
+      "sources": [
+        "Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 3.4: Hash Tables",
+        "Wikipedia: Birthday problem"
+      ]
+    },
+    {
+      "id": "hash-next-free",
+      "title": "The next free place",
+      "about": "Put keys in, take one out, and lose another",
+      "minutes": 6,
+      "plain": "Open addressing, linear probing",
+      "also": [
+        "tombstone",
+        "deleting from a hash table",
+        "closed hashing",
+        "probe sequence",
+        "lazy deletion",
+        "hash table without lists"
+      ],
+      "needs": ["hash-chains"],
+      "guess": {
+        "ask": "A hash table without chains puts a key into the next free place when its own is taken. What can go wrong when a key is taken out?",
+        "options": [
+          "Another key can't be found any more",
+          "Nothing, a place is free again",
+          "The table is too large afterwards"
+        ],
+        "right": 0,
+        "then": "A search ends at an empty place. If there is a new gap on the way to a key, the search stops too early."
+      },
+      "move": {
+        "visual": "programming-hash-next-free",
+        "say": "The last digit of a key is its place. If that is taken, it goes to the next free one. Pull the [d:green key] down into the table.",
+        "tasks": [
+          {
+            "check": "in",
+            "ask": "Put the waiting keys in, until 27, 38 and 57 are all in the table.",
+            "done": "The small numbers show the last way. A key whose own place is taken goes on to the next, and from 9 on to 0."
+          },
+          {
+            "check": "lost",
+            "ask": "With \"Leave it empty\": pull 38 out at the top. Then tap 57 to look it up.",
+            "done": "The search came to an empty place and stopped. The key is in the table, and can't be found."
+          },
+          {
+            "check": "mark",
+            "ask": "Choose \"Leave a mark\", which fills the table again. Take 38 out again, and look 57 up.",
+            "done": "A mark says: there was one here, go on. So the key behind it is found."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Here each place holds one key at most, and there are no chains. If the place is taken, look at the next one, and the next, until one is free. This is **linear probing**.",
+          "A search goes the same way. It ends when it finds the key, or at [c:an empty place]: the key would have been put there, so it isn't in the table.",
+          "So a place that is made empty breaks the way for others. A mark keeps it whole. Searches go past it, and a new key may take its place."
+        ],
+        "code": [
+          "def find(table, key):",
+          "    i = hash(key) % len(table)",
+          "    while table[i] is not None:",
+          "        if table[i] == key:",
+          "            return i",
+          "        i = (i + 1) % len(table)",
+          "    return None"
+        ],
+        "terms": [
+          ["Tombstone", "A common name for the mark that a key leaves when it is taken out"]
+        ],
+        "more": [
+          "The program needs at least one empty place, or a search for a missing key would never end. Marks don't count as empty, so a table with many of them has to be rebuilt at some point. Instead of a mark, the keys behind the gap can also be moved up.",
+          "Python's dictionary has no chains either and leaves such marks (source code of CPython 3.13). But it doesn't take the next place: it jumps, by a rule that uses more of the hash."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A table has 10 places, 0 to 9. A key goes to the place of its last digit, or to the next free one. Places 3, 4 and 5 are taken. Where does the key 83 go?",
+          "number": 6,
+          "hint": "Begin at its own place, and go on until one is free.",
+          "why": "3, 4 and 5 are taken, so it is place 6."
+        },
+        {
+          "ask": "A table has 10 places, 0 to 9. A key goes to the place of its last digit, or to the next free one, and after 9 comes 0. Places 8, 9 and 0 are taken. How many places are looked at until the key 18 is in, counting the free one too?",
+          "number": 4,
+          "hint": "Count each place from 8 on.",
+          "why": "8, 9, 0 and then 1, which is free: 4 places."
+        },
+        {
+          "ask": "In a table with linear probing, a search comes to an empty place where no key has ever been. What does it know?",
+          "options": ["The key isn't in the table", "The key is farther on", "The key was taken out"],
+          "right": 0,
+          "why": [
+            "If it had come this way, it would have been put here.",
+            "It would have taken this free place.",
+            "That may be, or it was never there. The empty place doesn't say."
+          ]
+        },
+        {
+          "ask": "In a hash table with linear probing, keys that are taken out leave a mark. What is the price of that?",
+          "options": ["Searches have to go past the marks", "The place can never be used again", "Keys behind a mark are lost"],
+          "right": 0,
+          "why": [
+            "A table with many marks is as slow as a full one.",
+            "A new key may take the place of a mark.",
+            "The mark is there so that they aren't."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A table has 10 places, 0 to 9. A key goes to the place of its last digit, or to the next free one. The keys 21, 31, 42 and 41 are put into the empty table, in this order. In which place is 41?",
+          "number": 4,
+          "hint": "Where do 31 and 42 end up?",
+          "why": "21 in 1, 31 in 2, 42 in 3, as 2 is taken. For 41 the places 1, 2 and 3 are taken, so it is 4."
+        },
+        {
+          "ask": "A table has 10 places. A key goes to the place of its last digit, or to the next free one. 14, 24 and 34 were put in, in this order. Then 24 is taken out, and its place is left empty. What happens?",
+          "options": ["34 isn't found any more", "14 isn't found any more", "All are still found"],
+          "right": 0,
+          "why": [
+            "34 is in place 6. The search begins at 4 and stops at the empty place 5.",
+            "14 is in place 4, where the search begins.",
+            "The gap at 5 lies on the way to 34."
+          ]
+        },
+        {
+          "ask": "A table has 10 places. A key goes to the place of its last digit, or to the next free one. 15, 25 and 35 were put in, in this order. 25 was taken out and left a mark. How many places are looked at to find 35, counting the one with the mark?",
+          "number": 3,
+          "hint": "At which place does the search begin, and where is 35?",
+          "why": "Place 5 with 15, place 6 with the mark, place 7 with 35."
+        },
+        {
+          "ask": "A table has 10 places, 0 to 9. A key goes to the place of its last digit, or to the next free one, and after 9 comes 0. The keys 9, 19, 29 are put into the empty table, in this order. In which place is 29?",
+          "number": 1,
+          "hint": "Where does 19 go, when 9 is taken?",
+          "why": "9 in 9, 19 in 0, 29 in 1."
+        },
+        {
+          "ask": "What is true for both kinds of hash tables, with chains and with the next free place?",
+          "options": ["Keys have to be compared", "There can be more keys than places", "A key always is in its own place"],
+          "right": 0,
+          "why": [
+            "The place alone doesn't say which key is there.",
+            "That works only with chains. Without them each place holds one key.",
+            "Without chains, a key can be a few places farther on."
+          ]
+        },
+        {
+          "ask": "In a table with linear probing, all places are taken, and none is empty. Someone looks for a key that isn't there. What does this code do?",
+          "code": [
+            "i = hash(key) % len(table)",
+            "while table[i] is not None:",
+            "    if table[i] == key:",
+            "        return i",
+            "    i = (i + 1) % len(table)",
+            "return None"
+          ],
+          "options": ["It goes round forever", "It gives back `None`", "It gives back the first place"],
+          "right": 0,
+          "why": [
+            "It only stops at an empty place or at the key, and there is neither.",
+            "For that it would have to come to an empty place.",
+            "It gives back a place only if the key is there."
+          ]
+        }
+      ],
+      "keep": "If a place is taken, take the next free one. A search ends at an empty place, so a key that is taken out must not leave a plain gap.",
+      "sources": [
+        "Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 3.4: Hash Tables",
+        "CPython 3.13, source code: Objects/dictobject.c",
+        "Wikipedia: Linear probing"
+      ],
+      "until": "2029"
+    },
+    {
+      "id": "hash-too-full",
+      "title": "When it gets too full",
+      "about": "Fill a table to 90%, and watch the looks shoot up",
+      "minutes": 5,
+      "plain": "Load factor",
+      "also": [
+        "primary clustering",
+        "hash table performance",
+        "knuth linear probing",
+        "why dictionaries use memory",
+        "0.75 load factor",
+        "hash table slow"
+      ],
+      "needs": ["hash-next-free"],
+      "guess": {
+        "ask": "A hash table puts keys into the next free place. It is half full, and a missing key costs 2.5 looks. About how many is it when the table is 90% full?",
+        "options": ["5", "10", "50"],
+        "right": 2,
+        "fixed": true,
+        "then": "The full places grow together into long runs, and a search has to go to the end of its run."
+      },
+      "move": {
+        "visual": "programming-hash-too-full",
+        "say": "Above is a table with 1600 places. In [c:red] parts, a search for a missing key takes 20 looks or more. Pull the [e:point] to fill the table.",
+        "tasks": [
+          {
+            "check": "half",
+            "ask": "Fill it to 50%.",
+            "done": "2.5 looks for a missing key, 1.5 for one that is there. Half of the room is unused, and that is what makes it fast."
+          },
+          {
+            "check": "five",
+            "ask": "How full may it be, if a missing key should take about 5 looks?",
+            "done": "About two thirds. From here on, the curve gets steeper and steeper."
+          },
+          {
+            "check": "ninety",
+            "ask": "Now 90%.",
+            "done": "Over 50 looks for a missing key. From 50% to 90% the table took less than twice as many keys, and a search for a missing one got 20 times as long."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The number of keys divided by the number of places is the **load factor** α of a table. Here it goes from 0 to 1, with chains it can be larger. It decides how fast the table is, more than the number of keys does.",
+          "With the next free place, full places form runs. A long run is hit more often than a short one, and each hit makes it longer by one. So long runs grow fastest, and join with others. This is called **clustering**.",
+          "That is why tables don't wait until they are full. They move to a larger one while there is still room."
+        ],
+        "formula": [
+          "\\c{\\text{missing}} \\approx \\frac{1}{2} \\left( 1 + \\frac{1}{(1 - \\alpha)^2} \\right)",
+          "\\d{\\text{there}} \\approx \\frac{1}{2} \\left( 1 + \\frac{1}{1 - \\alpha} \\right)"
+        ],
+        "more": [
+          "The formulas are by Donald Knuth, for large tables and a rule that spreads keys as if by chance. In a small table, chance makes a difference: of many tables made by chance, we took one that is close to the formula. The mean for 1600 places is lower near the end: about 44 looks at 90%.",
+          "Python's dictionary grows when two thirds are full (source code of CPython 3.13). Java's `HashMap`, which has chains, grows at 0.75 if nothing else is set (documentation of Java 21)."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a hash table with linear probing, a missing key takes about ½ · (1 + 1 / (1 − α)²) looks. How many is that for α = 0.8?",
+          "number": 13,
+          "hint": "First 1 − 0.8, then its square, then 1 divided by that.",
+          "why": "0.2² = 0.04, and 1 / 0.04 = 25. Then (1 + 25) / 2 = 13."
+        },
+        {
+          "ask": "In a table with linear probing, there is a run of 6 full places and elsewhere a single full place. Two or more empty places follow each. All places are hit equally often. Which run is more likely to grow with the next key?",
+          "options": ["The run of 6", "The single one", "Both equally"],
+          "right": 0,
+          "why": [
+            "A key that hits any of its 6 places, or the empty one behind, makes it longer: 7 places against 2.",
+            "Only 2 of the places make it longer.",
+            "The long one offers more places to hit."
+          ]
+        },
+        {
+          "ask": "A table has 1000 places and should be at most 70% full. How many keys may it have?",
+          "number": 700,
+          "hint": "Take 70% of the places.",
+          "why": "0.7 · 1000 = 700."
+        },
+        {
+          "ask": "A hash table with linear probing is 95% full and slow. What helps most?",
+          "options": ["A table with twice as many places", "Sorting the keys", "Writing the search in a faster language"],
+          "right": 0,
+          "why": [
+            "Then it is less than half full, and a search takes fewer than 3 looks on average.",
+            "The place follows from the hash, not from an order.",
+            "It makes each look faster, but there are still about 200 for a missing key."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In a hash table with linear probing, a key that is there takes about ½ · (1 + 1 / (1 − α)) looks. How many is that for α = 0.9?",
+          "number": 5.5,
+          "hint": "What is 1 divided by 0.1?",
+          "why": "1 / 0.1 = 10, and (1 + 10) / 2 = 5.5."
+        },
+        {
+          "ask": "In a hash table with linear probing, a missing key takes about ½ · (1 + 1 / (1 − α)²) looks. How many is that for α = 0.75?",
+          "number": 8.5,
+          "hint": "1 − 0.75 is a quarter. What is its square?",
+          "why": "0.25² = 1/16, so (1 + 16) / 2 = 8.5."
+        },
+        {
+          "ask": "A hash table takes 48 keys at most, as it may be two thirds full and no more. How many places does the table have?",
+          "number": 72,
+          "hint": "48 is two thirds of the number.",
+          "why": "48 / 2 = 24 is one third, so 3 · 24 = 72."
+        },
+        {
+          "ask": "In a table with linear probing, why does a missing key take more looks than one that is there?",
+          "options": ["It has to go to the end of the run", "It is compared more slowly", "It is looked for in all places"],
+          "right": 0,
+          "why": [
+            "Only an empty place tells that it isn't there. A key that is there often comes before the end.",
+            "Each comparison is the same.",
+            "The search ends at the first empty place."
+          ]
+        },
+        {
+          "ask": "Someone wants to save memory and lets a table with linear probing fill up to 99%. What happens?",
+          "options": ["A missing key takes thousands of looks", "The table is as fast as before", "Keys get lost"],
+          "right": 0,
+          "why": [
+            "(1 + 1 / 0.01²) / 2 is about 5000, in a table that is large enough.",
+            "The looks depend on how full it is, and near 100% they shoot up.",
+            "Each key still has its place. It only takes longer to find."
+          ]
+        },
+        {
+          "ask": "A hash table with chains has 4 keys for every 5 places. What is its load factor, as a decimal number?",
+          "number": 0.8,
+          "hint": "The load factor is keys divided by places.",
+          "why": "4 / 5 = 0.8."
+        }
+      ],
+      "keep": "A table that uses the next free place is fast because part of it stays empty. Close to full, the looks for each search shoot up.",
+      "sources": [
+        "Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 3.4: Hash Tables (average cost of linear probing)",
+        "CPython 3.13, source code: Objects/dictobject.c",
+        "Java SE 21 documentation: java.util.HashMap"
+      ],
+      "until": "2029"
+    },
+    {
+      "id": "hash-larger-house",
+      "title": "Moving to a larger house",
+      "about": "Pull the floor of a table down, and see who moves",
+      "minutes": 6,
+      "plain": "Resizing and rehashing",
+      "also": ["rehash", "table doubling", "amortized cost", "dynamic resizing", "power of two size", "why doubling"],
+      "needs": ["hash-too-full", "binary-lamps"],
+      "guess": {
+        "ask": "A hash table gets twice as many places. Can the keys stay where they are?",
+        "options": [
+          "No, for each one the place has to be worked out again",
+          "Yes, the new places are only added at the end",
+          "Yes, if the table isn't full"
+        ],
+        "right": 0,
+        "then": "The place is the remainder by the number of places. With a different number, many keys get a different place, and a search would look for them there."
+      },
+      "move": {
+        "visual": "programming-hash-larger",
+        "say": "Each key shows its hash, a number in binary. With 8 places, the [a:last three digits] say the place. Put keys in until it is three quarters full.",
+        "tasks": [
+          {
+            "check": "two",
+            "ask": "Put keys in until no more go in. Then pull the [e:floor] down for 16 places.",
+            "done": "Each key stayed in its column. The fourth digit from the right decides: with 0 it stays, with 1 it goes [b:one row down]."
+          },
+          {
+            "check": "four",
+            "ask": "Go on until it is too full again, and pull the floor down to 32 places.",
+            "done": "Now one more digit counts. All keys had to be handled again, but there is room for twice as many until the next time. That no two share a place now is luck."
+          },
+          {
+            "check": "back",
+            "ask": "Pull the floor up again by one step.",
+            "done": "One digit less counts, and the keys go back to where they were with so many places."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "When a table gets too full, it is rebuilt with twice as many places, and all keys go over. This is **rehashing**. If the number of places is a power of two, the place is the last digits of the hash in binary, and one digit more counts after each doubling.",
+          "One such move is long. But it is rare: after it, as many keys go in as were moved, before the next one comes. All moves together handle fewer than two keys for each one that was put in.",
+          "If the table grew by 8 places each time, a move would come after every 6 keys, each with more keys than the last."
+        ],
+        "code": [
+          "def grow(table):",
+          "    n = 2 * len(table)",
+          "    larger = [[] for _ in range(n)]",
+          "    for chain in table:",
+          "        for key, value in chain:",
+          "            i = hash(key) % n",
+          "            entry = (key, value)",
+          "            larger[i].append(entry)",
+          "    return larger"
+        ],
+        "formula": "6 + 12 + 24 + 48 = 90 < 2 \\cdot 48",
+        "more": [
+          "The formula is for a table that begins with 8 places and grows at three quarters: moves with 6, 12, 24 and 48 keys. Counting cost like this, spread over all steps, is called amortized.",
+          "The 16 hashes in the drawing have only 5 digits and are all different, so with 32 places no two can meet. In real tables some keys still do after each doubling. Java's `HashMap` works like this (source code of Java 21). A program that must never pause can move a few keys at a time, and look in both tables meanwhile."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A hash table has 8 places and gets 16. The place is the remainder of the hash by the number of places. A key has the hash 29. In which place is it afterwards?",
+          "number": 13,
+          "hint": "What is left of 29 after dividing by 16?",
+          "why": "29 − 16 = 13. Before, it was 29 − 24 = 5, and 5 + 8 = 13."
+        },
+        {
+          "ask": "A hash table grows from 16 to 32 places. The place is the remainder of the hash by the number of places. A key was in place 3. Where can it be now?",
+          "options": ["In 3 or 19", "In 3 or 6", "In any of the 32"],
+          "right": 0,
+          "why": [
+            "The remainder by 32 is the one by 16, or 16 more.",
+            "The place isn't doubled. 6 leaves another remainder by 16.",
+            "Its remainder by 16 is still 3, and among 0 to 31 only 3 and 19 have that."
+          ]
+        },
+        {
+          "ask": "A table with 8 places doubles whenever more than 6, 12, 24, 48, … keys would be in it. Each time all keys in it are handled again. 30 keys were put in, one after another. How many times was a key handled again in all?",
+          "number": 42,
+          "hint": "With how many keys did it double, up to 30?",
+          "why": "It doubled with 6, with 12 and with 24 keys: 6 + 12 + 24 = 42."
+        },
+        {
+          "ask": "A program puts a million keys into a dictionary. Most take a fraction of a microsecond, a few take many milliseconds. What is happening in those few?",
+          "options": ["The table moves to a larger one", "The key is very long", "Two keys have the same value"],
+          "right": 0,
+          "why": [
+            "All keys there so far are handled at once. That becomes rarer and rarer, and longer each time.",
+            "Then it would depend on the key. Here it comes at a certain number of keys.",
+            "Values play no part in finding a place."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A hash in binary is 110101. A table has 8 places, and the last three digits say the place. Which place is it, as a decimal number?",
+          "number": 5,
+          "hint": "Which number is 101 in binary?",
+          "why": "101 is 4 + 1 = 5."
+        },
+        {
+          "ask": "A hash in binary is 110101. A table has 32 places, and the last five digits say the place. Which place is it, as a decimal number?",
+          "number": 21,
+          "hint": "Which number is 10101 in binary?",
+          "why": "10101 is 16 + 4 + 1 = 21."
+        },
+        {
+          "ask": "Four keys have the hashes 3, 11, 19 and 27. In a table with 8 places, all are in place 3. How many share a place when the table has 16?",
+          "options": ["Two and two", "Still all four", "None"],
+          "right": 0,
+          "why": [
+            "3 and 19 leave 3 by 16. 11 and 27 leave 11.",
+            "Their fourth binary digits differ.",
+            "That takes 32 places."
+          ]
+        },
+        {
+          "ask": "A table grows by 8 places each time instead of doubling. It moves with 6, 12, 18, 24 and 30 keys in it, and each time all are handled again. How many times is a key handled again in all?",
+          "number": 90,
+          "hint": "Add up the five numbers.",
+          "why": "6 + 12 + 18 + 24 + 30 = 90. With doubling, 30 keys would be handled 6 + 12 + 24 = 42 times."
+        },
+        {
+          "ask": "You know that 10 000 keys will go into a table. Why tell it so at the start, if the language allows that?",
+          "options": ["Then it doesn't have to move on the way", "Then no two keys share a place", "Then it needs no hash"],
+          "right": 0,
+          "why": [
+            "It gets enough places at once. Java's `HashMap`, for example, can be told how many places to begin with.",
+            "Keys still meet, as the rule spreads them by chance.",
+            "The place is worked out from the hash in any case."
+          ]
+        },
+        {
+          "ask": "A hash table doubles from 64 to 128 places. Its hashes are spread as if by chance, and it has 48 keys. About how many of them get another place?",
+          "number": 24,
+          "hint": "One more binary digit decides. How often is it a 1?",
+          "why": "The digit is 1 for about half of them: 48 / 2 = 24."
+        }
+      ],
+      "keep": "A table that gets too full doubles, and every key finds its place again. As it doubles, such moves are rare, and cheap on average.",
+      "sources": [
+        "OpenJDK 21, source code: java.util.HashMap, resize()",
+        "Java SE 21 documentation: java.util.HashMap",
+        "Thomas H. Cormen and others, Introduction to Algorithms, chapter Amortized Analysis"
+      ],
+      "until": "2029"
+    },
+    {
+      "id": "hash-same-place",
+      "title": "Keys that all want the same",
+      "about": "Pull one key round a ring, and pile up all the others",
+      "minutes": 6,
+      "plain": "Bad hash functions",
+      "also": [
+        "hash function design",
+        "prime table size",
+        "hash flooding",
+        "siphash",
+        "hash seed",
+        "pythonhashseed",
+        "fibonacci hashing",
+        "clustering of keys"
+      ],
+      "needs": ["hash-larger-house", "remainder-number-spiral"],
+      "guess": {
+        "ask": "The keys are 0, 8, 16, 24 and so on, 16 in all. The table has 16 places, and the place is the remainder after dividing by 16. How many places are used?",
+        "options": ["2", "8", "16"],
+        "right": 0,
+        "fixed": true,
+        "then": "The remainder is 0 or 8 for each of them. The table is as large as before, but 14 of its places stay empty."
+      },
+      "move": {
+        "visual": "programming-hash-same-place",
+        "say": "16 keys, each the same step from the one before. The place is the remainder. Pull the [e:second key] round the ring, and all others follow.",
+        "tasks": [
+          {
+            "check": "two",
+            "ask": "With 16 places: find the step that piles all keys up in only 2 places.",
+            "done": "Half of 16. Keys from a computer often have such steps: addresses in memory, or rounded sizes."
+          },
+          {
+            "check": "prime",
+            "ask": "Leave the step at 8, and choose 17.",
+            "done": "16 of 17 places are used, and no two keys meet. 17 is prime, so with each step from 1 to 15 it has only the divisor 1 in common."
+          },
+          {
+            "check": "mix",
+            "ask": "Step 8 again, now with \"16 mixed\".",
+            "done": "The same keys and as many places as at first. But each key was multiplied by a large odd number before, and they spread."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The remainder keeps a pattern that is in the keys. If the step and the number of places have a divisor in common that is larger than 1, only some of the places are ever used.",
+          "There are two ways out. A **prime number of places** has no such divisor in common with most steps. Or the key is **mixed first**.",
+          "If someone knows the rule, they can look for keys that all meet, and make a server slow with them. So some languages mix in **a secret number**, chosen by chance."
+        ],
+        "code": [
+          "def places_used(n, step):",
+          "    keys = range(0, 16 * step, step)",
+          "    used = {k % n for k in keys}",
+          "    return len(used)",
+          "",
+          "print(places_used(16, 8))    # 2",
+          "print(places_used(17, 8))    # 16",
+          "",
+          "def mixed(key):    # for 16 places",
+          "    m = key * 2654435769 % 2**32",
+          "    return m >> 28"
+        ],
+        "formula": "\\text{places used} = \\frac{\\text{places}}{\\gcd(\\text{places}, \\text{step})}",
+        "more": [
+          "The formula holds if there are at least as many keys as places. 2 654 435 769 is $2^{32}$ divided by the golden ratio, and rounded. With 17 places, steps of 17 would pile up.",
+          "Python salts the hash of texts by default since version 3.3, but not that of whole numbers. Rust's `HashMap` has a seed from chance too. Java's makes a [[balanced-red-black|red-black tree]] of a place with many keys (source code of Java 21)."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A table has 12 places, and the place is the remainder of the key. The keys are 0, 3, 6, 9, 12 and so on, 100 of them. How many places are used?",
+          "number": 4,
+          "hint": "Which remainders by 12 do multiples of 3 have?",
+          "why": "0, 3, 6 and 9. Or: 12 / gcd(12, 3) = 12 / 3 = 4."
+        },
+        {
+          "ask": "All keys are multiples of 10. The place is the remainder by the number of places. Which number of places spreads them best?",
+          "fixed": true,
+          "options": ["101", "100", "110"],
+          "right": 0,
+          "why": [
+            "101 is prime, and with 10 it has only the divisor 1 in common.",
+            "Then only the 10 places 0, 10, 20 … 90 are used.",
+            "Then only the 11 places 0, 10, 20 … 100 are used."
+          ]
+        },
+        {
+          "ask": "A rule for texts adds up the numbers of their letters. What is weak about it?",
+          "options": [
+            "Words with the same letters meet",
+            "Long words can't be worked out",
+            "The same word gets another place each time"
+          ],
+          "right": 0,
+          "why": [
+            "\"listen\" and \"silent\" have the same sum. A better rule also uses where each letter stands.",
+            "Adding up works for any length.",
+            "The same letters always give the same sum."
+          ]
+        },
+        {
+          "ask": "Why does a server's language choose a secret number for its hash at each start?",
+          "options": [
+            "So that nobody can prepare keys that all meet",
+            "So that keys can't be read",
+            "So that the table needs less memory"
+          ],
+          "right": 0,
+          "why": [
+            "Without the number, nobody knows in advance which keys share a place.",
+            "The keys are in the table as they are. This isn't encryption.",
+            "The table has as many places as without it."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A table has 20 places, and the place is the remainder of the key. The keys are all multiples of 8: 0, 8, 16 and so on, 200 of them. How many places are used?",
+          "number": 5,
+          "hint": "What is the greatest common divisor of 20 and 8?",
+          "why": "20 / gcd(20, 8) = 20 / 4 = 5: the places 0, 4, 8, 12 and 16."
+        },
+        {
+          "ask": "A hash table with chains has 16 places. 64 keys are all multiples of 16, and the place is the remainder by 16. How many keys are in the longest chain?",
+          "number": 64,
+          "hint": "What remainder does a multiple of 16 leave?",
+          "why": "All leave 0, so all 64 are in one chain."
+        },
+        {
+          "ask": "A rule for dates takes only the day of the month, 1 to 31. The table has 1000 places. How many of them can be used at most?",
+          "fixed": true,
+          "options": ["31", "365", "1000"],
+          "right": 0,
+          "why": [
+            "There are only 31 different results, however large the table is.",
+            "The rule doesn't look at the month.",
+            "A larger table doesn't help if the rule gives few different numbers."
+          ]
+        },
+        {
+          "ask": "The same program in Python prints `hash(\"tea\")`. It is started twice, with the usual settings of Python 3.3 or later. What is to be expected?",
+          "options": ["Two different numbers", "The same number twice", "The number 3 twice"],
+          "right": 0,
+          "why": [
+            "The hash of a text is salted with a number from chance, and each start chooses another.",
+            "That holds within one run, or if the seed is fixed.",
+            "That is the length of the text, not its hash."
+          ]
+        },
+        {
+          "ask": "A table has 7 places, and the place is the remainder of the key. The keys are 0, 5, 10, 15, 20, 25 and 30. How many places are used?",
+          "number": 7,
+          "hint": "7 is prime. Do 7 and 5 have a divisor in common that is larger than 1?",
+          "why": "The remainders are 0, 5, 3, 1, 6, 4, 2: each place once."
+        },
+        {
+          "ask": "An attacker has found 1000 keys that all meet in one place of a table with chains. Why does it take so long to put them in?",
+          "options": [
+            "Each new key is compared with all before it",
+            "The keys are larger than others",
+            "The table runs out of memory"
+          ],
+          "right": 0,
+          "why": [
+            "0 + 1 + 2 + … + 999: almost 500 000 comparisons instead of about a thousand steps.",
+            "They can be as short as others.",
+            "1000 keys need little room."
+          ]
+        }
+      ],
+      "keep": "A remainder keeps the patterns of the keys. Mix first, with a secret number where strangers choose the keys.",
+      "sources": [
+        "Python documentation: Data model, object.__hash__",
+        "Rust documentation: std::collections::HashMap",
+        "OpenJDK 21, source code: java.util.HashMap",
+        "Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 3.4: Hash Tables"
+      ],
+      "until": "2029"
+    }
+  ]
+}
