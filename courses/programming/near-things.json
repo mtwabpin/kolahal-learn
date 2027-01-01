@@ -1,0 +1,934 @@
+{
+  "id": "near-things",
+  "title": "Places and neighbors",
+  "about": "How games and maps find what is near without looking at everything",
+  "level": "Grades 10 and up",
+  "lessons": [
+    {
+      "id": "near-grid",
+      "title": "Boxes for everything in the plane",
+      "about": "Look only into the cells that a circle touches",
+      "plain": "Spatial grid, spatial hashing",
+      "also": [
+        "uniform grid",
+        "spatial partitioning",
+        "neighbor search",
+        "find nearby objects",
+        "collision grid",
+        "bucket grid",
+        "enemies in range"
+      ],
+      "needs": [
+        "growth-of-work"
+      ],
+      "minutes": 5,
+      "guess": {
+        "ask": "A game has 10 000 creatures in a large field, and asks again and again who is within 20 m of the player. What saves the most work?",
+        "options": [
+          "Look only at creatures in the part of the field around the player",
+          "Measure all 10 000 distances, but with a shorter formula",
+          "Sort the creatures by their names"
+        ],
+        "right": 0,
+        "then": "A shorter formula still has to be worked out 10 000 times. If each creature is kept with its part of the field, most of them are never touched."
+      },
+      "move": {
+        "visual": "programming-near-grid",
+        "say": "A field with 80 dots, and a person who wants to know who is within 42 m. Pull the [e:person]: only the [b:yellow cells] are opened.",
+        "tasks": [
+          {
+            "check": "crowd",
+            "ask": "Pull the person to a place with 7 dots or more in the circle.",
+            "done": "The [d:green] dots are near. A [b:yellow] dot was measured too, but is outside the circle. The gray ones were never looked at."
+          },
+          {
+            "check": "one",
+            "ask": "Make the cells as large as they can be.",
+            "done": "One cell is opened, and all 80 dots in it are measured. That is the same as having no cells."
+          },
+          {
+            "check": "best",
+            "ask": "Find the side of a cell with the fewest looks for this place.",
+            "done": "Smaller cells: more of them to open. Larger cells: more dots to measure. The best side is between the two."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Divide the field into equal **cells**, and keep a list of the dots for each cell. To find who is near, open the cells that the circle touches, and measure the distance only to the dots in them.",
+          "No search is needed to find a cell. Divide the place by the side of a cell and drop what is after the point: with cells of 30 m, $x = 75$ is in column 2, counted from 0.",
+          "If the side is at least as long as the radius, the circle touches 9 cells at most, however large the field is."
+        ],
+        "formula": [
+          "\\text{column} = \\frac{x}{\\text{side}} \\text{, rounded down}",
+          "\\text{row} = \\frac{y}{\\text{side}} \\text{, rounded down}"
+        ],
+        "terms": [
+          [
+            "Cell",
+            "One of the equal squares that the field is divided into"
+          ]
+        ],
+        "more": [
+          "The drawing counts one look for each cell that is opened and one for each dot that is measured. In a real program the two don't cost exactly the same, so the best side is found by trying.",
+          "A dot that moves into another cell is taken from one list and put into another. For a field without an edge, the column and row can be the key of a [[hash-table|hash table]]. This is called spatial hashing."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A field is divided into cells with a side of 50 m. Columns are counted from 0. In which column is a tree at x = 130 m?",
+          "number": 2,
+          "hint": "How many whole times does 50 go into 130?",
+          "why": "130 ÷ 50 = 2.6, and rounded down that is 2. Column 2 runs from 100 m to 150 m."
+        },
+        {
+          "ask": "A game keeps its creatures in cells of 1 m, and looks for all within 100 m of the player. It is slow. What is the likely reason?",
+          "options": [
+            "It opens tens of thousands of cells, most of them empty",
+            "Each cell has too many creatures in it",
+            "A cell can't be found without a search"
+          ],
+          "right": 0,
+          "why": [
+            "A circle with a radius of 100 m covers about 31 000 cells of 1 m².",
+            "A cell of 1 m has room for few. The number of cells is the problem.",
+            "A division gives the column and the row at once."
+          ]
+        },
+        {
+          "ask": "1000 dots are spread evenly over 100 cells. A search opens 9 cells. How many dots does it measure?",
+          "number": 90,
+          "hint": "First find out how many dots are in one cell.",
+          "why": "1000 ÷ 100 = 10 dots in each cell, and 9 × 10 = 90. Without cells it would be 1000."
+        },
+        {
+          "ask": "In a game with a grid of cells, all creatures run to the same spot, and into one cell. What happens to the search for neighbors there?",
+          "options": [
+            "It measures nearly all of them, as without a grid",
+            "It gets faster, as only one cell is opened",
+            "It misses some of them"
+          ],
+          "right": 0,
+          "why": [
+            "The grid helps only as long as things are spread over many cells.",
+            "Few cells are opened, but all the dots in them have to be measured.",
+            "Every cell that the circle touches is opened, so none is missed."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The cells of a map have a side of 20 m, and rows are counted from 0. In which row is a house at y = 75 m?",
+          "number": 3,
+          "hint": "Divide 75 by 20 and round down.",
+          "why": "75 ÷ 20 = 3.75, rounded down 3."
+        },
+        {
+          "ask": "A search circle has a radius of 30 m, and the square cells of the grid have a side of 30 m. How many cells does the circle touch at most?",
+          "number": 9,
+          "hint": "The circle is 60 m wide. Over how many columns can 60 m reach?",
+          "why": "It reaches over 3 columns and 3 rows at most, so 3 × 3 = 9 cells."
+        },
+        {
+          "ask": "A grid has 20 columns and its cells are numbered row by row, from 0. What is the number of the cell in column 5 of row 3? Columns and rows are counted from 0 too.",
+          "number": 65,
+          "hint": "Three full rows come before row 3.",
+          "why": "3 × 20 + 5 = 65."
+        },
+        {
+          "ask": "A shop keeps its parcels in 50 numbered areas of the hall. Why is a parcel near the door found faster than without areas?",
+          "options": [
+            "Only the areas near the door are searched",
+            "The parcels in an area are sorted by weight",
+            "A hall with areas holds fewer parcels"
+          ],
+          "right": 0,
+          "why": [
+            "What is far away is never looked at.",
+            "Nothing says so, and it isn't needed.",
+            "The number of parcels stays the same."
+          ]
+        },
+        {
+          "ask": "A program finds near things with a grid, and the side of a cell is made twice as long. The things are spread evenly. How many are in a cell on average?",
+          "options": [
+            "4 times as many",
+            "Twice as many",
+            "As many as before"
+          ],
+          "right": 0,
+          "why": [
+            "Twice as wide and twice as high: 4 times the area.",
+            "Twice as long in one direction only would give that.",
+            "A larger cell covers more of the field."
+          ]
+        },
+        {
+          "ask": "A dot in a grid of cells moves a little. When does the grid have to be changed?",
+          "options": [
+            "When the dot crosses the border of its cell",
+            "After every move",
+            "Never, because the cells don't move"
+          ],
+          "right": 0,
+          "why": [
+            "As long as it stays in its cell, it stays in the same list.",
+            "Its own place changes, but the list it is in often stays the same.",
+            "The cells stay, but the lists of who is in them have to be right."
+          ]
+        }
+      ],
+      "keep": "To find what is near, divide the plane into cells and open only those that the circle touches.",
+      "sources": [
+        "Robert Nystrom, Game Programming Patterns, chapter \"Spatial Partition\"",
+        "NVIDIA, GPU Gems 3, chapter 32, \"Broad-Phase Collision Detection with CUDA\""
+      ]
+    },
+    {
+      "id": "near-quadtree",
+      "title": "A square that splits into four",
+      "about": "Small squares where it is crowded, large ones elsewhere",
+      "plain": "Quadtree",
+      "also": [
+        "quad tree",
+        "point region quadtree",
+        "spatial index",
+        "octree",
+        "map tiles",
+        "split into quadrants",
+        "recursive subdivision"
+      ],
+      "needs": [
+        "near-grid",
+        "recursion-tree"
+      ],
+      "minutes": 5,
+      "guess": {
+        "ask": "A map has a crowded city and a large empty desert. A grid of equal cells fits it badly. Why?",
+        "options": [
+          "Cells small enough for the city make far too many empty ones in the desert",
+          "A grid can't have cells without anything in them",
+          "In a city, distances can't be measured"
+        ],
+        "right": 0,
+        "then": "One size has to fit all in a grid. Squares that split only where it is crowded can be small in the city and large in the desert."
+      },
+      "move": {
+        "visual": "programming-near-quadtree",
+        "say": "A square with more than one dot in it splits into four, again and again. Pull the [e:dot], and watch the squares and the tree below them.",
+        "tasks": [
+          {
+            "check": "deep",
+            "ask": "Pull the dot so close to another one that the tree goes 5 steps down to it.",
+            "done": "Two dots that are close need many halvings until each has a square of its own. The drawing stops after 5."
+          },
+          {
+            "check": "calm",
+            "ask": "Put the dot where no square has to split because of it.",
+            "done": "It found an empty square. The tree is as large as it was without this dot."
+          },
+          {
+            "check": "four",
+            "ask": "Allow 4 dots in one square.",
+            "done": "There are fewer squares now, and the tree is flatter. In return, more dots may have to be measured in one square."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **quadtree**. It begins with one square around everything. A square with too many dots is cut into four equal squares, and each of them follows the same rule.",
+          "To find a dot, go down from the root at the top. At each step the place of the dot says which of the four squares comes next. All the others are left out.",
+          "Each step halves the side. So after a few steps the squares are small, but only where dots are close together."
+        ],
+        "formula": [
+          "\\text{side after } k \\text{ steps} = \\frac{\\text{side}}{2^k}"
+        ],
+        "terms": [
+          [
+            "Root",
+            "The first square, with everything in it"
+          ],
+          [
+            "Leaf",
+            "A square that isn't split"
+          ]
+        ],
+        "more": [
+          "\"A grid this fine\" is how many cells a grid would have if all were as small as the smallest square here.",
+          "Here a square splits at most 5 times, so two dots can end up in one small square. Real programs need such a limit too: two dots at the same place would split forever. In three dimensions a cube is cut into eight, which makes an octree."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The first square of a quadtree has a side of 1024 m. What is the side of a square after 5 steps down, in meters?",
+          "number": 32,
+          "unit": "m",
+          "hint": "Halve 1024 five times.",
+          "why": "512, 256, 128, 64, 32."
+        },
+        {
+          "ask": "In a quadtree one square is split into four, and then two of these four are split again. How many squares that aren't split are there now?",
+          "number": 10,
+          "hint": "Each split takes one square away and brings four.",
+          "why": "4 after the first split. Each further one adds 3: 4 + 3 + 3 = 10."
+        },
+        {
+          "ask": "A quadtree splits a square as soon as it has two dots, and has no limit. Two dots lie at exactly the same place. What happens?",
+          "options": [
+            "It splits without end, as the two never part",
+            "It splits once, and each dot gets a square",
+            "Nothing, as two dots at one place count as one"
+          ],
+          "right": 0,
+          "why": [
+            "However small the square is, both are in it. So a limit is needed.",
+            "Both go into the same quarter, each time.",
+            "The rule counts dots, and there are two."
+          ]
+        },
+        {
+          "ask": "1000 dots are spread evenly over the whole field. What does a quadtree gain over a grid with well chosen cells?",
+          "options": [
+            "Little: its squares all get about the same size",
+            "It needs no memory",
+            "It finds dots that a grid would miss"
+          ],
+          "right": 0,
+          "why": [
+            "Its strength is a field that is crowded in some places and empty in others.",
+            "The tree has to be kept too.",
+            "Both find every dot."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A quadtree is split evenly everywhere, 3 steps down. How many smallest squares does it have?",
+          "number": 64,
+          "hint": "With each step there are 4 times as many.",
+          "why": "4 × 4 × 4 = 64."
+        },
+        {
+          "ask": "A square with a side of 800 m is halved until the side is 100 m. How many steps is that?",
+          "number": 3,
+          "hint": "800, 400, …",
+          "why": "400, 200, 100: three steps."
+        },
+        {
+          "ask": "A quadtree begins with one square. Each split makes four out of one. How many squares that aren't split are there after 5 splits?",
+          "number": 16,
+          "hint": "One split adds 3 squares.",
+          "why": "1 + 5 × 3 = 16."
+        },
+        {
+          "ask": "A quadtree for a map allows 1 town in a square. Somebody changes it to allow 50. What happens?",
+          "options": [
+            "Fewer squares, and more towns to go through in each",
+            "More squares, and fewer towns in each",
+            "The towns move closer together"
+          ],
+          "right": 0,
+          "why": [
+            "It splits later, so the tree is flatter and its squares are fuller.",
+            "It is the other way round: a square splits later.",
+            "The towns stay where they are."
+          ]
+        },
+        {
+          "ask": "You look for a town in a quadtree. At the first step, which part of the map do you leave out?",
+          "options": [
+            "Three of the four quarters",
+            "One of the four quarters",
+            "Nothing yet"
+          ],
+          "right": 0,
+          "why": [
+            "The town's place is in one quarter, so the other three are out.",
+            "You go on in one quarter and leave three out.",
+            "The first step already decides for one quarter."
+          ]
+        },
+        {
+          "ask": "A picture has a large plain sky and a tree with many leaves. Each square splits until all in it has one color. Where are the largest squares?",
+          "options": [
+            "In the sky",
+            "In the leaves",
+            "Everywhere the same"
+          ],
+          "right": 0,
+          "why": [
+            "One color fills a large square there, so it needn't be split.",
+            "There the color changes at every small step, so the squares get small.",
+            "The rule splits only where the colors differ."
+          ]
+        }
+      ],
+      "keep": "A quadtree splits a square into four where it is too full, so squares are small only where it is crowded.",
+      "sources": [
+        "Wikipedia, Quadtree",
+        "Robert Nystrom, Game Programming Patterns, chapter \"Spatial Partition\""
+      ]
+    },
+    {
+      "id": "near-halves",
+      "title": "What can be left out?",
+      "about": "Find the nearest dot, and never look at most of the field",
+      "plain": "Nearest neighbor in a k-d tree",
+      "also": [
+        "kd tree",
+        "k-d tree",
+        "nearest neighbour search",
+        "nearest shop",
+        "branch and bound",
+        "pruning",
+        "closest point",
+        "find the nearest"
+      ],
+      "needs": [
+        "near-quadtree",
+        "sorted-search"
+      ],
+      "minutes": 6,
+      "guess": {
+        "ask": "You look for the nearest shop. You found one 300 m away. A wide river is 500 m away, and you wonder about the shops behind it. What do you know about them?",
+        "options": [
+          "None of them can be nearer than the one you found",
+          "One of them could be nearer, so all have to be measured",
+          "Nothing, without their addresses"
+        ],
+        "right": 0,
+        "then": "Whatever is behind the river is at least 500 m away. Without looking at a single shop there, all of them are out."
+      },
+      "move": {
+        "visual": "programming-near-halves",
+        "say": "Lines halve the dots again and again, until each part has two. The search for the dot nearest to the [e:place] goes one step with each tap on \"Next step\".",
+        "tasks": [
+          {
+            "check": "end",
+            "ask": "Tap \"Next step\" until the search is over.",
+            "done": "After the first part, another is [b:opened] only if the circle reaches over the line to it. The parts with a cross were left out, and their dots never measured."
+          },
+          {
+            "check": "few",
+            "ask": "Pull the place to where only 1 part has to be opened.",
+            "done": "The circle stays inside one part, so nothing in the others can be nearer."
+          },
+          {
+            "check": "many",
+            "ask": "Now pull it to where 4 parts or more have to be opened.",
+            "done": "The nearest dot is farther away, or several lines are close. Each time the circle reached over a line, something behind it had to be opened."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The field is cut so that half of the dots are on each side, first from top to bottom, then across, and so on. This is a **k-d tree**. With each cut the search goes to the side where the place is.",
+          "In the part it gets to, it measures the dots. The nearest so far gives a [e:circle]: only what is inside can be better.",
+          "Then it goes back, cut by cut. If the line is farther away than the nearest dot so far, **everything behind the line is left out**."
+        ],
+        "formula": [
+          "\\text{distance to the line} \\ge \\e{\\text{radius}}"
+        ],
+        "terms": [
+          [
+            "k-d tree",
+            "A tree for points with k numbers each: here k is 2, for x and y"
+          ],
+          [
+            "Pruning",
+            "Leaving out a whole branch of a tree, because nothing better can be in it"
+          ]
+        ],
+        "more": [
+          "With dots that are spread by chance, the work grows only about as fast as the depth of the tree. In a bad case it opens everything. The test asks only about the line, and a line is longer than the part behind it. So now and then a part is opened that the circle doesn't touch. With 20 numbers for each point instead of 2, it is often no faster than measuring all.",
+          "Here each part has 2 dots. Programs often stop at about 10, because measuring a few dots is quicker than going on in the tree. \"[[ml-neighbors]]\" shows what nearest neighbors are good for."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A search for the nearest well has found one at 30 m. A cut of the tree is 45 m away. What about the wells behind this cut?",
+          "options": [
+            "They can be left out",
+            "They have to be measured",
+            "Only the first of them has to be measured"
+          ],
+          "right": 0,
+          "why": [
+            "Each of them is at least 45 m away, and that is more than 30 m.",
+            "That would be so if the cut were nearer than 30 m.",
+            "Not even one can be nearer than 45 m."
+          ]
+        },
+        {
+          "ask": "A field with 1024 dots is halved, each half is halved again, and so on. After how many halvings is one dot left in a part?",
+          "number": 10,
+          "hint": "How many times can 1024 be halved until 1 is left?",
+          "why": "$2^{10} = 1024$."
+        },
+        {
+          "ask": "Why does the search go first to the side where the place is?",
+          "options": [
+            "A near dot is likely there, and a small circle leaves out more",
+            "The nearest dot is always on that side",
+            "The other side has fewer dots"
+          ],
+          "right": 0,
+          "why": [
+            "The sooner the circle is small, the more parts it doesn't reach.",
+            "Close to a line, the nearest dot can be on the other side. That is why the circle is checked.",
+            "Both sides have the same number."
+          ]
+        },
+        {
+          "ask": "You look for the nearest dot, and the place is right beside a cut, 1 m from it. The nearest dot so far is 20 m away. What does the search do?",
+          "options": [
+            "It looks on the other side too",
+            "It leaves the other side out",
+            "It starts again from the top"
+          ],
+          "right": 0,
+          "why": [
+            "The circle of 20 m reaches far over the line.",
+            "Only a cut at 20 m or more would allow that.",
+            "It goes on from this cut, and that is enough."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A k-d tree halves 64 dots until 2 are left in each part. How many parts are there?",
+          "number": 32,
+          "hint": "Divide the dots among the parts.",
+          "why": "64 ÷ 2 = 32."
+        },
+        {
+          "ask": "A k-d tree halves 64 dots until 2 are left in each part. How many cuts does a search pass on its way down to a part?",
+          "number": 5,
+          "hint": "64, 32, 16, …",
+          "why": "32, 16, 8, 4, 2: five halvings."
+        },
+        {
+          "ask": "The place is at x = 40, and a cut runs from top to bottom at x = 65. What is the least distance a dot behind this cut can have?",
+          "number": 25,
+          "hint": "The shortest way to the line goes straight across.",
+          "why": "65 − 40 = 25."
+        },
+        {
+          "ask": "A dot nearer than all before is found during a search in a k-d tree. What changes for the parts that are still to come?",
+          "options": [
+            "More of them may be left out",
+            "More of them have to be opened",
+            "Nothing"
+          ],
+          "right": 0,
+          "why": [
+            "The circle got smaller, so it reaches over fewer lines.",
+            "A smaller circle never reaches farther than the larger one.",
+            "The circle decides, and it has changed."
+          ]
+        },
+        {
+          "ask": "A k-d tree cuts between the two middle dots, and not in the middle of the area. What is that good for?",
+          "options": [
+            "Both sides get the same number of dots",
+            "Both sides get the same area",
+            "The nearest dot is on the line"
+          ],
+          "right": 0,
+          "why": [
+            "So the number of dots is halved at each step, also where they are crowded.",
+            "The areas can be very different.",
+            "The line runs between dots."
+          ]
+        },
+        {
+          "ask": "Two searches in the same k-d tree: the dot nearest to P is 2 m from it, and the one nearest to Q is 60 m from it. Which search probably opens more parts?",
+          "options": [
+            "The one from Q",
+            "The one from P",
+            "Both open the same number"
+          ],
+          "right": 0,
+          "why": [
+            "Its circle is much larger, so it can reach over more of the lines.",
+            "A circle of 2 m reaches over a line only if the line is very close.",
+            "The number depends on the circle and on how near the lines are."
+          ]
+        }
+      ],
+      "keep": "If the border of a part is farther away than the best so far, leave the whole part out.",
+      "sources": [
+        "Wikipedia, k-d tree",
+        "SciPy documentation, scipy.spatial.KDTree"
+      ]
+    },
+    {
+      "id": "near-one-line",
+      "title": "One line through the whole plane",
+      "about": "Keep a map in a file so that neighbors stay together",
+      "plain": "Z-order curve, Morton order",
+      "also": [
+        "morton code",
+        "z curve",
+        "space filling curve",
+        "hilbert curve",
+        "geohash",
+        "interleave bits",
+        "row major order",
+        "tiled memory"
+      ],
+      "needs": [
+        "binary-lamps"
+      ],
+      "minutes": 6,
+      "guess": {
+        "ask": "A large picture is kept in a file row by row. A program needs a small square from its middle. What does it have to read?",
+        "options": [
+          "A short piece from each of many rows, far apart in the file",
+          "One piece, because the square is in one piece",
+          "The whole file, in any case"
+        ],
+        "right": 0,
+        "then": "The pixel below another one is a whole row later in the file. So a square is cut into as many pieces as it has rows."
+      },
+      "move": {
+        "visual": "programming-near-one-line",
+        "say": "The gray line goes through all 256 boxes: in this order they are in a file. The file is read in pages of 16. Pull the [e:window] and see which [b:pages] it needs.",
+        "tasks": [
+          {
+            "check": "rows",
+            "ask": "Row by row: find the shape of the window that needs 8 pages.",
+            "done": "Each row is a page, and the tall window reaches over 8 of them. From each it needs 2 boxes, and 14 are read for nothing."
+          },
+          {
+            "check": "one",
+            "ask": "Choose \"In Z shapes\" and the square window. Put it where it needs 1 page.",
+            "done": "Here a page is a square of 4 by 4 boxes. The 16 boxes of the window are side by side in the file."
+          },
+          {
+            "check": "four",
+            "ask": "In the same order, put the square window where it needs 4 pages.",
+            "done": "It lies over a corner where four pages meet. This is the most that a square of this size can need here."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A file, like memory, is one long line of places. A map has two directions, so some order has to be chosen. Row by row, neighbors from left to right stay together, and those above and below are far apart.",
+          "The **Z-order** goes through a square of 2 by 2 in the shape of a Z, then through four such squares in a Z, and so on. So every page is a small square.",
+          "The place in the line comes from the bits of the row y and the column x in turn: first one of y, then one of x. Column 3 is 011 and row 5 is 101, so the place is 10 01 11, which is 39."
+        ],
+        "terms": [
+          [
+            "Page",
+            "A piece of a file that is read in one go: here 16 boxes"
+          ],
+          [
+            "Interleaving",
+            "Taking the bits of two numbers in turn: one from y, one from x"
+          ]
+        ],
+        "more": [
+          "Even so, no order keeps all neighbors together. In the middle of the field the Z has large jumps between boxes that touch. The **Hilbert curve** goes through the same squares without a jump, but its places take more work to calculate.",
+          "For a flat window, row by row never needs more pages here: try it. Real pages hold far more than 16 values. Z-order is used in some databases, and for pictures in graphics chips. \"[[binary-lamps]]\" explains the bits."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A map is kept in Z-order: the bits of the row y and the column x in turn, y first. Column x is 2, or 10 in bits. Row y is 1, or 01. Which place is that?",
+          "number": 6,
+          "hint": "Write the first bit of y, the first of x, the second of y, the second of x.",
+          "why": "0 from y, 1 from x, 1 from y, 0 from x: 0110 in bits is 6."
+        },
+        {
+          "ask": "A picture is 1000 pixels wide and kept row by row. How many places after a pixel does the one right below it come?",
+          "number": 1000,
+          "hint": "How many pixels are passed until you are one row down?",
+          "why": "The rest of this row and the start of the next one make one full row: 1000."
+        },
+        {
+          "ask": "A program reads long flat strips from a map: 1000 boxes wide and 1 box high. Which order of the boxes fits that best?",
+          "options": [
+            "Row by row",
+            "Column by column",
+            "Z-order"
+          ],
+          "right": 0,
+          "why": [
+            "A strip is then one piece in the file.",
+            "Each box of the strip would be a whole column apart.",
+            "A strip goes through many squares, and needs only a few boxes from each page."
+          ]
+        },
+        {
+          "ask": "Two boxes touch each other on a map that is kept in Z-order. What is true about their places in the file?",
+          "options": [
+            "They are often near each other, and sometimes far apart",
+            "They always follow each other",
+            "They are never in the same page"
+          ],
+          "right": 0,
+          "why": [
+            "Where two large squares meet, the line has been through many others in between.",
+            "The Z has jumps, and each box has more neighbors than the two in the line.",
+            "Inside a page, many boxes touch."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A page holds 64 boxes of a map in Z-order, and is a square. How many boxes is its side?",
+          "number": 8,
+          "hint": "Which number times itself is 64?",
+          "why": "8 × 8 = 64."
+        },
+        {
+          "ask": "A map is kept row by row, with 16 boxes in a row. Rows and columns are counted from 0, and so are the places. What is the place of column 3 in row 2?",
+          "number": 35,
+          "hint": "Two full rows come before it.",
+          "why": "2 × 16 + 3 = 35."
+        },
+        {
+          "ask": "In Z-order the bits of the row y and the column x are taken in turn, y first. Column 3 is 11 in bits, and row 0 is 00. Which place is that?",
+          "number": 5,
+          "hint": "The four bits are y, x, y, x.",
+          "why": "0 1 0 1 in bits is 4 + 1 = 5."
+        },
+        {
+          "ask": "A map in Z-order has pages that are squares of 8 by 8 boxes. A window is 8 by 8 boxes too. How many pages does it need at most?",
+          "number": 4,
+          "hint": "Put the window over a corner where pages meet.",
+          "why": "It reaches over 2 pages across and 2 down: 2 × 2 = 4."
+        },
+        {
+          "ask": "Why do graphics chips often keep the pixels of a picture in small squares, and not in long rows?",
+          "options": [
+            "Neighbors above and below are needed together with those beside",
+            "A square has fewer pixels than a row",
+            "Pictures are always squares"
+          ],
+          "right": 0,
+          "why": [
+            "So one piece that is read brings neighbors in all directions.",
+            "That depends on both. It is about which pixels are together.",
+            "Many pictures aren't, and it works for those too."
+          ]
+        },
+        {
+          "ask": "A window of 2 by 8 boxes is needed from a map that is kept row by row: 2 wide, 8 high. Each row is far longer than a page. How many pieces of the file is that?",
+          "options": [
+            "8",
+            "2",
+            "1"
+          ],
+          "right": 0,
+          "why": [
+            "One short piece in each of the 8 rows.",
+            "It would be 2 column by column.",
+            "In a file the rows aren't side by side."
+          ],
+          "fixed": true
+        }
+      ],
+      "keep": "A file is one line. If the line goes through small squares, most neighbors stay together in it.",
+      "sources": [
+        "Wikipedia, Z-order curve",
+        "Wikipedia, Hilbert curve",
+        "Reissmann, Meyer and Jahre, A Study of Energy and Locality Effects using Space-filling Curves, arXiv 1606.06133"
+      ]
+    },
+    {
+      "id": "near-sweep",
+      "title": "Who touches whom?",
+      "about": "Pull a line over the boxes, and compare only what it meets",
+      "plain": "Sweep and prune",
+      "also": [
+        "sort and sweep",
+        "sweep line",
+        "broad phase",
+        "collision detection",
+        "physics engine",
+        "overlapping intervals",
+        "which objects collide"
+      ],
+      "needs": [
+        "boxes-touch",
+        "insertion-sort"
+      ],
+      "minutes": 5,
+      "guess": {
+        "ask": "In a game with 100 things, each could touch each other one. How many pairs would have to be compared?",
+        "options": [
+          "4950",
+          "100",
+          "200"
+        ],
+        "right": 0,
+        "then": "Each of the 100 has 99 others, and each pair is counted twice that way: 100 × 99 ÷ 2. So games first look for a way to leave most pairs out."
+      },
+      "move": {
+        "visual": "programming-near-sweep",
+        "say": "Eight boxes, and below them a bar for each, from its left to its right edge. Pull the [e:line] to the right: a box is compared only with boxes the line is in.",
+        "tasks": [
+          {
+            "check": "three",
+            "ask": "Pull the line to where it is in 3 boxes at once.",
+            "done": "When the line comes to a new box, this one is compared with those it is still in. The boxes that it has left are out."
+          },
+          {
+            "check": "end",
+            "ask": "Pull the line over all the boxes, to the end.",
+            "done": "7 pairs were compared, of 28. Both pairs that touch were among them."
+          },
+          {
+            "check": "tower",
+            "ask": "Choose \"In a tower\", and pull the line to the end.",
+            "done": "All 28 pairs were compared, and none touch. From left to right, all the bars overlap, so the line leaves nothing out."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Two boxes can touch only if their [b:bars] overlap. So sort the boxes by their left edges, and go through them with a line. Keep a list of the boxes that the line is in.",
+          "At a left edge, compare the new box with those in the list and add it. At a right edge, take the box out. This is called **sweep and prune**.",
+          "If the boxes are spread out, few pairs are left. For these, the exact question is asked, as in \"[[boxes-touch]]\"."
+        ],
+        "formula": [
+          "\\text{all pairs of } n \\text{ things} = \\frac{n \\cdot (n - 1)}{2}"
+        ],
+        "terms": [
+          [
+            "Broad phase",
+            "The first, quick step: leave out pairs that can't touch"
+          ],
+          [
+            "Narrow phase",
+            "The second step: check the remaining pairs exactly"
+          ]
+        ],
+        "more": [
+          "In a tower the line should go from bottom to top. Some programs measure in which direction things are spread out most, and choose that one. Others use two or three directions.",
+          "From one picture of a game to the next, things move only a little. The sorted list is then nearly right, and [[insertion-sort|sorting it again]] takes few steps."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "There are 20 balls in a game. How many pairs of balls are there?",
+          "number": 190,
+          "hint": "Each ball has 19 others. That counts each pair twice.",
+          "why": "20 × 19 ÷ 2 = 190."
+        },
+        {
+          "ask": "Box A reaches from x = 10 to x = 30, and box B from x = 35 to x = 50. What do you know without looking at their heights?",
+          "options": [
+            "They don't touch",
+            "They touch",
+            "They could touch"
+          ],
+          "right": 0,
+          "why": [
+            "A ends before B begins, whatever their heights are.",
+            "For that, their bars have to overlap first.",
+            "The bars have a gap between them, so no height can help."
+          ]
+        },
+        {
+          "ask": "Box A reaches from x = 10 to x = 30, and box B from x = 20 to x = 50. What do you know without looking at their heights?",
+          "options": [
+            "They could touch",
+            "They touch",
+            "They don't touch"
+          ],
+          "right": 0,
+          "why": [
+            "The bars overlap, so the two have to be compared. One box can still be far above the other.",
+            "One can be far above the other.",
+            "Nothing excludes it so far."
+          ]
+        },
+        {
+          "ask": "A game drops many boxes into one narrow, tall shaft. It sorts them from left to right to find pairs. Why does that help little?",
+          "options": [
+            "Nearly all bars overlap from left to right",
+            "Boxes in a shaft can't touch",
+            "Falling boxes can't be sorted"
+          ],
+          "right": 0,
+          "why": [
+            "Nearly every pair is left over. From bottom to top the boxes are spread out.",
+            "They can, and that is what the game wants to know.",
+            "They can be sorted at any moment, by where they are then."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "There are 12 cars in a game. How many pairs of cars are there?",
+          "number": 66,
+          "hint": "Each car has 11 others, and no pair counts twice.",
+          "why": "12 × 11 ÷ 2 = 66."
+        },
+        {
+          "ask": "From left to right, box A reaches from 0 to 10, B from 8 to 20, C from 15 to 30 and D from 18 to 25. A line sweeps over them. How many pairs are compared?",
+          "number": 4,
+          "hint": "At each left edge: which boxes is the line still in?",
+          "why": "At 8: B with A. At 15: C with B. At 18: D with B and with C. That makes 4, of 6 pairs."
+        },
+        {
+          "ask": "The number of things in a game grows from 10 to 20. All pairs are compared. How many more pairs is that?",
+          "number": 145,
+          "hint": "Work out both numbers of pairs first.",
+          "why": "20 × 19 ÷ 2 = 190 and 10 × 9 ÷ 2 = 45. The difference is 145."
+        },
+        {
+          "ask": "A line sweeps over boxes from left to right. It comes to the right edge of a box. What happens?",
+          "options": [
+            "The box is taken out of the list",
+            "The box is compared with all others",
+            "The box is added to the list"
+          ],
+          "right": 0,
+          "why": [
+            "Every box that begins later is completely to the right of it.",
+            "It was compared when it came in, and later ones were compared with it.",
+            "That happened at its left edge."
+          ]
+        },
+        {
+          "ask": "A swimming pool notes when each guest comes and goes. You want all pairs of guests who were there at the same time. What is the same idea as sweeping a line over boxes?",
+          "options": [
+            "Go through the day, and keep a list of who is in the pool",
+            "Compare each guest with every other",
+            "Sort the guests by age"
+          ],
+          "right": 0,
+          "why": [
+            "Whoever comes in meets those on the list. Time takes the place of left to right.",
+            "That works too, but it is what the sweep saves.",
+            "Age says nothing about when somebody was there."
+          ]
+        },
+        {
+          "ask": "A first, quick check in a game leaves 12 of 4950 pairs. What does that say about these 12?",
+          "options": [
+            "They may touch",
+            "They all touch",
+            "They are too far apart"
+          ],
+          "right": 0,
+          "why": [
+            "The quick step only leaves out what can't touch. These 12 are now checked exactly.",
+            "Some of them may pass each other closely.",
+            "Those that are too far apart are among the pairs it left out."
+          ]
+        }
+      ],
+      "keep": "Sort by the left edges and sweep a line: things whose bars don't overlap never have to be compared.",
+      "sources": [
+        "Wikipedia, Sweep and prune",
+        "cannon.js documentation, SAPBroadphase: axisIndex and autoDetectAxis",
+        "NVIDIA, GPU Gems 3, chapter 32, \"Broad-Phase Collision Detection with CUDA\""
+      ]
+    }
+  ]
+}
