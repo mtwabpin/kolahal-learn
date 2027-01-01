@@ -1,0 +1,906 @@
+{
+  "id": "pipes",
+  "title": "Pipes and pumps",
+  "about": "What pipes and bends take away from a flow, and what a pump can give",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "pipes-tower-flow",
+      "title": "What a pipe takes away",
+      "about": "Get twice the water: lift the tank, or widen the pipe",
+      "minutes": 6,
+      "plain": "Darcy-Weisbach equation",
+      "also": [
+        "head loss",
+        "friction loss",
+        "pressure drop in a pipe",
+        "pipe diameter",
+        "major loss",
+        "pipe sizing",
+        "darcy friction factor",
+        "hydraulic gradient",
+        "pipe friction"
+      ],
+      "needs": [
+        "flow-three-heights",
+        "flow-dye-thread"
+      ],
+      "guess": {
+        "ask": "Water comes from a tank through a long pipe. You want twice as much each second from the same height. How much wider must the pipe be?",
+        "options": [
+          "About a third wider",
+          "Twice as wide",
+          "Four times as wide"
+        ],
+        "right": 0,
+        "then": "A wider pipe has more room, and it also lets the water run faster. Both together do a lot."
+      },
+      "move": {
+        "visual": "engineering-pipes-tower",
+        "say": "Lift the [e:tank], or pull the [d:pipe] wider. The [c:water in the glass tubes] shows how the height is used up along the way.",
+        "tasks": [
+          {
+            "check": "lift",
+            "ask": "Leave the pipe at 50 mm. Lift the [e:tank] until twice as much flows: 3.5 L/s.",
+            "done": "That takes almost four times the height. Twice the speed costs nearly four times the friction."
+          },
+          {
+            "check": "widen",
+            "ask": "Put the tank back to 2 m. Get the 3.5 L/s by widening the [d:pipe].",
+            "done": "15 mm more width do the same as about 5 m more height."
+          },
+          {
+            "check": "double",
+            "ask": "Now make the pipe twice as wide as at the start: 100 mm, with the tank at 2 m.",
+            "done": "Almost 11 L/s, six times as much as through 50 mm. The cross section is only four times as large."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Friction uses up height: the **head loss** $\\c{h_f}$. It grows with the length of the pipe and about with the square of the speed, and a wide pipe has less of it. $f$ is the friction factor, here 0.018 to 0.027.",
+          "The water can't get slower on its way, since the pipe is equally wide everywhere. What falls is the pressure, by the same amount on each meter. So the levels in the tubes lie on a straight line.",
+          "With the flow $\\a{Q}$ in place of the speed, the diameter comes in with its fifth power. For the same flow, a pipe half as wide loses about 32 times as much."
+        ],
+        "formula": [
+          "\\c{h_f} = f \\, \\frac{L}{\\d{D}} \\cdot \\frac{\\a{v}^2}{2g}",
+          "\\c{h_f} = \\frac{8 f L \\, \\a{Q}^2}{\\pi^2 g \\, \\d{D}^5}"
+        ],
+        "more": [
+          "Here $h = h_f + v^2/2g$: a small part of the height is left as speed at the outlet. The bend and the inlet are left out. Steel with a roughness of 0.05 mm, water at 20 °C. The flow is always turbulent here, and $f$ comes from Colebrook's equation: see \"[[pipes-moody-chart]]\". It changes a little with the speed, so the factors 4 and 32 are not exact. In a laminar flow the loss grows with the speed itself."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A pipe is 50 m long and 0.05 m wide. Water flows in it at 2 m/s, and f = 0.02. How many meters of head are lost? Take g = 10 m/s².",
+          "number": 4,
+          "unit": "m",
+          "hint": "$L/D = 1000$ and $v^2/2g = 0.2$ m.",
+          "why": "$0.02 \\cdot 1000 \\cdot 0.2 = 4$ m."
+        },
+        {
+          "ask": "The same flow has to go through a pipe half as wide. By what factor does the friction loss grow, if f stays the same?",
+          "number": 32,
+          "hint": "The loss goes with $1/D^5$ when the flow stays.",
+          "why": "$2^5 = 32$: four times the speed, so 16 times the square, and twice as much from $L/D$."
+        },
+        {
+          "ask": "Water runs through a long level pipe that is equally wide everywhere. What changes along the way because of friction?",
+          "options": [
+            "The pressure falls",
+            "The speed falls",
+            "Both fall"
+          ],
+          "right": 0,
+          "why": [
+            "It falls evenly, and that is what pushes the water against the friction.",
+            "The same amount has to pass each cross section each second, so the speed stays.",
+            "The speed can't fall: the same amount passes everywhere."
+          ]
+        },
+        {
+          "ask": "In a pipe 2 m of head are lost to friction. The flow is doubled, and f stays the same. How many meters are lost then?",
+          "number": 8,
+          "unit": "m",
+          "hint": "The loss goes with the square of the flow.",
+          "why": "$2 \\cdot 2^2 = 8$ m."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A pipe is 200 m long and 0.10 m wide, f = 0.02, and the water has 1 m/s. How many meters of head are lost to friction? Take g = 10 m/s².",
+          "number": 2,
+          "unit": "m",
+          "hint": "$v^2/2g = 0.05$ m",
+          "why": "$0.02 \\cdot 2000 \\cdot 0.05 = 2$ m."
+        },
+        {
+          "ask": "A pipe of 100 m loses 3 m of head. How many meters does a pipe of 200 m lose with the same width and the same flow?",
+          "number": 6,
+          "unit": "m",
+          "hint": "The loss goes with the length.",
+          "why": "$2 \\cdot 3 = 6$ m."
+        },
+        {
+          "ask": "5 m of head are lost in a level water pipe. How many kilopascals of pressure is that? Take 1000 kg/m³ and g = 10 m/s².",
+          "number": 50,
+          "unit": "kPa",
+          "hint": "$\\rho g h$, and 1000 Pa are 1 kPa.",
+          "why": "$1000 \\cdot 10 \\cdot 5 = 50\\,000$ Pa = 50 kPa."
+        },
+        {
+          "ask": "At full flow a pipe loses 8 m of head. How many meters does it lose at half the flow, with the same f?",
+          "number": 2,
+          "unit": "m",
+          "hint": "Half the flow, a quarter of the loss.",
+          "why": "$8 \\div 4 = 2$ m."
+        },
+        {
+          "ask": "Scale has made an old water pipe narrower by a tenth. What does that do to its friction loss, at the same flow and the same f?",
+          "options": [
+            "It grows by about two thirds",
+            "It grows by about a tenth",
+            "It stays, because the flow is the same"
+          ],
+          "right": 0,
+          "why": [
+            "$1 \\div 0.9^5 \\approx 1.7$.",
+            "The diameter counts with its fifth power.",
+            "The same flow through less room has to be faster."
+          ]
+        },
+        {
+          "ask": "Glass tubes stand on a level pipe of equal width in which water flows steadily. The levels in them lie on a straight line that falls. What does its slope show?",
+          "options": [
+            "The head lost on each meter",
+            "The speed of the water",
+            "How much the pipe itself falls"
+          ],
+          "right": 0,
+          "why": [
+            "It is the same on each meter, so the line is straight.",
+            "A faster flow makes it steeper, but the slope is a loss for each meter and not a speed.",
+            "The pipe is level."
+          ]
+        }
+      ],
+      "keep": "Friction in a turbulent flow grows about with the square of the flow. A slightly wider pipe saves a lot of it.",
+      "sources": [
+        "H. Ahmari, S. M. I. Kabir, Applied Fluid Mechanics Lab Manual (University of Texas at Arlington), Experiment 4: Energy Loss in Pipes",
+        "The Engineering ToolBox: Major loss in ducts and tubes (Darcy-Weisbach equation)"
+      ]
+    },
+    {
+      "id": "pipes-moody-chart",
+      "title": "Reading the Moody chart",
+      "about": "Move on the chart, and watch the grains of the wall",
+      "minutes": 7,
+      "plain": "Friction factor and roughness",
+      "also": [
+        "moody diagram",
+        "colebrook",
+        "colebrook-white",
+        "darcy friction factor",
+        "relative roughness",
+        "nikuradse",
+        "viscous sublayer",
+        "fully rough",
+        "hydraulically smooth",
+        "fanning"
+      ],
+      "needs": [
+        "pipes-tower-flow",
+        "flow-dye-thread"
+      ],
+      "guess": {
+        "ask": "Two pipes are equally wide. One has a rough wall, the other is smooth. Oil flows through both, equally slowly and without swirls. Which one has more friction?",
+        "options": [
+          "The rough one",
+          "Both the same",
+          "The smooth one"
+        ],
+        "right": 1,
+        "then": "In a laminar flow the liquid slides in layers over the small bumps. Roughness begins to count when the flow is turbulent."
+      },
+      "move": {
+        "visual": "engineering-pipes-moody",
+        "say": "Each curve belongs to a pipe with its own [b:roughness]. Pull the [e:point] over the chart. Below is the wall, magnified, with the [a:calm layer] next to it.",
+        "tasks": [
+          {
+            "check": "laminar",
+            "ask": "Take the [e:point] to the green line at the left.",
+            "done": "Laminar: there is one line for all walls, $f = 64/Re$."
+          },
+          {
+            "check": "smooth",
+            "ask": "Go to Re = 10⁵, and down to the lowest curve.",
+            "done": "Even a perfectly smooth wall has an f of about 0.018 here: the liquid sticks to any wall."
+          },
+          {
+            "check": "rough",
+            "ask": "Find a place where the curve runs level.",
+            "done": "The calm layer is so thin that the [b:grains] stick far out of it. Now f depends on the roughness, and hardly on Re any more."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The chart gives the **friction factor** $f$ for the [[pipes-tower-flow|head loss in a pipe]]. Going right, the flow gets faster. Each curve has its own **relative roughness**: the height of the grains $\\b{\\varepsilon}$ over the diameter $D$.",
+          "Right at the wall even a turbulent flow is calm, in a [a:layer] about $5 \\nu / u_\\tau$ thick. While the grains lie deep in it, the wall acts like a smooth one. The larger $Re$, the thinner the layer. When the grains stick far out, the curve runs level: the pipe is **fully rough**.",
+          "To use it: work out $Re$ and $\\varepsilon/D$, go up from $Re$ to that curve, and read $f$ at the left."
+        ],
+        "formula": [
+          "\\text{laminar: } f = \\frac{64}{Re}",
+          "\\frac{1}{\\sqrt{f}} = -2 \\log_{10}\\left(\\frac{\\b{\\varepsilon}/D}{3.7} + \\frac{2.51}{Re \\sqrt{f}}\\right)"
+        ],
+        "terms": [
+          [
+            "$u_\\tau$",
+            "The friction velocity, $v \\sqrt{f/8}$"
+          ],
+          [
+            "Roughness $\\varepsilon$",
+            "Smooth plastic 0.0015 to 0.007 mm, new steel 0.045 mm and more, new cast iron 0.25 mm and more"
+          ]
+        ],
+        "more": [
+          "The second formula is Colebrook's, for turbulent flow. $f$ stands on both sides, so one puts a guess in and repeats. Moody put the error of his chart at about 5% for smooth pipes and 10% for rough ones. In the gray band, from about 2300 to 4000, there is no fixed value. This is the Darcy factor. Some books use the Fanning factor, a quarter of it. The grains are drawn as a row of equal kind: real roughness is uneven."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Oil flows through a pipe at Re = 1600. What is the Darcy friction factor?",
+          "number": 0.04,
+          "hint": "Laminar: one line for all walls.",
+          "why": "$64 \\div 1600 = 0.04$."
+        },
+        {
+          "ask": "The wall of a pipe has a roughness of 0.1 mm, and the pipe is 50 mm wide. What is its relative roughness?",
+          "number": 0.002,
+          "hint": "Both lengths in millimeters.",
+          "why": "$0.1 \\div 50 = 0.002$."
+        },
+        {
+          "ask": "A pipe is fully rough, so its friction factor no longer changes. The water gets 3 times as fast. By what factor does the head loss grow?",
+          "number": 9,
+          "hint": "$h_f$ goes with $f \\cdot v^2$.",
+          "why": "$3^2 = 9$. Since $f$ stays, this is exact here."
+        },
+        {
+          "ask": "Why does the Moody chart have curves that first fall and then run level?",
+          "options": [
+            "The calm layer at the wall gets thinner until the grains stick out of it",
+            "The grains are worn off by fast water",
+            "At high speed the flow gets laminar again"
+          ],
+          "right": 0,
+          "why": [
+            "After that, viscosity hardly matters any more, and with it Re.",
+            "The roughness is the same all along one curve.",
+            "Each curve to the right of the gray band is for turbulent flow."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In a laminar flow in a round pipe Re = 800. What is the Darcy friction factor?",
+          "number": 0.08,
+          "hint": "$64 / Re$",
+          "why": "$64 \\div 800 = 0.08$."
+        },
+        {
+          "ask": "A cast iron pipe has a roughness of 0.25 mm and is 250 mm wide. What is its relative roughness?",
+          "number": 0.001,
+          "hint": "$\\varepsilon \\div D$",
+          "why": "$0.25 \\div 250 = 0.001$."
+        },
+        {
+          "ask": "A book gives a Fanning friction factor of 0.005. What is the Darcy factor for the same flow?",
+          "number": 0.02,
+          "hint": "The Fanning factor is a quarter of the Darcy factor.",
+          "why": "$4 \\cdot 0.005 = 0.02$."
+        },
+        {
+          "ask": "The flow in a pipe is laminar and stays so. Its speed is doubled. By what factor does the head loss grow?",
+          "number": 2,
+          "hint": "$f$ changes too: $f = 64 / Re$.",
+          "why": "Half of $f$, four times $v^2$: $0.5 \\cdot 4 = 2$."
+        },
+        {
+          "ask": "The Reynolds number is 1000. A pipe is replaced by a much rougher one of the same width, with grains that are still small beside the width. What happens to its friction factor?",
+          "options": [
+            "It stays about the same",
+            "It gets larger",
+            "It gets smaller"
+          ],
+          "right": 0,
+          "why": [
+            "Laminar flow has one line for all such walls.",
+            "That would be so in a turbulent flow.",
+            "Grains never make the way easier here."
+          ],
+          "fixed": true
+        },
+        {
+          "ask": "You know Re and the relative roughness of a turbulent flow in a pipe. What does the Moody chart give you?",
+          "options": [
+            "The friction factor",
+            "The speed of the water",
+            "The roughness in millimeters"
+          ],
+          "right": 0,
+          "why": [
+            "Go up from Re to the curve of that roughness, and read at the left.",
+            "You need it before, to work out Re.",
+            "For that you need the diameter: $\\varepsilon = (\\varepsilon/D) \\cdot D$."
+          ]
+        }
+      ],
+      "keep": "In a laminar flow the roughness of the wall hardly counts. In a turbulent one it does, once its grains stick out of the calm layer.",
+      "sources": [
+        "Wikipedia: Darcy friction factor formulae (Colebrook equation), and Moody chart",
+        "Wikipedia: Law of the wall (viscous sublayer up to 5 wall units)",
+        "The Engineering ToolBox: Roughness of surfaces",
+        "H. Ahmari, S. M. I. Kabir, Applied Fluid Mechanics Lab Manual (University of Texas at Arlington), Experiment 4: Energy Loss in Pipes"
+      ]
+    },
+    {
+      "id": "pipes-round-bend",
+      "title": "A bend costs as much as meters of pipe",
+      "about": "Round off a corner, and find the best bend",
+      "minutes": 5,
+      "plain": "Minor losses, equivalent length",
+      "also": [
+        "minor loss",
+        "loss coefficient",
+        "k factor",
+        "k value",
+        "elbow",
+        "fittings",
+        "equivalent length",
+        "pipe bend",
+        "mitre bend",
+        "miter",
+        "crane tp-410"
+      ],
+      "needs": [
+        "pipes-tower-flow"
+      ],
+      "guess": {
+        "ask": "A pipe has to go around a corner. Which way takes least from the flow, for the bend itself?",
+        "options": [
+          "A sharp corner: it is the shortest",
+          "A bend of two to three pipe widths",
+          "The widest bend there is room for"
+        ],
+        "right": 1,
+        "then": "In a sharp corner the flow leaves the wall and swirls. A very wide bend is a long piece of pipe."
+      },
+      "move": {
+        "visual": "engineering-pipes-bend",
+        "say": "This pipe goes around a sharp corner. Pull the [d:point] to the left, and the corner gets round. The [c:curve] shows what it costs.",
+        "tasks": [
+          {
+            "check": "one",
+            "ask": "Round the corner a little: a radius of one pipe width, 1 D.",
+            "done": "It now costs as much as 1 m of straight pipe. The sharp corner cost as much as 3 m."
+          },
+          {
+            "check": "least",
+            "ask": "Find the bend that costs least.",
+            "done": "Two to three pipe widths: as much as 0.6 m of pipe, a fifth of the sharp corner."
+          },
+          {
+            "check": "far",
+            "ask": "Make the bend as wide as it goes here: 10 D.",
+            "done": "It costs more again, 1.5 m. About half of that is its own length, for this bend is a long piece of pipe."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Around a sharp corner the liquid can't follow the inner wall. It leaves the wall, and [c:swirls] form that take energy and give nothing back. Each bend, valve and change of width adds such a loss.",
+          "It is written in two ways. The **loss coefficient** $K$ counts velocity heads $v^2/2g$. The **equivalent length** is the straight pipe that would lose as much.",
+          "They are called **minor losses**. In a long pipeline they are. In a house or a machine, with short pipes and many bends, they can be most of the loss."
+        ],
+        "formula": [
+          "h = \\c{K} \\cdot \\frac{v^2}{2g}",
+          "\\c{K} = f \\cdot \\frac{L_\\text{eq}}{D}"
+        ],
+        "terms": [
+          [
+            "$K$, rounded",
+            "Sharp corner 1.1, bend of 1 D 0.4, bend of 2 to 3 D 0.2. Where a pipe ends in a tank: 1"
+          ]
+        ],
+        "more": [
+          "The values are measured ones, from a table by the company Crane for bends of 90° in a steel pipe of 50 mm with $f = 0.019$. The curve goes straight between them. The sharp corner is cut and welded. Another table gives $K$ = 0.3 for an elbow with flanges, 1.5 for one with threads. A wide bend also saves a piece of the straight pipe. Counting that, between 3 D and 6 D it hardly matters. The swirls are only drawn."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A bend has K = 0.4, and water flows through it at 5 m/s. How many meters of head does it take? Take g = 10 m/s².",
+          "number": 0.5,
+          "unit": "m",
+          "hint": "$v^2/2g = 1.25$ m",
+          "why": "$0.4 \\cdot 1.25 = 0.5$ m."
+        },
+        {
+          "ask": "A fitting has K = 1.2. The pipe is 0.05 m wide, and f = 0.02. To how many meters of straight pipe is it equal?",
+          "number": 3,
+          "unit": "m",
+          "hint": "$L_\\text{eq} = K \\cdot D \\div f$",
+          "why": "$1.2 \\cdot 0.05 \\div 0.02 = 3$ m."
+        },
+        {
+          "ask": "Why does a sharp corner in a pipe cost so much more than a round bend?",
+          "options": [
+            "The flow leaves the inner wall and swirls",
+            "The way through it is longer",
+            "The water is pressed together in it"
+          ],
+          "right": 0,
+          "why": [
+            "The swirls turn energy of the flow into heat.",
+            "It is the shortest way of all.",
+            "Water can hardly be pressed together."
+          ]
+        },
+        {
+          "ask": "A water main is 5 km long, has the same width all along, and has ten round bends. What matters most for its loss?",
+          "options": [
+            "The friction along the pipe",
+            "The ten bends",
+            "Both about the same"
+          ],
+          "right": 0,
+          "why": [
+            "Ten round bends cost as much as 100 to 200 pipe widths of straight pipe. In a main 0.5 m wide that is 100 m at most, against 5000 m.",
+            "Together they are as much as a short piece of pipe.",
+            "For that the bends would have to be worth 5 km of pipe."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A pipe has 10 elbows with K = 0.3 each. The water flows at 2 m/s. How many meters of head do they take together? Take g = 10 m/s².",
+          "number": 0.6,
+          "unit": "m",
+          "hint": "Add up the K values first. $v^2/2g = 0.2$ m.",
+          "why": "$10 \\cdot 0.3 \\cdot 0.2 = 0.6$ m."
+        },
+        {
+          "ask": "An open valve has K = 0.2. The pipe is 0.10 m wide, and f = 0.02. To how many meters of straight pipe is it equal?",
+          "number": 1,
+          "unit": "m",
+          "hint": "$K \\cdot D \\div f$",
+          "why": "$0.2 \\cdot 0.10 \\div 0.02 = 1$ m."
+        },
+        {
+          "ask": "A pipe has an inlet with K = 0.5, two bends with K = 0.3 each, and an end in a tank with K = 1. How large is K for all of them together?",
+          "number": 2.1,
+          "hint": "The same speed everywhere, so the values add up.",
+          "why": "$0.5 + 2 \\cdot 0.3 + 1 = 2.1$."
+        },
+        {
+          "ask": "The water in a pipe gets twice as fast. By what factor does the loss in a bend grow, if its K stays the same?",
+          "number": 4,
+          "hint": "$h = K \\cdot v^2/2g$",
+          "why": "$2^2 = 4$."
+        },
+        {
+          "ask": "A pipe ends under water in a large tank. What becomes of the speed the water had?",
+          "options": [
+            "Its velocity head is lost in swirls in the tank",
+            "It lifts the level of the tank by v²/2g",
+            "It comes back as pressure at the pipe's end"
+          ],
+          "right": 0,
+          "why": [
+            "This is why an end in a tank counts with K = 1.",
+            "The jet only stirs the tank, and its energy ends as heat.",
+            "For that the pipe would have to widen gently. At a sudden end the pressure is about that of the tank."
+          ]
+        },
+        {
+          "ask": "A bend with a radius of 10 pipe widths costs more than one of 3. What is a good reason?",
+          "options": [
+            "It is a longer piece of pipe",
+            "It turns the flow by a larger angle",
+            "The flow leaves the inner wall in it as in a sharp corner"
+          ],
+          "right": 0,
+          "why": [
+            "Its curved part is more than three times as long.",
+            "Both turn it by the same angle.",
+            "The gentler the bend, the better the flow follows the wall."
+          ]
+        }
+      ],
+      "keep": "Every sharp turn in a pipe costs energy, as if the pipe were longer. Rounding it to two or three pipe widths saves most of that.",
+      "sources": [
+        "Crane Co., Flow of Fluids Through Valves, Fittings, and Pipe, TP-410, as given in the MathWorks documentation of the blocks Pipe Bend (TL) and Elbow (TL)",
+        "H. Ahmari, S. M. I. Kabir, Applied Fluid Mechanics Lab Manual (University of Texas at Arlington), Experiment 3: Energy Loss in Pipe Fittings",
+        "The Engineering ToolBox: Minor or dynamic loss coefficients for pipe or tube system components"
+      ]
+    },
+    {
+      "id": "pipes-working-point",
+      "title": "Where pump and pipe agree",
+      "about": "Shut a valve, lift a tank, add a pump",
+      "minutes": 7,
+      "plain": "Pump curve and system curve",
+      "also": [
+        "operating point",
+        "duty point",
+        "pump characteristic",
+        "centrifugal pump",
+        "pumps in parallel",
+        "shutoff head",
+        "throttling",
+        "head",
+        "pump performance curve"
+      ],
+      "needs": [
+        "pipes-tower-flow"
+      ],
+      "guess": {
+        "ask": "A pump fills a tank on a hill. A second pump, equal to the first, is set beside it, on the same pipe. How much water arrives now?",
+        "options": [
+          "Twice as much",
+          "More, but less than twice as much",
+          "As much as before"
+        ],
+        "right": 1,
+        "then": "More water in the same pipe has more friction, so each of the two pumps works against a larger head and gives less."
+      },
+      "move": {
+        "visual": "engineering-pipes-point",
+        "say": "What the [b:pump] gives falls with the flow, what the [c:pipe] needs grows with it. Push the [d:valve] down, or lift the [c:tank].",
+        "tasks": [
+          {
+            "check": "half",
+            "ask": "Push the [d:valve] down until half as much flows: 5 L/s.",
+            "done": "The pipe's curve got steeper. The pump now makes a larger head than before, more than 27 m instead of 20 m, and the valve uses up what the pipe doesn't need."
+          },
+          {
+            "check": "none",
+            "ask": "Open the valve all the way. Lift the [c:tank] until nothing flows.",
+            "done": "From 30 m on nothing arrives. That is the most this pump can do, and only without any flow."
+          },
+          {
+            "check": "two",
+            "ask": "Put the tank back to 10 m, with the valve open, and choose two pumps.",
+            "done": "12.6 L/s and not 20. The pipe's curve is the same, and it is steeper out there."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The [b:pump curve] says which head a pump makes at each flow. The head is the energy it gives to each newton of water, in meters. At a fixed speed of turning, a **centrifugal pump** makes less of it the more flows.",
+          "The [c:system curve] says what the pipe needs: the height between the two levels, and friction, which grows about with $Q^2$.",
+          "Where they cross lies the **operating point**. With less flow the pump would give more than the pipe needs, and the water would speed up. With more flow it would be slowed down. So it settles there by itself."
+        ],
+        "formula": [
+          "\\b{H_\\text{pump}} = H_0 - a \\, Q^2",
+          "\\c{H_\\text{pipe}} = z + r \\, Q^2",
+          "P = \\rho \\, g \\, Q \\, H"
+        ],
+        "terms": [
+          [
+            "$H_0$",
+            "Shutoff head: the head at no flow. Here 30 m"
+          ],
+          [
+            "$P$",
+            "The power the water gets. The motor needs more, since the pump has losses"
+          ]
+        ],
+        "more": [
+          "The curves are invented, with simple numbers: $a = 0.1$, and $r = 0.1$ with the valve open. A centrifugal pump throws the water outward with a wheel. Pumps with pistons give nearly the same flow at any head. Two pumps side by side each carry half of the flow. Above 30 m the water would run back through the pump, if a check valve didn't stop it."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A pump makes H = 30 − 0.1 · Q², the pipe needs H = 10 + 0.1 · Q², with H in meters and Q in L/s. How much flows, in L/s?",
+          "number": 10,
+          "unit": "L/s",
+          "hint": "At the operating point both heads are the same.",
+          "why": "$20 = 0.2 \\cdot Q^2$, so $Q^2 = 100$ and $Q = 10$ L/s."
+        },
+        {
+          "ask": "A valve behind a centrifugal pump is closed halfway. What happens to the head that the pump makes?",
+          "options": [
+            "It grows",
+            "It stays the same",
+            "It falls"
+          ],
+          "right": 0,
+          "why": [
+            "Less flows, and at less flow such a pump makes more head. The valve uses it up.",
+            "The head of such a pump depends on the flow.",
+            "Behind the valve the pressure falls. Before it, at the pump, it grows."
+          ],
+          "fixed": true
+        },
+        {
+          "ask": "A pump moves 10 L of water each second against a head of 20 m. What power does the water get, in watts? Take g = 10 m/s², and 1 L as 1 kg.",
+          "number": 2000,
+          "unit": "W",
+          "hint": "$P = \\rho g Q H$, and $\\rho Q$ = 10 kg/s.",
+          "why": "$10 \\cdot 10 \\cdot 20 = 2000$ W."
+        },
+        {
+          "ask": "Two equal pumps side by side feed one long pipe. When does the second pump add least?",
+          "options": [
+            "When nearly all of the head is friction in the pipe",
+            "When nearly all of the head is height, and the pipe is wide",
+            "It always adds the same"
+          ],
+          "right": 0,
+          "why": [
+            "Then more flow costs a lot more head, and the pipe's curve is steep.",
+            "Then the pipe's curve is almost level, and the flow nearly doubles.",
+            "It depends on how steep the pipe's curve is."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A pump makes H = 40 − 0.2 · Q², the pipe needs H = 8 + 0.3 · Q², with H in meters and Q in L/s. How much flows, in L/s?",
+          "number": 8,
+          "unit": "L/s",
+          "hint": "$32 = 0.5 \\cdot Q^2$",
+          "why": "$Q^2 = 64$, so $Q = 8$ L/s."
+        },
+        {
+          "ask": "A pump makes H = 25 − 0.1 · Q², with H in meters and Q in L/s. What is the largest height in meters up to which it can hold water, at no flow?",
+          "number": 25,
+          "unit": "m",
+          "hint": "Put in Q = 0.",
+          "why": "At no flow the head is 25 m: the shutoff head."
+        },
+        {
+          "ask": "A pump moves 5 L of water each second against a head of 12 m. What power does the water get, in watts? Take g = 10 m/s², and 1 L as 1 kg.",
+          "number": 600,
+          "unit": "W",
+          "hint": "$\\rho g Q H$",
+          "why": "$5 \\cdot 10 \\cdot 12 = 600$ W."
+        },
+        {
+          "ask": "A pump makes 24 m of head at 6 L/s. Two such pumps work side by side, each of them at this point. How many liters flow in all each second?",
+          "number": 12,
+          "unit": "L/s",
+          "hint": "Side by side the flows add up, and the head is the same.",
+          "why": "$2 \\cdot 6 = 12$ L/s, at 24 m."
+        },
+        {
+          "ask": "A filter in the pipe behind a centrifugal pump clogs up slowly. Where does the operating point go?",
+          "options": [
+            "To less flow and more head",
+            "To less flow and less head",
+            "To more flow and more head"
+          ],
+          "right": 0,
+          "why": [
+            "The pipe's curve gets steeper, and the point slides up along the curve of the pump.",
+            "On the curve of this pump less flow goes with more head.",
+            "A clogged filter lets less through."
+          ]
+        },
+        {
+          "ask": "The flow of a pump is to be halved for a long time. Why is it often better to turn the pump more slowly than to close a valve?",
+          "options": [
+            "A valve uses up head that the pump has made",
+            "A valve can't halve the flow",
+            "A slower pump makes more head"
+          ],
+          "right": 0,
+          "why": [
+            "The energy for that head is paid for and ends as heat.",
+            "It can. It is only a wasteful way.",
+            "It makes less, and that is why it needs less power."
+          ]
+        }
+      ],
+      "keep": "A pump alone has no fixed flow. What flows is where the curve of the pump crosses the curve of the pipe.",
+      "sources": [
+        "H. Ahmari, S. M. I. Kabir, Applied Fluid Mechanics Lab Manual (University of Texas at Arlington), Experiment 10: Pumps",
+        "C. Wassgren, Notes on Thermodynamics, Fluid Mechanics, and Gas Dynamics (Purdue University), chapter 12 (pumps)"
+      ]
+    },
+    {
+      "id": "pipes-cavitation",
+      "title": "When water boils in a cold pump",
+      "about": "Lift a pump above the water until it bubbles",
+      "minutes": 7,
+      "plain": "Cavitation and NPSH",
+      "also": [
+        "npsh",
+        "net positive suction head",
+        "suction lift",
+        "vapor pressure",
+        "vapour pressure",
+        "npsha",
+        "npshr",
+        "suction head",
+        "pump sucks air",
+        "how high can a pump suck"
+      ],
+      "needs": [
+        "flow-three-heights",
+        "pipes-working-point"
+      ],
+      "guess": {
+        "ask": "A pump stands at the top of a well and draws cold water up through a pipe. The water lies 15 m below it. What does it take?",
+        "options": [
+          "A stronger pump",
+          "A wider pipe",
+          "It can't be drawn up that far"
+        ],
+        "right": 2,
+        "then": "The pump only takes pressure away above the water. The air pushes it up, and it can do that for about 10 m at most."
+      },
+      "move": {
+        "visual": "engineering-pipes-boil",
+        "say": "The air pushes the water up to the pump. The column shows what its push is used for. Pull the [b:pump] up or down.",
+        "tasks": [
+          {
+            "check": "bubbles",
+            "ask": "With water at 20 °C: lift the [b:pump] until bubbles appear in its wheel.",
+            "done": "Less than 3 m are left over. At the blades the pressure is lower still than at the inlet, and there the cold water boils."
+          },
+          {
+            "check": "torn",
+            "ask": "Lift it further, until no water arrives.",
+            "done": "Nothing is left over. The air can push cold water about 10 m high, less what friction takes. No pump can draw it higher."
+          },
+          {
+            "check": "hot",
+            "ask": "Heat the water to 90 °C, and find a place where the [b:pump] runs without bubbles.",
+            "done": "It has to stand below the water. At 90 °C the vapor pressure alone is worth 7.4 m, and little of the air's push is left."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A pump doesn't pull at water. It lowers the pressure at its inlet, and the air outside pushes the water up. At sea level that push is worth 10.3 m of cold water.",
+          "Water [c:boils] when its pressure falls to its **vapor pressure**: at 100 °C that of the air, at 20 °C only 2.3 kPa. What is [d:left over] above it at the inlet is the **net positive suction head**, NPSH. Each pump needs some of it, as its maker says, since the pressure is lowest at the blades behind the inlet.",
+          "If there is too little, bubbles form: **cavitation**. They collapse where the pressure is higher, with a rattling noise, and that can eat holes into the metal."
+        ],
+        "formula": [
+          "\\d{NPSH} = \\frac{p_\\text{air} - \\c{p_\\text{vapor}}}{\\rho g} - \\b{z} - h_f"
+        ],
+        "terms": [
+          [
+            "$z$",
+            "How high the pump stands above the water. Below the water it is negative"
+          ],
+          [
+            "$h_f$",
+            "Head lost to friction in the pipe before the pump"
+          ]
+        ],
+        "more": [
+          "Pressures are counted from zero here, not from that of the air. The drawing takes air at 101.3 kPa, 0.5 m of friction, and a pump that needs 3 m: an invented, usual size. Real pumps need more when more flows, and one leaves a reserve. Makers often give the value at which the head has already fallen by 3%, so the first bubbles come before it."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The air's push is worth 10.3 m of water, the vapor pressure 0.2 m. The pump stands 4 m above the lake, and friction before it takes 1.6 m. How large is the NPSH at its inlet, in meters?",
+          "number": 4.5,
+          "unit": "m",
+          "hint": "Take away all that is used up.",
+          "why": "$10.3 - 0.2 - 4 - 1.6 = 4.5$ m."
+        },
+        {
+          "ask": "The water in a well lies 60 m down. Where is a pump put that brings it up?",
+          "options": [
+            "Down in the well, at the water",
+            "At the top, if it is strong enough",
+            "Halfway down"
+          ],
+          "right": 0,
+          "why": [
+            "From there it pushes the water up, and that has no limit of 10 m. In some wells a jet of water does this, driven by a pump at the top.",
+            "At the top it could only lower the pressure, and the air pushes water up about 10 m.",
+            "It would still be 30 m above the water."
+          ]
+        },
+        {
+          "ask": "What harms the metal of a pump that cavitates?",
+          "options": [
+            "Bubbles that collapse near it",
+            "The heat of the boiling water",
+            "Air that rusts the blades"
+          ],
+          "right": 0,
+          "why": [
+            "They collapse suddenly where the pressure is higher, and hit the surface again and again.",
+            "The water boils cold, at a low pressure.",
+            "The bubbles are vapor of the water. The damage is done by their collapse."
+          ]
+        },
+        {
+          "ask": "The same pump, with the same lift, is moved from the sea to a place high in the mountains. What happens to the NPSH at its inlet?",
+          "options": [
+            "It gets smaller",
+            "It stays the same",
+            "It gets larger"
+          ],
+          "right": 0,
+          "why": [
+            "The air pushes less hard there, about 1 m of water less for each of the first kilometers.",
+            "The pressure of the air is part of it.",
+            "The air is thinner up there, so its push is smaller."
+          ],
+          "fixed": true
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The air's push is worth 10.3 m of water. The lift is 3 m, friction takes 1 m, and the vapor pressure is worth 0.2 m. How many meters of NPSH are there at the pump's inlet?",
+          "number": 6.1,
+          "unit": "m",
+          "hint": "$10.3 - 0.2 - 3 - 1$",
+          "why": "$10.3 - 4.2 = 6.1$ m."
+        },
+        {
+          "ask": "Water at 80 °C: the air's push is worth 10.6 m of it, its vapor pressure 5.0 m. Friction takes 0.6 m, and the pump needs 3.0 m of NPSH. At most how many meters above the water may the pump stand?",
+          "number": 2,
+          "unit": "m",
+          "hint": "What is left for the lift?",
+          "why": "$10.6 - 5.0 - 0.6 - 3.0 = 2.0$ m."
+        },
+        {
+          "ask": "A pump stands 2 m below the surface of hot water. The air's push is worth 10.7 m, the vapor pressure 7.4 m, and friction takes 0.5 m. How large is the NPSH at its inlet, in meters?",
+          "number": 4.8,
+          "unit": "m",
+          "hint": "Here the 2 m help.",
+          "why": "$10.7 - 7.4 + 2 - 0.5 = 4.8$ m."
+        },
+        {
+          "ask": "A pump needs 3 m of NPSH, and its maker asks for a reserve of 1 m more. At the inlet there are 6.5 m. By how many meters can the pump be lifted at most?",
+          "number": 2.5,
+          "unit": "m",
+          "hint": "How much is there beyond what is asked for?",
+          "why": "$6.5 - 3 - 1 = 2.5$ m."
+        },
+        {
+          "ask": "A pump above a tank rattles and moves less water than it should. Its valve at the outlet is open. What can help?",
+          "options": [
+            "Setting the pump lower",
+            "A longer pipe before the pump",
+            "Warmer water"
+          ],
+          "right": 0,
+          "why": [
+            "Each meter lower is a meter more at the inlet. A wider pipe before the pump helps as well.",
+            "It takes more by friction, so less is left.",
+            "Warm water boils at a higher pressure."
+          ]
+        },
+        {
+          "ask": "You drink through a straw. What lifts the drink?",
+          "options": [
+            "The air that pushes on its surface",
+            "A pull of your mouth on the liquid",
+            "The walls of the straw"
+          ],
+          "right": 0,
+          "why": [
+            "You only lower the pressure in the straw.",
+            "The mouth lowers the pressure. The push comes from below.",
+            "In a straw as wide as this they lift the liquid by very little."
+          ]
+        }
+      ],
+      "keep": "A pump doesn't suck water up, the air pushes it. If the pressure at the pump falls too low, the water boils there, even when it is cold.",
+      "sources": [
+        "C. Wassgren, Notes on Thermodynamics, Fluid Mechanics, and Gas Dynamics (Purdue University), section 12.5: Net Positive Suction Head",
+        "The Engineering ToolBox: Net Positive Suction Head",
+        "Wikipedia: Net positive suction head, and Vapour pressure of water"
+      ]
+    }
+  ]
+}
