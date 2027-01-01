@@ -71,6 +71,7 @@ export function issues(all = courses()) {
     if ((value.match(/\$/g) ?? []).length % 2) say(where, 'has a $ without its pair');
     if ((value.match(/\*\*/g) ?? []).length % 2) say(where, 'has ** without its pair');
     if (/\b(simply|obviously|just(?!-in-time)|of course|easy|easily|trivial)\b/i.test(value)) say(where, `says "${/\b(simply|obviously|just(?!-in-time)|of course|easy|easily|trivial)\b/i.exec(value)[0]}": what is easy for one is not for another`);
+    if (/(?<![\d,])\d{1,3}(,\d{3})+\b(?!,\d)/.test(value)) say(where, 'has a comma between thousands: 1000 has nothing there, and 10\\u00a0000 a space that doesn\'t break');
     if (/!/.test(value.replace(/\$[^$]*\$/g, '')) && !/\d!|!\(|[a-z]!/.test(value)) say(where, 'has an exclamation mark');
   };
   /** The fields that help to find a lesson, and to know what comes before it. */
@@ -206,6 +207,8 @@ export function issues(all = courses()) {
         if (l.young) { young(at, l); continue; }
         question(`${at} guess`, { ...l.guess, why: l.guess?.then ?? '', hint: '.' });
         text(`${at} move say`, l.move?.say, 220);
+        // A question mark after a space is a sign that is shown, no question.
+        if (/\S\?/.test(l.move?.say ?? '')) say(`${at} move say`, 'asks something: a lesson starts by showing, so say what there is to see');
         const file = join(ROOT, 'lessons', `${l.move?.visual}.js`);
         if (!existsSync(file)) say(at, `has no drawing lessons/${l.move?.visual}.js`);
         const tasks = l.move?.tasks ?? [];
