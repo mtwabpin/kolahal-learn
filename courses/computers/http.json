@@ -1,0 +1,273 @@
+{
+  "id": "http",
+  "title": "The web's language: HTTP",
+  "about": "What browsers and servers say to each other, and what happens when it goes wrong",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "http-length",
+      "title": "Where does the answer end?",
+      "about": "Cut a row of bytes at the right place",
+      "minutes": 5,
+      "plain": "HTTP messages, Content-Length",
+      "also": ["http request", "http response", "http header", "content-length", "chunked", "transfer-encoding", "message body", "host header", "crlf", "http/1.1"],
+      "needs": ["opening-a-page"],
+      "guess": {
+        "ask": "A server sends a page, and right after it a picture, over the same connection. How does the browser know where the page ends?",
+        "options": ["The server says the length first", "There is a short pause in between", "A special sign marks the end of each file"],
+        "right": 0,
+        "then": "Bytes come in one row, and a pause can happen anywhere. Any sign could also be a part of the file. So the length is said first."
+      },
+      "move": {
+        "visual": "computers-http-length",
+        "say": "A browser has asked twice. Here are both answers as they come in, one box for each byte. Pull the [e:cut] that ends the first one. It is the number after `Content-Length`.",
+        "tasks": [
+          { "check": "whole", "ask": "Pull the [e:cut] to where both answers can be read.", "done": "With its spaces the text has 12 characters, but 13 bytes: the é takes two. The length counts bytes." },
+          { "check": "long", "ask": "Now make the length too large, by 3 or more.", "done": "The first page swallows the start of the next answer. So the next one doesn't begin with `HTTP/1.1` any more, and can't be read." },
+          { "check": "wait", "ask": "Let only **one answer** be on the line, with a length that is too large.", "done": "The browser can't know that nothing more will come. It waits for the missing bytes, until the connection closes or it gives up." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A browser sends a **request**, the server a **response**. In HTTP/1.1 both begin with lines of text: first what it is about, then **headers**. An empty line ends this head. What follows is the **body**.",
+          "One connection can carry many answers, but it is only a row of bytes. So the head says how long the body is. If the server doesn't know that yet, it sends **chunks**, and says the length of each.",
+          "If a length is wrong, what follows is read wrongly too."
+        ],
+        "code": ["GET /today HTTP/1.1", "Host: example.org", "", "HTTP/1.1 200 OK", "Content-Length: 13", "", "Café is open"],
+        "terms": [["Header", "A line with a name and a value, such as `Host: example.org`"], ["Body", "What is sent: a page, a picture, a form"], ["Byte", "8 bits. A plain letter takes one in UTF-8, others take two to four"]],
+        "more": [
+          "The sign ↵ stands for two bytes, CR and LF. `Host` names the site, since one address can serve several. A server can also end a body by closing the connection. In HTTP/2 and HTTP/3 each piece says its own length.",
+          "If two servers in a row read a length differently, an attacker can hide one request in another. So the standard has strict rules for lengths."
+        ]
+      },
+      "questions": [
+        { "ask": "The body of an answer is the word `Crêpes` in UTF-8, where ê takes two bytes. Which number belongs after `Content-Length:`?", "number": 7, "hint": "The number counts bytes, not letters.", "why": "6 letters, and one of them takes two bytes: 7." },
+        { "ask": "How does a browser using HTTP/1.1 know that the headers are over and the body begins?", "options": ["By an empty line", "By the word `BODY`", "By the 200 in the first line"], "right": 0, "why": ["An empty line ends the head. From there on, the bytes are counted.", "There is no such word in HTTP.", "The 200 says that it went well. It stands in the first line, before the headers."] },
+        { "ask": "An answer says `Content-Length: 500`. After 300 bytes the connection closes. What does the browser have to conclude?", "options": ["The answer is incomplete", "The page is 300 bytes long", "The other 200 bytes were empty"], "right": 0, "why": ["That is a second use of the length: it shows when something is missing.", "Then the server would have said 300.", "Empty bytes would have to be sent too."] },
+        { "ask": "What is the second line good for?", "code": ["GET /today HTTP/1.1", "Host: example.org"], "options": ["One server can hold several sites", "The browser says its own name", "The router finds the way with it"], "right": 0, "why": ["`/today` may exist on each of them. `Host` says which site is meant.", "There is another header for that, `User-Agent`. `Host` names the site.", "Routers go by the address of the packet and don't need to read this line."] }
+      ],
+      "practice": [
+        { "ask": "On a connection comes a head of 120 bytes, then a body of 13 bytes, then the next answer. At which byte does that one begin, if the first byte has the number 1?", "number": 134, "hint": "120 + 13 bytes belong to the first answer.", "why": "The first answer takes bytes 1 to 133, so the next begins at 134." },
+        { "ask": "An answer says `Content-Length: 20`, and 17 bytes of the body have come. The connection stays open. For how many bytes does the browser still wait?", "number": 3, "hint": "20 − 17.", "why": "3 bytes. If the server has counted wrongly, they never come." },
+        { "ask": "The body is the word `naïve` in UTF-8, where ï takes two bytes. How many bytes is that?", "number": 6, "hint": "Count bytes, not letters.", "why": "4 letters with one byte and one with two: 6." },
+        { "ask": "A program sets `Content-Length` to the number of letters. When does that go wrong?", "options": ["As soon as a letter takes more than one byte", "As soon as the text has more than 100 letters", "Only if the text is empty"], "right": 0, "why": ["With plain English text nobody notices the mistake. The first é or 好 makes the number too small.", "With plain letters it stays right for any length.", "Then both are 0, and nothing goes wrong."] },
+        { "ask": "A server makes a page bit by bit, and doesn't know its length at the start. What can it do in HTTP/1.1?", "options": ["Send it in chunks, each with its own length", "Guess the length and correct it at the end", "Leave out the empty line"], "right": 0, "why": ["A last chunk with the length 0 says that the body is complete.", "The head is gone by then, and the browser counts by it.", "Then the browser would take the body for more headers."] },
+        { "ask": "An answer's length is 5 too small. Another answer follows on the same connection. What happens to the last 5 bytes of the body?", "options": ["They are read as the start of the next answer", "They are thrown away", "They are added to the page later"], "right": 0, "why": ["After the counted bytes, the browser expects a new first line. It finds the rest of the old page there.", "The browser doesn't know that they are too many.", "By the number, the page is already complete."] }
+      ],
+      "keep": "A connection is a row of bytes. So an HTTP answer usually says how long it is, counted in bytes.",
+      "sources": ["RFC 9112, HTTP/1.1, section 6: Message Body, and section 7.1: Chunked Transfer Coding", "RFC 9110, HTTP Semantics, section 8.6: Content-Length"]
+    },
+    {
+      "id": "http-status",
+      "title": "Three digits that say how it went",
+      "about": "Open one gate after the other, until the page comes",
+      "minutes": 4,
+      "plain": "HTTP status codes",
+      "also": ["status code", "404", "404 not found", "500 internal server error", "401 unauthorized", "403 forbidden", "400 bad request", "503", "http error", "301"],
+      "needs": [],
+      "guess": {
+        "ask": "A page answers with 401: you have to log in. You log in, and now it says 404, not found. What happened?",
+        "options": ["You got a step further, and now see the next trouble", "Logging in has deleted the page", "The server has mixed up the two numbers"],
+        "right": 0,
+        "then": "Many servers check one thing after another, and name the first one that fails. This one checked the login before it looked for the page."
+      },
+      "move": {
+        "visual": "computers-http-status",
+        "say": "A request has to pass five gates at the server. At the first one that is closed it drops out, and that is the number you get. Pull that gate up.",
+        "tasks": [
+          { "check": "through", "ask": "Open the gate where the request drops out. Go on like this until it gets through.", "done": "Three gates were closed from the start. But each answer named only the first one that the request met." },
+          { "check": "first", "ask": "Close two or more gates, so that the answer is [b:401].", "done": "The request doesn't even reach the gates behind \"who?\". So with this server a 401 doesn't tell you whether the page is there." },
+          { "check": "server", "ask": "Now get an answer that begins with [c:5].", "done": "Nothing is wrong with this request. Once the server is repaired, the same one can get through." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each HTTP answer has a **status code** of three digits. The first one says how it went. **2**: it worked. **3**: one more thing to do, such as going to another address. **4**: something is wrong with the request. **5**: the server failed.",
+          "After a [b:4] the same request will mostly fail again. First the address, the login or the rights have to change. After a [c:5] trying again later can help.",
+          "Each server has its own order of checks. The one in the drawing is common, but not a rule.",
+          "There are dozens of codes. A program that meets one it doesn't know treats it like the first of its group: an unknown 4xx like 400."
+        ],
+        "code": ["200 OK", "301 Moved Permanently", "404 Not Found", "503 Service Unavailable"],
+        "terms": [["301", "Moved for good: the answer names the address where the page is now"], ["503", "Too busy or under repair. The answer can say when to try again"]],
+        "more": [
+          "Some servers say 404 in place of 403, to hide that a page exists. After 429, too many requests, waiting helps. The word for 401 is \"Unauthorized\", but it is about logging in.",
+          "If no number comes at all, no server has answered. Codes that begin with 1 are messages on the way to the real answer."
+        ]
+      },
+      "questions": [
+        { "ask": "You ask a server for `/abuot` instead of `/about`. Which answer is the most likely?", "options": ["404", "500", "301"], "right": 0, "why": ["The server works, and there is nothing under this name. The mistake is in the request.", "That would mean that something broke at the server. But it works as it should.", "For that, somebody would have had to set up this wrong name to lead to the right one."] },
+        { "ask": "A program gets the code 452, which it has never heard of. Like which one should it treat it?", "options": ["400", "500", "200"], "right": 0, "why": ["The first digit says the group, and 400 is the general one of this group.", "The first digit is a 4, so the trouble is with the request, not with the server.", "Then it would take an error for a success."] },
+        { "ask": "Three requests have failed. For which one does it make the most sense to send the same again in a few minutes?", "options": ["503", "404", "403"], "right": 0, "why": ["The server is too busy or under repair. That usually passes.", "The page is probably still missing in a few minutes.", "You still won't be allowed in, unless somebody changes your rights."] },
+        { "ask": "In a log are 200 answers: 150 begin with a 2, 20 with a 3, 24 with a 4, and the rest with a 5. For what percentage of the requests did the server itself fail?", "number": 3, "unit": "%", "hint": "How many begin with a 5?", "why": "200 − 150 − 20 − 24 = 6, and 6 ÷ 200 = 3%." }
+      ],
+      "practice": [
+        { "ask": "A server gets 1000 requests. 0.4% of the answers begin with a 5. How many answers is that?", "number": 4, "hint": "1% would be 10.", "why": "1000 · 0.004 = 4. Whoever runs the server should look at these first." },
+        { "ask": "In a log are 100 answers: 80 times 200, 12 times 404, 5 times 401 and 3 times 500. How many say that something is wrong with the request?", "number": 17, "hint": "Look at the first digit.", "why": "Those with a 4: 12 + 5 = 17." },
+        { "ask": "A server checks five things in a row. Two of them are wrong. You repair what each answer names, and send again. Which try gets through?", "number": 3, "hint": "Each failed try shows you one of the two faults.", "why": "The first answer names the first fault, the second answer the other, and the third try gets through." },
+        { "ask": "A page has moved to another address for good. What should its old address answer?", "options": ["301, with the address where it is now", "404, as it isn't there any more", "200, with an empty page"], "right": 0, "why": ["The browser then goes there by itself, and search engines learn the address.", "That is allowed, but visitors with an old link are left standing there.", "200 says that all is well, and so nobody learns that it has moved."] },
+        { "ask": "A site shows \"This page doesn't exist\", but sends it with the code 200. What is wrong with that?", "options": ["Programs take the error for a real page", "Browsers can't show the text", "The server will break"], "right": 0, "why": ["Programs go by the number, not by the text. A search engine may list thousands of such pages.", "They show the text, whatever the number is. People don't notice anything.", "It runs on without trouble. It only says something wrong."] },
+        { "ask": "You are logged in, and a page says 403. What does that mean?", "options": ["This account may not see it", "Your password was wrong", "The server is out of order"], "right": 0, "why": ["Logging in again won't help. Somebody has to give you the right to see it.", "For that there is 401.", "Then the first digit would be a 5."] }
+      ],
+      "keep": "The first digit tells most of it: 2 is fine, 3 go on, 4 look at your request, 5 the server failed.",
+      "sources": ["RFC 9110, HTTP Semantics, section 15: Status Codes"]
+    },
+    {
+      "id": "http-fresh",
+      "title": "Is mine still fresh?",
+      "about": "How long a browser may trust its own copy",
+      "minutes": 5,
+      "plain": "HTTP caching: max-age and ETag",
+      "also": ["cache-control", "max-age", "etag", "304 not modified", "if-none-match", "browser cache", "stale", "cache busting", "old version of a website"],
+      "needs": ["opening-a-page"],
+      "guess": {
+        "ask": "A file on a server changed a minute ago. You open the page, and your browser still shows the old one. Who decided that it may?",
+        "options": ["The server, when it sent the old file", "You, by visiting the page too soon", "Nobody, it is an error"],
+        "right": 0,
+        "then": "With the old file, the server said how long the copy may be used without asking. This time isn't over yet."
+      },
+      "move": {
+        "visual": "computers-http-fresh",
+        "say": "Someone visits a page 8 times in an hour. The browser keeps a copy of its file `style.css`. Pull the [e:end of the bar]: for that long the copy counts as fresh.",
+        "tasks": [
+          { "check": "fewer", "ask": "Pull the bar so long that at most 3 visits ask the server.", "done": "Visits that fall on a bar use the copy and ask nobody. That is fast, and saves the server work." },
+          { "check": "old", "ask": "Pull the moment of the [b:change] to where at least two visits show an old file.", "done": "As long as its copy is fresh, the browser doesn't ask. So it can't learn of the change." },
+          { "check": "always", "ask": "Nobody may see an old file, whenever it changes. Find a length of the bar for that.", "done": "Now every visit asks. If nothing has changed, the answer is **304**: a few lines, without the file." },
+          { "check": "named", "ask": "Choose **New name each time**, so that the file is called something else after each change. Then let it be fresh for 50 minutes or more.", "done": "The page asks for the new name, and the browser has no copy under that. So a long time does no harm now." }
+        ]
+      },
+      "name": {
+        "text": [
+          "With a file, the server can say how long a copy may be used without asking. `Cache-Control: max-age=600` means 600 seconds. For that time the copy is **fresh**.",
+          "After that it is **stale**, but not useless. With the file came a mark, its **ETag**. The browser sends it along. If it is still the same, the server answers `304 Not Modified`, and the copy is good again. If not, it sends the new file with a `200`.",
+          "A copy that is out there can't be called back. So many sites put a new name on a file each time it changes, and let it be fresh for a year. Only the page that names the files is asked for each time."
+        ],
+        "code": ["GET /style.css HTTP/1.1", "If-None-Match: \"v1\"", "", "HTTP/1.1 304 Not Modified"],
+        "terms": [["Fresh", "Young enough to be used without asking"], ["ETag", "Entity tag: a mark that changes whenever the file does"], ["304", "Not modified: use the copy you have"]],
+        "more": [
+          "`no-cache` means: keep a copy, but ask each time. `no-store` means: keep none. In the drawing asking takes no time. In fact it takes a trip there and back, as in [[opening-a-page]].",
+          "Reloading usually makes the browser ask, even with a fresh copy. If the server gives no time, a browser may choose one. In the last task each visit also asks for the page itself, which isn't drawn."
+        ]
+      },
+      "questions": [
+        { "ask": "A server sends a file with `max-age=3600`. For how many minutes may the browser use its copy without asking?", "number": 60, "unit": "min", "hint": "The number is in seconds.", "why": "3600 s ÷ 60 = 60 min." },
+        { "ask": "A browser has a stale copy. It asks with the ETag, and the server answers 304. What does the browser show?", "options": ["The copy it has", "An empty page, as no file came", "An error with the number 304"], "right": 0, "why": ["304 says that the file hasn't changed. The copy is then fresh once more.", "The answer has no file in it, because the browser has the right one already.", "304 isn't an error. The browser deals with it, and people normally don't see it."] },
+        { "ask": "A logo was sent with a `max-age` of a week. It has changed today, and everybody should see it at once. What works?", "options": ["Use it under a new name", "Set `max-age` to 0 now", "Send a 304 to all browsers"], "right": 0, "why": ["No browser has a copy under the new name, so all of them fetch it.", "Browsers with a fresh copy don't ask, so they may not learn of this for up to a week.", "A server can only answer. It can't send anything to a browser that doesn't ask."] },
+        { "ask": "A browser keeps a copy of a file of 300 KB, and asks with its ETag at each of 10 visits. The file changes once in between. How many KB of the file are sent altogether?", "number": 600, "unit": "KB", "hint": "How many of the answers are a 200 with the file in it?", "why": "Once at the first visit, and once after the change: 2 · 300 KB. The other 8 answers are short 304s." }
+      ],
+      "practice": [
+        { "ask": "A file should be fresh for one day. Which number belongs after `max-age=`?", "number": 86400, "hint": "24 hours of 3600 seconds.", "why": "24 · 3600 = 86\u00a0400." },
+        { "ask": "A copy was fetched at 10:00 with `max-age=900`. Until how many minutes past 10 is it fresh?", "number": 15, "hint": "900 seconds in minutes.", "why": "900 ÷ 60 = 15. At 10:15 the browser asks again." },
+        { "ask": "Asking a server takes 80 ms. Of 20 visits, 15 find a fresh copy. How many ms of waiting does that save altogether?", "number": 1200, "unit": "ms", "hint": "15 times 80 ms.", "why": "15 · 80 = 1200 ms. A 304 would save the file, but not this wait." },
+        { "ask": "What does `Cache-Control: no-cache` tell a browser?", "options": ["Keep a copy, but ask before you use it", "Keep no copy at all", "Delete all copies of this site"], "right": 0, "why": ["The name is misleading. If nothing has changed, the answer is a short 304.", "For that there is `no-store`.", "It is only about this one answer."] },
+        { "ask": "A site gives each file a new name when it changes. Which part must not stay fresh for a long time?", "options": ["The page that names the files", "The pictures", "The fonts"], "right": 0, "why": ["An old page would go on naming the old files. So the browser asks for it each time.", "A changed picture has a new name, so an old copy is never taken for it.", "A changed font has a new name, so an old copy is never taken for it."] },
+        { "ask": "When does the ETag of a file have to change?", "options": ["When its content changes", "With every visitor", "When its `max-age` is over"], "right": 0, "why": ["It stands for what is in the file. So the same mark means the same file.", "Then no copy would ever be found to be still good.", "The file may well be the same after that time. Then a 304 is the right answer."] }
+      ],
+      "keep": "A fresh copy is used without asking, so it can be out of date. To be sure, ask each time, or give each version a new name.",
+      "sources": ["RFC 9111, HTTP Caching, section 4.2: Freshness, and section 4.3: Validation", "RFC 9110, HTTP Semantics, sections 8.8.3 (ETag), 13.1.2 (If-None-Match) and 15.4.5 (304)"]
+    },
+    {
+      "id": "http-streams",
+      "title": "One slow file holds up the others",
+      "about": "Lose a piece, and see who has to wait for it",
+      "minutes": 5,
+      "plain": "Head-of-line blocking, HTTP/2 and HTTP/3",
+      "also": ["head of line blocking", "http/2", "http/3", "http2", "http3", "quic", "multiplexing", "streams", "tcp or udp"],
+      "needs": ["packets-and-routers"],
+      "guess": {
+        "ask": "With HTTP/2, a browser loads a picture and two small files over one connection. A packet with a piece of the picture gets lost. What has to wait for it?",
+        "options": ["Everything that comes after it, of all three files", "Only the picture", "Nothing, the piece is left out"],
+        "right": 0,
+        "then": "HTTP/2 runs on TCP, which hands on all bytes in their order. It doesn't know that they belong to different files."
+      },
+      "move": {
+        "visual": "computers-http-streams",
+        "say": "A large [a:picture], a [b:style] and a [d:script] come over one line, piece by piece. Each piece has a row of its own below, which shows when the browser may use it. Choose the version of HTTP.",
+        "tasks": [
+          { "check": "turns", "ask": "With HTTP/1.1 the small files come after the whole picture. Change to **HTTP/2**.", "done": "Now the pieces of all files take turns. The small ones don't have to wait for the whole picture any more." },
+          { "check": "all", "ask": "Stay with HTTP/2. Pull the [c:point] so that a lost piece makes all three files wait.", "done": "The pieces behind the gap are here already. But TCP hands on nothing out of order, so all of them [c:wait] until the lost one comes again." },
+          { "check": "one", "ask": "Lose a piece with **HTTP/3** as well.", "done": "Only the file with the gap waits. The others go on." }
+        ]
+      },
+      "name": {
+        "text": [
+          "In HTTP/1.1, the answers on a connection come one after the other. A large or slow one holds up all behind it. This is **head-of-line blocking**. So browsers open several connections side by side.",
+          "HTTP/2 cuts the answers into pieces, which take turns on one connection. Each answer is a **stream** of its own. But TCP below it sees only one row of bytes. If a piece is missing, all that follows has to wait.",
+          "HTTP/3 uses **QUIC** in place of TCP. QUIC knows the streams, and keeps the order only within each of them. So a gap holds up only its own file."
+        ],
+        "terms": [["Stream", "One question and its answer, as a lane of its own in a connection"], ["Head-of-line blocking", "The first in line can't go on, and so nobody behind it can"], ["QUIC", "Brings bytes safely to the other side, like TCP, but for many streams at once. Its packets travel by UDP"]],
+        "more": [
+          "A model: one piece in each step, all files ready at once, and a lost piece comes again 6 steps later. A real packet can hold pieces of several files, and if it gets lost they all wait, with HTTP/3 too. A server can also send important files first instead of in equal turns.",
+          "On a line that hardly loses anything, HTTP/2 and HTTP/3 don't differ much in this."
+        ]
+      },
+      "questions": [
+        { "ask": "A browser asks for three files over one connection with HTTP/1.1. Sending them takes 300 ms, 20 ms and 30 ms, in this order. After how many ms is the third one complete?", "number": 350, "unit": "ms", "hint": "It has to wait for both others.", "why": "300 + 20 + 30 = 350 ms, for a file that needs only 30 ms." },
+        { "ask": "With HTTP/2 a packet gets lost. Packets with other files arrive after it. Why can't the browser use them yet?", "options": ["TCP holds them back until the gap is filled", "They are damaged", "The server hasn't sent them yet"], "right": 0, "why": ["TCP promises to hand on all bytes in order, and it knows nothing of files.", "They came in whole. They only come after a gap.", "They are already on the computer, and wait there."] },
+        { "ask": "Three files take turns in HTTP/2, one piece in each step. The second one has 4 pieces, the others have more. Nothing gets lost. In which step is the second file complete?", "number": 11, "hint": "Three full rounds, and then up to the second place.", "why": "3 rounds of 3 pieces are 9 steps. Its fourth piece comes in step 11." },
+        { "ask": "On a train the connection often loses packets. Why can HTTP/3 help there?", "options": ["Each loss holds up fewer files", "It loses fewer packets", "It sends each packet twice"], "right": 0, "why": ["With QUIC only the streams that had data in the lost packet wait.", "Packets get lost by radio as before. What differs is who has to wait for them.", "It sends again only what was lost, as TCP does."] }
+      ],
+      "practice": [
+        { "ask": "In HTTP/2 a packet is lost. 12 more have arrived behind it, and 3 of them belong to the same file as the lost one. How many of the 12 can be used before the lost one comes again?", "number": 0, "hint": "What does TCP do with bytes behind a gap?", "why": "None. TCP holds back everything that comes after the gap." },
+        { "ask": "In HTTP/3 a packet with a piece of one file is lost. 12 more have arrived behind it, and 3 of them belong to the same file. How many of the 12 can be used at once?", "number": 9, "hint": "Only the file with the gap has to wait.", "why": "12 − 3 = 9. The order is kept only within each stream." },
+        { "ask": "A browser opens 6 connections with HTTP/1.1, and fetches 18 files. Each takes 50 ms on its connection. How many ms does it take altogether?", "number": 150, "unit": "ms", "hint": "How many files come over each connection?", "why": "18 ÷ 6 = 3 files for each connection, one after the other: 3 · 50 = 150 ms. This leaves out setting up the connections." },
+        { "ask": "Which of these is most like HTTP/1.1 on a single connection?", "options": ["One checkout, and a full cart is in front of you", "Six checkouts, and each has a short line", "A shelf where everybody takes things at the same time"], "right": 0, "why": ["You have a single loaf of bread, but must wait until the whole cart is done.", "That is like several connections side by side.", "There nobody waits for anybody else."] },
+        { "ask": "Why not open 50 connections with HTTP/1.1, so that no file waits for another?", "options": ["Each has to be set up, and takes up room at the server", "A phone has only one cable", "Then the files would come in the wrong order"], "right": 0, "why": ["Setting up costs trips there and back. And a server would have to serve 50 connections for each visitor.", "Many connections can share one line, by cable or by radio.", "The order of whole files doesn't matter to a browser."] },
+        { "ask": "What keeps the bytes in order in HTTP/3?", "options": ["QUIC, for each stream by itself", "TCP, for the whole connection", "Nothing, they may stay mixed up"], "right": 0, "why": ["Within a file the order has to be right. Between files it doesn't matter.", "HTTP/3 doesn't use TCP.", "Within one file the bytes have to be in order, or it would be useless."] }
+      ],
+      "keep": "HTTP/2 lets files take turns, but one lost piece can hold up all of them. HTTP/3 keeps them apart, so the others can go on.",
+      "sources": ["RFC 9113, HTTP/2, section 1: Introduction", "RFC 9114, HTTP/3, section 2: Protocol Overview", "RFC 9000, QUIC, section 13: Packetization and Reliability", "RFC 9112, HTTP/1.1, section 9.4: Concurrency"]
+    },
+    {
+      "id": "http-twice",
+      "title": "Asked twice, done once",
+      "about": "An answer gets lost: is it safe to send again?",
+      "minutes": 4,
+      "plain": "Idempotent methods: GET, PUT, POST",
+      "also": ["idempotent", "idempotency", "idempotency key", "post vs put", "get or post", "retry", "double order", "resend form", "http methods", "delete"],
+      "needs": [],
+      "guess": {
+        "ask": "You send an order on the web. The page hangs, and no answer comes. Does the shop have your order?",
+        "options": ["You can't tell from here", "No, or else there would be an answer", "Yes, what is sent has arrived"],
+        "right": 0,
+        "then": "Maybe the order got lost, and maybe only the answer to it. On your side both look the same."
+      },
+      "move": {
+        "visual": "computers-http-twice",
+        "say": "The [a:phone] orders one tea from the [d:server]. The line breaks at the [c:flash]. Pull it along the way there or back, then send.",
+        "tasks": [
+          { "check": "back", "ask": "Let the answer get lost: pull the [c:break] to the way back, and send.", "done": "The order has arrived. But the phone hears nothing, and for the phone that looks the same as a lost order." },
+          { "check": "twice", "ask": "The phone has no answer. Pull the break to the very end of the way back, where it does no harm, and send again.", "done": "Now the answer has come. But the server has more than one order, for a single tea." },
+          { "check": "once", "ask": "Change to **PUT**. First lose the answer again, then send once more and let it through.", "done": "Each message said the same: order 7 is one tea. So there is still only one order." }
+        ]
+      },
+      "name": {
+        "text": [
+          "If no answer comes, either the request got lost or the answer did. From outside you can't tell. What helps is to send again, and that must do no harm.",
+          "**POST** says: here is something, do your work with it. Sent twice, it may be done twice. **PUT** says: this is how it should be at this address. Sent twice, it changes nothing more. Such a request is called **idempotent**. DELETE is one too, and so is GET, which only reads.",
+          "So a browser may repeat a GET by itself, but it asks you before it repeats a POST, such as a form. And a shop can give each order a number before the first try. If the same number comes again, it knows that order already."
+        ],
+        "terms": [["Idempotent", "Doing it several times has the same effect as doing it once"], ["GET", "Asks for something, and should change nothing"], ["DELETE", "Asks for something to be removed"]],
+        "more": [
+          "This is about the effect, not about the answer. Here the first PUT gets 201 Created, and the second one 200 OK. That a method behaves like this is what the standard asks for. Whether a site keeps to it is up to those who build it. If somebody else changes the order between two equal PUTs, the second one sets it back.",
+          "In the drawing the phone chooses the number 7 itself. Real programs take a long random number, so that no two are ever likely to choose the same one."
+        ]
+      },
+      "questions": [
+        { "ask": "Which of these messages is safe to send a second time, if no answer came?", "options": ["Set the heating to 20 °C", "Make it 1 °C warmer", "Switch the heating over: on if off, off if on"], "right": 0, "why": ["After one message or three, it is set to 20 °C.", "Sent twice, it gets 2 °C warmer.", "Sent twice, it is as it was before the first one."] },
+        { "ask": "An account has 20 coins. The message \"POST: add 5 coins\" arrives 3 times, and each time the server does it. How many coins are there then?", "number": 35, "hint": "Each one adds 5.", "why": "20 + 3 · 5 = 35. Ten too many, if only one was meant." },
+        { "ask": "An account has 20 coins. The message \"PUT: the balance is 25 coins\" arrives 3 times. How many coins are there then?", "number": 25, "hint": "What does the second message change?", "why": "The first one sets it to 25, and the others set it to 25 again." },
+        { "ask": "You send DELETE for a photo twice. The first answer says it is done, the second says 404. Is DELETE idempotent all the same?", "options": ["Yes, the photo is gone either way", "No, the two answers differ", "No, the second one deletes another photo"], "right": 0, "why": ["It is about the effect on the server, and that is the same after one or two requests.", "Answers may differ. What counts is the effect.", "It names the same photo, so no other one is touched."] }
+      ],
+      "practice": [
+        { "ask": "A shop gets 1000 orders by POST. For 2% of them the answer gets lost, and those people send again. All of it arrives. How many orders does the server have?", "number": 1020, "hint": "How many are 2% of 1000?", "why": "1000 + 20 = 1020. 20 people get everything twice." },
+        { "ask": "A shop gives each order a number of its own before the first try, and takes each number only once. 1000 people order, and 20 of them send twice. How many orders does the server have?", "number": 1000, "hint": "What does the server do with a number that it knows?", "why": "1000. The second try has the same number, so nothing is added." },
+        { "ask": "Three requests arrive one after another. How many teas does order 7 have then?", "code": ["PUT /orders/7   tea=1", "PUT /orders/7   tea=2", "PUT /orders/7   tea=2"], "number": 2, "hint": "PUT says how it should be, not how much is added.", "why": "The last one counts: two teas. It changed nothing any more, as it was already so." },
+        { "ask": "You reload a page after sending a form, and the browser asks whether to send the form again. Why does it ask?", "options": ["A POST could be carried out twice", "It has forgotten what you typed", "The form is too long"], "right": 0, "why": ["It can't know whether that does harm, such as a second order. So it leaves it to you.", "It still has it, or else it couldn't offer to send it again.", "The length plays no part. A short form can order twice as well."] },
+        { "ask": "An app gives each order a number, so that the shop can spot repeats. When does it have to choose the number?", "options": ["Before the first try", "At each try, a different one", "After the answer has come"], "right": 0, "why": ["If it then keeps the number for each repeat, the shop can see that both messages are the same order.", "Then each try looks like another order to the shop.", "If the answer gets lost, there would be no number for the second try."] },
+        { "ask": "A site has a plain link, a GET, that deletes a photo. Why is that a bad idea?", "options": ["Programs may open links by themselves", "GET can't reach the server", "The photo comes back after a while"], "right": 0, "why": ["GET is meant for reading only. Browsers and search engines may fetch links ahead, and with this link that would delete the photo.", "It does reach the server, and that is the trouble.", "It is gone. The standard says only that a GET shouldn't do such a thing."] }
+      ],
+      "keep": "If no answer comes, you can't know whether it was done. So build requests that do no harm when sent twice.",
+      "sources": ["RFC 9110, HTTP Semantics, sections 9.2.1 (Safe Methods), 9.2.2 (Idempotent Methods) and 9.3"]
+    }
+  ]
+}
