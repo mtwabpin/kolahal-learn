@@ -1,0 +1,1023 @@
+{
+  "id": "testing",
+  "title": "Testing and finding faults",
+  "about": "Where programs break, and how to find out why",
+  "level": "Grades 9 and up",
+  "lessons": [
+    {
+      "id": "test-border",
+      "title": "It breaks at the edge",
+      "about": "Find two wrong prices with few tests",
+      "minutes": 5,
+      "plain": "Boundary value analysis",
+      "also": [
+        "boundary value",
+        "edge case",
+        "off by one",
+        "off-by-one error",
+        "fence post error",
+        "corner case",
+        "equivalence classes",
+        "unit test",
+        "less than or equal"
+      ],
+      "needs": [
+        "if-else-parcels",
+        "test-cards"
+      ],
+      "guess": {
+        "ask": "A program gives people a discount from 65 years on. You have two tests. Which two ages tell you most about this border?",
+        "options": [
+          "20 and 80",
+          "64 and 65",
+          "65 and 66"
+        ],
+        "right": 1,
+        "then": "They lie on the two sides of the border, as close to it as whole years can. A border that is one year off shows in one of them."
+      },
+      "move": {
+        "visual": "programming-test-border",
+        "say": "Under 6 a ticket is free, from 6 to 17 it costs 3 coins, and from 18 on it costs 6. A program works this out. Pull the [e:dot] to an age, and test it.",
+        "tasks": [
+          {
+            "check": "middle",
+            "ask": "Test an age well inside each group, such as 3, 12 and 25.",
+            "done": "In the middle of each group the price is right. That says nothing yet about the borders."
+          },
+          {
+            "check": "both",
+            "ask": "Two ages get a wrong price. Find both.",
+            "done": "6 and 17. Each is the age right beside a border, one above it and one below."
+          },
+          {
+            "check": "four",
+            "ask": "**Clear** the tests. Then test only the two ages on both sides of each border.",
+            "done": "5, 6, 17 and 18: four tests, and both mistakes are found. 5 and 18 are right."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A condition such as `age < 6` cuts the ages into groups. Inside a group the program does the same for all, so one test there says much about the others. At the **border** it has to change, and there `<` and `<=` differ.",
+          "So test **both sides of each border**, as close to it as the values allow. This is called boundary value analysis. A border that is one step off is an **off-by-one error**."
+        ],
+        "code": [
+          "def price(age):",
+          "    if age <= 6:    # should be < 6",
+          "        return 0",
+          "    elif age < 17:  # should be < 18",
+          "        return 3",
+          "    return 6",
+          "",
+          "assert price(5) == 0",
+          "assert price(6) == 3    # stops here"
+        ],
+        "terms": [
+          [
+            "Off-by-one error",
+            "A count or a border is wrong by one step"
+          ],
+          [
+            "Edge case",
+            "An input at the end of what is allowed, such as zero, the empty list or the last day"
+          ]
+        ],
+        "more": [
+          "Both mistakes were put in on purpose, and each is one step wide. A mistake can also lie in the middle of a group, for example at a single number that was typed wrong.",
+          "With values that aren't whole, the nearest neighbor is one step of the measurement away: with one digit after the point, 17.9 lies beside 18.0."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "An elevator may carry up to 300 kg, and 300 is still allowed. The program says `if kg < 300: go()`. For which whole number of kilograms is it wrong?",
+          "number": 300,
+          "hint": "Which value is allowed by the rule, and not by the condition?",
+          "why": "300 < 300 is False, so the elevator stands still although it may go."
+        },
+        {
+          "ask": "A discount begins at 65 years. A program starts it one year too early. Which test shows that?",
+          "options": [
+            "The age 65",
+            "The age 66",
+            "The age 64"
+          ],
+          "right": 2,
+          "why": [
+            "It gets the discount, as it should, with the right border and with the wrong one.",
+            "It gets the discount in both versions.",
+            "It gets the discount from the program, and shouldn't."
+          ]
+        },
+        {
+          "ask": "Prices for five groups of ages meet at four borders. You test the two nearest ages at each border, and no age belongs to two borders. How many tests is that?",
+          "number": 8,
+          "hint": "How many tests does one border need?",
+          "why": "4 borders with 2 tests each: 4 · 2 = 8."
+        },
+        {
+          "ask": "This works out how many pages `n` photos take, at 10 to a page. Which number of photos shows the mistake?",
+          "code": [
+            "# // divides and drops the rest",
+            "pages = n // 10 + 1"
+          ],
+          "options": [
+            "19",
+            "20",
+            "5"
+          ],
+          "right": 1,
+          "why": [
+            "19 // 10 + 1 is 2, which is right.",
+            "20 // 10 + 1 is 3, and 20 photos fill exactly 2 pages.",
+            "5 // 10 + 1 is 1, which is right."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "This should add up the whole numbers from 1 to n. What does it give for n = 5, though 15 is right?",
+          "code": [
+            "n = 5",
+            "total = 0",
+            "for i in range(1, n):",
+            "    total += i",
+            "print(total)"
+          ],
+          "number": 10,
+          "hint": "Which is the last number that `range(1, 5)` gives?",
+          "why": "`range(1, 5)` gives 1, 2, 3 and 4. 1 + 2 + 3 + 4 = 10, and the 5 is missing."
+        },
+        {
+          "ask": "A form takes months from 1 to 12. Which two wrong inputs are nearest to the borders?",
+          "options": [
+            "0 and 13",
+            "1 and 12",
+            "−5 and 40"
+          ],
+          "right": 0,
+          "why": [
+            "They lie right outside, and have to be refused.",
+            "These are at the borders, but they are allowed.",
+            "They are wrong too, but far from the borders."
+          ]
+        },
+        {
+          "ask": "A heater should be on below 18 °C. The thermometer shows one digit after the point. What is the highest value that it can show at which the heater should be on?",
+          "number": 17.9,
+          "hint": "How small is one step of this thermometer?",
+          "why": "One step below 18.0 is 17.9."
+        },
+        {
+          "ask": "An exam is passed with 50 points or more, out of 100. A program says `points > 50`. For how many of the whole numbers from 0 to 100 is it wrong?",
+          "number": 1,
+          "hint": "At which values do `>` and `>=` differ?",
+          "why": "Only for 50 itself. A test with another number doesn't show it."
+        },
+        {
+          "ask": "A fence is 30 m long. A post stands every 3 m, and there is one at each end. How many posts are there?",
+          "number": 11,
+          "hint": "Count the gaps first. How many posts does a fence with one gap have?",
+          "why": "30 / 3 = 10 gaps, and one post more than gaps: 11. This is where off-by-one errors often come from."
+        },
+        {
+          "ask": "The program should let people in from 12 years on. Which two tests tell apart `age >= 12`, `age > 12` and `age >= 11`?",
+          "options": [
+            "10 and 20",
+            "11 and 12",
+            "12 and 13"
+          ],
+          "right": 1,
+          "why": [
+            "All three versions say no to 10 and yes to 20.",
+            "12 shows the mistake in `> 12`, and 11 the one in `>= 11`.",
+            "12 shows `> 12`. But `>= 11` gives the right answer for both."
+          ]
+        }
+      ],
+      "keep": "Test both sides of each border, as close as you can: there < and <= differ.",
+      "sources": [
+        "Wikipedia, Boundary-value analysis",
+        "Python documentation, The Python Tutorial: More Control Flow Tools"
+      ]
+    },
+    {
+      "id": "test-random",
+      "title": "A thousand inputs from chance",
+      "about": "Let chance choose, and check what must hold",
+      "minutes": 5,
+      "plain": "Property-based testing",
+      "also": [
+        "property based testing",
+        "random testing",
+        "fuzzing",
+        "quickcheck",
+        "hypothesis",
+        "generative testing",
+        "test generator",
+        "random inputs"
+      ],
+      "needs": [
+        "test-border"
+      ],
+      "guess": {
+        "ask": "A test should try a function with 1000 random inputs. Who writes down the 1000 right answers?",
+        "options": [
+          "The person who writes the test does",
+          "Nobody: it checks what every right answer has",
+          "The function itself"
+        ],
+        "right": 1,
+        "then": "For a sorted list, for example: no number is larger than the next. This can be checked without knowing the list beforehand."
+      },
+      "move": {
+        "visual": "programming-test-random",
+        "say": "`wait(now, then)` gives the hours from one time to the next: `wait(22, 3)` is 5. Run tests with the buttons. Each [d:dot] is one, with two hours from chance.",
+        "tasks": [
+          {
+            "check": "first",
+            "ask": "Run tests until one fails.",
+            "done": "The test knows no right answers. It checks that the result is from 0 to 23, and that now plus the result leads to then."
+          },
+          {
+            "check": "line",
+            "ask": "Go on until at least five different places are [c:red].",
+            "done": "They lie on a line: now and then are the same hour there. `wait` gives 24, and it should be 0."
+          },
+          {
+            "check": "hidden",
+            "ask": "Pull the corner of the [e:frame] until all red places are outside. Then run 100 tests.",
+            "done": "Nothing fails, and the mistake is still there. Chance only chooses from what the frame lets in."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A test with one example needs the right answer. A **property** is something that has to hold for every input. Then inputs can come from chance. This is **property-based testing**.",
+          "Chance tries cases nobody thought of. But it can miss a rare one, and it never finds what the **generator** of the inputs doesn't make."
+        ],
+        "code": [
+          "from random import randrange",
+          "def wait(now, then):",
+          "    if then > now:",
+          "        return then - now",
+          "    return 24 - now + then",
+          "for i in range(1000):",
+          "    now = randrange(24)",
+          "    then = randrange(24)",
+          "    h = wait(now, then)",
+          "    assert 0 <= h < 24",
+          "    assert (now + h) % 24 == then"
+        ],
+        "terms": [
+          [
+            "Property",
+            "Something that is to hold for every input"
+          ],
+          [
+            "`%`",
+            "The rest of a division"
+          ],
+          [
+            "`randrange(24)`",
+            "A whole number from 0 to 23, by chance"
+          ]
+        ],
+        "more": [
+          "In the full frame 24 of the 576 pairs fail, 1 in 24. So 10 tests in a row all pass with a chance of about 65%, and 100 tests with about 1.4%.",
+          "The dots come from a fixed starting number, a seed. It was chosen so that in the full frame the first failure comes at test 29. Test programs show the input that failed, so that it can be repeated.",
+          "With `then >= now` in place of `then > now`, `wait` is right."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A function sorts lists of numbers. Which property holds for every right answer?",
+          "options": [
+            "The list got shorter by one",
+            "No number is larger than the one after it",
+            "The first number in the list is 1"
+          ],
+          "right": 1,
+          "why": [
+            "Sorting leaves all numbers in the list.",
+            "This is what sorted from small to large means.",
+            "That depends on the numbers that were put in."
+          ]
+        },
+        {
+          "ask": "One in 50 inputs makes a function fail. How many failures do you expect on average in 400 tests with inputs from chance?",
+          "number": 8,
+          "hint": "How many times does 50 go into 400?",
+          "why": "400 / 50 = 8. In a single run it can be a few more or fewer."
+        },
+        {
+          "ask": "`wait(now, then)` is wrong if both hours are the same. A test takes now from 8 to 11 and then from 13 to 20, and passes 1000 times. Why?",
+          "options": [
+            "It never tries two equal hours",
+            "1000 tests are too few",
+            "Chance repaired the mistake"
+          ],
+          "right": 0,
+          "why": [
+            "No hour is in both ranges, so this case can't come up.",
+            "A million would pass too: the two ranges have no hour in common.",
+            "A test changes nothing in the function."
+          ]
+        },
+        {
+          "ask": "The only property tested is: \"No number in the result is larger than the next.\" Which wrong sorting function passes this test every time?",
+          "options": [
+            "One that sorts from large to small",
+            "One that always gives an empty list",
+            "One that leaves the list as it was"
+          ],
+          "right": 1,
+          "why": [
+            "With two different numbers, the larger one comes first, and that is noticed.",
+            "In an empty list nothing is out of order. So you also have to test that no number was lost.",
+            "A mixed list stays mixed, and that is noticed."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "From 22 o'clock until the clock shows 3: how many hours? Check it with the property (22 + h) % 24 = 3.",
+          "number": 5,
+          "hint": "How long is it until midnight?",
+          "why": "2 hours until midnight and 3 more: 5. 22 + 5 = 27, and 27 % 24 is 3."
+        },
+        {
+          "ask": "A function takes two hours from 0 to 23. How many different pairs of inputs are there?",
+          "number": 576,
+          "hint": "For each first hour there are 24 second ones.",
+          "why": "24 · 24 = 576. So few could all be tried, without chance."
+        },
+        {
+          "ask": "A game function takes two dice, 1 to 6 each, and is wrong whenever both show the same. For how many of the 36 pairs is it wrong?",
+          "number": 6,
+          "hint": "Write the pairs with two equal numbers.",
+          "why": "1 and 1, 2 and 2, and so on up to 6 and 6: 6 pairs, one in six."
+        },
+        {
+          "ask": "A test with inputs from chance has failed once. What do you need to see the same failure again?",
+          "options": [
+            "A new run with other inputs",
+            "More tests of the same kind",
+            "The input that failed"
+          ],
+          "right": 2,
+          "why": [
+            "It may pass this time, as the failing input may not come up.",
+            "They may find it again, or not. The input itself is sure.",
+            "With it the function can be called again, as often as you like."
+          ]
+        },
+        {
+          "ask": "`pack` makes a text shorter, and `unpack` turns it back into the old one. Which property fits all texts?",
+          "options": [
+            "`unpack(pack(t)) == t`",
+            "`pack(t) == t`",
+            "`pack(pack(t)) == t`"
+          ],
+          "right": 0,
+          "why": [
+            "After packing and unpacking, the text is as it was.",
+            "Then nothing would ever be packed.",
+            "Packing twice doesn't unpack."
+          ]
+        },
+        {
+          "ask": "1000 tests with inputs from chance have passed. Which sentence is true?",
+          "options": [
+            "Each possible input was tried",
+            "A mistake that shows for few inputs can still be there",
+            "The function is right for all inputs"
+          ],
+          "right": 1,
+          "why": [
+            "Chance may leave some out and take others twice.",
+            "If one input in a million fails, 1000 tests will probably miss it.",
+            "It was right for the inputs that came up."
+          ]
+        }
+      ],
+      "keep": "Say what must hold for every input, and let chance choose many. A mistake outside the inputs it chooses from stays hidden.",
+      "sources": [
+        "Hypothesis documentation (hypothesis.readthedocs.io), Quickstart",
+        "Wikipedia, Software testing: Property testing"
+      ]
+    },
+    {
+      "id": "test-shrink",
+      "title": "Smaller, and still broken",
+      "about": "Take numbers out until two are left",
+      "minutes": 5,
+      "plain": "Delta debugging",
+      "also": [
+        "minimal example",
+        "minimal reproducible example",
+        "reduce a test case",
+        "shrinking",
+        "bug report",
+        "reproduce a bug",
+        "test case reduction",
+        "zerodivisionerror"
+      ],
+      "needs": [
+        "bug-hunt",
+        "test-cards"
+      ],
+      "guess": {
+        "ask": "A program stops with an error on a file of 1000 lines. You take out 500 lines, and it still stops with the same error. What now?",
+        "options": [
+          "Put them back and take out the other 500",
+          "Go on with the 500 lines that are left",
+          "Read all 1000 lines"
+        ],
+        "right": 1,
+        "then": "They are enough for the error. So the other 500 lines need no longer be looked at, and the next part can go."
+      },
+      "move": {
+        "visual": "programming-test-shrink",
+        "say": "A program reads these times of a runner and stops with an error. Wipe over numbers to take them out. Then it runs again without them.",
+        "tasks": [
+          {
+            "check": "some",
+            "ask": "Take out four numbers or more so that it still fails. Wipe along a whole row.",
+            "done": "The error is still there without them. So they aren't needed for it, and may stay away."
+          },
+          {
+            "check": "two",
+            "ask": "Go on until only two numbers are left.",
+            "done": "Two equal times. From one to the next no time passes, and the program divides by it."
+          },
+          {
+            "check": "last",
+            "ask": "When only two are left, try to take out one of them.",
+            "done": "Without it there is no error, so it came back. The same holds for the other one: nothing more can go."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A large input that fails has much in it that plays no part. So take a piece out and run it again. **Still the same error:** leave it out. **No error:** put it back, and try another piece.",
+          "Begin with large pieces, and go on with smaller ones. It ends when no single part can go. Programs can do this by themselves: this is called **delta debugging**."
+        ],
+        "code": [
+          "def fastest(times):  # 10 m apart",
+          "    best = 0",
+          "    s = sorted(times)",
+          "    for a, b in zip(s, s[1:]):",
+          "        v = 10 / (b - a)",
+          "        best = max(best, v)",
+          "    return best",
+          "fastest([31, 31])",
+          "# ZeroDivisionError"
+        ],
+        "terms": [
+          [
+            "`zip(s, s[1:])`",
+            "Each value together with the one after it"
+          ],
+          [
+            "Minimal example",
+            "An input that fails, and from which nothing more can be taken"
+          ],
+          [
+            "`ZeroDivisionError`",
+            "Something was divided by 0"
+          ]
+        ],
+        "more": [
+          "The numbers are invented. Each list has one pair of equal times, so here every way leads to the same two. With several mistakes in an input, different ways can end at different small examples.",
+          "If another error comes up after a piece was taken out, that is another failure. Put the piece back.",
+          "Whoever gets a report of a mistake is glad of such a small example: often the cause can be seen in it at once."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "You take a part out of an input that fails, and the error is gone. What do you know?",
+          "options": [
+            "The program has no mistake any more",
+            "Something in this part is needed for the error",
+            "This part alone causes the error"
+          ],
+          "right": 1,
+          "why": [
+            "The program is as before. Only this input doesn't show it.",
+            "So it goes back in, and you try smaller pieces of it.",
+            "It may also take something from the rest, as with two equal numbers in different places."
+          ]
+        },
+        {
+          "ask": "An input of 800 lines fails. Three times you take out half of what is there, and each time it still fails. How many lines are left?",
+          "number": 100,
+          "hint": "Halve three times.",
+          "why": "800, 400, 200, 100."
+        },
+        {
+          "ask": "This looks for the fastest stretch. Which list makes it stop with an error?",
+          "code": [
+            "def fastest(times):",
+            "    best = 0",
+            "    s = sorted(times)",
+            "    for a, b in zip(s, s[1:]):",
+            "        v = 10 / (b - a)",
+            "        best = max(best, v)",
+            "    return best"
+          ],
+          "options": [
+            "`[7, 7]`",
+            "`[7]`",
+            "`[7, 8]`"
+          ],
+          "right": 0,
+          "why": [
+            "7 − 7 is 0, and 10 can't be divided by 0.",
+            "There is no pair, so the loop doesn't run. It gives 0.",
+            "10 / (8 − 7) is 10, without an error."
+          ]
+        },
+        {
+          "ask": "A program stops with a ZeroDivisionError. You take a piece out of the input, and now it stops with an IndexError. What do you do?",
+          "options": [
+            "Take out all the rest",
+            "Put the piece back: that is another failure",
+            "Leave it out: it still fails"
+          ],
+          "right": 1,
+          "why": [
+            "Then you learn nothing about the first error.",
+            "You are looking for the cause of the first one. The second may have a cause of its own.",
+            "It fails in another way. You would then be looking for another mistake."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A program fails as soon as a list has both a 0 and a number below 0. How many numbers does the smallest list have that makes it fail?",
+          "number": 2,
+          "hint": "What has to be in the list, at least?",
+          "why": "One 0 and one number below 0, such as [0, −1]."
+        },
+        {
+          "ask": "You have an example of 6 words that fails. You want to be sure that no single word can go. How many runs does that take?",
+          "number": 6,
+          "hint": "For each word there is one question.",
+          "why": "Each word is taken out once, alone, and the program is run: 6 runs."
+        },
+        {
+          "ask": "`int(text)` makes a number of a text, and stops with an error at `int(\"12a4\")`. Which of these still stops it?",
+          "options": [
+            "`int(\"4\")`",
+            "`int(\"a\")`",
+            "`int(\"12\")`"
+          ],
+          "right": 1,
+          "why": [
+            "One digit is a number.",
+            "The a is no digit. Digits around it aren't needed for the error.",
+            "These are digits only, and give the number 12."
+          ]
+        },
+        {
+          "ask": "You report a mistake in a program to the people who make it. Which example helps them most?",
+          "options": [
+            "The largest file you have that fails",
+            "The words \"it doesn't work\"",
+            "The smallest input that fails, and what you did"
+          ],
+          "right": 2,
+          "why": [
+            "It shows the failure too. But they have to find the part that matters first.",
+            "They can't see the failure from this, and don't know where to begin.",
+            "They can see the failure for themselves, and have little to search."
+          ]
+        },
+        {
+          "ask": "A page has 12 pictures and doesn't load. Without pictures 1 to 6 it still doesn't. Without 1 to 6 and 7 to 9 it still doesn't. How many pictures can still be to blame?",
+          "number": 3,
+          "hint": "Which pictures are still on the page?",
+          "why": "10, 11 and 12 are left, and the page still fails with them."
+        },
+        {
+          "ask": "A failure needs two lines of a file together: line 3 and line 90 of 100. You take out the lines 1 to 50. What happens?",
+          "options": [
+            "Line 3 alone now causes it",
+            "The failure is gone, and the lines go back in",
+            "It still fails, because of line 90"
+          ],
+          "right": 1,
+          "why": [
+            "Line 3 is one of those taken out.",
+            "Line 3 was among them. Here smaller pieces than a half are needed.",
+            "Line 90 isn't enough: it takes both."
+          ]
+        }
+      ],
+      "keep": "Take out whatever isn't needed for the error. What is left at the end shows the cause most clearly.",
+      "sources": [
+        "Andreas Zeller, The Debugging Book (debuggingbook.org): Reducing Failure-Inducing Inputs",
+        "Python documentation, Built-in Exceptions: ZeroDivisionError"
+      ]
+    },
+    {
+      "id": "test-halves",
+      "title": "Which change broke it?",
+      "about": "Find one change in a hundred, by halves",
+      "minutes": 5,
+      "plain": "Bisecting",
+      "also": [
+        "git bisect",
+        "bisect",
+        "regression",
+        "first bad commit",
+        "binary search in history",
+        "it worked yesterday",
+        "find the commit that broke it"
+      ],
+      "needs": [
+        "sorted-search",
+        "git-commit"
+      ],
+      "guess": {
+        "ask": "A program worked 100 changes ago, and today it doesn't. Each test says whether it works at one change. How many tests find the change that broke it, if you choose well?",
+        "options": [
+          "About 50",
+          "7 at most",
+          "99"
+        ],
+        "right": 1,
+        "then": "A test in the middle settles half of the changes at once. 100 are down to 1 after at most 7 halvings."
+      },
+      "move": {
+        "visual": "programming-test-halves",
+        "say": "Before the first change the program worked, after the last it is broken. Pull the [e:line] to a change, and test the program as it was then.",
+        "tasks": [
+          {
+            "check": "found",
+            "ask": "Find the change that broke it.",
+            "done": "At the change before, the program still worked, and at this one it no longer did. The bars show what was still left."
+          },
+          {
+            "check": "few",
+            "ask": "**Next round**: another change is to blame. Find it with 8 tests at most.",
+            "done": "With exact halves, 7 tests are enough for 100 changes, whichever is to blame: 100, 50, 25, 13, 7, 4, 2, 1."
+          },
+          {
+            "check": "thousand",
+            "ask": "Now **1000 changes**. Find it with 12 tests at most.",
+            "done": "Ten times as many changes, and only a few tests more. With exact halves, 10 are enough."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "If it still works at a change, the culprit came later. If it is broken there, it was this change or an earlier one. Either way one side falls away. In the **middle**, half of them go, however the test turns out.",
+          "$k$ tests are enough for $2^k$ changes. Git has a command for it: `git bisect` chooses the change in the middle, and with `run` it also does the tests."
+        ],
+        "formula": "2^7 = 128 \\qquad 2^{10} = 1024",
+        "code": [
+          "$ git bisect start",
+          "$ git bisect bad             # today",
+          "$ git bisect good HEAD~100   # then",
+          "$ git bisect run ./test.sh"
+        ],
+        "terms": [
+          [
+            "To bisect",
+            "To cut in two"
+          ],
+          [
+            "Regression",
+            "Something that used to work and no longer does"
+          ]
+        ],
+        "more": [
+          "This needs a row that changes only once: working up to some change, and broken from there on. If a mistake comes and goes, or a test fails only now and then, it can lead to the wrong change.",
+          "If the program can't be tested at some change, for example because it doesn't start, `git bisect skip` takes another one nearby. At the end, `git bisect reset` brings you back.",
+          "The drawing knows in each round which change it is. The 100 changes are a straight row. With branches, as in [[git-merge]], Git counts a little differently."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "One of 128 changes broke a program. Each test halves what is left. How many tests are needed?",
+          "number": 7,
+          "hint": "Halve 128 until 1 is left, and count.",
+          "why": "64, 32, 16, 8, 4, 2, 1: 7 halvings, as 2 to the power of 7 is 128."
+        },
+        {
+          "ask": "40 changes are left, numbered 1 to 40. You test at change 10, and the program is broken there. How many are left?",
+          "options": [
+            "30",
+            "20",
+            "10"
+          ],
+          "right": 2,
+          "why": [
+            "That is what would be left if it still worked at change 10.",
+            "That would be so after a test in the middle, at change 20.",
+            "It was change 1 to 10: number 10 itself can be to blame too."
+          ]
+        },
+        {
+          "ask": "A test of a large program takes 6 minutes. One of 1000 changes broke it. How many minutes do the tests take at most, with exact halves?",
+          "number": 60,
+          "hint": "How many halvings take 1000 down to 1?",
+          "why": "10 tests are enough, as 1024 is more than 1000. 10 · 6 = 60."
+        },
+        {
+          "ask": "Why is the middle a good place to test, and not a change near the end?",
+          "options": [
+            "A test in the middle takes less time",
+            "Whatever the test says, half of them go",
+            "The mistake is most often in the middle"
+          ],
+          "right": 1,
+          "why": [
+            "The time for a test doesn't depend on where in the row it is.",
+            "Near the end you may be lucky, but often only a few go.",
+            "Nothing is known about where it is. That is why both halves count the same."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "One of 200 changes is to blame. How many tests are enough in every case, with exact halves?",
+          "number": 8,
+          "hint": "2 to the power of 7 is 128, and 2 to the power of 8 is 256.",
+          "why": "128 is too few and 256 is enough, so 8."
+        },
+        {
+          "ask": "32 changes, and the program is known to be broken at the last. Testing one by one from the oldest takes up to 31 tests. How many fewer does halving take at most?",
+          "number": 26,
+          "hint": "How many halvings take 32 down to 1?",
+          "why": "Halving takes 5: 16, 8, 4, 2, 1. 31 − 5 = 26."
+        },
+        {
+          "ask": "Changes 1 to 64. At change 32 the program works, at 48 it is broken. Which changes can have broken it?",
+          "options": [
+            "49 to 64",
+            "33 to 48",
+            "32 to 48"
+          ],
+          "right": 1,
+          "why": [
+            "At 48 it was broken already, before these came.",
+            "At 32 it still worked, and at 48 it was broken already.",
+            "At 32 it still worked, so 32 isn't to blame."
+          ]
+        },
+        {
+          "ask": "A test fails now and then, without any change to the program. What does this mean for looking by halves?",
+          "options": [
+            "It only takes one test more",
+            "Nothing, since halves always work",
+            "It can lead to the wrong change"
+          ],
+          "right": 2,
+          "why": [
+            "After a wrong answer, more tests in the wrong half don't help.",
+            "Each answer is trusted completely. So it has to be right.",
+            "One wrong answer throws away the half with the right change in it."
+          ]
+        },
+        {
+          "ask": "Changes 1 to 100. The program works at change 50 and is broken at 60. How many changes can have broken it?",
+          "number": 10,
+          "hint": "The first that can be to blame is 51.",
+          "why": "51 to 60 are 10 changes."
+        },
+        {
+          "ask": "You have found the change that broke the program. It has 3 lines. What does that tell you?",
+          "options": [
+            "The rest of the program has no mistakes",
+            "The failure begins with these lines, so look there first",
+            "These lines were written carelessly"
+          ],
+          "right": 1,
+          "why": [
+            "Only this one failure was looked for.",
+            "They may also have brought out an older mistake elsewhere, but here is the way to it.",
+            "A test says what happens, and not how somebody worked."
+          ]
+        }
+      ],
+      "keep": "Test in the middle, and half of the changes are cleared, whatever comes out. A thousand changes take ten tests at most.",
+      "sources": [
+        "Git manual pages: git-bisect",
+        "Scott Chacon and Ben Straub, Pro Git, 2nd edition (git-scm.com/book): Git Tools, Debugging with Git"
+      ]
+    },
+    {
+      "id": "test-faults",
+      "title": "Tests that test nothing",
+      "about": "Break a program on purpose, and see who notices",
+      "minutes": 5,
+      "plain": "Mutation testing",
+      "also": [
+        "mutation testing",
+        "code coverage",
+        "test coverage",
+        "mutant",
+        "are my tests good",
+        "assert",
+        "100 percent coverage",
+        "green tests",
+        "weak tests"
+      ],
+      "needs": [
+        "test-border"
+      ],
+      "guess": {
+        "ask": "The tests of a program run each of its lines, and all of them pass. What does this alone tell you?",
+        "options": [
+          "The program gives right results",
+          "No line stopped with an error",
+          "The tests are good ones"
+        ],
+        "right": 1,
+        "then": "Running a line isn't checking what it did. Whether the tests compare a result with the right one isn't said."
+      },
+      "move": {
+        "visual": "programming-test-faults",
+        "say": "`price(n)` is right: 3 coins each, 5 off from 10 on. Five faults are built in, one at a time. The table says which [a:test] catches which.",
+        "tasks": [
+          {
+            "check": "compare",
+            "ask": "The tests only run the program, and catch nothing. Choose **Compare the result**.",
+            "done": "Now each test knows the right price, and stops if the program gives another one."
+          },
+          {
+            "check": "edge",
+            "ask": "Pull a test so that the fault `>= → >` is caught.",
+            "done": "Only for 10 do the two differ: 10 > 10 is False. For all other inputs this fault can't be seen."
+          },
+          {
+            "check": "all",
+            "ask": "Place both tests so that all five faults are caught.",
+            "done": "9 and 10, the two sides of the border. At the start every line was run too, and no fault was caught."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "To see how good tests are, build a small fault into the program and run them. If a test fails, the fault is **caught**. This is **mutation testing**, and a program with such a fault is a **mutant**.",
+          "**Coverage** is the share of lines that the tests run. But a line that is run isn't tested yet: something has to compare the result."
+        ],
+        "code": [
+          "def price(n):",
+          "    p = n * 3",
+          "    if n >= 10:",
+          "        p = p - 5",
+          "    return p",
+          "",
+          "price(12)              # no check",
+          "assert price(9) == 27  # the border",
+          "assert price(10) == 25"
+        ],
+        "terms": [
+          [
+            "`assert`",
+            "Stops with an error if what follows is False"
+          ],
+          [
+            "Mutant",
+            "A copy of the program with one small change"
+          ]
+        ],
+        "more": [
+          "A test that only runs the program does catch something: a fault that makes it stop with an error. None of the five here does.",
+          "Some changes make no difference to any input, such as `n + n` in place of `n * 2`. No test can catch them, and none should.",
+          "The five faults are chosen for this lesson. There are tools that make such changes by themselves."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Which of these lines is a test that can fail if `area` gives a wrong number?",
+          "options": [
+            "`print(area(3, 4))`",
+            "`assert area(3, 4) == 12`",
+            "`area(3, 4)`"
+          ],
+          "right": 1,
+          "why": [
+            "It shows the number. Nothing compares it, so it passes with any number.",
+            "It compares the result with the right one, and stops if they differ.",
+            "It runs the function and throws the result away."
+          ]
+        },
+        {
+          "ask": "A tool builds 40 faults into a program, one at a time. The tests catch 30 of them. What percentage is that?",
+          "number": 75,
+          "hint": "30 of 40: what part is that?",
+          "why": "30 / 40 = 0.75, so 75%."
+        },
+        {
+          "ask": "The tests of this function use the ages 30 and 5. Then `>=` is changed to `>`, and both tests still pass. Which test catches the change?",
+          "code": [
+            "def grown(age):",
+            "    return age >= 18"
+          ],
+          "options": [
+            "`assert grown(18)`",
+            "`assert grown(19)`",
+            "`assert not grown(17)`"
+          ],
+          "right": 0,
+          "why": [
+            "18 >= 18 is True, and 18 > 18 is False.",
+            "19 is more than 18 in both versions.",
+            "17 is less than 18 in both versions."
+          ]
+        },
+        {
+          "ask": "Coverage is 100%, and the tests compare nothing. What do they still show?",
+          "options": [
+            "Nothing at all",
+            "Whether the program stops with an error",
+            "Whether its results are right"
+          ],
+          "right": 1,
+          "why": [
+            "A little: a program that stops with an error would be noticed.",
+            "If a line stops with an error, the test stops too.",
+            "Nobody looks at the results."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "`n * 2` is changed to `n + 2` in a program. For which input n do both give the same, so that a test with it catches nothing?",
+          "number": 2,
+          "hint": "Try small numbers in both.",
+          "why": "2 · 2 = 4 and 2 + 2 = 4. With 3 it is 6 and 5, and the change is caught."
+        },
+        {
+          "ask": "In this function, `>` is changed to `<`. Which test catches it?",
+          "code": [
+            "def larger(a, b):",
+            "    if a > b:",
+            "        return a",
+            "    return b"
+          ],
+          "options": [
+            "`assert larger(2, 5) == 5`",
+            "`assert larger(4, 4) == 4`",
+            "`assert larger(0, 0) == 0`"
+          ],
+          "right": 0,
+          "why": [
+            "2 < 5 is True, so the changed version gives 2.",
+            "With two equal numbers both ways give 4.",
+            "With two equal numbers both ways give 0."
+          ]
+        },
+        {
+          "ask": "What is wrong with the test `assert price(4) == price(4)`?",
+          "options": [
+            "It has to be written twice",
+            "It compares the function with itself",
+            "It uses a number that is too small"
+          ],
+          "right": 1,
+          "why": [
+            "Written twice, it still wouldn't know the right price.",
+            "Whatever price gives, it gives it twice, so this passes with a wrong price too.",
+            "The size of the number isn't the trouble. The right answer is missing."
+          ]
+        },
+        {
+          "ask": "A program has 50 lines, and the tests run 45 of them. What is the coverage, in percent?",
+          "number": 90,
+          "hint": "What part of 50 is 45?",
+          "why": "45 / 50 = 0.9, so 90%. The other 5 lines aren't tested at all."
+        },
+        {
+          "ask": "A fault was built into a program on purpose, and all tests pass. The fault does change results. What is a good next step?",
+          "options": [
+            "Write a test for which the versions differ",
+            "Delete the tests that have passed",
+            "Leave the fault in the program"
+          ],
+          "right": 0,
+          "why": [
+            "It fails with the fault and passes without it. So it closes the gap.",
+            "They may catch other faults.",
+            "It was built in only to try the tests, and has to come out again."
+          ]
+        },
+        {
+          "ask": "The function takes 3 coins for each piece, and from 10 pieces on 5 coins off the sum. Which number belongs in the test `assert price(11) == …`?",
+          "number": 28,
+          "hint": "Work it out from the rule, not with the program.",
+          "why": "11 · 3 = 33, and 33 − 5 = 28."
+        }
+      ],
+      "keep": "Running a line isn't testing it. A good test fails when the program is wrong.",
+      "sources": [
+        "Andreas Zeller and others, The Fuzzing Book (fuzzingbook.org): Mutation Analysis",
+        "Wikipedia, Mutation testing"
+      ]
+    }
+  ]
+}
