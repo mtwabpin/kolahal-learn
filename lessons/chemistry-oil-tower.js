@@ -23,7 +23,7 @@ visual('chemistry-oil-tower', (stage) => {
   const svg = stage.svg(360, 316, 'A tall tower with boiling oil at the bottom and gases rising in it, and a tray with a bucket at its side');
   svg.add('path', { d: `M${LEFT} ${FLOOR}V${TOP}q0 -14 14 -14H140V6M174 6V20H${RIGHT - 14}q14 0 14 14V${FLOOR}H${LEFT}`, class: 'heavy', style: 'stroke:var(--text);stroke-opacity:.7' });
   svg.add('rect', { x: LEFT + 3, y: POOL, width: RIGHT - LEFT - 6, height: FLOOR - POOL - 3, class: 'plain', style: 'fill:var(--text);fill-opacity:.75' });
-  svg.add('text', { x: 157, y: POOL + 17, class: 'middle on', style: 'font-size:12px' }, 'boiling oil');
+  svg.add('text', { x: 157, y: POOL + 21, class: 'middle on', style: 'font-size:12px' }, 'boiling oil');
   for (const t of [50, 100, 150, 200, 250, 300, 350]) {
     svg.add('line', { x1: LEFT - 9, x2: LEFT - 3, y1: Yt(t), y2: Yt(t), class: 'axis' });
     if (t % 100 === 0 || t === 350 || t === 50) svg.add('text', { x: LEFT - 14, y: Yt(t) + 5, class: 'end' }, `${t} °C`);
