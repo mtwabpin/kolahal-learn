@@ -1,0 +1,948 @@
+{
+  "id": "open-channels",
+  "title": "Water in open channels",
+  "about": "How deep a canal runs, why a stream is calm or rushing, and how its flow is measured",
+  "level": "Second year of engineering",
+  "lessons": [
+    {
+      "id": "channel-how-deep",
+      "title": "How deep does it run?",
+      "about": "Find the depth at which weight and friction balance",
+      "minutes": 6,
+      "plain": "Normal depth, Manning equation",
+      "also": [
+        "manning",
+        "manning formula",
+        "strickler",
+        "chezy",
+        "uniform flow",
+        "hydraulic radius",
+        "canal slope",
+        "normal depth",
+        "roughness coefficient",
+        "wetted perimeter"
+      ],
+      "needs": [
+        "pipes-tower-flow"
+      ],
+      "guess": {
+        "ask": "A canal runs downhill for 20 km, with the same slope and the same width all along. How fast is the water after 20 km, compared with the water after 10 km?",
+        "options": [
+          "Faster, because it keeps rolling downhill",
+          "About as fast",
+          "Slower, because friction wears it down"
+        ],
+        "right": 1,
+        "then": "Friction grows with speed. After some distance it holds the weight of the water in balance, and from there on speed and depth stay the same."
+      },
+      "move": {
+        "visual": "engineering-channel-deep",
+        "say": "This canal brings 6 m³ of water each second. Pull its [a:surface] up or down, and watch two forces on each meter of water: its [d:weight] along the slope, and the [c:friction] of the bed.",
+        "tasks": [
+          {
+            "check": "first",
+            "ask": "The bed falls by 1 m in 1 km. Find the depth at which both [d:arrows] are equally long.",
+            "done": "At about 1 m both forces are about 30 N. Nothing speeds this water up or slows it down any more."
+          },
+          {
+            "check": "steep",
+            "ask": "Let the bed fall 4 m in 1 km, and find the balance again.",
+            "done": "Four times the slope, yet the depth only falls from about 1 m to about 0.65 m. The bed holds thin, fast water much harder."
+          },
+          {
+            "check": "rough",
+            "ask": "With a fall of 4 m in 1 km, change the bed to gravel and earth, and find the balance.",
+            "done": "The rough bed holds the water back. It runs slower, so it needs more room: about 1.1 m deep."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The [d:weight] of the water pulls it along the slope, and the [c:friction] of the bed and the walls holds it back. With the same flow, deeper water is slower: the weight wins. In shallower water friction wins. The depth in between is the **normal depth**.",
+          "Far from its ends, a long canal with the same slope, shape and bed runs at this depth. There the slope $S$ of the bed is also the height lost to friction on each meter.",
+          "Friction acts only where water touches the canal, along the wetted edge $\\c{P}$. What counts is the area for each meter of edge, the **hydraulic radius** $R$. Gauckler and Manning found the equation."
+        ],
+        "formula": [
+          "v = \\frac{1}{n} \\, R^{2/3} \\, S^{1/2}",
+          "R = \\frac{A}{\\c{P}} = \\frac{b \\a{h}}{b + 2\\a{h}}"
+        ],
+        "terms": [
+          [
+            "$n$",
+            "Manning's roughness, with $v$ in m/s and $R$ in m: smooth concrete 0.012, gravel and earth 0.025"
+          ],
+          [
+            "$S$",
+            "Height lost for each meter. 1 m in 1 km is 0.001"
+          ]
+        ],
+        "more": [
+          "The equation comes from measurements. The slope is drawn 30 times too steep, and the arrows grow with the root of the force.",
+          "Near a gate or a weir the depth is another one, often for kilometers: the surface isn't parallel to the bed, and pressure pushes too. For full pipes see \"[[pipes-tower-flow]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A rectangular canal is 4 m wide, and the water in it is 2 m deep. What is its hydraulic radius, in meters?",
+          "number": 1,
+          "unit": "m",
+          "hint": "Area over wetted edge. The surface doesn't count as an edge.",
+          "why": "$A = 4 \\cdot 2 = 8$ m², $P = 4 + 2 + 2 = 8$ m, so $R = 1$ m."
+        },
+        {
+          "ask": "A canal has a hydraulic radius of 1 m, n = 0.025, and falls by 2.5 m in 1 km. How fast does the water run at normal depth, in m/s?",
+          "number": 2,
+          "unit": "m/s",
+          "hint": "$S = 0.0025$, and $\\sqrt{0.0025} = 0.05$.",
+          "why": "$v = \\frac{1}{0.025} \\cdot 1 \\cdot 0.05 = 40 \\cdot 0.05 = 2$ m/s."
+        },
+        {
+          "ask": "In summer, weeds grow on the bed of a long canal. The same flow comes as in spring. What happens to the depth?",
+          "options": [
+            "It falls",
+            "It stays the same",
+            "It rises"
+          ],
+          "right": 2,
+          "why": [
+            "That would need faster water, and the weeds hold it back.",
+            "At the old depth, friction would now be stronger than the weight.",
+            "With more roughness the water runs slower. The same flow then needs a larger cross section."
+          ],
+          "fixed": true
+        },
+        {
+          "ask": "Water in a long, even canal runs at normal depth. Which statement about the forces on it is right?",
+          "options": [
+            "The weight along the slope is as large as the friction",
+            "The weight along the slope is larger, or it would stop",
+            "There is no friction, or it would slow down"
+          ],
+          "right": 0,
+          "why": [
+            "So its speed stays as it is.",
+            "Larger would mean that it gets faster and faster. To keep a speed, no extra force is needed.",
+            "There is friction at the bed and at the walls. The weight makes up for it."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A rectangular canal is 6 m wide, with water 3 m deep. What is its hydraulic radius, in meters?",
+          "number": 1.5,
+          "unit": "m",
+          "hint": "Divide the area by the bed and both walls, as far as they are wet.",
+          "why": "$18 \\div (6 + 3 + 3) = 1.5$ m."
+        },
+        {
+          "ask": "A canal keeps its depth, and is built with 4 times the slope. By what factor does its flow grow, after Manning's equation?",
+          "number": 2,
+          "hint": "The speed goes with $S^{1/2}$.",
+          "why": "$\\sqrt{4} = 2$: twice as fast at the same depth, so twice the flow."
+        },
+        {
+          "ask": "A canal has a hydraulic radius of 1 m, n = 0.02, and a slope of 0.0001. How fast does the water run at normal depth, in m/s?",
+          "number": 0.5,
+          "unit": "m/s",
+          "hint": "$\\sqrt{0.0001} = 0.01$",
+          "why": "$v = \\frac{1}{0.02} \\cdot 1 \\cdot 0.01 = 0.5$ m/s."
+        },
+        {
+          "ask": "A river is 200 m wide and 2 m deep. About how large is its hydraulic radius?",
+          "options": [
+            "About 2 m, like its depth",
+            "About 100 m, half its width",
+            "About 1 m, half its depth"
+          ],
+          "right": 0,
+          "why": [
+            "$400 \\div 204 \\approx 1.96$ m. In a wide river the banks hardly count.",
+            "The banks are far apart, but what holds the water is the bed right below it.",
+            "Half the depth is the result for a canal that is twice as wide as deep."
+          ]
+        },
+        {
+          "ask": "Two canals have the same area of water, slope and roughness. One is wide and very shallow, the other 4 m wide and 2 m deep. Which one brings more water?",
+          "options": [
+            "The one 2 m deep",
+            "The wide, shallow one",
+            "Both the same"
+          ],
+          "right": 0,
+          "why": [
+            "It has less wetted edge for the same area, so less friction.",
+            "Its long bed holds the water back: a small hydraulic radius.",
+            "The same area isn't enough. It also depends on how long the wetted edge is."
+          ]
+        },
+        {
+          "ask": "At one depth, the friction on the water in a canal is larger than its weight along the slope. What does that say about the normal depth for this flow?",
+          "options": [
+            "It is larger than this depth",
+            "It is smaller than this depth",
+            "It is this depth"
+          ],
+          "right": 0,
+          "why": [
+            "Deeper water is slower at the same flow, so friction is less and the weight is more. At some greater depth both are equal.",
+            "In shallower water friction would be larger still, and the weight less.",
+            "At the normal depth both forces are equal."
+          ]
+        }
+      ],
+      "keep": "In a long, even canal the water settles at the depth where the friction of the bed holds its weight along the slope.",
+      "sources": [
+        "Wikipedia: Manning formula (formula, hydraulic radius, slope in uniform flow)",
+        "The Engineering ToolBox: Manning's Roughness Coefficients (finished concrete 0.012, gravelly earth channel 0.025)"
+      ]
+    },
+    {
+      "id": "channel-calm-rushing",
+      "title": "Calm or rushing",
+      "about": "Make a stream too fast for its own waves",
+      "minutes": 5,
+      "plain": "Froude number",
+      "also": [
+        "froude",
+        "subcritical",
+        "supercritical",
+        "critical flow",
+        "tranquil flow",
+        "rapid flow",
+        "shallow water waves",
+        "wave speed in shallow water",
+        "celerity"
+      ],
+      "needs": [
+        "wave-speed-count",
+        "channel-how-deep"
+      ],
+      "guess": {
+        "ask": "You throw a stone into a stream. Can the rings on the water also run upstream?",
+        "options": [
+          "Yes, a ring always grows to all sides",
+          "No, the stream always carries them down",
+          "It depends on speed and depth of the stream"
+        ],
+        "right": 2,
+        "then": "A ring grows to all sides as seen from the water, and the water moves. Whether its edge gets upstream depends on which of the two is faster, and waves are faster in deep water."
+      },
+      "move": {
+        "visual": "engineering-channel-rings",
+        "say": "A stream from above. At the gray point something taps the water, and [a:rings] run out. Below, pull the [b:speed] of the stream and its [a:depth].",
+        "tasks": [
+          {
+            "check": "rush",
+            "ask": "Leave the depth at 0.4 m. Speed the stream up until no ring gets upstream.",
+            "done": "In water 0.4 m deep, waves run at about 2 m/s. This stream is faster, and carries every ring away."
+          },
+          {
+            "check": "calm",
+            "ask": "Let it run at 3 m/s or more, and make it calm all the same.",
+            "done": "Deeper water has faster waves. So the same speed can be rushing in a shallow stream and calm in a deep one."
+          },
+          {
+            "check": "wedge",
+            "ask": "Make the [c:dashed wedge] stand at 30° to each side.",
+            "done": "Here the stream runs about twice as fast as its waves: Fr ≈ 2. The faster it is, the narrower the wedge."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "In shallow water a long, low wave runs at $\\a{c} = \\sqrt{g \\a{h}}$. The **Froude number** compares the [b:speed] of the stream with it.",
+          "Below 1 the flow is **subcritical**, or calm: waves get upstream, and with them the news of a gate or a weir further down. Above 1 it is **supercritical**, or rushing: what happens downstream can't be felt upstream by way of small waves.",
+          "In a rushing stream all rings stay inside a wedge. In one second the stream takes the middle of a ring $\\b{v}$ meters along, while its radius grows by $\\a{c}$ meters. So the sine of the angle is $\\a{c} / \\b{v}$."
+        ],
+        "formula": [
+          "Fr = \\frac{\\b{v}}{\\sqrt{g \\a{h}}}",
+          "\\sin\\theta = \\frac{1}{Fr}"
+        ],
+        "terms": [
+          [
+            "$Fr = 1$",
+            "Critical flow: the stream is as fast as its waves"
+          ],
+          [
+            "$\\theta$",
+            "The angle between the middle of the stream and the edge of the wedge, when Fr is larger than 1"
+          ]
+        ],
+        "more": [
+          "$\\sqrt{g h}$ holds for waves that are low, and much longer than the water is deep, in a channel with a rectangular cross section. Short ripples run at another speed, so the rings of a small stone in deep water don't follow it. The stream is drawn with the same speed everywhere, in slow motion, and the rings with equal strength to all sides."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Water in a flume is 0.9 m deep. How fast does a long, low wave run on it, in m/s? Take g = 10 m/s².",
+          "number": 3,
+          "unit": "m/s",
+          "hint": "$\\sqrt{g h}$",
+          "why": "$\\sqrt{10 \\cdot 0.9} = \\sqrt{9} = 3$ m/s."
+        },
+        {
+          "ask": "A river is 2.5 m deep and runs at 2 m/s. What is its Froude number? Take g = 10 m/s².",
+          "number": 0.4,
+          "hint": "First the speed of the wave.",
+          "why": "$\\sqrt{10 \\cdot 2.5} = 5$ m/s, and $2 \\div 5 = 0.4$: calm."
+        },
+        {
+          "ask": "A weir is built across a river that flows calmly, with a Froude number of 0.3. Where does the water level change?",
+          "options": [
+            "Only below the weir",
+            "Also upstream of it",
+            "Only right above its crest"
+          ],
+          "right": 1,
+          "why": [
+            "In calm flow a change also travels upstream.",
+            "Waves run faster than the stream, so the river backs up, often over a long stretch.",
+            "The backed up water reaches further than the wall itself."
+          ]
+        },
+        {
+          "ask": "Two streams both run at 3 m/s. One is 0.4 m deep, the other 2 m. Which one is rushing (supercritical)?",
+          "options": [
+            "Only the one 0.4 m deep",
+            "Only the one 2 m deep",
+            "Both, because they are equally fast"
+          ],
+          "right": 0,
+          "why": [
+            "Its waves run at about 2 m/s, those on 2 m of water at about 4.4 m/s.",
+            "Its waves run at about 4.4 m/s, faster than the stream.",
+            "The speed alone doesn't decide. It is compared with that of the waves, and this depends on the depth."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A jet of water runs along a channel, 0.4 m deep and 6 m/s fast. What is its Froude number? Take g = 10 m/s².",
+          "number": 3,
+          "hint": "$\\sqrt{10 \\cdot 0.4} = 2$",
+          "why": "$6 \\div 2 = 3$: rushing."
+        },
+        {
+          "ask": "A stream is 1.6 m deep. Above what speed, in m/s, is it rushing (supercritical)? Take g = 10 m/s².",
+          "number": 4,
+          "unit": "m/s",
+          "hint": "The limit is at Fr = 1.",
+          "why": "$\\sqrt{10 \\cdot 1.6} = 4$ m/s."
+        },
+        {
+          "ask": "Waves that are much longer than the sea is deep run at √(gh). How fast is such a wave where the sea is 4000 m deep, in m/s? Take g = 10 m/s².",
+          "number": 200,
+          "unit": "m/s",
+          "hint": "$\\sqrt{40\\,000}$",
+          "why": "$\\sqrt{10 \\cdot 4000} = 200$ m/s, about 720 km/h. Tsunamis are such waves."
+        },
+        {
+          "ask": "A stream runs at twice the speed of its waves. At what angle to its middle does the edge of the wedge of rings stand, in degrees?",
+          "number": 30,
+          "unit": "°",
+          "hint": "$\\sin\\theta = 1 / Fr$",
+          "why": "$\\sin\\theta = 0.5$, so $\\theta = 30\\degree$."
+        },
+        {
+          "ask": "The depth of a stream grows to 4 times, and its speed stays the same. What happens to its Froude number?",
+          "options": [
+            "It halves",
+            "It stays the same",
+            "It falls to a quarter"
+          ],
+          "right": 0,
+          "why": [
+            "The waves get $\\sqrt{4} = 2$ times as fast.",
+            "The depth is part of it: deeper water has faster waves.",
+            "The depth stands under a root: $\\sqrt{4} = 2$."
+          ]
+        },
+        {
+          "ask": "You dip a stick into a stream, and its waves form a wedge that points upstream, with no wave ahead of the stick. What can you tell?",
+          "options": [
+            "The stream runs faster than these waves",
+            "The stream stands still",
+            "The stream is slower than these waves"
+          ],
+          "right": 0,
+          "why": [
+            "So none of them gets ahead of the stick.",
+            "Then rings would run evenly to all sides.",
+            "Then waves would also be seen upstream of the stick."
+          ]
+        }
+      ],
+      "keep": "A stream is rushing when it runs faster than its own long waves. Then no such wave brings news from downstream.",
+      "sources": [
+        "Wikipedia: Froude number (open channels, subcritical and supercritical)",
+        "Wikipedia: Supercritical flow (a pebble in the stream, which way its ripples go)"
+      ]
+    },
+    {
+      "id": "channel-two-depths",
+      "title": "The same energy at two depths",
+      "about": "Raise the bed, and see the surface of the water sink",
+      "minutes": 7,
+      "plain": "Specific energy, critical depth",
+      "also": [
+        "specific energy",
+        "alternate depths",
+        "critical depth",
+        "flow over a hump",
+        "flow over a bump",
+        "bernoulli open channel",
+        "choking",
+        "energy depth diagram"
+      ],
+      "needs": [
+        "channel-calm-rushing",
+        "flow-three-heights"
+      ],
+      "guess": {
+        "ask": "A calm stream flows over a smooth, low bump in its bed. What does the surface do above the bump?",
+        "options": [
+          "It rises with the bed",
+          "It sinks a little",
+          "It stays level"
+        ],
+        "right": 1,
+        "then": "Over the bump the water has less depth, so it has to run faster. The height for this speed is taken from the surface."
+      },
+      "move": {
+        "visual": "engineering-channel-energy",
+        "say": "Water comes from the left. Pull the [d:bump] in the bed up. On the right, the same as a curve: for each depth the energy that the water has above its bed. The [a:point] is the water over the bump.",
+        "tasks": [
+          {
+            "check": "dip",
+            "ask": "The stream comes calm. Raise the bump by 0.3 m or more.",
+            "done": "The bed went up, and the surface went down. On the curve, less energy on the upper branch means less depth."
+          },
+          {
+            "check": "least",
+            "ask": "Raise the bump as far as it goes.",
+            "done": "The [a:point] is at the tip of the curve: no depth needs less energy. Behind the bump the water goes on thin and fast. Before a higher one it would first have to rise."
+          },
+          {
+            "check": "rise",
+            "ask": "Let the same water come rushing, and raise the bump by 0.2 m or more.",
+            "done": "Now the surface climbs over the bump, by more than the bed does. On the lower branch, less energy means more depth."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Measured from the bed, each bit of the water has the height $\\a{h}$ for depth and pressure, and $v^2/2g$ for its speed. Their sum is the **specific energy** $E$, in meters. It is the sum from \"[[flow-three-heights]]\", counted from the bed.",
+          "For a given flow $q$, each $E$ above the least belongs to two depths: a deep, calm one and a thin, rushing one. These are **alternate depths**. Here 1.8 m and 0.58 m both have 1.94 m of energy.",
+          "At the tip of the curve both meet, at the **critical depth** $h_c$. There Fr = 1, and the energy is the least with which this flow can pass."
+        ],
+        "formula": [
+          "E = \\a{h} + \\frac{v^2}{2g} = \\a{h} + \\frac{q^2}{2 g \\a{h}^2}",
+          "h_c = \\sqrt[3]{\\frac{q^2}{g}}",
+          "E_\\text{least} = \\frac{3}{2} \\, h_c"
+        ],
+        "terms": [
+          [
+            "$q$",
+            "The flow for each meter of width, in m²/s. Here 3 m²/s, so the critical depth is 0.97 m"
+          ],
+          [
+            "Energy line",
+            "The height of the bed plus $E$. Without losses it is level"
+          ]
+        ],
+        "more": [
+          "Worked out without friction, for a rectangular channel and a long, smooth bump. At the limit a calm stream usually goes on rushing behind the bump.",
+          "A higher bump dams the stream up until it has energy enough to pass: a weir with a wide crest."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Water in a channel is 1 m deep and runs at 2 m/s. What is its specific energy, in meters? Take g = 10 m/s².",
+          "number": 1.2,
+          "unit": "m",
+          "hint": "$E = h + v^2 / 2g$",
+          "why": "$1 + 4 \\div 20 = 1.2$ m."
+        },
+        {
+          "ask": "In a rectangular channel the critical depth for the flow is 0.8 m. What is the least specific energy with which this flow can pass, in meters?",
+          "number": 1.2,
+          "unit": "m",
+          "hint": "At the critical depth, $v^2/2g$ is half of the depth.",
+          "why": "$1.5 \\cdot 0.8 = 1.2$ m."
+        },
+        {
+          "ask": "A calm stream flows over a smooth, low bump in its bed, and is calm behind it too. Where does it run fastest?",
+          "options": [
+            "Above the bump",
+            "Upstream of the bump",
+            "It is equally fast everywhere"
+          ],
+          "right": 0,
+          "why": [
+            "There it has the least depth, and the same flow has to pass.",
+            "There it is deeper, so it can run slower.",
+            "The same flow through less depth needs more speed."
+          ]
+        },
+        {
+          "ask": "The same flow passes through a channel once 1.8 m deep and once 0.58 m deep, both with a specific energy of 1.94 m. Where is the difference?",
+          "options": [
+            "In the thin water, more of the energy is speed",
+            "The thin water has lost energy by friction",
+            "The thin water carries less water each second"
+          ],
+          "right": 0,
+          "why": [
+            "0.58 m are depth and 1.36 m speed. In the deep water it is 1.8 m and 0.14 m.",
+            "The energy is the same, 1.94 m in both.",
+            "The flow is the same. Less depth is made up for by more speed."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Water is 0.5 m deep and runs at 4 m/s. What is its specific energy, in meters? Take g = 10 m/s².",
+          "number": 1.3,
+          "unit": "m",
+          "hint": "$v^2 / 2g = 16 \\div 20$",
+          "why": "$0.5 + 0.8 = 1.3$ m."
+        },
+        {
+          "ask": "In a rectangular channel the critical depth is 0.9 m. How fast does the water run at this depth, in m/s? Take g = 10 m/s².",
+          "number": 3,
+          "unit": "m/s",
+          "hint": "At the critical depth the Froude number is 1.",
+          "why": "$v = \\sqrt{g h_c} = \\sqrt{9} = 3$ m/s."
+        },
+        {
+          "ask": "A flow comes with a specific energy of 2.0 m, and the least with which it can pass is 1.5 m. How high can a smooth bump be before the water upstream has to rise, in meters? No losses.",
+          "number": 0.5,
+          "unit": "m",
+          "hint": "The bump uses up energy above the bed.",
+          "why": "$2.0 - 1.5 = 0.5$ m."
+        },
+        {
+          "ask": "In a rectangular channel, a flow passes with the least specific energy possible, 1.5 m. How deep is it, in meters?",
+          "number": 1,
+          "unit": "m",
+          "hint": "$E_\\text{least} = 1.5 \\, h_c$",
+          "why": "$1.5 \\div 1.5 = 1$ m. The other 0.5 m are speed."
+        },
+        {
+          "ask": "A rushing stream flows over a smooth, low bump in its bed. What happens to its depth there?",
+          "options": [
+            "It grows",
+            "It stays the same",
+            "It shrinks"
+          ],
+          "right": 0,
+          "why": [
+            "It gives up speed for the height of the bed, and slower water is deeper.",
+            "The bump takes energy above the bed, and the depth changes with it.",
+            "That is so in a calm stream."
+          ],
+          "fixed": true
+        },
+        {
+          "ask": "A stream flows at its critical depth. What is its Froude number?",
+          "options": [
+            "1",
+            "0",
+            "1.5"
+          ],
+          "right": 0,
+          "why": [
+            "It is as fast as its long waves, and it has the least energy for its flow.",
+            "That would be water that stands still.",
+            "1.5 is the factor between the critical depth and the least energy."
+          ]
+        }
+      ],
+      "keep": "The same flow with the same energy can run deep and calm, or thin and rushing. Over a bump the calm one sinks, the rushing one rises.",
+      "sources": [
+        "Wikipedia: Hydraulic jumps in rectangular channels (specific energy for a flow q, conjugate and alternate depths)",
+        "OpenStax, University Physics Volume 1, section 14.6: Bernoulli's Equation"
+      ]
+    },
+    {
+      "id": "channel-jump",
+      "title": "The jump that eats energy",
+      "about": "Push a wall of foam up and down a channel",
+      "minutes": 7,
+      "plain": "Hydraulic jump",
+      "also": [
+        "hydraulic jump",
+        "stilling basin",
+        "belanger equation",
+        "sequent depth",
+        "conjugate depths",
+        "sluice gate",
+        "energy dissipation",
+        "spillway",
+        "ring in the kitchen sink"
+      ],
+      "needs": [
+        "channel-two-depths",
+        "flow-turned-jet"
+      ],
+      "guess": {
+        "ask": "Below a dam, water shoots along a concrete floor and then jumps up into deep, slow, foaming water. What happens to the energy of its speed?",
+        "options": [
+          "All of it becomes height",
+          "A large part ends up as heat in the eddies",
+          "It is kept, and the water speeds up again"
+        ],
+        "right": 1,
+        "then": "The water gets deeper, but by far less than its speed could lift it. The rest goes into eddies, and in the end into a little heat."
+      },
+      "move": {
+        "visual": "engineering-channel-jump",
+        "say": "Water shoots out under a gate. Further down it is deep and slow, and between the two stands a [c:jump]. Set the [a:depth downstream], and pull the [d:gate] up or down.",
+        "tasks": [
+          {
+            "check": "mark",
+            "ask": "Leave the gate at 0.4 m. Raise the water downstream until the jump stands at the [e:mark], 20 m behind the gate.",
+            "done": "The deep water pushes back. The jump stands where this push is as large as that of the jet, which gets weaker along the bed."
+          },
+          {
+            "check": "near",
+            "ask": "With the same gate, push the jump to less than 4 m behind it, but don't drown it.",
+            "done": "The jet is fastest near the gate, so more depth is needed to hold it there. The jump takes more of its energy too."
+          },
+          {
+            "check": "half",
+            "ask": "Now lower the gate as well. Make a jump that takes half of the energy or more.",
+            "done": "A thinner, faster jet loses a larger share. It needs less depth to hold it, or the jump drowns."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Rushing water can turn into calm water by a **hydraulic jump**. Its surface rises steeply and foams. How much energy is lost isn't known beforehand, so Bernoulli's equation doesn't give the depth.",
+          "The balance of momentum does. Each meter of width has $\\rho q v$ and the push of its pressure, $\\frac{1}{2} \\rho g h^2$. Their sum is the same before and behind the jump. This gives the depth $\\a{h_2}$ that belongs to $h_1$.",
+          "If the water downstream is deeper than that, the jump moves up to the gate and drowns. If it is less deep, the jump is swept down, until friction has slowed the jet enough."
+        ],
+        "formula": [
+          "\\frac{\\a{h_2}}{h_1} = \\frac{1}{2} \\left( \\sqrt{1 + 8 \\, Fr_1^2} - 1 \\right)",
+          "\\Delta E = \\frac{(\\a{h_2} - h_1)^3}{4 \\, h_1 \\a{h_2}}"
+        ],
+        "terms": [
+          [
+            "$Fr_1$",
+            "The Froude number before the jump. It has to be larger than 1"
+          ],
+          [
+            "$\\Delta E$",
+            "The energy lost, as a height. The drawing gives it in percent of the energy right before the jump"
+          ]
+        ],
+        "more": [
+          "Worked out for a level bed with n = 0.014, 3 m of water before the gate, and a jet 0.61 times as thick as the opening. Heights are drawn 8 times as large as lengths. The jump's shape is a sketch.",
+          "Below many dams a basin keeps the jump on a strong floor. Its rollers are dangerous: they can hold swimmers and boats."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Water 0.5 m deep comes to a hydraulic jump, with Fr² = 15. How deep is it behind the jump, in meters?",
+          "number": 2.5,
+          "unit": "m",
+          "hint": "$\\sqrt{1 + 8 \\cdot 15} = 11$",
+          "why": "$\\frac{1}{2} \\cdot (11 - 1) = 5$, and $5 \\cdot 0.5 = 2.5$ m."
+        },
+        {
+          "ask": "In a hydraulic jump the depth grows from 0.5 m to 2.5 m. What is the loss of energy, as a height in meters?",
+          "number": 1.6,
+          "unit": "m",
+          "hint": "$(h_2 - h_1)^3 / (4 h_1 h_2)$",
+          "why": "$2^3 \\div (4 \\cdot 0.5 \\cdot 2.5) = 8 \\div 5 = 1.6$ m."
+        },
+        {
+          "ask": "To find the depth behind a hydraulic jump, one uses the balance of momentum and not Bernoulli's equation. Why?",
+          "options": [
+            "An unknown part of the energy is lost in the jump",
+            "Water has no energy while it foams",
+            "Momentum is only defined for water"
+          ],
+          "right": 0,
+          "why": [
+            "In the balance of momentum this loss doesn't appear: only the forces from outside count.",
+            "It has energy all the time. But a part of it goes into eddies and heat.",
+            "Every moving body has momentum."
+          ]
+        },
+        {
+          "ask": "A jump stands in the middle of a long channel. Now the water downstream is raised a little. What happens to the jump?",
+          "options": [
+            "It moves upstream",
+            "It stays where it is",
+            "It moves downstream"
+          ],
+          "right": 0,
+          "why": [
+            "The deeper water pushes harder, so it holds the jet where it is still faster.",
+            "The two pushes at the old place are no longer equal.",
+            "That happens when the water downstream is lowered."
+          ],
+          "fixed": true
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Before a hydraulic jump Fr² = 10. By what factor does the depth grow in the jump?",
+          "number": 4,
+          "hint": "$\\sqrt{1 + 8 \\cdot 10} = 9$",
+          "why": "$\\frac{1}{2} \\cdot (9 - 1) = 4$."
+        },
+        {
+          "ask": "In a hydraulic jump the depth grows from 0.1 m to 0.5 m. What is the loss of energy, as a height in meters?",
+          "number": 0.32,
+          "unit": "m",
+          "hint": "$(h_2 - h_1)^3 / (4 h_1 h_2)$",
+          "why": "$0.4^3 \\div (4 \\cdot 0.1 \\cdot 0.5) = 0.064 \\div 0.2 = 0.32$ m."
+        },
+        {
+          "ask": "Before a hydraulic jump, 0.25 m of water run at 5 m/s. Behind it the water is 1 m deep. How fast is it there, in m/s?",
+          "number": 1.25,
+          "unit": "m/s",
+          "hint": "The same flow passes before and behind.",
+          "why": "$0.25 \\cdot 5 \\div 1 = 1.25$ m/s."
+        },
+        {
+          "ask": "Can calm water (Froude number 0.5) turn into rushing water by a hydraulic jump, going down in depth at once?",
+          "options": [
+            "No, for that it would have to gain energy",
+            "Yes, if it is deep enough",
+            "Yes, if the bed is smooth"
+          ],
+          "right": 0,
+          "why": [
+            "With $h_2 < h_1$ the loss would be negative. Nothing gives the water this energy.",
+            "The depth doesn't change that energy would have to come from nowhere.",
+            "A smooth bed saves friction, but gives no energy."
+          ]
+        },
+        {
+          "ask": "Why is a deep basin with a concrete floor often built at the foot of a dam?",
+          "options": [
+            "So that the jump stays on a strong floor",
+            "So that the water keeps its speed",
+            "So that the water gets less deep"
+          ],
+          "right": 0,
+          "why": [
+            "There it can take a large part of the energy without digging into the river bed.",
+            "The aim is the opposite: slow water that does less damage.",
+            "Behind the jump it is deeper."
+          ]
+        },
+        {
+          "ask": "Water from a tap hits a flat sink. Around the middle it is thin and fast, and at a ring it turns thick and slow. What is this ring?",
+          "options": [
+            "A hydraulic jump",
+            "A wave that runs outward",
+            "The edge of a wet spot"
+          ],
+          "right": 0,
+          "why": [
+            "Thin, fast water meets thicker, slower water. In so thin a layer, surface tension plays a part too.",
+            "The ring stands still while the water runs through it.",
+            "The sink is wet on both sides of the ring."
+          ]
+        }
+      ],
+      "keep": "Rushing water turns calm in a jump, where the deep water pushes as hard as the jet. The faster the jet, the more energy the jump eats.",
+      "sources": [
+        "Wikipedia: Hydraulic jump (depths, loss of energy, kinds of jumps by Froude number, stilling basins)",
+        "LMNO Engineering: Hydraulic Jump Calculator (depths and loss of energy in a rectangular channel)"
+      ]
+    },
+    {
+      "id": "channel-weir",
+      "title": "Measuring a river with a wall",
+      "about": "Touch the water with a gauge, and read its flow",
+      "minutes": 6,
+      "plain": "Weir, V-notch",
+      "also": [
+        "weir",
+        "v-notch",
+        "thomson weir",
+        "sharp-crested weir",
+        "rectangular notch",
+        "discharge coefficient",
+        "head over the crest",
+        "measure flow of a stream",
+        "gauging station",
+        "point gauge"
+      ],
+      "needs": [
+        "flow-three-heights"
+      ],
+      "guess": {
+        "ask": "A stream falls through a notch like a V, cut into a thin wall. After rain the water stands twice as high above the lowest point of the notch. How much more water comes?",
+        "options": [
+          "About twice as much",
+          "About four times as much",
+          "Between five and six times as much"
+        ],
+        "right": 2,
+        "then": "The open area grows to four times, since the notch gets wider too. And the water falls from higher, so it is faster as well."
+      },
+      "move": {
+        "visual": "engineering-channel-weir",
+        "say": "A wall backs the stream up, and its water falls through a notch. Pull the [b:gauge] until its tip touches the water. The height h above the [e:lowest point of the notch] gives the flow.",
+        "tasks": [
+          {
+            "check": "read",
+            "ask": "Most days: touch the water with the tip, further from the wall than the [d:green line] is long.",
+            "done": "h is about 12 cm, and that means 7 L of water each second. One height is enough: no bucket, no clock."
+          },
+          {
+            "check": "near",
+            "ask": "Now touch it right at the wall, as near as you get.",
+            "done": "On its way to the notch the surface bends down. In this drawing h is nearly a tenth too small here, and the flow about a fifth."
+          },
+          {
+            "check": "rain",
+            "ask": "After rain: read h again, far enough from the wall.",
+            "done": "h is twice as large as on most days, about 24 cm, and the flow is 5.7 times as large."
+          },
+          {
+            "check": "slot",
+            "ask": "On a dry day, try the slot in place of the V, and read h.",
+            "done": "Hardly 2 cm in the slot, where the V shows 6. For little water the V is finer to read."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A wall with a notch is a **weir**. The water above its crest falls through, and for a given notch each height $\\b{h}$ goes with one flow $\\a{Q}$. So one reads a height and knows the flow.",
+          "Water that comes from a height $h$ has a speed like $\\sqrt{2gh}$. In a slot the open area grows with $h$, so the flow goes with $h^{3/2}$. In a V the width grows too, so it goes with $h^{5/2}$: small flows still give a height that is well read, and large ones have room.",
+          "The height is read upstream, where the surface is still level: at least 3 to 4 times $h$ from the wall."
+        ],
+        "formula": [
+          "\\a{Q_V} = \\frac{8}{15} \\, C \\sqrt{2g} \\, \\tan\\frac{\\theta}{2} \\, \\b{h}^{5/2}",
+          "\\a{Q_\\text{slot}} = \\frac{2}{3} \\, C \\sqrt{2g} \\, b \\, \\b{h}^{3/2}"
+        ],
+        "terms": [
+          [
+            "$C$",
+            "The coefficient of the notch: here 0.58 for the V, and 0.6 chosen for the slot"
+          ],
+          [
+            "$\\theta$",
+            "The angle of the V. Here 90°, so $\\tan\\frac{\\theta}{2} = 1$ and $Q \\approx 1.37 \\, h^{5/2}$ (m³/s, $h$ in m)"
+          ]
+        ],
+        "more": [
+          "The coefficients hold for a thin plate with sharp edges, with air under the falling water, and a wide, deep pool before it. Real weirs are built after a standard or tested. How the surface bends down near the wall is a sketch, and the flows are chosen. The formula for the V is used from about 6 cm up. With less, the water clings to the plate."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Water flows through a V-notch of 90° with Q ≈ $1.37 \\, h^{2.5}$, in m³/s with h in meters. The height is 0.16 m, and $0.16^{2.5} = 0.01024$. What is the flow in liters each second, rounded to a whole number?",
+          "number": 14,
+          "unit": "L/s",
+          "hint": "1 m³ is 1000 L.",
+          "why": "$1.37 \\cdot 0.01024 \\approx 0.0140$ m³/s, so 14 L/s."
+        },
+        {
+          "ask": "The height of the water above a V-notch grows to 4 times. By what factor does the flow grow?",
+          "number": 32,
+          "hint": "It goes with $h^{5/2}$: 4 to the power of 2.5.",
+          "why": "$4^{2.5} = 4 \\cdot 4 \\cdot \\sqrt{4} = 32$."
+        },
+        {
+          "ask": "At a weir, the height is read right at the notch in place of upstream. What is the flow like that one works out from it?",
+          "options": [
+            "Too small",
+            "Right",
+            "Too large"
+          ],
+          "right": 0,
+          "why": [
+            "At the notch the surface has already bent down, so the height reads too small.",
+            "The formulas need the height where the surface is still level.",
+            "For that the surface at the notch would have to be higher than upstream."
+          ],
+          "fixed": true
+        },
+        {
+          "ask": "The flow of a small brook is to be measured, in dry weather too. Why is a V-notch often better than a wide slot?",
+          "options": [
+            "Little water still stands clearly high in the V",
+            "Water runs through a V without friction",
+            "A V never lets more than a certain flow pass"
+          ],
+          "right": 0,
+          "why": [
+            "The V is narrow at the bottom. In a wide slot the same flow is a thin sheet that is hard to read.",
+            "Losses are there in both. The coefficient takes care of them.",
+            "It passes more and more, until the water runs over the wall."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The height of the water above the crest of a slot in a weir grows to 4 times. By what factor does the flow through the slot grow?",
+          "number": 8,
+          "hint": "It goes with $h^{3/2}$.",
+          "why": "$4^{1.5} = 4 \\cdot \\sqrt{4} = 8$."
+        },
+        {
+          "ask": "At a weir the water upstream stands 20 cm above the lowest point of the notch. The gauge should be at least 3 times this height away. How many centimeters is that?",
+          "number": 60,
+          "unit": "cm",
+          "hint": "3 times 20.",
+          "why": "3 · 20 = 60 cm. Nearer than that, the surface bends down."
+        },
+        {
+          "ask": "Water flows through a slot with Q = $1.8 \\, b \\, h^{1.5}$, in m³/s with lengths in meters. The slot is 0.4 m wide, and h = 0.25 m, so $h^{1.5} = 0.125$. What is the flow in liters each second?",
+          "number": 90,
+          "unit": "L/s",
+          "hint": "$1.8 \\cdot 0.4 \\cdot 0.125$ in m³/s, and 1 m³ is 1000 L.",
+          "why": "$1.8 \\cdot 0.4 \\cdot 0.125 = 0.09$ m³/s, so 90 L/s."
+        },
+        {
+          "ask": "A gauge at a V-notch reads zero at the lowest point of the notch. At first h = 4 cm, later 36 cm. How many times the first flow is the later one?",
+          "number": 243,
+          "hint": "The height is 9 times as large, and $Q$ goes with $h^{5/2}$.",
+          "why": "$9^{2.5} = 9 \\cdot 9 \\cdot \\sqrt{9} = 243$."
+        },
+        {
+          "ask": "Down to which level does the water upstream have to fall until nothing flows through the notch of a weir any more?",
+          "options": [
+            "To the lowest point of the notch",
+            "To the bed of the stream",
+            "To the top of the wall"
+          ],
+          "right": 0,
+          "why": [
+            "Only what stands above this point runs through.",
+            "Then the pool would be empty. But the flow ends much earlier, at the lowest point of the notch.",
+            "Then the notch is full, and the flow is large."
+          ]
+        },
+        {
+          "ask": "Someone reads the height at a V-notch 2% too small. By about what percentage is the flow too small?",
+          "options": [
+            "5%",
+            "2%",
+            "1%"
+          ],
+          "right": 0,
+          "why": [
+            "The flow goes with $h^{5/2}$, so small errors count 2.5 times.",
+            "That would be so if the flow grew in step with the height.",
+            "The error gets larger, not smaller: the height counts to the power of 2.5."
+          ]
+        }
+      ],
+      "keep": "At a weir one height gives the flow. Read it well upstream of the wall, where the surface is still level.",
+      "sources": [
+        "H. Ahmari, S. M. I. Kabir, Applied Fluid Mechanics Lab Manual (University of Texas at Arlington), Experiment 9: Flow Over Weirs",
+        "LMNO Engineering: V-Notch (Triangular) Weir Calculator (coefficient 0.578 at 90°, height read at least 4h upstream)",
+        "The Engineering ToolBox: Weirs, Open Channel Flow Rate Measurement"
+      ]
+    }
+  ]
+}
