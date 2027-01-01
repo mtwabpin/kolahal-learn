@@ -89,6 +89,30 @@
           "options": ["1012", "1100", "1111", "10000"],
           "right": 1,
           "why": ["Binary has no digit 2. Two ones carry to the next place.", "1011 is 11, and 1100 is 12.", "1111 is 15.", "10000 is 16."]
+        },
+        {
+          "ask": "Write 21 in binary. How many ones does it have?",
+          "number": 3,
+          "hint": "Begin with the largest of 16, 8, 4, 2 and 1 that fits.",
+          "why": "21 = 16 + 4 + 1, which is 10101: three ones."
+        },
+        {
+          "ask": "A number of people up to 1000 should be kept in binary. How many bits are needed at least?",
+          "number": 10,
+          "hint": "How many numbers, with the 0, can 9 bits show?",
+          "why": "9 bits show the numbers from 0 to 511, which is too few. 10 bits reach 1023."
+        },
+        {
+          "ask": "1101 in binary is 13. Somebody writes one more 0 behind it: 11010. Which number is that?",
+          "number": 26,
+          "hint": "Each digit has moved one place to the left. What does that do to its worth?",
+          "why": "Each digit is worth twice as much now, so the number is 2 · 13 = 26."
+        },
+        {
+          "ask": "A game keeps the number of coins in one byte, as a number from 0. You have 255 coins and find one more. What goes wrong?",
+          "options": ["Nothing, a byte holds 256 numbers", "256 would need a ninth bit", "Nothing, the byte gets longer by itself"],
+          "right": 1,
+          "why": ["It does, but one of them is 0. So the largest is 255.", "255 is 11111111. One more gives 100000000. Many programs are back at 0 then.", "A byte always has 8 bits. The program has to set more aside."]
         }
       ],
       "keep": "With only 0 and 1, each place is worth twice the one to its right. 8 of them are a byte: 0 to 255.",
@@ -144,7 +168,7 @@
           "why": "D is three letters after A: 65 + 3 = 68."
         },
         {
-          "ask": "A picture is 100 pixels wide and 50 pixels high. Each pixel takes 3 bytes. How many bytes are that, without packing?",
+          "ask": "A picture is 100 pixels wide and 50 pixels high. Each pixel takes 3 bytes. How many bytes is that, without packing?",
           "number": 15000,
           "hint": "How many pixels are there?",
           "why": "100 · 50 = 5000 pixels, and 5000 · 3 = 15 000 bytes."
@@ -156,7 +180,7 @@
           "why": ["White is all three at 255: as much light as there is.", "No light of any color.", "Gray is some of each, and the same amount."]
         },
         {
-          "ask": "In a text stands the sign 5. Its number in Unicode is 53. What is true?",
+          "ask": "A text has the sign 5 in it. Its number in Unicode is 53. What is true?",
           "options": ["The sign 5 and the number 5 are kept in different ways", "That is a mistake, it should be 5", "The 5 is a letter from another language"],
           "right": 0,
           "why": ["A digit in a text is a sign like any other, with a place in the list. To add with it, a program has to turn it into the number.", "The digits stand at 48 to 57 in the list, so 5 is at 53.", "It is a digit. Digits have places in the list as letters do."]
@@ -174,6 +198,30 @@
           "options": ["A bright purple", "A dark green", "A light gray"],
           "right": 0,
           "why": ["Red and blue light together, without green.", "Green is at 0, so there is none of it.", "For gray all three would have to be the same."]
+        },
+        {
+          "ask": "A small picture is 32 pixels wide and 32 pixels high. Each pixel takes 3 bytes. How many bytes is that, without packing?",
+          "number": 3072,
+          "hint": "First the number of pixels, then three times that.",
+          "why": "32 · 32 = 1024 pixels, and 1024 · 3 = 3072."
+        },
+        {
+          "ask": "In Unicode, A is 65 and a is 97. R is 82. Which number has r?",
+          "number": 114,
+          "hint": "How far is it from A to a? All other letters have the same distance.",
+          "why": "97 − 65 = 32, and 82 + 32 = 114."
+        },
+        {
+          "ask": "A picture without packing takes 60 000 bytes, 3 for each pixel. It is 200 pixels wide. How many pixels high is it?",
+          "number": 100,
+          "hint": "How many pixels are there in all?",
+          "why": "60 000 ÷ 3 = 20 000 pixels, and 20 000 ÷ 200 = 100."
+        },
+        {
+          "ask": "The three bytes of a pixel are 11111111, 00000000 and 00000000 in binary, for red, green and blue. Which color is it?",
+          "options": ["White", "A very dark red", "Bright red"],
+          "right": 2,
+          "why": ["For white, all three would have to be 11111111.", "A dark red has a small first number, such as 01000000, which is 64.", "11111111 is 255, the most there is, and the other two are off."]
         }
       ],
       "keep": "In a computer everything is a number. Only the way it is read makes a letter or a color of it.",
@@ -262,6 +310,33 @@
           "options": ["It prints 3", "It stops with an error", "It prints 0"],
           "right": 1,
           "why": ["The 3 has the index 2.", "The list has the indexes 0, 1 and 2. Python says: list index out of range.", "Python doesn't make up a value for a place that isn't there."]
+        },
+        {
+          "ask": "What number does this program print?",
+          "code": ["a = [2, 4, 6, 8]", "a[1] = a[1] + a[3]", "print(a[1])"],
+          "number": 12,
+          "hint": "Which values have the index 1 and the index 3?",
+          "why": "a[1] is 4 and a[3] is 8. Their sum 12 goes to index 1."
+        },
+        {
+          "ask": "What number does this program print?",
+          "code": ["a = [5, 2, 9]", "s = 0", "for i in range(3):", "    s = s + a[i]", "print(s)"],
+          "number": 16,
+          "hint": "i is 0, then 1, then 2. Which value is a[i] each time?",
+          "why": "The loop goes through the whole list: 5 + 2 + 9 = 16."
+        },
+        {
+          "ask": "A list has 30 values. One more is put in, and 12 of the old ones have to move. At which index was it put in?",
+          "number": 18,
+          "hint": "How many of the old ones stand in front of the new one?",
+          "why": "30 − 12 = 18 stay where they are, with the indexes 0 to 17. So the new one gets 18."
+        },
+        {
+          "ask": "What is in the list a at the end?",
+          "code": ["a = []", "for i in range(3):", "    a.insert(0, i)"],
+          "options": ["[2, 1, 0]", "[0, 1, 2]", "[2]"],
+          "right": 0,
+          "why": ["Each new value goes to the front, and those that are there move up.", "That is what `a.append(i)` gives, which puts each one at the end.", "insert makes room. It throws nothing out."]
         }
       ],
       "keep": "An index says how far from the start, so it begins at 0. Putting something in the middle moves all that is behind it.",
@@ -341,6 +416,31 @@
           "options": ["A stack: the page you left last is on top", "A queue: page A was first", "A sorted list of page names"],
           "right": 0,
           "why": ["B was put on top when you left it, so you get to B.", "Then you would land on A, and B would be skipped.", "The alphabet has nothing to do with where you were."]
+        },
+        {
+          "ask": "Plates with the numbers 1 to 6 are piled up, 1 at the bottom. Two are taken off, plate 7 is put on, and two are taken off again. Which plate is on top now?",
+          "number": 3,
+          "hint": "Write down the pile after each step.",
+          "why": "6 and 5 go: 1, 2, 3, 4. Then 7 comes, and 7 and 4 go. 3 is on top."
+        },
+        {
+          "ask": "You put the letters of LIVE on a stack, one by one from the left. Then you take them all out and write them down. What do you get?",
+          "options": ["LIVE", "EVIL", "VEIL"],
+          "right": 1,
+          "why": ["That is what a queue would give.", "A stack turns the order round: the E went in last and comes out first.", "The E lies on top, so it has to be the first letter."]
+        },
+        {
+          "ask": "`q.pop(0)` takes out the first value of a list and hands it on. Here people at a counter go back to the end of the line. What does the program print?",
+          "code": ["q = [3, 5, 8]", "q.append(q.pop(0))", "q.append(q.pop(0))", "print(q[0])"],
+          "number": 8,
+          "hint": "Write down the list after each line.",
+          "why": "3 goes to the end: 5, 8, 3. Then 5 goes: 8, 3, 5. Now 8 is first."
+        },
+        {
+          "ask": "An editor checks brackets with a stack: an opening one is put on, a closing one must fit the one on top. It reads `( [ ) ]`. What does it find?",
+          "options": ["Nothing wrong, each bracket has its partner", "At `)` the stack is empty", "At `)` there is a `[` on top, which doesn't fit"],
+          "right": 2,
+          "why": ["Counting isn't enough. The two pairs cross each other.", "Two brackets were put on by then, and none was taken off.", "The bracket opened last has to be closed first."]
         }
       ],
       "keep": "A stack gives back the last thing first, a queue the first thing first.",
@@ -417,17 +517,42 @@
       ],
       "practice": [
         {
-          "ask": "A table has 6 drawers, with the numbers 0 to 5. The key has the number 17. Which drawer is it?",
+          "ask": "A hash table has 6 drawers, with the numbers 0 to 5. The remainder of the key divided by 6 is the drawer. The key has the number 17. Which drawer is it?",
           "number": 5,
           "hint": "2 · 6 = 12.",
           "why": "17 − 12 = 5."
         },
         {
-          "ask": "A table has 4 drawers. The key 9 is in it. Which other key gets the same drawer?",
+          "ask": "A hash table has 4 drawers, and the remainder of the key divided by 4 is the drawer. Which key gets the same drawer as the key 9?",
           "options": ["12", "13", "14"],
           "right": 1,
           "fixed": true,
           "why": ["12 leaves the remainder 0, and 9 leaves 1.", "9 and 13 both leave the remainder 1.", "14 leaves the remainder 2, and 9 leaves 1."]
+        },
+        {
+          "ask": "A hash table has 7 drawers. The remainder of the key divided by 7 is the drawer. How many of the keys 10, 17, 24 and 30 are in drawer 3?",
+          "number": 3,
+          "hint": "Work out the remainder of each of the four.",
+          "why": "10, 17 and 24 leave 3. 30 leaves 2, since 4 · 7 = 28."
+        },
+        {
+          "ask": "A hash table has 8 drawers. The remainder of the key divided by 8 is the drawer. A key between 30 and 40 is in drawer 5. Which key is it?",
+          "number": 37,
+          "hint": "Which multiple of 8 lies a little below? Add 5 to it.",
+          "why": "4 · 8 = 32, and 32 + 5 = 37."
+        },
+        {
+          "ask": "`phone` is a dictionary with a million names as keys and a phone number for each. You know a number and want the name. What does the program have to do?",
+          "options": ["Look through the entries one after another", "Use the number as the key", "Work out the remainder of the number"],
+          "right": 0,
+          "why": ["The drawer is worked out from the key. From the number nobody can tell which drawer it is.", "There is no key with this number. The keys are the names.", "That gives the drawer of a key, and the number isn't the key here."]
+        },
+        {
+          "ask": "What number does this program print?",
+          "code": ["bag = {\"nuts\": 4, \"figs\": 9}", "bag[\"nuts\"] = bag[\"nuts\"] + 6", "bag[\"figs\"] = bag[\"nuts\"] - 3", "print(bag[\"figs\"])"],
+          "number": 7,
+          "hint": "The third line uses what the second one has changed.",
+          "why": "nuts becomes 4 + 6 = 10. Then figs becomes 10 − 3 = 7, and the 9 is gone."
         }
       ],
       "keep": "Work out from the key where a thing is kept, and you don't have to search for it.",

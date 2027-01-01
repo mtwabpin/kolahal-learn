@@ -69,7 +69,7 @@
       ],
       "practice": [
         {
-          "ask": "In an address with 32 bits, 28 belong to the block. How many addresses does the block have?",
+          "ask": "In an address with 32 bits, the first 28 name the block. How many addresses does the block have?",
           "number": 16,
           "hint": "4 bits are left.",
           "why": "$2^4 = 16$."
@@ -86,6 +86,25 @@
           "number": 8,
           "hint": "Divide.",
           "why": "256 ÷ 32 = 8. Three bits tell them apart, since $2^3 = 8$."
+        },
+        {
+          "ask": "A school needs 500 addresses in one block. An address has 32 bits. Which number belongs behind the slash for the smallest block that is large enough?",
+          "number": 23,
+          "hint": "How many free bits give at least 500 addresses?",
+          "why": "8 free bits give 256, 9 give 512. 32 − 9 = 23, so it is a /23."
+        },
+        {
+          "ask": "Blocks of 32 addresses begin at .0, .32, .64 and so on. A printer has the address 192.0.2.200. What is the last number of the first address in its block?",
+          "number": 192,
+          "hint": "Which multiple of 32 is the last one that isn't more than 200?",
+          "why": "6 · 32 = 192, and 7 · 32 = 224 is too much. The block goes from .192 to .223."
+        },
+        {
+          "ask": "A router has these two lines in its table. Of the lines that fit, the longest prefix counts. Where does a packet to 192.0.2.70 go?",
+          "code": ["192.0.2.0/24    to line A", "192.0.2.64/26   to line B"],
+          "options": ["To line B", "To line A", "To both, each gets a copy"],
+          "right": 0,
+          "why": ["Both fit, since 70 lies between 64 and 127. The one with /26 is more exact.", "It fits too, but its prefix is shorter.", "A router sends a packet on over one line."]
         }
       ],
       "keep": "Addresses that begin alike belong together, so a router needs to know only the way to each block.",
@@ -170,6 +189,24 @@
           "options": ["So that most questions needn't be asked again", "So that addresses can never change", "So that it can read the pages"],
           "right": 0,
           "why": ["It is quicker, and the servers have less to do.", "They can. That is why each answer has a time after which it is asked for again.", "It gets only addresses, no pages."]
+        },
+        {
+          "ask": "A resolver knows only the root and remembers what it learns. It looks up mail.club.example, and then www.club.example. How many questions does it ask in all?",
+          "number": 4,
+          "hint": "The first name takes it down the whole tree. What does it know after that?",
+          "why": "Root, .example and club.example for the first name. For the second one only club.example again: 3 + 1 = 4."
+        },
+        {
+          "ask": "An answer may be kept for 600 seconds. All day long, people ask a resolver for this name. About how many times in an hour does the resolver have to ask the name's server?",
+          "number": 6,
+          "hint": "How many times do 600 seconds fit into an hour?",
+          "why": "3600 ÷ 600 = 6. All the others get the remembered answer."
+        },
+        {
+          "ask": "A site will move to a new address on Friday. What can its owner do some days before, so that everybody finds it soon after the move?",
+          "options": ["Let the answers be kept for a week", "Let the answers be kept for only a few minutes", "Take the name out until Friday"],
+          "right": 1,
+          "why": ["Then some people would be sent to the old address for days.", "Then the old address is soon forgotten everywhere, and resolvers ask again.", "Then nobody finds the site before the move. And resolvers may still remember the old address."]
         }
       ],
       "keep": "A name is looked up from its end, server by server, and the answer is remembered for a while.",
@@ -255,6 +292,26 @@
           "options": ["The way to the reader is shorter", "The pages have fewer letters", "The browser needn't connect"],
           "right": 0,
           "why": ["Each round trip takes less time.", "A copy has the same content.", "It connects as before, only to a nearer server."]
+        },
+        {
+          "ask": "A server is 3000 km away, and light goes 200 km in a millisecond in the fiber. A page needs 4 round trips. How many milliseconds does that take at least?",
+          "number": 120,
+          "unit": "ms",
+          "hint": "How long is one round trip, there and back?",
+          "why": "6000 ÷ 200 = 30 ms for one round trip, and 4 · 30 = 120 ms."
+        },
+        {
+          "ask": "You ask for a film clip of 60 megabits. One round trip takes 0.2 seconds, then the clip comes in at 20 megabits per second. After how many seconds is all of it there?",
+          "number": 3.2,
+          "unit": "s",
+          "hint": "How long does the clip take to come in? Add the time before it begins.",
+          "why": "60 ÷ 20 = 3 seconds, and 0.2 before that: 3.2. For large files the speed of the line counts most."
+        },
+        {
+          "ask": "You read a page and tap a link to another page of the same site. Its address begins with the same name. What can the browser leave out now?",
+          "options": ["Asking for the new page", "The way to the server and back", "Looking up the name"],
+          "right": 2,
+          "why": ["It was never here before, so it has to be fetched.", "The server is as far away as before, and the question still has to get there.", "It knows the address of this name from a moment ago."]
         }
       ],
       "keep": "Opening a page takes several trips there and back, so distance costs time, and a copy nearby saves it.",
@@ -337,6 +394,24 @@
           "options": ["That the site belongs to a good company", "That the key belongs to the owner of this name", "That the site is quick"],
           "right": 1,
           "why": ["It says nothing about how a company behaves.", "So nobody in between can pretend to be the site.", "It has nothing to do with speed."]
+        },
+        {
+          "ask": "You read news.example over https and a VPN. Your packets pass the Wi-Fi, the provider and the VPN's server, and get to the site. At how many of these four can it be seen that the packets are for news.example?",
+          "number": 2,
+          "hint": "Who sees only packets to the VPN?",
+          "why": "The VPN's server, which sends the packets on, and the site itself. Wi-Fi and provider see only the VPN."
+        },
+        {
+          "ask": "Your browser warns: the certificate doesn't belong to the name of this site. You wanted to log in to your bank. What is the best thing to do?",
+          "options": ["Leave the page and type nothing in", "Log in, as all is encrypted anyway", "Log in with only half of the password"],
+          "right": 0,
+          "why": ["Somebody in between may be pretending to be the bank.", "It is, but perhaps for the wrong one. Whoever is at the other end reads your password.", "Whoever is at the other end gets half of it, and you don't get in."]
+        },
+        {
+          "ask": "You send a friend two short messages over https, and then a photo. The provider can't read any of it. How can it still guess that the third one was a photo?",
+          "options": ["From the name of the photo's file", "From the amount of data", "From the colors in the packets"],
+          "right": 1,
+          "why": ["The name is inside the encrypted part.", "A photo is thousands of times as long as a short text. How much is sent stays visible.", "Encrypted data can't be told from random signs."]
         }
       ],
       "keep": "https hides what you send, not whom you talk to. And a lock doesn't make a site honest.",
@@ -414,9 +489,33 @@
           "options": ["One of the shop itself", "One of an ad network", "One of another shop"],
           "right": 0,
           "why": ["The shop has to know which cart is yours.", "It has no part in the cart.", "A shop never gets another one's cookie."]
+        },
+        {
+          "ask": "A shop gives each browser without a cookie a new number. You visit it with your phone and with your laptop. Then you delete the cookies on the laptop and visit it again with both. How many numbers does the shop have for you?",
+          "number": 3,
+          "hint": "Which of the four visits come without a cookie?",
+          "why": "Phone, laptop, and the laptop once more after deleting. On the second visit the phone still has its cookie."
+        },
+        {
+          "ask": "A site counts its visitors by the number in their cookie. On Monday 100 people come for the first time, each with one browser. 30 of them delete their cookies. On Tuesday all 100 come again. How many visitors has the site counted?",
+          "number": 130,
+          "hint": "Who looks like a new visitor on Tuesday?",
+          "why": "100 on Monday, and the 30 without a cookie are taken for new ones: 130. There are only 100 people."
+        },
+        {
+          "ask": "You fill a cart in a private window of your browser and close the window. Later the cart is empty. Why?",
+          "options": ["The shop can't set cookies in a private window", "The shop saw that you left and deleted the cart", "The browser threw the cookie away with the window"],
+          "right": 2,
+          "why": ["It could: as long as the window was open, it knew your cart.", "A site isn't told who closes a window. It may even still have the cart, but not for whom.", "Without the number, the shop doesn't know which cart is yours."]
+        },
+        {
+          "ask": "You are logged in to a site that uses http and not https, over an open Wi-Fi. Who can copy your login cookie on the way?",
+          "options": ["Everybody who listens in the Wi-Fi", "Nobody, a cookie goes only to its own site", "Only ad networks"],
+          "right": 0,
+          "why": ["The cookie goes along with each request, and with http all can be read on the way.", "The browser sends it only there. But on the way it passes the Wi-Fi and the provider.", "They get cookies of their own. Listening on the line is something else."]
         }
       ],
-      "keep": "A cookie is a note that a site gets back at each visit. Who is on many sites can join the visits.",
+      "keep": "A cookie is a note that a site gets back at each visit. Whoever is on many sites can join the visits.",
       "sources": ["RFC 6265: HTTP State Management Mechanism"]
     }
   ]

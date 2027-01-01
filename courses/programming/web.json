@@ -88,6 +88,32 @@
           "options": ["`</p>`", "`<p>`", "`<p/end>`"],
           "right": 0,
           "why": ["An end tag has a slash before the name.", "That starts one.", "There is no such tag in HTML."]
+        },
+        {
+          "ask": "How many children does the `<ul>` have? Children are the elements directly inside it.",
+          "code": ["<ul>", "  <li>Tea</li>", "  <li><b>Milk</b></li>", "  <li>Juice</li>", "</ul>"],
+          "number": 3,
+          "hint": "Is `<b>` directly inside the `<ul>`, or inside something else?",
+          "why": "The three `<li>`. `<b>`, which makes text bold, is a child of the second one."
+        },
+        {
+          "ask": "A page has one `<section>`, three paragraphs in it, and two pictures with `<img>`. Each element that can hold something is closed with an end tag. How many end tags are there for these six elements?",
+          "number": 4,
+          "hint": "Which of them holds nothing?",
+          "why": "One for the section and three for the paragraphs. An `<img>` holds nothing and has no end tag."
+        },
+        {
+          "ask": "\"Page 3\" should stand under the card, not in it. The card is the `<section>`. What do you change?",
+          "code": ["<section>", "  <p>Cake</p>", "  <p>Page 3</p>", "</section>"],
+          "options": ["An empty line goes above \"Page 3\"", "`</section>` goes up by one line", "The spaces before \"Page 3\" go away"],
+          "right": 1,
+          "why": ["Empty lines don't count. The paragraph is still between the two tags.", "Then the card ends after the cake, and \"Page 3\" comes after it.", "Spaces only help people to see what is inside. The tags decide."]
+        },
+        {
+          "ask": "`<b>` makes text bold. Which line has its boxes one inside the other, as they should be?",
+          "options": ["`<p><b>Open</p></b>`", "`</p></b>Open<b><p>`", "`<p><b>Open</b></p>`"],
+          "right": 2,
+          "why": ["The paragraph ends while the bold text in it is still open. The boxes cross.", "The end tags come before the start tags.", "What was started last is ended first, so the bold text is fully inside the paragraph."]
         }
       ],
       "keep": "In HTML, what stands between a start tag and its end tag is inside that box.",
@@ -177,6 +203,33 @@
           "unit": "px",
           "hint": "There is padding on both sides.",
           "why": "80 + 2 · 15 = 110."
+        },
+        {
+          "ask": "Two cards stand side by side. Each has `width: 100px`, `padding: 10px` and no border, and there is a margin of 15 px on each side of a card. How far is it from the left edge of the first to the right edge of the second?",
+          "number": 270,
+          "unit": "px",
+          "hint": "How wide is one card from edge to edge? Between the two, both margins count.",
+          "why": "Each card is 100 + 2 · 10 = 120. Between them are 15 + 15 = 30. 120 + 30 + 120 = 270."
+        },
+        {
+          "ask": "A box has `width: 200px` and no border. From edge to edge it is 260 px wide, and its padding is the same on all sides. How many px is the padding?",
+          "number": 30,
+          "unit": "px",
+          "hint": "How much is added to the 200? It is shared by two sides.",
+          "why": "260 − 200 = 60, and 60 ÷ 2 = 30."
+        },
+        {
+          "ask": "With `box-sizing: border-box`, the `width` goes from edge to edge. A box has the width 200 px, a padding of 20 px and a border of 5 px. How wide is the room for its text?",
+          "number": 150,
+          "unit": "px",
+          "hint": "Padding and border are inside the 200 now, on both sides.",
+          "why": "200 − 2 · 20 − 2 · 5 = 150."
+        },
+        {
+          "ask": "Two boxes should fill a page side by side. Each gets `width: 50%` and `padding: 10px`. They don't fit next to each other. Why?",
+          "options": ["The padding comes on top of the width", "50% and 50% are more than the page", "The padding pushes the boxes apart"],
+          "right": 0,
+          "why": ["Each is half of the page and 20 px more, so together they are 40 px too wide.", "They are exactly the whole page. Something else is added.", "Room between boxes is margin. Padding is inside, and makes each box larger."]
         }
       ],
       "keep": "Padding is room inside the edge of a box, margin is room outside it.",
@@ -266,6 +319,35 @@
           "options": ["Red", "Green", "Blue"],
           "right": 2,
           "why": ["Two later rules of the same weight come after it.", "One more rule comes after it.", "All three have the same weight, so the last one wins."]
+        },
+        {
+          "ask": "A page has 7 buttons. Three of them have `class=\"hot\"`, and one of these three also has `id=\"top\"`. How many buttons are red?",
+          "code": ["#top   { background: gold }", ".hot   { background: red }", "button { background: blue }"],
+          "number": 2,
+          "hint": "Which rule wins for the button that has the class and the id?",
+          "why": "The id beats the class, so that one is gold. The other two with the class are red, and four are blue."
+        },
+        {
+          "ask": "A paragraph has `class=\"note\"`, a width of 100 px and no border. How wide is it from edge to edge?",
+          "code": [".note { padding: 20px }", "p     { padding: 10px }"],
+          "number": 140,
+          "unit": "px",
+          "hint": "First find out which padding wins. Then add it on both sides.",
+          "why": "`.note` is more exact than `p`, so the padding is 20 px: 100 + 2 · 20 = 140."
+        },
+        {
+          "ask": "You want the button `<button class=\"call\">` in red and add the last line. It stays blue. Why?",
+          "code": [".call  { color: blue }", "button { color: red }"],
+          "options": ["The new line would have to be the first one", "`.call` is more exact than `button`", "A color that was set once can't be changed"],
+          "right": 1,
+          "why": ["The order counts only among rules of the same weight, and then the last one wins.", "A class weighs more than a tag, wherever the rule stands. `.call { color: red }` would work.", "A rule that is at least as exact and comes later does change it."]
+        },
+        {
+          "ask": "How does the text in `<p class=\"hint\">` look?",
+          "code": [".hint { color: green }", "p { color: blue; font-size: 20px }"],
+          "options": ["Green, in the usual size", "Blue, and 20 px large", "Green, and 20 px large"],
+          "right": 2,
+          "why": ["A rule loses only what a stronger one sets too. Its size still counts.", "For the color, `.hint` is more exact than `p`.", "Both rules fit. The class decides the color, and nobody else says anything about the size."]
         }
       ],
       "keep": "In CSS the more exact rule wins. Only among equals does the later one win.",
@@ -354,6 +436,33 @@
           "unit": "px",
           "hint": "How many shares are there in all?",
           "why": "5 shares of 18 px. Three of them are 54 px."
+        },
+        {
+          "ask": "In a row, a name needs 80 px for itself and has `flex-grow: 2`. A photo beside it has `flex-grow: 1`. The name gets 140 px in the end. How many px were left in the row to share?",
+          "number": 90,
+          "unit": "px",
+          "hint": "How much did the name get on top of its own width? How many shares was that?",
+          "why": "It got 140 − 80 = 60 px for 2 shares. One share is 30 px, and 3 shares are 90 px."
+        },
+        {
+          "ask": "Three boxes have `flex: 1`, so they all start from 0 and have one share each. The row is 320 px wide, with a gap of 10 px between two boxes. How wide is each box?",
+          "number": 100,
+          "unit": "px",
+          "hint": "How many gaps are there between three boxes?",
+          "why": "Two gaps are 20 px. 320 − 20 = 300, and 300 ÷ 3 = 100."
+        },
+        {
+          "ask": "Somebody gives a box `flex-grow: 1`, but it doesn't get wider. Its row is 300 px wide, and the boxes in it need 120, 100 and 80 px, without a gap. Why?",
+          "options": ["No room is left to share", "1 is too small, it takes at least 2", "The others would need a `flex-grow` as well"],
+          "right": 0,
+          "why": ["120 + 100 + 80 = 300. The row is full, and a share of nothing is nothing.", "If only one box grows, it gets all the room with a 1 too.", "A box can grow alone. The others keep their size then."]
+        },
+        {
+          "ask": "Two boxes stand in a row of 300 px without a gap. Each has `width: 100px` and `padding: 10px`, and no border. How many px are left in the row?",
+          "number": 60,
+          "unit": "px",
+          "hint": "How wide is one box from edge to edge?",
+          "why": "100 + 2 · 10 = 120 for each box, and 300 − 240 = 60."
         }
       ],
       "keep": "In a flexible row each box first gets what it needs. Then the rest is cut into shares.",
@@ -440,6 +549,32 @@
           "number": 3,
           "hint": "Which of the three boxes does the tap pass?",
           "why": "The button, the card and the body: each of them runs it once."
+        },
+        {
+          "ask": "In a card are a heart and a photo. `like` is tied to the heart, `meow` to the card. You tap the heart 2 times and the photo 3 times. How many times does a function run in all?",
+          "number": 7,
+          "hint": "What runs at a tap on the heart, and what at a tap on the photo?",
+          "why": "A tap on the heart runs both: 2 · 2 = 4. A tap on the photo runs only meow: 3. Together 7."
+        },
+        {
+          "ask": "A button is inside a card, and the same function is tied to both. You tap the button twice. What is `n` then?",
+          "code": ["let n = 10", "function add() {", "  n = n + 2", "}", "button.addEventListener(\"click\", add)", "card.addEventListener(\"click\", add)"],
+          "number": 18,
+          "hint": "How often does `add` run for one tap?",
+          "why": "Once for the button and once for the card, so 4 times for two taps: 10 + 4 · 2 = 18."
+        },
+        {
+          "ask": "Somebody writes brackets behind the name: `bell.addEventListener(\"click\", ring())`. `ring` plays a sound and gives nothing back. What happens?",
+          "options": ["It rings at each tap, as without the brackets", "It rings once when the page opens, and not at a tap", "It rings when the page opens, and at each tap"],
+          "right": 1,
+          "why": ["For that, only the name belongs there. The browser calls the function later.", "The brackets say: run it now. What is tied to the bell is its result, and that is nothing.", "The first is true. But nothing was tied to the bell for the taps."]
+        },
+        {
+          "ask": "`open` is tied to the `<section>`. You tap the button. Does `open` run?",
+          "code": ["<body>", "  <section>", "    <img src=\"map.jpg\">", "  </section>", "  <button>Help</button>", "</body>"],
+          "options": ["Yes, the button stands right under it", "Yes, a tap is told to all elements", "No, the button isn't in the section"],
+          "right": 2,
+          "why": ["What counts is which box is around the button, not which is near.", "Only to the one that was hit and to those around it.", "The section ends above it. The tap goes from the button to the body, and not past the section."]
         }
       ],
       "keep": "A page waits for events. A tap starts at what was hit, and goes out through all the boxes around it.",
@@ -528,6 +663,33 @@
           "options": ["A rule that puts the menu above the text in narrow windows", "A second page without a menu for phones", "Smaller letters for the text"],
           "right": 0,
           "why": ["The HTML stays as it is, and only the places change.", "Then each change has to be made twice, and one is soon forgotten.", "The menu still takes the same room, and the text gets hard to read."]
+        },
+        {
+          "ask": "A window is 1000 px wide. It shows 4 equal columns with a gap of 20 px between them, and no room at the edges. How wide is a column?",
+          "number": 235,
+          "unit": "px",
+          "hint": "How many gaps lie between 4 columns?",
+          "why": "3 gaps are 60 px. 1000 − 60 = 940, and 940 ÷ 4 = 235."
+        },
+        {
+          "ask": "A page shows 24 photos, in 3 columns on a laptop and in 1 column on a phone. How many rows more does the phone have?",
+          "number": 16,
+          "hint": "Divide the photos by the columns, for both.",
+          "why": "24 ÷ 3 = 8 rows on the laptop and 24 on the phone. 24 − 8 = 16."
+        },
+        {
+          "ask": "At the start there is one column. A rule with `min-width: 500px` makes two. What is the largest window, in whole px, that still shows one column?",
+          "number": 499,
+          "unit": "px",
+          "hint": "Does the rule count at exactly 500 px?",
+          "why": "At 500 px the rule counts already, since 500 is at least 500. So it is 499."
+        },
+        {
+          "ask": "A large menu should go away on phones. With this rule it goes away on laptops and stays on phones. Why?",
+          "code": ["@media (min-width: 600px) {", "  .menu { display: none }", "}"],
+          "options": ["`min-width` means: from 600 px on", "`display: none` only works on laptops", "The phone counts as wider than the laptop"],
+          "right": 0,
+          "why": ["So it counts in wide windows. For narrow ones there is `max-width`.", "It works in every window in which its rule counts.", "A phone held upright counts as about 400 px, which is less than 600."]
         }
       ],
       "keep": "One page fits all screens when its CSS asks how wide the window is.",

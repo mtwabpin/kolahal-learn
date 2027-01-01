@@ -82,6 +82,32 @@
           "number": 3,
           "hint": "Four quarter turns are a whole one.",
           "why": "One quarter turn to the left leaves 4 − 1 = 3 quarter turns the other way round."
+        },
+        {
+          "ask": "How many squares from its start is the robot at the end?",
+          "code": ["forward()", "forward()", "forward()", "right()", "right()", "forward()"],
+          "number": 2,
+          "hint": "After two turns to the right, which way does it look?",
+          "why": "3 squares ahead, then half a turn, then 1 square back: 3 − 1 = 2."
+        },
+        {
+          "ask": "A robot knows only `forward()`, `left()` and `right()`. A ball lies 3 squares ahead of it and 2 to the right. How many commands does the shortest program to the ball have?",
+          "number": 6,
+          "hint": "Count the steps ahead, the steps to the right, and the turn between them.",
+          "why": "3 steps, one `right()`, 2 steps: 3 + 1 + 2 = 6."
+        },
+        {
+          "ask": "A robot should end one square ahead and one to the right of its start. Which change mends the program?",
+          "code": ["forward()", "left()", "forward()"],
+          "options": ["Line 2 becomes `right()`", "Line 1 and line 2 change places", "A line `right()` is added at the end"],
+          "right": 0,
+          "why": ["One step ahead, a turn to the right, and the last step goes to the right.", "Then it turns left first, and both steps go to the left.", "That turns it on the spot. It stays on the wrong square."]
+        },
+        {
+          "ask": "A robot has run `forward()` and then `right()`. Which two commands bring it back to the square where it started?",
+          "options": ["`left()`, then `forward()`", "`right()`, then `forward()`", "`forward()`, then `right()`"],
+          "right": 1,
+          "why": ["That undoes the turn, so the step goes one square further ahead.", "One more turn to the right and it looks back the way it came. One step brings it home.", "The step comes first here, and takes it to the right."]
         }
       ],
       "keep": "A computer does the lines of a program in order, and only what they say.",
@@ -165,6 +191,33 @@
           "number": 8,
           "hint": "Do one line at a time, each with the s from before.",
           "why": "2, then 2 + 2 = 4, then 4 + 4 = 8."
+        },
+        {
+          "ask": "At the end, `x` is 22. Which number belongs in place of the question mark?",
+          "code": ["x = ?", "x = x + 4", "x = x + x"],
+          "number": 7,
+          "hint": "Go backward. What was x before it was doubled?",
+          "why": "Before the last line x was 22 ÷ 2 = 11, and before the second line 11 − 4 = 7."
+        },
+        {
+          "ask": "You have 20 in your purse and buy two things. What is `purse` at the end?",
+          "code": ["purse = 20", "price = 12", "purse = purse - price", "price = 3", "purse = purse - price"],
+          "number": 5,
+          "hint": "Which price is in the box each time the purse changes?",
+          "why": "20 − 12 = 8. Then price is 3, and 8 − 3 = 5."
+        },
+        {
+          "ask": "`a` is 3 and `b` is 8. The two should change places. Which three lines do that?",
+          "options": ["`c = a`, then `b = a`, then `a = c`", "`a = b`, then `b = a`, then `c = a`", "`c = a`, then `a = b`, then `b = c`"],
+          "right": 2,
+          "why": ["The 8 is gone after the second line. Both are 3.", "The 3 is gone after the first line. All are 8.", "The box c keeps the 3 while a gets the 8. Then the 3 goes into b."]
+        },
+        {
+          "ask": "A program has these three lines. Then somebody lets the second and the third change places. By how much does `n` get smaller?",
+          "code": ["n = 5", "n = n + 1", "n = n + n"],
+          "number": 1,
+          "hint": "Work out n for both orders, and compare.",
+          "why": "As it stands: 5, 6, 12. The other way round: 5, 10, 11. That is 1 less."
         }
       ],
       "keep": "A line with = works out its right side once, at that moment, and stores the result.",
@@ -176,7 +229,7 @@
       "about": "Sort parcels with one condition",
       "minutes": 4,
       "guess": {
-        "ask": "A lift says: if the load is more than 300 kg, sound the alarm. The load is exactly 300 kg. What happens?",
+        "ask": "An elevator says: if the load is more than 300 kg, sound the alarm. The load is exactly 300 kg. What happens?",
         "options": ["The alarm sounds", "No alarm", "It can go either way"],
         "right": 1,
         "then": "300 isn't more than 300. A condition is either true or not, also right at the edge."
@@ -247,6 +300,34 @@
           "number": 3,
           "hint": "`<=` means at most, so the number itself counts.",
           "why": "4, 8 and 12 are at most 12. Only 16 is not."
+        },
+        {
+          "ask": "A bus driver runs this program for each passenger. They are 2, 5, 6 and 38 years old. How much do the four pay together?",
+          "code": ["if age < 6:", "    price = 0", "else:", "    price = 3"],
+          "number": 6,
+          "hint": "For which ages is `age < 6` True? Look at the 6 with care.",
+          "why": "2 and 5 go free. 6 isn't less than 6, so 6 and 38 pay 3 each."
+        },
+        {
+          "ask": "A heater should be on when it is colder than 18 °C. This is its program. What goes wrong?",
+          "code": ["if temp > 18:", "    heater = \"on\"", "else:", "    heater = \"off\""],
+          "options": ["It heats when it is warm", "It heats all the time", "It never heats"],
+          "right": 0,
+          "why": ["The sign is the wrong way round. It must be `temp < 18`.", "At 15 °C the condition is False, and the heater is off.", "At 25 °C the condition is True, and the heater is on."]
+        },
+        {
+          "ask": "The whole numbers from 1 to 10 go through this program, one after the other, as n. It shows \"small\" 3 times. Which whole number stands in place of the question mark?",
+          "code": ["if n < ?:", "    print(\"small\")", "else:", "    print(\"large\")"],
+          "number": 4,
+          "hint": "Which three numbers are small? Is the number in the condition one of them?",
+          "why": "1, 2 and 3 are small. They are less than 4, and 4 itself isn't."
+        },
+        {
+          "ask": "Here are two ifs without else, one after the other. What is `coins` at the end?",
+          "code": ["coins = 9", "if coins >= 9:", "    coins = coins + 4", "if coins > 12:", "    coins = coins + 10"],
+          "number": 23,
+          "hint": "The second if looks at coins as the first one left it.",
+          "why": "9 is at least 9, so coins becomes 13. Now 13 is more than 12, so it becomes 23."
         }
       ],
       "keep": "An if asks a question with two answers, and its edge belongs to one of them. Check the edge.",
@@ -337,6 +418,34 @@
           "number": 8,
           "hint": "x is doubled each time.",
           "why": "1, 2, 4, 8: doubled three times."
+        },
+        {
+          "ask": "A turtle runs this program. How long is its whole way?",
+          "code": ["for i in range(8):", "    forward(25)", "    left(45)"],
+          "number": 200,
+          "hint": "How often does the turtle go 25?",
+          "why": "8 × 25 = 200. Turning on the spot adds nothing to the way."
+        },
+        {
+          "ask": "A phone loses 12% of its charge in each hour of a film. What is `battery` at the end?",
+          "code": ["battery = 100", "for hour in range(7):", "    battery = battery - 12"],
+          "number": 16,
+          "hint": "How much is taken away in all 7 rounds?",
+          "why": "7 × 12 = 84, and 100 − 84 = 16."
+        },
+        {
+          "ask": "This should draw a square. What does the turtle draw?",
+          "code": ["for i in range(4):", "    forward(50)", "left(90)"],
+          "options": ["A square with sides of 50", "One line of 200, and it turns once at the end", "A corner: two lines of 50"],
+          "right": 1,
+          "why": ["For that, `left(90)` must be set in, so that it belongs to the loop.", "Only `forward(50)` is in the loop. The turn stands after it, and runs once.", "After the turn there is no more step. All four steps come before it."]
+        },
+        {
+          "ask": "What is `count` at the end?",
+          "code": ["count = 0", "for i in range(6):", "    if i > 3:", "        count = count + 1"],
+          "number": 2,
+          "hint": "i goes from 0 to 5. For which of these is i more than 3?",
+          "why": "i is 0, 1, 2, 3, 4 and 5. Only 4 and 5 are more than 3, so 1 is added twice."
         }
       ],
       "keep": "What repeats is written once, with how often it should run.",
@@ -419,6 +528,34 @@
           "options": ["Add the door to the function", "Add a door after each of the six calls", "Write a second function for each tower"],
           "right": 0,
           "why": ["One change, and all six calls build the door too.", "It works, but it is six changes, and one is soon forgotten.", "That is the most to write, and says the same six times."]
+        },
+        {
+          "ask": "`there_and_on(n)` moves a robot along a street. How many steps does it go in all?",
+          "code": ["def there_and_on(n):", "    forward(n)", "    forward(n)", "", "there_and_on(5)", "there_and_on(20)"],
+          "number": 50,
+          "hint": "Each call goes its number of steps twice.",
+          "why": "5 + 5 = 10, and 20 + 20 = 40. Together 50."
+        },
+        {
+          "ask": "Renting a boat costs 8 for each hour, and 5 once. `*` means times. A call of this function shows 45. Which number was in its brackets?",
+          "code": ["def boat(hours):", "    print(hours * 8 + 5)"],
+          "number": 5,
+          "hint": "Take the 5 away first. How many times 8 is left?",
+          "why": "45 − 5 = 40, and 40 ÷ 8 = 5. The call was `boat(5)`."
+        },
+        {
+          "ask": "What happens when this program runs?",
+          "code": ["def double(n):", "    print(n + n)", "", "double()"],
+          "options": ["It shows 0", "It shows nothing and goes on", "It stops with an error"],
+          "right": 2,
+          "why": ["Python doesn't put in a 0 when a value is missing.", "That would be so without a call. Here double is called, but something is missing.", "double needs a number for n, and the call gives it none."]
+        },
+        {
+          "ask": "A function can call another one. How many stars does this program draw?",
+          "code": ["def pair():", "    draw_star()", "    draw_star()", "", "def row():", "    for i in range(3):", "        pair()", "", "for k in range(2):", "    row()"],
+          "number": 12,
+          "hint": "How many stars does one call of row draw?",
+          "why": "pair draws 2. row calls it 3 times, so it draws 6. The loop runs row twice: 12."
         }
       ],
       "keep": "Give steps a name once, and use them as often as you like, each time with other values.",
@@ -501,6 +638,32 @@
           "number": 1,
           "hint": "Does the line in the loop use the old n?",
           "why": "Each time, 1 is put in n anew. It must be `n = n + 1`."
+        },
+        {
+          "ask": "A bus has 10 rows of 3 seats, and 2 more seats at the back. A program works out `10 * 3 - 2`. How many seats too few does it find?",
+          "number": 4,
+          "hint": "Work out the right number first, then the one of the program.",
+          "why": "Right is 30 + 2 = 32. The program gets 30 − 2 = 28. That is 4 too few."
+        },
+        {
+          "ask": "A program should say how many years two people are apart. It has the line `print(a - b)`. Which test shows its mistake?",
+          "options": ["a = 30 and b = 34", "a = 34 and b = 30", "a = 30 and b = 30"],
+          "right": 0,
+          "why": ["It shows −4. Two people can't be −4 years apart.", "It shows 4, and that is right.", "It shows 0, and that is right."]
+        },
+        {
+          "ask": "6 apples cost 2 each, and a bag costs 1. The program should show 13, but it shows 2. In which line is the mistake?",
+          "code": ["1  apples = 6", "2  cost = apples * 2", "3  bag = 1", "4  cost = bag + bag", "5  print(cost)"],
+          "number": 4,
+          "hint": "Step through, and write down what is in cost after line 2 and after line 4.",
+          "why": "After line 2 cost is 12, which is right. Line 4 throws it away: it must be `cost = cost + bag`."
+        },
+        {
+          "ask": "Five tickets cost 4 each, so this should show 20. It shows 4. What mends it?",
+          "code": ["for i in range(5):", "    total = 0", "    total = total + 4", "print(total)"],
+          "options": ["`range(5)` becomes `range(20)`", "Line 2 goes before the loop", "Line 4 goes into the loop"],
+          "right": 1,
+          "why": ["It would still start at 0 in each round, and show 4.", "Then total starts at 0 once, and not in every round.", "Then it shows 4 five times. The sum is no better."]
         }
       ],
       "keep": "A computer does what the lines say, not what you meant. Compare the two, line by line.",

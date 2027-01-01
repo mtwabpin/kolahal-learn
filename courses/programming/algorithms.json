@@ -84,6 +84,30 @@
           "options": ["51", "75", "99"],
           "right": 1,
           "why": ["If it is larger again, 49 numbers are left.", "It is in the middle of 51 to 100. At most 25 numbers are left.", "If it is smaller, 48 numbers are left."]
+        },
+        {
+          "ask": "Binary search found a name in a sorted list. It never needs more than 6 looks for this list. How many names can the list have at most?",
+          "number": 63,
+          "hint": "With 1 look it is 1 name, with 2 looks 3, with 3 looks 7. How does it go on?",
+          "why": "Each look more doubles the number and adds the card in the middle: 1, 3, 7, 15, 31, 63."
+        },
+        {
+          "ask": "Seven closed cards lie in order: 2, 5, 9, 14, 20, 26, 31. Binary search always opens the middle one of those that are left. How many cards does it open to find 20?",
+          "number": 3,
+          "hint": "The first card is 14. Which three are left then, and which is in their middle?",
+          "why": "14 is too small, and 20, 26, 31 are left. 26 is too large, and only 20 is left: 3 cards."
+        },
+        {
+          "ask": "A class list is sorted by birthday. A program looks for the name Mia with binary search, by comparing names. What goes wrong?",
+          "options": ["It finds Mia, but needs more looks", "It can throw away the half in which Mia stands", "Nothing, the list is sorted"],
+          "right": 1,
+          "why": ["Once a half is thrown away, the program never looks there again.", "The list isn't in order of the names. So one name says nothing about where the others are.", "It is sorted by something else. The order has to be the one of what you look for."]
+        },
+        {
+          "ask": "Looking through an unsorted list takes 5 ms each time. Sorting it once takes 200 ms, and then each search takes 1 ms. After how many searches have both ways taken the same time?",
+          "number": 50,
+          "hint": "How much time does each search save once the list is sorted?",
+          "why": "Each search saves 5 − 1 = 4 ms, and 200 ÷ 4 = 50. With more searches, sorting pays."
         }
       ],
       "keep": "In a sorted list, one look in the middle does away with half of it. So a million names need only 20 looks.",
@@ -162,6 +186,30 @@
           "number": 9,
           "hint": "Each card but the first is compared with its neighbor.",
           "why": "9 cards have a neighbor on the left, and one comparison shows that each is in place."
+        },
+        {
+          "ask": "The cards 2, 4, 1, 3 lie in a row. Insertion sort puts them in order. How many comparisons does it make?",
+          "number": 5,
+          "hint": "Count for the second, the third and the fourth card. Each stops at the first card on its left that is smaller.",
+          "why": "4 with 2: one. 1 with 4 and 2: two. The row is 1, 2, 4 now. 3 with 4 and 2: two. Together 5."
+        },
+        {
+          "ask": "A pile of cards lay backwards. Insertion sort made 66 comparisons. How many cards are there?",
+          "number": 12,
+          "hint": "Add up 1 + 2 + 3 and so on, until you are at 66.",
+          "why": "1 + 2 + … + 11 = 11 · 12 ÷ 2 = 66. The first card needs none, so there are 12."
+        },
+        {
+          "ask": "Which of these rows takes insertion sort the fewest comparisons?",
+          "options": ["5, 1, 2, 3, 4", "5, 4, 3, 2, 1", "1, 2, 3, 5, 4"],
+          "right": 2,
+          "why": ["Each card after the 5 has to pass it, and is then compared once more, but for the 1: 1 + 2 + 2 + 2 = 7.", "This row lies backwards, the worst case: 1 + 2 + 3 + 4 = 10.", "Only the last card has to move, and only by one place: 1 + 1 + 1 + 2 = 5."]
+        },
+        {
+          "ask": "15 cards are in order. The place of one more card is looked for with binary search, and not from the right one by one. How many comparisons are needed at most?",
+          "number": 4,
+          "hint": "After one comparison with the card in the middle, 7 cards are left on one side.",
+          "why": "15, 7, 3, 1: four comparisons. One by one it could be 15. But the cards must still be moved."
         }
       ],
       "keep": "Putting things in one by one is quick for a few, or when they are almost in order. For many it takes very long.",
@@ -240,6 +288,30 @@
           "number": 5,
           "hint": "How often do you double 1 to get 32?",
           "why": "1, 2, 4, 8, 16, 32: five doublings."
+        },
+        {
+          "ask": "Two rows of 4 cards each are in order. They are merged. How many comparisons does it take at most?",
+          "number": 7,
+          "hint": "Each comparison puts one card in its place. When does the last card need none?",
+          "why": "There are 8 cards, and each comparison places one. The last card is left alone, so 7."
+        },
+        {
+          "ask": "The rows 3, 8 and 1, 4, 6, 9 are merged. How many comparisons does it take?",
+          "number": 5,
+          "hint": "Stop counting as soon as one row is empty.",
+          "why": "3 and 1, 3 and 4, 8 and 4, 8 and 6, 8 and 9. Then the first row is empty, and 9 follows."
+        },
+        {
+          "ask": "Single cards were joined to one row in 7 rounds. In each round, the rows were joined in pairs, and no row was left over. How many cards are there?",
+          "number": 128,
+          "hint": "After one round the rows have 2 cards, after two rounds 4.",
+          "why": "1 is doubled seven times: 2, 4, 8, 16, 32, 64, 128."
+        },
+        {
+          "ask": "The rows 5, 2 and 3, 4 are merged by comparing the front cards. The first row isn't in order. What comes out?",
+          "options": ["3, 4, 5, 2", "2, 3, 4, 5", "5, 2, 3, 4"],
+          "right": 0,
+          "why": ["5 is compared with 3 and with 4, and both are smaller. Then 5 and 2 follow as they stand.", "Nobody sees the 2 while the 5 is in front of it. Merging needs rows in order.", "That is one row put behind the other. Here the smaller front card goes first."]
         }
       ],
       "keep": "Split a large problem into halves, solve those, and join the results. For sorting, that saves most of the work.",
@@ -329,6 +401,32 @@
           "number": 6,
           "hint": "How often do you double 1 to get 64?",
           "why": "2, 4, 8, 16, 32, 64: six doublings."
+        },
+        {
+          "ask": "A program of the kind $O(n^2)$ takes 4 seconds for 500 songs. About how many seconds does it take for 1500 songs?",
+          "number": 36,
+          "unit": "s",
+          "hint": "How many times as many songs are there? That counts twice.",
+          "why": "3 times as many songs take 3 · 3 = 9 times as long: 9 · 4 = 36."
+        },
+        {
+          "ask": "A program tries all positions of a row of switches, each on or off. For 10 switches it takes 1 minute. For how many switches does it take 32 minutes?",
+          "number": 15,
+          "hint": "One switch more doubles the time. How often do you double 1 to get 32?",
+          "why": "1, 2, 4, 8, 16, 32: five doublings, so 5 switches more."
+        },
+        {
+          "ask": "A program of the kind $O(\\log n)$ takes 12 steps for 4000 things. About how many steps does it take for 16 000 things?",
+          "number": 14,
+          "hint": "How often are 4000 doubled to get 16 000?",
+          "why": "Twice as many things take one step more. 4000 is doubled twice, so 12 + 2 = 14."
+        },
+        {
+          "ask": "Two loops stand one after the other here, and not one inside the other. How does the work grow with n?",
+          "code": ["for i in range(n):", "    print(i)", "for k in range(n):", "    print(k)"],
+          "options": ["$O(n^2)$", "$O(n)$", "$O(2^n)$"],
+          "right": 1,
+          "why": ["That would be a loop inside a loop: n steps for each of n rounds.", "It is n + n = 2n steps. Twice as many things are twice the work.", "There the work doubles with each single thing more. Here it grows by 2."]
         }
       ],
       "keep": "Ask how the work grows when there is more to do. That decides whether a program can still be used.",
@@ -417,6 +515,33 @@
           "options": ["1, 2, 3", "3, 2, 1", "0, 1, 2, 3"],
           "right": 0,
           "why": ["Each call first waits for the smaller one, and prints after it.", "The call comes before print here, so the smaller numbers are printed first.", "With n = 0 it returns before it gets to print."]
+        },
+        {
+          "ask": "You go up stairs by 1 or 2 steps at a time. `ways(n)` says in how many ways you can go up n steps. What is `ways(4)`?",
+          "code": ["def ways(n):", "    if n <= 1:", "        return 1", "    return ways(n - 1) + ways(n - 2)"],
+          "number": 5,
+          "hint": "ways(0) and ways(1) are 1. Work out ways(2), then ways(3), then ways(4).",
+          "why": "ways(2) = 1 + 1 = 2, ways(3) = 2 + 1 = 3, ways(4) = 3 + 2 = 5."
+        },
+        {
+          "ask": "`n // 2` is half of n. What number does `halves(16)` give?",
+          "code": ["def halves(n):", "    if n == 1:", "        return 0", "    return 1 + halves(n // 2)"],
+          "number": 4,
+          "hint": "How often is 16 halved until it is 1?",
+          "why": "16, 8, 4, 2, 1: four halvings, and each adds 1. It is how often binary search halves."
+        },
+        {
+          "ask": "What happens when `down(5)` is called?",
+          "code": ["def down(n):", "    if n == 0:", "        return", "    down(n - 2)"],
+          "options": ["It ends when n is 1", "It ends at 0, as it does for 6", "It never gets to 0, and Python stops it with an error"],
+          "right": 2,
+          "why": ["The base case asks for 0 only. With 1 it calls itself again, with −1.", "From 6 it goes 4, 2, 0. From 5 it goes past 0.", "n is 5, 3, 1, −1, −3 and so on. It jumps over the base case."]
+        },
+        {
+          "ask": "A folder of level 0 is empty. A folder of level n has three folders of level n − 1 in it. How many folders are there in all in one of level 2, with itself?",
+          "number": 13,
+          "hint": "How many are in a folder of level 1, with itself?",
+          "why": "Level 1: itself and 3 empty ones, 4. Level 2: itself and 3 times 4, 13."
         }
       ],
       "keep": "Recursion solves a problem with a smaller one of the same kind, down to one that is done at once.",
@@ -497,6 +622,32 @@
           "number": 4,
           "hint": "How many roads is it from the start?",
           "why": "One road more than 3. If there were a shorter way, it would have a number already."
+        },
+        {
+          "ask": "Cycle paths: A to B 5 minutes, A to C 2, C to B 2, B to D 4, C to D 7. How many minutes is the fastest way from A to D?",
+          "number": 8,
+          "unit": "min",
+          "hint": "Find the fastest way to B first. Is it the straight one?",
+          "why": "To B it is 2 + 2 = 4 over C, and 4 more to D: 8. Over C alone it is 9, and A, B, D takes 9 too."
+        },
+        {
+          "ask": "Ann knows Bo and Cy. Bo knows Di. Cy knows Di and Ed. Ed knows Flo. Breadth-first search starts at Ann, who gets 0. Which number does Flo get?",
+          "number": 3,
+          "hint": "Bo and Cy get 1. Who gets 2?",
+          "why": "Bo and Cy get 1, Di and Ed 2, and Flo, who is known to Ed, 3."
+        },
+        {
+          "ask": "To the sea there is one bus that takes 80 minutes, or three trains that take 50 minutes in all. A program uses breadth-first search, and each ride counts as one road. What does it pick?",
+          "options": ["The bus, though it takes longer", "The trains, as 50 is less than 80", "Neither, it can't compare buses with trains"],
+          "right": 0,
+          "why": ["One ride is fewer than three. Breadth-first search doesn't look at the minutes.", "For that it would have to add up minutes, as Dijkstra's algorithm does.", "For the search both are roads from one place to another."]
+        },
+        {
+          "ask": "The fastest way from home to the lake takes 14 minutes, and it goes past the mill. From the mill to the lake it is 5 minutes. How many minutes is the fastest way from home to the mill?",
+          "number": 9,
+          "unit": "min",
+          "hint": "If there were a faster way to the mill, what would that mean for the way to the lake?",
+          "why": "14 − 5 = 9. With a faster way to the mill, the way to the lake would be faster too."
         }
       ],
       "keep": "Spread out from the start and always go on from the nearest place. Whatever is reached first is reached the shortest way.",
@@ -574,6 +725,31 @@
           "options": ["On top of the highest mountain around", "On a top, but maybe not the highest", "Back where you started"],
           "right": 1,
           "why": ["Only if you happened to start on its side. Each step looked only at what is near.", "To get to a higher one you would have to go down first, and a greedy rule never does.", "Each step went up, so you are higher than before."]
+        },
+        {
+          "ask": "There are coins of 1, 7 and 10. You pay 14. How many coins more than needed does the greedy way take?",
+          "number": 3,
+          "hint": "Count the greedy way first, then look for a way without the 10.",
+          "why": "Greedy takes 10 + 1 + 1 + 1 + 1, five coins. 7 + 7 are two. That is 3 more."
+        },
+        {
+          "ask": "There are coins of 1, 5 and 6. Which amount is a counterexample to the rule \"the largest coin first gives the fewest coins\"?",
+          "options": ["11", "10", "12", "7"],
+          "right": 1,
+          "why": ["Greedy takes 6 and then 5: two coins, and one coin can't do it.", "Greedy takes 6 and four times 1, which are five coins. 5 + 5 are two.", "Greedy takes 6 and 6: two coins, and one coin can't do it.", "Greedy takes 6 and 1: two coins, and one coin can't do it."]
+        },
+        {
+          "ask": "On a straight road, three houses lie 3 km to the east, 4 km to the west and 12 km to the east of you. You always go to the nearest one not yet visited. How many km do you go until you were at all three?",
+          "number": 26,
+          "unit": "km",
+          "hint": "After the first house, how far is it from there to the other two?",
+          "why": "3 km to the east, 7 back to the west, then 16 to the east: 26. West first would be 4 + 7 + 9 = 20."
+        },
+        {
+          "ask": "One room, four talks: 9 to 12, 9 to 10, 10 to 11, 11 to 12. Whoever always takes the longest talk first fits only one in. How many talks fit at most?",
+          "number": 3,
+          "hint": "Leave out the talk that looked best.",
+          "why": "The three short ones follow each other. The long one takes the whole time of all three."
         }
       ],
       "keep": "The best next step doesn't always lead to the best result. Look for a counterexample before you trust the rule.",

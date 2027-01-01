@@ -63,7 +63,7 @@
       ],
       "practice": [
         {
-          "ask": "With $k = 3$, how many votes does a kind need to be sure to win?",
+          "ask": "A machine asks the $k = 3$ nearest neighbors of a leaf, and most votes win. How many votes does a kind need to be sure to win?",
           "number": 2,
           "hint": "More than half of 3.",
           "why": "2 of 3 are more than half."
@@ -79,6 +79,24 @@
           "number": 10,
           "hint": "Square both, add, take the root.",
           "why": "36 + 64 = 100, and the root of 100 is 10."
+        },
+        {
+          "ask": "The neighbors of a fruit are an apple at distance 2, pears at 3 and 4, and apples at 6 and 7. With $k = 1$ the machine says apple. Which is the next odd $k$ for which it says apple?",
+          "number": 5,
+          "hint": "Count the votes for $k = 3$ first.",
+          "why": "With 3 neighbors it is 1 apple and 2 pears. With 5 it is 3 apples and 2 pears, so apple."
+        },
+        {
+          "ask": "Two leaves differ by 12 cm in length and by 0.5 cm in width. Somebody put the widths into the machine in millimeters and the lengths in centimeters. Which distance does the machine work out?",
+          "number": 13,
+          "hint": "0.5 cm are 5 mm. Then use the rule for the sides of a right triangle.",
+          "why": "$\\sqrt{12^2 + 5^2} = \\sqrt{169} = 13$. With both in cm it would be about 12.01, so the width counts far too much."
+        },
+        {
+          "ask": "A film service suggests what people with ratings like yours enjoyed. Why has it no good suggestion for somebody who joined today?",
+          "options": ["The newcomer has too many neighbors", "There are no ratings yet, so no distance to others", "It first has to write a rule for the newcomer"],
+          "right": 1,
+          "why": ["There may be many people, but which of them are near can't be worked out.", "The ratings are the features. Without them nobody can be called near.", "It works without rules for single people. It only compares."]
         }
       ],
       "keep": "A machine can learn from examples alone, and it learns their mistakes too.",
@@ -157,6 +175,24 @@
           "number": 4,
           "hint": "At the border the result is 0.",
           "why": "3 · 4 − 12 = 0. From there on up it says yes."
+        },
+        {
+          "ask": "A neuron has one input and works out $w \\cdot x - 10$. For $x = 4$ the result is 2. What is the weight $w$?",
+          "number": 3,
+          "hint": "What does $w \\cdot 4$ have to be, so that 2 is left after taking 10 away?",
+          "why": "4w = 2 + 10 = 12, so w = 12 ÷ 4 = 3."
+        },
+        {
+          "ask": "A weight is 1. A spam mail with the input $x = 3$ was let through. The rule adds the input, times 0.5, to the weight. What is the new weight?",
+          "number": 2.5,
+          "hint": "Work out 0.5 · 3 first.",
+          "why": "1 + 0.5 · 3 = 2.5. The next mail with this input gets a larger result, and so is sooner taken for spam."
+        },
+        {
+          "ask": "A neuron gets two switches as inputs, each 0 or 1, and says yes or no. Which of these rules can it not learn?",
+          "options": ["Yes if both are on", "Yes if at least one is on", "Yes if exactly one of the two is on"],
+          "right": 2,
+          "why": ["One line cuts off the corner 1, 1: for example x + y − 1.5 above 0.", "One line cuts off the corner 0, 0: for example x + y − 0.5 above 0.", "The two yes corners lie across from each other. No straight line has both on one side and the other two on the other."]
         }
       ],
       "keep": "A neuron adds up what it is given, and learns by changing what counts how much.",
@@ -235,6 +271,24 @@
           "options": ["Where the slope is 0", "Where the error is 0", "After 40 steps"],
           "right": 0,
           "why": ["The step is the slope times the step size, so it is 0 too.", "The bottom of a hollow can lie higher than 0.", "It could go on for as long as you like."]
+        },
+        {
+          "ask": "With a step size of 0.25, a weight went from 6 to 5 in one step. What was the slope?",
+          "number": 4,
+          "hint": "The weight got 1 smaller. 0.25 times which number is 1?",
+          "why": "6 − 0.25 · slope = 5, so 0.25 · slope = 1, and the slope was 4."
+        },
+        {
+          "ask": "The error is $w^2$, with the slope $2w$. You start at $w = 3$ with a step size of 1. Where are you after two steps?",
+          "number": 3,
+          "hint": "Work out the first step. The slope has another sign after it.",
+          "why": "3 − 1 · 6 = −3, and −3 − 1 · (−6) = 3. The steps are too large: it jumps to and fro for ever."
+        },
+        {
+          "ask": "The step size stays the same, but near the bottom of a hollow the steps get shorter and shorter. Why?",
+          "options": ["The slope gets smaller there", "Fewer examples are left to learn from", "The error has to be 0 at the bottom"],
+          "right": 0,
+          "why": ["A step is the step size times the slope. The bottom is flat, so little is left of it.", "All examples can be used in every step, near the bottom too.", "A hollow can lie higher than 0, and the steps get short there too."]
         }
       ],
       "keep": "Many machines learn by going downhill on their error, one small step after another.",
@@ -312,10 +366,28 @@
           "why": ["From it, each weight gets the direction in which it has to change.", "The examples go in at the front.", "Nobody knows them. They are what is looked for."]
         },
         {
-          "ask": "Why does a single neuron not become better at this task by training longer?",
+          "ask": "Blue points lie in the middle and red ones all around. A single neuron should tell them apart. Why does it not get there by training longer?",
           "options": ["Its border stays a straight line", "Its weights can't change any more", "It forgets the first examples"],
           "right": 0,
           "why": ["The best straight line still leaves mistakes.", "They could, but no change helps.", "It sees all examples in each round."]
+        },
+        {
+          "ask": "A network has 2 inputs, one layer of neurons and 1 output neuron. With all biases it learns 17 numbers. How many neurons are in the layer?",
+          "number": 4,
+          "hint": "Each neuron in the layer brings 3 numbers, and one more weight for the output. The output also has a bias.",
+          "why": "That is 4 for each neuron and 1 more. 17 − 1 = 16, and 16 ÷ 4 = 4."
+        },
+        {
+          "ask": "A network has 3 inputs, a first layer of 4 neurons and then a layer of 2, which are the outputs. How many numbers does it learn, with all biases?",
+          "number": 26,
+          "hint": "How many inputs does a neuron in the second layer have?",
+          "why": "First layer: 4 · (3 + 1) = 16. Second layer: 2 · (4 + 1) = 10. Together 26."
+        },
+        {
+          "ask": "Suppose the neurons of a network only added up their weighted inputs and handed on the sum, without going from no to yes. What would its border look like?",
+          "options": ["As before, a border with bends", "A single straight line, however many neurons", "There would be no border at all"],
+          "right": 1,
+          "why": ["Each bend comes from a neuron that goes over from no to yes at its line.", "Sums of sums are again one sum, as if there were only one neuron. The going over from no to yes makes the bends.", "The output is still above 0 on one side and below 0 on the other."]
         }
       ],
       "keep": "One neuron draws a line. Several together can draw almost any shape, if there are enough of them.",
@@ -395,6 +467,25 @@
           "options": ["Overfitting", "Underfitting", "A test that wasn't fair"],
           "right": 0,
           "why": ["The examples are known, but not what they have in common.", "Then the old tests would have gone badly too.", "New questions are the point of a test."]
+        },
+        {
+          "ask": "A model names birds in 50 pictures that it has never seen. It gets 46 right. How many percent is that?",
+          "number": 92,
+          "unit": "%",
+          "hint": "What is 46 of 50, if it were 100?",
+          "why": "46 ÷ 50 = 0.92, which is 92%."
+        },
+        {
+          "ask": "Of 1000 labeled examples, 70% are for training and 15% for choosing the best model. The rest is the test data. How many examples is that?",
+          "number": 150,
+          "hint": "How many percent are left?",
+          "why": "100 − 70 − 15 = 15%, and 15% of 1000 are 150."
+        },
+        {
+          "ask": "Somebody took ten photos of each of 100 dogs, mixed them all, and put a fifth aside for the test. In the test the model names nearly every dog's breed. With new dogs it is much worse. Why?",
+          "options": ["The test had too few photos", "The model was too stiff for the task", "The same dogs were in the training and in the test"],
+          "right": 2,
+          "why": ["It had 200. But they showed dogs that the model knew already.", "Then it would have been bad in the test too.", "It had seen nearly every test dog before, in other photos. Whole dogs should have been put aside."]
         }
       ],
       "keep": "What counts isn't how well it knows the examples, but how well it does on new ones.",
@@ -472,6 +563,24 @@
           "options": ["With examples that show what was missing", "By training longer on the same examples", "By adding more neurons"],
           "right": 0,
           "why": ["What isn't in the examples can't be learned from them.", "It would learn the same lopsided picture even better.", "They would learn from the same examples."]
+        },
+        {
+          "ask": "After \"the\", a model gives \"cat\" the chance 0.5. After \"cat\", it gives \"sleeps\" the chance 0.4. What is the chance that it goes on from \"the\" with \"cat sleeps\"?",
+          "number": 0.2,
+          "hint": "In half of all cases it says \"cat\". In which part of these does \"sleeps\" follow?",
+          "why": "0.5 · 0.4 = 0.2. Each word more makes one certain sentence less likely."
+        },
+        {
+          "ask": "In a text, \"ice\" comes 50 times. A model that counted the text gives \"cream\" the chance 0.8 after \"ice\". How often did \"cream\" follow?",
+          "number": 40,
+          "hint": "0.8 of 50.",
+          "why": "0.8 · 50 = 40, and 40 of 50 are 0.8."
+        },
+        {
+          "ask": "A large model was trained for very long on one small book. Now it writes whole pages of it, word for word. Which word fits that?",
+          "options": ["Overfitting", "Underfitting", "Classification"],
+          "right": 0,
+          "why": ["It knows its examples by heart, and not what sentences have in common.", "Then it would not even get the sentences of the book right.", "That is putting things into kinds. Here text is made."]
         }
       ],
       "keep": "A machine that learns says what its examples say. Ask where they came from.",

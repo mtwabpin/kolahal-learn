@@ -69,6 +69,32 @@
           "number": 12,
           "hint": "The loop looks at its condition before each round. Write n down after each one.",
           "why": "4, 8, 12. With 8 the condition is still true, so it runs once more."
+        },
+        {
+          "ask": "A cloud moves by 2 in each frame. It needs 5 seconds for a way of 300. How many frames does the game make in a second?",
+          "number": 30,
+          "hint": "How many frames does the cloud need for the whole way?",
+          "why": "300 ÷ 2 = 150 frames in 5 seconds, and 150 ÷ 5 = 30."
+        },
+        {
+          "ask": "Somebody puts the line `basket = finger()` before the loop, and not into it. What happens in the game?",
+          "code": ["basket = finger()", "while playing:", "    drop(apples)", "    draw()"],
+          "options": ["The basket follows the finger as before", "The apples stop falling", "The basket stays where the finger was at the start"],
+          "right": 2,
+          "why": ["For that the line has to run in each frame.", "They are moved by another line, which is still in the loop.", "The line runs once. After that nobody asks for the finger any more."]
+        },
+        {
+          "ask": "What is `rounds` at the end?",
+          "code": ["energy = 50", "rounds = 0", "while energy > 0:", "    energy = energy - 15", "    rounds = rounds + 1"],
+          "number": 4,
+          "hint": "Write down energy after each round. When is the condition False?",
+          "why": "50, 35, 20, 5, −10: after the fourth round energy isn't more than 0 any more."
+        },
+        {
+          "ask": "A car should go 120 pixels in a second, on slow and on quick phones. The last frame took 0.05 seconds. By how many pixels does the game have to move the car now?",
+          "number": 6,
+          "hint": "Which part of a second is 0.05?",
+          "why": "120 × 0.05 = 6. A frame that takes longer gets a larger step, so the speed stays the same."
         }
       ],
       "keep": "A game is a loop: ask the player, change the world, draw it, many times in a second.",
@@ -129,7 +155,7 @@
       ],
       "practice": [
         {
-          "ask": "In a game you should be able to jump only from the ground. Which line belongs before `speed = 9`?",
+          "ask": "In a game, `speed = 9` starts a jump, and `height` is counted from the ground up. You should be able to jump only from the ground. Which line belongs before `speed = 9`?",
           "options": ["`if height == 0:`", "`if speed > 0:`", "`if height > 0:`"],
           "right": 0,
           "why": ["Height 0 is the ground, so in the air the line isn't run.", "Speed above 0 means that it is rising now.", "Then you could jump only in the air."]
@@ -139,6 +165,30 @@
           "number": 18,
           "hint": "In the three frames it moves by 3, 6 and 9.",
           "why": "3 + 6 + 9 = 18."
+        },
+        {
+          "ask": "A ball starts with speed 10 from height 0. In each frame the height grows by the speed, then the speed gets 2 smaller. What is the greatest height the ball reaches?",
+          "number": 30,
+          "hint": "Add up the speeds as long as they are above 0.",
+          "why": "10 + 8 + 6 + 4 + 2 = 30. Then the speed is 0, and after that it falls."
+        },
+        {
+          "ask": "A rocket starts with speed 12, and gravity takes 3 from it in each frame. After how many frames is its speed 0?",
+          "number": 4,
+          "hint": "How often can you take 3 from 12?",
+          "why": "12, 9, 6, 3, 0: after 4 frames."
+        },
+        {
+          "ask": "The line that makes the speed smaller is forgotten. What does the frog do after you press Jump?",
+          "options": ["It rises on and on, always at the same speed", "It stays on the ground", "It rises and then falls back"],
+          "right": 0,
+          "why": ["The speed is added to the height in each frame, and nothing takes anything from it.", "The line that adds the speed to the height still runs.", "Falling needs a speed below 0. It only gets there if gravity takes it away."]
+        },
+        {
+          "ask": "A hare jumps with speed 7 and gravity 2, and goes 5 ahead in each frame. In each frame the height grows by the speed first, then the speed gets smaller. How far ahead is it when its height is 0 again?",
+          "number": 40,
+          "hint": "Write down the speeds. How many frames does it take until they add up to 0?",
+          "why": "The speeds 7, 5, 3, 1, −1, −3, −5, −7 add up to 0. That is 8 frames, and 8 × 5 = 40."
         }
       ],
       "keep": "Speed changes the place, and gravity changes the speed: two lines make a jump.",
@@ -210,6 +260,30 @@
           "options": ["Yes, they share a part across", "No, A ends at 40 down, and B begins at 45", "No, they are apart across"],
           "right": 1,
           "why": ["They share 50 to 60 across. But they also need to share a part down.", "Across they overlap, but down there is a gap of 5.", "Across, A ends at 60, and B begins at 50, so they overlap."]
+        },
+        {
+          "ask": "The right edge of a ship is at x = 100 and moves by 5 to the right in each frame. The left edge of a rock is at x = 142. After how many frames is `ship.right > rock.left` True for the first time?",
+          "number": 9,
+          "hint": "After 8 frames the edge is at 140.",
+          "why": "100 + 8 × 5 = 140 isn't more than 142. 100 + 9 × 5 = 145 is."
+        },
+        {
+          "ask": "10 balls fly about, and in each frame the game checks each pair of them once. How many checks is that?",
+          "number": 45,
+          "hint": "Each ball is checked with 9 others. But then each pair is counted twice.",
+          "why": "10 × 9 = 90 counts each pair from both sides. 90 ÷ 2 = 45."
+        },
+        {
+          "ask": "For round things a game compares the distance of the middles with the two radii. Two balls have the radii 12 and 9, and their middles are 30 apart. How wide is the gap between them?",
+          "number": 9,
+          "hint": "How much of the way from middle to middle lies inside the balls?",
+          "why": "12 + 9 = 21 lie inside the balls, and 30 − 21 = 9."
+        },
+        {
+          "ask": "To find a hit, a game should ask four questions about the edges of two boxes, joined with `and`. Somebody writes `or` in all three places. What happens?",
+          "options": ["It never reports a hit", "It reports a hit wherever the two boxes are", "It reports only boxes that lie exactly on each other"],
+          "right": 1,
+          "why": ["`or` needs only one True. So it says True more often than `and`, not less.", "One True is enough for `or`, and at least one of the four is always True.", "That would ask for more than `and` does. `or` asks for less."]
         }
       ],
       "keep": "Two boxes touch if they overlap across and down, both at the same time.",
@@ -283,6 +357,31 @@
           "right": 1,
           "fixed": true,
           "why": ["The first two lines make it on. But the next question is asked too, and it is True now.", "The first if makes it on, and the second one makes it off right away. `elif` would have been left out."]
+        },
+        {
+          "ask": "A desk lamp has one button. Which state is it in after 7 presses?",
+          "code": ["state = \"off\"", "for press in range(7):", "    if state == \"off\":", "        state = \"low\"", "    elif state == \"low\":", "        state = \"high\"", "    elif state == \"high\":", "        state = \"off\""],
+          "options": ["high", "off", "low"],
+          "right": 2,
+          "why": ["That is so after 2, 5 and 8 presses.", "That is so after 3 and 6 presses. One more follows.", "After 3 presses it is off again, and after 6 too. The seventh makes it low."]
+        },
+        {
+          "ask": "A ghost has 4 states. From each one it should be able to change to each of the other three. How many arrows does its plan need?",
+          "number": 12,
+          "hint": "How many arrows begin at one state?",
+          "why": "3 arrows begin at each of the 4 states: 4 × 3 = 12."
+        },
+        {
+          "ask": "A ghost is scared for 5 seconds. The game makes 30 frames in a second and takes 1 from `timer` in each frame. At 0 the state changes. Which number does `timer` get at the start?",
+          "number": 150,
+          "hint": "How many frames are 5 seconds?",
+          "why": "5 × 30 = 150 frames, and each takes 1 away."
+        },
+        {
+          "ask": "A door has these arrows: locked to closed, closed to open, open to closed, closed to locked. A player turns the key while the door is open. What happens?",
+          "options": ["Nothing, it stays open", "It is locked at once", "It is open and locked at the same time"],
+          "right": 0,
+          "why": ["No arrow leads from open to locked. It has to be closed first.", "Then it would be locked and open. The plan has no arrow for that.", "Something is always in exactly one state."]
         }
       ],
       "keep": "A state remembers what something is doing, and decides what can happen next.",
@@ -357,6 +456,30 @@
           "number": 81,
           "hint": "With each move ahead there are 3 times as many.",
           "why": "3 × 3 × 3 × 3 = 81."
+        },
+        {
+          "ask": "You want many points, your opponent wants you to get few. After move A the opponent can leave you 3 or 9 points, after B 5 or 6, after C 1 or 12. How many points can you be sure of, if you choose well?",
+          "number": 5,
+          "hint": "For each move, what does the opponent choose?",
+          "why": "The opponent leaves you 3 after A, 5 after B and 1 after C. So B is best, with 5."
+        },
+        {
+          "ask": "In tic-tac-toe the board has 9 squares and is empty. In how many different orders can the first three moves be made?",
+          "number": 504,
+          "hint": "There are 9 squares for the first move. How many are left for the second?",
+          "why": "9 × 8 × 7 = 504."
+        },
+        {
+          "ask": "4 matches lie on the table. Two players take 1 or 2 in turn, and who takes the last one wins. It is your turn. How many must you take to be sure to win?",
+          "number": 1,
+          "hint": "Look ahead: with how many left can the other player win at once?",
+          "why": "Take 1, and 3 are left. If the other takes 1 you take 2, if the other takes 2 you take 1. With 2 left, the other would win at once."
+        },
+        {
+          "ask": "A program uses minimax and expects that you always make your best move. You are a beginner and make a bad one. What does that mean for the program?",
+          "options": ["It loses, as it had not expected this move", "It ends at least as well as it had expected", "It can't go on, as its plan is broken"],
+          "right": 1,
+          "why": ["It tries all your moves in memory, the bad ones too. And a bad move of yours doesn't harm it.", "It had counted on your best answer. Any other one is the same for it or better.", "It looks ahead anew before each of its moves."]
         }
       ],
       "keep": "A move is only as good as the best answer to it.",

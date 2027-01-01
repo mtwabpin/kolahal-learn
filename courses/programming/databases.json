@@ -84,6 +84,26 @@
           "options": ["`SELECT name FROM pupils WHERE class = '8A'`", "`SELECT class FROM pupils WHERE name = '8A'`", "`SELECT name FROM 8A`"],
           "right": 0,
           "why": ["The name is shown, the class decides.", "It looks for a pupil whose name is 8A.", "8A is a value in a column. The table is pupils."]
+        },
+        {
+          "ask": "The pets are Rex, 4 legs, 12 kg. Mia, 4 legs, 4 kg. Gus, 2 legs, 11 kg. Zora, 4 legs, 30 kg. Pip, 2 legs, 1 kg. How many rows does this query give?",
+          "code": ["SELECT name FROM pets", "WHERE legs = 4 AND kg > 10"],
+          "number": 2,
+          "hint": "Test each pet by itself. Both conditions have to be true.",
+          "why": "Rex and Zora. Mia is too light, and Gus has two legs."
+        },
+        {
+          "ask": "A table has 40 trips. 25 were by bike, and 18 were longer than 5 km. `bike OR longer than 5 km` gives 31 rows. How many rows does `bike AND longer than 5 km` give?",
+          "number": 12,
+          "hint": "25 + 18 is more than 31. Which trips were counted twice?",
+          "why": "25 + 18 = 43, and 43 − 31 = 12 trips were counted in both groups."
+        },
+        {
+          "ask": "`AND` is worked out before `OR`, as times comes before plus. Which pupils does this condition give?",
+          "code": ["class = '8A'", "OR class = '8B' AND age > 14"],
+          "options": ["Those of 8A and 8B who are over 14", "All of 8A, and those of 8B who are over 14", "All who are over 14, in any class"],
+          "right": 1,
+          "why": ["For that it takes brackets: `(class = '8A' OR class = '8B') AND age > 14`.", "The age belongs only to 8B. Brackets around the `OR` would make it count for both.", "Nobody of 8C meets one of the two sides of the `OR`."]
         }
       ],
       "keep": "Say what a row has to be like, not how to find it.",
@@ -167,6 +187,27 @@
           "number": 3,
           "hint": "`DESC` starts with the largest.",
           "why": "12, 8, 5, 3."
+        },
+        {
+          "ask": "Four books have 90, 200, 150 and 120 pages. Which number of pages stands in the last row of the answer?",
+          "code": ["SELECT pages FROM books", "ORDER BY pages DESC", "LIMIT 2"],
+          "number": 150,
+          "hint": "First sort from high to low. Then cut.",
+          "why": "Sorted it is 200, 150, 120, 90. `LIMIT 2` keeps 200 and 150."
+        },
+        {
+          "ask": "A search finds 25 rows and shows 10 on a page. For page 3, `OFFSET 20` skips the first 20 rows. How many rows does the query give?",
+          "code": ["SELECT name FROM found", "ORDER BY name", "LIMIT 10 OFFSET 20"],
+          "number": 5,
+          "hint": "How many rows are left after 20 are skipped?",
+          "why": "25 − 20 = 5. `LIMIT 10` allows up to 10, but there are no more."
+        },
+        {
+          "ask": "What does this query find in a table of gifts?",
+          "code": ["SELECT name FROM gifts", "WHERE price < 10", "ORDER BY price DESC", "LIMIT 1"],
+          "options": ["The dearest gift, if it costs less than 10", "The cheapest gift of all", "The dearest gift that costs less than 10"],
+          "right": 2,
+          "why": ["The condition comes first. Gifts of 10 or more are gone before anything is sorted.", "That would be without `DESC`, which starts with the largest.", "`WHERE` keeps those under 10, then the largest price goes to the top, and one row is kept."]
         }
       ],
       "keep": "A table has no order. If the order matters, ask for it.",
@@ -255,6 +296,19 @@
           "options": ["How many pupils are in each class?", "Who is in class 8A?", "How many pupils are in the school?"],
           "right": 0,
           "why": ["One answer for each class.", "`WHERE class = '8A'` is enough.", "One count over the whole table."]
+        },
+        {
+          "ask": "The rides are red 3 km, red 8 km, blue 12 km, green 4 km, blue 6 km and red 9 km. How many rows does this query give?",
+          "code": ["SELECT bike, COUNT(*) FROM rides", "WHERE km > 5", "GROUP BY bike"],
+          "number": 2,
+          "hint": "`WHERE` works before the groups are made. Which rides are left?",
+          "why": "Red 8, blue 12, blue 6 and red 9 are left, so there are two groups: red and blue. Green has no ride left."
+        },
+        {
+          "ask": "A team of 2 children scored 10 goals each on average, and a team of 8 children 5 each on average. All ten are in one table. What does `AVG(goals)` give for the whole table, without groups?",
+          "number": 6,
+          "hint": "How many goals did each team score in all?",
+          "why": "2 · 10 + 8 · 5 = 60 goals, and 60 ÷ 10 = 6. It isn't 7.5, as the larger team counts for more."
         }
       ],
       "keep": "GROUP BY makes one row for each different value, and you say what the row should tell.",
@@ -327,7 +381,7 @@
           "why": ["It is a fact about the teacher.", "Then it is repeated with every lesson, and one can be forgotten.", "Then there are even more places to keep right."]
         },
         {
-          "ask": "A reader's row has been changed once. For how many of the reader's 6 loans is the new phone number right?",
+          "ask": "Phone numbers stand only in a table of readers. A table of loans says for each loan which reader it is. A reader has 6 loans, and the number in the reader's row is changed once. For how many of these loans is it right now?",
           "number": 6,
           "hint": "What does a loan say about the reader?",
           "why": "Each loan points to the same row, so all 6 are right."
@@ -337,6 +391,24 @@
           "options": ["A number that is given to each copy", "The title", "The author"],
           "right": 0,
           "why": ["No two copies share it.", "Two copies have the same title.", "An author can have written many books."]
+        },
+        {
+          "ask": "A table of 200 orders has the name, the street and the phone number of the customer in each row. There are 50 customers. Now these three facts move to a table of customers. How many values fewer is that?",
+          "number": 450,
+          "hint": "How many values were it before, and how many are it with one row for each customer?",
+          "why": "Before 200 · 3 = 600, now 50 · 3 = 150. That is 450 fewer. Each order needs the number of its customer, which isn't counted here."
+        },
+        {
+          "ask": "One table has a row for each pupil in a course, with the course and its room. The only pupil in the chess course leaves, and the row is deleted. What is lost with it?",
+          "options": ["In which room chess is", "Nothing but the pupil's place in the course", "The rooms of all courses"],
+          "right": 0,
+          "why": ["The room is a fact about the course. It stood only in the rows of its pupils.", "The whole row is gone, with all that stood in it.", "The rows of the other courses are still there."]
+        },
+        {
+          "ask": "A loan belongs to reader 17. In the table of readers there is no row with the key 17. What is wrong?",
+          "options": ["Nothing, the database adds reader 17 by itself", "The loan points to nobody", "Nothing, the loan then belongs to the last reader"],
+          "right": 1,
+          "why": ["It knows nothing about such a reader, such as a name, so it can't.", "A foreign key has to be the key of a row that exists. Databases can check that, and refuse such a loan.", "A key names exactly one row. It doesn't move on to another one."]
         }
       ],
       "keep": "Store each fact once, and point to it from everywhere else.",
@@ -415,6 +487,24 @@
           "options": ["There was no matching loan", "The book is called NULL", "The reader has 0 pages to read"],
           "right": 0,
           "why": ["The place stays without a value.", "Then it would be a text. `NULL` is no value at all.", "`NULL` isn't the number 0."]
+        },
+        {
+          "ask": "In one table, the column id has the values 1, 1 and 2. In another one it has 1, 1, 1 and 2. They are joined where the two are equal. How many rows does the answer have?",
+          "number": 7,
+          "hint": "Each 1 on the left meets each 1 on the right.",
+          "why": "2 · 3 = 6 pairs for the 1, and 1 pair for the 2: 7. This is why a key should be different in each row, on one side at least."
+        },
+        {
+          "ask": "20 pupils are in one table. In another one are 14 loans, which belong to 9 of these pupils. How many rows does `pupils LEFT JOIN loans` give, joined by the pupil's number?",
+          "number": 25,
+          "hint": "How many pupils have no loan? Each of them gets a row too.",
+          "why": "14 rows for the loans, and 20 − 9 = 11 rows with `NULL` for the others: 25."
+        },
+        {
+          "ask": "You want a list with each reader's name and how many books the reader has. Names are in `readers`, loans in `loans`. What do you need besides `COUNT(*)`?",
+          "options": ["`JOIN`, then `ORDER BY` the reader", "`GROUP BY` the reader in `loans` alone", "`JOIN`, then `GROUP BY` the reader"],
+          "right": 2,
+          "why": ["Sorting takes no rows together. The loans of a reader have to become one row.", "That counts, but the table of loans has only the readers' numbers, not the names.", "The join puts the name beside each loan, and the group makes one row for each reader."]
         }
       ],
       "keep": "A join puts rows side by side where their keys are the same.",
@@ -496,6 +586,24 @@
           "options": ["It costs more than it brings", "It makes adding rows faster", "It is needed to add rows"],
           "right": 0,
           "why": ["It has to be brought up to date for each new row, and few searches gain from it.", "Adding gets slower, since the index changes too.", "A table works without one."]
+        },
+        {
+          "ask": "A table has 12 000 rows, 40 on each page. Without an index, all pages are read for a search. With an index it is 4 pages. How many times as many pages are read without it?",
+          "number": 75,
+          "hint": "How many pages does the table have?",
+          "why": "12 000 ÷ 40 = 300 pages, and 300 ÷ 4 = 75."
+        },
+        {
+          "ask": "Each page of an index has 50 entries. How many levels are needed at least for 100 000 rows?",
+          "number": 3,
+          "hint": "How many rows do 2 levels reach? Is that enough?",
+          "why": "50 · 50 = 2500 is too few. 50 · 50 · 50 = 125 000 is enough, so 3."
+        },
+        {
+          "ask": "A table of pupils has an index on the birthday, which is sorted by date. Which question gets faster with it?",
+          "options": ["Who was born in May 2012?", "Whose name begins with K?", "Who lives in Mill Street?"],
+          "right": 0,
+          "why": ["All days of this month stand side by side in the index.", "The index has dates in order, and not names.", "Birthdays say nothing about streets, so the whole table is read."]
         }
       ],
       "keep": "An index is a sorted list beside the table: faster to search, more work to change.",

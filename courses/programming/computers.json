@@ -85,6 +85,24 @@
           "options": ["AND", "OR", "NOT"],
           "right": 2,
           "why": ["There is only one input.", "There is only one input.", "Closed is 1 and gives 0. Open is 0 and gives 1."]
+        },
+        {
+          "ask": "A rule has three inputs: (A AND B) OR C. In how many of the 8 cases is the result 1?",
+          "number": 5,
+          "hint": "First count the cases in which C is 1. Then look at those in which C is 0.",
+          "why": "With C = 1 it is always 1: 4 cases. With C = 0 both A and B have to be 1: 1 case. Together 5."
+        },
+        {
+          "ask": "The light on some stairs has a switch below, A, and one above, B. It should be on when exactly one of the two is 1. Which rule fits?",
+          "options": ["(A OR B) OR (NOT A AND B)", "NOT (A AND B)", "(A AND NOT B) OR (NOT A AND B)"],
+          "right": 2,
+          "why": ["With both at 1, A OR B is 1, so the light would be on.", "With both at 0 it gives 1, so the light would be on.", "It is 1 for 1, 0 and for 0, 1, and in no other case."]
+        },
+        {
+          "ask": "The truth table of a circuit has 32 rows, one for each case of its inputs. How many inputs does it have?",
+          "number": 5,
+          "hint": "One input has 2 cases, two inputs have 4.",
+          "why": "2, 4, 8, 16, 32: doubled five times, so 5 inputs."
         }
       ],
       "keep": "A computer is made of switches. And, or and not are enough to build every rule.",
@@ -169,6 +187,24 @@
           "number": 30,
           "hint": "The largest number with 4 bits is 15.",
           "why": "15 + 15 = 30. It needs 5 bits: 11110. The fifth is the last carry."
+        },
+        {
+          "ask": "Four full adders in a row add 13 and 6. The carry out of the last one is thrown away. Which number do the four sum bits show?",
+          "number": 3,
+          "hint": "What is 13 + 6, and what is the last carry worth?",
+          "why": "13 + 6 = 19, in binary 10011. Without the fifth bit, worth 16, it is 0011, which is 3."
+        },
+        {
+          "ask": "Add 1011 and 0011 in binary, place by place. From how many places does a carry of 1 go on to the next one?",
+          "number": 2,
+          "hint": "Begin at the right: 1 + 1. Then 1 + 1 and the carry.",
+          "why": "1 + 1 gives a carry. 1 + 1 + 1 gives one too. Then 0 + 0 + 1 is 1 without a carry: two carries."
+        },
+        {
+          "ask": "A half adder takes its sum from an XOR gate and its carry from an AND gate. Somebody mixes the two up. What does it show for 1 + 1?",
+          "options": ["Carry 0 and sum 1, which is one", "Carry 1 and sum 0, which is two", "Carry 1 and sum 1, which is three"],
+          "right": 0,
+          "why": ["AND gives 1, and that comes out as the sum. XOR gives 0, and that comes out as the carry.", "That is what the right half adder shows.", "For that, both gates would have to give 1. XOR gives 0 for two ones."]
         }
       ],
       "keep": "A computer adds as you do on paper, place by place with a carry, and gates do each place.",
@@ -238,7 +274,7 @@
       ],
       "practice": [
         {
-          "ask": "Cell 5 has 6, and cell 6 has 1. What is in cell 7 at the end?",
+          "ask": "A processor runs this program. The number behind a word is the address of a cell in the memory. Cell 5 has 6, and cell 6 has 1. What is in cell 7 at the end?",
           "code": ["LOAD 5", "ADD 5", "ADD 6", "STORE 7", "STOP"],
           "number": 13,
           "hint": "Follow the register line by line.",
@@ -256,6 +292,26 @@
           "options": ["Fetch, do, next", "Do, fetch, next", "Next, do, fetch"],
           "right": 0,
           "why": ["It has to have the instruction before it can do it.", "It can't do an instruction that it hasn't fetched.", "It has to fetch an instruction before it does it."]
+        },
+        {
+          "ask": "The number behind a word is the address of a cell. Cell 8 has 3 at the start. The program goes around 4 times. What does cell 8 have then?",
+          "code": ["0  LOAD 8", "1  ADD 8", "2  STORE 8", "3  JUMP 0"],
+          "number": 48,
+          "hint": "What happens to the number in cell 8 in one time around?",
+          "why": "It is added to itself: 3, 6, 12, 24, 48."
+        },
+        {
+          "ask": "The number behind a word is the address of a cell. Cell 6 has 9. At the end, cell 7 has 14. What was in cell 5?",
+          "code": ["LOAD 5", "SUB 6", "STORE 7", "STOP"],
+          "number": 23,
+          "hint": "14 is what was left after 9 was taken away.",
+          "why": "Cell 5 minus 9 is 14, so cell 5 had 14 + 9 = 23."
+        },
+        {
+          "ask": "Somebody forgets the STOP at the end of a program. In the cells behind it there are numbers to work with. What does the processor do?",
+          "options": ["It stops by itself, as the program is over", "It takes the next number for an instruction and goes on", "It begins again with the first instruction"],
+          "right": 1,
+          "why": ["It doesn't know where a program ends. The STOP would have told it.", "It fetches from whatever cell comes next. In the memory nothing says which cells are meant as a program.", "For that it would need a jump to the first cell."]
         }
       ],
       "keep": "A processor fetches an instruction, does it, and goes to the next. All programs run this way.",
@@ -339,6 +395,24 @@
           "options": ["None can be sent until it is mended", "They go another way", "They arrive with gaps"],
           "right": 1,
           "why": ["As long as there is some way, they can be sent.", "The routers pass the packets on over the other lines.", "What got lost is sent again."]
+        },
+        {
+          "ask": "A message of 11 000 bytes is cut into packets. Each carries 1500 bytes, and the last one carries what is left. How many bytes are in the last packet?",
+          "number": 500,
+          "hint": "How many full packets are there?",
+          "why": "7 · 1500 = 10 500, and 11 000 − 10 500 = 500."
+        },
+        {
+          "ask": "On a bad line, 1 packet in 100 gets lost. A film of 5000 packets is sent over it. About how many packets have to be sent a second time?",
+          "number": 50,
+          "hint": "How many hundreds are in 5000?",
+          "why": "5000 ÷ 100 = 50. One or the other of these may get lost again."
+        },
+        {
+          "ask": "In a video call, lost packets are mostly not sent again. Why?",
+          "options": ["In a call no packets get lost", "A router has kept a copy and sends it", "They would come too late to be of use"],
+          "right": 2,
+          "why": ["They get lost as in any other message.", "Routers pass packets on and forget them.", "By then the moment is over. A short gap in the picture is better than a call that stands still."]
         }
       ],
       "keep": "Messages travel as numbered packets, from router to router. What gets lost is sent again.",
