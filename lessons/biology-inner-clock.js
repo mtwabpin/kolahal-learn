@@ -4,6 +4,8 @@ visual('biology-inner-clock', (stage) => {
   const W = 360, H = 300, X = 118, Y = 142, R = 92, ROWS = 14, LEFT = 246, WIDE = 108;
   // The hour at which the body is coldest, about 2 hours before it would wake up. The body's night goes from 6 hours before it to 2 after.
   let low = 4, lamp = 18, lit = 0, days = [4], flown = false, since = 0;
+  // The dim days in a row, and the hours that the night moved since the first day: in all, and by the lamp.
+  let dim = 0, gone = 0, byLamp = 0;
 
   // ---- The clock ----
 
@@ -17,7 +19,7 @@ visual('biology-inner-clock', (stage) => {
   }
   const change = () => 0.2 + (lit ? shift(lamp) : 0);
   function pass(n) {
-    for (let i = 0; i < n; i++) { low = hour(low + change()); days.push(low); since++; }
+    for (let i = 0; i < n; i++) { const by = change(); dim = lit ? 0 : dim + 1; gone += by; byLamp += by - 0.2; low = hour(low + by); days.push(low); since++; }
     days = days.slice(-ROWS);
   }
 
@@ -75,14 +77,14 @@ visual('biology-inner-clock', (stage) => {
     axes: [{ label: 'Hour of the light', min: 0, max: 23.5, step: 0.5, get: () => lamp, set: (v) => { lamp = v; }, say: clock }],
   });
   stage.choice({ label: 'The light', options: ['Dim all day', 'Bright lamp'], get: () => lit, set: (v) => { lit = v; } });
-  const fly = () => { low = hour(low + 6); days = [low]; since = 0; flown = true; };
-  stage.buttons([['1 day', () => pass(1)], ['5 days', () => pass(5)], [() => (flown ? 'Start again' : 'Fly 6 h east'), () => { if (flown) { [low, days, since, flown] = [4, [4], 0, false]; } else { [low, lit] = [4, 0]; fly(); } }]]);
-  const home = () => { [low, days, since, flown, lit] = [4, [4], 0, false, 0]; };
+  const fly = () => { low = hour(low + 6); days = [low]; [since, dim, gone, byLamp, flown] = [0, 0, 0, 0, true]; };
+  stage.buttons([['1 day', () => pass(1)], ['5 days', () => pass(5)], [() => (flown ? 'Start again' : 'Fly 6 h east'), () => { if (flown) { [low, days, since, flown, dim, gone, byLamp] = [4, [4], 0, false, 0, 0, 0]; } else { [low, lit] = [4, 0]; fly(); } }]]);
+  const home = () => { [low, days, since, flown, lit, dim, gone, byLamp] = [4, [4], 0, false, 0, 0, 0, 0]; };
   const go = (act) => () => { act(); stage.update(); };
   return {
-    checks: { dark: () => !flown && !lit && far() >= 1.95 && far() < 8, later: () => !flown && lit === 1 && far() >= 5, east: () => flown && since > 0 && Math.abs(far()) <= 1 },
+    checks: { dark: () => !flown && !lit && dim >= 10, later: () => !flown && lit === 1 && gone >= 5 && byLamp >= 2, east: () => flown && since > 0 && Math.abs(far()) <= 1 },
     solve: {
-      dark: go(() => { home(); pass(10); }), later: go(() => { lit = 1; for (let i = 0; i < 9 && far() < 5; i++) { lamp = hour(Math.round((low - 3) * 2) / 2); pass(1); } }),
+      dark: go(() => { home(); pass(10); }), later: go(() => { lit = 1; for (let i = 0; i < 9 && (gone < 5 || byLamp < 2); i++) { lamp = hour(Math.round((low - 3) * 2) / 2); pass(1); } }),
       east: go(() => { home(); fly(); lit = 1; for (let i = 0; i < 9 && far() > 1; i++) { lamp = hour(Math.round((low + 3) * 2) / 2); pass(1); } }),
     },
     film: {

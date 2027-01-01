@@ -85,7 +85,7 @@ visual('biology-skin-balance', (stage) => {
   stage.drawn(draw);
   stage.numbers(() => (even() ? '[d:The body stays at 37 °C]' : `The body ${net() > 0 ? '[c:warms up' : '[a:cools down'} by ${say(Math.max(0.1, Math.abs(drift())), 1)} °C] in 10 minutes`));
   stage.handle({
-    at: () => [80, loopTop()], to: (x, y) => { wide = limit((188 - y) / 56, 0, 1); }, way: 'upright',
+    at: () => [80, loopTop()], to: (x, y) => { const v = limit((188 - y) / 56, 0, 1); wide = v < 0.04 ? 0 : v; }, way: 'upright',
     axes: [{ label: 'Width of the vessels in the skin', min: 0, max: 1, step: 0.05, get: () => wide, set: (v) => { wide = v; }, say: (v) => `${say(v * 100, 0)}%` }],
   });
   stage.handle({
@@ -102,7 +102,7 @@ visual('biology-skin-balance', (stage) => {
   return {
     checks: {
       room: () => where === 0 && even() && !sweat && !shiver, run: () => where === 1 && even() && !shiver,
-      desert: () => where === 2 && even() && !shiver, frost: () => where === 3 && even() && !sweat && wide < 0.04,
+      desert: () => where === 2 && even() && !shiver, frost: () => where === 3 && even() && !sweat && !wide,
     },
     solve: { room: go(0, 0.43, 0, 0), run: go(1, 1, 360, 0), desert: go(2, 0, 120, 0), frost: go(3, 0, 0, 40) },
   };

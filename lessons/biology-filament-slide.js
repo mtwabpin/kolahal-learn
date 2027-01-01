@@ -84,7 +84,7 @@ visual('biology-filament-slide', (stage) => {
   stage.numbers(() => `Heads that can reach: **${say(reach() * 100, 0)}%** | pulls: **${say(slid / STROKE, 1)}**`);
   stage.handle({
     at: () => [head, TOP + 26 + (holds ? 25 : 42)], to: take, way: 'sideways',
-    axes: [{ label: 'The head', min: IN, max: OUT, step: 4, get: () => head, set: take, say: (v) => (v > OUT - 2 ? 'reached out' : v < IN + 2 ? 'pulled in' : 'between') }],
+    axes: [{ label: 'The head', min: IN, max: OUT, step: 4, get: () => head, set: (v) => { if (holds && !fuel && v > head) stuck += v - head; take(v); }, say: (v) => (v > OUT - 2 ? 'reached out' : v < IN + 2 ? 'pulled in' : 'between') }],
   });
   const side = stage.handle({
     at: () => [MID + unit / 2 * SCALE, 70], to: (x) => stretch((x - MID) * 2 / SCALE), way: 'sideways',
