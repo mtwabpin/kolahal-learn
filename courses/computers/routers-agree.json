@@ -1,0 +1,1013 @@
+{
+  "id": "routers-agree",
+  "title": "How routers agree",
+  "about": "How the way through a network is found when nobody is in charge of it",
+  "level": "Grades 10 and up",
+  "lessons": [
+    {
+      "id": "routers-neighbors",
+      "title": "Asking the neighbors only",
+      "about": "Tap routers, and let news of a way go from one to the next",
+      "minutes": 5,
+      "plain": "Distance-vector routing",
+      "also": [
+        "rip",
+        "bellman-ford",
+        "routing protocol",
+        "how do routers find a route",
+        "hop count",
+        "dynamic routing",
+        "routing table"
+      ],
+      "needs": [
+        "packets-and-routers"
+      ],
+      "guess": {
+        "ask": "A router passes on packets to places far away. What does it need to know for that?",
+        "options": [
+          "A map of the whole network",
+          "Which neighbor is nearer to the goal",
+          "The address of every router on the way"
+        ],
+        "right": 1,
+        "then": "It hands the packet to that neighbor, which does the same again. Some routers do have a map, but one can do without."
+      },
+      "move": {
+        "visual": "computers-routers-neighbors",
+        "say": "Seven routers, and each knows only its neighbors. The number in a circle says how many steps it is to Z. Tap a router: it tells its neighbors its number.",
+        "tasks": [
+          {
+            "check": "far",
+            "ask": "Start with Z, and go on until F knows a way to Z.",
+            "done": "F has a number and an [a:arrow] to the neighbor that it sends to. It has never heard of a whole way, only how many steps its neighbor needs."
+          },
+          {
+            "check": "all",
+            "ask": "Let the routers go on telling, until each has the fewest steps that are possible.",
+            "done": "From now on nothing changes, whoever speaks. The [a:arrows] lead to Z from everywhere, though no router knows all of them."
+          },
+          {
+            "check": "shorter",
+            "ask": "Lay the line from Z to F, and let the news of it reach everybody.",
+            "done": "F is 1 step away now, and E sends through F. Good news goes one router further each time somebody tells it."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each router keeps a short table: for each goal how many **steps** it is, and which neighbor to send to. From time to time it tells its neighbors the numbers in it.",
+          "A router that hears \"I am 3 steps from Z\" can count: through this neighbor I am 4 steps away. If that is less than before, it is written down, with the neighbor's name. If not, the old line stays.",
+          "So the best ways spread through the network, though each router talks only to those next to it. This is called **distance-vector routing**."
+        ],
+        "formula": "\\text{my steps} = \\text{the neighbor's steps} + 1",
+        "terms": [
+          [
+            "Routing protocol",
+            "The rules by which routers tell each other about ways"
+          ],
+          [
+            "Hop",
+            "One step from a router to the next"
+          ],
+          [
+            "Distance vector",
+            "The list of goals and distances that a router tells its neighbors"
+          ]
+        ],
+        "more": [
+          "One protocol that works like this is RIP. There each router tells its neighbors its whole table every 30 seconds, and a way has 15 steps at most. In the drawing a router speaks when you tap it, and only about one goal.",
+          "Steps are all counted alike here, as in RIP. Others count slow lines as longer. The rule stays the same, with the length of the line in place of 1."
+        ]
+      },
+      "keep": "A router can find the shortest way without a map: it takes the neighbor that says it has the fewest steps to the goal, and adds one.",
+      "questions": [
+        {
+          "ask": "A router has three neighbors. They say that they are 4, 2 and 5 steps from a goal. How many steps is it from the goal itself?",
+          "number": 3,
+          "unit": "steps",
+          "hint": "Which neighbor is nearest, and how far is it to that one?",
+          "why": "Through the neighbor with 2 steps: 2 + 1 = 3."
+        },
+        {
+          "ask": "A router is 3 steps from a goal, through neighbor P. Neighbor Q now says: \"I am 4 steps from it.\" What does the router do?",
+          "options": [
+            "It changes to Q",
+            "It keeps P",
+            "It sends half through each"
+          ],
+          "right": 1,
+          "why": [
+            "Through Q it would be 5 steps.",
+            "Through Q it would be 4 + 1 = 5 steps, which is more than 3.",
+            "Only the shortest way is kept here, and the one through Q is longer."
+          ]
+        },
+        {
+          "ask": "Routers tell each other only how many steps they are from a goal. What does a router NOT learn in this way?",
+          "options": [
+            "Which neighbor to send to",
+            "How far the goal is",
+            "Which routers lie on the way"
+          ],
+          "right": 2,
+          "why": [
+            "It knows who told it the number, so it knows that.",
+            "It adds 1 to the number it hears.",
+            "It knows the next one. That one knows the next again."
+          ]
+        },
+        {
+          "ask": "Six routers stand in a row, and a new goal is connected to the first. In each round every router tells its neighbors what it knows. The first knows the goal already. After how many rounds does the sixth know it?",
+          "number": 5,
+          "unit": "rounds",
+          "hint": "How many routers does the news have to reach after the first?",
+          "why": "One router further in each round: 2nd, 3rd, 4th, 5th, 6th."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A router hears from its neighbors: 7 steps, 6 steps and 9 steps to a goal. How many steps does it write down?",
+          "number": 7,
+          "unit": "steps",
+          "hint": "Take the best neighbor, then go to it.",
+          "why": "6 + 1 = 7. That the first neighbor says 7 too is chance."
+        },
+        {
+          "ask": "Two neighbors both say that they are 2 steps from a goal. What is true for the router between them?",
+          "options": [
+            "It is 4 steps away",
+            "It is 3 steps away, and either neighbor will do",
+            "It can't decide, so it sends nothing"
+          ],
+          "right": 1,
+          "why": [
+            "A packet goes through one of them, not through both: 2 + 1 = 3.",
+            "Both ways are equally long. Routers then keep one, or use both.",
+            "Any fixed choice works, such as the one that it heard first."
+          ]
+        },
+        {
+          "ask": "A router is 6 steps from a goal. A new line joins it to a router that is 2 steps from the goal. How many steps does it save?",
+          "number": 3,
+          "unit": "steps",
+          "hint": "What is its new number?",
+          "why": "The new number is 2 + 1 = 3, and 6 − 3 = 3."
+        },
+        {
+          "ask": "In a protocol, routers tell their neighbors their table every 30 seconds, all at the same moment. How long can it take at most until news has gone 4 routers further?",
+          "number": 120,
+          "unit": "s",
+          "hint": "One router further each time.",
+          "why": "4 · 30 s = 120 s. In practice, routers also tell of changes at once."
+        },
+        {
+          "ask": "A router knows a goal at 5 steps through neighbor P. Now P itself says: \"I am 7 steps from it.\" What is right?",
+          "options": [
+            "Keep 5, since it is less",
+            "Write down 8",
+            "Forget the goal"
+          ],
+          "right": 1,
+          "why": [
+            "The 5 came from P's old number, which no longer holds.",
+            "What the neighbor on the way says counts, even if it is worse: 7 + 1 = 8.",
+            "There is still a way, only a longer one."
+          ]
+        },
+        {
+          "ask": "What does a router tell its neighbors in distance-vector routing?",
+          "options": [
+            "A map of all lines",
+            "Goals, and how far it is from each",
+            "The packets that it has sent"
+          ],
+          "right": 1,
+          "why": [
+            "Another kind of routing does that.",
+            "From these numbers each neighbor works out its own.",
+            "Packets are sent on, not reported."
+          ]
+        }
+      ],
+      "sources": [
+        "RFC 2453: RIP Version 2, sections 3.4, 3.8 and 3.9.2"
+      ]
+    },
+    {
+      "id": "routers-map",
+      "title": "Everybody has the whole map",
+      "about": "Break a line, and follow a packet while the news spreads",
+      "minutes": 5,
+      "plain": "Link-state routing",
+      "also": [
+        "ospf",
+        "is-is",
+        "link state",
+        "micro-loop",
+        "routing loop",
+        "convergence",
+        "why does the internet drop out for a second",
+        "ttl"
+      ],
+      "needs": [
+        "routers-neighbors",
+        "shortest-way"
+      ],
+      "guess": {
+        "ask": "A line in a network breaks. All routers have a map, and a note about the break is sent to all. What happens to packets in the short time until all have it?",
+        "options": [
+          "They all arrive, as they did before the break",
+          "Some can go back and forth between two routers",
+          "They wait in the routers until all is settled"
+        ],
+        "right": 1,
+        "then": "One router has the new map and sends the packet back. The other still has the old one and returns it."
+      },
+      "move": {
+        "visual": "computers-routers-map",
+        "say": "Six routers with the same map. The number at a line is its cost, and each router sends along the cheapest way to Z. Then the line from A to Z breaks. Pull the [e:time], and the [e:packet].",
+        "tasks": [
+          {
+            "check": "round",
+            "ask": "Pull the time on until the packet goes in circles.",
+            "done": "One router has the [d:new map] and sends the packet back. Its neighbor still has the [b:old map] and returns it."
+          },
+          {
+            "check": "all",
+            "ask": "Now go on until every router has the note.",
+            "done": "All count on the same map again, and the packet arrives from every router. From A, B and C it takes the long way round."
+          },
+          {
+            "check": "other",
+            "ask": "Go back to a moment when only some have the new map. Pull the packet to a router from which it arrives all the same.",
+            "done": "From here the cheapest way never used the broken line. So it makes no difference who has which map."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Here each router tells **everybody** which lines it has and what they cost. It sends a note to its neighbors, and they send it on. So all routers have the same map, and each works out [[shortest-way|the shortest way]] on it for itself.",
+          "That works because all count alike on the same map. If a router sends a packet to its neighbor, the neighbor sends it on along the same way, and not back.",
+          "When a line breaks, a note runs through the network. Until it has reached everybody, there are two maps, and packets can go in circles between an [b:old] and a [d:new] one. Each packet has a counter that ends this."
+        ],
+        "terms": [
+          [
+            "Link-state routing",
+            "All routers have the same map of the lines, and each works out its ways alone"
+          ],
+          [
+            "Flooding",
+            "Sending a note to all neighbors, who send it on to theirs"
+          ],
+          [
+            "Convergence",
+            "The time until all routers agree again after a change"
+          ]
+        ],
+        "more": [
+          "Two protocols of this kind are OSPF and IS-IS. They are used inside one network: that of a company, a university or a provider. In very large ones the map is divided into areas.",
+          "In the drawing the note needs one moment for each line, and working out the new way takes no time. In reality both differ from router to router, and the circles can come in another order.",
+          "The counter in a packet is called TTL, or hop limit. Each router takes one off, and at 0 the packet is thrown away."
+        ]
+      },
+      "keep": "If all routers have the same map, each can work out its way alone. While a change is still spreading, two maps can send a packet in circles.",
+      "questions": [
+        {
+          "ask": "From C there are two ways to Z: over B and A with the costs 1, 1 and 1, or over D and E with the costs 2, 1 and 2. The line from A to Z breaks. By how much does the cost from C to Z go up?",
+          "number": 2,
+          "hint": "What does each of the two ways cost in all?",
+          "why": "It was 3, and the other way costs 5: 5 − 3 = 2."
+        },
+        {
+          "ask": "All routers in a network work out the shortest ways on the same map. Why don't packets go in circles then?",
+          "options": [
+            "Because one router is the boss of the others",
+            "Because each router on a shortest way sends the packet closer to the goal",
+            "Because each line can be used only once"
+          ],
+          "right": 1,
+          "why": [
+            "There is none. Each works out its own way.",
+            "What is left of the way gets less at each step, so no router is met twice.",
+            "Nothing forbids that. It doesn't happen, because a circle is never the shortest way."
+          ]
+        },
+        {
+          "ask": "A router notices that one of its lines is broken. In a network where all have a map, whom does it tell?",
+          "options": [
+            "Nobody, it waits for questions",
+            "Only the router at the other end",
+            "Its neighbors, who tell theirs, and so on"
+          ],
+          "right": 2,
+          "why": [
+            "Then the others would go on sending to the broken line.",
+            "That one has noticed it too. All others need to know as well.",
+            "So the note reaches everybody that can still be reached."
+          ]
+        },
+        {
+          "ask": "A packet with its counter at 64 goes back and forth between two routers. Each time it comes to a router, that router takes one off. How many times has it come to a router when the counter is at 0?",
+          "number": 64,
+          "unit": "times",
+          "hint": "One off each time.",
+          "why": "After 64 times it is thrown away. So a circle can't fill the network with the same packets forever."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Router P has the new map and router Q the old one. P sends packets for a goal to Q, and Q sends them to P. What ends this?",
+          "options": [
+            "Q gets the note, too",
+            "P sends faster",
+            "The packet is made smaller"
+          ],
+          "right": 0,
+          "why": [
+            "Then both count on the same map.",
+            "Q would return them faster, too.",
+            "Its size doesn't matter for the way."
+          ]
+        },
+        {
+          "ask": "Two ways lead to a goal. One has the costs 10, 10 and 10, the other 5, 5, 5, 5 and 5. What does the cheaper one cost?",
+          "number": 25,
+          "hint": "Add up each way. The number of lines doesn't count.",
+          "why": "3 · 10 = 30 and 5 · 5 = 25. The way with more lines is the cheaper one."
+        },
+        {
+          "ask": "What is the difference between telling only the neighbors about distances and giving everybody the map?",
+          "options": [
+            "With the map, each router works out its ways from all lines itself",
+            "With the map, no messages are needed",
+            "With the map, packets go faster through a line"
+          ],
+          "right": 0,
+          "why": [
+            "In the other kind it takes over what its neighbors have worked out.",
+            "Each change has to be told to everybody.",
+            "The line stays as fast as it is."
+          ]
+        },
+        {
+          "ask": "A note goes from router to router, and each passes it on after 20 ms. The router that notices the break sends at once, and the farthest router is 6 lines away from it. After how many ms does the note get there, if the lines themselves take no time?",
+          "number": 100,
+          "unit": "ms",
+          "hint": "How many routers on the way have to pass it on?",
+          "why": "Five routers lie between: 5 · 20 ms = 100 ms."
+        },
+        {
+          "ask": "A company wants its traffic to avoid a slow line as long as another way works. What can it do in a network where lines have costs?",
+          "options": [
+            "Give the slow line a high cost",
+            "Give the slow line the cost 0",
+            "Pull the plug of the slow line"
+          ],
+          "right": 0,
+          "why": [
+            "Then it is used only when all other ways cost more or are broken.",
+            "Then it would be the favorite.",
+            "Then it isn't there when the other way fails."
+          ]
+        },
+        {
+          "ask": "Why does each packet have a counter that goes down at every router?",
+          "options": [
+            "To measure how large it is",
+            "So that it doesn't go in circles forever",
+            "So that it arrives in order"
+          ],
+          "right": 1,
+          "why": [
+            "Its length stands in another place.",
+            "At 0 it is thrown away, whatever the maps say.",
+            "Numbers on the bytes do that."
+          ]
+        }
+      ],
+      "sources": [
+        "RFC 2328: OSPF Version 2, sections 1.1, 2.2 and 4",
+        "RFC 5715: A Framework for Loop-Free Convergence, sections 1 and 2"
+      ]
+    },
+    {
+      "id": "routers-bad-news",
+      "title": "Bad news travels slowly",
+      "about": "Break a line, and watch three routers count up together",
+      "minutes": 5,
+      "plain": "Counting to infinity",
+      "also": [
+        "count to infinity",
+        "split horizon",
+        "rip 16 hops",
+        "routing loop",
+        "poison reverse",
+        "distance vector problem"
+      ],
+      "needs": [
+        "routers-neighbors"
+      ],
+      "guess": {
+        "ask": "Routers tell each other only how many steps they are from a goal. The only line to the goal breaks. What do they do?",
+        "options": [
+          "They all notice at once that it can't be reached",
+          "They think for a while that a neighbor still knows a way",
+          "They take a longer way around the broken line"
+        ],
+        "right": 1,
+        "then": "A neighbor still says \"2 steps from me\", and doesn't say that this way led over the broken line. There is no longer way."
+      },
+      "move": {
+        "visual": "computers-routers-bad-news",
+        "say": "The only way from A, B and C to Z was the line at A, and it has broken. In each round every router tells those beside it how many steps it is from Z. Pull the [e:round] to the right.",
+        "tasks": [
+          {
+            "check": "end",
+            "ask": "Pull on until all three say that there is no way.",
+            "done": "14 rounds. A believed B, B believed A, and each added 1. Only the [c:limit] of 16 ended it."
+          },
+          {
+            "check": "low",
+            "ask": "Pull the [c:limit] down until it is over by round 6.",
+            "done": "It ends sooner. But now a goal that is really so many steps away counts as out of reach too."
+          },
+          {
+            "check": "source",
+            "ask": "Put the limit back to 16, and choose **Not back to its source**. It should be over by round 6 again.",
+            "done": "After 2 rounds all know it. B no longer tells A about a way that leads through A."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "When the line breaks, A knows that its own way is gone. But B still says: \"I am 2 steps from Z.\" A can't tell that this way led through A itself. So A writes down 3, then B writes down 4, and so on. This is called **counting to infinity**.",
+          "Since it would never end, there is a [c:number that means \"no way\"]. In one old protocol it is 16. So no way in such a network can be longer than 15 steps.",
+          "A second rule helps more: a router doesn't tell a neighbor about a way that it has from this neighbor. This is called **split horizon**."
+        ],
+        "terms": [
+          [
+            "Counting to infinity",
+            "Two or more routers take a lost way from each other again and again, each time one step longer"
+          ],
+          [
+            "Split horizon",
+            "Not telling a way back to the neighbor from which it came"
+          ]
+        ],
+        "more": [
+          "In RIP a router tells its neighbors its table every 30 seconds. With nothing else, 14 rounds would be 7 minutes. So it also tells of a change almost at once.",
+          "Split horizon prevents circles between two routers. With three in a ring, the false news can still come back by the other side, and the limit has to end it.",
+          "The drawing lets all speak at the same moment. In reality they speak one after another, and the numbers go up in another order."
+        ]
+      },
+      "keep": "Routers that hear only distances can believe for a while in a way that is gone, because a neighbor still tells them of it.",
+      "questions": [
+        {
+          "ask": "Router A has lost its way to a goal. Its neighbor B says: \"I am 4 steps from it\", but B's way led through A. What does A write down, if it knows nothing else?",
+          "options": [
+            "No way",
+            "5 steps",
+            "4 steps"
+          ],
+          "right": 1,
+          "why": [
+            "It can't know that B's way is its own old one.",
+            "It adds 1 to what B says. The way doesn't exist.",
+            "The step to B comes on top."
+          ]
+        },
+        {
+          "ask": "In a network, 16 steps mean \"out of reach\". How many steps can the longest way have that is still used?",
+          "number": 15,
+          "unit": "steps",
+          "hint": "Which number is the last one before it?",
+          "why": "16 already stands for \"no way\", so 15 is the most."
+        },
+        {
+          "ask": "Two routers count each other up. In each round their numbers grow by 1 on average, and they begin at 3. After how many rounds have they reached 16?",
+          "number": 13,
+          "unit": "rounds",
+          "hint": "How much is missing?",
+          "why": "16 − 3 = 13. With 30 seconds for a round this would be more than 6 minutes."
+        },
+        {
+          "ask": "What does the rule \"don't tell a way back to where you have it from\" prevent?",
+          "options": [
+            "That a line breaks",
+            "That two neighbors take a lost way from each other",
+            "That packets are lost at the break"
+          ],
+          "right": 1,
+          "why": [
+            "No rule for messages can do that.",
+            "B is silent toward A about a way through A. So A hears of no other way and gives up.",
+            "Until the routers know of it, packets still go there."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Why not set the number that means \"out of reach\" very high, such as 1000?",
+          "options": [
+            "Routers can't count so far",
+            "Counting up to it would take much longer",
+            "Then no goal would be reached"
+          ],
+          "right": 1,
+          "why": [
+            "They can without trouble.",
+            "While they count, packets for the lost goal go in circles.",
+            "All real ways would work as before."
+          ]
+        },
+        {
+          "ask": "Good news travels fast in such a network, and bad news slowly. Why?",
+          "options": [
+            "A lost way seems to live on at a neighbor",
+            "Bad news is sent out less often",
+            "Bad news needs longer messages"
+          ],
+          "right": 0,
+          "why": [
+            "A better number wins at once. A worse one has to grow step by step.",
+            "Every message goes out in the same rhythm.",
+            "Both messages are equally long."
+          ]
+        },
+        {
+          "ask": "Messages go out every 30 seconds, and it takes 14 rounds until all give up a lost goal. How many minutes is that?",
+          "number": 7,
+          "unit": "min",
+          "hint": "How many seconds in all?",
+          "why": "14 · 30 s = 420 s, and 420 ÷ 60 = 7."
+        },
+        {
+          "ask": "You hear from a friend that a shop is open. The friend has it from you, and you said it last week. What is the same mistake as in routers that count up?",
+          "options": [
+            "Taking your own old news for fresh news",
+            "Asking too few friends",
+            "Believing only what you see"
+          ],
+          "right": 0,
+          "why": [
+            "A router, too, can't tell from a number where it came from.",
+            "With more friends, the old news could come back by more ways.",
+            "That would have avoided it."
+          ]
+        },
+        {
+          "ask": "A router has its way to a goal from neighbor P. To whom does it tell this way under split horizon?",
+          "options": [
+            "To nobody",
+            "To all neighbors but P",
+            "Only to P"
+          ],
+          "right": 1,
+          "why": [
+            "Then the others would never learn of it.",
+            "P doesn't need it: the way leads through P.",
+            "For P it would be a way back to itself."
+          ]
+        },
+        {
+          "ask": "In a network the limit is 16. A router is 12 steps from a goal. A row of new routers is added behind it, each one step further. How many of them can still reach the goal?",
+          "number": 3,
+          "unit": "routers",
+          "hint": "Which distances are still allowed?",
+          "why": "13, 14 and 15 steps. The next would be at 16."
+        }
+      ],
+      "sources": [
+        "RFC 2453: RIP Version 2, sections 3.2, 3.4 and 3.8 to 3.10"
+      ]
+    },
+    {
+      "id": "routers-networks",
+      "title": "Networks of networks",
+      "about": "Pull networks up and down, and see who carries for whom",
+      "minutes": 5,
+      "plain": "Peering and transit",
+      "also": [
+        "bgp",
+        "autonomous system",
+        "peering",
+        "transit",
+        "internet exchange",
+        "who owns the internet",
+        "tier 1",
+        "valley-free",
+        "isp"
+      ],
+      "needs": [
+        "packets-and-routers"
+      ],
+      "guess": {
+        "ask": "The internet is made of very many networks with different owners. Two of them are joined only through a third. Does the third carry their traffic?",
+        "options": [
+          "Yes, every network has to",
+          "Only if somebody pays it for that, as a rule",
+          "Only if it is the shortest way"
+        ],
+        "right": 1,
+        "then": "Nobody has to. A network mostly carries for others when at least one of the two sides is its customer."
+      },
+      "move": {
+        "visual": "computers-routers-networks",
+        "say": "Five networks with an owner each. Of two that are joined, the **lower** one pays the upper one, as the [b:coins] show. Two at the same height pay each other nothing. Pull North, Lake and South up or down.",
+        "tasks": [
+          {
+            "check": "paid",
+            "ask": "Lake won't carry from North to South. Find heights at which the packet gets from Home to Site.",
+            "done": "Lake carries now, because it is paid by at least one of the two sides."
+          },
+          {
+            "check": "equal",
+            "ask": "Lay the line from North to South. Put both at the same height, so that neither pays the other.",
+            "done": "The packet takes the direct line, and no coin is on it. Both networks gain from it, as they bring each other their own customers."
+          },
+          {
+            "check": "earns",
+            "ask": "Keep the direct line, but let South be paid for it.",
+            "done": "South stands above North, so North is its customer now. The packet still takes the direct line, but now it costs North something."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Inside one network, [[routers-map|all routers count on the same map]]. Between networks each owner decides what to carry. A network tells its neighbors which addresses can be reached through it, and leaves out what it doesn't want to carry.",
+          "A **customer** pays its **provider** for the way to everywhere. Two **peers** mostly pay each other nothing, and exchange only the traffic of their own customers.",
+          "So, as a rule, a network carries for others only if at least one of the two sides pays it. Such a way goes up, perhaps once across, and then down again."
+        ],
+        "terms": [
+          [
+            "Autonomous system",
+            "A network with its own rules for its ways"
+          ],
+          [
+            "Provider",
+            "A network that is paid for the way to all others"
+          ],
+          [
+            "Peers",
+            "Two networks that exchange their customers' traffic"
+          ],
+          [
+            "BGP",
+            "Border Gateway Protocol, in which networks announce what they reach"
+          ]
+        ],
+        "more": [
+          "Heights are a picture for who pays whom. Real contracts have more kinds: some peers do pay, and some lines are used only when another fails.",
+          "North has two ways here. It prefers one through a customer to one through a peer, and that to one through a provider. Between equal ones the shorter way counts. This is a common rule, but no network has to follow it."
+        ]
+      },
+      "keep": "The internet has no boss. Each network decides what it carries, and as a rule it carries for others only if one of the two sides pays it.",
+      "questions": [
+        {
+          "ask": "A small network is a customer of two providers. Should traffic from one provider to the other go through it?",
+          "options": [
+            "Yes, every network has to help the others",
+            "No, it would work for both and pay them too",
+            "Yes, whenever it is the shortest way"
+          ],
+          "right": 1,
+          "why": [
+            "Its lines would be filled with the traffic of others.",
+            "It is paid by neither. So it tells each provider only about its own addresses.",
+            "Length isn't what decides here. Each network sets its own rules."
+          ]
+        },
+        {
+          "ask": "Two networks of about the same size send each other a lot of traffic, so far through a provider that both pay. What do they gain from a direct line?",
+          "options": [
+            "They pay the provider for less traffic",
+            "They can read each other's packets for the first time",
+            "They no longer need addresses"
+          ],
+          "right": 0,
+          "why": [
+            "What goes over the direct line doesn't have to be paid to the provider.",
+            "Packets between them were readable at their ends before, too.",
+            "The addresses stay as they are."
+          ]
+        },
+        {
+          "ask": "P and Q are peers, and Q and R are peers. Nobody pays anybody. Does Q carry from P to R, as a rule?",
+          "options": [
+            "Yes, peers help each other",
+            "No, neither side pays Q",
+            "Only at night"
+          ],
+          "right": 1,
+          "why": [
+            "They exchange only what comes from and goes to their own customers.",
+            "Q gives P only the ways to its own customers, and R isn't one.",
+            "The time of day isn't part of the rule."
+          ]
+        },
+        {
+          "ask": "Ten networks each want a direct line to every other one. How many lines is that?",
+          "number": 45,
+          "unit": "lines",
+          "hint": "Each of the 10 has 9 others, and each line has two ends.",
+          "why": "10 · 9 ÷ 2 = 45. Instead, they can meet in one place, an internet exchange, with one line each."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A network has a customer, a peer and a provider, and all three offer a way to the same goal. Which one does it prefer, as a rule?",
+          "options": [
+            "The one through the provider",
+            "The one through the peer",
+            "The one through the customer"
+          ],
+          "right": 2,
+          "why": [
+            "It would have to pay for that one.",
+            "It costs nothing, but another one brings in money.",
+            "For this traffic it is paid."
+          ]
+        },
+        {
+          "ask": "Who decides which way a packet takes through the whole internet?",
+          "options": [
+            "One office for the whole world",
+            "The sender's computer",
+            "Each network on the way, for its own part"
+          ],
+          "right": 2,
+          "why": [
+            "There are offices that give out addresses, but none that chooses ways.",
+            "It hands the packet to its router and no more.",
+            "Each chooses to whom it hands the packet next."
+          ]
+        },
+        {
+          "ask": "Six networks meet at an exchange, and each has one line to it. Without the exchange each pair would need a line of its own. How many lines do they save?",
+          "number": 9,
+          "unit": "lines",
+          "hint": "How many pairs are there among six?",
+          "why": "6 · 5 ÷ 2 = 15 pairs, and 15 − 6 = 9."
+        },
+        {
+          "ask": "What does a provider tell the other networks about its customer's addresses?",
+          "options": [
+            "Nothing, they are secret",
+            "That they can be reached through it",
+            "That they are its own property"
+          ],
+          "right": 1,
+          "why": [
+            "Then nobody could send anything to the customer.",
+            "That is what the customer pays for.",
+            "The customer has them. The provider shows a way."
+          ]
+        },
+        {
+          "ask": "A network announces to one provider the ways that it has from another provider. What can happen?",
+          "options": [
+            "Much traffic of others flows through its lines",
+            "Its own addresses are deleted",
+            "Nothing at all"
+          ],
+          "right": 0,
+          "why": [
+            "This has happened by mistake, and the lines were too small for it. It is called a route leak.",
+            "They stay announced as before.",
+            "The provider may well prefer a way through a customer, and so use it."
+          ]
+        },
+        {
+          "ask": "A packet goes from a customer up to its provider, then across to a peer of that provider. Where can it go next, as a rule?",
+          "options": [
+            "Down to a customer of the peer",
+            "Across to another peer of the peer",
+            "Up to a provider of the peer"
+          ],
+          "right": 0,
+          "why": [
+            "For that customer the peer is paid.",
+            "Neither side would pay for this.",
+            "There the peer would even have to pay itself."
+          ]
+        }
+      ],
+      "sources": [
+        "RFC 4271: A Border Gateway Protocol 4 (BGP-4), sections 1.1 and 3",
+        "L. Gao and J. Rexford: Stable Internet Routing Without Global Coordination, IEEE/ACM Transactions on Networking, 2001",
+        "RFC 7908: Problem Definition and Classification of BGP Route Leaks, sections 2 and 3"
+      ]
+    },
+    {
+      "id": "routers-not-theirs",
+      "title": "A route that isn't theirs",
+      "about": "Place checks so that a wrong announcement gets nowhere",
+      "minutes": 5,
+      "plain": "Route origin validation (RPKI)",
+      "also": [
+        "bgp hijack",
+        "rpki",
+        "roa",
+        "route leak",
+        "why was a site unreachable",
+        "internet outage",
+        "route hijacking protection",
+        "prefix"
+      ],
+      "needs": [
+        "routers-networks",
+        "addresses-longest-match"
+      ],
+      "guess": {
+        "ask": "A network announces by mistake: \"These addresses are here with me\", but they belong to another. What happens without any check?",
+        "options": [
+          "Nothing, as the owner was first",
+          "Some networks send their traffic to the wrong place",
+          "The internet stops for everybody"
+        ],
+        "right": 1,
+        "then": "Whoever hears the wrong announcement and finds that way better follows it. The others still send to the right place."
+      },
+      "move": {
+        "visual": "computers-routers-not-theirs",
+        "say": "Each cell is a network. It sends packets for a block of addresses to the [d:owner], or to one that announces the block [c:by mistake], whichever is nearer. Tap a network to let it [e:check].",
+        "tasks": [
+          {
+            "check": "fewer",
+            "ask": "Let the owner sign. Then find **one** network whose check protects several others besides itself.",
+            "done": "The wrong announcement doesn't get past it. So those behind it are protected too, though they don't check anything."
+          },
+          {
+            "check": "none",
+            "ask": "Use all three checks so that no other network is wrong.",
+            "done": "All the neighbors of the faulty network check now. The mistake is stopped where it begins."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Networks believe each other. If one announces addresses that aren't its own, its neighbors pass that on, and part of the traffic goes astray. Often it is a mistake, sometimes not. In February 2008 a wrong announcement led traffic for a large video site astray for about two hours.",
+          "What helps is a note and a check. The **owner** of a block signs which network may announce it. Other **networks check** what they hear against such notes, and throw away what doesn't fit.",
+          "If all neighbors of the faulty network check, the mistake gets nowhere. So a provider should accept from a customer only addresses that are really the customer's."
+        ],
+        "terms": [
+          [
+            "Origin validation",
+            "Checking whether a network may announce the addresses that it announces"
+          ],
+          [
+            "ROA",
+            "Route origin authorization: the owner's signed note"
+          ],
+          [
+            "RPKI",
+            "The keys behind these notes"
+          ]
+        ],
+        "more": [
+          "Here the shorter way counts, and the owner's if both are equal. In reality, contracts come first: [[routers-networks]]. A network that checks can be left without a way.",
+          "If a wrong announcement is for a smaller block than the right one, even networks beside the owner follow it, since [[addresses-longest-match|the longest match wins]]. So it was in 2008. The note therefore also says how small the parts may be. All this helps mostly against mistakes."
+        ]
+      },
+      "keep": "A wrong announcement is stopped where somebody checks it against a note that the owner of the addresses has signed.",
+      "questions": [
+        {
+          "ask": "The owner of some addresses has signed who may announce them. But no other network looks at such notes. What does the note do then?",
+          "options": [
+            "It stops wrong announcements",
+            "Nothing, as long as nobody checks",
+            "It makes the way shorter"
+          ],
+          "right": 1,
+          "why": [
+            "A note stops nothing by itself. Somebody has to act on it.",
+            "Both belong together: the note and the check.",
+            "It says nothing about ways."
+          ]
+        },
+        {
+          "ask": "A network checks announcements, and hears one for addresses whose owner has signed nothing. What can it find out?",
+          "options": [
+            "That the announcement is right",
+            "That the announcement is wrong",
+            "Neither"
+          ],
+          "right": 2,
+          "why": [
+            "For that it would need a note that fits.",
+            "A missing note isn't a sign of a mistake. Many blocks were without one for years.",
+            "There is nothing to compare with. Such announcements are mostly accepted."
+          ]
+        },
+        {
+          "ask": "The right announcement is for a block of 1024 addresses, a wrong one for 256 of them. Which one do routers follow for these 256, if nobody checks?",
+          "options": [
+            "The one for the smaller block",
+            "The one for the larger block",
+            "Each in turn"
+          ],
+          "right": 0,
+          "why": [
+            "The more exact line wins, however far away it leads.",
+            "It is used for the other 768 addresses.",
+            "For one address a router's table has one best line."
+          ]
+        },
+        {
+          "ask": "27 networks send to an address block. Without a check, 10 of them send to the wrong place. One check brings this down to 5. What percentage of the 27 are still wrong? Round to a whole number.",
+          "number": 19,
+          "unit": "%",
+          "hint": "5 of 27 as a share.",
+          "why": "5 ÷ 27 ≈ 0.185, so about 19%.",
+          "within": 0.5
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A network is joined to the internet through one provider only, and makes a wrong announcement. Where does a single check protect the most others?",
+          "options": [
+            "At this provider",
+            "As far away from it as possible",
+            "At the owner of the addresses"
+          ],
+          "right": 0,
+          "why": [
+            "What the provider doesn't pass on, nobody else hears.",
+            "By then most others have heard it.",
+            "The owner knows its own addresses. It isn't the one misled."
+          ]
+        },
+        {
+          "ask": "A provider knows which addresses its customer has. The customer also announces some that belong to somebody else. What should the provider do?",
+          "options": [
+            "Pass on everything, the customer pays",
+            "Pass on only those that the customer really has",
+            "Cut the customer off for a year"
+          ],
+          "right": 1,
+          "why": [
+            "Then it would spread the mistake.",
+            "So the mistake ends at the first step.",
+            "The rest of the customer's announcements are right, and it needs its connection."
+          ]
+        },
+        {
+          "ask": "What does a check of the announcing network NOT tell?",
+          "options": [
+            "Whether this network may announce the block",
+            "Whether the owner has signed a note",
+            "Whether all networks on the way are honest"
+          ],
+          "right": 2,
+          "why": [
+            "That is what it compares.",
+            "It finds that out when it looks for the note.",
+            "It looks only at the beginning of the way."
+          ]
+        },
+        {
+          "ask": "A block has 1024 addresses. A wrong announcement covers 256 of them. What percentage of the block is that?",
+          "number": 25,
+          "unit": "%",
+          "hint": "How many times does 256 go into 1024?",
+          "why": "256 · 4 = 1024, so it is a quarter."
+        },
+        {
+          "ask": "By a mistake in the network, your traffic to a site goes astray. What still protects your password on a page with https?",
+          "options": [
+            "Whoever gets it normally has no valid certificate for the site's name",
+            "The wrong network is too far away to read it",
+            "Nothing can"
+          ],
+          "right": 0,
+          "why": [
+            "So the browser warns you. Don't go on past such a warning.",
+            "The distance doesn't protect anything.",
+            "The certificate is checked apart from the way that packets take."
+          ]
+        },
+        {
+          "ask": "Why do networks believe a wrong announcement at all, when nobody checks?",
+          "options": [
+            "Because they only see what a neighbor tells them",
+            "Because the wrong network is the largest",
+            "Because the addresses are encrypted"
+          ],
+          "right": 0,
+          "why": [
+            "A message about a way looks the same, whether it is right or not.",
+            "A small one can do it, too.",
+            "Addresses on packets are readable. Routers need them."
+          ]
+        }
+      ],
+      "sources": [
+        "RFC 6811: BGP Prefix Origin Validation, sections 2, 5 and 6",
+        "RFC 9582: A Profile for Route Origin Authorizations (ROAs)",
+        "RFC 7454: BGP Operations and Security, sections 6.1.2 and 6.2.2",
+        "RFC 7908: Problem Definition and Classification of BGP Route Leaks, section 2",
+        "RIPE NCC: YouTube Hijacking, a RIPE NCC RIS case study, 2008"
+      ]
+    }
+  ]
+}
