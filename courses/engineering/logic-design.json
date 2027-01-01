@@ -1,0 +1,810 @@
+{
+  "id": "logic-design",
+  "title": "Digital electronics",
+  "about": "From a truth table to circuits that remember, count and decide",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "logic-karnaugh",
+      "title": "A table that shows what to leave out",
+      "about": "The Karnaugh map, from 16 letters to 4",
+      "minutes": 5,
+      "guess": {
+        "ask": "The lower left bar of a digit lights for 0, 2, 6 and 8. How much logic is that?",
+        "options": [
+          "A gate for each digit",
+          "Two ANDs, an OR and two NOTs",
+          "A processor"
+        ],
+        "right": 1,
+        "then": "A map of the truth table shows which inputs don't matter."
+      },
+      "move": {
+        "visual": "engineering-logic-karnaugh",
+        "say": "Each cell is one number, as four bits A B C D. Tap cells to choose a group. The gates below follow.",
+        "tasks": [
+          {
+            "check": "pair",
+            "ask": "Tap the ones of cells 2 and 6.",
+            "done": "B is 0 in one and 1 in the other, so it drops out."
+          },
+          {
+            "check": "four",
+            "ask": "Take in the two **x** of this column, and keep the group.",
+            "done": "They are no digits, so they may count as ones. Two letters are left."
+          },
+          {
+            "check": "all",
+            "ask": "Cover the other ones with one group of four.",
+            "done": "The corners are neighbors: the map goes on over its edges. 4 letters are left of 16."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "In a **Karnaugh map** neighbors differ in exactly one input. That is why the rows and columns go 00, 01, 11, 10.",
+          "A group of 2, 4, 8 or 16 cells in a block is one AND gate (a **product term**). Each doubling drops one input. A line over a letter means NOT. The terms are joined by an OR.",
+          "The aim: cover all ones with as few groups as possible, each as large as possible. Groups may overlap. An **x** is a case that never comes (a **don't-care**), and may be covered or not."
+        ],
+        "formula": [
+          "\\bar{A} \\cdot B \\cdot C \\cdot \\bar{D} + \\bar{A} \\cdot \\bar{B} \\cdot C \\cdot \\bar{D}",
+          "= \\bar{A} \\cdot C \\cdot \\bar{D} \\cdot (B + \\bar{B}) = \\bar{A} \\cdot C \\cdot \\bar{D}",
+          "\\text{bar} = \\a{C \\cdot \\bar{D}} + \\c{\\bar{B} \\cdot \\bar{D}}"
+        ],
+        "more": [
+          "If the code 10 comes after all, this circuit lights the bar, as it took the x for a 1. Above about five inputs, programs do this work with other methods."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a map for 4 inputs, a group covers 8 cells. How many letters are in its term?",
+          "number": 1,
+          "hint": "A single cell has 4 letters. Each doubling drops one.",
+          "why": "1 cell has 4 letters, 2 have 3, 4 have 2, and 8 have 1."
+        },
+        {
+          "ask": "Why are the columns in the order 00, 01, 11, 10?",
+          "options": [
+            "Because that is how binary numbers are counted",
+            "So that neighbors differ in one bit only",
+            "So that all ones are next to each other"
+          ],
+          "right": 1,
+          "why": [
+            "Counting goes 00, 01, 10, 11.",
+            "From 01 to 10 two bits would change, and the two cells couldn't be joined.",
+            "Where the ones are depends on the function."
+          ]
+        },
+        {
+          "ask": "What is left of $A \\cdot B \\cdot C + A \\cdot \\bar{B} \\cdot C$?",
+          "options": [
+            "$A \\cdot B \\cdot C$",
+            "$B$",
+            "$A \\cdot C$"
+          ],
+          "right": 2,
+          "why": [
+            "That leaves out the second case.",
+            "B is the one that drops out.",
+            "B is 1 in one term and 0 in the other, so it doesn't matter."
+          ]
+        },
+        {
+          "ask": "Which of these can't be one group in a map of 4 by 4?",
+          "options": [
+            "Three cells in a row",
+            "The four corners",
+            "The first and the last cell of a row"
+          ],
+          "right": 0,
+          "why": [
+            "Only 1, 2, 4, 8 or 16 cells make one term.",
+            "The map goes on over its edges, so they are neighbors.",
+            "They differ in one bit: 00 and 10."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many rows does a truth table with 6 inputs have?",
+          "number": 64,
+          "hint": "Each input doubles the number.",
+          "why": "$2^6 = 64$."
+        },
+        {
+          "ask": "A digit from 0 to 9 comes in 4 bits. How many of the 16 codes never come?",
+          "number": 6,
+          "hint": "16 − 10",
+          "why": "10 to 15, so 6. All of them are don't-cares."
+        },
+        {
+          "ask": "A function of 4 inputs has 12 ones, in three rows of the map. Each pair of neighboring rows is one group. How many letters does the circuit have in all?",
+          "number": 2,
+          "hint": "3 rows take 2 groups of 8 cells.",
+          "why": "A group of 8 has 1 letter, and two groups that share a row cover 3 rows: 2 letters."
+        },
+        {
+          "ask": "What is $A + \\bar{A} \\cdot B$?",
+          "options": [
+            "$A + B$",
+            "$A \\cdot B$",
+            "$B$"
+          ],
+          "right": 0,
+          "why": [
+            "If A is 1 it is 1 either way. If A is 0 it is B.",
+            "For A = 1 and B = 0 the result is 1.",
+            "For A = 1 and B = 0 the result is 1."
+          ]
+        },
+        {
+          "ask": "A term in a map for 4 inputs has 3 letters. How many cells does its group cover?",
+          "number": 2,
+          "unit": "cells",
+          "hint": "4 letters are 1 cell.",
+          "why": "One input is missing and may be 0 or 1, so 2 cells."
+        },
+        {
+          "ask": "For which digits is $C \\cdot \\bar{D}$ equal to 1? C is worth 2 and D is worth 1.",
+          "options": [
+            "1 and 5",
+            "2 and 6",
+            "3 and 7"
+          ],
+          "right": 1,
+          "why": [
+            "0001 and 0101 have C = 0.",
+            "0010 and 0110. Both have C = 1 and D = 0.",
+            "0011 and 0111 have D = 1."
+          ]
+        }
+      ],
+      "keep": "Two neighboring ones differ in one input, and that input can be left out.",
+      "sources": [
+        "M. M. Mano, M. D. Ciletti, Digital Design, chapter on gate-level minimization",
+        "M. Karnaugh, The map method for synthesis of combinational logic circuits (1953)"
+      ]
+    },
+    {
+      "id": "logic-carry-ahead",
+      "title": "Not waiting for the carry",
+      "about": "Why adding takes time, and how it is cut short",
+      "minutes": 5,
+      "guess": {
+        "ask": "A circuit adds two numbers of 8 bits. Which sum takes it longest?",
+        "options": [
+          "255 + 255",
+          "255 + 1",
+          "128 + 128"
+        ],
+        "right": 1,
+        "then": "Its carry has to run through all 8 places. In 255 + 255 each place makes its own."
+      },
+      "move": {
+        "visual": "engineering-logic-carry",
+        "say": "Tap a place to change its [a:digits]. Its switch passes the [c:carry] on, or makes a 0 or a 1. The [b:bars] show the time.",
+        "tasks": [
+          {
+            "check": "run",
+            "ask": "Tap until it says 255 + 1. The carry from the right runs through all 8 places.",
+            "done": "Each place waits for the one before it. The last digit takes 16 gate delays."
+          },
+          {
+            "check": "ahead",
+            "ask": "The same numbers with \"Look-ahead\".",
+            "done": "All carries come at once: 4 gate delays."
+          },
+          {
+            "check": "cut",
+            "ask": "Back to \"Ripple\". Change one place so that no digit takes longer than 10.",
+            "done": "Two equal digits decide their carry alone, so nobody after them has to wait."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A switch that passes on one of several inputs is a **multiplexer**. In each place the digits set it. With $a \\ne b$ it passes the [c:carry] on ($p$, propagate). With two equal digits it takes their own: 1 + 1 makes a carry ($g$, generate), and 0 + 0 none.",
+          "In the **ripple** adder (see \"Adding with gates\") each place waits for the one before it, so the time grows with the number of bits.",
+          "**Carry look-ahead** asks at once: was a carry made in some place to the right, and do all places in between pass it on? That needs only the digits, so all carries are worked out side by side."
+        ],
+        "formula": [
+          "\\c{c_{k+1}} = g_k + p_k \\cdot \\c{c_k}",
+          "\\c{c_1} = g_0, \\quad \\c{c_2} = g_1 + p_1 \\cdot g_0",
+          "\\c{c_3} = g_2 + p_2 \\cdot g_1 + p_2 \\cdot p_1 \\cdot g_0"
+        ],
+        "terms": [
+          [
+            "Gate delay",
+            "The time until a gate's output follows its inputs. In a modern chip roughly 10 picoseconds"
+          ]
+        ],
+        "more": [
+          "Counted here: 1 delay for g, p or a sum digit, and 2 for a carry. For 8 bits at once the last gates would need 8 inputs, so real circuits look ahead in groups of 4, which takes a few delays more. The carry out of the last place, the 9th digit, isn't drawn."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a ripple adder for n bits the last digit waits for n − 1 carries of 2 gate delays each, and 2 more delays are needed at the ends. How many are that for 32 bits?",
+          "number": 64,
+          "hint": "31 carries, and then the 2 at the ends.",
+          "why": "31 · 2 + 2 = 64, and 16 for 8 bits. So the time grows with the number of bits."
+        },
+        {
+          "ask": "In one place the digits are 1 and 1. What about its carry?",
+          "options": [
+            "It is the same as the one that comes in",
+            "It is 0, as the sum digit is 0",
+            "It is 1, whatever comes from the right"
+          ],
+          "right": 2,
+          "why": [
+            "That holds for 1 and 0.",
+            "The sum digit may be 0 for the very reason that there is a carry.",
+            "1 + 1 is at least 2. So this place needn't wait."
+          ]
+        },
+        {
+          "ask": "What does a multiplexer with 2 data inputs do?",
+          "options": [
+            "It passes on one of them",
+            "It adds them",
+            "It stores them both"
+          ],
+          "right": 0,
+          "why": [
+            "A third input says which. In the adder the digits choose between the carry from the right and their own.",
+            "It works nothing out. It chooses.",
+            "It has no memory. Its output follows its inputs."
+          ]
+        },
+        {
+          "ask": "What is the price of look-ahead?",
+          "options": [
+            "Sometimes a wrong sum",
+            "More and larger gates",
+            "It works for even numbers only"
+          ],
+          "right": 1,
+          "why": [
+            "It works out exactly the same carries, only sooner.",
+            "The formula of each carry is longer than the one before.",
+            "It works for all numbers."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many data inputs can a multiplexer with 3 select inputs choose from?",
+          "number": 8,
+          "hint": "$2^3$",
+          "why": "3 bits name 8 inputs."
+        },
+        {
+          "ask": "A gate delay is 15 ps. An adder has to wait for 16 of them. How many picoseconds is that?",
+          "number": 240,
+          "unit": "ps",
+          "hint": "16 · 15",
+          "why": "16 · 15 = 240 ps."
+        },
+        {
+          "ask": "The slowest sum of a processor takes 250 ps. How many gigahertz can its clock have at most?",
+          "number": 4,
+          "unit": "GHz",
+          "hint": "1 divided by the time. 1 ÷ 1 ps is 1000 GHz.",
+          "why": "$\\frac{1}{250 \\cdot 10^{-12}} = 4 \\cdot 10^9$ Hz = 4 GHz."
+        },
+        {
+          "ask": "0111 + 0001 are added in a ripple adder. Through how many places is the carry from the first place passed on?",
+          "number": 2,
+          "hint": "It is passed on where the digits are 1 and 0.",
+          "why": "The places worth 2 and 4 pass it on. In the place worth 8 both digits are 0, so it ends there."
+        },
+        {
+          "ask": "For $c_3 = g_2 + p_2 g_1 + p_2 p_1 g_0$: how many of the next formula's terms does $c_4$ have?",
+          "number": 4,
+          "unit": "terms",
+          "hint": "$c_4 = g_3 + p_3 \\cdot c_3$",
+          "why": "$g_3$, and each of the 3 terms of $c_3$ times $p_3$: 4 terms."
+        },
+        {
+          "ask": "A carry-select adder works out its upper half twice: once as if a carry came in, and once as if none did. What is left to do when the real carry is known?",
+          "options": [
+            "Add the two results",
+            "Work out the upper half again",
+            "Choose one of the two results"
+          ],
+          "right": 2,
+          "why": [
+            "Only one of them is right.",
+            "That is what doing it twice avoids.",
+            "A row of multiplexers does that in the time of one switch."
+          ]
+        }
+      ],
+      "keep": "An adder is as slow as its carry. Looking ahead works out all carries at once.",
+      "sources": [
+        "D. Harris, S. Harris, Digital Design and Computer Architecture, chapter on digital building blocks",
+        "M. M. Mano, M. D. Ciletti, Digital Design, chapter on combinational logic"
+      ]
+    },
+    {
+      "id": "logic-flip-flop",
+      "title": "A circuit that remembers",
+      "about": "The latch, and the flip-flop with its clock",
+      "minutes": 5,
+      "guess": {
+        "ask": "A gate's output follows its inputs at once. Can a circuit of two gates still remember something?",
+        "options": [
+          "No, it needs a magnet or a battery",
+          "Yes, if each feeds the other",
+          "Yes, for a moment only"
+        ],
+        "right": 1,
+        "then": "Each output holds the other gate as it is, as long as there is power."
+      },
+      "move": {
+        "visual": "engineering-logic-flip-flop",
+        "say": "Tap an input to switch it. Yellow wires carry a 1. Below, each tap is one step to the right.",
+        "tasks": [
+          {
+            "check": "set",
+            "ask": "Switch **S** on and off again.",
+            "done": "Both inputs are 0 as before, yet [d:Q] stays 1. The loop holds it."
+          },
+          {
+            "check": "edge",
+            "ask": "Now the flip-flop. Make **D** 1, then the clock.",
+            "done": "D waited in the first latch. When the [c:clock] rose, it got to [d:Q]."
+          },
+          {
+            "check": "hold",
+            "ask": "Leave the clock at 1, and switch **D** off.",
+            "done": "Q stays. D is looked at only at the next rising edge."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **NOR** gate gives 1 only if both inputs are 0. Two of them in a loop are a **latch**. It has two states in which it rests. S (set) and R (reset) push it into one of them, and with both at 0 it keeps its bit.",
+          "A **D flip-flop** is two latches in a row, like two doors that are never open together. The first is open while the [c:clock] is 0, the second while it is 1. So [d:Q] takes the value of D at the **rising edge**, and holds it for a whole period."
+        ],
+        "formula": [
+          "\\d{Q} = \\text{NOR}(R, \\bar{Q}), \\quad \\bar{Q} = \\text{NOR}(S, \\d{Q})",
+          "\\d{Q_\\text{next}} = D \\text{ at the edge}"
+        ],
+        "terms": [
+          [
+            "Setup time",
+            "How long D must be steady before the edge, so that the first latch has settled"
+          ],
+          [
+            "Hold time",
+            "How long D must stay after it"
+          ]
+        ],
+        "more": [
+          "S and R at 1 together make both outputs 0. If both go to 0 at the same moment then, it isn't sure which state wins. There are other ways to build a flip-flop, such as one with 6 NAND gates."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A latch has S = 0 and R = 0. What is Q?",
+          "options": [
+            "0",
+            "What it was before",
+            "It goes back and forth"
+          ],
+          "right": 1,
+          "why": [
+            "Only if R was the last one to be 1.",
+            "With both at 0 the loop holds its state. The inputs alone don't tell Q.",
+            "Each of the two states holds itself."
+          ]
+        },
+        {
+          "ask": "D changes five times while the clock stays 1. How often does Q change?",
+          "options": [
+            "Not at all",
+            "Five times",
+            "Once"
+          ],
+          "right": 0,
+          "why": [
+            "The first latch is closed while the clock is 1, and only the next rising edge counts.",
+            "That would be a latch that is open.",
+            "Without an edge nothing gets to Q."
+          ]
+        },
+        {
+          "ask": "How many flip-flops does it take to hold one number from 0 to 255?",
+          "number": 8,
+          "hint": "$2^n = 256$",
+          "why": "Each holds one bit, and $2^8 = 256$."
+        },
+        {
+          "ask": "Why do the parts of a processor take in new values only at a clock edge?",
+          "options": [
+            "To save memory",
+            "Because electrons move in steps",
+            "So that all sums are finished before they are passed on"
+          ],
+          "right": 2,
+          "why": [
+            "A flip-flop takes more parts than a plain wire.",
+            "They don't. The steps are made by the design.",
+            "Gates take different times. The edge waits for the slowest."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A NOR gate has inputs 0 and 0. What is its output?",
+          "number": 1,
+          "hint": "NOT of (0 OR 0).",
+          "why": "0 OR 0 is 0, and NOT makes 1 of it."
+        },
+        {
+          "ask": "A clock runs at 200 MHz. How many nanoseconds lie between two rising edges?",
+          "number": 5,
+          "unit": "ns",
+          "hint": "1 divided by the frequency.",
+          "why": "$\\frac{1}{200 \\cdot 10^6} = 5 \\cdot 10^{-9}$ s = 5 ns."
+        },
+        {
+          "ask": "From one flip-flop to the next, a signal needs 0.3 ns to leave, 1.5 ns through gates, and 0.2 ns of setup time. What is the highest clock in MHz?",
+          "number": 500,
+          "unit": "MHz",
+          "hint": "Add the three times. That is the shortest period.",
+          "why": "0.3 + 1.5 + 0.2 = 2.0 ns, and $\\frac{1}{2.0 \\text{ ns}} = 500$ MHz."
+        },
+        {
+          "ask": "At the rising edges of a clock D is 0, 1, 1, 0, 1. How often does Q change, if it was 0 before?",
+          "number": 3,
+          "unit": "times",
+          "hint": "Q takes the values 0, 1, 1, 0, 1 one after another.",
+          "why": "0 to 1, 1 to 0, and 0 to 1 again: 3 times."
+        },
+        {
+          "ask": "The output $\\bar{Q}$ of a flip-flop is led to its own D. Its clock has 1000 Hz. What frequency does Q have, in Hz?",
+          "number": 500,
+          "unit": "Hz",
+          "hint": "Q changes at each rising edge.",
+          "why": "Two changes are one period of Q, so it has half the frequency: 500 Hz."
+        },
+        {
+          "ask": "The power fails for a second. What is in a latch afterwards?",
+          "options": [
+            "What was in it before",
+            "It can't be foreseen",
+            "Always 1"
+          ],
+          "right": 1,
+          "why": [
+            "The voltages that held it are gone.",
+            "The loop holds only while there is power. Then it falls into one of its two states.",
+            "Nothing makes 1 more likely by design."
+          ]
+        }
+      ],
+      "keep": "Two gates that feed each other hold a bit, and a clock says when to take in the next one.",
+      "sources": [
+        "D. Harris, S. Harris, Digital Design and Computer Architecture, chapter on sequential logic design",
+        "M. M. Mano, M. D. Ciletti, Digital Design, chapter on synchronous sequential logic"
+      ]
+    },
+    {
+      "id": "logic-counter",
+      "title": "Count, or pass it on",
+      "about": "Counters, registers and their timing diagram",
+      "minutes": 5,
+      "guess": {
+        "ask": "A watch has a crystal that swings 32 768 times a second. How does it get one tick a second from that?",
+        "options": [
+          "A tiny gear slows it down",
+          "It is halved, 15 times",
+          "It waits until the crystal is tired"
+        ],
+        "right": 1,
+        "then": "Each flip-flop of a counter halves the beat of the one before."
+      },
+      "move": {
+        "visual": "engineering-logic-counter",
+        "say": "Pull the [e:time] to the right. At each rising edge of the clock all four flip-flops take their next value.",
+        "tasks": [
+          {
+            "check": "ten",
+            "ask": "Pull until the counter shows 10.",
+            "done": "1010. Each wave is half as fast as the one above it."
+          },
+          {
+            "check": "nine",
+            "ask": "Choose \"To 9\". Pull until it starts again at 0.",
+            "done": "At 9 a few gates send it to 0. So it counts one digit of a clock."
+          },
+          {
+            "check": "shift",
+            "ask": "Choose the shift register. Let 4 bits come in.",
+            "done": "Each bit moves one place at each edge. What came one after another now stands side by side."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Flip-flops with one clock are a **register**: they hold one number. What they do next depends only on what is led to their inputs D.",
+          "In a **counter** a bit flips when all lower bits are 1. So [a:Q0] flips at each edge, [b:Q1] at every second, [c:Q2] at every fourth. Each wave has half the frequency of the one before.",
+          "In a **shift register** each D comes from the neighbor. It turns bits that arrive one by one into a number, and back again."
+        ],
+        "formula": [
+          "f_{Q_k} = \\frac{f_\\text{clock}}{2^{k+1}}",
+          "D_2 = \\c{Q_2} \\text{ XOR } (\\a{Q_0} \\cdot \\b{Q_1})",
+          "\\text{shift: } D_2 = \\b{Q_1}"
+        ],
+        "terms": [
+          [
+            "Timing diagram",
+            "The values of several wires over the same time, one under another"
+          ]
+        ],
+        "more": [
+          "The edges are drawn as if the outputs changed at once. In truth they follow a little later, and that is why a flip-flop still sees the old value of its neighbor at the edge."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A counter of 4 flip-flops stands at 15. What does it show after one more edge?",
+          "number": 0,
+          "hint": "15 is 1111.",
+          "why": "All bits flip, and 1111 becomes 0000. The fifth bit isn't there."
+        },
+        {
+          "ask": "A watch crystal has 32 768 Hz. What is the frequency after 15 halvings, in Hz?",
+          "number": 1,
+          "unit": "Hz",
+          "hint": "$2^{15} = 32\\,768$",
+          "why": "$\\frac{32\\,768}{2^{15}} = 1$ Hz. That is why this frequency was chosen."
+        },
+        {
+          "ask": "A shift register of 8 bits has a serial input. How many clock edges until a new byte is in it?",
+          "options": [
+            "8",
+            "1",
+            "256"
+          ],
+          "right": 0,
+          "why": [
+            "One bit comes in at each edge.",
+            "That holds for a register that is loaded from 8 wires at once.",
+            "That is how many values a byte can have."
+          ]
+        },
+        {
+          "ask": "In a counter, Q1 flips at some edges only. Which?",
+          "options": [
+            "Those before which Q0 is 0",
+            "Those before which Q0 is 1",
+            "Those before which Q2 is 1"
+          ],
+          "right": 1,
+          "why": [
+            "Then only Q0 changes, and no carry comes.",
+            "Adding 1 then makes a carry, as in adding by hand.",
+            "Higher bits have no say in lower ones."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many flip-flops does a counter from 0 to 59 need at least?",
+          "number": 6,
+          "hint": "How many bits has 59?",
+          "why": "5 bits reach only to 31, and 6 bits to 63."
+        },
+        {
+          "ask": "The clock of a 4-bit counter has 8 MHz. What frequency has its highest bit, in MHz?",
+          "number": 0.5,
+          "unit": "MHz",
+          "hint": "It is halved 4 times.",
+          "why": "$\\frac{8}{2^4} = 0.5$ MHz."
+        },
+        {
+          "ask": "A 4-bit counter stands at 0111. How many of its bits change at the next edge?",
+          "number": 4,
+          "unit": "bits",
+          "hint": "Write the next number: 7 + 1.",
+          "why": "0111 becomes 1000: all 4 change."
+        },
+        {
+          "ask": "A shift register holds 0011 and is shifted one place to the left, with a 0 coming in. Which number is in it now, in decimal?",
+          "number": 6,
+          "hint": "0011 is 3.",
+          "why": "0110 is 6. A shift to the left doubles a number."
+        },
+        {
+          "ask": "A 10-bit counter runs at 1 MHz. After how many microseconds does it start again at 0?",
+          "number": 1024,
+          "unit": "µs",
+          "hint": "$2^{10}$ edges, one in each µs.",
+          "why": "$2^{10} = 1024$ edges, so 1024 µs, about a thousandth of a second."
+        },
+        {
+          "ask": "USB 2.0 sends its bits one after another on one pair of wires. What does the receiver need, to get whole bytes?",
+          "options": [
+            "A counter from 0 to 9",
+            "An adder",
+            "A shift register"
+          ],
+          "right": 2,
+          "why": [
+            "That counts edges, but doesn't keep the bits.",
+            "Nothing is added here.",
+            "It gathers the bits that come one by one and shows them side by side."
+          ]
+        }
+      ],
+      "keep": "The same flip-flops count or pass bits along. Only the wires to their inputs differ.",
+      "sources": [
+        "M. M. Mano, M. D. Ciletti, Digital Design, chapter on registers and counters",
+        "P. Horowitz, W. Hill, The Art of Electronics, chapter on digital logic"
+      ]
+    },
+    {
+      "id": "logic-state-machine",
+      "title": "A machine with four states",
+      "about": "A crossing that waits for a button",
+      "minutes": 5,
+      "guess": {
+        "ask": "A traffic light goes from one light to the next. What must its circuit remember?",
+        "options": [
+          "Everything since it was switched on",
+          "Only which state it is in",
+          "Nothing"
+        ],
+        "right": 1,
+        "then": "The state and the inputs of now decide what comes next. How it got there doesn't matter."
+      },
+      "move": {
+        "visual": "engineering-logic-states",
+        "say": "Each circle is a state with its two bits. A clock edge follows one arrow. The [e:point] moves the arrow that leaves Walk.",
+        "tasks": [
+          {
+            "check": "walk",
+            "ask": "Press the button, then the clock until people may walk.",
+            "done": "In Green the button decides. In Yellow the clock alone does."
+          },
+          {
+            "check": "clear",
+            "ask": "After Walk the cars start at once. Lead that arrow to **All red**, and go on to Green.",
+            "done": "Now the crossing empties first. One row of the table changed."
+          },
+          {
+            "check": "stay",
+            "ask": "Give the clock 3 more edges.",
+            "done": "Nobody pressed, so it stays in Green."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **finite state machine**. Flip-flops hold the state. Gates work out the **next state** from the state and the inputs, as the table says. At each clock edge the flip-flops take it over.",
+          "The lights depend on the state alone. Such a circuit is a **Moore machine**. If an output also looks at the inputs directly, it is a **Mealy machine**.",
+          "The plan is always the same: draw the states, give them bits, write the table, simplify it with Karnaugh maps, and build the gates."
+        ],
+        "formula": [
+          "\\text{next state} = f(\\text{state}, \\text{inputs})",
+          "\\text{lights} = g(\\text{state})",
+          "n \\text{ flip-flops: up to } 2^n \\text{ states}"
+        ],
+        "more": [
+          "A real crossing stays in each state for a different time. For that a counter is added, and the arrows wait for it. Signals, their order and the rules for them differ from country to country.",
+          "The press of the button is kept until people may walk. That is one more bit, in a latch."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A washing machine has 9 states. How many flip-flops does it need at least?",
+          "number": 4,
+          "hint": "3 flip-flops have 8 states.",
+          "why": "$2^3 = 8$ is too few, and $2^4 = 16$ is enough."
+        },
+        {
+          "ask": "Two machines of the same kind are in the same state and get the same inputs from now on. What can be said?",
+          "options": [
+            "They do exactly the same from now on",
+            "Nothing, as their past may differ",
+            "They do the same for one clock edge only"
+          ],
+          "right": 0,
+          "why": [
+            "The next state depends on nothing else, whatever happened before.",
+            "What counts of the past is in the state.",
+            "After it they are in the same state again, and so on."
+          ]
+        },
+        {
+          "ask": "What do the gates of a state machine work out?",
+          "options": [
+            "When the clock edge comes",
+            "The next state and the outputs",
+            "How long it has been running"
+          ],
+          "right": 1,
+          "why": [
+            "The clock comes from outside.",
+            "The flip-flops take the next state over at the edge.",
+            "Only if a counter is part of it."
+          ]
+        },
+        {
+          "ask": "In the crossing the states are 00, 01, 11 and 10. How many bits change on the way from 01 to 11?",
+          "number": 1,
+          "unit": "bit",
+          "hint": "Compare place by place.",
+          "why": "Only the first. With one change at a time, no wrong state can show for a moment."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A machine has 5 states and one button. How many rows does its table of next states have, with each case of the button in a row of its own?",
+          "number": 10,
+          "unit": "rows",
+          "hint": "Each state has two cases.",
+          "why": "5 · 2 = 10."
+        },
+        {
+          "ask": "A state machine has 3 flip-flops and uses 5 states. How many codes are left over?",
+          "number": 3,
+          "hint": "$2^3 - 5$",
+          "why": "8 − 5 = 3. They can be don't-cares, or lead back to the start for safety."
+        },
+        {
+          "ask": "A machine goes round through A, B, C, D and back to A, one step at each edge. It starts in A. How many edges until it is in C for the third time?",
+          "number": 10,
+          "unit": "edges",
+          "hint": "The first time is after 2 edges, and a round takes 4.",
+          "why": "2 + 4 + 4 = 10."
+        },
+        {
+          "ask": "A lock opens after the digits 4, 7, 1 in a row. What should its states stand for?",
+          "options": [
+            "Each number that can be typed",
+            "The time between two digits",
+            "How many digits have been right so far"
+          ],
+          "right": 2,
+          "why": [
+            "That would be 1000 states, and most mean the same: start again.",
+            "The lock doesn't ask for it.",
+            "0, 1, 2 or 3 right ones: four states are enough."
+          ]
+        },
+        {
+          "ask": "The crossing stays 20 s in Green at least, 3 s in Yellow, 10 s in Walk and 2 s in All red. How many seconds is its shortest round?",
+          "number": 35,
+          "unit": "s",
+          "hint": "Add all four.",
+          "why": "20 + 3 + 10 + 2 = 35 s."
+        },
+        {
+          "ask": "In a diagram of states, two arrows for the same input leave one state. What is wrong?",
+          "options": [
+            "Nothing, the machine takes the shorter one",
+            "It isn't clear what to do next",
+            "There are too few flip-flops"
+          ],
+          "right": 1,
+          "why": [
+            "A circuit can't choose between them.",
+            "For each state and each input there must be exactly one next state.",
+            "The number of arrows has nothing to do with that."
+          ]
+        }
+      ],
+      "keep": "What comes next depends only on the state and the inputs, and a table says it.",
+      "sources": [
+        "D. Harris, S. Harris, Digital Design and Computer Architecture, chapter on sequential logic design",
+        "M. M. Mano, M. D. Ciletti, Digital Design, chapter on synchronous sequential logic"
+      ]
+    }
+  ]
+}
