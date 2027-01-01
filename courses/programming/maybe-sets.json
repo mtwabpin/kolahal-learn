@@ -1,0 +1,922 @@
+{
+  "id": "maybe-sets",
+  "title": "Sets that may be wrong",
+  "about": "Answers about millions of things from a few kilobytes, with an error that is known",
+  "level": "Grades 11 and up",
+  "lessons": [
+    {
+      "id": "maybe-bits",
+      "title": "A set without its members",
+      "about": "Put names in, and find one that was never there",
+      "minutes": 4,
+      "plain": "Bloom filter",
+      "also": [
+        "bloom filter",
+        "probabilistic data structure",
+        "set membership",
+        "false positive",
+        "seen before",
+        "hash bits"
+      ],
+      "needs": [
+        "hash-table",
+        "binary-lamps"
+      ],
+      "guess": {
+        "ask": "A program has to recognize a million names, but has room for only 10 bits for each. What can it do?",
+        "options": [
+          "Nothing: a name needs more than 10 bits",
+          "Know them all, and be wrong about some strangers",
+          "Know them all, and never be wrong"
+        ],
+        "right": 1,
+        "then": "It doesn't keep the names, only marks that they leave. A name that left its marks is always known again. Now and then a stranger's marks are all there by chance."
+      },
+      "move": {
+        "visual": "programming-maybe-bits",
+        "say": "Tap a name, and lines go to its three bits. When it is put in, they are [b:lit]. Nothing else of the name is kept.",
+        "tasks": [
+          {
+            "check": "four",
+            "ask": "Put 4 names in.",
+            "done": "All that is kept are the lit bits. If two names share a bit, it is lit only once."
+          },
+          {
+            "check": "no",
+            "ask": "Ask for a name that gets a No.",
+            "done": "At least one of its bits isn't lit. If it had been put in, all three would be. So this No is certain."
+          },
+          {
+            "check": "false",
+            "ask": "Find a name that gets a Perhaps, though it was never put in. Put in more names if you need to.",
+            "done": "All three of its bits were lit by other names. The bits can't show who lit them, so this is a false yes."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **Bloom filter**. A hash turns each name into three places in a row of bits. To put a name in means to light these three. To ask for it means to look whether all three are lit.",
+          "A lit bit is never put out. So **a No is certain**: a name that was put in is never denied. **A yes means only perhaps**, because other names can have lit the same bits. That is why such a filter often stands before something slow. After a No, a program needn't look on the disk at all, and after a Perhaps it does."
+        ],
+        "terms": [
+          [
+            "Hash",
+            "A number worked out from a text, always the same for the same text, and as if drawn by chance"
+          ],
+          [
+            "False yes",
+            "The answer \"perhaps\" for something that was never put in. In books: false positive"
+          ]
+        ],
+        "more": [
+          "The names and the hash were picked so that a false yes comes soon. Real filters have thousands or billions of bits, and a false yes is rare. How rare, is in \"[[maybe-wrong]]\".",
+          "A name can't be taken out again: if its bits were put out, others could lose theirs. There are filters with small counters in place of bits that can do it, with more memory.",
+          "Two filters of the same size with the same hash are joined by lighting every bit that is lit in one of them."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A name belongs to the bits 3, 8 and 12 of a Bloom filter. Bits 3 and 12 are lit, and bit 8 isn't. What follows?",
+          "options": [
+            "The name was probably put in",
+            "The name was never put in",
+            "The name was put in and taken out again"
+          ],
+          "right": 1,
+          "why": [
+            "If it had been, bit 8 would be lit too.",
+            "Putting it in would have lit all three, and a lit bit stays lit.",
+            "Nothing can be taken out of such a filter."
+          ]
+        },
+        {
+          "ask": "Before a program reads from a slow disk, it asks a Bloom filter whether the thing is there. When can it do without the disk?",
+          "options": [
+            "After a No",
+            "After a Perhaps",
+            "After both answers"
+          ],
+          "right": 0,
+          "why": [
+            "A No is certain, so there is nothing to find on the disk.",
+            "It may be a false yes, so the program has to look.",
+            "A Perhaps can be wrong, and then the disk decides."
+          ]
+        },
+        {
+          "ask": "Three names are put into an empty Bloom filter. Each lights 4 bits. How many bits are lit at most?",
+          "number": 12,
+          "hint": "The most are lit when no two names share a bit.",
+          "why": "3 · 4 = 12. If they share bits, there are fewer."
+        },
+        {
+          "ask": "Why can't a name be taken out of a Bloom filter by putting out its bits?",
+          "options": [
+            "Because a computer can't put out a bit",
+            "Because the hash of the name has changed by then",
+            "Because other names may need the same bits"
+          ],
+          "right": 2,
+          "why": [
+            "It can. But that would do harm here.",
+            "The hash of a name is always the same.",
+            "For these names the filter would then say No, and that would be wrong."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In a Bloom filter, Ana has the bits 2, 6 and 12, and Emil has the bits 2, 5 and 13. Both are put in, and nobody else. How many bits are lit?",
+          "number": 5,
+          "hint": "Which bit do both have?",
+          "why": "2, 5, 6, 12 and 13. Bit 2 is lit for both."
+        },
+        {
+          "ask": "A Bloom filter has 10 bits for each of a million names. How many kilobytes is that? One kilobyte is 8000 bits.",
+          "number": 1250,
+          "hint": "How many bits are there in all?",
+          "why": "10 000 000 ÷ 8000 = 1250.",
+          "unit": "kB"
+        },
+        {
+          "ask": "All bits of a Bloom filter are lit. It is asked for 50 names that were never put in. How many times does it say \"perhaps\"?",
+          "number": 50,
+          "hint": "When does it say No?",
+          "why": "It says No only when it finds a bit that isn't lit. Here there is none. The filter is too small for what was put in."
+        },
+        {
+          "ask": "In a Bloom filter the bits 1, 4, 5 and 9 are lit. Goran has the bits 1, 4 and 9, and was never put in. What does the filter say about Goran?",
+          "options": [
+            "No",
+            "That it doesn't know this name",
+            "Perhaps"
+          ],
+          "right": 2,
+          "why": [
+            "For a No, one of the three would have to be dark.",
+            "It has no list of names, so it can't say that.",
+            "All three bits are lit, by others. It is a false yes."
+          ]
+        },
+        {
+          "ask": "Can a Bloom filter say No for a name that was put in?",
+          "options": [
+            "No: its bits stay lit",
+            "Yes, when the filter is nearly full",
+            "Yes, but rarely"
+          ],
+          "right": 0,
+          "why": [
+            "All its bits were lit then, and no bit is ever put out.",
+            "When it is full, there are more false yeses, but no false No.",
+            "The mistake goes one way only: a yes can be wrong, a No can't."
+          ]
+        },
+        {
+          "ask": "More and more names are put into a Bloom filter that stays the same size. What happens?",
+          "options": [
+            "Some of its Nos become wrong",
+            "There are more and more false yeses",
+            "The names put in first are forgotten"
+          ],
+          "right": 1,
+          "why": [
+            "A No stays certain, however full it is.",
+            "More bits are lit, so strangers find all of theirs lit more often.",
+            "Their bits stay lit, so they are always known again."
+          ]
+        }
+      ],
+      "keep": "A Bloom filter keeps no names, only lit bits. Its No is certain, and its yes means perhaps.",
+      "sources": [
+        "Burton H. Bloom: Space/Time Trade-offs in Hash Coding with Allowable Errors. Communications of the ACM, 1970",
+        "Wikipedia: Bloom filter"
+      ]
+    },
+    {
+      "id": "maybe-wrong",
+      "title": "How often is the yes wrong?",
+      "about": "Give each name more marks until it gets worse again",
+      "minutes": 5,
+      "plain": "False positive rate of a Bloom filter",
+      "also": [
+        "false positive rate",
+        "optimal number of hash functions",
+        "bits per element",
+        "bloom filter size",
+        "bloom filter formula"
+      ],
+      "needs": [
+        "maybe-bits"
+      ],
+      "guess": {
+        "ask": "A name leaves marks in a row of bits, and a stranger is taken for known when all of its marks are there by chance. Are more marks for each name always safer?",
+        "options": [
+          "Yes, each mark is one more test",
+          "It makes no difference",
+          "No, from some number on it gets worse"
+        ],
+        "right": 2,
+        "then": "Each mark is one more test for a stranger. But each name then also lights more bits, and in a row that is nearly full, every test is passed."
+      },
+      "move": {
+        "visual": "programming-maybe-wrong",
+        "say": "200 names are in this filter, and 10 000 others were asked for. Pull the [c:dot] to give each name more marks. Each step down on the left is ten times as rare.",
+        "tasks": [
+          {
+            "check": "few",
+            "ask": "With 8 bits a name, get less than 2.5% wrong yeses.",
+            "done": "Here roughly half of the bits are lit. With fewer marks a stranger has too few tests to pass, and with more marks the field gets too full."
+          },
+          {
+            "check": "many",
+            "ask": "Stay with 8 bits. Take so many marks that the yes is wrong at least twice as often as at the best place.",
+            "done": "Now well over half of the bits are lit. A stranger has to pass more tests, but most of the bits it meets are lit."
+          },
+          {
+            "check": "one",
+            "ask": "Get less than 1% wrong yeses.",
+            "done": "It took 10 bits for each name. How long the names are doesn't matter: a long web address needs no more bits than a short name."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A stranger gets a wrong yes when each of its $k$ marks meets a lit bit. So it is the [b:share of lit bits], multiplied with itself $k$ times. The formula below says it with $b$ bits for each name.",
+          "More marks make the power smaller and the share larger. The best place is between: at about 0.7 marks for each bit that a name has, where half of the bits are lit. With 10 bits and 7 marks the yes is wrong for about 1% of the strangers. Every 5 more bits make it about ten times rarer."
+        ],
+        "formula": "\\c{\\text{wrong yes}} \\approx \\left( \\b{1 - e^{-k/b}} \\right)^{k}",
+        "terms": [
+          [
+            "Mark",
+            "A bit that a name lights. Its place comes from a hash, a different one for each mark"
+          ],
+          [
+            "$b$",
+            "How many bits the filter has for each name in it"
+          ]
+        ],
+        "more": [
+          "The line in the drawing is the formula, and the dots are counted with a real filter. They differ because 200 names and one hash are a matter of chance. The formula itself is an approximation too: it treats the bits as if each were lit independently.",
+          "The best number of marks is $b \\cdot \\ln 2$, and $\\ln 2 \\approx 0.69$.",
+          "1% of the strangers isn't 1% of the yeses. When nearly all who are asked for are strangers, many of the yeses can be wrong, as in \"[[bayes-thousand-people]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a Bloom filter half of the bits are lit, and each name has 3 marks. For what percentage of strangers does it say yes?",
+          "number": 12.5,
+          "hint": "Halve 100% once for each mark.",
+          "why": "50%, 25%, 12.5%.",
+          "unit": "%"
+        },
+        {
+          "ask": "A Bloom filter has 10 bits for each name. The best number of marks is about 0.7 times that. How many marks is that?",
+          "number": 7,
+          "hint": "0.7 · 10",
+          "why": "0.7 · 10 = 7."
+        },
+        {
+          "ask": "Each name gets the best number of marks. What decides how often a Bloom filter says yes wrongly?",
+          "options": [
+            "How long the names are",
+            "How many bits there are for each name",
+            "How many names there are, however large the filter is"
+          ],
+          "right": 1,
+          "why": [
+            "Only the marks are kept, and a long name has as many as a short one.",
+            "10 bits for each give about 1%, and every 5 more a tenth of that.",
+            "A million names in a filter that is large enough do as well as a hundred in a small one."
+          ]
+        },
+        {
+          "ask": "A Bloom filter says yes wrongly for 1% of strangers. It is asked for 5000 strangers. About how many wrong yeses are expected?",
+          "number": 50,
+          "hint": "1% is one in a hundred.",
+          "why": "5000 ÷ 100 = 50."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Half of the bits in a Bloom filter are lit, and each name has 5 marks. The yes is wrong for one stranger in how many?",
+          "number": 32,
+          "hint": "Each mark is a coin toss. Five of them have to go the same way.",
+          "why": "2 · 2 · 2 · 2 · 2 = 32."
+        },
+        {
+          "ask": "10 bits for each name are enough for about 1% wrong yeses. How many megabytes does a Bloom filter for 8 million names need then? One megabyte is 8 million bits.",
+          "number": 10,
+          "hint": "How many bits are needed in all?",
+          "why": "80 million bits are 10 megabytes.",
+          "unit": "MB"
+        },
+        {
+          "ask": "In a Bloom filter, 10 bits a name give about 1% wrong yeses, and every 5 more bits make them ten times rarer. How many bits a name are needed for about 0.01%?",
+          "number": 20,
+          "hint": "How many times ten times rarer is 0.01% than 1%?",
+          "why": "From 1% to 0.1% and to 0.01% are two steps of 5 bits: 10 + 10 = 20."
+        },
+        {
+          "ask": "A Bloom filter says yes wrongly for 1% of strangers. It is asked for 1000 names: 10 of them were put in, and 990 are strangers. About how many yeses come? Round to a whole number.",
+          "number": 20,
+          "hint": "All 10 get a yes. And how many of the 990?",
+          "why": "10 right ones and about 10 wrong ones. So about half of the yeses are wrong, though only 1% of the strangers got one."
+        },
+        {
+          "ask": "Each name in a Bloom filter gets far too many marks. What happens?",
+          "options": [
+            "Nearly all bits are lit, and most strangers get a yes",
+            "Nearly no bits are lit, and everybody gets a No",
+            "Names that were put in get a No"
+          ],
+          "right": 0,
+          "why": [
+            "More tests don't help if every bit is lit.",
+            "More marks light more bits, not fewer.",
+            "Their marks are all lit, so they get a yes."
+          ]
+        },
+        {
+          "ask": "A Bloom filter has the best number of marks already, and its yes is still wrong too often. What helps?",
+          "options": [
+            "Asking twice",
+            "More marks for each name",
+            "More bits for each name"
+          ],
+          "right": 2,
+          "why": [
+            "The second answer is the same as the first.",
+            "From the best place on, more marks make it worse.",
+            "Then the best number of marks grows too, and a wrong yes gets rarer."
+          ]
+        }
+      ],
+      "keep": "About 10 bits and 7 marks for each name give about 1% wrong yeses, however long the names are. Too many marks make it worse again.",
+      "sources": [
+        "Wikipedia: Bloom filter, on the probability of false positives",
+        "Andrei Broder, Michael Mitzenmacher: Network Applications of Bloom Filters: A Survey. Internet Mathematics, 2005"
+      ]
+    },
+    {
+      "id": "maybe-count",
+      "title": "Counting millions in a few kilobytes",
+      "about": "Let a million visitors come, twice, and count them once",
+      "minutes": 5,
+      "plain": "HyperLogLog",
+      "also": [
+        "hyperloglog",
+        "count distinct",
+        "unique visitors",
+        "cardinality estimation",
+        "approximate count distinct",
+        "how many different"
+      ],
+      "needs": [
+        "maybe-bits",
+        "file-fingerprint"
+      ],
+      "guess": {
+        "ask": "Millions of visits to a website, and many people come again and again. What has to be kept to know within a few percent how many different people there were?",
+        "options": [
+          "A list of everybody who was there",
+          "About a thousand small numbers",
+          "One number that goes up with each visit"
+        ],
+        "right": 1,
+        "then": "One number counts visits, not people. A list gives the exact answer, but it grows with every new visitor. About a thousand small numbers are enough for an error of about 3%."
+      },
+      "move": {
+        "visual": "programming-maybe-count",
+        "say": "A visitor's [b:fingerprint] picks a drawer and is then read from the left up to its first 1. The drawer keeps the largest place of a first 1 that it has seen. Pull the number of visitors.",
+        "tasks": [
+          {
+            "check": "million",
+            "ask": "Let 1 048 576 different visitors come.",
+            "done": "Each time the visitors double, the columns grow by about 1. So small columns tell of large numbers."
+          },
+          {
+            "check": "again",
+            "ask": "Let all of them come again.",
+            "done": "There are more visits now, but no column has moved. The same visitor has the same fingerprint, so nobody is counted twice."
+          },
+          {
+            "check": "close",
+            "ask": "Take 1024 drawers, with at least 100 000 visitors.",
+            "done": "A single drawer can be high by luck. Over many drawers the luck evens out. With 64 drawers the estimate is typically off by 13%, and with 1024 by 3%."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The bits of a fingerprint are like tosses of a coin. For half of all visitors the first 1 is at place 1, for a quarter at place 2, for an eighth at place 3. A first 1 at place 10 comes about once in $2^{10} = 1024$ different visitors. So the largest place tells roughly how many **different** ones there were.",
+          "One such number is unreliable. So the visitors are spread over $m$ drawers, and the estimate comes from an average of all of them. The method is called **HyperLogLog**. A drawer needs 6 bits at most, so 1024 of them fit into 768 bytes, for a thousand visitors or a billion."
+        ],
+        "formula": "\\text{typical error} \\approx \\frac{1.04}{\\sqrt{m}}",
+        "terms": [
+          [
+            "Fingerprint",
+            "A hash: a number worked out from who the visitor is, as if drawn by chance, but always the same for the same one"
+          ],
+          [
+            "Typical error",
+            "About two thirds of all estimates are at most this far off"
+          ]
+        ],
+        "more": [
+          "The average is one that single high columns don't pull up much (the harmonic mean), multiplied by a fixed factor. While many drawers are empty, the estimate comes from how many are.",
+          "At 1 048 576 visitors, the 64 drawers here are 19.8% too low. About one estimate in eight is at least that far off.",
+          "With 16 384 drawers, which take 12 kilobytes, the typical error is 0.8%.",
+          "The counts of two days can be joined: take the larger number for each drawer. Whoever came on both days is then counted once."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A visitor counter keeps for each drawer the largest place of the first 1 in a fingerprint. One person loads the page 50 times. What do the last 49 visits change?",
+          "options": [
+            "One drawer goes up by 49",
+            "49 drawers change",
+            "Nothing"
+          ],
+          "right": 2,
+          "why": [
+            "A drawer keeps the largest place, and doesn't count visits.",
+            "The same fingerprint always leads to the same drawer.",
+            "Same person, same fingerprint, same drawer, same place."
+          ]
+        },
+        {
+          "ask": "Each bit of a fingerprint is 0 or 1 with the same chance. For what percentage of fingerprints is the first 1 at place 3?",
+          "number": 12.5,
+          "hint": "They begin with 0, 0, 1. Halve three times.",
+          "why": "50%, 25%, 12.5%.",
+          "unit": "%"
+        },
+        {
+          "ask": "A counter with 64 drawers is typically off by 13%. The error shrinks with the square root of the number of drawers. How many drawers are needed for half of that error?",
+          "number": 256,
+          "hint": "The square root has to be twice as large.",
+          "why": "The square root of 64 is 8. For 16 it takes 16 · 16 = 256 drawers."
+        },
+        {
+          "ask": "There are the drawers of a visitor counter for Monday and for Tuesday. How do you get the number of different visitors on both days together?",
+          "options": [
+            "Add the two estimates",
+            "For each drawer take the larger number, then estimate",
+            "Take the larger of the two estimates"
+          ],
+          "right": 1,
+          "why": [
+            "Who came on both days would be counted twice.",
+            "These are the drawers one would have if both days had gone into one counter.",
+            "Who came only on the other day would be missing."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A fingerprint begins with 00001011. At which place is the first 1?",
+          "number": 5,
+          "hint": "Count from the left, beginning with 1.",
+          "why": "There are four zeros before it. So it is at place 5."
+        },
+        {
+          "ask": "A visitor counter has 256 drawers with 6 bits each. How many bytes is that? One byte has 8 bits.",
+          "number": 192,
+          "hint": "256 · 6 bits, and then ÷ 8.",
+          "why": "1536 ÷ 8 = 192.",
+          "unit": "bytes"
+        },
+        {
+          "ask": "In a counter with drawers, the columns grow by about 1 each time the number of different visitors doubles. By about how much do they grow from 1000 visitors to 8000?",
+          "number": 3,
+          "hint": "How many times does 1000 have to be doubled?",
+          "why": "2000, 4000, 8000: three times."
+        },
+        {
+          "ask": "Only 100 visitors have come, and one of them has a fingerprint that begins with 20 zeros, by chance. What does this do to an estimate from 64 drawers?",
+          "options": [
+            "One drawer is far too high, and the others even most of it out",
+            "The estimate is about a million",
+            "Nothing, as a drawer takes no numbers over 10"
+          ],
+          "right": 0,
+          "why": [
+            "That is what many drawers are good for.",
+            "With a single drawer it would be at least that large.",
+            "A drawer takes the largest place it sees, whatever it is."
+          ]
+        },
+        {
+          "ask": "A visitor counter keeps one small number for each of 1024 drawers, and nothing else. Which question can't it answer?",
+          "options": [
+            "About how many different visitors were there?",
+            "Was Hana among them?",
+            "About how many different ones were there on two days together?"
+          ],
+          "right": 1,
+          "why": [
+            "That is what it was made for.",
+            "The drawers don't show who was there. Another visitor may have left the same number.",
+            "For this the drawers of both days are joined."
+          ]
+        },
+        {
+          "ask": "Visitors have the numbers 1, 2, 3 and so on. Why does a counter with drawers use a hash of the number, and not the number itself?",
+          "options": [
+            "Because a hash is shorter",
+            "Because numbers can't be written with bits",
+            "Because the bits of a hash look like coin tosses"
+          ],
+          "right": 2,
+          "why": [
+            "It needn't be shorter, and that wouldn't help with counting.",
+            "They can, but their first bits follow a pattern: small numbers all begin with zeros.",
+            "Only then a start with many zeros is rare in a way that can be calculated."
+          ]
+        }
+      ],
+      "keep": "The rarest fingerprints tell roughly how many different visitors there were. A few kilobytes are enough for millions, with a small error.",
+      "sources": [
+        "Philippe Flajolet, Éric Fusy, Olivier Gandouet, Frédéric Meunier: HyperLogLog: the analysis of a near-optimal cardinality estimation algorithm. 2007",
+        "Redis documentation: HyperLogLog"
+      ]
+    },
+    {
+      "id": "maybe-frequent",
+      "title": "The most frequent ones",
+      "about": "Three drawers, and the most frequent letter gets one",
+      "minutes": 5,
+      "plain": "Heavy hitters: Misra-Gries",
+      "also": [
+        "heavy hitters",
+        "misra-gries",
+        "top k",
+        "trending",
+        "most common element",
+        "majority vote",
+        "boyer-moore majority",
+        "frequent items"
+      ],
+      "needs": [
+        "hash-table"
+      ],
+      "guess": {
+        "ask": "Millions of searches go by, and a program has room for only three words, each with a counter. Can it catch every word that makes up more than a quarter of all searches?",
+        "options": [
+          "Yes, for certain",
+          "Only with luck",
+          "No, it would have to count every word"
+        ],
+        "right": 0,
+        "then": "When a word finds no room, it is thrown out together with one from each of the three counters, so four different ones at a time. A word with more than a quarter can't be thrown out completely in this way."
+      },
+      "move": {
+        "visual": "programming-maybe-frequent",
+        "say": "Tap letters to let them come. Each gets a drawer if there is one. If not, it is thrown out, together with one letter from every drawer.",
+        "tasks": [
+          {
+            "check": "stream",
+            "ask": "Let 40 letters come from the stream.",
+            "done": "A was more than a quarter of all, and it has a drawer. In whatever order the letters come, this can't be otherwise."
+          },
+          {
+            "check": "push",
+            "ask": "Start again. Let A come at least 3 times, then push it out of its drawer.",
+            "done": "Each A went out in a group with three other letters. So for every A at least three others came, and A isn't more than a quarter of all."
+          },
+          {
+            "check": "once",
+            "ask": "Let at least 10 letters come, so that one in a drawer has come only once.",
+            "done": "A drawer doesn't prove that a letter is frequent. Only this is certain: whoever makes up more than a quarter has a drawer."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Every letter that came is still to be seen: in a drawer, or in a group of four **different** letters. Of $n$ letters there can be at most $n \\div 4$ groups, and a letter loses at most one in each. So whoever came more than $n \\div 4$ times has some left in a drawer.",
+          "With $k$ drawers, groups have $k + 1$ letters. Then everything that makes up more than one part in $k + 1$ is found. With 99 drawers that is everything above 1%, in a stream of any length. The number in a drawer is never too high, and at most $n \\div (k + 1)$ too low."
+        ],
+        "formula": "\\text{really} - \\frac{n}{k+1} \\le \\text{drawer} \\le \\text{really}",
+        "terms": [
+          [
+            "Stream",
+            "Things that come one after another, too many to keep them all"
+          ],
+          [
+            "Heavy hitter",
+            "Something that makes up more than a given part of a stream"
+          ]
+        ],
+        "more": [
+          "A real program doesn't keep what was thrown out. It lowers every counter by 1 and is done. The groups are drawn here so that the proof can be seen.",
+          "To know which of the words with a drawer are really frequent, you go through the data a second time and count only those.",
+          "The stream here is drawn by chance, with invented shares: A has 42%.",
+          "With a single drawer this finds whoever has more than half of all votes, if there is somebody."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A program goes through a long stream of words with 9 drawers. When a word finds none, it is thrown out with one from every drawer. Above what percentage of the stream is a word certain to have a drawer at the end?",
+          "number": 10,
+          "hint": "How many words are thrown out at a time?",
+          "why": "With 9 drawers, 10 different words go at a time. So more than one in 10 is enough.",
+          "unit": "%"
+        },
+        {
+          "ask": "Words of a stream go into three drawers, and when one finds none, it is thrown out with one from every drawer. At the end the word \"tea\" has a drawer. What is certain?",
+          "options": [
+            "\"tea\" is one of the three most frequent words",
+            "\"tea\" makes up more than a quarter",
+            "\"tea\" came at least once"
+          ],
+          "right": 2,
+          "why": [
+            "A word that came late can have a drawer and still be rare.",
+            "That is the other way round: what makes up more than a quarter has a drawer, but so can others.",
+            "More the drawer alone doesn't say."
+          ]
+        },
+        {
+          "ask": "22 letters went into three drawers. When one found none, four different ones were thrown out together. At the end the drawers hold 7, 2 and 1. How many groups of four were thrown out?",
+          "number": 3,
+          "hint": "How many letters aren't in the drawers?",
+          "why": "22 − 10 = 12 letters are missing, and 12 ÷ 4 = 3."
+        },
+        {
+          "ask": "Three drawers hold five A, one B and one C. Now a D comes, which finds no drawer. What do they hold after that?",
+          "options": [
+            "Four A, and two drawers are empty",
+            "Five A, one D and one C",
+            "The same as before"
+          ],
+          "right": 0,
+          "why": [
+            "D goes out together with one A, the B and the C.",
+            "No letter is pushed aside by another one alone. All four go together.",
+            "Then D would be lost alone, and the proof would no longer hold."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "100 letters go into three drawers. When one finds none, four different ones are thrown out together. How many such groups can there be at most?",
+          "number": 25,
+          "hint": "Each group uses up 4 letters.",
+          "why": "100 ÷ 4 = 25."
+        },
+        {
+          "ask": "100 letters went into three drawers, and when one found none, it was thrown out with one from every drawer. A came 40 times. What number is in the drawer of A at least?",
+          "number": 20,
+          "hint": "Each group that takes an A takes 4 letters. What is left in the drawer isn't in any group.",
+          "why": "If A was in g groups, they took 4g letters, and 40 − g are still in the drawer. Together that is at most 100, so g is at most 20, and 20 are left. The quick estimate, 40 − 25 = 15, is right too, but lower than it ever gets here."
+        },
+        {
+          "ask": "A program is to catch every word that makes up more than 2% of a stream. Words without a drawer are thrown out with one from every drawer. How many drawers are enough?",
+          "number": 49,
+          "hint": "2% is one in 50. How many different words have to go at a time?",
+          "why": "50 different ones at a time: the word that comes, and one from each of 49 drawers."
+        },
+        {
+          "ask": "There is a single drawer. A letter that is different from the one in it is thrown out together with one from the drawer. An empty drawer takes the next letter. In this order come A, B, A, A, C. What is in the drawer at the end?",
+          "options": [
+            "Three A",
+            "One A",
+            "One C"
+          ],
+          "right": 1,
+          "why": [
+            "A came 3 times, but two of them were thrown out.",
+            "A, then empty with B, then one A, two A, and C takes one of them along.",
+            "C is thrown out together with an A."
+          ]
+        },
+        {
+          "ask": "Words go into drawers, and those without one are thrown out with one from every drawer. At the end the drawer of a word says 15. How often did the word really come?",
+          "options": [
+            "15 times or fewer",
+            "Exactly 15 times",
+            "15 times or more"
+          ],
+          "right": 2,
+          "why": [
+            "Nothing gets into the drawer that didn't come.",
+            "That is possible, if it was in none of the groups that were thrown out.",
+            "Some may have been thrown out, and nothing was added."
+          ]
+        },
+        {
+          "ask": "In a stream no word makes up more than 1%. It goes through three drawers, and words without one are thrown out with one from every drawer. What is in the drawers at the end?",
+          "options": [
+            "The three most frequent words",
+            "Any words, or none",
+            "Always none"
+          ],
+          "right": 1,
+          "why": [
+            "The promise holds only for words above a quarter. Here there are none.",
+            "What came last has a good chance. It says nothing about how frequent it is.",
+            "The last words often still have a drawer."
+          ]
+        }
+      ],
+      "keep": "A few counters catch everything that is frequent enough in a stream. A second count shows which of the catch is really frequent.",
+      "sources": [
+        "Jayadev Misra, David Gries: Finding repeated elements. Science of Computer Programming, 1982",
+        "Wikipedia: Misra-Gries summary"
+      ]
+    },
+    {
+      "id": "maybe-sample",
+      "title": "A fair sample from a stream",
+      "about": "Set the chance for each newcomer until all five are equal",
+      "minutes": 4,
+      "plain": "Reservoir sampling",
+      "also": [
+        "reservoir sampling",
+        "random sample",
+        "pick a random line from a file",
+        "sample of unknown size",
+        "algorithm r",
+        "uniform sample"
+      ],
+      "needs": [
+        "random-meadow"
+      ],
+      "guess": {
+        "ask": "People come through a door one by one, and nobody knows how many it will be. At the end you want to have one of them, each with the same chance, but you can hold on to only one at a time. Is that possible?",
+        "options": [
+          "No, one has to know first how many will come",
+          "Yes, if later ones get a smaller chance to take the place",
+          "Yes, if each one gets the same chance to take the place"
+        ],
+        "right": 1,
+        "then": "Whoever comes early has to survive many newcomers. If the 2nd takes the place with one half, the 3rd with one third and so on, all are equal at any moment."
+      },
+      "move": {
+        "visual": "programming-maybe-sample",
+        "say": "Five things come one after another, and a hand holds one. Pull the dots to set the chance that a newcomer takes the place of the one in the hand.",
+        "tasks": [
+          {
+            "check": "pair",
+            "ask": "Make the first and the second equally likely at the end.",
+            "done": "With 50% for the second, it is a coin toss between the two. Whatever comes later takes the same part from both."
+          },
+          {
+            "check": "fair",
+            "ask": "Leave it, and make all five equally likely.",
+            "done": "Near 50%, 33%, 25% and 20%: one half, one third, one quarter, one fifth. Each newcomer gets one part in as many as have come."
+          },
+          {
+            "check": "late",
+            "ask": "Now give only the fifth a chance of about 60%.",
+            "done": "It is in the hand too often. But the first four are still about equal: each has lost the same part."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Number $n$ takes the place with a chance of $\\frac{1}{n}$. That is its fair share. Each one before had a fair share too, $\\frac{1}{n-1}$, and keeps it if the newcomer isn't taken. That happens with a chance of $\\frac{n-1}{n}$. So it is left with $\\frac{1}{n}$ as well.",
+          "So after every step all that have come are equally likely, and it may end at any moment. Nobody has to know how many will come. To keep $k$ things, the first $k$ go into the hand. Then number $n$ is taken with a chance of $\\frac{k}{n}$, and one of those in the hand, picked by lot, has to go."
+        ],
+        "formula": "\\frac{1}{n-1} \\cdot \\frac{n-1}{n} = \\frac{1}{n}",
+        "terms": [
+          [
+            "Sample",
+            "A few things picked from many, to learn something about all"
+          ],
+          [
+            "Reservoir",
+            "The name in books for the hand: the few places in which the sample is kept"
+          ]
+        ],
+        "more": [
+          "The lower columns are counted in 10 000 runs, with the same random numbers for every setting. So they can differ from the exact chances by about one percentage point.",
+          "When the hand keeps several things, every group of that size is equally likely, not only every single thing.",
+          "When very many things have come, nearly all newcomers are refused. Faster methods draw by lot how many can be skipped until the next one is taken."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A hand keeps one thing from a stream, and all that came should be equally likely. With what chance, in percent, does number 20 take the place?",
+          "number": 5,
+          "hint": "It should have the same chance as the other 19.",
+          "why": "One in 20 is 5%.",
+          "unit": "%"
+        },
+        {
+          "ask": "A program keeps a fair sample of 10 from a long stream. With what chance, in percent, is number 200 taken?",
+          "number": 5,
+          "hint": "10 of the first 200 are to be in the sample.",
+          "why": "10 ÷ 200 = 0.05, which is 5%.",
+          "unit": "%"
+        },
+        {
+          "ask": "A hand keeps one thing from a stream, and every newcomer takes the place with a chance of 50%. Which are most likely to be there at the end?",
+          "options": [
+            "The first ones",
+            "All the same",
+            "The last ones"
+          ],
+          "right": 2,
+          "why": [
+            "They would have to survive a coin toss with each newcomer.",
+            "For that, the chance has to get smaller with each newcomer.",
+            "The very last is there in half of all cases, and number 1 almost never if many come."
+          ]
+        },
+        {
+          "ask": "Number n of a stream takes the place in the hand with a chance of 1/n. The stream breaks off after 37 things, which nobody expected. Is the pick fair?",
+          "options": [
+            "Yes, among these 37",
+            "No, one would have had to know the number before",
+            "Only if all later ones were like the first 37"
+          ],
+          "right": 0,
+          "why": [
+            "After every step, all that have come have the same chance.",
+            "The rule never uses how many are still to come.",
+            "It is a fair pick of those that came. Nobody claimed more."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Three things have come, and each is in the hand with a chance of one third. The fourth takes the place with a chance of one quarter. What is the chance for the first one now, in percent?",
+          "number": 25,
+          "hint": "One third, and then three quarters of it.",
+          "why": "$\\frac{1}{3} \\cdot \\frac{3}{4} = \\frac{1}{4}$, which is 25%.",
+          "unit": "%"
+        },
+        {
+          "ask": "A hand holds the first thing. The second takes its place with a chance of 50%, and then the third takes the place with 50% too. With what chance, in percent, is the first one still there at the end?",
+          "number": 25,
+          "hint": "It has to survive twice.",
+          "why": "0.5 · 0.5 = 0.25. The third one has 50%, so this isn't fair.",
+          "unit": "%"
+        },
+        {
+          "ask": "A fair sample of 5 is drawn from a stream of 1000 things. With what chance, in percent, is a certain thing in the sample?",
+          "number": 0.5,
+          "hint": "5 of 1000 are taken.",
+          "why": "5 ÷ 1000 = 0.005, which is 0.5%.",
+          "unit": "%"
+        },
+        {
+          "ask": "What belongs in the gap, so that every x of the stream is equally likely to be in the hand at the end?",
+          "options": [
+            "`1 / 2`",
+            "`1 / n`",
+            "`n / 10`"
+          ],
+          "right": 1,
+          "why": [
+            "Then the last ones would be most likely.",
+            "The first is taken for certain, the second with one half, the third with one third.",
+            "That grows with n, and from 10 on every newcomer would be taken."
+          ],
+          "code": [
+            "n = 0",
+            "for x in stream:",
+            "    n = n + 1",
+            "    if random() < ____:",
+            "        hand = x"
+          ]
+        },
+        {
+          "ask": "Somebody wants to ask 10 visitors of a day and takes the first 10. What is wrong with this sample?",
+          "options": [
+            "Who comes early may differ from the others",
+            "10 are too few for any question",
+            "Nothing, they came by chance"
+          ],
+          "right": 0,
+          "why": [
+            "Later visitors have no chance at all to be asked.",
+            "How many are needed depends on the question. The trouble here is who they are.",
+            "When somebody comes isn't by chance: it depends on work, school and habits."
+          ]
+        },
+        {
+          "ask": "A fair pick from a stream is at number 100. By mistake this one takes the place with a chance of 50%, and after it everything is right again. Who loses by it?",
+          "options": [
+            "Only number 99",
+            "Number 100 itself",
+            "The first 99, all by the same part"
+          ],
+          "right": 2,
+          "why": [
+            "Whoever is in the hand is pushed out, and that can be any of them.",
+            "It is taken far too often, so it gains.",
+            "Each of them keeps half of its chance. Among themselves they stay equal."
+          ]
+        }
+      ],
+      "keep": "If number n of a stream is taken with a chance of 1/n, all that have come are equally likely, without knowing how many will come.",
+      "sources": [
+        "Jeffrey S. Vitter: Random Sampling with a Reservoir. ACM Transactions on Mathematical Software, 1985",
+        "Wikipedia: Reservoir sampling"
+      ]
+    }
+  ]
+}
