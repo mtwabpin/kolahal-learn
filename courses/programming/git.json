@@ -1,0 +1,870 @@
+{
+  "id": "git",
+  "title": "Git: snapshots of your work",
+  "about": "What a commit is, and why almost nothing gets lost",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "git-commit",
+      "title": "A commit is a snapshot",
+      "about": "Change files and pull the folder into the history",
+      "minutes": 5,
+      "guess": {
+        "ask": "A project has 1000 files. You change one and save the state with Git. What belongs to this saved state?",
+        "options": [
+          "Only the changed line",
+          "Only the changed file",
+          "All 1000 files"
+        ],
+        "right": 2,
+        "then": "Each saved state is the whole project. Yet only the changed file takes new room: the rest is shared."
+      },
+      "move": {
+        "visual": "programming-git-commit",
+        "say": "Rows are files. Tap one in the folder to [d:change] it, then pull the folder to the left: that is a commit. A bar is a [a:stored file].",
+        "tasks": [
+          {
+            "check": "one",
+            "ask": "Change one file and make a commit.",
+            "done": "The commit has all 3 files. One was stored, two are shared."
+          },
+          {
+            "check": "all",
+            "ask": "Now a commit that shares nothing.",
+            "done": "All three files changed, so three were stored."
+          },
+          {
+            "check": "nine",
+            "ask": "Make the fourth commit so that 9 files are stored.",
+            "done": "4 commits with 3 files each are 12. Only 9 had to be stored."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "**Git** keeps the history of a project. A **commit** is a snapshot: the state of all its files at one moment, with a message, a name and a date.",
+          "A file that didn't change isn't stored again. The new commit points to the [a:same stored file] as the one before.",
+          "Each commit also has an arrow to the one before it, its **parent**. So from the newest one Git finds the way back to the first. Its list, newest first:"
+        ],
+        "code": [
+          "$ git log --oneline",
+          "d08fc67 Change 2",
+          "4e3c79f Change 1",
+          "768804d Start"
+        ],
+        "terms": [
+          [
+            "Commit",
+            "A snapshot of all files, with a message and an arrow to the one before"
+          ],
+          [
+            "Parent",
+            "The commit before"
+          ],
+          [
+            "Repository",
+            "The project's folder with its whole history, in `.git`"
+          ]
+        ],
+        "more": [
+          "`git init` makes a folder into a repository. `git clone` copies one from another computer.",
+          "Git also stores small lists, not counted here. Later it packs similar versions as differences, but a commit still gives whole files."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A project has 200 files. You change 3 of them and make a commit. How many files have to be stored anew?",
+          "number": 3,
+          "hint": "What didn't change is there already.",
+          "why": "Only the 3 changed ones. The other 197 are shared with the commit before."
+        },
+        {
+          "ask": "Somebody gives you one commit from the middle of a history. Which files can you get out of it?",
+          "options": [
+            "Those that were changed in it",
+            "All files as they were then",
+            "Only the newest ones"
+          ],
+          "right": 1,
+          "why": [
+            "These are what had to be stored. The commit points to the others too.",
+            "A commit is a snapshot of the whole project.",
+            "It knows nothing of what came later."
+          ]
+        },
+        {
+          "ask": "3 files are in the first commit. Then come 4 commits, and each changes one file. How many files are stored in all?",
+          "number": 7,
+          "hint": "3 at the start. What does each later commit add?",
+          "why": "3 + 4 = 7, though the 5 commits have 15 files between them."
+        },
+        {
+          "ask": "Commit A was made on Monday, commit B after it on Tuesday. Which one has an arrow to the other?",
+          "options": [
+            "A to B",
+            "B to A",
+            "Both"
+          ],
+          "right": 1,
+          "why": [
+            "On Monday B didn't exist yet, and a commit is never changed afterward.",
+            "A new commit knows the one before it.",
+            "A can't know what comes after it."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The first commit has 10 files. Three more commits change 2, 1 and 4 files. How many files are stored in all?",
+          "number": 17,
+          "hint": "Add what each commit had to store.",
+          "why": "10 + 2 + 1 + 4 = 17."
+        },
+        {
+          "ask": "A commit has 40 files. In the next one you change 2 of them and add 1 file. How many files does the next commit have?",
+          "number": 41,
+          "hint": "A commit has all files, not only the changed ones.",
+          "why": "40 + 1 = 41. Of these, 3 had to be stored."
+        },
+        {
+          "ask": "A photo of 5 MB is in the first commit. 100 more commits change only texts. How many MB does the photo take in the history?",
+          "unit": "MB",
+          "number": 5,
+          "hint": "Did the photo change?",
+          "why": "It is stored once, and all 101 commits point to it."
+        },
+        {
+          "ask": "What is the difference between a commit and a copy of the folder?",
+          "options": [
+            "A commit has only the newest file",
+            "A commit shares what didn't change",
+            "A copy has fewer files"
+          ],
+          "right": 1,
+          "why": [
+            "It has all of them.",
+            "A copy takes the full room each time. A commit stores only what is different.",
+            "It has the same files, and each of them takes room again."
+          ]
+        },
+        {
+          "ask": "A history is one row of 8 commits. How many arrows to a commit before are there?",
+          "number": 7,
+          "hint": "Which commit has none before it?",
+          "why": "Each has one, except the first."
+        },
+        {
+          "ask": "You made a mistake in a file 5 commits ago. Why is the good version still there?",
+          "options": [
+            "The commit before the mistake still points to it",
+            "Git keeps a copy of each file for 5 commits",
+            "The newest commit has both versions"
+          ],
+          "right": 0,
+          "why": [
+            "A commit isn't changed by later ones.",
+            "There is no such limit.",
+            "Each commit has one version of each file."
+          ]
+        }
+      ],
+      "keep": "A commit is a snapshot of all files. What didn't change is shared with the commit before.",
+      "sources": [
+        "Scott Chacon and Ben Straub, Pro Git, 2nd edition (git-scm.com/book), chapters Getting Started and Git Internals"
+      ]
+    },
+    {
+      "id": "git-stage",
+      "title": "Three places for your files",
+      "about": "Pull versions between the folder, the stage and the history",
+      "minutes": 6,
+      "guess": {
+        "ask": "You repaired a bug in one file and started an idea in another. Can you save only the repair with Git?",
+        "options": [
+          "No, a commit takes every change",
+          "Yes, you choose what goes in",
+          "Only if you undo the idea first"
+        ],
+        "right": 1,
+        "then": "Between your folder and the history is the stage. Only what is there goes into the next commit."
+      },
+      "move": {
+        "visual": "programming-git-stage",
+        "say": "Each place has a version of both files. Pull one to the place next to it. [d:Green] is what differs from the [a:last commit].",
+        "tasks": [
+          {
+            "check": "one",
+            "ask": "Make a commit that has only the change in `game.js`.",
+            "done": "`level.txt` is still changed in the folder, and not in the commit."
+          },
+          {
+            "check": "three",
+            "ask": "Give one file a different version in each place.",
+            "done": "`git status` shows MM. A commit would take the version on the stage, not the newest."
+          },
+          {
+            "check": "back",
+            "ask": "Throw the newest edit away: pull the version on the stage up.",
+            "done": "That edit is gone for good. Git never had it."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **folder** is where you work. The **stage** has what the next commit will be. The **history** has the commits.",
+          "`git add` copies a file from the folder to the stage. `git commit` makes a commit of the whole stage. `git restore` copies from the stage back to the folder, and `git restore --staged` from the last commit to the stage.",
+          "`git status --short` has two letters for each file. The first is about the stage, the second about the folder:"
+        ],
+        "code": [
+          "$ git status --short",
+          "M  game.js",
+          " M level.txt"
+        ],
+        "terms": [
+          [
+            "Stage",
+            "What the next commit will have. Also called index"
+          ]
+        ],
+        "more": [
+          "Here `game.js` goes into the next commit, and the change in `level.txt` doesn't. A file that Git doesn't know yet has `??` and needs `git add` once.",
+          "`git commit -m \"Repair the score\"` takes the message along. Without `-m` an editor opens for it: write, save and close. `git commit -a` takes all changes in files that Git knows, without `git add`. Older texts take a file off the stage with `git reset`."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "You change a file, run `git add`, change it once more, and run `git commit`. What is in the commit?",
+          "options": [
+            "The file as it was at `git add`",
+            "The newest version",
+            "Both versions"
+          ],
+          "right": 0,
+          "why": [
+            "The stage got a copy then, and the commit is made of the stage.",
+            "It is only in the folder. It needs a `git add` of its own.",
+            "A commit has one version of each file."
+          ]
+        },
+        {
+          "ask": "What goes into the next commit?",
+          "code": [
+            "$ git status --short",
+            "M  a.js",
+            " M b.js"
+          ],
+          "options": [
+            "The change in `a.js`",
+            "The change in `b.js`",
+            "Both"
+          ],
+          "right": 0,
+          "why": [
+            "The M is in the first place: it is on the stage.",
+            "The M is in the second place: it is only in the folder.",
+            "Only one of them is on the stage."
+          ]
+        },
+        {
+          "ask": "5 files that Git knows are changed. You run `git add` for 3 of them and then `git commit`. How many files does `git status` still show as changed?",
+          "number": 2,
+          "hint": "What wasn't on the stage stays as it is.",
+          "why": "5 − 3 = 2. Their changes are still only in the folder."
+        },
+        {
+          "ask": "Which of these can lose work that Git can't bring back?",
+          "options": [
+            "`git add notes.txt`",
+            "`git restore notes.txt`",
+            "`git commit`"
+          ],
+          "right": 1,
+          "why": [
+            "It only copies to the stage.",
+            "It writes over the file in the folder. An edit that was never added or committed is gone.",
+            "It keeps what is on the stage."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "6 files are changed. You `git add` 4 of them, take 1 back with `git restore --staged`, and commit. How many changed files go into the commit?",
+          "number": 3,
+          "hint": "How many are on the stage at the end?",
+          "why": "4 − 1 = 3. The one taken back is still changed in the folder."
+        },
+        {
+          "ask": "A file has version 4 in the folder, 3 on the stage and 2 in the last commit. You run `git restore` for it. Which version is in the folder now?",
+          "number": 3,
+          "hint": "From where does this command copy?",
+          "why": "It copies from the stage."
+        },
+        {
+          "ask": "A file has version 4 in the folder, 3 on the stage and 2 in the last commit. You run `git commit`. Which version is in the new commit?",
+          "number": 3,
+          "hint": "What is a commit made of?",
+          "why": "It is made of the stage. Version 4 stays in the folder."
+        },
+        {
+          "ask": "Why is it useful to have a stage?",
+          "options": [
+            "So that one commit has one piece of work",
+            "So that the files take less room",
+            "So that others can see the work"
+          ],
+          "right": 0,
+          "why": [
+            "Two changes made at the same time can become two commits, and each can be read and undone alone.",
+            "It needs a little more room.",
+            "It is only on your computer."
+          ]
+        },
+        {
+          "ask": "You made a new file, `menu.js`. You run `git commit -a`, and the file isn't in the commit. Why?",
+          "options": [
+            "It was empty",
+            "Git doesn't know the file yet",
+            "New files go in one commit later"
+          ],
+          "right": 1,
+          "why": [
+            "An empty file can be in a commit too.",
+            "`-a` takes only files that Git knows already. A new one needs `git add` once.",
+            "It is never added by itself."
+          ]
+        },
+        {
+          "ask": "What does `git restore --staged a.js` do with the file in your folder?",
+          "options": [
+            "It is deleted",
+            "It gets the last commit's version",
+            "Nothing"
+          ],
+          "right": 2,
+          "why": [
+            "No file in the folder is touched.",
+            "Only the stage gets that version.",
+            "It changes the stage only. Your edit stays in the folder."
+          ]
+        }
+      ],
+      "keep": "A commit is made of the stage, not of the folder. `git add` puts a file there as it is now.",
+      "sources": [
+        "Scott Chacon and Ben Straub, Pro Git, 2nd edition (git-scm.com/book), chapter Git Basics",
+        "Git manual pages: git-status, git-restore, git-commit"
+      ]
+    },
+    {
+      "id": "git-hash",
+      "title": "Where a commit's name comes from",
+      "about": "Change an old commit and watch the names after it",
+      "minutes": 5,
+      "guess": {
+        "ask": "You secretly change one digit in an old commit. Can others notice?",
+        "options": [
+          "Only if they read every file",
+          "No, if the date stays the same",
+          "Yes, from the name of the newest commit"
+        ],
+        "right": 2,
+        "then": "A commit's name is worked out from its content and from the name before it. So a change runs on to the newest."
+      },
+      "move": {
+        "visual": "programming-git-hash",
+        "say": "Four commits, the oldest at the top. Pull a [e:point] to change what is in a commit. The names are worked out as Git does it.",
+        "tasks": [
+          {
+            "check": "last",
+            "ask": "Give only the last commit another name.",
+            "done": "Nothing comes after it, so the three others keep theirs."
+          },
+          {
+            "check": "old",
+            "ask": "Change the second commit, and leave the third.",
+            "done": "The third has the same content as before. But the name before it is another, so its own is too."
+          },
+          {
+            "check": "back",
+            "ask": "Put everything back to the marks.",
+            "done": "The old names are back, digit by digit. The same content gives the same name."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The name of a commit is its **hash**: a fingerprint of 40 digits, worked out from all that is in it. The first 7 are usually enough.",
+          "In the commit are the fingerprint of its files, the [c:name of the parent], who made it and when, and the message. If one of these changes, the name changes.",
+          "So to \"change\" a commit means to make another one, and all after it get new names too."
+        ],
+        "code": [
+          "$ git cat-file -p ae7f56c",
+          "tree 2d52417f8017…",
+          "parent 4da884a0d41c…",
+          "author Robin … 1767268800 +0000",
+          "committer Robin … 1767268800 +0000",
+          "",
+          "Change 3"
+        ],
+        "terms": [
+          [
+            "Hash",
+            "A fingerprint of fixed length, worked out from content"
+          ]
+        ],
+        "more": [
+          "\"The fingerprint of a file\" shows how a hash behaves. The digits go from 0 to 9 and on to f. Long lines are shortened, and the date is in seconds since 1970.",
+          "Git uses SHA-1 as a rule, and checks for the known ways to forge one. A repository can also use SHA-256, with 64 digits."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A history is a row of 10 commits. The third is replaced by a changed one, and the rest is made again after it. How many commits have another name now?",
+          "number": 8,
+          "hint": "The changed one counts too.",
+          "why": "Number 3 to number 10: 8 commits. The first two stay."
+        },
+        {
+          "ask": "Two commits have the same files, the same author and the same date, but different messages. Are their names the same?",
+          "options": [
+            "Yes, the files are the same",
+            "No"
+          ],
+          "right": 1,
+          "why": [
+            "The name is worked out from the whole commit, not only from the files.",
+            "The message is part of what the name is worked out from."
+          ]
+        },
+        {
+          "ask": "You and a friend both see 9c41e7a as the newest commit. What does this tell you?",
+          "options": [
+            "You have the same files and the same history",
+            "Only that the last change is the same",
+            "Only that you made the same number of commits"
+          ],
+          "right": 0,
+          "why": [
+            "The name depends on the files and, through the parent, on everything before.",
+            "The name of the parent is in it too, and so the whole history.",
+            "Two different histories of the same length have different names."
+          ]
+        },
+        {
+          "ask": "You correct the message of the newest of 6 commits. How many commits keep their name?",
+          "number": 5,
+          "hint": "Which ones come after it?",
+          "why": "Only the newest gets another name, as none comes after it."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A row has 20 commits. Number 15 is changed. How many commits get another name?",
+          "number": 6,
+          "hint": "Count number 15 too.",
+          "why": "15, 16, 17, 18, 19 and 20: 6 commits."
+        },
+        {
+          "ask": "There is a typing error in the message of the very first of 12 commits. You correct it. How many names change?",
+          "number": 12,
+          "hint": "Which commits come after the first?",
+          "why": "The first and all 11 after it."
+        },
+        {
+          "ask": "An old commit was changed in a row of 30. The first 21 names are as before, all others aren't. Which number was changed?",
+          "number": 22,
+          "hint": "The first new name is the place.",
+          "why": "The names change from the changed commit on."
+        },
+        {
+          "ask": "Why does the name of a commit change when only its parent got another name?",
+          "options": [
+            "The name of the parent is part of the commit",
+            "The files have to be stored again",
+            "Git counts the names up"
+          ],
+          "right": 0,
+          "why": [
+            "So the content that the name is worked out from is another.",
+            "The files are the same and stay where they are.",
+            "Names aren't numbers in a row."
+          ]
+        },
+        {
+          "ask": "A digit of a name can have 16 values. How many different beginnings of 2 digits are there?",
+          "number": 256,
+          "hint": "16 for the first, and for each of them 16 for the second.",
+          "why": "16 · 16 = 256. With 7 digits it is over 268 million."
+        },
+        {
+          "ask": "You store the same text in two different files. How many times does Git store the content?",
+          "options": [
+            "Once",
+            "Twice"
+          ],
+          "right": 0,
+          "why": [
+            "The same content has the same name, so it is there already.",
+            "The two file names are different, but they lead to the same content."
+          ]
+        }
+      ],
+      "keep": "A commit's name comes from its content and the name before it. Change an old one, and all later names change.",
+      "sources": [
+        "Scott Chacon and Ben Straub, Pro Git, 2nd edition (git-scm.com/book), chapter Git Internals",
+        "Git documentation: hash-function-transition"
+      ]
+    },
+    {
+      "id": "git-time",
+      "title": "Back in time, and forward again",
+      "about": "Pull HEAD to an old commit and read the file as it was",
+      "minutes": 5,
+      "guess": {
+        "ask": "You go back to a commit from last week, and your files look as they did then. What about the newer commits?",
+        "options": [
+          "They are deleted",
+          "They are still there",
+          "They are added to the old one"
+        ],
+        "right": 1,
+        "then": "Only the files in your folder changed. The label main still leads to the newest commit."
+      },
+      "move": {
+        "visual": "programming-git-time",
+        "say": "Pull the label [e:HEAD] to a commit. The folder shows the file as it was then.",
+        "tasks": [
+          {
+            "check": "first",
+            "ask": "Go to the very first commit.",
+            "done": "The file has two lines again. The 5 later commits are still there, and main leads to them."
+          },
+          {
+            "check": "wrong",
+            "ask": "3 books for 8 each: 24 is right, as shipping costs extra only below 20. Find the first commit with a wrong sum.",
+            "done": "\"Tidy up\" turned `<` into `>`."
+          },
+          {
+            "check": "back",
+            "ask": "Pull HEAD back to main.",
+            "done": "The newest files are in the folder again, and nothing was lost."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "**HEAD** says where you are. Most of the time it is at a label like [a:main], which leads to the newest commit.",
+          "`git switch --detach ecfc757` takes you to a commit itself. The folder gets its files. HEAD is then **detached**: at a commit and not at a label.",
+          "`git switch main` brings you back."
+        ],
+        "code": [
+          "$ git switch --detach ecfc757",
+          "HEAD is now at ecfc757 Shipping…",
+          "$ git switch main",
+          "Previous HEAD position was ecfc757…",
+          "Switched to branch 'main'"
+        ],
+        "terms": [
+          [
+            "HEAD",
+            "Where you are: the commit your folder came from"
+          ],
+          [
+            "Detached HEAD",
+            "HEAD is at a commit, and not at a label"
+          ]
+        ],
+        "more": [
+          "To look at many commits, don't go one by one: try the middle, then the middle of what is left. `git bisect` helps with that.",
+          "If you have changes that would be overwritten, Git refuses to switch. Older texts use `git checkout` for both ways. To get only one old file, there is `git restore --source=2937d0c price.js`."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "You are at an old commit, with HEAD detached. How do you get back to the newest one on main?",
+          "options": [
+            "`git switch main`",
+            "By making all later commits again",
+            "You can't"
+          ],
+          "right": 0,
+          "why": [
+            "The label main still leads to it.",
+            "They are all still there.",
+            "Nothing was deleted, and a label leads to them."
+          ]
+        },
+        {
+          "ask": "One of 16 commits brought in a bug. With each try you can tell in which half it is. How many tries do you need?",
+          "number": 4,
+          "hint": "16, 8, 4, …",
+          "why": "After 1 try 8 are left, then 4, 2 and 1."
+        },
+        {
+          "ask": "HEAD is detached at an old commit, and you make a new commit there. What is special about it?",
+          "options": [
+            "It changes the old commit",
+            "No label leads to it",
+            "It goes to the end of main"
+          ],
+          "right": 1,
+          "why": [
+            "A commit is never changed.",
+            "When you go elsewhere, only its name leads to it. A label of its own keeps it.",
+            "Main hasn't moved."
+          ]
+        },
+        {
+          "ask": "A row has 12 commits. HEAD is at the fifth. How many commits does `git log` show?",
+          "number": 5,
+          "hint": "It follows the arrows from HEAD.",
+          "why": "The arrows go only back: the fifth and the 4 before it."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "`HEAD~3` means: 3 commits before HEAD. HEAD is at number 9 in a row. Which number is `HEAD~3`?",
+          "number": 6,
+          "hint": "Go back 3 arrows.",
+          "why": "9 − 3 = 6."
+        },
+        {
+          "ask": "One of 64 commits made a program slow. Each try halves what is left. How many tries are needed?",
+          "number": 6,
+          "hint": "How many times can 64 be halved until 1 is left?",
+          "why": "32, 16, 8, 4, 2, 1: 6 tries."
+        },
+        {
+          "ask": "The newest of 10 commits is at main. You are at `HEAD~4` counted from it. How many commits are newer than yours?",
+          "number": 4,
+          "hint": "Count the arrows you went back.",
+          "why": "Those you went back over: 4."
+        },
+        {
+          "ask": "What does HEAD say?",
+          "options": [
+            "Which commit is the best",
+            "Where you are",
+            "Who made the newest commit"
+          ],
+          "right": 1,
+          "why": [
+            "Git doesn't judge commits.",
+            "Your folder was filled from there, and the next commit comes after it.",
+            "That is in the commit itself."
+          ]
+        },
+        {
+          "ask": "You changed a file and didn't commit it. Switching to an old commit would write over it. What does Git do?",
+          "options": [
+            "It refuses",
+            "It deletes your change",
+            "It makes a commit by itself"
+          ],
+          "right": 0,
+          "why": [
+            "You first commit the change, or put it aside with `git stash`.",
+            "With `git switch` only if you ask for it, with `--discard-changes`.",
+            "It never makes a commit for this by itself."
+          ]
+        },
+        {
+          "ask": "You want only one file as it was a month ago, and the rest as it is. What fits?",
+          "options": [
+            "Go back to the old commit and work there",
+            "Get this file out of the old commit",
+            "Delete all commits since then"
+          ],
+          "right": 1,
+          "why": [
+            "Then all files are old.",
+            "`git restore --source=` with the commit's name does this.",
+            "That would lose a month of work, and isn't needed."
+          ]
+        }
+      ],
+      "keep": "HEAD says where you are. Going to an old commit changes your folder, and not the history.",
+      "sources": [
+        "Scott Chacon and Ben Straub, Pro Git, 2nd edition (git-scm.com/book), chapters Git Branching and Git Tools",
+        "Git manual pages: git-switch, git-bisect"
+      ]
+    },
+    {
+      "id": "git-lost",
+      "title": "Lost commits, and how to find them",
+      "about": "Pull main back, and get the commits again",
+      "minutes": 6,
+      "guess": {
+        "ask": "You moved main back by two commits with `git reset --hard`. Now `git log` doesn't show them. Are they deleted?",
+        "options": [
+          "Yes, hard means for good",
+          "No, only the label moved",
+          "Only the newest one is"
+        ],
+        "right": 1,
+        "then": "Git lists where HEAD has been, and the lost commits can be found there for some weeks."
+      },
+      "move": {
+        "visual": "programming-git-lost",
+        "say": "Pull [a:main] to a commit: that is `git reset --hard`. Below is the list of where HEAD was, newest first.",
+        "tasks": [
+          {
+            "check": "back",
+            "ask": "Pull main back by two commits.",
+            "done": "No label leads to two of them now. They are pale, and still there."
+          },
+          {
+            "check": "found",
+            "ask": "Make a commit here. Then find `a0c9720` in the list, and pull main to it.",
+            "done": "It is back, with all before it. Now Timer has no label."
+          },
+          {
+            "check": "gone",
+            "ask": "Clean up.",
+            "done": "The list is empty, and what had no label is gone for good."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "`git reset --hard` moves the label you are on to another commit and fills the folder from it. No commit is deleted. Those that [c:no label leads to] don't show up in `git log` any more.",
+          "The **reflog** lists where HEAD has been. `git reset --hard a0c9720`, or a new label at that commit, makes it count again.",
+          "Git cleans up by itself, but late: a commit that nothing leads to stays at least some weeks."
+        ],
+        "code": [
+          "$ git reflog",
+          "12fe118 HEAD@{0}: commit: Timer",
+          "15c8733 HEAD@{1}: reset: moving to…",
+          "a0c9720 HEAD@{2}: commit: Levels"
+        ],
+        "terms": [
+          [
+            "Reflog",
+            "The list of where HEAD and the labels were, on this computer"
+          ]
+        ],
+        "more": [
+          "As a rule, entries for commits that no label leads to stay 30 days in the reflog, others 90. After that Git deletes a commit only if it is at least two weeks old. The button does at once what `git reflog expire` and `git gc` can do.",
+          "Two things the reflog can't bring back: edits that were never committed, which `--hard` writes over, and work in a folder that you delete, as the reflog is in it."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A row has 6 commits. You reset main back by 2. How many does `git log` show?",
+          "number": 4,
+          "hint": "It follows the arrows from main.",
+          "why": "6 − 2 = 4. The other 2 are still stored."
+        },
+        {
+          "ask": "Where do you find the name of a commit that no label leads to any more?",
+          "options": [
+            "In `git log`",
+            "In `git reflog`",
+            "In `git status`"
+          ],
+          "right": 1,
+          "why": [
+            "It follows the arrows from where you are, and none leads there.",
+            "It lists where HEAD was, also before the reset.",
+            "It compares the three places of your files."
+          ]
+        },
+        {
+          "ask": "You worked for an hour without a commit and then ran `git reset --hard`. Can the reflog bring the hour back?",
+          "options": [
+            "Yes, for 30 days",
+            "No"
+          ],
+          "right": 1,
+          "why": [
+            "That is true for commits only.",
+            "There was no commit of it. The files in the folder were written over."
+          ]
+        },
+        {
+          "ask": "You deleted the project's folder and cloned it again from a server. A commit that was never pushed is missing. Is it in the reflog?",
+          "options": [
+            "Yes",
+            "No, the reflog was in the folder"
+          ],
+          "right": 1,
+          "why": [
+            "The new folder starts with a new reflog.",
+            "It is on one computer only and isn't copied with the project."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A row has 9 commits. You reset main back by 3 and then make 2 commits. How many does `git log` show?",
+          "number": 8,
+          "hint": "How many were left after the reset?",
+          "why": "9 − 3 + 2 = 8."
+        },
+        {
+          "ask": "A row has 9 commits. You reset main back by 3 and then make 2 commits. No other label is there. How many commits does no label lead to?",
+          "number": 3,
+          "hint": "Which ones were after the place you went back to?",
+          "why": "The 3 you went back over. The new ones are at main."
+        },
+        {
+          "ask": "You want the state before the reset. Which number goes into `HEAD@{…}`?",
+          "code": [
+            "15c8733 HEAD@{0}: reset: moving to…",
+            "a0c9720 HEAD@{1}: commit: Levels",
+            "3263996 HEAD@{2}: commit: Sound"
+          ],
+          "number": 1,
+          "hint": "The newest line is 0.",
+          "why": "Line 0 is the reset itself. Before it, HEAD was at a0c9720."
+        },
+        {
+          "ask": "How do you keep a commit that no label leads to?",
+          "options": [
+            "Give it a label",
+            "Run `git gc`",
+            "Read it once in a while"
+          ],
+          "right": 0,
+          "why": [
+            "`git branch rescued a0c9720` does it. What a label leads to isn't cleaned up.",
+            "That cleans up, and may one day remove it.",
+            "Looking at it changes nothing."
+          ]
+        },
+        {
+          "ask": "What does `git reset --hard` change?",
+          "options": [
+            "A label, the stage and the folder",
+            "Only the folder",
+            "The content of the commits"
+          ],
+          "right": 0,
+          "why": [
+            "The label moves, and the stage and the files become as in that commit.",
+            "The label moves too, which is why `git log` is shorter.",
+            "A commit never changes."
+          ]
+        },
+        {
+          "ask": "Why are commits rarely lost in Git?",
+          "options": [
+            "They are never changed, and cleaned up late",
+            "Each is sent to a server at once",
+            "Git asks before each command"
+          ],
+          "right": 0,
+          "why": [
+            "Most commands only add commits or move labels.",
+            "That happens only with `git push`.",
+            "Most commands do their work without a question."
+          ]
+        }
+      ],
+      "keep": "A reset moves a label and deletes no commit. The reflog knows where you were, for some weeks.",
+      "sources": [
+        "Scott Chacon and Ben Straub, Pro Git, 2nd edition (git-scm.com/book), chapter Git Internals, Maintenance and Data Recovery",
+        "Git manual pages: git-reset, git-reflog, git-gc"
+      ]
+    }
+  ]
+}
