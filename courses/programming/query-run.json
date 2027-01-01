@@ -1,0 +1,915 @@
+{
+  "id": "query-run",
+  "title": "How a query is run",
+  "about": "What a database does with a line of SQL, and how to read its plan",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "query-order-of-tables",
+      "title": "A question has many ways",
+      "about": "Pull three tables into another order, and count the rows",
+      "minutes": 5,
+      "plain": "Query planner and join order",
+      "also": [
+        "explain query plan",
+        "execution plan",
+        "query optimizer",
+        "nested loop",
+        "join order",
+        "slow sql",
+        "scan or search"
+      ],
+      "needs": [
+        "db-join",
+        "db-index"
+      ],
+      "guess": {
+        "ask": "Readers, loans and books are in three tables. You ask which books Mia has borrowed. What decides how many rows the database has to read for that?",
+        "options": [
+          "Only how many rows the tables have",
+          "Only how many rows the answer has",
+          "With which table it begins, and how it gets to the others"
+        ],
+        "right": 2,
+        "then": "In the lesson's tables of 12, 60 and 30 rows, the same answer costs 22 rows or 1890."
+      },
+      "move": {
+        "visual": "programming-query-order",
+        "say": "Wanted: the books that Mia has borrowed. Each dot is a row. The table on the left is read first, and for each row found there the next one. Pull a table to another place.",
+        "tasks": [
+          {
+            "check": "few",
+            "ask": "Find the order in which the fewest rows are read.",
+            "done": "22 rows: all 12 readers, then Mia's 5 loans, then their 5 books. After the first table there is only one row left to go on with."
+          },
+          {
+            "check": "many",
+            "ask": "Now find the order in which the most rows are read.",
+            "done": "1890 rows. For each of the 30 books, all 60 loans are read again. The answer is still the same 5 titles."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A query says what you want, not how to find it. The database chooses the way: which table comes first, and how the rows of the next one are found. The part that does this is the **query planner**. With `EXPLAIN QUERY PLAN` SQLite shows what it has chosen.",
+          "Read the plan of a join from the top. Each table is a loop inside the one above it. **SCAN** goes through the whole table, **SEARCH** only to the rows that are wanted, by an index or by the key.",
+          "Left to itself, SQLite took the order loans, books, readers here: 180 rows. After the command `ANALYZE`, which counts what is in the tables, it began with the readers: 22 rows."
+        ],
+        "code": [
+          "EXPLAIN QUERY PLAN",
+          "SELECT title",
+          "FROM readers, loans, books",
+          "WHERE name = 'Mia'",
+          "  AND loans.reader = readers.id",
+          "  AND books.id = loans.book;"
+        ],
+        "terms": [
+          [
+            "Nested loop",
+            "For each row of one table, the next table is read or searched"
+          ]
+        ],
+        "more": [
+          "All plans and numbers of rows are from SQLite 3.54. For the other orders the query was written with `CROSS JOIN`, which SQLite never rearranges, and automatic indexes were turned off: those come in \"[[query-three-joins]]\".",
+          "With 10 tables there are 3 628 800 orders, so planners don't try them all when there are many tables."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A query joins 4 tables. In how many orders can they be read?",
+          "number": 24,
+          "hint": "4 choices for the first, then 3, then 2.",
+          "why": "4 · 3 · 2 · 1 = 24."
+        },
+        {
+          "ask": "The first table of a join gives 50 rows. For each of them, a table of 200 rows is read from start to end. How many rows of this second table are read in all?",
+          "number": 10000,
+          "hint": "How many times is it read?",
+          "why": "50 · 200 = 10 000."
+        },
+        {
+          "ask": "A plan of SQLite says: `SEARCH loans USING INDEX by_reader (reader=?)`. What does it do?",
+          "options": [
+            "It goes straight to the loans of one reader",
+            "It reads all loans and compares the reader",
+            "It builds an index for the readers"
+          ],
+          "right": 0,
+          "why": [
+            "The index by_reader leads to them. The question mark stands for the reader that is wanted.",
+            "That would be SCAN.",
+            "The index is there already, and it is used."
+          ]
+        },
+        {
+          "ask": "The same query, without ORDER BY, is run with two different plans. What can differ?",
+          "options": [
+            "The time, and the order of the rows in the answer",
+            "Which rows are in the answer",
+            "How many columns the answer has"
+          ],
+          "right": 0,
+          "why": [
+            "Without ORDER BY no order is promised, and the plan decides it.",
+            "What is wanted stands in the query. The plan only says how to get it.",
+            "The columns are named in the query."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A table of 40 shops is read from start to end, and one shop fits. An index leads to its 30 orders. For each order the customer is found by a key. How many rows are read in all?",
+          "number": 100,
+          "hint": "40 shops, then the orders, then a customer for each order.",
+          "why": "40 + 30 + 30 = 100."
+        },
+        {
+          "ask": "In how many orders can a join read 5 tables?",
+          "number": 120,
+          "hint": "5 choices for the first table, then 4, and so on.",
+          "why": "5 · 4 · 3 · 2 · 1 = 120."
+        },
+        {
+          "ask": "A plan has two lines: SCAN books, and below it SCAN loans. There are 25 books and 80 loans, and no book is left out. How many rows are read in all, from both tables?",
+          "number": 2025,
+          "hint": "The books are read once, and the loans once for each book.",
+          "why": "25 + 25 · 80 = 2025."
+        },
+        {
+          "ask": "You want all orders of the customer Ada. The names stand in the table customers, and the orders have an index by customer. Where is a good place to begin?",
+          "options": [
+            "With customers, as one row is left of it",
+            "With orders, as it is the largest table",
+            "It makes no difference"
+          ],
+          "right": 0,
+          "why": [
+            "From that row, the index leads to her orders.",
+            "Then all orders are read, those of other customers too.",
+            "One way reads a few orders, and the other one all of them."
+          ]
+        },
+        {
+          "ask": "A join reads table A from start to end: 30 rows, and 4 of them fit. For each of these 4, an index leads to 10 rows of table B. How many rows are read in all?",
+          "number": 70,
+          "hint": "A is read once. How many rows of B are found for the 4?",
+          "why": "30 + 4 · 10 = 70."
+        },
+        {
+          "ask": "A plan says `SCAN colors`, and the table colors has 10 rows. What does that tell you?",
+          "options": [
+            "Nothing bad: ten rows are read quickly",
+            "An index is missing and should be made",
+            "The query will be slow"
+          ],
+          "right": 0,
+          "why": [
+            "For a small table a scan is a good way.",
+            "With ten rows, an index saves next to nothing.",
+            "How long it takes depends on how many rows are read, and how many times."
+          ]
+        }
+      ],
+      "keep": "SQL says what you want, and the database chooses the way. It is often good to begin where few rows are left.",
+      "sources": [
+        "SQLite documentation, EXPLAIN QUERY PLAN",
+        "SQLite documentation, The SQLite Query Optimizer Overview, section 7: Joins",
+        "PostgreSQL documentation, section 51.5: Planner/Optimizer"
+      ]
+    },
+    {
+      "id": "query-three-joins",
+      "title": "Three ways to join",
+      "about": "Count every look at a book, for one loan up to 20",
+      "minutes": 5,
+      "plain": "Nested loop, index and hash join",
+      "also": [
+        "hash join",
+        "merge join",
+        "automatic index",
+        "nested loop join",
+        "join algorithm",
+        "sort merge join"
+      ],
+      "needs": [
+        "query-order-of-tables",
+        "sorted-search"
+      ],
+      "guess": {
+        "ask": "Each of 20 loans has the code of one of 30 books. There is no index for the codes. How can a database find all the partners with fewer than 600 looks?",
+        "options": [
+          "It can't: every pair has to be compared",
+          "It builds an index for this one query, and throws it away after it",
+          "It compares only the first 20 books"
+        ],
+        "right": 1,
+        "then": "Arranging the 30 books once costs something. After that each search is short."
+      },
+      "move": {
+        "visual": "programming-query-joins",
+        "say": "Each row of the grid is a loan, each column a book. A filled cell is a look at the code of a book, and one [d:in this color] is the partner. Pull the [e:line] down for more loans.",
+        "tasks": [
+          {
+            "check": "pairs",
+            "ask": "Look at every pair, for all 20 loans.",
+            "done": "20 · 30 = 600 looks. The search goes on when a partner was found, since another book could have the same code."
+          },
+          {
+            "check": "index",
+            "ask": "Now all 20 loans with an index.",
+            "done": "83 looks. The codes are sorted, so each look halves what is left. For 30 books 5 looks are enough."
+          },
+          {
+            "check": "build",
+            "ask": "There is no index again: build one first. Pull the line to the smallest number of loans for which that takes fewer looks than every pair.",
+            "done": "6 loans. Building costs 145 looks, but only once. Every loan after that takes 5 at most, in place of 30."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A join looks for partners: for each row of one table, those in the other. The simplest way compares **every pair**. With **an index**, each row costs one short search.",
+          "If there is no index, a database can **build one first**, for this query only. In a plan of SQLite it is called `AUTOMATIC`. Many others put the rows into a [[hash-table|hash table]] in its place: a **hash join**. Or they sort both tables and go through them side by side: a **merge join**."
+        ],
+        "formula": "20 \\cdot 30 = 600",
+        "code": [
+          "EXPLAIN QUERY PLAN",
+          "SELECT title",
+          "FROM loans JOIN books",
+          "ON books.code = loans.code;"
+        ],
+        "terms": [
+          [
+            "Hash join",
+            "One table is put into a hash table, and each row of the other is looked up in it"
+          ],
+          [
+            "Merge join",
+            "Both tables are sorted, and a finger on each goes forward"
+          ]
+        ],
+        "more": [
+          "Without an index, SQLite built one by itself for these two tables. For the plan with every pair, that was turned off with `PRAGMA automatic_index = off`. The line BLOOM FILTER is a quick check that sorts out codes that are certainly not there.",
+          "The drawing counts looks at codes: for building, one for each book that is read, and those that find its place among the books before it. Real databases read pages, and count the cost in their own way."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A table of 400 rows is joined with one of 1000 rows, and every pair is compared. How many comparisons is that?",
+          "number": 400000,
+          "hint": "Each of the 400 rows meets all 1000.",
+          "why": "400 · 1000 = 400 000."
+        },
+        {
+          "ask": "An index has 1000 codes in order. Each look halves what is left. How many looks are enough to find any code?",
+          "number": 10,
+          "hint": "How many times do you double 1 until you have more than 1000?",
+          "why": "$2^{10} = 1024$, so 10 looks are enough."
+        },
+        {
+          "ask": "Two tables of a million rows each are joined, and neither has an index. Which way takes the most comparisons?",
+          "options": [
+            "Compare every pair",
+            "Build a hash table of one, and look up the rows of the other",
+            "Sort both, and go through them side by side"
+          ],
+          "right": 0,
+          "why": [
+            "A million times a million.",
+            "Each row is read once, and looked up with a few steps.",
+            "Sorting takes about 20 comparisons for each row, and the walk reads each row once if no code comes twice."
+          ]
+        },
+        {
+          "ask": "A table has 30 rows and no index. A query looks for the partner of a single row in it. Is it worth building an index for that first?",
+          "options": [
+            "No, reading the 30 rows once is cheaper",
+            "Yes, an index is always faster",
+            "Only if the partner isn't there"
+          ],
+          "right": 0,
+          "why": [
+            "To build it, all 30 rows have to be read as well, and put in order.",
+            "It is faster to search, but it has to be built first.",
+            "To know that, all rows have to be read in either case."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "50 rows are joined with 60 rows by comparing every pair. How many comparisons is that?",
+          "number": 3000,
+          "hint": "Each of the 50 meets all 60.",
+          "why": "50 · 60 = 3000."
+        },
+        {
+          "ask": "Building an index costs 500 looks, and each search in it 5 looks. Without it, each search costs 55 looks. From how many searches on is building it first cheaper?",
+          "number": 11,
+          "hint": "How many looks does each search save?",
+          "why": "Each search saves 50. After 10 searches both cost 550, so it is cheaper from 11 on."
+        },
+        {
+          "ask": "For a hash join, 30 books are read and put into a hash table. Then 20 loans are read, and each is looked up in it. How many rows are read from the two tables?",
+          "number": 50,
+          "hint": "Each table is read once.",
+          "why": "30 + 20 = 50."
+        },
+        {
+          "ask": "Two tables are sorted by code, and each code comes once in each. A merge join goes forward through both. They have 300 and 500 rows. How many rows are read at most?",
+          "number": 800,
+          "hint": "Neither finger ever goes back.",
+          "why": "Each row once at most: 300 + 500 = 800."
+        },
+        {
+          "ask": "A query runs a thousand times a day. Its plan says each time that an `AUTOMATIC` index is built. What is a good idea?",
+          "options": [
+            "Create this index, so that it stays",
+            "Ask for fewer columns",
+            "Run the query twice"
+          ],
+          "right": 0,
+          "why": [
+            "Then it isn't built again each time, only kept up to date.",
+            "The index for the join would still be built each time.",
+            "Then it is built twice."
+          ]
+        },
+        {
+          "ask": "A join compares every pair. It has found a partner for a row, and still goes on through the rest of the table. Why?",
+          "options": [
+            "Another row may have the same value",
+            "It has to put the table in order",
+            "It has to count the rows"
+          ],
+          "right": 0,
+          "why": [
+            "All partners belong in the answer. It could stop only if it knew that a value comes once.",
+            "A join by every pair changes no order.",
+            "How many there are wasn't asked."
+          ]
+        }
+      ],
+      "keep": "A join is a search that is repeated for each row. Make that one search cheap, with an index or by arranging one table first.",
+      "sources": [
+        "SQLite documentation, The SQLite Query Optimizer Overview, section 14: Automatic Query-Time Indexes",
+        "PostgreSQL documentation, section 51.5: Planner/Optimizer",
+        "SQLite documentation, EXPLAIN QUERY PLAN"
+      ]
+    },
+    {
+      "id": "query-guess-rows",
+      "title": "How many rows will it be?",
+      "about": "Pull one city far from the average, and see the plan miss",
+      "minutes": 5,
+      "plain": "Statistics and cardinality estimates",
+      "also": [
+        "cardinality",
+        "selectivity",
+        "analyze",
+        "sqlite_stat1",
+        "data skew",
+        "wrong index chosen",
+        "query is fast and sometimes slow"
+      ],
+      "needs": [
+        "query-order-of-tables"
+      ],
+      "guess": {
+        "ask": "A table has 1000 orders from 40 cities. A database knows only these two numbers. How many orders from Lima does it expect?",
+        "options": [
+          "25",
+          "1000",
+          "It can't expect anything before it has counted them"
+        ],
+        "right": 0,
+        "then": "1000 ÷ 40 = 25, the average. Whether Lima has 5 or 400, it doesn't know."
+      },
+      "move": {
+        "visual": "programming-query-guess",
+        "say": "Wanted: Lima's orders on one day. There are 1000 orders, 50 on each day. The database expects the [a:average] for a city. Pull [b:Lima's bar] to what it really has.",
+        "tasks": [
+          {
+            "check": "fooled",
+            "ask": "Give Lima 300 orders or more, and keep an eye on the plan.",
+            "done": "The plan is still the same, as the average is the same. By city it reads all of Lima's orders. By day it would have been 50."
+          },
+          {
+            "check": "rare",
+            "ask": "Now give Lima 10 orders or fewer.",
+            "done": "Again the plan stays, and this time it reads fewer rows than expected. The guess is wrong, but it does no harm."
+          },
+          {
+            "check": "other",
+            "ask": "Give Lima 300 or more, and change the number of cities until the plan takes the index by day.",
+            "done": "With fewer cities the average is higher, and 50 rows by day look better. What Lima really has still plays no part."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Before it runs a query, a planner **estimates** how many rows each way will read, and takes the one that looks cheapest. For that, `ANALYZE` counts in advance: how many rows an index has, and how many of them share a value on average.",
+          "An average says little when the values are shared out unevenly. So the same plan can be good for most cities and bad for one. This is one reason why a query can be quick with one value and slow with another."
+        ],
+        "formula": "\\frac{1000}{40} = 25",
+        "code": [
+          "SELECT idx, stat FROM sqlite_stat1;",
+          "-- by_day   1000 50",
+          "-- by_city  1000 25"
+        ],
+        "terms": [
+          [
+            "Estimate",
+            "A guess from a few numbers, made before anything is read"
+          ],
+          [
+            "Skew",
+            "Values are shared out unevenly: one comes very often, others hardly ever"
+          ]
+        ],
+        "more": [
+          "The plans are from SQLite, tried for 10 to 40 cities. It takes the index by city from 24 cities on, not from 21: its estimates are coarse, and an index of names, with longer entries, counts as more expensive. With other columns the change can come elsewhere.",
+          "Other databases remember more. PostgreSQL keeps a list of the values that come most often, so it would know about Lima. SQLite can be built so that it takes samples too. All of them still estimate."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A table has 6000 orders from 30 shops. A planner knows only the average. How many orders does it expect for one shop?",
+          "number": 200,
+          "hint": "Share the orders out evenly.",
+          "why": "6000 ÷ 30 = 200."
+        },
+        {
+          "ask": "A table has 36 500 entries from 365 days. How many does a planner expect for one day, if it knows only the average?",
+          "number": 100,
+          "hint": "Divide the entries by the days.",
+          "why": "36 500 ÷ 365 = 100."
+        },
+        {
+          "ask": "You ask for orders from Lima that are lost. By city the average is 25 orders, by state (paid, sent, lost) about 330. In truth Lima has 800 orders, and only 3 are lost in all. The planner knows only the averages. Which index does it take?",
+          "options": [
+            "The one by city, as 25 looks like less",
+            "The one by state, as only 3 are lost",
+            "Neither, as both are bad"
+          ],
+          "right": 0,
+          "why": [
+            "So it reads 800 rows in place of 3. It doesn't know better.",
+            "That would be the good choice, but it doesn't know this number.",
+            "With these averages, an index looks much cheaper than the whole table."
+          ]
+        },
+        {
+          "ask": "A database counts only when it is told to. Its table was nearly empty at that time. Now it has a million rows. What can happen?",
+          "options": [
+            "Plans fit the old numbers, and can be slow",
+            "Queries give wrong answers",
+            "New rows are missing in the answers"
+          ],
+          "right": 0,
+          "why": [
+            "So it is good to run `ANALYZE` again when much has changed.",
+            "The numbers are only used to choose the way, not for the answer.",
+            "All rows are found. Only the way to them may be a bad one."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "An index has 900 entries with 45 different values. How many entries share a value on average?",
+          "number": 20,
+          "hint": "Divide the entries by the values.",
+          "why": "900 ÷ 45 = 20."
+        },
+        {
+          "ask": "A planner expected 25 rows, and 400 came. How many times as many as expected is that?",
+          "number": 16,
+          "hint": "Divide 400 by 25.",
+          "why": "400 ÷ 25 = 16."
+        },
+        {
+          "ask": "A table has 1000 orders. Lima has 400 of them, and 30 other cities share the rest evenly. How many orders does each of the others have?",
+          "number": 20,
+          "hint": "How many are left without Lima?",
+          "why": "600 ÷ 30 = 20."
+        },
+        {
+          "ask": "A column has only the values yes and no, each about equally often. An index on it is used to find all rows with yes. What part of the table is that?",
+          "options": [
+            "About half of it",
+            "Almost nothing",
+            "One row"
+          ],
+          "right": 0,
+          "why": [
+            "So such an index narrows the search very little.",
+            "That would need a value that comes rarely.",
+            "Only if each value came once."
+          ]
+        },
+        {
+          "ask": "What does `ANALYZE` change in a database?",
+          "options": [
+            "What the planner knows about the tables",
+            "The order of the rows in the tables",
+            "Which indexes there are"
+          ],
+          "right": 0,
+          "why": [
+            "It writes down a few counts that later plans are made with.",
+            "The rows stay where they are.",
+            "It makes no index, and takes none away."
+          ]
+        },
+        {
+          "ask": "A query is quick for nearly all customers, and very slow for one of them. What is worth looking at first?",
+          "options": [
+            "Whether this customer has far more rows than others",
+            "Whether the name of the customer is very long",
+            "Whether the disk is full"
+          ],
+          "right": 0,
+          "why": [
+            "The plan may have been chosen for a customer with few rows.",
+            "A long name makes a comparison longer by next to nothing.",
+            "That wouldn't depend on which customer it is."
+          ]
+        }
+      ],
+      "keep": "A plan is built on a guess of how many rows will come. Where the guess is far off, the plan can be a bad one.",
+      "sources": [
+        "SQLite documentation, Database File Format: The sqlite_stat1 table",
+        "PostgreSQL documentation, section 14.2: Statistics Used by the Planner",
+        "SQLite documentation, The SQLite Query Optimizer Overview, section 8: Choosing Between Multiple Indexes"
+      ]
+    },
+    {
+      "id": "query-index-slower",
+      "title": "When the index is slower",
+      "about": "Raise the share of rows until reading everything wins",
+      "minutes": 5,
+      "plain": "Full table scan or index",
+      "also": [
+        "full table scan",
+        "covering index",
+        "why is my index not used",
+        "index only scan",
+        "table scan faster than index",
+        "random access"
+      ],
+      "needs": [
+        "db-index"
+      ],
+      "guess": {
+        "ask": "A table has 1600 rows on 200 pages, in no order, and an index of the prices. A query wants half of all rows, those with the lower prices. Which way reads fewer pages?",
+        "options": [
+          "Through the index",
+          "Reading the whole table",
+          "Both read the same number"
+        ],
+        "right": 1,
+        "then": "The index finds the rows quickly, but each of the 800 lies on some page that has to be fetched. Reading everything takes 200 pages."
+      },
+      "move": {
+        "visual": "programming-query-share",
+        "say": "The index has the prices in order, but in the table the rows lie anywhere. Each row that is found has to be fetched from its page. Pull the [a:end of the range].",
+        "tasks": [
+          {
+            "check": "same",
+            "ask": "Find the place where both ways read about the same number of pages.",
+            "done": "That is at about 200 rows, an eighth of the table. Through the index each row costs a page. Reading everything gets 8 rows with each page."
+          },
+          {
+            "check": "all",
+            "ask": "Now ask for all the rows.",
+            "done": "1604 pages in place of 200. Each page of the table was fetched 8 times, once for each of its rows."
+          },
+          {
+            "check": "cover",
+            "ask": "Ask for all the rows again, but for the price only.",
+            "done": "4 pages. All the prices stand in the index, so the table isn't opened at all."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "An index says where a row is. The row itself still has to be fetched from its page. For a few rows that is little work. For many, it is less to read the table from start to end, each page once.",
+          "If all the columns that are asked for stand in the index, the table isn't needed. Then it is a **covering index**, and it pays for a large share too.",
+          "A planner has to guess what share will come, and it can be wrong: in a trial, SQLite took this index even for 1500 of the 1600 rows."
+        ],
+        "formula": "\\frac{200}{1600} = \\frac{1}{8}",
+        "code": [
+          "EXPLAIN QUERY PLAN",
+          "SELECT title FROM books",
+          "WHERE price <= 1500;",
+          "-- SEARCH books USING INDEX",
+          "-- by_price (price<?)"
+        ],
+        "terms": [
+          [
+            "Page",
+            "The piece in which a database reads and writes, often 4096 or 8192 bytes"
+          ]
+        ],
+        "more": [
+          "The drawing counts as if no page stayed in memory. SQLite was tried with titles of 480 letters, pages of 4096 bytes and the smallest memory for pages: it read 3 to 5 pages more than the drawing says. All rows through the index took 1608. With memory for 50 pages it was about 1275, and with memory for 300, more than the whole table, only 208.",
+          "Where the two ways meet depends on the rows on a page. If the rows lie in the table in the order of the index, an index pays for large shares too."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A table has 500 pages with 20 rows each. Through an index, each row costs one page. The pages of the index are left out. At how many rows do both ways read the same number of pages?",
+          "number": 500,
+          "hint": "How many pages does it take to read everything?",
+          "why": "500 rows cost 500 pages, as many as the whole table has. With more rows, reading everything is less."
+        },
+        {
+          "ask": "A table has 500 pages with 20 rows each. Through an index, each row costs one page, and from 500 rows on reading everything is no worse. What percentage of the rows is that?",
+          "number": 5,
+          "hint": "How many rows does the table have?",
+          "why": "500 of 10 000 rows: 5%."
+        },
+        {
+          "ask": "A table has an index of the column price, and of no other column. Which query can be answered from the index alone?",
+          "options": [
+            "How many rows cost less than 50?",
+            "What are the titles of the rows that cost less than 50?",
+            "What is all that is known about the rows that cost less than 50?"
+          ],
+          "right": 0,
+          "why": [
+            "Counting needs the prices only, and they stand in the index.",
+            "The titles stand in the table only.",
+            "The other columns stand in the table only."
+          ]
+        },
+        {
+          "ask": "The rows of a table happen to lie in the order of the price. An index of the price finds 800 of them. What is different from a table in no order?",
+          "options": [
+            "The rows lie on few pages, side by side",
+            "The index has to be read twice",
+            "Nothing is different"
+          ],
+          "right": 0,
+          "why": [
+            "With 8 rows on a page, 800 rows take about 100 pages in place of up to 800.",
+            "The index is read in the same way.",
+            "For each page that is fetched, all its rows are of use."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "An index finds 300 rows. For that, 3 pages of the index are read, and then a page of the table for each row. How many pages are read in all?",
+          "number": 303,
+          "hint": "The pages of the index, and one for each row.",
+          "why": "3 + 300 = 303."
+        },
+        {
+          "ask": "A table has 1200 pages with 50 rows each. Through an index, each row costs one page. At what percentage of the rows do both ways read the same number of pages?",
+          "number": 2,
+          "hint": "At 1200 rows. How many rows are there in all?",
+          "why": "There are 60 000 rows, and 1200 of them are 2%."
+        },
+        {
+          "ask": "A table has 30 pages. A query finds 90 rows through an index, and each of them costs a page of the table. How many times as many pages of the table are read as with reading everything?",
+          "number": 3,
+          "hint": "90 pages, compared with 30.",
+          "why": "90 ÷ 30 = 3. Each page is fetched 3 times on average."
+        },
+        {
+          "ask": "Of all tasks in a table, 90% have the state \"done\". The table is large and in no order. How much does an index of the state help to get all the tasks that are done, with all their columns?",
+          "options": [
+            "Hardly at all: reading the whole table is less work",
+            "Very much: it leads to the right rows",
+            "It is needed, or they aren't found"
+          ],
+          "right": 0,
+          "why": [
+            "Nearly every page is needed anyway, and many would be fetched several times.",
+            "It does, but nine out of ten rows are right, and each one costs a page.",
+            "Without an index the table is read, and all are found."
+          ]
+        },
+        {
+          "ask": "A query is `SELECT title FROM books WHERE price <= 20`. There is an index of the two columns (price, title). What does that do?",
+          "options": [
+            "The query is answered from the index alone",
+            "The index can't be used, as it has two columns",
+            "Each row is read twice"
+          ],
+          "right": 0,
+          "why": [
+            "Both columns that the query needs stand in it, so it covers the query.",
+            "It is sorted by the price first, and that is what is searched for.",
+            "The table isn't read at all."
+          ]
+        },
+        {
+          "ask": "A table has 8 rows, and they all lie on one page. What does an index of one of its columns save when a row is searched?",
+          "options": [
+            "No page",
+            "Seven pages",
+            "Half of the pages"
+          ],
+          "right": 0,
+          "why": [
+            "The one page has to be read in either case, and the index would be a page more.",
+            "There is only one page with rows.",
+            "There is only one page with rows, and it has the row."
+          ]
+        }
+      ],
+      "keep": "An index pays when few rows are wanted. For a large share, reading the whole table once can be less work.",
+      "sources": [
+        "SQLite documentation, Query Planning, sections 1.3: Lookup By Index, and 1.7: Covering Indexes",
+        "M. Winand, Use The Index, Luke, the page Slow Indexes, Part II",
+        "SQLite documentation, The SQLite Query Optimizer Overview, sections 8.2: Range Queries, and 9: Covering Indexes"
+      ]
+    },
+    {
+      "id": "query-two-columns",
+      "title": "An index for two columns",
+      "about": "Which column comes first decides how much is read",
+      "minutes": 5,
+      "plain": "Multi-column index",
+      "also": [
+        "composite index",
+        "compound index",
+        "leftmost prefix",
+        "column order in index",
+        "concatenated index",
+        "skip scan",
+        "equality before range"
+      ],
+      "needs": [
+        "query-index-slower"
+      ],
+      "guess": {
+        "ask": "A list of people is sorted by last name, and where that is the same, by first name. What is it of little help for?",
+        "options": [
+          "To find all with the first name Kim",
+          "To find all with the last name Lee",
+          "To find Kim Lee"
+        ],
+        "right": 0,
+        "then": "Those with the first name Kim are spread over the whole list, a few at each last name."
+      },
+      "move": {
+        "visual": "programming-query-two",
+        "say": "Each dot is an order, from ten shops on twenty days. The line goes through them in the order of the index. Pull the [d:box] around what you want. What is read on the way is [a:on the thick line].",
+        "tasks": [
+          {
+            "check": "fewer",
+            "ask": "Get below 80 entries that are read, and keep the box. Change the order of the columns.",
+            "done": "Now whole days are read, and not whole shops. It is still more than you want: what is wanted of the second column is picked out entry by entry."
+          },
+          {
+            "check": "column",
+            "ask": "Keep (day, shop). Pull the box so that it has at least 5 orders and nothing is read in vain.",
+            "done": "What you want is now one piece of the index without a gap. That is so for a single day, or for all the shops."
+          },
+          {
+            "check": "row",
+            "ask": "Choose (shop, day). Again at least 5 orders, and nothing read in vain.",
+            "done": "Here it takes a single shop, or all the days."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "An index for two columns is sorted by the first one, and where that is the same, by the second. What is read of it is one piece, from the first entry that can fit to the last.",
+          "So a column that is asked for with `=` belongs in front, and the one with a range after it. `(shop, day)` suits \"shop D from day 5 to day 10\". For \"shops C to F on day 8\", it narrows the search by the shop only, and picks out the day after that.",
+          "For a day alone, without a shop, `(shop, day)` is of little use. In this trial SQLite read the whole table."
+        ],
+        "code": [
+          "CREATE INDEX two",
+          "ON orders (shop, day);",
+          "",
+          "SELECT sum(amount) FROM orders",
+          "WHERE shop = 'D'",
+          "  AND day BETWEEN 5 AND 10;"
+        ],
+        "terms": [
+          [
+            "Skip scan",
+            "A way to use such an index without the first column: jump from one value of it to the next"
+          ]
+        ],
+        "more": [
+          "The plans and numbers of entries are from SQLite. In a plan, `BETWEEN` is written as `>?` and `<?`, and both ends belong to it. A question mark stands for a value.",
+          "Some databases do a skip scan when the first column has only a few different values. SQLite does so only after `ANALYZE`, and that wasn't run here. Here it sorts out the entries that don't fit in the index already, without a look into the table."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "An index is sorted by (shop, day), with one entry for each of 50 shops on each of 100 days. A query wants shop 7, from day 10 to day 19. How many entries are read?",
+          "number": 10,
+          "hint": "They lie side by side. How many days is that?",
+          "why": "One shop, and the days 10 to 19 in one piece: 10 entries."
+        },
+        {
+          "ask": "An index is sorted by (shop, day), with one entry for each of 50 shops on each of 100 days. A query wants the shops 3 to 5 on day 8. The index is read in one piece, narrowed by the shop only. How many entries are read?",
+          "number": 300,
+          "hint": "How many entries does each shop have?",
+          "why": "3 shops with 100 days each. Only 3 of the 300 are wanted."
+        },
+        {
+          "ask": "A table has the weather of many cities, hour by hour. Queries ask for one city and a range of time. Which index suits them best?",
+          "options": [
+            "(city, time)",
+            "(time, city)",
+            "(time)"
+          ],
+          "right": 0,
+          "why": [
+            "The hours of one city lie side by side in it, so the range is one piece.",
+            "For a range of time, the entries of all cities are read.",
+            "It finds the time, but with it the rows of all cities."
+          ]
+        },
+        {
+          "ask": "There is an index for (shop, day). Queries ask for all orders of one shop. Do they need a separate index for the shop alone?",
+          "options": [
+            "No, the entries of a shop lie side by side in it already",
+            "Yes, or the whole table is read",
+            "Yes, because the day disturbs the order of the shops"
+          ],
+          "right": 0,
+          "why": [
+            "It is sorted by the shop first, so it can be used like an index of the shop.",
+            "The index can be used with its first column alone.",
+            "The day only orders the entries within a shop."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "An index is sorted by (day, shop), with one entry for each of 12 shops on each of 30 days. A query wants shop 3, from day 5 to day 8. The index is read in one piece, narrowed by the day only. How many entries are read?",
+          "number": 48,
+          "hint": "How many days is that, and how many entries does each have?",
+          "why": "4 days with 12 shops each: 48."
+        },
+        {
+          "ask": "An index is sorted by (shop, day), with one entry for each of 12 shops on each of 30 days. A query wants the shops 2 to 4 on day 7. The index is read in one piece, narrowed by the shop only. How many entries are read in vain?",
+          "number": 87,
+          "hint": "How many are read, and how many of them are wanted?",
+          "why": "3 · 30 = 90 are read, and 3 are wanted. 90 − 3 = 87."
+        },
+        {
+          "ask": "An index is sorted by (a, b, c). A query asks for `a = 1 AND b > 5 AND c = 2`. The index is read in one piece. How many of the three columns make this piece shorter?",
+          "number": 2,
+          "hint": "After the first column with a range, the next one is no longer in order.",
+          "why": "a and b. Within the range of b, the values of c begin anew for each b."
+        },
+        {
+          "ask": "A list of places is sorted by (country, town). You look for all places called Newport, in any country. How much does the order help?",
+          "options": [
+            "Little: they are spread over all countries",
+            "Very much: they lie side by side",
+            "It would help if the list were shorter"
+          ],
+          "right": 0,
+          "why": [
+            "Each country has its own row of towns from A to Z.",
+            "Only those in the same country do.",
+            "In a short list they would be spread in the same way."
+          ]
+        },
+        {
+          "ask": "A thousand devices send a value each minute. A query asks for one device and the last hour. Which index reads the fewest entries?",
+          "options": [
+            "(device, time)",
+            "(time, device)",
+            "(time)"
+          ],
+          "right": 0,
+          "why": [
+            "The last hour of this device is one piece: about 60 entries.",
+            "The last hour has the values of all thousand devices.",
+            "The last hour has the values of all thousand devices, and here each row has to be looked at too."
+          ]
+        },
+        {
+          "ask": "An index is sorted by (shop, day). A query wants the orders of shop D in the order of the days. What does the index save besides the search?",
+          "options": [
+            "The sorting: they come in this order already",
+            "Nothing: they are sorted after that",
+            "Reading the orders of shop D"
+          ],
+          "right": 0,
+          "why": [
+            "Within a shop, the index is in the order of the days.",
+            "Sorting what is in order already isn't needed.",
+            "They are wanted, so they have to be read."
+          ]
+        }
+      ],
+      "keep": "In an index for two columns, put the one that is asked for with = first, and the one with a range after it.",
+      "sources": [
+        "SQLite documentation, The SQLite Query Optimizer Overview, sections 2: WHERE Clause Analysis, and 6: The Skip-Scan Optimization",
+        "PostgreSQL documentation, section 11.3: Multicolumn Indexes",
+        "SQLite documentation, Query Planning, section 1.6: Multi-Column Indices"
+      ]
+    }
+  ]
+}
