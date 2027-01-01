@@ -1,0 +1,271 @@
+{
+  "id": "clusters",
+  "title": "Finding order without answers",
+  "about": "Groups and directions in data that nobody has labeled",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "cluster-middles",
+      "title": "Middle points that move",
+      "about": "Three middles find their groups, or miss them",
+      "minutes": 5,
+      "plain": "k-means clustering",
+      "also": ["cluster analysis", "clustering", "unsupervised learning", "lloyd's algorithm", "centroid", "local optimum", "segmentation", "grouping data", "k-means++"],
+      "needs": ["ml-neighbors", "distance-and-midpoint"],
+      "guess": {
+        "ask": "Three middle points are put into a cloud of points. Each takes the points nearest to it and moves to their average, again and again. Does it matter where they start?",
+        "options": ["No, they always end at the best places", "Yes, from some starts they end at worse places and stay there", "Yes, from some starts they never come to rest"],
+        "right": 1,
+        "then": "They always come to rest. But it can be at a place where one middle has to serve two heaps."
+      },
+      "move": {
+        "visual": "learning-machines-cluster-centers",
+        "say": "In each round every point takes the color of the nearest middle. Then [a:A], [b:B] and [d:C] move to the average of their points. The rings are their starts, and can be pulled too.",
+        "tasks": [
+          { "check": "rest", "ask": "Pull the rounds until nothing moves any more.", "done": "Nobody said where the groups are. Each middle now stands at the average of its own points, so it has no reason to move." },
+          { "check": "bad", "ask": "Find starts that end badly: with a sum far above 613. Try two in one heap, far apart, and the third between the two other heaps.", "done": "At rest, and still not good: one middle has to serve two heaps. More rounds change nothing about that." },
+          { "check": "best", "ask": "Pull the starts again, until the sum at rest is as small as it gets: 613.", "done": "The same points and the same rule, but a better end. So it is run from many starts, and the smallest sum is kept." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is **k-means**. The $k$ is the number of middles, here 3, and somebody has to choose it. No point comes with a right answer, unlike in \"[[ml-neighbors]]\". The groups come from the distances alone.",
+          "A round has two steps: every point goes to its nearest middle, and every middle to the average of its points. Neither step can make the sum of the squared distances $d$ larger. So it always comes to rest.",
+          "But to rest isn't to be best. From some places every small change makes it worse, and only a jump would lead to something better."
+        ],
+        "formula": "\\text{sum} = d_1^2 + d_2^2 + \\dots + d_n^2",
+        "terms": [["Cluster", "A group of things that are close to each other"], ["Unsupervised learning", "Learning from examples without right answers"], ["$d$", "The distance from a point to the middle of its group"]],
+        "more": [
+          "The points are invented: three heaps, drawn by chance and then fixed. The sum is in a unit chosen for the drawing. In a different unit the number changes, but the same end is the best. A middle that gets no points stays where it is.",
+          "k-means looks for round heaps of about the same size. Long or bent groups are often cut in pieces. Programs choose the starts by chance and far from each other, which makes bad ends rarer."
+        ]
+      },
+      "questions": [
+        { "ask": "On a line, a group has the points 2, 4 and 9. Where does its middle move in k-means?", "number": 5, "hint": "It is the average, not the point in the middle.", "why": "(2 + 4 + 9) ÷ 3 = 5." },
+        { "ask": "k-means has come to rest. What is certain?", "options": ["Each middle stands at the average of its points", "These are the best groups there are", "Every group has the same number of points"], "right": 0, "why": ["If one didn't, it would still move.", "Another start may end with a smaller sum.", "Groups can be of very different size."] },
+        { "ask": "On a line lie the points 1, 3, 10 and 14. The first two belong to a middle at 2, the others to one at 12. What is the sum of the squared distances?", "number": 10, "hint": "Square each of the four distances, then add.", "why": "The distances are 1, 1, 2 and 2. So 1 + 1 + 4 + 4 = 10." },
+        { "ask": "k-means ran ten times with other starts, and ended with sums of 95, 41, 41, 78, 41 and so on, never below 41. Which result is used?", "options": ["One with 41", "The average of all ten", "The last one"], "right": 0, "why": ["The smaller the sum, the closer the points are to their middles.", "The middles of different runs don't belong together, so an average of them means nothing.", "Later runs are no better than earlier ones."] }
+      ],
+      "practice": [
+        { "ask": "On a line, two middles stand at 3 and at 10. To which one does the point 6 go in k-means? Type its place.", "number": 3, "hint": "Work out both distances.", "why": "From 6 it is 3 to the one and 4 to the other." },
+        { "ask": "On a line lie the points 0, 2, 10 and 12. Two middles start at 0 and at 5. Where is the second one after one round of k-means?", "number": 11, "hint": "First: which points are nearer to 5 than to 0?", "why": "10 and 12 are nearer to 5, and 2 is nearer to 0. The average of 10 and 12 is 11." },
+        { "ask": "A shop puts its customers into 4 groups with k-means, by how often they come and how much they buy. Who chose the number 4?", "options": ["A person, before it began", "k-means found it", "The customers"], "right": 0, "why": ["The number of middles has to be given.", "k-means fills as many groups as it is given.", "They don't even know of the groups."] },
+        { "ask": "What is missing in the data for k-means that is there when a program learns to tell willow leaves from beech leaves by examples?", "options": ["The right name for each example", "The numbers that describe each example", "More than one example"], "right": 0, "why": ["Without names it can only see what lies close together.", "Without numbers there would be no distances.", "It needs many examples too."] },
+        { "ask": "Two long, thin rows of points run from left to right, one close above the other. What can k-means with two middles do?", "options": ["Cut across both rows, into a left and a right half", "Follow their shape in any case", "Never come to rest"], "right": 0, "why": ["If they are long enough, this gives a smaller sum: the points are closer to their middles.", "It knows only distances to the middles, and no shapes.", "It always comes to rest."] },
+        { "ask": "On a line, a group has the points 4, 6 and 11. By how much does its middle move in k-means, if it stood at 6?", "number": 1, "hint": "Where is the average?", "why": "(4 + 6 + 11) ÷ 3 = 7, and 7 − 6 = 1." }
+      ],
+      "keep": "k-means always comes to rest, but not always at the best place. So try many starts.",
+      "sources": ["S. P. Lloyd, Least Squares Quantization in PCM, IEEE Transactions on Information Theory 28 (1982)", "G. James, D. Witten, T. Hastie, R. Tibshirani, J. Taylor, An Introduction to Statistical Learning, with Applications in Python (2023), chapter 12: Unsupervised Learning"]
+    },
+    {
+      "id": "cluster-how-many",
+      "title": "How many groups are there?",
+      "about": "24 eggs by their length, and a curve that bends",
+      "minutes": 5,
+      "plain": "Choosing the number of clusters",
+      "also": ["elbow method", "elbow plot", "silhouette", "gap statistic", "choosing k", "optimal number of clusters", "natural breaks", "scree plot"],
+      "needs": ["cluster-middles", "stats-squares"],
+      "guess": {
+        "ask": "A program is told to put 24 eggs into 3 groups by their length. What it isn't told: all of them are from one kind of bird. What does it do?",
+        "options": ["It makes three groups", "It says that there is only one group", "It stops with an error"],
+        "right": 0,
+        "then": "It was told to make three, and there is always a best way to do that. Whether the groups mean anything is another question."
+      },
+      "move": {
+        "visual": "learning-machines-cluster-eggs",
+        "say": "24 eggs lie along a ruler. They are put into [b:k groups] in the best way there is. The curve shows how much spread is left inside the groups. Pull its [b:point] along.",
+        "tasks": [
+          { "check": "bend", "ask": "Pull the [b:point] to where the curve bends: from there on, one more group hardly helps.", "done": "At 3 groups the curve turns flat. More groups now only cut apart what lies close together." },
+          { "check": "two", "ask": "Go back to [b:2 groups]. Then pull the [e:middle heap] to one of the others, until less than 8% is left.", "done": "There are still three kinds of bird. But from the length alone, hardly anything speaks for a third group any more." },
+          { "check": "one", "ask": "Take the eggs of one kind, and make 3 groups.", "done": "Three groups come out here as well, each with a neat edge. The curve is rounder: 17% is left at 3 groups, and with three kinds it was 3% at most." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The more groups, the smaller the spread inside them. With a group for each egg it would be 0. So the smallest number can't tell how many groups there are.",
+          "What can help is the **bend** in the curve, often called the elbow. Up to there each group takes a large part of the spread away, and after it only a little.",
+          "Often the bend isn't clear. Then the data don't say how many groups there are, and it depends on what the groups are for. A maker of shirts chooses the number of sizes, and doesn't find it in people."
+        ],
+        "formula": "\\text{left} = \\frac{\\b{\\text{spread inside the groups}}}{\\text{spread of all eggs}}",
+        "terms": [["Spread", "Here the sum of the squared distances, to the middle of the group or to the middle of all"], ["$k$", "The number of groups"]],
+        "more": [
+          "The eggs are invented, and drawn by chance around one or three lengths. On a line the best groups can be worked out exactly, as here. In more dimensions k-means looks for them, and may miss them: \"[[cluster-middles]]\".",
+          "There are other measures. One asks for each point how much closer it is to its own group than to the next one (silhouette). Another compares the curve with that of points without any groups (gap statistic). That is needed, as one single heap loses much of its spread with the first cuts too, and can show a bend where there are no groups. None of them knows what the groups mean."
+        ]
+      },
+      "questions": [
+        { "ask": "With 1, 2, 3, 4 and 5 groups, the spread left is 100%, 40%, 8%, 6% and 5%. At which number of groups does the curve bend?", "number": 3, "hint": "Where does the next group stop helping much?", "why": "The third group takes away 32 points, the fourth only 2." },
+        { "ask": "20 stones of different weight are put into 20 groups. What percentage of the spread is left inside the groups?", "number": 0, "unit": "%", "hint": "How far is a stone from the middle of its own group?", "why": "Each is alone and is itself the middle. So 0%, and nobody has learned anything." },
+        { "ask": "A program has found 5 groups of listeners. A colleague says: so there are 5 kinds of listeners. What is missing in this argument?", "options": ["Whether the program was told to make 5", "Whether 5 is an odd number", "Whether all groups are of the same size"], "right": 0, "why": ["With another number it would have made that many. What has to be checked is whether 5 is special in the data.", "That has nothing to do with it.", "Groups needn't be of the same size."] },
+        { "ask": "All eggs together have a spread of 80, as a sum of squares. In two groups, 12 is left in the first and 8 in the second. What percentage of the spread is left?", "number": 25, "unit": "%", "hint": "Add what is left in the two groups.", "why": "12 + 8 = 20, and 20 of 80 is 25%." }
+      ],
+      "practice": [
+        { "ask": "With 1, 2, 3 and 4 groups, the spread left is 100%, 12%, 10% and 9%. At which number of groups does the curve bend?", "number": 2, "hint": "Compare how much each further group takes away.", "why": "The second group takes away 88 points, the third only 2." },
+        { "ask": "In one group the spread is 50. In two groups, 6 and 4 are left inside them, all as sums of squares. What percentage is left?", "number": 20, "unit": "%", "hint": "6 and 4 together, out of 50.", "why": "6 + 4 = 10, and 10 ÷ 50 = 0.2, which is 20%." },
+        { "ask": "Can the spread left get larger if the same points are put into one more group, in the best way?", "options": ["No, it gets smaller or stays the same", "Yes, if the groups get too small", "Yes, if there are few points"], "right": 0, "why": ["A group can be cut anywhere, and both parts are at least as close to their own middles.", "Small groups have little spread.", "That holds for any number of points."] },
+        { "ask": "A maker of shirts measures 1000 people and wants to sort them into sizes. How many sizes are right?", "options": ["It depends on what more sizes cost and how well shirts should fit", "As many as there are bends in the curve", "As many as there are people"], "right": 0, "why": ["People's measures mostly run on without gaps. So the number is a choice.", "Such data mostly have no clear bend at all.", "Then all fit, and no one could pay for it."] },
+        { "ask": "With 1 to 5 groups the spread left is 100%, 60%, 41%, 30% and 24%. What does this curve say?", "options": ["There is no clear number of groups", "There are 5 groups", "There is 1 group for sure"], "right": 0, "why": ["It falls slowly everywhere, without a bend.", "With 6 groups it would be smaller again.", "A curve without a bend fits one group well, but it is no proof."] },
+        { "ask": "10 birds are measured, and each is a group of its own. Why is that the smallest spread, and still of no use?", "options": ["It says nothing about which birds are alike", "It takes too long to work out", "The spread can't be 0"], "right": 0, "why": ["Groups are there to put together what is alike. Here nothing is put together.", "Nothing needs to be worked out for it.", "It is 0, as each bird is the middle of its own group."] }
+      ],
+      "keep": "Whoever asks for three groups gets three. Whether they are there is another question.",
+      "sources": ["R. Tibshirani, G. Walther, T. Hastie, Estimating the Number of Clusters in a Data Set via the Gap Statistic, Journal of the Royal Statistical Society B 63 (2001)", "P. J. Rousseeuw, Silhouettes: A Graphical Aid to the Interpretation and Validation of Cluster Analysis, Journal of Computational and Applied Mathematics 20 (1987)"]
+    },
+    {
+      "id": "cluster-tree",
+      "title": "A tree of likeness",
+      "about": "Eleven huts join up, and a cut makes the groups",
+      "minutes": 5,
+      "plain": "Hierarchical clustering",
+      "also": ["dendrogram", "single linkage", "average linkage", "upgma", "agglomerative clustering", "chaining", "linkage", "heatmap tree"],
+      "needs": ["cluster-middles"],
+      "guess": {
+        "ask": "Eleven huts are to be sorted into groups of neighbors. Nobody knows yet how many groups are wanted. Is a new calculation needed for each number?",
+        "options": ["Yes, for each number of groups", "No, one tree holds the groups for every number", "No, as the number of groups is always the same"],
+        "right": 1,
+        "then": "The two nearest are joined, then the next two, until all are one. Whoever stops earlier has more groups."
+      },
+      "move": {
+        "visual": "learning-machines-cluster-tree",
+        "say": "Above is a map of huts. Below, the two nearest are joined again and again, and a joint is as high as the two were apart. The [e:dashed line] cuts the tree, and what hangs together under it is a group.",
+        "tasks": [
+          { "check": "three", "ask": "Pull the [e:cut] up, until there are 3 groups.", "done": "The line crosses three stems, and under each of them hangs a group." },
+          { "check": "two", "ask": "Now 2 groups.", "done": "No new calculation: two groups of the same tree were one joint apart. The tree holds the answer for every number." },
+          { "check": "chain", "ask": "Count only the nearest two huts of each group. Pull the [e:ringed hut] to where all are one group, with the cut at 70 m or lower.", "done": "One hut in between is a bridge, and the groups on both sides run together. With the average of all pairs they stay apart at this cut." }
+        ]
+      },
+      "name": {
+        "text": [
+          "At first every hut is a group of its own. Then the two groups that are closest are joined, again and again, until one is left. Drawn as a tree this is called a **dendrogram**.",
+          "Read it by the height of the joints. Long stems without a joint mean groups that are far apart. Which huts stand side by side at the bottom says little: two parts can be swapped at any joint.",
+          "What is \"close\" for two groups has to be chosen. If only their **nearest two** count, groups grow along chains. The **average** of all pairs looks at the groups as a whole."
+        ],
+        "formula": ["\\text{distance of two groups}", "= \\frac{\\text{sum over all pairs}}{\\text{number of pairs}}"],
+        "terms": [["Dendrogram", "A tree of joints, each as high as its two parts are apart"], ["Linkage", "The rule for the distance between two groups"]],
+        "more": [
+          "The huts are invented. Instead of meters, any measure of likeness will do: how many letters differ in two pieces of DNA, or how differently two people answer.",
+          "Such a tree always comes out, also where nothing is related. A family tree of living things, as in \"[[tree-of-life]]\", needs more care: that two are alike doesn't always mean that they are closely related."
+        ]
+      },
+      "questions": [
+        { "ask": "A tree joins 5 huts. Its joints are at 12 m, 20 m, 35 m and 90 m. It is cut at 50 m. How many groups are there?", "number": 2, "hint": "How many joints are above the cut?", "why": "One joint is above the cut, and without it the tree falls into two parts." },
+        { "ask": "On a line, one group has the points 1 and 3, another one 7 and 9. How far apart are they, if only the nearest two count?", "number": 4, "hint": "Which point of the first is closest to the second?", "why": "From 3 to 7 it is 4." },
+        { "ask": "In such a tree, two animals stand side by side at the bottom, but their stems join only at the very top. What does the tree say about them?", "options": ["They belong to the two groups that were joined last", "They are very much alike, as they are neighbors", "They were joined first"], "right": 0, "why": ["The height of the joint counts. At the highest one, the last two groups become one.", "The order at the bottom can be swapped at each joint.", "The first joint is the lowest one, not the highest."] },
+        { "ask": "Groups of stars are made by joining the nearest two stars again and again. A thin row of stars lies between two large heaps. What happens if only the nearest two count?", "options": ["Both heaps become one group early", "The row becomes the largest group", "The heaps stay apart until the end"], "right": 0, "why": ["Each star of the row is close to the next one, so the row is a bridge.", "The heaps have more stars, and the row joins them.", "With the average of all pairs that would be more likely."] }
+      ],
+      "practice": [
+        { "ask": "11 huts are joined two at a time, until they are one group. How many joints does the tree have?", "number": 10, "hint": "Each joint makes one group less.", "why": "From 11 groups to 1 it takes 10 joints." },
+        { "ask": "On a line, one group has the points 1 and 3, another one 7 and 9. How far apart are they, as the average of all four pairs?", "number": 6, "hint": "1 to 7, 1 to 9, 3 to 7 and 3 to 9.", "why": "6 + 8 + 4 + 6 = 24, and 24 ÷ 4 = 6." },
+        { "ask": "A tree joins 6 songs, with joints at 2, 3, 4, 15 and 18. It is cut at 10. How many groups are there?", "number": 3, "hint": "Count the joints above the cut, and add 1.", "why": "15 and 18 are above the cut. Leave out these two joints, and 3 groups remain." },
+        { "ask": "What happens to the number of groups if the cut in such a tree is pulled higher?", "options": ["It gets smaller or stays the same", "It gets larger or stays the same", "It can go up and down"], "right": 0, "why": ["More joints lie below the cut, and each makes one group out of two.", "That is so if the cut is pulled lower.", "Once joined, groups stay together."] },
+        { "ask": "What is an advantage of such a tree over k-means?", "options": ["The number of groups can be chosen afterward", "It always finds the true groups", "It needs no distances"], "right": 0, "why": ["The tree is made once and can be cut at any height.", "With another rule for the distance of groups it can look quite different.", "It is made of nothing but distances."] },
+        { "ask": "A joint of a tree is far above all joints under it. What does that say?", "options": ["Two groups that are far apart were joined there", "A mistake was made there", "The two groups have the same size"], "right": 0, "why": ["The height is the distance between the two parts.", "It is a sign of clear groups.", "The height says nothing about the size."] }
+      ],
+      "keep": "Join the nearest again and again, and one tree holds the groups for every number.",
+      "sources": ["G. James, D. Witten, T. Hastie, R. Tibshirani, J. Taylor, An Introduction to Statistical Learning, with Applications in Python (2023), chapter 12: Unsupervised Learning", "scikit-learn, User Guide, section on hierarchical clustering: linkage types and the tree of clusters"]
+    },
+    {
+      "id": "cluster-units",
+      "title": "In minutes or in seconds?",
+      "about": "The same 20 songs fall into other groups",
+      "minutes": 5,
+      "plain": "Feature scaling",
+      "also": ["standardization", "normalization", "z-score", "units matter", "scaling data", "min-max scaling", "euclidean distance", "data preprocessing"],
+      "needs": ["cluster-middles", "stats-squares"],
+      "guess": {
+        "ask": "20 songs are put into two groups by their length and their tempo. First the length is given in minutes, then in seconds. Are the groups the same?",
+        "options": ["Yes, as the songs are the same", "Not always: in seconds the length counts more", "Not always: in seconds the length counts less"],
+        "right": 1,
+        "then": "3 minutes become 180. As the program only sees numbers, a difference in length is now 60 times as large, and the tempo counts for much less."
+      },
+      "move": {
+        "visual": "learning-machines-cluster-songs",
+        "say": "Each point is a song. A way on this chart is as long as the program counts it, in any direction. The length is in minutes, so the chart is very narrow. Pull its [e:right edge], and look at the two groups.",
+        "tasks": [
+          { "check": "seconds", "ask": "Pull it as far as it goes, or tap \"in seconds\".", "done": "No song has changed. But now they are grouped by length, and before it was by tempo. And [b:P to Q] is now much farther than [d:P to R]." },
+          { "check": "even", "ask": "Pull the edge to the [c:mark], where length and tempo are spread equally on the chart.", "done": "Here both count alike, and both ways to split are almost equally good. A small pull across the mark turns the groups around." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A distance adds up differences that have nothing in common: minutes and beats. How much each of them counts depends on the unit, and the unit was chosen by chance, or by habit.",
+          "So the values are often brought to a common measure first: from each, take away the average and divide by the **standard deviation**, as in \"[[stats-squares]]\". Then all features are spread equally, as at the [c:mark]. This is called **standardizing**.",
+          "That is a choice too. If one feature matters more for what you want to know, it may count more. But it should be you who decides, and not the unit."
+        ],
+        "formula": "z = \\frac{x - \\text{average}}{\\text{standard deviation}}",
+        "terms": [["Feature", "A number that describes each thing, such as the length of a song"], ["$z$", "How many standard deviations a value is above the average, or below it"]],
+        "more": [
+          "The songs are invented, and there are four small heaps of them: short or long, slow or fast. So there are two good ways to make two groups. In data with two clear groups, the unit matters less.",
+          "Each time the best two groups are looked for from many starts. Everything that works with distances has this problem, also asking the nearest neighbors. Trees of yes and no questions don't have it: they look at one feature at a time."
+        ]
+      },
+      "questions": [
+        { "ask": "Two songs differ by 2 minutes in length and not at all in tempo. How far apart are they for a program, if the length is given in seconds?", "number": 120, "hint": "It sees only the number.", "why": "2 minutes are 120 seconds, and the program counts 120." },
+        { "ask": "People are grouped by height and weight, with the height in meters and the weight in kilograms. What do the groups mostly follow?", "options": ["The weight", "The height", "Both alike"], "right": 0, "hint": "By how much do two people differ in each number?", "why": ["Weights differ by 10 or 30, heights by 0.1 or 0.3. So the height hardly counts.", "In meters, two people hardly ever differ by as much as 1.", "The numbers for the weight differ about a hundred times as much."] },
+        { "ask": "A song has 150 beats in a minute. The average of all songs is 120, and the standard deviation is 20. What is its value after standardizing?", "number": 1.5, "hint": "How far above the average is it, in standard deviations?", "why": "(150 − 120) ÷ 20 = 1.5." },
+        { "ask": "All values in a table are given in centimeters. Someone changes one of the columns to millimeters. Which result can change?", "options": ["The groups found by k-means", "The order of the values in that column", "The number of rows"], "right": 0, "why": ["Differences in this column now count ten times as much in every distance.", "All are multiplied by 10, so the order stays.", "Nothing is added or taken away."] }
+      ],
+      "practice": [
+        { "ask": "A tree is 14 m tall. The average of all trees is 20 m, and the standard deviation is 4 m. What is its value after standardizing? Give a minus if it is below the average.", "number": -1.5, "hint": "How many times does 4 go into the difference?", "why": "(14 − 20) ÷ 4 = −1.5." },
+        { "ask": "Two stones differ by 0.3 kg in weight and not in size. How far apart are they for a program, if the weight is given in grams?", "number": 300, "hint": "1 kg is 1000 g.", "why": "0.3 kg = 300 g." },
+        { "ask": "For two houses, one feature differs by 3 and the other by 4. How far apart are they in a straight line?", "number": 5, "hint": "Pythagoras.", "why": "3² + 4² = 9 + 16 = 25, and the root of 25 is 5." },
+        { "ask": "What do all features have in common after standardizing?", "options": ["Their average is 0 and their standard deviation 1", "They lie between 0 and 1", "They have the same unit, such as meters"], "right": 0, "why": ["The average was taken away, and the standard deviation divided out.", "Values below the average are less than 0.", "They have no unit any more."] },
+        { "ask": "All features of some flowers have been standardized. Which of them counts most in a distance now?", "options": ["On average none more than another", "The one with the largest values before", "The one in the first column"], "right": 0, "why": ["All are spread equally now.", "Large values were divided by a large spread.", "The order of the columns never counts."] },
+        { "ask": "Places are to be grouped by where they lie on a map, in meters east and meters north. Should both columns be standardized?", "options": ["Better not: the distances on a map are real ones", "Yes, else one of them counts more", "Only the one with the larger values"], "right": 0, "why": ["Standardizing would stretch the map, and places would seem closer or farther than they are.", "If the places are spread more to the north, that is how they really lie. A meter to the north is as far as a meter to the east.", "That would stretch or squeeze the map in one direction."] }
+      ],
+      "keep": "A program sees numbers and no units. What counts how much is up to you, so decide it.",
+      "sources": ["scikit-learn, User Guide, section on preprocessing data: Standardization, or mean removal and variance scaling", "G. James, D. Witten, T. Hastie, R. Tibshirani, J. Taylor, An Introduction to Statistical Learning, with Applications in Python (2023), chapter 12: Unsupervised Learning"]
+    },
+    {
+      "id": "cluster-shadow",
+      "title": "The widest shadow",
+      "about": "Look at a cloud from all sides until you know it",
+      "minutes": 5,
+      "plain": "Principal component analysis (PCA)",
+      "also": ["pca", "principal components", "dimensionality reduction", "explained variance", "eigenvectors of the covariance matrix", "projection", "high-dimensional data", "karl pearson"],
+      "needs": ["stats-squares", "cluster-units"],
+      "guess": {
+        "ask": "A flat thing hangs in the air, and you may take a single photo of it. From where do you see best what it is?",
+        "options": ["From where it looks as wide as it can", "From where it looks as small as it can", "It makes no difference"],
+        "right": 0,
+        "then": "From its narrow side almost everything lies behind everything else. Where the picture is spread most, the least is hidden."
+      },
+      "move": {
+        "visual": "learning-machines-cluster-shadow",
+        "say": "260 points hang in space. You see them from one side, as a shadow on the screen. Pull the [e:point] on the small dome to walk around them, until you know what they show.",
+        "tasks": [
+          { "check": "wide", "ask": "Find a place from which at least 95% of the spread is in the picture.", "done": "A fish. Only the [b:third direction] is hidden now: it points at you, and there is hardly any spread along it." },
+          { "check": "narrow", "ask": "Now walk to where the picture has at most 25%.", "done": "The same points, and no fish to be seen. The [c:first direction], the longest one, points at you now and is lost." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Most clouds of points are spread more in one direction than in any other: the [c:first principal component]. At right angles to it is the one with the most of what is left, the [d:second], and so on. This is **principal component analysis**, PCA for short.",
+          "If only the first two are kept, the cloud becomes a flat picture that loses as little spread as possible. The share that is left comes from the variances. For this fish the first has 86% and the second 12.5%, so together about 99%:",
+          "Data often have a hundred numbers for each thing. Nobody can see a hundred dimensions, but a few directions often hold most of the spread."
+        ],
+        "formula": "\\frac{\\c{s_1^2} + \\d{s_2^2}}{\\c{s_1^2} + \\d{s_2^2} + \\b{s_3^2}} \\approx 0.99",
+        "terms": [["$s_1$, $s_2$, $s_3$", "The standard deviation along each main direction"], ["Principal component", "A main direction of the spread"]],
+        "more": [
+          "The three directions are worked out here from the points themselves. Mathematically they are the eigenvectors of a matrix, as in \"[[eigen-principal-axes]]\". The fish is invented, and its points are drawn by chance.",
+          "Most spread isn't always most important. What tells two groups apart can lie in a direction with little spread, and then it is lost. And the directions depend on the units: \"[[cluster-units]]\"."
+        ]
+      },
+      "questions": [
+        { "ask": "The variances along the three main directions of a cloud are 6, 3 and 1. What percentage of the spread is left in a picture with the first two?", "number": 90, "unit": "%", "hint": "What are all three together?", "why": "(6 + 3) ÷ 10 = 0.9, which is 90%." },
+        { "ask": "A long, thin pencil is measured at 1000 points all over it. How many main directions are needed to keep nearly all of the spread?", "number": 1, "hint": "Along which direction do the points differ?", "why": "Nearly all of the spread is along the pencil. Across it there is very little." },
+        { "ask": "Two kinds of beetles differ only in a tiny detail, but all of them vary a lot in size. What can happen in a picture with the first main direction alone?", "options": ["Both kinds lie mixed together", "Both kinds are clearly apart", "Large beetles are missing"], "right": 0, "why": ["The first direction follows the size, since that has the most spread. The detail is lost.", "For that, the difference would need to have a lot of spread.", "Every beetle has its place in the picture."] },
+        { "ask": "What angle is there between the first main direction and the second?", "number": 90, "unit": "°", "hint": "The second has nothing of the first in it.", "why": "All main directions are at right angles to each other." }
+      ],
+      "practice": [
+        { "ask": "Along two main directions the standard deviations are 3 and 1. What percentage of the spread, as variance, is along the first?", "number": 90, "unit": "%", "hint": "Square them first.", "why": "9 ÷ (9 + 1) = 0.9, which is 90%." },
+        { "ask": "The variances along the main directions are 50, 30, 15 and 5. What percentage is lost if only the first two are kept?", "number": 20, "unit": "%", "hint": "What belongs to the directions that are left out?", "why": "15 + 5 = 20 of 100." },
+        { "ask": "A round ball of points has the same variance in all three directions. What percentage of the spread is left in a picture from one side? Round to a whole number.", "number": 67, "unit": "%", "hint": "Two of three directions are seen.", "why": "2 ÷ 3 ≈ 0.667, so 67%, and it is the same from every side." },
+        { "ask": "When does a flat picture of data with 50 features lose little?", "options": ["If most features go up and down together", "If all features are independent and equally spread", "If there are few examples with large errors"], "right": 0, "why": ["Then a few directions describe nearly everything.", "Then two directions hold only 2 of 50 parts.", "Errors add spread of their own, and say nothing about how features go together."] },
+        { "ask": "Heights were given in meters. Someone changes them to millimeters, and leaves all other features as they are. What does the first main direction do?", "options": ["It turns toward the height", "It stays as it was", "It turns away from the height"], "right": 0, "why": ["The spread of the height is a thousand times as large in numbers, so it has the most.", "It is found from the numbers, and they have changed.", "For that its spread would have to get smaller."] },
+        { "ask": "In the shadow of a cloud two points lie on the same spot. Are they the same in the cloud?", "options": ["Not always: one can be behind the other", "Yes, as they have the same place there", "No, two points never share a place"], "right": 0, "why": ["The direction that points at the eye isn't seen.", "They share two numbers. The third is hidden.", "Two equal points also give the same spot."] }
+      ],
+      "keep": "Look from where the spread is widest, and a flat picture keeps as much of it as it can.",
+      "sources": ["K. Pearson, On Lines and Planes of Closest Fit to Systems of Points in Space, Philosophical Magazine 2 (1901)", "G. James, D. Witten, T. Hastie, R. Tibshirani, J. Taylor, An Introduction to Statistical Learning, with Applications in Python (2023), chapter 12: Unsupervised Learning"]
+    }
+  ]
+}
