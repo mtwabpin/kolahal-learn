@@ -18,6 +18,8 @@ const WANTED = {
   'math/algebra': 'equation-as-balance', 'math/trigonometry': 'trig-sine-wave', 'math/derivatives': 'growing-square', 'math/integrals': 'area-between',
   'physics/forces': 'friction-crate', 'biology/cells': 'cell-parts', 'programming/basics': 'loop-turtle', 'programming/copy-on-write': 'cow-tree',
   'engineering-physics/damping': 'damping-two-pendulums', 'engineering-physics/interference': 'interference-newtons-rings',
+  'biology/food': 'food-threads', 'biology/control': 'control-ferry', 'chemistry/gases': 'gas-yield', 'chemistry/shapes': 'shape-pulls',
+  'engineering/machines-electric': 'motor-turning-field', 'engineering/logic-design': 'logic-state-machine', 'engineering/signals': 'signals-aliasing',
   'physics/eye': 'eye-glasses', 'physics/house': 'house-fuse-ground', 'engineering-math/eigen': 'eigen-principal-axes', 'engineering-math/many-variables': 'many-tangent-plane',
   'engineering-math/fourier': 'fourier-to-spectrum', 'engineering-math/laplace': 'laplace-push-answer', 'engineering/circuits': 'circuits-node-heights', 'engineering/alternating': 'alternating-to-and-fro',
   'math/circles': 'circle-two-tangents', 'math/growth': 'growth-where-e', 'programming/compilers': 'compiler-tree', 'programming/number-formats': 'number-wheel', 'programming/containers': 'container-fence', 'programming/inside-databases': 'inside-btree',
