@@ -48,7 +48,7 @@ visual('statistics-distribution-first-time', (stage) => {
   const pull = (n) => { line = limit(Math.round(n), 0, MOST); };
   stage.handle({ at: () => [X(line), GRIP], way: 'sideways', to: (x) => pull((x - X(0)) / 11), axes: [{ label: 'The line: number of throws', min: 0, max: MOST, step: 1, get: () => line, set: pull }] });
   stage.choice({ label: 'What is waited for', options: KINDS.map(([name]) => name), get: () => kind, set: (v) => { kind = v; play(); } });
-  stage.buttons([[() => (sorted ? 'Mix the rows' : 'Sort the rows'), () => { sorted = !sorted; }], ['Throw anew', () => { seed++; play(); }]]);
+  stage.buttons([[() => (sorted ? 'Mix the rows' : 'Sort the rows'), () => { sorted = !sorted; }], ['Throw again', () => { seed++; play(); }]]);
   return {
     checks: { sorted: () => sorted, average: () => kind === 2 && line === 6, sure: () => kind === 2 && line === 17 },
     solve: {

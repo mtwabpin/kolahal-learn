@@ -39,7 +39,7 @@
           ["Page table", "For each page, the frame it lies in"]
         ],
         "more": [
-          "Pages of 1000 places keep the sums short here. Real pages mostly have 4096 bytes, and 16 384 on some newer Android phones. The processor keeps the lookups it did last, so most take hardly any time.",
+          "Pages of 1000 places keep the calculations short here. Real pages mostly have 4096 bytes, and 16 384 on some newer Android phones. The processor keeps the lookups it did last, so most take hardly any time.",
           "When a page has no frame, the kernel looks why. It may fetch the page (see \"[[memory-swap]]\") or end the program. Two programs can also share a frame, for example one with code that both use."
         ]
       },
@@ -122,7 +122,7 @@
         "ask": "Programs need 6 pages by turns, but the memory has room for 5. How much slower is it?",
         "options": ["A little, as one page is missing", "Many times slower", "They can't run at all"],
         "right": 1,
-        "then": "For each page that is fetched, another one has to go, and that one is needed soon too."
+        "then": "For each page that is fetched, another has to go, and that one is needed soon too."
       },
       "move": {
         "visual": "programming-memory-swap",
@@ -263,7 +263,7 @@
         {
           "ask": "An app keeps each photo that you look at in a list and never takes one out. A photo takes 12 MB, and the app may use 480 MB. After how many photos is it full, if nothing else is there?",
           "number": 40,
-          "hint": "How often does 12 fit into 480?",
+          "hint": "How many times does 12 fit into 480?",
           "why": "480 ÷ 12 = 40. This is a leak: the app needs only the photo on the screen."
         },
         {
@@ -301,7 +301,7 @@
         },
         {
           "ask": "What belongs on the heap?",
-          "options": ["A counter that only one call uses", "A message that stays after the call that made it", "The place where a call goes on after another one returns"],
+          "options": ["A counter that only one call uses", "A message that stays after the call that made it", "The place where a call goes on after another returns"],
           "right": 1,
           "why": ["It is gone with the call, so it can lie on the stack.", "It outlives the call. On the stack it would be gone.", "This belongs to the call and lies on the stack."]
         },
@@ -315,7 +315,7 @@
           "ask": "Which program has a leak?",
           "options": ["One that needs much memory and gives it back", "One that keeps what it will never use again", "One that calls many functions one after another"],
           "right": 1,
-          "why": ["Needing much isn't a leak, if it ends.", "That adds up, if the program runs for long.", "Each call gives its piece of the stack back."]
+          "why": ["Needing much isn't a leak, if it ends.", "That adds up, if the program runs for a long time.", "Each call gives its piece of the stack back."]
         }
       ],
       "keep": "What belongs to a call goes with it. What lies on the heap stays as long as something leads to it.",
@@ -361,7 +361,7 @@
       },
       "questions": [
         {
-          "ask": "The owner may read and write, the group may read, others may read too. Which number is this?",
+          "ask": "The owner may read and write, the group may read, others may read too. What number is this?",
           "number": 644,
           "hint": "Read is 4 and write is 2.",
           "why": "4 + 2 = 6 for the owner, then 4 and 4."
@@ -393,7 +393,7 @@
           "why": "4 + 2 + 1 = 7, 4 + 1 = 5, and 4."
         },
         {
-          "ask": "A file has 664. The group shall only read it from now on. Which number is that?",
+          "ask": "A file has 664. The group should only be able to read it from now on. What number is that?",
           "number": 644,
           "hint": "Which digit is the group's?",
           "why": "The second digit goes from 6 (read and write) to 4 (read)."

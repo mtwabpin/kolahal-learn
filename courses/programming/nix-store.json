@@ -76,7 +76,7 @@
           "why": ["All packages begin like this.", "This is the hash.", "This part can be the same for several packages."]
         },
         {
-          "ask": "5 programs need `zlib`: 3 of them the same one, and 2 of them another one, the same for both. How many `zlib` are in the Nix store for them?",
+          "ask": "5 programs need `zlib`: 3 of them the same one, and 2 of them a different one, the same for both. How many `zlib` are in the Nix store for them?",
           "number": 2,
           "hint": "Who needs the same one points to the same path.",
           "why": "Two different ones, so two paths. Packages are shared wherever they are the same."
@@ -127,7 +127,7 @@
         "visual": "programming-store-hash",
         "say": "Four things go into this package. Pull a [e:knob] to the other side to change one of them, and watch the path. Below is what is in the store.",
         "tasks": [
-          { "check": "other", "ask": "Take another version of the library.", "done": "Same name, another hash. So it is another package, built beside the first." },
+          { "check": "other", "ask": "Take another version of the library.", "done": "Same name, another hash. So it is a different package, built beside the first." },
           { "check": "back", "ask": "Get back to the very first path.", "done": "Same inputs, same hash. It was there already, so nothing was built." },
           { "check": "comment", "ask": "From the first package on, change only what has no effect on the program.", "done": "A comment does nothing, and still the path is new. It comes from what goes in, not from what comes out." }
         ]
@@ -151,12 +151,12 @@
           "ask": "You change a library to a newer version, and the path of your program changes. Then you take the old version again. What path does the program have now?",
           "options": ["A third one", "The first one again", "The second one, as it is newer"],
           "right": 1,
-          "why": ["The hash doesn't count how often something was changed.", "The same inputs as at first, so the same hash.", "Only the inputs count, not what came last."]
+          "why": ["The hash doesn't count how many times something was changed.", "The same inputs as at first, so the same hash.", "Only the inputs count, not what came last."]
         },
         {
           "ask": "Three inputs of a package can each have 2 forms. How many different paths can it get?",
           "number": 8,
-          "hint": "Every combination is another package.",
+          "hint": "Every combination is a different package.",
           "why": "2 · 2 · 2 = 8."
         },
         {
@@ -167,7 +167,7 @@
         },
         {
           "ask": "Somebody adds a blank line to a build script, and nothing else. What does Nix do?",
-          "options": ["Nothing, a blank line has no effect", "It builds the package again, at another path", "It changes the old package"],
+          "options": ["Nothing, a blank line has no effect", "It builds the package again, at a different path", "It changes the old package"],
           "right": 1,
           "why": ["It can't know that. The script is an input, and its text is different.", "Another input gives another hash, and that path isn't there yet.", "What is in the store is never changed."]
         }
@@ -192,7 +192,7 @@
           "why": "Once each for A, B and C. The other two times the path was there already."
         },
         {
-          "ask": "The program for phones with one kind of processor and for computers with another kind is built from the same source. Same path?",
+          "ask": "The program for phones with one kind of processor and for computers with a different kind is built from the same source. Same path?",
           "options": ["Yes, the source is the same", "No, the kind of system is an input too"],
           "right": 1,
           "why": ["The source is only one of the inputs.", "The machine code is different, and the system is part of what Nix puts into the hash."]
@@ -327,7 +327,7 @@
       "needs": ["store-hash", "store-closure"],
       "guess": {
         "ask": "`openssl` gets a fix. `git` uses `curl`, and `curl` uses `openssl`. Does `git` get a new path?",
-        "options": ["No, `git` is the same", "Yes, what it stands on is another one", "Only if `git` is started again"],
+        "options": ["No, `git` is the same", "Yes, what it stands on is different", "Only if `git` is started again"],
         "right": 1,
         "then": "`curl` has the path of `openssl` in it, and `git` has the path of `curl` in it."
       },
@@ -479,7 +479,7 @@
           "ask": "Suppose two packages needed each other, so that an arrow leads to each of them, and no root reached either. What would they be?",
           "options": ["Both are garbage", "Both are live, as somebody needs each of them", "One of them is live"],
           "right": 0,
-          "why": ["Nothing that is wanted leads to them. That is why one begins at the roots, and doesn't count arrows. In a real store, packages can't need each other in a circle.", "They only hold each other.", "No root reaches either of them."]
+          "why": ["Nothing that is wanted leads to them. That is why you begin at the roots, and don't count arrows. In a real store, packages can't need each other in a circle.", "They only hold each other.", "No root reaches either of them."]
         }
       ],
       "practice": [

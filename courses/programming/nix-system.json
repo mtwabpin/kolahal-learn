@@ -13,8 +13,8 @@
       "also": ["path variable", "dev shell", "devshell", "mkshell", "direnv", "virtualenv", "try a program without installing", "python versions"],
       "needs": ["store-side-by-side"],
       "guess": {
-        "ask": "One project needs Python 3.12, another one 3.15, and your computer has 3.14. Can all three be used at once?",
-        "options": ["No, a computer has one Python", "Yes, each terminal can find another one first", "Only with virtual machines"],
+        "ask": "One project needs Python 3.12, another 3.15, and your computer has 3.14. Can all three be used at once?",
+        "options": ["No, a computer has one Python", "Yes, each terminal can find a different one first", "Only with virtual machines"],
         "right": 1,
         "then": "A command is looked up in a list of folders. Another list, and the same word starts another program."
       },
@@ -37,7 +37,7 @@
           ["Development shell", "A shell with the tools of one project in front"]
         ],
         "more": [
-          "`python312` is its name in nixpkgs. Old versions are taken out there after some years, and then one needs an older nixpkgs for them. `nix shell` is one of the commands that are still marked experimental, though very many people use them. `nix-shell` is the older one.",
+          "`python312` is its name in nixpkgs. Old versions are taken out there after some years, and then you need an older nixpkgs for them. `nix shell` is one of the commands that are still marked experimental, though very many people use them. `nix-shell` is the older one.",
           "`nix-shell -p` sets up more than the PATH: also a compiler and variables with which libraries are found. The packages stay in the store until the garbage is collected (\"[[store-garbage]]\"). And a shell like this isn't a sandbox: your files and the installed programs can still be reached."
         ]
       },
@@ -62,7 +62,7 @@
           "why": ["Outside the shell, `python3` is still the old one. Nothing was installed.", "Leaving changed only the PATH. The files stay until the garbage is collected.", "Only the shell had another PATH."]
         },
         {
-          "ask": "Three terminals are open. In one you start a shell with Python 3.12, in another one a shell with 3.15. 3.14 is installed. How many terminals answer `python3 --version` with 3.14?",
+          "ask": "Three terminals are open. In one you start a shell with Python 3.12, in another a shell with 3.15. 3.14 is installed. How many terminals answer `python3 --version` with 3.14?",
           "number": 1,
           "hint": "Does a shell change the other terminals?",
           "why": "The third one. Each shell has its own PATH, and the one of the third terminal hasn't changed."
@@ -103,7 +103,7 @@
           "ask": "Can two versions of one tool lie in the store side by side?",
           "options": ["Yes, each has a path of its own", "No, the second one replaces the first"],
           "right": 0,
-          "why": ["The hash in the path is another one, so they never meet.", "That happens in a shared folder such as /usr/bin, where both would have the same name."]
+          "why": ["The hash in the path is different, so they never meet.", "That happens in a shared folder such as /usr/bin, where both would have the same name."]
         }
       ],
       "keep": "The first hit on the PATH counts. A shell puts other tools in front, until you leave it.",
@@ -177,7 +177,7 @@
           "ask": "What changes on the disk when you go back one generation?",
           "options": ["A link points to another place", "The packages of the older one are installed again", "The newer packages are deleted"],
           "right": 0,
-          "why": ["Everything that the older one needs is still in the store. (On NixOS, the start menu and the services that differ follow.)", "They have been there all the time.", "They stay, and one can go forward again."]
+          "why": ["Everything that the older one needs is still in the store. (On NixOS, the start menu and the services that differ follow.)", "They have been there all the time.", "They stay, and you can go forward again."]
         },
         {
           "ask": "Two generations have 900 packages each, and 850 of them have the same path in both. How many packages do the two hold in the store together?",
@@ -204,7 +204,7 @@
           "why": ["That is the price for the way back. Deleting old generations gives the space back.", "They are the same files in both cases."]
         },
         {
-          "ask": "Generations 1 to 20 are there, and the arrow points to 20. You go back to 12, then switch to a changed configuration twice, each time with something different. What number has the last one?",
+          "ask": "Generations 1 to 20 are there, and the arrow points to 20. You go back to 12, then switch to a changed configuration twice, each time with something different. What number does the last one have?",
           "number": 22,
           "hint": "The numbers go on after the highest one.",
           "why": "21 and then 22. It doesn't matter where the arrow was."
@@ -225,14 +225,14 @@
         "ask": "A year ago you set up a web server to try it, and removed it again a day later. Is the computer as it was before?",
         "options": ["Yes, removed is removed", "Mostly not, something is left over", "Yes, if you have restarted it"],
         "right": 1,
-        "then": "Taking a step back undoes what one thinks of. A user or a setting often stays behind."
+        "then": "Taking a step back undoes what you think of. A user or a setting often stays behind."
       },
       "move": {
         "visual": "programming-system-one-file",
         "say": "The [e:file] describes a computer. Pull a line down past the last bracket, and it is out. The left computer is changed step by step, the right one is made from the file.",
         "tasks": [
           { "check": "out", "ask": "Pull the nginx line out of the file.", "done": "On the right, nothing of nginx is in the system. On the left the program was removed, but its user is still there." },
-          { "check": "back", "ask": "Pull all lines into the file, but in another order than at the start.", "done": "The hash at the right is the same as at the start. The order of the lines doesn't matter." }
+          { "check": "back", "ask": "Pull all lines into the file, but in a different order than at the start.", "done": "The hash at the right is the same as at the start. The order of the lines doesn't matter." }
         ]
       },
       "name": {
@@ -303,13 +303,13 @@
         },
         {
           "ask": "You add a line and take it out again, then build. What about the path of the system?",
-          "options": ["It is the one from before", "It is another one, as you have changed the file twice"],
+          "options": ["It is the one from before", "It is a different one, as you have changed the file twice"],
           "right": 0,
           "why": ["The same description gives the same path. It is in the store already.", "How the file came to be doesn't go into the hash, only what it says."]
         },
         {
           "ask": "What is an advantage of having the whole system in one or a few text files?",
-          "options": ["The computer starts without a disk", "One can see who changed what and when, with git", "Nothing can be set wrongly any more"],
+          "options": ["The computer starts without a disk", "You can see who changed what and when, with git", "Nothing can be set wrongly any more"],
           "right": 1,
           "why": ["The files only describe the system. It still has to lie somewhere.", "Each change of the computer is a change of a text.", "A wrong line gives a wrong system. But it is one line, and it can be taken out."]
         }
@@ -326,7 +326,7 @@
       "also": ["mkforce", "mkdefault", "mkif", "conflicting definition values", "options", "imports", "lib.mkoption", "priority"],
       "needs": ["system-one-file", "nix-sets"],
       "guess": {
-        "ask": "One file calls the computer web, another one desk. Both belong to the same system. Which name does it get?",
+        "ask": "One file calls the computer web, another desk. Both belong to the same system. What name does it get?",
         "options": ["The one that is read last", "None, it is an error", "web-desk"],
         "right": 1,
         "then": "Nix doesn't choose. You have to say which of the two counts."
@@ -425,7 +425,7 @@
     },
     {
       "id": "system-lock",
-      "title": "The newest is another one each day",
+      "title": "The newest is a different one each day",
       "about": "Pull through half a year, with and without a lock file",
       "minutes": 5,
       "until": "2028",

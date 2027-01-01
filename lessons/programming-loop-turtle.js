@@ -82,7 +82,7 @@ visual('programming-loop-turtle', (stage) => {
   stage.numbers(() => (ran < times * 3
     ? `Time ${Math.max(1, Math.ceil(ran / 3))} of ${times}`
     : `${times} × ${turn}° = ${times * turn}° in all | ${closed() ? '**back at the start**' : 'not back at the start'}`));
-  stage.stepper({ label: 'How often', color: 'a', min: 2, max: 12, get: () => times, set: (v) => { times = v; whole(); } });
+  stage.stepper({ label: 'How many times', color: 'a', min: 2, max: 12, get: () => times, set: (v) => { times = v; whole(); } });
   stage.slider({ label: 'Angle to turn', color: 'b', min: LOW, max: HIGH, step: 3, get: () => turn, set: (v) => { setTurn(v); whole(); }, say: (v) => `${v}°` });
   stage.buttons([['Run', () => { ran = 0; clock = 0; run.go(); }], ['Step', () => { run.rest(); ran = ran >= times * 3 ? 1 : ran + 1; }]]);
   const is2 = (n, angle) => times === n && turn === angle && ran === n * 3;

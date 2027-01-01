@@ -19,7 +19,7 @@ visual('math-count-once', (stage) => {
   const total = () => scene().steps.filter((s) => picked().has(s)).reduce((sum, s) => sum + sign(s) * size(s), 0);
   const right = () => Object.keys(scene().parts).every((p) => times(p) === 1);
 
-  const svg = stage.svg(360, 243, 'Circles that overlap, with people in each part, and how often each part is counted');
+  const svg = stage.svg(360, 243, 'Circles that overlap, with people in each part, and how many times each part is counted');
   const groups = SCENES.map((s) => {
     const g = svg.group(), discs = s.circles.map(([x, y, r], i) => [g.add('circle', { cx: x, cy: y, r, class: `${'abc'[i]} area plain` }), 'ABC'[i]]);
     s.circles.forEach(([x, y, r], i) => g.add('circle', { cx: x, cy: y, r, class: `${'abc'[i]} bold` }));

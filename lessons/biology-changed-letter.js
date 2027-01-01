@@ -28,7 +28,7 @@ visual('biology-changed-letter', (stage) => {
     return ['silent', 'one'][changed()] ?? 'more';
   }
   const WORDS = {
-    as: 'Nothing is changed yet', silent: '**The same protein**', one: '**One amino acid** is another one', more: '**More than one** amino acid is another one',
+    as: 'Nothing is changed yet', silent: '**The same protein**', one: '**One amino acid** is different', more: '**More than one** amino acid is different',
     early: '**The protein ends too early**', late: 'The stop is gone', shift: '**Read in other threes** from there on', whole: 'The threes are in step again at the end',
   };
 

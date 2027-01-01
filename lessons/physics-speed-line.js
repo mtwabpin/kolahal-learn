@@ -41,7 +41,7 @@ visual('physics-speed-line', (stage) => {
   }
   stage.drawn(draw);
   const drive = stage.motion((s) => { now = Math.min(now + s, T); if (now === T) drive.rest(); stage.update(); }, { go: false });
-  stage.numbers(() => `Each second [b:${gain() > 0 ? '+' : ''}${say(gain())} m/s] | Way in 4 s: [d:${say(way(T))} m]`);
+  stage.numbers(() => `Each second [b:${gain() > 0 ? '+' : ''}${say(gain())} m/s] | Distance in 4 s: [d:${say(way(T))} m]`);
   v.forEach((_, i) => {
     const set = (n) => { v[i] = limit(Math.round(n), 0, MOST); drive.rest(); now = T; };
     stage.handle({

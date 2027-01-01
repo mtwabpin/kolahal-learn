@@ -20,11 +20,11 @@
       },
       "move": {
         "visual": "programming-compiler-words",
-        "say": "This line turns h hours and 15 seconds into seconds. Pull the [c:reader] along it. At the top is one loose [e:space].",
+        "say": "This line turns h hours and 15 seconds into seconds. Pull the [c:reader] along it. At the top there is one loose [e:space].",
         "tasks": [
           { "check": "fifteen", "ask": "Pull the reader until 15 is a finished word.", "done": "Only what comes behind it says that the number is over." },
           { "check": "all", "ask": "Read to the end of the line.", "done": "12 characters have become 9 words: [a:names], [b:numbers] and [d:signs]." },
-          { "check": "torn", "ask": "Push the space to where it makes one word more.", "done": "It tears a number in two. Between words it changes nothing." }
+          { "check": "torn", "ask": "Push the space to where it makes one more word.", "done": "It tears a number in two. Between words it changes nothing." }
         ]
       },
       "name": {
@@ -39,7 +39,7 @@
           ["Tokenizer", "The part that makes tokens out of characters. Also called a lexer or scanner"]
         ],
         "more": [
-          "Real languages have more kinds: texts in quotes, words with a meaning of their own such as `if`, and signs of two parts such as `==`. After a = the tokenizer has to look whether another one follows. Notes for people are thrown away like spaces.",
+          "Real languages have more kinds: texts in quotes, words with a meaning of their own such as `if`, and signs of two parts such as `==`. After a = the tokenizer has to look whether another follows. Notes for people are thrown away like spaces.",
           "What a word may look like is mostly written as a pattern, as in the chapter \"Searching in text\". In Python the spaces at the start of a line count: the tokenizer makes tokens of their own from them."
         ]
       },
@@ -52,7 +52,7 @@
           "why": "a1, =, b, + and 20: five tokens."
         },
         {
-          "ask": "One person writes `total=12`, another one `total = 12`. What is the difference for the steps after the tokenizer?",
+          "ask": "One person writes `total=12`, another `total = 12`. What is the difference for the steps after the tokenizer?",
           "options": ["None, they get the same tokens", "The second one has two tokens more", "The first one is a single long name"],
           "right": 0,
           "why": ["Both give a name, a sign and a number.", "Spaces between words are thrown away. They don't become tokens here.", "The = can't be a part of a name, so the name ends before it."]
@@ -90,7 +90,7 @@
           "ask": "`if` is a word with a meaning of its own. What does a tokenizer make of the name `iffy`?",
           "options": ["The word `if` and the name `fy`", "One name, `iffy`", "A mistake, as names can't begin with if"],
           "right": 1,
-          "why": ["It doesn't stop at the first word that fits. It reads on as long as letters come.", "The longest word counts. Only when the word is over does it look whether it is `if`.", "Such names are allowed, as the whole word is another one."]
+          "why": ["It doesn't stop at the first word that fits. It reads on as long as letters come.", "The longest word counts. Only when the word is over does it look whether it is `if`.", "Such names are allowed, as the whole word is different."]
         },
         {
           "ask": "How many tokens are in this line?",
@@ -119,7 +119,7 @@
     {
       "id": "compiler-tree",
       "title": "From words to a tree",
-      "about": "Pull brackets, and the tree takes another shape",
+      "about": "Pull brackets, and the tree takes a different shape",
       "minutes": 5,
       "plain": "Parsing",
       "also": ["parser", "syntax tree", "abstract syntax tree", "ast", "operator precedence", "grammar", "syntax error"],
@@ -134,9 +134,9 @@
         "visual": "programming-compiler-tree",
         "say": "The 9 words of the last lesson, and under each its place in the tree. A sign takes what its two branches give it, here for h = 2. Pull the [e:brackets].",
         "tasks": [
-          { "check": "plus", "ask": "Bracket 15 + 60, so that the [b:+] is done first.", "done": "The + is at the bottom now, and the result is another one." },
+          { "check": "plus", "ask": "Bracket 15 + 60, so that the [b:+] is done first.", "done": "The + is at the bottom now, and the result is different." },
           { "check": "spare", "ask": "Find brackets inside the line that change nothing.", "done": "The same tree: × lies below + without them too." },
-          { "check": "other", "ask": "Make another tree that still gives 7215.", "done": "60 × 60 × 2 gives the same number in another order." }
+          { "check": "other", "ask": "Make another tree that still gives 7215.", "done": "60 × 60 × 2 gives the same number in a different order." }
         ]
       },
       "name": {
@@ -151,7 +151,7 @@
           ["Parser", "The part that makes the tree from the tokens, and says where the order of the words is wrong"]
         ],
         "more": [
-          "A sum can have any number of parts, also a single one. The rule for brackets has a sum inside again, so many parsers call themselves: see \"[[recursion-tree]]\" in the chapter \"Algorithms\". Some compilers keep the brackets in the tree too.",
+          "A sum can have any number of parts, even a single one. The rule for brackets has a sum inside again, so many parsers call themselves: see \"[[recursion-tree]]\" in the chapter \"Algorithms\". Some compilers keep the brackets in the tree too.",
           "With 6 0 in place of 60, the parser finds two numbers side by side, and Python says \"invalid syntax\"."
         ]
       },
@@ -214,7 +214,7 @@
           "code": ["t = 15 + * 60"],
           "options": ["* isn't a word it knows", "* needs something on its left that has a value", "The result would be too large"],
           "right": 1,
-          "why": ["The tokenizer knows it. Each word by itself is fine.", "On its left is a +, which is no number, no name and no bracket.", "A parser works nothing out."]
+          "why": ["The tokenizer knows it. Each word by itself is fine.", "On its left there is a +, which is no number, no name and no bracket.", "A parser works nothing out."]
         },
         {
           "ask": "h is 10. By how much does `(2 + 3) * h` give more than `2 + 3 * h`?",
@@ -395,10 +395,10 @@
           "ask": "A program asks \"Continue? Press Enter\" with `x = input()`, and never uses x. May a compiler take the line away?",
           "options": ["Yes, x is never used", "No, the waiting can be seen from outside", "Yes, but only if the line is at the end"],
           "right": 1,
-          "why": ["The value isn't needed, but the line does more than give a value.", "Without it the program would rush on. That is another program.", "The place doesn't matter. What counts is what somebody notices."]
+          "why": ["The value isn't needed, but the line does more than give a value.", "Without it the program would rush on. That is a different program.", "The place doesn't matter. What counts is what somebody notices."]
         },
         {
-          "ask": "A loop runs 1000 times, and in it stands `60 * 60 * h`. After folding, how often is 60 · 60 worked out while the program runs?",
+          "ask": "A loop runs 1000 times, and in it stands `60 * 60 * h`. After folding, how many times is 60 · 60 worked out while the program runs?",
           "number": 0,
           "hint": "When is it worked out, and by whom?",
           "why": "Not once. The compiler did it before, and in the program stands 3600 * h."
@@ -413,7 +413,7 @@
           "why": "2 · 8 = 16, and 4 + 16 = 20."
         },
         {
-          "ask": "Everything here is known before the start. Only one line is left at the end. Which number does it show?",
+          "ask": "Everything here is known before the start. Only one line is left at the end. What number does it show?",
           "code": ["a = 2", "b = a * 10", "c = b + 1", "d = a + 7", "print(c)"],
           "number": 21,
           "hint": "Put the 2 into each place where a stands.",
@@ -442,7 +442,7 @@
           "ask": "Many compilers have a quick setting that optimizes little, and a slow one that optimizes a lot. When is the slow one worth it?",
           "options": ["For a version that many people will run often", "For each small try while writing", "For a program that runs only once"],
           "right": 0,
-          "why": ["The compiler works once, and each run gets shorter.", "There the waiting for the compiler is what takes long.", "The time saved in one run is mostly less than what the compiler takes."]
+          "why": ["The compiler works once, and each run gets shorter.", "There the waiting for the compiler is what takes a long time.", "The time saved in one run is mostly less than what the compiler takes."]
         }
       ],
       "keep": "What is known is worked out before the start, and what nobody uses is left out.",
@@ -475,7 +475,7 @@
         "text": [
           "The last step writes the **instructions**. A processor works with what is in its registers, so each value gets one, from the line that makes it to the last that uses it.",
           "What matters is how many values are **alive at the same time**. The order of the lines changes this, not the result.",
-          "An **interpreter** makes no such list. It goes through the program itself, each time anew. A **just-in-time compiler** (JIT) works while the program runs. Many start like an interpreter and compile the parts that run often."
+          "An **interpreter** makes no such list. It goes through the program itself, every time again. A **just-in-time compiler** (JIT) works while the program runs. Many start like an interpreter and compile the parts that run often."
         ],
         "formula": "\\text{registers} = \\text{most alive at once}",
         "terms": [
@@ -483,7 +483,7 @@
           ["Interpreter", "Runs a program without making instructions for the processor"]
         ],
         "more": [
-          "Real instructions can contain a number: on a PC, GCC makes three out of our line, multiply by 3600, add 15, go back. It would also load 15 anew, not store it. Most phones have 31 registers for whole numbers (64-bit ARM).",
+          "Real instructions can contain a number: on a PC, GCC makes three out of our line, multiply by 3600, add 15, go back. It would also load 15 again, not store it. Most phones have 31 registers for whole numbers (64-bit ARM).",
           "Python first makes **bytecode**, instructions for a machine that exists only as a program, and interprets that. Browsers compile while a program runs. Android does too, and some parts of an app before."
         ]
       },
@@ -544,7 +544,7 @@
         },
         {
           "ask": "A program was compiled for the processor of a phone. Why doesn't it start on most PCs, even with the same system?",
-          "options": ["Their processors have other instructions", "PCs have too few registers", "The screen has another size"],
+          "options": ["Their processors have other instructions", "PCs have too few registers", "The screen has a different size"],
           "right": 0,
           "why": ["The list is written in the language of one kind of processor. For another one, the last step has to be done again.", "Even with enough registers, the instructions themselves would mean nothing there.", "This changes how it looks, not whether it starts."]
         },

@@ -53,7 +53,7 @@ visual('programming-spiral-counter', (stage) => {
   /** For the film: a finger pulls a number of the code to [goal]. */
   const pull = (film, { at: [x, y], step = 1, px = 8, get }, goal) => film.move([x, y], [x + (goal - get()) / step * px, y], 1);
   const number = (label, color, min, max, get, set, more) => ({ label, color, min, max, get, set: (v) => { set(v); share = 1; }, ...more });
-  const N = number('How often the loop runs', 'a', 4, 80, () => times, (v) => { times = v; }, { px: 4 });
+  const N = number('How many times the loop runs', 'a', 4, 80, () => times, (v) => { times = v; }, { px: 4 });
   const B = number('Length of the first line', 'f', 10, 120, () => base, (v) => { base = v; }, { step: 10 });
   const G = number('How much longer each line is', 'e', 0, 6, () => grow, (v) => { grow = v; }, { px: 16 });
   const A = number('Angle to turn', 'b', 30, 180, () => turn, (v) => { turn = v; }, { px: 4 });

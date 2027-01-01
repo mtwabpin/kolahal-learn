@@ -44,7 +44,7 @@
       },
       "questions": [
         {
-          "ask": "Turns are 9 ms long, and a change takes 1 ms. How many percent of the time are lost to changing?",
+          "ask": "Turns are 9 ms long, and a change takes 1 ms. What percentage of the time is lost to changing?",
           "number": 10, "unit": "%",
           "hint": "How long is a turn together with one change?",
           "why": "1 ms of every 9 + 1 = 10 ms is lost. That is 10%."
@@ -78,13 +78,13 @@
         {
           "ask": "Turns are 19 ms long, and a change takes 1 ms. How many ms of each second are lost to changing?",
           "number": 50, "unit": "ms",
-          "hint": "A turn and a change take 20 ms. How often does this fit into 1000 ms?",
+          "hint": "A turn and a change take 20 ms. How many times does this fit into 1000 ms?",
           "why": "1000 ÷ 20 = 50 changes of 1 ms each: 50 ms."
         },
         {
           "ask": "Alone on a core, a program needs 300 ms for a picture. Now two others work on this core all the time, and all three get equal shares. How long does it take, without counting the changes?",
           "number": 900, "unit": "ms",
-          "hint": "Which part of the time does it get?",
+          "hint": "What part of the time does it get?",
           "why": "It gets one third of the time, so it takes 3 times as long: 900 ms."
         },
         {
@@ -94,10 +94,10 @@
           "why": ["A part of the song that is ready is played on while the program stands still.", "A gap of 20 ms is heard as a crackle.", "A music player takes turns like other programs."]
         },
         {
-          "ask": "A program loses the processor in the middle of a sum and goes on 10 ms later. Why is the sum still right?",
-          "options": ["The kernel kept its registers and put them back", "A program can only be stopped after a sum", "The program starts the sum again"],
+          "ask": "A program loses the processor in the middle of a calculation and goes on 10 ms later. Why is the result still right?",
+          "options": ["The kernel kept its registers and put them back", "A program can only be stopped after a calculation", "The program starts the sum again"],
           "right": 0,
-          "why": ["Next time everything in the processor is as it was, also the place in the program.", "A turn can end between any two small steps.", "It doesn't even notice that it stood still."]
+          "why": ["Next time everything in the processor is as it was, even the place in the program.", "A turn can end between any two small steps.", "It doesn't even notice that it stood still."]
         },
         {
           "ask": "A program has a loop that never ends. Why can you still use the other programs on the same core?",
@@ -137,7 +137,7 @@
           "A process begins to wait by itself: it asks the kernel for something while it runs. When this is there, the kernel makes it ready. It never goes from waiting to running directly: first it is ready, if only for a moment."
         ],
         "terms": [
-          ["Ready", "Could run, but another one has the processor. Linux calls running and ready both \"runnable\""],
+          ["Ready", "Could run, but another has the processor. Linux calls running and ready both \"runnable\""],
           ["Waiting", "Something from outside is missing. Also called blocked or sleeping"]
         ],
         "more": [
@@ -147,7 +147,7 @@
       },
       "questions": [
         {
-          "ask": "On one core, 5 programs are open. 3 of them wait for the network, and the other 2 have work all the time and share equally. How many percent of the time does each of these two get?",
+          "ask": "On one core, 5 programs are open. 3 of them wait for the network, and the other 2 have work all the time and share equally. What percentage of the time does each of these two get?",
           "number": 50, "unit": "%",
           "hint": "The ones that wait get nothing.",
           "why": "100% is shared by the 2 that are ready: 50% each."
@@ -174,7 +174,7 @@
       ],
       "practice": [
         {
-          "ask": "On one core, 6 programs are open and share it equally. 2 of them wait. Then one more begins to wait for a key. How many percent does each of the others get? Round to a whole number.",
+          "ask": "On one core, 6 programs are open and share it equally. 2 of them wait. Then one more begins to wait for a key. What percentage does each of the others get? Round to a whole number.",
           "number": 33, "unit": "%", "within": 0.5,
           "hint": "How many are ready in the end?",
           "why": "6 − 3 = 3 are ready. 100 ÷ 3 ≈ 33%."
@@ -186,9 +186,9 @@
           "why": "30 · 2 ms = 60 ms, out of 60 000. That is 0.1%."
         },
         {
-          "ask": "A program needs 20 ms of work, then waits 80 ms for the disk, then needs 20 ms again. It is alone on the processor. How many percent of these 120 ms does the processor rest? Round to a whole number.",
+          "ask": "A program needs 20 ms of work, then waits 80 ms for the disk, then needs 20 ms again. It is alone on the processor. For what percentage of these 120 ms does the processor rest? Round to a whole number.",
           "number": 67, "unit": "%", "within": 0.5,
-          "hint": "Which part of the 120 ms is waiting?",
+          "hint": "What part of the 120 ms is waiting?",
           "why": "80 ÷ 120 ≈ 0.67, so 67%. Another program could use this time."
         },
         {
@@ -344,7 +344,7 @@
       },
       "name": {
         "text": [
-          "When each of several programs waits for something that another one of them holds, none can ever go on. This is a **deadlock**. Nothing is broken, and the processor may even rest.",
+          "When each of several programs waits for something that another of them holds, none can ever go on. This is a **deadlock**. Nothing is broken, and the processor may even rest.",
           "It needs a **circle** of waiting. If all take their locks in the same order, there is none: whoever holds the last lock of all that are taken can go on, as nobody has a later one.",
           "The trouble is that it depends on the moment. A program with two orders can work for months until both reach for their first lock at the same time."
         ],
@@ -354,7 +354,7 @@
         ],
         "more": [
           "Other ways out: take all locks at once or none, or give back what you have when the next one isn't free and try later. Many databases look for circles and stop one of the two, which has to start over.",
-          "An Android app answers taps in one thread. If that one is stuck for about 5 seconds while you tap, Android offers to close the app, as it isn't responding. Camera and mic (the microphone) stand for any two locks here. Phones hand them out in another way."
+          "An Android app answers taps in one thread. If that one is stuck for about 5 seconds while you tap, Android offers to close the app, as it isn't responding. Camera and mic (the microphone) stand for any two locks here. Phones hand them out in a different way."
         ]
       },
       "questions": [
@@ -435,7 +435,7 @@
         "ask": "One program downloads a file, a slower one unpacks it at the same time. What happens in between?",
         "options": ["Data piles up without end", "Some of the data gets lost", "The faster one has to wait"],
         "right": 2,
-        "then": "Between them is a pipe. When it is full, the writer waits until there is room."
+        "then": "Between them there is a pipe. When it is full, the writer waits until there is room."
       },
       "move": {
         "visual": "programming-process-pipe",

@@ -2,7 +2,7 @@
 visual('programming-store-hash', (stage) => {
   const W = 360, H = 306, ROW = 26, PITCH = 49, AT = [88, 224], PILL = 130, GRIP = 15, PATH = 226, SHELF = 282;
   const MONO = 'font-family:var(--mono);font-variant-ligatures:none;stroke:none;fill:var(--text);font-size:';
-  const INPUTS = [['Source', 'as released', 'one fix more'], ['Library', 'glibc 2.41', 'glibc 2.42'], ['Compiler', 'gcc 14', 'gcc 15'], ['Script', '4 lines', '+ a comment']];
+  const INPUTS = [['Source', 'as released', 'one more fix'], ['Library', 'glibc 2.41', 'glibc 2.42'], ['Compiler', 'gcc 14', 'gcc 15'], ['Script', '4 lines', '+ a comment']];
   const LETTERS = '0123456789abcdfghijklmnpqrsvwxyz', COLORS = ['a', 'b', 'd', 'e'], WEIGHT = [1, 2, 3, 1];
   let has = [0, 0, 0, 0], seen = ['0000'], again = false, pull = null; // seen: every state that was built, as a key. again: whether the last change led to one that was there
   /** Four letters worked out of all inputs: a small hash (FNV-1a), not the one of Nix. */

@@ -48,7 +48,7 @@ visual('physics-pump-lift', (stage) => {
     svg.set(car.root, { transform: `translate(0 ${round(-rise)})` });
   }
   stage.drawn(draw);
-  stage.numbers(() => `[a:You:] ${push()} N, ${say(way, 0)} cm of way | [d:Car:] ${CAR} N, ${say(lift, 1)} cm up`);
+  stage.numbers(() => `[a:You:] ${push()} N, ${say(way, 0)} cm down | [d:Car:] ${CAR} N, ${say(lift, 1)} cm up`);
   stage.handle({
     at: () => [PX, high()], way: 'upright', to: (x, y) => pump((y - 62) / CM),
     axes: [{ label: 'Handle of the pump, pushed down', min: 0, max: STROKE, step: 1, get: () => down, set: pump, say: (v) => `${say(v, 0)} cm` }],

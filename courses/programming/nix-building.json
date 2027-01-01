@@ -24,7 +24,7 @@
         "tasks": [
           { "check": "recipe", "ask": "Pull the expression down one step, to its recipe.", "done": "The recipe says what is needed, what to run, and where the result will be. Nothing is built yet." },
           { "check": "built", "ask": "Pull on, down into the store.", "done": "Now the command has run. Its result is at the place that the recipe named." },
-          { "check": "both", "ask": "Choose goodbye, and build this one too.", "done": "Another text makes another recipe, with another place. The other result is still there." }
+          { "check": "both", "ask": "Choose goodbye, and build this one too.", "done": "Another text makes another recipe, with a different place. The other result is still there." }
         ]
       },
       "name": {
@@ -63,7 +63,7 @@
           "why": ["Compiling belongs to building.", "The expressions of the browser and of all that it needs are worked out, and the recipes written down.", "The expressions have to be read and worked out to get the recipe."]
         },
         {
-          "ask": "You change the text in an expression from hello to goodbye, build, change it back to hello, and build again. How often does the builder run in all, if the store was empty at the start and hello was built first?",
+          "ask": "You change the text in an expression from hello to goodbye, build, change it back to hello, and build again. How many times does the builder run in all, if the store was empty at the start and hello was built first?",
           "number": 2,
           "hint": "Which path does the last recipe name, and what is there?",
           "why": "Once for hello, once for goodbye. The third time the recipe names the path of the first result, and that is there."
@@ -102,7 +102,7 @@
         },
         {
           "ask": "Why is it useful that evaluating and building are two steps?",
-          "options": ["One can see what would be built before building it", "The program runs faster later", "The recipe needs no inputs then"],
+          "options": ["You can see what would be built before building it", "The program runs faster later", "The recipe needs no inputs then"],
           "right": 0,
           "why": ["The list of recipes and paths is there first. They can be compared, looked up in a cache, or sent to another computer.", "How fast it runs depends on how it was compiled.", "The inputs are named in the recipe. They are only needed later."]
         }
@@ -119,7 +119,7 @@
       "also": ["build isolation", "hermetic build", "impure", "no network in build", "missing dependency", "reproducible", "works on my machine", "buildinputs"],
       "needs": ["build-recipe"],
       "guess": {
-        "ask": "A program builds on your computer. On another one the same build stops. Why, most likely?",
+        "ask": "A program builds on your computer. On another the same build stops. Why, most likely?",
         "options": ["The other computer is too slow", "It used something that happened to be on yours", "Programs are made for one computer only"],
         "right": 1,
         "then": "A build takes what it finds. Nobody notices, until it is missing."
@@ -233,7 +233,7 @@
         "say": "Pull the file from its address down to the recipe. It gets into the store only if its hash is the one that is written there.",
         "tasks": [
           { "check": "right", "ask": "Fetch the file.", "done": "It has the hash that the recipe asks for, so it is the right file." },
-          { "check": "changed", "ask": "Fetch it a year later, on another computer.", "done": "Somebody has replaced the file. Its hash is another one, so the build stops." },
+          { "check": "changed", "ask": "Fetch it a year later, on another computer.", "done": "Somebody has replaced the file. Its hash is different, so the build stops." },
           { "check": "taken", "ask": "You have checked the new file. Pull its hash into the recipe.", "done": "Now the recipe asks for this file. That was your decision, and it can be seen." }
         ]
       },
@@ -244,7 +244,7 @@
         ],
         "terms": [
           ["Fixed-output derivation", "A build whose result has to have a hash that is known beforehand"],
-          ["Hash mismatch", "The result has another hash than the recipe says"]
+          ["Hash mismatch", "The result has a different hash than the recipe says"]
         ],
         "more": [
           "The path of such a file comes from its name and the hash, not from the address. For all other builds it comes from the inputs. The hash of the content and the one in the store path are two different ones, here both short and made up.",
@@ -255,7 +255,7 @@
         {
           "ask": "You change only the address in this recipe, to another server with the very same file. What about the path in the store?",
           "code": ["fetchurl {", "  url = \"https://example.org/a.zip\";", "  hash = \"sha256-k3f9…\";", "}"],
-          "options": ["It stays the same", "It becomes another one"],
+          "options": ["It stays the same", "It becomes a different one"],
           "right": 0,
           "why": ["The name of the file and the hash are the same, and the path comes from these. So nothing that uses the file is built again.", "For ordinary builds every input counts. Here the result is known, and the way to it doesn't matter."]
         },
@@ -263,13 +263,13 @@
           "ask": "You raise the version in the address from a-1.0.zip to a-1.1.zip, but leave the hash and the name `source` as they are. The old file is in your store. What happens?",
           "options": ["Nix fetches version 1.1", "Nix stops with a hash mismatch", "Nix goes on with version 1.0"],
           "right": 2,
-          "why": ["The path for this name and hash is there already, so nothing is fetched.", "That would come if it fetched the file. But the path is there already.", "Name and hash are those of the old file, and it is in the store. That is why one changes the hash first."]
+          "why": ["The path for this name and hash is there already, so nothing is fetched.", "That would come if it fetched the file. But the path is there already.", "Name and hash are those of the old file, and it is in the store. That is why you change the hash first."]
         },
         {
           "ask": "Somebody breaks into a server and puts harmful code into a program's source file. Many recipes point to this file, with the hash from before. What do those get who build now?",
           "options": ["The harmful file", "The old file, or an error"],
           "right": 1,
-          "why": ["Its hash is another one, so it isn't let into the store.", "With this hash there is only the file from before, in their store or in a cache. If nobody has it any more, the build stops."]
+          "why": ["Its hash is different, so it isn't let into the store.", "With this hash there is only the file from before, in their store or in a cache. If nobody has it any more, the build stops."]
         },
         {
           "ask": "10 computers fetch the same file with the same recipe. 7 have it in their store already. At the address the file has been replaced. No cache has it. On how many computers does the build stop?",
@@ -295,7 +295,7 @@
           "ask": "You write a recipe for a program and don't know the hash yet. What do many people do?",
           "options": ["Put in a wrong hash, and read the right one in the error", "Leave the network on for all builds", "Take the hash of a similar program"],
           "right": 0,
-          "why": ["The error names both: the hash that was specified, and the one that was got. Then you trust the file as it is at this moment.", "Then no build would be checked any more.", "Another file has another hash."]
+          "why": ["The error names both: the hash that was specified, and the one that was got. Then you trust the file as it is at this moment.", "Then no build would be checked any more.", "Another file has a different hash."]
         },
         {
           "ask": "You copy the hash from the error message into the recipe. What do you know about the file then?",
@@ -361,7 +361,7 @@
           "ask": "You build a package that is in the cache, but with one flag for the compiler changed. What happens?",
           "options": ["It is fetched, and the flag is set afterwards", "It is built here", "It is fetched, and the flag is ignored"],
           "right": 1,
-          "why": ["Compiled code can't be changed like that.", "The flag is an input. So the hash is another one, and the cache doesn't know it.", "Then you would get something else than the recipe says. Another recipe has another path."]
+          "why": ["Compiled code can't be changed like that.", "The flag is an input. So the hash is different, and the cache doesn't know it.", "Then you would get something else than the recipe says. Another recipe has a different path."]
         },
         {
           "ask": "A cache offers a path, but it is signed with a key that isn't in your list. What does Nix do?",
@@ -411,7 +411,7 @@
           "ask": "Who can put harmful programs on your computer through a binary cache?",
           "options": ["Anybody who knows a path's hash", "Somebody who has the secret key of a cache you trust", "Nobody, as the hash in the path shows it"],
           "right": 1,
-          "why": ["The hash is no secret. Without a trusted signature Nix doesn't take the path.", "What is signed with it is taken. So one trusts few keys.", "The hash comes from the inputs, not from the content."]
+          "why": ["The hash is no secret. Without a trusted signature Nix doesn't take the path.", "What is signed with it is taken. So you trust few keys.", "The hash comes from the inputs, not from the content."]
         },
         {
           "ask": "One package takes 50 minutes to build and 1 minute to fetch. A team of 8 needs it, each on a computer of their own. How many minutes of work do the computers save in all, if one of them builds it and the other 7 fetch it, instead of each building it?",
@@ -444,7 +444,7 @@
         "tasks": [
           { "check": "argument", "ask": "curl should do without Kerberos. Pull this change to where it belongs.", "done": "`gssSupport` is an argument, so `override` sets it. git still uses the first curl." },
           { "check": "recipe", "ask": "Pull the patch to where it belongs, too.", "done": "`patches` is a line of the recipe, so `overrideAttrs` sets it. git still uses the first curl." },
-          { "check": "overlay", "ask": "Pull the overlay over the set of packages.", "done": "All see the changed curl now, so git is another one. nano doesn't use curl." }
+          { "check": "overlay", "ask": "Pull the overlay over the set of packages.", "done": "All see the changed curl now, so git is a different one. nano doesn't use curl." }
         ]
       },
       "name": {
@@ -485,7 +485,7 @@
         },
         {
           "ask": "You patch openssl with an overlay. Why does the computer then build for hours?",
-          "options": ["Overlays make each build slower", "Very many packages stand on openssl, and each gets another hash", "All packages in nixpkgs are built again"],
+          "options": ["Overlays make each build slower", "Very many packages stand on openssl, and each gets a different hash", "All packages in nixpkgs are built again"],
           "right": 1,
           "why": ["A build takes as long as before.", "The cache doesn't know these paths. With `override` only your own openssl would be built.", "Only those you use, and of these only the ones that stand on openssl."]
         }
@@ -519,10 +519,10 @@
           "ask": "Why is changing a package like this better than copying its recipe?",
           "options": ["The package builds faster", "You still get updates of the recipe", "The hash stays the same"],
           "right": 1,
-          "why": ["The changed package is built like any other.", "Your part says only what is different. The rest is taken from nixpkgs each time.", "Something has changed, so the hash is another one."]
+          "why": ["The changed package is built like any other.", "Your part says only what is different. The rest is taken from nixpkgs each time.", "Something has changed, so the hash is different."]
         },
         {
-          "ask": "In your system 30 packages use the library libpng, directly or through others. With an overlay you add a patch to libpng. How many packages get another path, libpng included?",
+          "ask": "In your system 30 packages use the library libpng, directly or through others. With an overlay you add a patch to libpng. How many packages get a different path, libpng included?",
           "number": 31,
           "hint": "libpng itself changes too.",
           "why": "30 + 1 = 31. All others keep their paths."
