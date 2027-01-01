@@ -59,6 +59,23 @@ const LOOK = `(() => {
   return out;
 })()`;
 
+/** Formulas inside the words that are wider than a narrow card: in hints, explanations and the small print too, which are never all on the page at once. */
+const WORDS = `(() => {
+  const out = [], box = make('p', 'verdict', '');
+  document.getElementById('lesson').append(box);
+  const walk = (x, at) => {
+    if (typeof x === 'string') {
+      if (!x.includes('$')) return;
+      box.replaceChildren(rich(x));
+      const edge = box.getBoundingClientRect().right - 16;
+      for (const m of box.querySelectorAll('math')) { const over = Math.round(m.getBoundingClientRect().right - edge); if (over > 1) out.push(at + ': a formula is ' + over + ' px wider than its card: ' + m.textContent.slice(0, 60)); }
+    } else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) if (k !== 'formula' && k !== 'code') walk(v, at ? at + ' ' + (/^\\d+$/.test(k) ? +k + 1 : k) : k);
+  };
+  walk(DATA, '');
+  box.remove();
+  return out;
+})()`;
+
 const b = await browser(), sheets = [];
 try {
   for (const { key, lesson, chapter } of list) {
@@ -81,6 +98,7 @@ try {
       try {
         await b.open(pathToFileURL(file).href);
         await look('step 1');
+        if (width < 340) for (const line of await b.js(WORDS)) wrong('words', line);
         await click('.options button:first-child');
         await click('.foot button:last-child');
         await sleep(solid(lesson) ? 500 : 120);
