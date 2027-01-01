@@ -1,0 +1,271 @@
+{
+  "id": "cables-buses",
+  "title": "Cables and buses",
+  "about": "How bits get through a cable, and who may speak on it",
+  "level": "For everyone",
+  "lessons": [
+    {
+      "id": "bus-side-by-side",
+      "title": "One after the other beats side by side",
+      "about": "Shorten the bits on eight wires and on one",
+      "minutes": 5,
+      "plain": "Serial and parallel, skew",
+      "also": ["parallel port", "serial port", "why is usb faster than the old printer cable", "timing skew", "sata", "ide cable", "ribbon cable", "parallel bus", "gbit/s"],
+      "guess": {
+        "ask": "Old printer cables sent eight bits side by side. Many faster cables that came later send the bits of a stream one after the other. Why?",
+        "options": ["Bits on eight wires never arrive at quite the same time", "Electricity runs faster in a single wire", "One wire can carry eight bits at the same moment"],
+        "right": 0,
+        "then": "The receiver has to wait until the slowest of the eight wires shows its bit. That sets a limit to how short a bit can be. A wire alone has nobody to wait for."
+      },
+      "move": {
+        "visual": "computers-bus-side-by-side",
+        "say": "Each wire carries one bit after another, and time runs to the right. [d:Green] is when all eight wires show the same byte for long enough to read it. Pull the [e:end of a bit].",
+        "tasks": [
+          { "check": "closed", "ask": "Make the bits on the eight wires shorter, until the green is gone.", "done": "Wire 6 is 2 ns late. Before all eight have shown the same byte for long enough, wire 3 shows the next one." },
+          { "check": "best", "ask": "Now find the shortest bits with which the eight wires can still be read.", "done": "2.5 ns, or close to it. Of these, 2 ns are lost to waiting for the last wire." },
+          { "check": "beat", "ask": "Leave the eight as they are. Make the bits on the one wire so short that it carries more.", "done": "One wire wins with bits much shorter than the eight could use. It waits for no other wire." }
+        ]
+      },
+      "name": {
+        "text": [
+          "On a **parallel** cable, several wires carry a byte together. But they are never quite equal: one is a bit longer, or runs beside other things. So their bits arrive at different times. This difference is the **skew**.",
+          "A bit has to last longer than the skew, plus the time that the receiver needs to read. Shorter bits can't be read, however good each wire is.",
+          "On a **serial** connection the bits follow each other on one path. There is no skew between wires, so the bits can be much shorter."
+        ],
+        "formula": "\\text{shortest bit} = \\text{skew} + \\text{time to read}",
+        "terms": [["Skew", "The difference between the arrival times of signals that were sent together"], ["ns", "A nanosecond, a billionth of a second. In it a signal runs about 20 cm along a cable"], ["Gbit/s", "A billion bits in a second"]],
+        "more": [
+          "The delays here are chosen so that they can be seen. Skew grows with the length of a cable. Over the few centimeters to the memory, many wires still run side by side: their lengths are matched, and each small group brings its own clock along.",
+          "One wire has its own limit: a cable blurs very short bits, until they run into each other. That is shown in [[radio-eye]]. And \"one wire\" is mostly a pair, for a reason that comes in [[bus-two-wires]]."
+        ]
+      },
+      "questions": [
+        { "ask": "On a parallel cable, the last wire is 3 ns later than the first. The receiver needs 1 ns in which all wires show the same byte. How long must a bit last at least?", "number": 4, "unit": "ns", "hint": "The time lost to waiting, and the time to read.", "why": "3 ns + 1 ns = 4 ns." },
+        { "ask": "A parallel cable gets twice as long, with the same wires. What happens to the skew?", "options": ["It gets about twice as large", "It stays the same", "It gets smaller"], "right": 0, "why": ["If one wire loses a little time on each meter, it loses twice as much on twice the length.", "The difference builds up along the way.", "More length gives the wires more chance to differ."] },
+        { "ask": "Eight wires with bits of 4 ns, or one wire with bits of 0.25 ns: which carries more in a second?", "options": ["The one wire", "The eight wires", "Both the same"], "right": 0, "why": ["4 ÷ 0.25 = 16 bits in the time in which the eight wires carry 8.", "They carry 8 bits in 4 ns. The one wire carries 16 in that time.", "It would be the same with bits of 0.5 ns on the one wire."] },
+        { "ask": "Would eight wires of exactly the same length and kind have a problem with skew?", "options": ["Hardly, as their bits would arrive together", "Yes, as eight wires always have skew", "Yes, as equal wires slow each other down"], "right": 0, "why": ["Skew comes from differences. That is why wires to a memory chip are often laid in bends, to make them equally long.", "Skew is the difference between the wires. Without one, there is none.", "Skew comes from differences between wires, not from their number."] }
+      ],
+      "practice": [
+        { "ask": "A signal runs 20 cm in 1 ns. One wire on a circuit board is 4 cm longer than the one beside it. By how many ns is its signal later?", "number": 0.2, "unit": "ns", "hint": "What part of 20 cm is 4 cm?", "why": "4 ÷ 20 = 0.2." },
+        { "ask": "A bit on a wire lasts 0.2 ns, and the next one follows at once. How many billion bits run over the wire in a second?", "number": 5, "unit": "billion", "hint": "How many times does 0.2 ns go into 1 ns?", "why": "1 ÷ 0.2 = 5 bits in each ns, so 5 billion in a second." },
+        { "ask": "Eight wires side by side send bits that last 2 ns. How many billion bits a second do they carry together?", "number": 4, "unit": "billion", "hint": "8 bits in 2 ns.", "why": "8 ÷ 2 = 4 bits in each ns." },
+        { "ask": "Bits on a parallel cable last 5 ns, and the last wire is 3.5 ns later than the first. For how many ns do all wires show the same byte?", "number": 1.5, "unit": "ns", "hint": "From the last arrival to the first change.", "why": "5 − 3.5 = 1.5." },
+        { "ask": "What is the skew of a parallel cable?", "options": ["The difference between the arrival times of its wires", "The time that a signal needs to the far end", "The number of wires that are broken"], "right": 0, "why": ["If all were equally late, the receiver wouldn't mind.", "That is the delay. A delay that is the same for all wires does no harm to the reading.", "It is about time, and all wires can be fine."] },
+        { "ask": "All eight wires of a cable are exactly 10 ns late. How much does that shorten the time in which all show the same byte?", "options": ["Not at all", "By 10 ns", "By 80 ns"], "right": 0, "why": ["They change together, only later. What counts is how they differ.", "It would be so if one wire were 10 ns later than the others.", "Delays of wires side by side don't add up."] }
+      ],
+      "keep": "Wires side by side must wait for the slowest. Bits in a row on one path don't, so they can be much shorter.",
+      "sources": ["Wikipedia, PCI Express, on timing skew and why a serial bus was chosen", "Wikipedia, Serial communication, on serial and parallel"]
+    },
+    {
+      "id": "bus-when-to-look",
+      "title": "Ten ones in a row, or nine?",
+      "about": "Let a receiver's clock run slow, then help it",
+      "minutes": 5,
+      "plain": "Clock recovery, bit stuffing",
+      "also": ["bit stuffing", "baud rate", "uart", "can bus", "synchronization", "sampling", "start bit", "self-clocking signal", "clock drift"],
+      "needs": ["bus-side-by-side"],
+      "guess": {
+        "ask": "A cable has no wire for a clock. It carries a long row of ones, which is one steady voltage. How does the receiver know how many ones there were?",
+        "options": ["It measures the time with a clock of its own", "Each one is a small pulse of its own", "It asks the sender after each bit"],
+        "right": 0,
+        "then": "Equal bits look like one long bit. The receiver can only divide the time by the length of a bit, and its own clock is never quite exact."
+      },
+      "move": {
+        "visual": "computers-bus-when-to-look",
+        "say": "The [e:dots] show when the receiver looks. At each jump of the [a:signal] it starts to count anew. Pull the end of [e:its clock] to make it slow or fast.",
+        "tasks": [
+          { "check": "lost", "ask": "Pull the receiver's clock until its message is wrong.", "done": "There are ten ones in a row. It counts too few or too many, as nothing in the row tells it where it is." },
+          { "check": "mended", "ask": "Now send with extra bits. If the message is still wrong, pull the clock back a little.", "done": "After five equal bits the sender puts in an opposite one. Its jump sets the receiver right, and the receiver throws the extra bit away." },
+          { "check": "limit", "ask": "Pull the clock further, until even the extra bits don't help.", "done": "Now the clock is so far off that even five equal bits are miscounted." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The receiver knows how long a bit should last. It looks in the **middle** of each bit, as far as possible from the jumps. But two clocks are never exactly equal, and the error grows with each bit.",
+          "Each jump from 0 to 1 or back shows where a bit begins. There the receiver starts anew, and the error is gone. So what counts is the longest row without a jump.",
+          "**Bit stuffing** makes sure that jumps come. On a CAN bus, as used in cars, a bit of the other kind follows after five equal ones. On USB up to 480 Mbit/s, a 0 follows after six ones."
+        ],
+        "formula": "\\text{error after } n \\text{ bits} = n \\cdot \\text{clock error}",
+        "terms": [["Bit stuffing", "Putting in extra bits by a rule that the receiver knows, so that the signal never stays the same for long"], ["CAN", "Controller Area Network, two wires that join the many small computers in a car"]],
+        "more": [
+          "Real clocks are better than here: USB at 12 Mbit/s allows them to be off by 0.25%. The errors are large in the drawing so that a short row shows them. USB sends a 0 as a jump and a 1 as no jump, so there only ones make a long row. CAN starts anew only at jumps of one direction, not at both as here.",
+          "Other connections make sure of jumps in other ways. Some replace each 8 bits by 10 that are chosen to have enough of them. Others mix the bits with a pattern that both sides know."
+        ]
+      },
+      "questions": [
+        { "ask": "A receiver's clock is 1% slow. It starts exactly, in the middle of a bit. After about how many bits without a jump is it half a bit off?", "number": 50, "within": 1, "unit": "bits", "hint": "It loses 0.01 of a bit with each bit.", "why": "0.5 ÷ 0.01 = 50." },
+        { "ask": "After five equal bits, a sender puts in one of the other kind. It has to send twelve zeros in a row, then a 1. How many extra bits does it put in?", "number": 2, "hint": "One after the fifth zero, and then count anew.", "why": "One after 5 zeros, one after 10. The last 2 zeros are followed by the 1 of the message." },
+        { "ask": "Why does a receiver look in the middle of a bit, and not at its start?", "options": ["It is farthest from both jumps there", "The voltage is highest there", "It saves half of the power"], "right": 0, "why": ["So the clock can be off a little to either side, and the bit is still read right.", "The voltage of a bit is meant to be the same from start to end.", "It looks once for each bit, wherever that is."] },
+        { "ask": "A receiver gets five ones and then a 0, and both sides put in an opposite bit after five equal ones. What does it do with the 0?", "options": ["It throws it away", "It keeps it as a part of the message", "It asks for the bits again"], "right": 0, "why": ["By the rule this 0 was put in by the sender. It was there for its jump.", "A 0 of the message would come after this one.", "Nothing is wrong. The 0 stands where the rule puts it."] }
+      ],
+      "practice": [
+        { "ask": "A clock is 2% fast. By what part of a bit is it off after 10 bits without a jump?", "number": 0.2, "unit": "bit", "hint": "10 times 2% of a bit.", "why": "10 · 0.02 = 0.2. That is still far from half a bit." },
+        { "ask": "On USB at 12 Mbit/s, a 0 is put in after every six ones in a row. How many extra bits does a row of 18 ones get?", "number": 3, "hint": "After the 6th, the 12th and so on.", "why": "18 ÷ 6 = 3." },
+        { "ask": "An old serial port sends 10 bits for each letter: a start bit, 8 bits of data and a stop bit. It sends 9600 bits a second. How many letters is that in a second?", "number": 960, "hint": "9600 ÷ 10", "why": "9600 ÷ 10 = 960. The start bit's jump tells the receiver where to begin, for each letter." },
+        { "ask": "Which message is hardest to read for a receiver whose clock is a bit off, if nothing is put in?", "options": ["1111111111111111", "1010101010101010", "1100110011001100"], "right": 0, "why": ["It has no jump at all, so nothing corrects the count.", "It has a jump after each bit, so the count starts anew all the time.", "It has a jump after every second bit."] },
+        { "ask": "What do extra bits cost?", "options": ["Some time on the wire", "One more wire", "A better clock in the receiver"], "right": 0, "why": ["They are sent like all others, but they carry no message.", "They save one: the clock needs no wire of its own.", "With them, a less exact clock is enough."] },
+        { "ask": "After five equal bits an opposite one is put in. What is the longest row of equal bits that the receiver of such a stream meets?", "number": 5, "hint": "What comes after the fifth?", "why": "The sixth is always of the other kind: either the message changes, or a bit is put in." }
+      ],
+      "keep": "A receiver counts bits with its own clock, and each jump in the signal sets it right. So senders make sure that jumps come.",
+      "sources": ["Wikipedia, CAN bus, on bit stuffing after five equal bits and on synchronization", "Wikipedia, USB communications, on the extra 0 after six ones and on how exact the clocks are"]
+    },
+    {
+      "id": "bus-two-wires",
+      "title": "Two wires against noise",
+      "about": "Bring a spark near, and read the difference",
+      "minutes": 5,
+      "plain": "Differential signaling",
+      "also": ["twisted pair", "differential pair", "ethernet cable", "interference", "common mode", "why are cables twisted", "balanced line", "rs-485", "emi", "d+ d-"],
+      "needs": ["bus-side-by-side"],
+      "guess": {
+        "ask": "In a network cable the wires are twisted around each other in pairs. What is it for?",
+        "options": ["Both wires catch the same noise, which then cancels", "Twisted wires don't tear as soon", "The signal gets faster in a twisted wire"],
+        "right": 0,
+        "then": "The receiver takes the voltage of one wire minus that of the other. What both have caught drops out."
+      },
+      "move": {
+        "visual": "computers-bus-two-wires",
+        "say": "Wire [a:A] carries the bits, and wire [b:B] the same upside down. A [c:spark] disturbs both. Pull [a:A] and [b:B] up or down to change the distances.",
+        "tasks": [
+          { "check": "alone", "ask": "Pull wire A nearer to the spark, until A alone is read wrong.", "done": "The bursts are larger than the signal on A. But B has nearly the same bursts, and in A − B most of them cancels." },
+          { "check": "apart", "ask": "Pull wire A close to the spark and wire B far away from A, until the difference is wrong too.", "done": "B is now much farther from the spark than A, so it catches much less. What isn't the same in both doesn't cancel." },
+          { "check": "close", "ask": "Put both wires as near to the spark as you can, and read all bits right.", "done": "Close together, they are safe even here. Their distance from each other counts more than that from the spark." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each wire picks up **noise** from what is around it: motors, switches, other cables. On a single wire, noise and signal can't be told apart.",
+          "So the signal is sent twice, on [b:B] as the opposite of [a:A]. The receiver takes the **difference**. The signal counts double in it, and noise that is the same on both cancels.",
+          "For that, both wires must catch the same. So they are built alike and lie close together, and in many cables they are twisted: then each is the nearer one in turn."
+        ],
+        "formula": "(s + n) - (-s + n) = 2s",
+        "terms": [["$s$, $n$", "The signal on wire A, and the noise that both wires catch"], ["Differential pair", "Two wires that carry a signal as the difference of their voltages"]],
+        "more": [
+          "In the drawing, noise gets weaker with the distance, as 1 divided by it. That is a model: how it falls in reality depends on the source. The wires here aren't twisted, so that their distance can be pulled. A real receiver also fails when the noise on both wires gets too large for it, even if it is equal.",
+          "USB, network cables, PCI Express and CAN all use such pairs. A pair also sends out less noise itself, as the fields of its two wires nearly cancel a little way off. What cables do to fast signals besides is shown in [[cable-echo]]."
+        ]
+      },
+      "questions": [
+        { "ask": "Without noise, wire A has 1 V and wire B has −1 V. A spark adds 3 V to both. What is A − B then?", "number": 2, "unit": "V", "hint": "First work out both voltages.", "why": "4 V − 2 V = 2 V, the same as without the spark: 1 V − (−1 V) = 2 V." },
+        { "ask": "In a cable, one wire of a pair runs along its edge and the other along the opposite edge. A motor stands beside it. What happens?", "options": ["The nearer wire catches more, and a part of the noise stays", "All noise cancels, as it is still a pair", "Neither wire catches any noise"], "right": 0, "why": ["Only what is equal in both wires drops out of the difference.", "It cancels only as far as both catch the same.", "Each wire catches some. The difference can only remove what they share."] },
+        { "ask": "What does twisting a pair do?", "options": ["Each wire is as often near the noise as the other", "It keeps all noise outside the cable", "It makes the signal stronger"], "right": 0, "why": ["So over the length of the cable, both catch nearly the same.", "The wires still catch noise. It is the same in both, so it can be taken away.", "The signal is as strong as it was sent, or a little weaker at the far end."] },
+        { "ask": "A receiver reads a 1 when A is higher than B. It measures A = −2.5 V and B = −3.1 V. Which bit is it?", "options": ["1", "0", "It can't be told, as both are below zero"], "right": 0, "fixed": true, "why": ["−2.5 V is 0.6 V higher than −3.1 V. Both were pulled down by noise, and the difference stayed.", "It would be a 0 if B were higher.", "Only the difference counts, and it is +0.6 V."] }
+      ],
+      "practice": [
+        { "ask": "A = 5.5 V and B = 4.5 V. How large is A − B?", "number": 1, "unit": "V", "hint": "5.5 − 4.5", "why": "1 V. That both are high doesn't matter." },
+        { "ask": "A sends 0.4 V and B sends −0.4 V. Noise adds 1 V to A and 0.9 V to B. What is A − B?", "number": 0.9, "unit": "V", "hint": "A gets 1.4 V. What does B get?", "why": "1.4 − 0.5 = 0.9. Without noise it would be 0.8 V: only the unequal 0.1 V is left of it." },
+        { "ask": "Noise adds 2 V to wire A and 1.5 V to wire B. How much of the noise stays in A − B?", "number": 0.5, "unit": "V", "hint": "What both have drops out.", "why": "2 − 1.5 = 0.5." },
+        { "ask": "A cable has 4 twisted pairs. How many wires does it have?", "number": 8, "hint": "Two to a pair.", "why": "4 · 2 = 8, as in a common network cable." },
+        { "ask": "Why isn't it enough to send the same signal, not turned over, on both wires of a pair?", "options": ["The difference would always be zero", "The noise would be twice as large", "The two wires would pull each other together"], "right": 0, "why": ["A − B of two equal signals is nothing, so the signal cancels along with the noise.", "The noise in the difference would be as small as before. The signal would be gone too.", "How the wires lie doesn't depend on that in any way that matters here."] },
+        { "ask": "Somebody untwists the last 20 cm of a network cable to fit the plug. What gets worse?", "options": ["The two wires catch less equal noise there", "The cable gets a little longer than it may be", "The bits run backward"], "right": 0, "why": ["On this piece one wire stays nearer to the noise than the other. So as little as possible is untwisted.", "The length hardly changes.", "The direction has nothing to do with twisting."] }
+      ],
+      "keep": "Send a signal and its opposite on two close wires, and read the difference: noise that both catch alike cancels.",
+      "sources": ["Wikipedia, Twisted pair, on equal noise in both wires", "Wikipedia, Differential signalling, on noise that is the same in both conductors"]
+    },
+    {
+      "id": "bus-lanes",
+      "title": "Lanes that are bundled",
+      "about": "Deal 16 letters over four lanes, and sort them out",
+      "minutes": 5,
+      "plain": "PCI Express lanes, deskew",
+      "also": ["pcie", "pcie x16", "pcie x4", "x1 slot", "graphics card slot", "nvme lanes", "data striping", "lane bonding", "usb-c lanes"],
+      "needs": ["bus-side-by-side", "bus-when-to-look"],
+      "guess": {
+        "ask": "A graphics card uses 16 fast serial lanes at once. The lanes aren't exactly equally long. How does the data still come together right?",
+        "options": ["Each lane is read for itself, and marks show how to line them up", "The lanes are cut to the same length, atom for atom", "Only one lane is used at a time"],
+        "right": 0,
+        "then": "Each lane brings its own beat. So the receiver can take in each one alone, hold the early ones back a little, and then put the bytes together."
+      },
+      "move": {
+        "visual": "computers-bus-lanes",
+        "say": "Sixteen letters come over one lane, one in each step. Before them comes a [e:mark]. Below is what the receiver reads. Pull a [e:mark] to hold its lane back.",
+        "tasks": [
+          { "check": "deal", "ask": "Deal the letters out over 4 lanes.", "done": "Far fewer steps are needed now. But each lane is late by its own time, so letters that left together don't arrive together." },
+          { "check": "line", "ask": "Hold the early lanes back, until all marks stand in one column and the text is right.", "done": "All lanes now wait for the latest. That costs a few steps once, at the start, and not with each letter." },
+          { "check": "two", "ask": "A card with only 2 lanes is plugged in. Choose 2 lanes, and read the text right.", "done": "The letters are dealt out over the lanes that both sides have. It takes more steps, and it works." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **lane** is a serial path of its own. To be faster, a connection takes several, and deals the bytes out like cards: the first byte to lane 1, the second to lane 2, and so on.",
+          "Lanes side by side are late by different times, as wires are in [[bus-side-by-side]]. But here no bit has to wait for another lane. Each lane is read with its own beat and put into a small store.",
+          "At times all lanes send the same **mark** at once. From it the receiver sees how late each lane is, and lines them up."
+        ],
+        "formula": "\\text{time} \\approx \\frac{\\text{bytes}}{\\text{lanes}} \\cdot \\text{time for one byte}",
+        "terms": [["Lane", "One serial path. In PCI Express it has a pair of wires for each direction"], ["x4", "Said \"by four\": a connection of 4 lanes"]],
+        "more": [
+          "This is how PCI Express works, which joins graphics cards and fast drives to the processor. In its versions 1 to 3, one lane may be 20, 8 or 6 ns later than another: many bits long, and still no harm.",
+          "When it starts, both ends find out how many lanes they share. So a card with one lane works in a longer slot, and a large card can work with fewer lanes than it has, only slower where that is the limit."
+        ]
+      },
+      "questions": [
+        { "ask": "Bytes are dealt out over 4 lanes, the first one to lane 1. To which lane does the 10th byte go?", "number": 2, "hint": "Bytes 1, 5 and 9 go to lane 1.", "why": "Byte 9 is on lane 1 again, so byte 10 is on lane 2." },
+        { "ask": "Parallel wires must wait for the slowest wire with every bit. What is different with bundled lanes?", "options": ["Each lane is read alone, and the order is mended after that", "All lanes are exactly equally fast", "Each byte is sent on all lanes"], "right": 0, "why": ["So a late lane shifts the start, but the bits can be as short as on one lane alone.", "They differ too. It doesn't limit the length of a bit.", "Then more lanes wouldn't carry more."] },
+        { "ask": "A card with 4 lanes sits in a slot with 16. How many lanes are used?", "number": 4, "hint": "Both ends need the lane.", "why": "The other 12 lanes have nobody at the other end." },
+        { "ask": "1600 bytes go over 8 lanes. How many bytes does each lane carry?", "number": 200, "hint": "They are dealt out equally.", "why": "1600 ÷ 8 = 200." }
+      ],
+      "practice": [
+        { "ask": "A file takes 12 s over one lane. About how long does it take over 4 equal lanes, if nothing else is slower?", "number": 3, "unit": "s", "hint": "Each lane carries a quarter.", "why": "12 ÷ 4 = 3." },
+        { "ask": "Three lanes bring their mark at the steps 2, 5 and 3. To line up all marks, by how many steps is the first of these lanes held back?", "number": 3, "hint": "All wait for the latest.", "why": "The latest mark comes at step 5, and 5 − 2 = 3." },
+        { "ask": "A lane carries 2 billion bytes a second. How many billion do 16 such lanes carry in a second?", "number": 32, "unit": "billion", "hint": "16 times as many.", "why": "16 · 2 = 32." },
+        { "ask": "The receiver holds all lanes back until the latest is there. What does it cost?", "options": ["A short wait at the start", "Half of the speed", "One lane, which has to be left out"], "right": 0, "why": ["After that, bytes come in at the full pace of all lanes.", "Each lane goes on carrying a byte in each step.", "All lanes are used. The late one only sets the start."] },
+        { "ask": "Why do all lanes send the same mark at the same moment?", "options": ["Its arrival shows how late each lane is", "It tells the lanes to go faster", "It repeats the last byte in case it was lost"], "right": 0, "why": ["They left together. So a difference on arrival comes from the lanes.", "The pace is set when the connection starts.", "It carries no data. Lost data is noticed by checks."] },
+        { "ask": "A fast drive with 4 lanes is put into a slot that has only 2 of them connected. What happens?", "options": ["It works, but large files can take longer", "It doesn't work, as lanes are missing", "It works as fast as before"], "right": 0, "why": ["Both ends agree on the 2 lanes that they share.", "The number of lanes is agreed on at the start, and fewer are allowed.", "It may for small files, but 2 lanes carry half of what 4 do."] }
+      ],
+      "keep": "Bundled lanes are each read alone and lined up by marks. So they add up their speed without waiting at each bit.",
+      "sources": ["Wikipedia, PCI Express, on lanes, data striping, and how much later one lane may be", "Wikipedia, Serial communication, on links without skew"]
+    },
+    {
+      "id": "bus-asked",
+      "title": "A mouse speaks only when asked",
+      "about": "Press a button between two questions",
+      "minutes": 4,
+      "plain": "USB polling",
+      "also": ["usb", "polling rate", "1000 hz mouse", "mouse lag", "input lag", "usb host", "interrupt transfer", "bulk transfer", "usb hub", "binterval"],
+      "guess": {
+        "ask": "You press a button on a mouse with a USB cable. What does the mouse do?",
+        "options": ["It sends the click at once", "It waits until the computer asks", "It sends the click again and again until it is heard"],
+        "right": 1,
+        "then": "On USB, as most mice use it, only the computer begins to speak. It asks the mouse many times a second, so you don't notice the wait."
+      },
+      "move": {
+        "visual": "computers-bus-asked",
+        "say": "Pull the [a:click] along the time line. The mouse can tell of it only at the next [b:question]. Pull the second [b:question] to change how often the computer asks.",
+        "tasks": [
+          { "check": "long", "ask": "With a question every 8 ms, place the click so that it waits for 7 ms or more.", "done": "It came right after a question. The mouse had said \"nothing\" a moment before." },
+          { "check": "quick", "ask": "Make sure that no click ever waits for more than 2 ms.", "done": "A click waits at most as long as the time between two questions. But nearly all answers are now \"nothing to report\"." },
+          { "check": "fair", "ask": "Find a middle way: at most 5 questions in 20 ms, and no wait over 5 ms.", "done": "With 4 or 5 ms between the questions, both are kept. Each device says when it is connected how often it wants to be asked." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Many devices share one USB cable to the computer, over hubs. If each spoke when it liked, they would disturb each other. So one is in charge: the computer is the **host**, and the others answer when they are asked. This is called **polling**.",
+          "The host divides time into **frames** of 1 ms. First come the devices that must be asked regularly, such as mouse and keyboard. What is left goes to those that can wait, such as a drive with a large file.",
+          "A click waits until the next question: nothing at best, one whole interval at worst, and half of it on average."
+        ],
+        "formula": "\\text{longest wait} = \\text{one interval}",
+        "terms": [["Host", "The side that is in charge of the cable, mostly the computer"], ["Polling", "Asking again and again whether there is something"]],
+        "more": [
+          "This is USB at 12 Mbit/s. Many simple mice and keyboards use 1.5 Mbit/s, and are asked about every 8 or 10 ms. At 480 Mbit/s, each frame is divided into 8 parts. From USB 3 on, a device that had nothing ready can tell the host by itself when it has.",
+          "In the drawing a question takes up a fifth of a frame, so that it can be seen. In fact it is a few percent or less. The time that the mouse, the program and the screen need comes on top of the wait."
+        ]
+      },
+      "questions": [
+        { "ask": "A keyboard is asked every 10 ms. What is the longest time that a key press waits for the next question?", "number": 10, "unit": "ms", "hint": "The key is pressed right after a question.", "why": "Then nearly the whole interval has to pass." },
+        { "ask": "A mouse is asked 1000 times a second. How many ms are there between two questions?", "number": 1, "unit": "ms", "hint": "A second has 1000 ms.", "why": "1000 ÷ 1000 = 1. Mice are sold with this number as \"1000 Hz\"." },
+        { "ask": "Two devices on the same USB 2 cable both have something to say. Who decides which one is first?", "options": ["The host, by choosing whom it asks first", "The faster device", "Both send, and the stronger signal wins"], "right": 0, "why": ["No device begins by itself, so they can't get in each other's way.", "However fast it is, it has to wait for a question.", "That would spoil both signals. Asking in turn avoids it."] },
+        { "ask": "A large file is copied to a USB drive while you move the mouse. Why doesn't the mouse get stuck?", "options": ["The mouse's questions have a fixed place, and the file takes what is left", "The file is sent only when the mouse rests", "The mouse sends its data over the power wires"], "right": 0, "why": ["So the file takes a tiny bit longer, and the mouse is asked as often as before.", "Both run at the same time, in the same frames.", "It uses the same data wires as the others."] }
+      ],
+      "practice": [
+        { "ask": "A device is asked at 0, 8, 16 and 24 ms, and so on. A button is pressed at 18 ms. For how many ms does it wait?", "number": 6, "unit": "ms", "hint": "When is the next question?", "why": "The next one is at 24 ms, and 24 − 18 = 6." },
+        { "ask": "A mouse is asked every 8 ms. How long does a click wait on average, if it can come at any moment?", "number": 4, "unit": "ms", "hint": "Between 0 and 8 ms, all equally likely.", "why": "Half of the interval: 8 ÷ 2 = 4." },
+        { "ask": "A mouse is asked every 4 ms. How many times is that in one second?", "number": 250, "unit": "times", "hint": "A second has 1000 ms.", "why": "1000 ÷ 4 = 250." },
+        { "ask": "A mouse lies still for an hour. What does a USB 2 computer that is awake and uses the mouse do?", "options": ["It goes on asking, and hears that there is nothing", "It stops asking until the mouse calls", "It asks less often with each minute, by the rules of USB"], "right": 0, "why": ["The host can't know that nothing has happened unless it asks.", "While the connection is in use, the mouse can't call by itself.", "The interval is agreed on at the start. Some systems put an idle device to sleep, which is something else."] },
+        { "ask": "A mouse is changed from one question every 2 ms to one every 1 ms. By how many ms does the longest wait get shorter?", "number": 1, "unit": "ms", "hint": "Compare the two longest waits.", "why": "From 2 ms to 1 ms." },
+        { "ask": "Why does USB have one side in charge, though asking costs time?", "options": ["Devices don't talk at once, and can be simple", "Questions make the cable itself faster", "Devices would otherwise get no power"], "right": 0, "why": ["A mouse only has to answer. All the planning is done by the host.", "They take up some of its time.", "Power comes over wires of its own, whoever speaks."] }
+      ],
+      "keep": "On USB 2 the host asks each device in turn. A click waits for the next question, one interval at most.",
+      "sources": ["Beyond Logic, USB in a NutShell, chapter 4, on interrupt and bulk transfers", "Beyond Logic, USB in a NutShell, chapter 5, on bInterval and frames of 1 ms", "Wikipedia, USB 3.0, on a device that tells the host when it is ready"]
+    }
+  ]
+}
