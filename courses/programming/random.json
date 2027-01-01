@@ -1,0 +1,287 @@
+{
+  "id": "random",
+  "title": "Random numbers",
+  "about": "Where a computer gets its chance from, and what it is good enough for",
+  "level": "Grades 10 and up",
+  "lessons": [
+    {
+      "id": "random-ring",
+      "title": "Chance that repeats itself",
+      "about": "A rule leads from number to number, until one comes again",
+      "minutes": 5,
+      "plain": "Pseudorandom numbers and the seed",
+      "also": ["seed", "prng", "pseudo random", "linear congruential generator", "lcg", "period of a generator", "random.seed", "same random numbers every time"],
+      "needs": ["remainder-number-spiral"],
+      "guess": {
+        "ask": "A program rolls 100 dice with the random numbers of its language. It is started twice with the same seed. What comes out?",
+        "options": ["The same 100 results, in the same order", "Other results, as they are random", "The same results in another order"],
+        "right": 0,
+        "then": "Each number is worked out from the one before. The same beginning gives the same row."
+      },
+      "move": {
+        "visual": "programming-random-ring",
+        "say": "From each number, an arrow leads to the next one: at first **times** 3, **plus** 4, and of that the remainder after dividing by 16. Pull the [e:ring] to another start.",
+        "tasks": [
+          { "check": "stuck", "ask": "Leave the rule as it is. Find a start that is followed by itself.", "done": "3 times this number plus 4 leaves the same number as a remainder. From here, nothing else ever comes." },
+          { "check": "full", "ask": "Change the rule with the two sliders, until all 16 numbers come up before one repeats.", "done": "All 16 are in one loop. After them, the same numbers come again in the same order." },
+          { "check": "other", "ask": "Keep this rule, and pull the ring to another start.", "done": "The same loop, entered at another place. The same start gives the same numbers, each time." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Such a program is a **generator** of random numbers. It works each number out from the one before, so nothing about it is chance. The numbers are called **pseudorandom**: they only look random. The start is the **seed**.",
+          "That is useful. With the seed written down, a simulation can be checked by others, a mistake comes up again, and a game builds the same world once more. `random.seed(42)` in Python is followed by the same numbers each time:"
+        ],
+        "formula": "x_{\\text{next}} = (\\c{a} \\cdot x + \\d{c}) \\text{ mod } m",
+        "code": ["import random", "", "for run in range(2):", "    random.seed(42)", "    for i in range(3):", "        r = random.random()", "        print(round(r, 3))", "", "# 0.639  0.025  0.275", "# 0.639  0.025  0.275"],
+        "terms": [["mod", "The remainder after dividing"], ["Period", "How many numbers come before the row repeats"]],
+        "more": [
+          "If $m$ is a power of 2, as 16 is, all numbers come up when $c$ is odd and $a$ leaves the remainder 1 when divided by 4. T. E. Hull and A. R. Dobell proved this in 1962.",
+          "Python's generator remembers far more than one number, and repeats only after 2^19937 − 1 numbers. Without a seed of yours, it takes one from the system, so each run is different."
+        ]
+      },
+      "questions": [
+        { "ask": "A generator has the rule: times 5, plus 3, and the remainder after dividing by 16. Which number follows 2?", "number": 13, "hint": "Work out 5 · 2 + 3 first.", "why": "5 · 2 + 3 = 13, and 13 is less than 16." },
+        { "ask": "With the same rule, times 5, plus 3, and the remainder after dividing by 16, which number follows 13?", "number": 4, "hint": "5 · 13 + 3 = 68. How many times does 16 go into it?", "why": "68 = 4 · 16 + 4, so the remainder is 4." },
+        { "ask": "All that a generator remembers is its last number, a whole number from 0 to 255. After how many numbers does it repeat itself, at the latest?", "number": 256, "hint": "How many different numbers are there?", "why": "There are 256 different numbers. When one comes up a second time, all that follows it comes again too." },
+        { "ask": "Your game crashes in about one of a thousand random levels. What helps you most to find the mistake?", "options": ["Write down the seed of each level", "Use a generator with a longer period", "Play the level again with another seed"], "right": 0, "why": ["With the seed, you can build exactly the level that crashed, as often as you need.", "The mistake is in the level, not in the generator.", "That is a different level, and it most likely works."] }
+      ],
+      "practice": [
+        { "ask": "A generator has the rule: times 7, plus 1, and the last digit of the result. Which number follows 3?", "number": 2, "hint": "Work out 7 · 3 + 1, and look at its last digit.", "why": "The last digit of 22 is 2." },
+        { "ask": "The rule is: times 3, and the remainder after dividing by 7. Start with 1. After how many steps does 1 come back?", "number": 6, "hint": "Write the row down: 1, 3, 2, …", "why": "1, 3, 2, 6, 4, 5, and then 1 again. That is 6 steps." },
+        { "ask": "A generator gives the numbers 0 to 15, each equally often. A program makes a die from it: the remainder after dividing by 6, plus 1. How many of the 16 numbers lead to a 6?", "number": 2, "hint": "Which numbers leave the remainder 5?", "why": "Only 5 and 11. A 1 comes from 0, 6 and 12, so from three. This die isn't fair." },
+        { "ask": "How can that die be made fair, if the generator gives the numbers 0 to 15?", "options": ["Add 1 to each number first", "Throw 12 to 15 away and take the next number", "Start with another seed"], "right": 1, "why": ["Then other sides come up too often. 16 still can't be divided by 6.", "12 numbers are left, and exactly two lead to each side.", "The 16 numbers stay the same, and so does the mistake."] },
+        { "ask": "Two people start the same generator with seeds 1 and 2. Each number is worked out from the one before. Can both get the same numbers from some step on?", "options": ["Yes, if both paths reach the same number at the same step", "No, different seeds always stay apart"], "right": 0, "fixed": true, "why": ["Once both have the same number at the same step, all that follows is the same.", "In some generators they do. But in others, two different numbers are followed by the same one."] }
+      ],
+      "keep": "A generator works out its random numbers by a rule. The same seed gives the same numbers, in the same order.",
+      "sources": [
+        "D. E. Knuth, The Art of Computer Programming, volume 2, chapter 3: Random Numbers",
+        "T. E. Hull and A. R. Dobell, Random Number Generators, SIAM Review 4, 1962",
+        "Python documentation, random"
+      ]
+    },
+    {
+      "id": "random-planes",
+      "title": "A pattern that shows only in 3D",
+      "about": "Turn a cube of random points until they fall into stripes",
+      "minutes": 4,
+      "plain": "RANDU and the spectral test",
+      "also": ["randu", "bad random number generator", "mersenne twister", "marsaglia", "hyperplanes", "testing randomness", "spectral test"],
+      "needs": ["random-ring"],
+      "guess": {
+        "ask": "A generator gives numbers between 0 and 1. They are spread evenly, and no one sees a pattern in the list. Is it good enough for any simulation?",
+        "options": ["Yes, evenly spread is what random means", "No, numbers that follow each other may depend on each other", "Yes, if the list is long enough"],
+        "right": 1,
+        "then": "The row 0.1, 0.2, 0.3 and so on is spread evenly too. It also matters which numbers follow each other."
+      },
+      "move": {
+        "visual": "programming-random-planes",
+        "say": "Three random numbers in a row are one point: how far to the right, up, and to the front. At first, 1500 points come from RANDU, a generator of the 1960s. Turn the cube.",
+        "tasks": [
+          { "check": "planes", "ask": "Turn it until the points stand in stripes.", "done": "All points lie on 15 flat planes, and now you look along them. In the wide gaps between, there is never a point." },
+          { "check": "none", "ask": "Now take Python's generator, and turn the cube all around.", "done": "No stripes here. That doesn't prove the generator good. It has passed one test." }
+        ]
+      },
+      "name": {
+        "text": [
+          "RANDU was widely used, and wherever three of its numbers in a row were a place in space, large parts of that space stayed empty. Each number on its own looks fine, and so do pairs. Only three together give it away. With the fractions between 0 and 1, up to a whole number:"
+        ],
+        "formula": "x_3 = 6 \\cdot x_2 - 9 \\cdot x_1",
+        "code": ["x = 1", "for i in range(5):", "    x = 65539 * x % 2**31", "    print(x / 2**31)"],
+        "terms": [["Plane", "A flat surface, like a sheet of paper without an edge"]],
+        "more": [
+          "Why: 65 539 is 2^16 + 3. Its square is 6 · 65 539 − 9, apart from multiples of 2^31, which fall away.",
+          "All generators with a rule like RANDU's have such planes. George Marsaglia showed it in 1968. In good ones, they are so many and so close together that it does no harm in most uses. Generators are tested with long rows of different tests, and a new kind of test may still find something.",
+          "The drawing works out the real numbers of both generators, each with the seed 1."
+        ]
+      },
+      "questions": [
+        { "ask": "In RANDU, each number is 6 times the one before it minus 9 times the one before that, apart from multiples of 2^31. Two numbers in a row are 1 and 65 539. Which one comes next?", "number": 393225, "within": 0, "hint": "6 · 65 539 − 9 · 1", "why": "393 234 − 9 = 393 225. It is less than 2^31, so nothing falls away." },
+        { "ask": "Three numbers in a row always fit $x_3 = 6 \\cdot x_2 - 9 \\cdot x_1$, and whole numbers are left out. $x_1$ is 0.1 and $x_2$ is 0.2. What is $x_3$?", "number": 0.3, "within": 0.0001, "hint": "1.2 − 0.9", "why": "6 · 0.2 − 9 · 0.1 = 0.3. So after 0.1 and 0.2, nothing else can come." },
+        { "ask": "A generator passes a test for patterns. What follows?", "options": ["Its numbers don't follow any rule", "It has no pattern of the kind tested", "It is good enough for every use"], "right": 1, "why": ["They do follow one, as the numbers of every generator. The test did not notice it.", "Another test may still find one of another kind.", "For keys it takes more: nobody may be able to work out the numbers."] },
+        { "ask": "Someone draws points in a square from two numbers of a generator each, and sees no pattern. Why is that not enough?", "options": ["Three or more numbers in a row may still depend on each other", "A square is too small", "Points in a square are never random"], "right": 0, "why": ["RANDU is the example. Its pairs look fine, and its triples lie on 15 planes.", "The size only changes the scale.", "They may well look so. It depends on the generator."] }
+      ],
+      "practice": [
+        { "ask": "Three numbers in a row fit $x_3 = 6 \\cdot x_2 - 9 \\cdot x_1$, and then a whole number is added so that the result is between 0 and 1. $x_1$ is 0.5 and $x_2$ is 0.4. What is $x_3$?", "number": 0.9, "within": 0.0001, "hint": "2.4 − 4.5 = −2.1. Add a whole number.", "why": "−2.1 + 3 = 0.9." },
+        { "ask": "You look at a flat sheet of paper exactly from its edge. What do you see?", "options": ["A line", "A square", "A point"], "right": 0, "why": ["So the planes in the cube become stripes when you look along them.", "That is the sheet from the front.", "A point is what you see of a thin wire from its end."] },
+        { "ask": "A generator gives 0, 1, 0, 1, 0, 1 and so on. Which test finds out that it is bad?", "options": ["Count the zeros and ones", "Look at what follows a 0", "Work out the average"], "right": 1, "why": ["Half are zeros and half are ones, as it should be.", "After a 0 there is always a 1. By chance it would be half of the time.", "It is 0.5, as it should be."] },
+        { "ask": "A cube is filled with points on 15 planes. Will more points from the same generator fill the gaps?", "options": ["Yes, with enough of them", "No, they all land on the same planes"], "right": 1, "fixed": true, "why": ["The rule that ties three numbers together holds for all of them.", "The planes get fuller, and the gaps stay empty."] }
+      ],
+      "keep": "Random numbers can look fine one by one and still depend on each other. So generators are tested in many ways.",
+      "sources": [
+        "D. E. Knuth, The Art of Computer Programming, volume 2, section 3.3.4: The Spectral Test",
+        "G. Marsaglia, Random Numbers Fall Mainly in the Planes, Proceedings of the National Academy of Sciences 61, 1968",
+        "Wikipedia, RANDU",
+        "Python documentation, random"
+      ]
+    },
+    {
+      "id": "random-shuffle",
+      "title": "Shuffling fairly",
+      "about": "Two ways to shuffle three cards, and only one is fair",
+      "minutes": 5,
+      "plain": "Fisher-Yates shuffle",
+      "also": ["fisher yates", "knuth shuffle", "shuffle an array", "random order", "random permutation", "biased shuffle", "shuffle cards", "random.shuffle"],
+      "needs": ["counting-pile"],
+      "guess": {
+        "ask": "To shuffle, a program goes through the cards, and lets each one change places with any card, picked by chance. Is every order equally likely?",
+        "options": ["Yes, each place is picked fairly", "No, some orders come up more often", "Only if it is done twice"],
+        "right": 1,
+        "then": "With 3 cards there are 27 equally likely ways, and only 6 orders. 27 can't be split evenly among 6."
+      },
+      "move": {
+        "visual": "programming-random-shuffle",
+        "say": "In step 1 the first card changes places with one of the three, in step 2 the second card, and in step 3 the third. Pull the [e:points], as chance would. Each way to set them puts a block on the order that comes out.",
+        "tasks": [
+          { "check": "cba", "ask": "Set the three points so that C B A comes out.", "done": "This is one of 4 ways that lead to C B A." },
+          { "check": "all", "ask": "Press **All ways**.", "done": "27 ways in all. Three of the orders get 5 of them, and the other three only 4. So the shuffle prefers some orders." },
+          { "check": "fair", "ask": "Now each card changes places only with itself or a later one. Look at all ways again.", "done": "3 · 2 · 1 = 6 ways, and exactly one for each order. That is fair." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The fair way is the **Fisher-Yates shuffle**. The first place gets one of all cards, the second one of those that are left, and so on. What has its place isn't touched again. It is the same as drawing cards out of a hat.",
+          "In the other way, each of $n$ cards has $n$ choices. That makes $n^n$ equally likely ways for $n!$ orders, and from 3 cards on, this never comes out even. The code looks nearly the same, and the result looks well mixed. Only counting shows it."
+        ],
+        "formula": ["3 \\cdot 3 \\cdot 3 = 27", "3 \\cdot 2 \\cdot 1 = 6"],
+        "code": ["from random import randrange", "n = len(c)", "for i in range(n - 1):", "    # randrange(0, n) is unfair", "    j = randrange(i, n)", "    c[i], c[j] = c[j], c[i]"],
+        "terms": [["`randrange(i, n)`", "A random whole number from i to n − 1"], ["$n!$", "n · (n − 1) · … · 1, the number of orders"]],
+        "more": [
+          "R. A. Fisher and F. Yates described it for pencil and paper, and R. Durstenfeld gave it in this form in 1964. Python's `random.shuffle` does the same, from the last card to the first.",
+          "The shuffle is only as good as its random numbers. 52 cards have about 2^226 orders. A generator whose seed has 32 bits can reach no more than 2^32 of them."
+        ]
+      },
+      "questions": [
+        { "ask": "3 cards are shuffled, and each changes places with any of the three. 4 of the 27 equally likely ways lead to C B A. How likely is that, in percent? Round to a whole number.", "number": 15, "within": 0.5, "unit": "%", "hint": "4 ÷ 27", "why": "4 ÷ 27 ≈ 0.148. A fair shuffle has 1 in 6, about 17%." },
+        { "ask": "5 cards are shuffled fairly: the first place gets one of 5 cards, the next one of the 4 left, and so on. How many equally likely ways are there?", "number": 120, "hint": "Multiply the choices.", "why": "5 · 4 · 3 · 2 · 1 = 120, as many as there are orders." },
+        { "ask": "4 cards, and each changes places with any of the 4. That makes 256 equally likely ways for 24 orders. Why can't that be fair?", "options": ["256 ways are too few", "256 can't be divided by 24", "Some of the orders can't come up"], "right": 1, "why": ["They are more than ten for each order. The number isn't the trouble.", "24 · 10 = 240 and 24 · 11 = 264. So some orders get more ways than others.", "Each order can come up. But not equally often."] },
+        { "ask": "A program shuffles 3 cards: each card but the last changes places with a later one, never with itself. What goes wrong?", "options": ["The cards can't stay in the order they had", "The last card never moves", "Nothing, that is fair"], "right": 0, "why": ["The first card always leaves its place. But in a fair shuffle, one time in six all cards are where they were.", "It moves, as others change places with it.", "There are only 2 · 1 = 2 ways, and 6 orders."] }
+      ],
+      "practice": [
+        { "ask": "4 cards are shuffled fairly. What is the chance that one particular order comes out? Answer as 1 in how many.", "number": 24, "before": "1 in", "hint": "How many orders do 4 cards have?", "why": "4 · 3 · 2 · 1 = 24." },
+        { "ask": "2 cards, and each changes places with any of the 2, picked by chance. How many of the 4 equally likely ways leave the cards in the order they had?", "number": 2, "hint": "Go through the four ways: each step either swaps or does nothing.", "why": "No swap at all, or two swaps. The other 2 ways turn the cards around. With 2 cards it is fair, and from 3 on it isn't." },
+        { "ask": "A program gives each card a random number, and then sorts the cards by these numbers. Is that fair?", "options": ["Yes, if no two numbers are equal", "No, sorting isn't random", "Only for 3 cards"], "right": 0, "why": ["Each order of the numbers is equally likely, so each order of the cards is too.", "The sorting follows the numbers, and those are random.", "It holds for any number of cards."] },
+        { "ask": "You want to know if a shuffle of 3 cards is fair. What tells you most?", "options": ["Look at one result", "Shuffle the same cards 6000 times, and count each order", "Shuffle a large deck, and see if it looks mixed"], "right": 1, "why": ["One result can come from any shuffle.", "Each order should come up about 1000 times. An unfair one shows about 889 and 1111.", "An unfair shuffle looks mixed too."] },
+        { "ask": "You need 3 winners out of 100 people, in a fair draw. How many steps of a Fisher-Yates shuffle are enough?", "number": 3, "hint": "What has its place isn't touched again.", "why": "After 3 steps, the first three places are settled. The rest doesn't matter." }
+      ],
+      "keep": "To shuffle fairly, let each card change places only with itself or a later one.",
+      "sources": [
+        "D. E. Knuth, The Art of Computer Programming, volume 2, section 3.4.2: Random Sampling and Shuffling",
+        "R. Durstenfeld, Algorithm 235: Random Permutation, Communications of the ACM 7, 1964",
+        "Python source code, Lib/random.py: shuffle"
+      ]
+    },
+    {
+      "id": "random-pond",
+      "title": "Measuring with chance",
+      "about": "Find the area of a pond by throwing darts at its field",
+      "minutes": 5,
+      "plain": "Monte Carlo method",
+      "also": ["monte carlo", "monte carlo integration", "estimate pi", "simulation", "random sampling", "area by darts", "standard error"],
+      "needs": ["averages-square"],
+      "guess": {
+        "ask": "You measure an area by chance, with 1000 random points. The result is off by about 3 percentage points. How many points do you need for about 1.5?",
+        "options": ["1500", "2000", "4000"],
+        "right": 2,
+        "then": "For half the error it takes four times the points. So the first digit is cheap, and each further one is expensive."
+      },
+      "move": {
+        "visual": "programming-random-pond",
+        "say": "A pond in a square field. Darts fall anywhere by chance. Below, the line is the exact area, and the [b:yellow point] is the share of darts that hit the [a:water], with a band for how sure that is.",
+        "tasks": [
+          { "check": "again", "ask": "Throw the darts again, 3 times, and watch the yellow point.", "done": "It jumps around the line. Mostly the line is within the band." },
+          { "check": "half", "ask": "Pull the shore until the exact area is between 48% and 52%.", "done": "No dart moved. Only which of them are in the water has changed, and the yellow point went along with the line." },
+          { "check": "fine", "ask": "Now take the most darts.", "done": "40 960 darts. Each step of the slider has four times the darts of the one before, and a band about half as wide." }
+        ]
+      },
+      "name": {
+        "text": [
+          "To measure with random numbers is the **Monte Carlo method**. For each dart, the program only has to know if it is in the water. So it works for shapes that no formula describes, and for questions such as \"how often does this plan go wrong?\": play it ten thousand times, and count.",
+          "The price is the error. It shrinks with the square root of the number of darts. If the water covers about half of the field, the band goes this far to each side:"
+        ],
+        "formula": ["\\text{area} \\approx \\text{field} \\cdot \\frac{\\a{\\text{hits}}}{\\text{darts}}", "\\b{\\text{error}} \\approx \\frac{1}{\\sqrt{\\text{darts}}}"],
+        "code": ["hits = 0", "for i in range(n):", "    x, y = random(), random()", "    if in_water(x, y):", "        hits += 1", "print(hits / n)"],
+        "terms": [["Band", "In about 95 of 100 such throws, the exact value is within it"]],
+        "more": [
+          "For a flat pond, a fine grid of points is better than darts. Chance wins when many things vary at once: a grid with 10 steps in each of 20 directions has 10^20 points, while the error of the darts shrinks as before.",
+          "The band is ± 1.96 · √(p (1 − p) / n), with p for the share of hits. With very few darts in the water or outside, it isn't reliable. With none, it is ± 3 ÷ n. The exact area comes from cutting the pond into 720 thin slices."
+        ]
+      },
+      "questions": [
+        { "ask": "A field has 200 m². Of 400 random points in it, 300 are in the pond. About how large is the pond?", "number": 150, "unit": "m²", "hint": "What share of the points is in the pond?", "why": "300 ÷ 400 = 0.75, and 0.75 · 200 m² = 150 m²." },
+        { "ask": "With 500 points, a result is sure to ± 4 percentage points. How many points does it take for ± 1?", "number": 8000, "hint": "A quarter of the error. Half the error takes 4 times as many.", "why": "4 · 4 = 16 times as many: 16 · 500 = 8000." },
+        { "ask": "A quarter of a circle with radius 1 is in a square with side 1. Of 1000 random points in the square, 785 are in the quarter circle. Its area is π ÷ 4. What does this give for π?", "number": 3.14, "within": 0.001, "hint": "The area is about 0.785.", "why": "4 · 0.785 = 3.14. With 1000 points, such a result is often off by 0.05 or more, so here it was lucky." },
+        { "ask": "The pond is in the middle of the field. The darts fall more often in the middle than at the edge. What happens to the result?", "options": ["It is too small", "It is right, if there are enough darts", "It is too large"], "right": 2, "why": ["More darts than fair fall where the water is.", "More darts make it steadier, but around a wrong value.", "The water gets more than its fair share of darts. The places must be spread evenly."] }
+      ],
+      "practice": [
+        { "ask": "With 250 random points, the error is about 6 percentage points. About how large is it with 1000?", "number": 3, "hint": "Four times as many points.", "why": "The root of 4 is 2, so the error is half as large." },
+        { "ask": "You take 100 times as many random points. By what number is the error divided?", "number": 10, "hint": "Take the square root.", "why": "√100 = 10. So 100 times the work gives one more digit." },
+        { "ask": "10 darts fall on a field, and none hits water. What can you say?", "options": ["There is no pond in this field", "Water most likely covers less than half", "The darts don't fall by chance"], "right": 1, "why": ["A small pond can be missed by all 10 darts.", "If half were water, 10 misses in a row would have a chance of 1 in 1024.", "Such a result can come up with fair darts."] },
+        { "ask": "A program plays a card game 10 000 times with random cards, and wins 2300 times. What is its chance to win, in percent, by this estimate?", "number": 23, "unit": "%", "hint": "2300 of 10 000", "why": "2300 ÷ 10 000 = 23%. That is the Monte Carlo method as well." },
+        { "ask": "For which question is the Monte Carlo method a bad choice?", "options": ["The sum of the numbers from 1 to 100", "How often a board game takes more than 30 rounds", "The volume of a stone with many bumps, scanned in 3D"], "right": 0, "why": ["It can be worked out exactly, in no time.", "Playing it many times by program is a good way.", "Random points in a box around it, and count those in the stone."] }
+      ],
+      "keep": "Random points measure what no formula describes. For half the error, it takes four times as many.",
+      "sources": [
+        "Wikipedia, Monte Carlo integration",
+        "OpenStax, Introductory Statistics, section 8.3: A Population Proportion"
+      ]
+    },
+    {
+      "id": "random-guess",
+      "title": "Good enough for a key?",
+      "about": "A long key is worth only the chance that went into it",
+      "minutes": 5,
+      "plain": "Entropy of a seed",
+      "also": ["entropy", "cryptographically secure", "csprng", "secrets module", "urandom", "predictable random numbers", "secure random", "session token", "weak key"],
+      "needs": ["random-ring"],
+      "guess": {
+        "ask": "A program makes a key of 128 bits with random numbers. As its seed, it takes the time of day. How well does the key protect?",
+        "options": ["As well as 128 bits can", "Only as well as the time is unknown", "Not at all, as the key is always the same"],
+        "right": 1,
+        "then": "Whoever knows about when the key was made needs to try only the seeds of that time. The length of the key doesn't help."
+      },
+      "move": {
+        "visual": "programming-random-guess",
+        "say": "A program makes keys of 128 bits. At first, its seed is the clock, in milliseconds. Somebody knows that a key was made after 8:00, and before the time at the [e:point]. Pull it.",
+        "tasks": [
+          { "check": "day", "ask": "Let them know as little as possible: pull the point to 24:00.", "done": "16 hours are 57.6 million milliseconds, so there are only 57.6 million keys. At a billion tries in a second, that takes 0.058 seconds." },
+          { "check": "years", "ask": "Now take the bits from the system, and pull the bar until all tries take more than 1000 years.", "done": "Each further bit doubles the number of keys. At this speed it takes 65 bits or more." },
+          { "check": "all", "ask": "Pull the bar to the full 128 bits.", "done": "Now nothing about the key is known. To try all would take about $10^{22}$ years." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The generator turns the seed into 128 bits that look random. But the same seed gives the same key, so there are never more keys than seeds. How much isn't known to others is the **entropy**, in bits: 1 bit for each doubling of the possibilities.",
+          "So for keys, passwords and session IDs, take the source that is made for it. The system collects what nobody can foresee, such as the exact moments at which its devices report, and its generator doesn't give away what comes next. In Python that is `secrets`. `random` is for games and simulations."
+        ],
+        "formula": "\\text{bits} = \\log_2(\\text{possible keys})",
+        "code": ["import secrets", "", "key = secrets.token_bytes(16)", "# 16 bytes are 128 bits"],
+        "terms": [["Entropy", "How much is unknown, counted in bits"], ["Session ID", "The long random word by which a site knows you again after you signed in"]],
+        "more": [
+          "A billion keys in a second is a chosen number. With a thousand times the speed, both red lines move only 10 bits to the right.",
+          "A longer seed doesn't make a generator for simulations safe. From enough of its numbers, the next ones can often be worked out. Python's documentation warns against using `random` for security."
+        ]
+      },
+      "questions": [
+        { "ask": "A key has 128 bits. It was made by a known generator from a seed of 8 bits. How many keys are possible at most?", "number": 256, "hint": "How many seeds are there?", "why": "2^8 = 256 seeds, and each gives one key." },
+        { "ask": "A seed is the clock in milliseconds. Somebody knows the minute in which it was taken. How many seeds do they have to try, at most?", "number": 60000, "hint": "A minute has 60 seconds.", "why": "60 · 1000 = 60 000." },
+        { "ask": "A program hashes the time of day, and uses the result, 64 random-looking characters, as a key. Does the hash help?", "options": ["Yes, the time can't be read from it", "Yes, as the key is longer now", "No, others can hash all times as well"], "right": 2, "why": ["Nobody has to read it. They try each time, and compare.", "It is longer, but there are no more possible keys than times.", "The same time gives the same hash. There are as few possible keys as before."] },
+        { "ask": "For which of these is a generator with a seed that you write down the right choice?", "options": ["A simulation that others should be able to repeat", "The key for a backup", "The link by which somebody sets a new password"], "right": 0, "why": ["There it is good that the same numbers come again.", "Whoever finds the seed has the key.", "Whoever can work out the link can take over the account."] }
+      ],
+      "practice": [
+        { "ask": "One key has 40 random bits, another one 30. How many times as long does it take to try all keys with 40 bits?", "number": 1024, "hint": "10 bits more, and each doubles the work.", "why": "2^10 = 1024." },
+        { "ask": "There are 32 possible seeds, all equally likely. How many bits of entropy is that?", "number": 5, "unit": "bits", "hint": "2 to which power is 32?", "why": "2^5 = 32." },
+        { "ask": "A computer needs 1 hour to try all keys with 50 random bits. How many hours does it need for 53 bits?", "number": 8, "unit": "hours", "hint": "3 bits more.", "why": "2 · 2 · 2 = 8." },
+        { "ask": "A program has to make the link for \"I forgot my password\". Where should its random part come from?", "options": ["The number of the account", "The source for secrets that the system has", "A generator with the clock as its seed"], "right": 1, "why": ["Others can know or guess the number.", "It is made so that nobody can work out what it gives.", "The time at which the link was asked for is known well enough."] },
+        { "ask": "You toss a fair coin 20 times and write down heads or tails. How many bits of entropy does the list have?", "number": 20, "unit": "bits", "hint": "How many possibilities does each toss add?", "why": "Each toss doubles the possibilities, so each is 1 bit." }
+      ],
+      "keep": "A key is only as strong as what others can't know about it. For secrets, use the system's source.",
+      "sources": [
+        "RFC 4086, Randomness Requirements for Security: sections 3.4 and 6.1.1",
+        "Python documentation, secrets",
+        "Python documentation, random: the warning about security",
+        "Wikipedia, Mersenne Twister"
+      ]
+    }
+  ]
+}
