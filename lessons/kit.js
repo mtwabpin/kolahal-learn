@@ -66,7 +66,7 @@ const LETTERS = {
 const SIGNS = {
   cdot: '·', times: '×', div: '÷', pm: '±', mp: '∓', le: '≤', ge: '≥', ne: '≠', approx: '≈', equiv: '≡', to: '→', rightarrow: '→', Rightarrow: '⇒',
   Leftrightarrow: '⇔', leftrightarrow: '↔', rightleftharpoons: '⇌', infty: '∞', partial: '∂', nabla: '∇', in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆',
-  cup: '∪', cap: '∩', emptyset: '∅', forall: '∀', exists: '∃', neg: '¬', land: '∧', lor: '∨', dots: '…', ldots: '…', cdots: '⋯', ll: '≪', gg: '≫', langle: '⟨', rangle: '⟩', perp: '⊥', parallel: '∥', angle: '∠',
+  cup: '∪', cap: '∩', emptyset: '∅', forall: '∀', exists: '∃', neg: '¬', land: '∧', lor: '∨', dots: '…', ldots: '…', cdots: '⋯', ll: '≪', gg: '≫', langle: '⟨', rangle: '⟩', perp: '⊥', parallel: '∥', oplus: '⊕', otimes: '⊗', parallel: '∥', angle: '∠',
   degree: '°', prime: '′', propto: '∝', mid: '|', setminus: '∖', circ: '∘', bullet: '•', hbar: 'ħ', ell: 'ℓ', R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ', '%': '%', '$': '$', '{': '{', '}': '}', '|': '‖',
 };
 const NAMES = new Set('sin cos tan cot sec csc log ln exp arcsin arccos arctan sinh cosh tanh arg det gcd lcm min max lim mod dim'.split(' '));
