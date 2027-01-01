@@ -77,9 +77,12 @@ test('a subject without groups shows its lessons at once', () => {
   is.ok(taps({ page }).includes(`lesson ${s.chapters[0].lessons[0].id}`));
 });
 test('the name that books use is in every list, and nothing is shown of the words for the search', () => {
-  const p = phone(), { lesson, chapter, course } = all.flatMap((course) => course.chapters.flatMap((chapter) => chapter.lessons.map((lesson) => ({ course, chapter, lesson })))).find(({ lesson: l, course: c }) => l.plain && l.also && c.chapters[0].group);
+  // A word for the search that stands in no name, address or description of its chapter.
+  const hidden = (l, h) => l.also?.find((w) => !JSON.stringify([h.title, h.about, h.lessons.map((x) => [x.id, x.title, x.plain, x.keep])]).toLowerCase().includes(w.toLowerCase()));
+  const p = phone(), { lesson, chapter, course } = all.flatMap((course) => course.chapters.flatMap((chapter) => chapter.lessons.map((lesson) => ({ course, chapter, lesson })))).find(({ lesson: l, chapter: h, course: c }) => l.plain && hidden(l, h) && c.chapters[0].group);
   for (const line of [`chapter ${course.id}/${chapter.id}`, `find ${lesson.title}`, `lesson ${lesson.id}`]) is.ok(reads(p.run(line)).includes(lesson.plain), line);
-  is.ok(!reads(p.run(`chapter ${course.id}/${chapter.id}`)).includes(lesson.also.at(-1)));
+  const word = hidden(lesson, chapter), shown = reads(p.run(`chapter ${course.id}/${chapter.id}`)).replace(/"(args|id)":"[^"]*"/g, ''), at = shown.indexOf(word);
+  is.ok(at < 0, `"${word}" of ${lesson.id} in …${shown.slice(Math.max(0, at - 60), at + 60)}`);
 });
 test('a lesson that was opened by a link leads back to the one with the link', () => {
   const p = phone();
