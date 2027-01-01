@@ -1,0 +1,275 @@
+{
+  "id": "seeing",
+  "title": "Networks that see",
+  "about": "Filters, parts and wholes, and what fools them",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "seeing-window",
+      "title": "A small window slides over it",
+      "about": "One filter, used at every place of a picture",
+      "plain": "Convolutional layer",
+      "also": ["cnn", "convnet", "kernel", "feature map", "edge detection", "computer vision", "image recognition", "how do computers see", "cross-correlation"],
+      "needs": ["ml-line"],
+      "minutes": 4,
+      "guess": {
+        "ask": "A network is to find edges anywhere in a picture. Which first layer needs the fewest numbers to learn?",
+        "options": ["One that uses the same few numbers at every place", "One that has its own numbers for each place", "One that compares the whole picture with stored ones"],
+        "right": 0,
+        "then": "An edge looks the same at the top left and at the bottom right. So a few numbers are enough, moved over the whole picture."
+      },
+      "move": {
+        "visual": "learning-machines-seeing-window",
+        "say": "Pull the [e:window] over the picture. It adds up the bright cells under [a:+] and takes away those under [c:−]. What comes out is written at the same place on the right.",
+        "tasks": [
+          { "check": "rise", "ask": "Find a place where the result is **3**.", "done": "Dark under [c:−], bright under [a:+]. Here the picture gets brighter from left to right." },
+          { "check": "fall", "ask": "Find a place where it is **−3**.", "done": "Now it is the other way round: bright on the left, dark on the right. Also an edge, with the other sign." },
+          { "check": "inside", "ask": "Put the window where all nine cells are bright.", "done": "3 − 3 = 0. So much light, and the result is 0. This filter doesn't measure how bright it is, but how much left and right differ." },
+          { "check": "all", "ask": "Visit all the other places, or press the button.", "done": "36 places give 36 results: a new picture, 6 by 6. The left edges are [a:blue] and the right ones [c:red]. Along the bottom edge it is 0, except near the corners." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The nine numbers in the window are a **filter**. Here they are −1 on the left, 0 in the middle and +1 on the right. Each is multiplied by the brightness under it, 0 or 1, and everything is added up. That is what a neuron does, as in \"[[ml-line]]\", but with nine inputs.",
+          "The same nine numbers are used at every place. A layer that works like this is called **convolutional**. What comes out is a picture too, a **feature map**: it shows where there is something the filter looks for."
+        ],
+        "formula": ["\\text{result}", "= \\a{\\text{bright under } +} - \\c{\\text{bright under } -}"],
+        "terms": [["Filter", "A few weights in a square, moved over the picture. Also called a kernel"], ["Feature map", "The results of one filter, each at its place"]],
+        "more": [
+          "In a picture 8 cells wide there are only 6 places for a window 3 cells wide. Often a border is put around the picture first, so that the map stays as large as it was.",
+          "Learned filters have all kinds of numbers, not only −1, 0 and 1, and often a bias too. For a color picture, a filter of this size has nine numbers for each of red, green and blue. A layer usually has many filters side by side, and each makes a map.",
+          "In mathematics a convolution turns the filter around first. Most networks leave that out. It makes no difference to them, as they learn their numbers anyway."
+        ]
+      },
+      "questions": [
+        { "ask": "A filter has −1 three times on its left, 0 in the middle and +1 three times on its right. Under the left side lie the values 1, 1, 0, under the right side 1, 0, 0. What is the result?", "number": -1, "hint": "Add up the right side, then take away the left side.", "why": "Right: 1. Left: 2. 1 − 2 = −1." },
+        { "ask": "A window of 3 by 3 cells slides over a picture of 10 by 10 cells and never goes over its border. How many cells does a side of the result have?", "number": 8, "hint": "How many columns can the left side of the window stand in?", "why": "The window can start in the columns 1 to 8. So the result has 8 by 8 cells." },
+        { "ask": "A filter with −1 on the left and +1 on the right lies on a white wall without any pattern. What comes out?", "options": ["0", "The largest possible number", "The smallest possible number"], "right": 0, "why": ["Both sides are equally bright, so they cancel.", "That needs a dark left side and a bright right side.", "That needs a bright left side and a dark right side."] },
+        { "ask": "Why is the same filter used everywhere in the picture?", "options": ["What it looks for can be at any place", "All places of a picture look alike", "So that the result is one single number"], "right": 0, "why": ["An edge is an edge, wherever it is. So what is learned at one place helps at all others.", "They don't. If they did, all results would be the same.", "There is a result for each place, and together they form a map."] }
+      ],
+      "practice": [
+        { "ask": "A window of 3 by 3 cells slides over a picture of 6 by 6 cells and stays inside. At how many places can it be?", "number": 16, "hint": "First find out how many places there are along one side.", "why": "4 places along each side, and 4 · 4 = 16." },
+        { "ask": "A filter of 5 by 5 numbers, without a bias, is used at 400 places of a picture. How many different weights does it have?", "number": 25, "hint": "It is the same filter at each place.", "why": "5 · 5 = 25. They are used 400 times, but there are no more of them." },
+        { "ask": "A filter has the numbers −1, 0 and +1 in each of its three rows. The three rows of the picture under it are 0, 1, 1 each time. What is the result?", "number": 3, "hint": "Work out one row: −1 · 0 + 0 · 1 + 1 · 1.", "why": "Each row gives 1, and there are three." },
+        { "ask": "A filter has −1 three times on the left and +1 three times on the right. It gives −3 at one place of a black and white picture. What is there?", "options": ["It is bright on the left and dark on the right", "It is dark on the left and bright on the right", "It is dark everywhere"], "right": 0, "why": ["The bright cells under −1 count three times −1, and there are none under +1.", "That gives +3.", "That gives 0."] },
+        { "ask": "What is a feature map?", "options": ["The results of one filter for all places", "The list of all things in a picture", "A picture from the training data"], "right": 0, "why": ["It shows where the filter found what it looks for.", "One filter finds one kind of pattern, and not the names of things.", "It is worked out from a picture, by a filter."] },
+        { "ask": "A filter has the numbers −1, 0 and +1 in each row, and looks for edges between left and right. Which filter looks for edges between top and bottom?", "options": ["One with −1 in the top row and +1 in the bottom row", "One with +1 in all nine places", "The same one, used from the bottom up"], "right": 0, "why": ["It compares the row above with the row below.", "It adds up all the light, and can't tell an edge from a gray area.", "In which order the places are visited changes nothing."] }
+      ],
+      "keep": "A convolutional network looks at a picture through small filters, and uses each one at every place.",
+      "sources": ["A. Zhang, Z. C. Lipton, M. Li, A. J. Smola, Dive into Deep Learning, section Convolutions for Images", "Stanford University, CS231n: Deep Learning for Computer Vision, course notes, Convolutional Neural Networks"]
+    },
+    {
+      "id": "seeing-nine-numbers",
+      "title": "Nine numbers that blur or find edges",
+      "about": "Set a filter by hand and see what it does",
+      "plain": "Image filter",
+      "also": ["kernel", "blur", "sharpen", "edge detector", "laplacian", "box blur", "photo filter", "convolution matrix"],
+      "needs": ["seeing-window"],
+      "minutes": 5,
+      "guess": {
+        "ask": "A photo app has one button that blurs a picture and one that shows only its outlines. How different are the two programs behind them?",
+        "options": ["They can be the same, with different numbers", "They have nothing in common", "The second is the first one, run backward"],
+        "right": 0,
+        "then": "Both can multiply each pixel and its neighbors by nine numbers and add up the results. The nine numbers decide what comes out."
+      },
+      "move": {
+        "visual": "learning-machines-seeing-nine",
+        "say": "Pull a number [a:up] or [c:down]. Each point on the right adds up nine points of a picture, each times its number: its own place and those around it. At first only the middle one counts: this is the picture itself.",
+        "tasks": [
+          { "check": "blur", "ask": "Give all nine numbers the value 1.", "done": "Each point is now the sum of itself and its eight neighbors. That is nine times their average, and an average blurs." },
+          { "check": "outline", "ask": "Pull the middle number down until the nine together are **0**.", "done": "All flat areas are black, bright or dark alike: there the neighbors and the middle cancel. Only edges are left." },
+          { "check": "left", "ask": "Press All 0. Then show only the edges where it gets **brighter to the right**. Two numbers are enough.", "done": "A minus on the left and a plus on the right. Where it gets darker to the right, the result is below 0, and that is black here." }
+        ]
+      },
+      "name": {
+        "text": [
+          "It is always the same calculation: nine points, nine numbers, one sum. What a filter does depends only on its **numbers**.",
+          "Add up the nine numbers first. In a flat area all nine points are equally bright, so the result is the brightness times this sum. If it is **0**, flat areas vanish, and what remains is change.",
+          "In a network nobody sets these numbers. They start at random and are **learned** from examples, step by step, as in \"[[ml-downhill]]\". In the first layer, filters for edges and for spots of color often come out by themselves."
+        ],
+        "formula": ["\\text{result in a flat area}", "= \\text{brightness} \\cdot \\text{sum of the nine}"],
+        "terms": [["Pixel", "One point of a picture"], ["Flat area", "A piece of the picture where all points are equally bright"]],
+        "more": [
+          "The brightest result is always drawn white here, so twice the numbers give the same picture. Results below 0 are drawn black. Many networks do that too: a neuron that gets less than 0 passes on 0.",
+          "The picture has 24 by 24 points. At the border, the points at the edge also stand in for the ones missing outside."
+        ]
+      },
+      "questions": [
+        { "ask": "A filter has 8 in the middle and −1 at the eight places around it. It lies on a flat gray area with the brightness 5. What is the result?", "number": 0, "hint": "What do the nine numbers add up to?", "why": "8 − 8 = 0, and 5 · 0 = 0. Flat areas become black." },
+        { "ask": "All nine numbers of a filter are 1. The nine points under it add up to 45. By what number do you divide to get their average, so that the picture stays as bright as it was?", "number": 9, "hint": "How many points were added up?", "why": "There are nine points, and 45 ÷ 9 = 5 is their average." },
+        { "ask": "Which filter leaves a picture as it is?", "options": ["A 1 in the middle and 0 around it", "A 1 at all nine places", "A 0 at all nine places"], "right": 0, "why": ["Each point is multiplied by 1, and its neighbors by 0.", "That adds up the neighbors too, which blurs.", "That gives 0 everywhere, a black picture."] },
+        { "ask": "Who chooses the numbers in the filters of a network that recognizes animals?", "options": ["They are learned from examples", "A person draws each filter by hand", "They are copied from a list of animals"], "right": 0, "why": ["They start at random. Each step of the training changes them a little, so that the error gets smaller.", "Before networks learned them, some filters were made by hand. In a network there are far too many.", "A filter of the first layer knows nothing about animals, only about small patterns."] }
+      ],
+      "practice": [
+        { "ask": "All nine numbers of a filter are 1. It lies on a flat area with the brightness 4. What is the result?", "number": 36, "hint": "Nine times the same brightness is added up.", "why": "9 · 4 = 36." },
+        { "ask": "Eight numbers of a filter are 2. What must the ninth be, so that flat areas become 0?", "number": -16, "hint": "All nine together have to be 0.", "why": "8 · 2 = 16, and 16 − 16 = 0." },
+        { "ask": "A filter has 5 in the middle, −1 above, below, left and right of it, and 0 in the corners. It lies on a flat area with the brightness 7. What is the result?", "number": 7, "hint": "Add up the numbers of the filter first.", "why": "5 − 4 = 1, so flat areas keep their brightness. Edges get stronger: this filter sharpens." },
+        { "ask": "All nine numbers of one filter are 1, and all nine of a second filter are 2. The brightest point is always drawn white. What is different in what they show?", "options": ["Nothing", "The second one blurs more", "The second one shows edges"], "right": 0, "why": ["All results are doubled, the brightest one too, so the picture looks the same.", "How much it blurs depends on how many neighbors count, not on the size of the numbers.", "For edges the numbers have to cancel, so some must be below 0."] },
+        { "ask": "A filter is to show only what changes from point to point, and no flat areas. What do its numbers need?", "options": ["They add up to 0", "They are all above 0", "The middle one is 0"], "right": 0, "why": ["Then equal brightness cancels.", "Then a flat bright area gives a large result.", "With a 1 at the eight places around that 0, a flat area still gives eight times its brightness."] },
+        { "ask": "Why does a filter with nine equal numbers blur?", "options": ["Each point is mixed with its neighbors", "It leaves out every second point", "It makes all points darker"], "right": 0, "why": ["At an edge, bright and dark points are mixed, so the edge becomes a soft transition.", "All points are used.", "How bright the picture is can be set right again by dividing by 9. The blur stays."] }
+      ],
+      "keep": "A filter is a few numbers. They decide whether it blurs or finds edges, and a network learns them.",
+      "sources": ["A. Zhang, Z. C. Lipton, M. Li, A. J. Smola, Dive into Deep Learning, section Convolutions for Images", "M. D. Zeiler, R. Fergus, Visualizing and Understanding Convolutional Networks (2013), section 4"]
+    },
+    {
+      "id": "seeing-parts",
+      "title": "First the parts, then the whole",
+      "about": "Layer on layer, and the thing may move",
+      "plain": "Pooling and deep layers",
+      "also": ["max pooling", "receptive field", "translation invariance", "deep learning", "hierarchy of features", "object recognition", "upside down picture", "cnn layers"],
+      "needs": ["seeing-window"],
+      "minutes": 5,
+      "guess": {
+        "ask": "A network has learned to find houses, from pictures in which they all stand upright. Which picture gives it the most trouble?",
+        "options": ["A house that is upside down", "A house in the lower corner", "A house in the upper corner"],
+        "right": 0,
+        "then": "Its filters go over the whole picture, so the place hardly matters. But they don't turn with the house."
+      },
+      "move": {
+        "visual": "learning-machines-seeing-parts",
+        "say": "Three filters look for the [a:roof] and the two corners at the [b:left] and the [c:right]. What they find lights up in small maps. One more filter checks whether they are placed as in a house. Pull the house around.",
+        "tasks": [
+          { "check": "corner", "ask": "Pull the house to the lower right corner.", "done": "The lights moved along, and it is still a house. Nobody had to teach the network this corner: its filters go everywhere." },
+          { "check": "mixed", "ask": "Choose a picture in which all three parts are found, but no house.", "done": "All the parts are there, at the wrong places. The last filter fits only one of them at a time." },
+          { "check": "turned", "ask": "Now choose one in which not a single part is found.", "done": "You still see a house, standing on its head. To these filters a roof with its point down is another pattern." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **first layer** finds small patterns. The **second layer** doesn't look at the picture, but at the maps of the first, and finds out how these patterns are placed. In deep networks this often goes on: edges, corners and textures, parts, whole things.",
+          "In between, the maps are made smaller: of each four neighbors only the strongest is kept. This is **pooling**. It says that a part is there, and only roughly where, so small shifts matter less.",
+          "Each layer sees a larger piece. One cell of the first maps looks at 3 by 3 points. One cell of the last map looks at 3 by 3 pooled cells, and that is a piece of 8 by 8 points."
+        ],
+        "formula": "3 \\cdot 2 + 2 = 8",
+        "terms": [["Pooling", "Making a map smaller by keeping one number, often the largest, of each little square"], ["Receptive field", "The part of the picture that a neuron gets to see, over all layers before it"]],
+        "more": [
+          "This network is calculated for real, but its numbers were set by hand, so that you can follow them. It is often hard to say what a learned filter looks for.",
+          "A larger house isn't found either. So networks are often trained with turned, cropped and resized pictures too. And a shift can have an effect: a part can go over the border of a pooling square.",
+          "Some networks for pictures are built differently: they cut the picture into tiles and weigh how much each matters to the others."
+        ]
+      },
+      "questions": [
+        { "ask": "Pooling keeps the largest number of each square of 2 by 2 cells. Four cells have the values 0, 3, 1 and 2. What is kept?", "number": 3, "hint": "Only one of the four goes on.", "why": "3 is the largest." },
+        { "ask": "A map of 12 by 12 cells is pooled in squares of 2 by 2 cells. How many cells does the new map have in all?", "number": 36, "hint": "How long is a side afterward?", "why": "Each side is halved: 6 · 6 = 36, a quarter of 144." },
+        { "ask": "A network with filters finds a bird at the top left. The same bird is now at the bottom right. Why can it still find the bird?", "options": ["The same filters are used at every place", "It must have seen a bird at each place before", "It remembers where the bird was before"], "right": 0, "why": ["What is learned for one place holds for all.", "That isn't needed, which is the advantage of sliding filters.", "Each picture is worked out from the beginning."] },
+        { "ask": "In a picture of a bicycle, wheels, saddle and handlebar are cut apart and mixed. What may happen in a network that only asks which parts there are?", "options": ["It still says bicycle", "It finds no wheel", "It puts the parts in order first"], "right": 0, "why": ["All parts are there. Only a layer that looks at where they are can tell the difference.", "A wheel stays a wheel in a different place.", "A network doesn't rearrange a picture."] }
+      ],
+      "practice": [
+        { "ask": "A map has 20 by 20 cells. After pooling in squares of 2 by 2 cells, how many cells does a side have?", "number": 10, "hint": "Two cells become one along each side.", "why": "20 ÷ 2 = 10." },
+        { "ask": "A first filter looks at 3 by 3 points. A second filter looks at 3 by 3 results of the first, without pooling in between. How many points wide is the piece of the picture that the second one sees?", "number": 5, "hint": "The results on the left and right each see one more point on their side.", "why": "The middle result sees 3 points, and the ones beside it add 1 on each side: 3 + 2 = 5." },
+        { "ask": "Four neighboring cells have the values 0, 0, 5 and 0. The picture moves a little, and they become 0, 5, 0 and 0. By how much does the largest of the four change?", "number": 0, "hint": "What is the largest before, and what is it after?", "why": "It is 5 both times. As long as the 5 stays among these four cells, the shift changes nothing after pooling." },
+        { "ask": "What does a later layer of such a network look at?", "options": ["The maps of the layer before it", "The picture, at a higher resolution", "The names of the things in the picture"], "right": 0, "why": ["So it can combine small patterns into larger ones.", "The picture goes only into the first layer.", "Names come out at the very end, if at all."] },
+        { "ask": "Pooling keeps the largest number of each square of 2 by 2 cells. What gets lost?", "options": ["Where exactly something was", "Whether something was there", "How strong the strongest result was"], "right": 0, "why": ["Of four cells only the largest value is left, not its place.", "The largest value still tells that.", "This is the number that is kept."] },
+        { "ask": "A network has only seen cups standing upright. What helps most, so that it also finds cups lying on their side?", "options": ["Training pictures of turned cups", "The same pictures once more", "A larger picture of the same cup"], "right": 0, "why": ["Its filters don't turn by themselves, so it needs examples.", "They show nothing that wasn't there before.", "A larger upright cup says nothing about one lying down."] }
+      ],
+      "keep": "Small patterns make parts, and parts make things. Filters that go everywhere find them anywhere, but a turned part is a new pattern to them.",
+      "sources": ["A. Zhang, Z. C. Lipton, M. Li, A. J. Smola, Dive into Deep Learning, section Pooling", "M. D. Zeiler, R. Fergus, Visualizing and Understanding Convolutional Networks (2013), section 4"]
+    },
+    {
+      "id": "seeing-shortcut",
+      "title": "It learned the water, not the boat",
+      "about": "Right for the wrong reason, until it isn't",
+      "plain": "Shortcut learning",
+      "also": ["spurious correlation", "dataset bias", "cow on a beach", "background", "right for the wrong reasons", "ai mistakes", "generalization", "training data bias"],
+      "needs": ["ml-downhill", "ml-by-heart"],
+      "minutes": 5,
+      "guess": {
+        "ask": "A network has learned cows from photos, and nearly all of them showed cows on grass. What may it do with a cow on a beach?",
+        "options": ["Miss the cow", "Find it at once, as it stands out", "Say that it is on the wrong ground"],
+        "right": 0,
+        "then": "In its examples, grass was nearly as good a sign of a cow as the cow itself. Nobody told it which of the two was meant."
+      },
+      "move": {
+        "visual": "learning-machines-seeing-shortcut",
+        "say": "From eight pictures a machine learns to tell boats from cars. All boats are on dark water, all cars on bright land. Below, it names four others. Tap one of the eight to change its ground: then it learns everything again.",
+        "tasks": [
+          { "check": "one", "ask": "Change grounds until the **boat on land** is called a boat.", "done": "Once the examples have exceptions, the ground is no longer a safe sign, and the boat itself has to count." },
+          { "check": "all", "ask": "Go on until all four new pictures are right.", "done": "Look at the weights: those in the ground are weaker than at the start, compared with the ones at the place of the things." },
+          { "check": "swapped", "ask": "Now put **all** boats on land and **all** cars on water.", "done": "Two are wrong again, and this time the usual ones. The ground is a perfect sign once more, only the other way round." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Training asks for one thing only: a small error on the examples. In the eight pictures the [b:ground] tells boat and car apart as well as the things do, and it is the same each time, while the things stand a little to the side and face left or right. So it gets large weights.",
+          "This is a **shortcut**: a rule that is right for the examples, but not the rule that was meant. It also does well on more pictures of the same kind. It can fail where a thing is on an unusual ground.",
+          "What helps are examples in which each thing is on many grounds, and tests with pictures from **other places** than the training data."
+        ],
+        "terms": [["Weight", "How much a pixel counts, and for which answer: here blue for a boat, yellow for a car"], ["Background", "Everything in the picture except the thing that is meant"]],
+        "more": [
+          "The machine here is very small: one neuron with a weight for each of the 100 pixels and a bias. It goes through its eight examples 60 times. The pictures are made by a program, with some chance in place, direction, brightness and noise.",
+          "Real networks have filters, layers and far more pictures, and shortcuts were found in them as well. Networks that had learned animals from cameras at some places did much worse at new places.",
+          "One way to see what a network goes by: cover parts of a picture, and watch when the answer changes."
+        ]
+      },
+      "questions": [
+        { "ask": "A network tells dogs from wolves, and is right for 98 of 100 pictures. In nearly all wolf pictures there is snow. Which test says most about whether it has learned wolves?", "options": ["Wolves without snow, and dogs in the snow", "100 more pictures from the same collection", "The same 100 pictures, made larger"], "right": 0, "why": ["Only there do animal and snow point to different answers, so you see which one counts.", "There the snow still gives the right answer.", "The snow is in them as well."] },
+        { "ask": "All photos of cups in the training data come from one kitchen, and all photos of bowls from a different one. What is the danger?", "options": ["The network learns the kitchens", "The network can't learn anything", "The network mixes up the two kitchens"], "right": 0, "why": ["The kitchen gives the right answer for each example, so nothing in the training speaks against it.", "It will do very well on these photos, which is the trap.", "It may tell them apart only too well."] },
+        { "ask": "There are 50 photos of boats in a collection, 48 of them on water. A machine says boat only when it sees water. For how many of the 50 is it right?", "number": 48, "hint": "It is wrong for each boat that isn't on water.", "why": "It misses only the two on land. So a good result says little about what was learned." },
+        { "ask": "Why does the training of a network not notice a shortcut by itself?", "options": ["The error on the examples is small with it", "It only looks at the background", "Shortcuts need no weights"], "right": 0, "why": ["The training only makes this error smaller, and a shortcut does that.", "It uses whatever helps, the thing or the background.", "They are in the weights, like everything a network learns."] }
+      ],
+      "practice": [
+        { "ask": "In a test, all 40 pictures with the usual background are right, and 5 of 10 with an unusual one. What percentage of the 50 pictures is right?", "number": 90, "unit": "%", "hint": "Count the right ones first.", "why": "45 of 50 is 90%. The one number hides that half of the unusual ones are wrong." },
+        { "ask": "Of 200 training photos of sheep, 190 show grass. All the others show sheep without grass. How many are that?", "number": 10, "hint": "Take the ones with grass away from all.", "why": "200 − 190 = 10. So few exceptions may not be enough to make the grass count less." },
+        { "ask": "A network is right for 95% of the photos from the hospital where it was trained, and for 70% of those from a different hospital. By how many percentage points is it worse there?", "number": 25, "hint": "It is a difference.", "why": "95 − 70 = 25. It may have learned something about the first hospital or its machines, and not only about the illness." },
+        { "ask": "Parts of a photo of a bus are covered, one after another. The answer changes only when the road is covered. What does this tell you?", "options": ["The network goes by the road", "The network knows the bus very well", "The road was covered too slowly"], "right": 0, "why": ["What counts is what changes the answer when it is gone.", "Then covering the bus would have changed the answer.", "How quickly it is done plays no part. Each picture is looked at by itself."] },
+        { "ask": "Which of these helps most to keep a network from learning the background?", "options": ["Show each kind of thing on many backgrounds", "Use more photos from the same place", "Train for longer with the same photos"], "right": 0, "why": ["Then the background no longer tells which thing it is.", "They have the same background, so the shortcut works there too.", "The same photos teach the same shortcut."] },
+        { "ask": "What is a shortcut, when a machine learns?", "options": ["A rule that fits the examples, but isn't the one meant", "A way of training that needs far fewer steps", "A mistake in the program that does the training"], "right": 0, "why": ["It fails on pictures that differ from the one-sided examples.", "The word is about what was learned, not about how long it took.", "The program does what it should. The examples were one-sided."] }
+      ],
+      "keep": "A machine can learn whatever tells its examples apart, and that needn't be what you meant.",
+      "sources": ["R. Geirhos et al., Shortcut Learning in Deep Neural Networks, Nature Machine Intelligence (2020), section 4.1 of the version on arXiv", "S. Beery, G. Van Horn, P. Perona, Recognition in Terra Incognita, European Conference on Computer Vision (2018)"]
+    },
+    {
+      "id": "seeing-sticker",
+      "title": "A sticker that changes the answer",
+      "about": "Small changes, aimed at the weights",
+      "plain": "Adversarial examples",
+      "also": ["adversarial patch", "adversarial attack", "fooling ai", "optical illusion for computers", "robustness", "perturbation", "changed pixels", "tricking image recognition"],
+      "needs": ["seeing-parts", "ml-network"],
+      "minutes": 5,
+      "guess": {
+        "ask": "A network is sure that it sees a ring. Each pixel is made a little brighter or darker, so little that you hardly see it. Can the answer change?",
+        "options": ["Yes, if all changes push the same way", "No, small changes stay small", "Only if the network is broken"],
+        "right": 0,
+        "then": "Each change moves the sum a little. If all of them push the same way, many small pushes make a large one."
+      },
+      "move": {
+        "visual": "learning-machines-seeing-sticker",
+        "say": "A small network was trained to tell rings from crosses. In a test with 1000 new pictures it made no mistake. Now pull the bright [e:sticker] over this [a:ring].",
+        "tasks": [
+          { "check": "sticker", "ask": "Find a place where the network says [b:cross].", "done": "You still see a ring, and the sticker doesn't even touch it. But in the training only crosses were bright in the middle, so a bright middle counts a lot." },
+          { "check": "chance", "ask": "Choose **Chance** and pull the change as far as it goes.", "done": "Every pixel is 20% brighter or darker, as a coin decided, and it still says ring. Some changes push toward ring and some toward cross, so they mostly cancel." },
+          { "check": "small", "ask": "Choose **Aimed**, and find the **smallest** change that makes a cross of it.", "done": "9 or 10% is enough. The change by chance was twice as large and did nothing. Now each pixel is changed in the direction that speaks for the cross." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A network adds up what its pixels say, each with its weight. For each pixel you can work out whether brighter or darker speaks against the ring. One small change does next to nothing. But all 64 push the **same way**. At 0.09 each, that is together as much as changing almost 6 pixels from black to white.",
+          "This is an **adversarial example**: changed on purpose so that a network is wrong. With more pixels, each change can be smaller.",
+          "The network has learned what tells its examples apart, not what a ring is."
+        ],
+        "formula": "64 \\cdot 0.09 = 5.76",
+        "terms": [["Adversarial example", "An input that was changed on purpose, so that the answer is wrong"], ["Robust", "Said of a model whose answer stays when its input changes a little"]],
+        "more": [
+          "This network has 64 inputs, 6 neurons in the middle and 1 at the end: 397 numbers, learned from 200 crosses and rings with noise. The direction for each pixel is calculated as in training, but here the picture is changed and not the weights.", "Of several trainings, one that shows the effect well was picked. In other tests with 1000 pictures it made one mistake or none. The coin was thrown once: about 4 in 1000 other throws change the answer.",
+          "It was also done with photos, large networks and printed patches. Training with such pictures makes a network harder to fool, but not impossible."
+        ]
+      },
+      "questions": [
+        { "ask": "A neuron adds up 10 000 pixels, each times its weight, and all weights are 1 or −1. Each pixel is changed by 0.01 in the direction that makes the sum larger. By how much does the sum grow?", "number": 100, "hint": "Add up 10 000 changes of 0.01.", "why": "10 000 · 0.01 = 100. Each single change is hardly visible." },
+        { "ask": "Why does noise usually do less harm to the answer of a network than a change of the same size that is aimed at its weights?", "options": ["Its pushes go both ways and mostly cancel", "Noise is never visible", "Networks remove noise before they start"], "right": 0, "why": ["Some speak for the right answer and some against it. Aimed changes all speak against it.", "Strong noise is plain to see.", "That isn't a usual part of a network. Noise goes into the sums like everything else."] },
+        { "ask": "A small sticker on a sign makes a network read it wrongly. People still read it well. What does this show?", "options": ["The network goes by other features than we do", "It can't see the sign at all", "The sign has been covered completely"], "right": 0, "why": ["For us the sign is still the same. For its sum something has changed a lot.", "It gives an answer, only a wrong one.", "Then people couldn't read it either."] },
+        { "ask": "A network was right for all 1000 test pictures. What does this **not** tell you?", "options": ["How it does on pictures changed to fool it", "How it did on these 1000 pictures", "Roughly how well it does on others like them"], "right": 0, "why": ["None of the test pictures was made to fool it.", "That is exactly what it tells.", "A test with pictures of the same kind is made for that."] }
+      ],
+      "practice": [
+        { "ask": "A neuron adds up 100 pixels, each times its weight, and all weights are 2 or −2. Each pixel is changed by 0.05 in the direction that makes the sum larger. By how much does the sum grow?", "number": 10, "hint": "First work out what one pixel does.", "why": "0.05 · 2 = 0.1 for each pixel, and 100 · 0.1 = 10." },
+        { "ask": "A neuron adds up 400 pixels, each times its weight, and all weights are 1 or −1. Its sum has to change by 8 to turn the answer. Each pixel changes by the same amount, in the direction that helps. What is the smallest amount that is enough?", "number": 0.02, "hint": "Share the 8 among all pixels.", "why": "8 ÷ 400 = 0.02." },
+        { "ask": "A neuron adds up two pixels, each times its weight. The weights are 3 and −2. The first is made brighter by 0.1, the second darker by 0.1. By how much does the sum change?", "number": 0.5, "hint": "Darker by 0.1 means −0.1, times −2.", "why": "3 · 0.1 + (−2) · (−0.1) = 0.3 + 0.2 = 0.5. Both push the same way." },
+        { "ask": "A pixel has a weight of −4 for the answer ring. What makes the network less sure that there is a ring?", "options": ["Making this pixel brighter", "Making this pixel darker", "Neither of the two"], "right": 0, "why": ["More light times −4 makes the sum smaller.", "That takes away from something that counts against the ring, so the sum grows.", "A pixel with a weight that isn't 0 always counts."] },
+        { "ask": "A network is trained further. Which pictures make it harder to fool?", "options": ["Pictures that were changed to fool it, with the right name", "More of the same ordinary pictures", "Changed pictures with the wrong name"], "right": 0, "why": ["So it learns that these changes don't matter.", "They don't show it what it gets wrong.", "That would teach it the mistake."] },
+        { "ask": "What is an adversarial example?", "options": ["An input changed on purpose so that a model is wrong", "A photo that came out blurred", "An example with a wrong name in the training data"], "right": 0, "why": ["The change is aimed at the weights of the model.", "That happens by chance, and isn't aimed at anything.", "That spoils the training. This one is made after it."] }
+      ],
+      "keep": "Many tiny changes that push the same way make a large one. What a network goes by can be different from what you go by.",
+      "sources": ["I. J. Goodfellow, J. Shlens, C. Szegedy, Explaining and Harnessing Adversarial Examples (2015), section 3: The linear explanation of adversarial examples", "T. B. Brown et al., Adversarial Patch (2017), arXiv 1712.09665"]
+    }
+  ]
+}
