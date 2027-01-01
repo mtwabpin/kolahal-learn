@@ -1,0 +1,975 @@
+{
+  "id": "table-design",
+  "title": "Designing tables",
+  "about": "Which facts go where, so that the tables can't contradict themselves",
+  "level": "Grades 10 and up",
+  "lessons": [
+    {
+      "id": "design-thing",
+      "title": "Which table does it belong to?",
+      "about": "Carry a column until no cell repeats or overflows",
+      "minutes": 5,
+      "plain": "Functional dependency",
+      "also": [
+        "entity",
+        "attribute",
+        "database design",
+        "schema",
+        "second normal form",
+        "2nf",
+        "data model",
+        "which column goes where"
+      ],
+      "needs": [
+        "db-one-place"
+      ],
+      "guess": {
+        "ask": "A school notes the room of each course. Each pupil takes several courses. Where does the room belong?",
+        "options": [
+          "With each pupil",
+          "With each course",
+          "With each pupil in each course"
+        ],
+        "right": 1,
+        "then": "The room depends on the course alone. There it is written once for each course."
+      },
+      "move": {
+        "visual": "programming-design-thing",
+        "say": "A row of `places` is one pupil in one course. Pull the [e:column] from table to table, and see what its cells would have to hold.",
+        "tasks": [
+          {
+            "check": "room",
+            "ask": "In `places`, the **room** is written 8 times. Let go of it where it needs only 3 cells, one value in each.",
+            "done": "A room belongs to a course. Three courses, three cells, and no copy that could be forgotten."
+          },
+          {
+            "check": "born",
+            "ask": "Choose **born**, the year of birth. Find its table, and leave the room with the courses.",
+            "done": "The year belongs to the pupil, whatever courses he or she takes."
+          },
+          {
+            "check": "points",
+            "ask": "Choose **points**, a result in one course. Try it in another table, then bring it back.",
+            "done": "A pupil has points in several courses, and a course has points of several pupils. Only the two together name one value."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each table is about one kind of thing. Ask of a column: **what do I have to know to look up this value?** For the room, it is the course. For the year of birth, it is the pupil.",
+          "In a table that is too fine, the value is [b:copied] again and again. In one that is too coarse, a cell would need [c:several values].",
+          "Some facts are about a pair. The points need the pupil **and** the course, so they stand in the table that has a row for each such pair."
+        ],
+        "terms": [
+          [
+            "Entity",
+            "A kind of thing that gets a table, such as pupils"
+          ],
+          [
+            "Attribute",
+            "A fact about it, which becomes a column"
+          ],
+          [
+            "Functional dependency",
+            "If you know the one, the other is settled: the course settles the room"
+          ]
+        ],
+        "more": [
+          "The pupils, rooms and points are invented, and each course here is always in the same room. If it had a different room each day, the room would depend on the course and the day. So the tables follow from how the school works, and not from the words alone.",
+          "Splitting a table that is too fine is the subject of \"[[db-one-place]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A library has the tables `books`, `readers` and `loans`. Where does the day on which a loan is due belong?",
+          "options": [
+            "In `books`",
+            "In `readers`",
+            "In `loans`"
+          ],
+          "right": 2,
+          "why": [
+            "The same book is lent again and again, each time with a different day.",
+            "A reader can have several loans with different days.",
+            "Each loan has one such day."
+          ]
+        },
+        {
+          "ask": "A table has a row for each of 240 tickets to 6 concerts, and each row also has the name of the hall. Each concert is in one hall. The hall moves to the table of concerts. How many fewer cells have the name of a hall then?",
+          "number": 234,
+          "hint": "How many cells are there before, and how many after?",
+          "why": "Before 240 cells, after 6, one for each concert. 240 − 6 = 234."
+        },
+        {
+          "ask": "A recipe uses several foods, and the same food is in several recipes. What does \"200 grams\" belong to?",
+          "options": [
+            "The food",
+            "The recipe",
+            "The food in this recipe"
+          ],
+          "right": 2,
+          "why": [
+            "Another recipe uses a different amount of it.",
+            "The recipe has an amount for each of its foods.",
+            "Only the two together settle the amount."
+          ]
+        },
+        {
+          "ask": "Somebody puts the phone number of the class teacher into the table of pupils. Each class has one teacher. What is the trouble?",
+          "options": [
+            "Each pupil of the class has the same copy",
+            "A cell would need several numbers",
+            "Numbers can't be stored in this table"
+          ],
+          "right": 0,
+          "why": [
+            "If the number changes, every copy has to be changed.",
+            "Each pupil has one class, and so one class teacher: one number for each cell.",
+            "A column can hold a phone number. It only belongs with the teacher."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A table `flights` has a row for each flight on each day. Where does the number of seats of the airplane belong, if it is the same for every flight of this airplane?",
+          "options": [
+            "In a table of airplanes",
+            "In each row of `flights`",
+            "In a table of passengers"
+          ],
+          "right": 0,
+          "why": [
+            "The airplane settles it.",
+            "Then it is repeated for each flight of the same airplane.",
+            "It says nothing about a passenger."
+          ]
+        },
+        {
+          "ask": "20 pupils each take 5 courses. A table has one row for each pupil in each course. How many rows is that?",
+          "number": 100,
+          "hint": "How many rows does one pupil have?",
+          "why": "20 · 5 = 100."
+        },
+        {
+          "ask": "A table with one row for each pupil in each course also has the year of birth in every row. 20 pupils each take 5 courses. How many of these cells only repeat what stands in another row?",
+          "number": 80,
+          "hint": "How many cells would be enough?",
+          "why": "There are 20 · 5 = 100 cells, and one for each pupil is enough. 100 − 20 = 80."
+        },
+        {
+          "ask": "What does \"the course settles the room\" mean?",
+          "options": [
+            "Two rows with the same course have the same room",
+            "Two rows with the same room have the same course",
+            "Each course has a room that no other course uses"
+          ],
+          "right": 0,
+          "why": [
+            "So it is enough to write it once, with the course.",
+            "Two courses can share a room at different times. That is no contradiction.",
+            "That says more than the sentence does. Another course may use the room too."
+          ]
+        },
+        {
+          "ask": "The price of a ticket depends on the concert and on the row of seats. Which table should have the price?",
+          "options": [
+            "One with a row for each concert",
+            "One with a row for each row of seats",
+            "One with a row for each concert and row of seats"
+          ],
+          "right": 2,
+          "why": [
+            "A concert has several prices.",
+            "The same seats can have a different price at another concert.",
+            "The two together settle one price."
+          ]
+        },
+        {
+          "ask": "A shop keeps 3 facts about each of 40 customers in a table of 500 orders, in every row. They move to a table of customers. How many cells for these facts are left?",
+          "number": 120,
+          "hint": "One row for each customer.",
+          "why": "40 · 3 = 120, instead of 500 · 3 = 1500."
+        }
+      ],
+      "keep": "Put a fact where its value is settled: once for each thing that it is about.",
+      "sources": [
+        "W. Kent, A Simple Guide to Five Normal Forms in Relational Database Theory, Communications of the ACM 26 (1983), section 3: Second and Third Normal Forms",
+        "Wikipedia: Third normal form"
+      ]
+    },
+    {
+      "id": "design-many",
+      "title": "Many to many",
+      "about": "Tie pupils to clubs, and watch the rows appear",
+      "minutes": 5,
+      "plain": "Junction table",
+      "also": [
+        "link table",
+        "join table",
+        "associative table",
+        "n to m",
+        "m:n",
+        "many-to-many relationship",
+        "bridge table",
+        "cross-reference table"
+      ],
+      "needs": [
+        "db-join",
+        "design-thing"
+      ],
+      "guess": {
+        "ask": "A pupil can be in several clubs, and a club has several pupils. Where can a database keep who is in which club?",
+        "options": [
+          "In a column of the table of pupils",
+          "In a column of the table of clubs",
+          "In a table of its own"
+        ],
+        "right": 2,
+        "then": "One row for each pair. A plain column has room for one partner only, on whichever side it is."
+      },
+      "move": {
+        "visual": "programming-design-many",
+        "say": "Pull a thread from a [a:pupil] to a [b:club]. Below is the table in which it is kept. The same thread once more takes it away.",
+        "tasks": [
+          {
+            "check": "one",
+            "ask": "Tie Mia to chess, and then to choir as well.",
+            "done": "The second club is written over the first. The cell of one pupil has room for one number."
+          },
+          {
+            "check": "both",
+            "ask": "Choose **A table of its own**, and tie Mia to chess and to choir.",
+            "done": "Both are there. Each thread is a row with two numbers: who, and where."
+          },
+          {
+            "check": "three",
+            "ask": "The same the other way round: give chess all three pupils.",
+            "done": "Three rows with the number 10. Nothing in `pupils` or `clubs` was changed for it."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "If a pupil can have many clubs **and** a club many pupils, neither table has a place for it. So the pairs get a **table of their own**, with a row for each pair.",
+          "Each row has two foreign keys: the number of a [a:pupil] and the number of a [b:club]. Together they are the primary key, so the same pair can't be entered twice.",
+          "What is a fact about the pair goes there too, such as the day on which Mia joined the choir."
+        ],
+        "code": [
+          "CREATE TABLE members (",
+          "  pupil INTEGER",
+          "    REFERENCES pupils(id),",
+          "  club INTEGER",
+          "    REFERENCES clubs(id),",
+          "  PRIMARY KEY (pupil, club)",
+          ");"
+        ],
+        "terms": [
+          [
+            "One to many",
+            "Each player is in one team, a team has many players: a column in the table of players is enough"
+          ],
+          [
+            "Many to many",
+            "Many on both sides: it takes a table in between"
+          ]
+        ],
+        "more": [
+          "We tried it with SQLite: entering the pair 1 and 10 a second time was refused, and a join through `members` gave chess and choir for Mia.",
+          "Columns such as `club1`, `club2` and `club3` only move the limit. A fourth club has no place, and a search for \"chess\" has to look at all three. Some databases can keep a list in one cell. But in PostgreSQL a foreign key can't check the entries of such a list. More on keys: \"[[db-one-place]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Which of these needs a table in between?",
+          "options": [
+            "A book and its authors",
+            "A person and the fingerprint of the right thumb",
+            "A street and the houses on it, each with one address"
+          ],
+          "right": 0,
+          "why": [
+            "A book can have several authors, and an author several books.",
+            "Each person has one, and it belongs to one person.",
+            "A house has one street here. A column in the table of houses is enough."
+          ]
+        },
+        {
+          "ask": "Mia is in 3 clubs, Ben in 1, and Zoe in none. Each pair of pupil and club is a row of its own. How many rows are there?",
+          "number": 4,
+          "hint": "One row for each pair.",
+          "why": "3 + 1 + 0 = 4. Zoe is still in the table of pupils."
+        },
+        {
+          "ask": "5 pupils and 4 clubs: each pair of pupil and club is a row, and no pair is entered twice. How many rows can there be at most?",
+          "number": 20,
+          "hint": "What if every pupil is in every club?",
+          "why": "5 · 4 = 20."
+        },
+        {
+          "ask": "Where does the day on which a pupil joined a club belong?",
+          "options": [
+            "In the table of pupils",
+            "In the table of clubs",
+            "In the row that ties the two"
+          ],
+          "right": 2,
+          "why": [
+            "A pupil in two clubs has two such days.",
+            "Each member of a club can have a different day.",
+            "It is a fact about the pair."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Each player is in exactly one team, and a team has many players. Where is this kept best?",
+          "options": [
+            "A column for the team in the table of players",
+            "A column for the player in the table of teams",
+            "Eleven columns in the table of teams"
+          ],
+          "right": 0,
+          "why": [
+            "Each player has one team, so there is one value for the cell.",
+            "A team has many players, and the cell has room for one.",
+            "A twelfth player has no place, and a search has to look in every column."
+          ]
+        },
+        {
+          "ask": "A table ties songs to playlists. The song 7 is in 4 playlists, and is taken out of all of them. How many rows are deleted from this table?",
+          "number": 4,
+          "hint": "One row for each pair of song and playlist.",
+          "why": "One row for each of the 4 playlists. The song itself stays in the table of songs."
+        },
+        {
+          "ask": "The two columns of a table that ties pupils to clubs are its primary key, both together. What does that prevent?",
+          "options": [
+            "The same pupil twice in the same club",
+            "A pupil in two clubs",
+            "A club with two pupils"
+          ],
+          "right": 0,
+          "why": [
+            "The pair would be there twice, and the database refuses it.",
+            "The pairs (1, 10) and (1, 20) are different.",
+            "The pairs (1, 10) and (2, 10) are different."
+          ]
+        },
+        {
+          "ask": "A table ties actors to films. 6 films have 5 actors each. How many rows does it have?",
+          "number": 30,
+          "hint": "How many rows does one film need?",
+          "why": "6 · 5 = 30, even if some actors are in several films."
+        },
+        {
+          "ask": "You want the names of all members of the chess club. Names are in `pupils`, and `members` has pairs of numbers. You know the number of the chess club. What do you need?",
+          "options": [
+            "A join of `members` and `pupils`",
+            "Only the table `pupils`",
+            "A new column in `pupils`"
+          ],
+          "right": 0,
+          "why": [
+            "`members` says which numbers, and `pupils` has the names for them.",
+            "It doesn't say who is in which club.",
+            "All that is needed is stored already."
+          ]
+        },
+        {
+          "ask": "A pupil leaves the choir but stays at the school. What has to be done, if `members` has a row for each pair?",
+          "options": [
+            "Delete one row of `members`",
+            "Delete the row of the pupil",
+            "Delete the row of the choir"
+          ],
+          "right": 0,
+          "why": [
+            "Only the pair ends.",
+            "Then the pupil would be gone from the school's table.",
+            "The choir goes on without this pupil."
+          ]
+        }
+      ],
+      "keep": "Many on both sides: each pair gets a row in a table between the two.",
+      "sources": [
+        "PostgreSQL documentation, section 5.5: Constraints, Foreign Keys (products, orders and order_items)",
+        "Wikipedia: Associative entity"
+      ]
+    },
+    {
+      "id": "design-keys",
+      "title": "Keys that say nothing",
+      "about": "Let three teams grow older, and see what breaks",
+      "minutes": 5,
+      "plain": "Surrogate key",
+      "also": [
+        "natural key",
+        "business key",
+        "auto increment",
+        "uuid",
+        "primary key choice",
+        "id column",
+        "meaningless key"
+      ],
+      "needs": [
+        "db-one-place"
+      ],
+      "guess": {
+        "ask": "A sports club names its teams by age and shirt, such as U10-red for players under 10 in red, and every game refers to this name. What happens after a year?",
+        "options": [
+          "The games point to a wrong name or have to be changed",
+          "Nothing, a key never changes",
+          "The games are deleted by themselves"
+        ],
+        "right": 0,
+        "then": "The team is one year older, so its name is no longer true. What points to it has to follow."
+      },
+      "move": {
+        "visual": "programming-design-keys",
+        "say": "Lines show which game belongs to which team. U10 means under 10 years old, and every year the teams are a year older. Pull the [e:year].",
+        "tasks": [
+          {
+            "check": "older",
+            "ask": "Pull the year to 2.",
+            "done": "Three keys changed in `teams`, and with them all five cells in `games`: 8 cells, though nobody played for another team."
+          },
+          {
+            "check": "same",
+            "ask": "The second team began as U10-blue. Go on to where it has red shirts.",
+            "done": "Two teams now have the same key. Nobody can tell from a game which one played, and a database refuses such a key."
+          },
+          {
+            "check": "number",
+            "ask": "Choose **Key: a number**, and go at least to year 3.",
+            "done": "Age and color change in their own columns. The keys and the games stay as they were."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A key has one task: to name a row, always the same one. If it is made of facts, such as age and color, it changes [b:when the facts do], and two rows can end up [c:with the same key].",
+          "So many tables get a key that says nothing: a **number** given once and never changed. The facts stand beside it in columns of their own.",
+          "That two teams mustn't look the same may still be a rule. It is then a rule of its own, and not the task of the key."
+        ],
+        "terms": [
+          [
+            "Surrogate key",
+            "A key made for the table alone, such as 1, 2, 3"
+          ],
+          [
+            "Natural key",
+            "A key made of facts that the thing has anyway"
+          ]
+        ],
+        "more": [
+          "A database can change what points to a key along with it (`ON UPDATE CASCADE`). We tried it with SQLite: the games followed. The second team with the key of another was refused. Copies outside the database, such as links or printed cards, don't follow.",
+          "Designers disagree on how far to go. Where a code never changes and is unique, it can be a good key. And a number alone doesn't notice when the same team is entered twice."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Which one is the safest key for the customers of a shop?",
+          "options": [
+            "A number that the shop gives once",
+            "The email address",
+            "Name and date of birth"
+          ],
+          "right": 0,
+          "why": [
+            "It has no meaning, so nothing makes it untrue.",
+            "People change it, and a family may share one.",
+            "Two people can have both in common, and a name can change."
+          ]
+        },
+        {
+          "ask": "A team's key is its name. It stands once in `teams` and in each of its 14 games. The team gets a new name, and everything has to match again. How many cells change?",
+          "number": 15,
+          "hint": "The key itself is one of them.",
+          "why": "1 + 14 = 15. With a number as the key, only the name in `teams` would change."
+        },
+        {
+          "ask": "The key of a product is \"chair-oak-4\", its kind, its wood and its shelf. The chair moves to shelf 7. What now?",
+          "options": [
+            "The key is untrue, or everything that points to it must change",
+            "Nothing, as the key isn't the product",
+            "The database finds out the new shelf by itself"
+          ],
+          "right": 0,
+          "why": [
+            "Both are trouble. The shelf should be a column.",
+            "But the key claims something about the shelf, and people will read it so.",
+            "It doesn't know what the letters in a key mean."
+          ]
+        },
+        {
+          "ask": "A table of readers has a number as its key. By mistake Ana is entered twice. Does the number prevent that?",
+          "options": [
+            "Yes, a key is never there twice",
+            "No, she gets two different numbers"
+          ],
+          "right": 1,
+          "why": [
+            "The number isn't there twice. But two rows with different numbers can both be Ana.",
+            "To the database these are two rows with two keys. Another rule has to help, such as an email address only once."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A key made of a name stands in its own table once and in 3 other tables 20 times each. The name changes. How many cells must change with it, its own included?",
+          "number": 61,
+          "hint": "3 tables with 20 each, and one more.",
+          "why": "3 · 20 + 1 = 61."
+        },
+        {
+          "ask": "Row 5 of a table of teams is deleted. Should the next new team get the number 5?",
+          "options": [
+            "No, old lists may still mean the former team",
+            "Yes, or the numbers run out",
+            "Yes, a gap in the numbers is an error"
+          ],
+          "right": 0,
+          "why": [
+            "A key that is used again names two different teams over time.",
+            "There are far more numbers than teams.",
+            "The numbers only have to be different. Gaps do no harm."
+          ]
+        },
+        {
+          "ask": "Why is the number of a seat in a classroom a bad key for pupils?",
+          "options": [
+            "A pupil can change seats",
+            "A seat number is too short",
+            "Two seats can have the same number in one room"
+          ],
+          "right": 0,
+          "why": [
+            "Then the key means somebody else.",
+            "Its length isn't the trouble.",
+            "In one room each seat has a number of its own. But the pupils move."
+          ]
+        },
+        {
+          "ask": "A table has a number as its key, and the email address may not occur twice either. How is the second one ensured?",
+          "options": [
+            "With a rule for that column, such as `UNIQUE`",
+            "It can't be, a table has only one key",
+            "By making the email part of the number"
+          ],
+          "right": 0,
+          "why": [
+            "The key names the row, and the rule keeps the addresses different.",
+            "There is one primary key, but other columns can have to be unique as well.",
+            "Then the key would change with the address."
+          ]
+        },
+        {
+          "ask": "Teams are named by age, and every team is one year older each year. The age is part of the key. 4 teams have 10 games each in a table of games, and no games are added. How many cells with a key are rewritten each year?",
+          "number": 44,
+          "hint": "The keys in the table of teams count too.",
+          "why": "4 keys and 4 · 10 = 40 cells that point to them: 44."
+        },
+        {
+          "ask": "What does the key 1842 tell you about the customer?",
+          "options": [
+            "Nothing but which row it is",
+            "That it is the 1842nd best customer",
+            "That 1842 customers are in the table now"
+          ],
+          "right": 0,
+          "why": [
+            "That is its whole task.",
+            "A key given in turn says nothing about how good a customer is.",
+            "Rows may have been deleted, and numbers may have been left out."
+          ]
+        }
+      ],
+      "keep": "A key that says nothing about a row stays true when everything else about it changes.",
+      "sources": [
+        "Wikipedia: Surrogate key",
+        "PostgreSQL documentation, section 5.5: Constraints, Primary Keys and Foreign Keys (ON UPDATE)",
+        "SQLite documentation: SQLite Foreign Key Support"
+      ]
+    },
+    {
+      "id": "design-rules",
+      "title": "Rules the table keeps itself",
+      "about": "Close the places where no row should ever be",
+      "minutes": 5,
+      "plain": "Constraints",
+      "also": [
+        "check constraint",
+        "not null",
+        "unique constraint",
+        "foreign key constraint",
+        "data integrity",
+        "referential integrity",
+        "validation"
+      ],
+      "needs": [
+        "design-keys"
+      ],
+      "guess": {
+        "ask": "An app lets readers give a book 1 to 5 stars. Where should it be checked that nobody gives 7?",
+        "options": [
+          "In the app alone is enough",
+          "In the table as well",
+          "Nowhere, people see only five stars"
+        ],
+        "right": 1,
+        "then": "Other programs write to the same table: a second app, an import, a person who repairs something. The table sees them all."
+      },
+      "move": {
+        "visual": "programming-design-rules",
+        "say": "Each place in the grid is a row that somebody could send: a reader, and the stars for one book. Pull the [e:new row] to a place and let go.",
+        "tasks": [
+          {
+            "check": "nonsense",
+            "ask": "There are readers 1 to 5, and 1 to 5 stars. Drop a row where it makes no sense.",
+            "done": "The table takes it. Nobody has told it what makes sense."
+          },
+          {
+            "check": "rules",
+            "ask": "Switch on all three rules, one after the other. Watch which places each one closes.",
+            "done": "**Stars** closes rows of the grid, **Reader** and **Once** close columns. What is left are ratings that could be true. A row that breaks a rule has to go before the rule can be added."
+          },
+          {
+            "check": "good",
+            "ask": "With the rules on, send a row to a closed place, and then one to an open place.",
+            "done": "The first was refused, whoever sent it. The second got in. Its reader has rated the book now, so the whole column is closed."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A table can have **rules**. The database checks them each time a row is written, and refuses a row that breaks one.",
+          "`CHECK` looks at the values of the row itself: 1 to 5 stars. `FOREIGN KEY` wants the reader to be in the table of readers. `UNIQUE` lets each reader rate a book once.",
+          "So such a mistake is noticed when it is made, and not a year later in a report."
+        ],
+        "code": [
+          "CREATE TABLE ratings (",
+          "  reader INTEGER NOT NULL",
+          "    REFERENCES readers(id),",
+          "  book   INTEGER NOT NULL,",
+          "  stars  INTEGER NOT NULL",
+          "    CHECK (stars BETWEEN 1 AND 5),",
+          "  UNIQUE (reader, book)",
+          ");"
+        ],
+        "more": [
+          "`NOT NULL` is needed as well. In PostgreSQL and SQLite, an empty value (`NULL`) passes a `CHECK`, and it passes a foreign key too. We tried it with SQLite: a rating without stars got in. SQLite checks foreign keys only in connections that have set `PRAGMA foreign_keys = ON`.",
+          "The drawing takes out the rows that break a rule when you switch it on. PostgreSQL doesn't do that: it normally refuses to add the rule until you have put those rows right. A rule can't tell whether a rating is honest, only whether it is possible."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Readers 1 to 5 exist, and a rating has 1 to 5 stars. Each reader may rate a book once. Readers 2 and 4 have rated the book already. How many different new rows for this book are allowed?",
+          "number": 15,
+          "hint": "Which readers are left, and how many stars can each give?",
+          "why": "3 readers are left, with 5 possible ratings each: 3 · 5 = 15."
+        },
+        {
+          "ask": "A rating comes from reader 9, and there is no reader 9. Which rule refuses it?",
+          "options": [
+            "`FOREIGN KEY`",
+            "`UNIQUE`",
+            "`CHECK (stars BETWEEN 1 AND 5)`"
+          ],
+          "right": 0,
+          "why": [
+            "It wants the reader to be in the other table.",
+            "It only keeps out a second rating by the same reader. It doesn't ask whether the reader exists.",
+            "The stars may be fine."
+          ]
+        },
+        {
+          "ask": "The app already refuses 7 stars. Why should the table have the rule too?",
+          "options": [
+            "The app can have a fault, and other programs write too",
+            "The table then needs no app",
+            "Then the app can be written without checks"
+          ],
+          "right": 0,
+          "why": [
+            "The table is the one place that every row goes through.",
+            "People still need something to rate with.",
+            "The app should still say kindly what is wrong, before anything is sent."
+          ]
+        },
+        {
+          "ask": "A new rule is to be added to a table, and 3 of its rows break it. What does PostgreSQL normally do?",
+          "options": [
+            "It refuses the rule until the rows are put right",
+            "It deletes the 3 rows",
+            "It changes the 3 values to allowed ones"
+          ],
+          "right": 0,
+          "why": [
+            "A rule that holds for all rows has to hold for the old ones as well.",
+            "It deletes nothing without being told to.",
+            "It can't know which values would be right."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A rule says `CHECK (age BETWEEN 6 AND 18)`, and ages are whole numbers. How many different ages are allowed?",
+          "number": 13,
+          "hint": "Count 6 and 18 as well.",
+          "why": "18 − 6 + 1 = 13."
+        },
+        {
+          "ask": "A table of bookings has the columns `start` and `stop`. Which rule keeps out bookings that end before they begin?",
+          "options": [
+            "`CHECK (start < stop)`",
+            "`UNIQUE (start, stop)`",
+            "`NOT NULL` for both"
+          ],
+          "right": 0,
+          "why": [
+            "It compares two values of the same row.",
+            "That only keeps out the same pair twice.",
+            "Both can have a value and still be the wrong way round."
+          ]
+        },
+        {
+          "ask": "Reader 2 is deleted, and there are ratings by reader 2. The table of ratings has a foreign key without further instructions. What does the database do?",
+          "options": [
+            "It refuses to delete the reader",
+            "It deletes the reader and leaves the ratings",
+            "It gives the ratings to reader 1"
+          ],
+          "right": 0,
+          "why": [
+            "Otherwise the ratings would point to nobody. With `ON DELETE CASCADE` it would delete them too.",
+            "That is what the foreign key prevents.",
+            "It never guesses a new owner."
+          ]
+        },
+        {
+          "ask": "A rule is `UNIQUE (reader, book)`. Which row is refused, if (2, 10) is there already?",
+          "options": [
+            "(2, 11)",
+            "(3, 10)",
+            "(2, 10)"
+          ],
+          "right": 2,
+          "why": [
+            "The same reader, another book: the pair is new.",
+            "Another reader, the same book: the pair is new.",
+            "This pair is there already."
+          ]
+        },
+        {
+          "ask": "In PostgreSQL a column has `CHECK (stars BETWEEN 1 AND 5)` and nothing else. A row comes with `NULL` for the stars. What happens?",
+          "options": [
+            "It gets in",
+            "It is refused",
+            "It gets in as 0 stars"
+          ],
+          "right": 0,
+          "why": [
+            "The comparison with `NULL` is neither true nor false, and the rule refuses only what is false. `NOT NULL` keeps it out.",
+            "`CHECK` refuses only what is false, and a comparison with `NULL` isn't.",
+            "`NULL` stays `NULL`. It isn't 0."
+          ]
+        },
+        {
+          "ask": "A grid has 8 readers across and 8 numbers of stars up, so 64 possible rows. A rule allows only 1 to 5 of the numbers 0 to 7. How many possible rows does it close?",
+          "number": 24,
+          "hint": "How many of the 8 numbers does it close?",
+          "why": "0, 6 and 7 are closed. 3 · 8 = 24."
+        }
+      ],
+      "keep": "A rule in the table holds for every program that writes to it.",
+      "sources": [
+        "PostgreSQL documentation, section 5.5: Constraints, and ALTER TABLE (ADD CONSTRAINT)",
+        "SQLite documentation: CREATE TABLE, and SQLite Foreign Key Support"
+      ]
+    },
+    {
+      "id": "design-past",
+      "title": "How things were last year",
+      "about": "Raise a price, and stop old orders from changing",
+      "minutes": 5,
+      "plain": "Temporal data",
+      "also": [
+        "valid time",
+        "effective date",
+        "price history",
+        "valid from",
+        "slowly changing dimension",
+        "scd type 2",
+        "audit",
+        "old invoices",
+        "versioned rows"
+      ],
+      "needs": [
+        "design-thing",
+        "db-join"
+      ],
+      "guess": {
+        "ask": "A shop keeps each price once, in the table of products. Orders look it up there. Today the price of bread goes up. What does last year's report say tomorrow?",
+        "options": [
+          "The same as before",
+          "More than was paid",
+          "Nothing, the old orders are gone"
+        ],
+        "right": 1,
+        "then": "The old orders look up the price too, and find the one of today."
+      },
+      "move": {
+        "visual": "programming-design-past",
+        "say": "Five bars for five orders of one bread each, at 3 coins. Each looks up the price on the line. Pull the [e:price] at the right.",
+        "tasks": [
+          {
+            "check": "past",
+            "ask": "It is the end of December, and the price of bread goes up. Pull it to 5.",
+            "done": "The orders of the whole year now say 5. Each customer paid 3, and that can't be seen anywhere any more."
+          },
+          {
+            "check": "split",
+            "ask": "Choose **Each price with its day**. Say the price rose earlier in the year: pull the [b:day] so that only the last order has the new one.",
+            "done": "The line has a step. Each order finds the price that held on its own day."
+          },
+          {
+            "check": "three",
+            "ask": "Pull the [b:day] so that the last three orders have the new price.",
+            "done": "Two orders at the old price, three at the new one. The older ones keep what was paid."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "\"What does bread cost?\" and \"What did it cost in May?\" are two questions. A single cell can answer only the first. Writing over it makes the database forget.",
+          "So the day becomes a part of the fact: a row for each price, with [b:the day it begins]. An order then takes the last price that had begun by its own day.",
+          "The other way is to write the price paid into the order. That is no forbidden copy. \"Bread costs 5\" and \"this order cost 3\" are two facts."
+        ],
+        "code": [
+          "SELECT price FROM prices",
+          "WHERE item = 'bread'",
+          "  AND from_day <= '2026-03-10'",
+          "ORDER BY from_day DESC",
+          "LIMIT 1"
+        ],
+        "more": [
+          "We tried the query with SQLite, with 3 coins from 1 January and 5 from 1 June 2026: for 10 March it gave 3. Days written as year, month, day with two digits for month and day are in the right order as text too.",
+          "Not everything needs its past: a typing error is put right by writing over it. The same idea holds for addresses, tax rates, and who was in which class."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Prices begin on a day: 3 from January, 4 from May, 6 from September. Which price does an order of June find?",
+          "options": [
+            "3",
+            "4",
+            "6"
+          ],
+          "right": 1,
+          "why": [
+            "That one ended when the 4 began in May.",
+            "It is the last one that had begun by June.",
+            "It begins only in September."
+          ]
+        },
+        {
+          "ask": "Orders look up the price by their day. Bread costs 3 from January and 5 from July. There are 4 orders in March and 2 in August, one bread each. How many coins is that in all?",
+          "number": 22,
+          "hint": "Which orders find which price?",
+          "why": "4 · 3 + 2 · 5 = 12 + 10 = 22."
+        },
+        {
+          "ask": "\"Each fact in one place\". Is it a mistake to write the price paid into each order?",
+          "options": [
+            "Yes, it stands in the table of products already",
+            "No, what was paid is a different fact from today's price"
+          ],
+          "right": 1,
+          "why": [
+            "There is today's price. It can change, and what was paid can't.",
+            "It may happen to be the same number. But it mustn't change when the price does."
+          ]
+        },
+        {
+          "ask": "A customer moves. Last year's letters went to the old address, and the shop must be able to show where. What helps?",
+          "options": [
+            "A row for each address, with the day it began",
+            "Writing the new address over the old one",
+            "A second customer with the same name"
+          ],
+          "right": 0,
+          "why": [
+            "Then both questions have an answer: where now, and where then.",
+            "Then nobody can tell where the letters went.",
+            "Then the orders of one person belong to two."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Prices are kept only once, and all orders look them up. There are 10 old orders of one bread each at 3 coins. The price is changed to 4. By how many coins is the sum of the old orders too high now?",
+          "number": 10,
+          "hint": "Each order is off by the same amount.",
+          "why": "Each of the 10 orders now counts 1 coin more: 10."
+        },
+        {
+          "ask": "The prices of an item are rows with the day they begin. Why isn't a column for the last day needed here?",
+          "options": [
+            "Each price ends when the next one begins",
+            "A price never ends",
+            "The database writes the last day itself"
+          ],
+          "right": 0,
+          "why": [
+            "As long as there are no gaps, the next beginning says it.",
+            "It ends with the next price.",
+            "It stores only what somebody writes into it."
+          ]
+        },
+        {
+          "ask": "A table of prices has a row for each price and the day it begins. 20 items have had 3 prices each. How many rows is that?",
+          "number": 60,
+          "hint": "How many rows does one item have?",
+          "why": "20 · 3 = 60. Nothing is written over."
+        },
+        {
+          "ask": "The price of an item was typed in wrongly this morning, 50 instead of 5, and nobody has bought it yet. What is right?",
+          "options": [
+            "Writing over it",
+            "Keeping 50 as an earlier price"
+          ],
+          "right": 0,
+          "why": [
+            "It was never the price. The past that is worth keeping is the one that was true.",
+            "Then a report would claim that it once cost 50."
+          ]
+        },
+        {
+          "ask": "A shop knows today that bread will cost 5 from 1 March. Prices are rows with the day they begin. What can it do today?",
+          "options": [
+            "Enter the new price with the day 1 March",
+            "Nothing before 1 March",
+            "Write over the old price"
+          ],
+          "right": 0,
+          "why": [
+            "Until then orders find the old one, and from that day on the new one.",
+            "The row can be there early. It counts only from its day on.",
+            "Then the orders of February would find the new price."
+          ]
+        },
+        {
+          "ask": "Bread costs 2 coins from January, 3 from April and 4 from October. Orders look up the price by their day. What do one order in February, one in May and one in November cost together?",
+          "number": 9,
+          "hint": "Find the last beginning before each order.",
+          "why": "2 + 3 + 4 = 9."
+        }
+      ],
+      "keep": "If you will ask how it was then, store the day with the fact, and keep the old value.",
+      "sources": [
+        "Wikipedia: Slowly changing dimension (type 2: add a new row)",
+        "Wikipedia: Temporal database (valid time)"
+      ]
+    }
+  ]
+}
