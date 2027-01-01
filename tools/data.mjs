@@ -179,6 +179,7 @@ export function issues(all = courses()) {
   for (const course of all) {
     text(`${course.id} title`, course.title, 24);
     text(`${course.id} about`, course.about, 80);
+    if (course.for !== undefined && !FOR.some(([id]) => id === course.for)) say(course.id, `for: is ${FOR.map(([id]) => id).join(', ')}, or left out`);
     const groups = groupsOf(course);
     if (groups.length > 7) say(course.id, `has ${groups.length} groups: 7 at most`);
     if (groups.length > 1 && groups.some((g) => !g.name)) say(course.id, 'has groups, so each chapter is in one');
@@ -244,6 +245,9 @@ function circles(known) {
   for (const id of known.keys()) visit(id, []);
   return found;
 }
+/** Whom a subject is for, in the order of the first page: course.json's "for", and the name there. A subject without it is for everyone. */
+export const FOR = [['children', 'Grades 1 to 5'], ['school', 'School'], ['everyone', 'For everyone'], ['university', 'University']];
+
 /** The groups of a course's chapters, in order: [{ id, name, chapters }]. Without groups, one without a name. */
 export function groupsOf(course) {
   const out = [];

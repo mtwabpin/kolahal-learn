@@ -8,9 +8,9 @@
 // @version 2.2
 // @widget list 4x2
 // @page
-// @modules progress
+// @modules progress, find
 // @web lesson.html
-// @data subjects.json
+// @data chapters.json
 // @setup
 // @tags learn, school, primary, math, physics, chemistry, biology, programming, engineering, files, science, earth, sky, calendar, time, lesson, course, study, students, kids
 // @requires 1.28.0
@@ -40,6 +40,7 @@
 // A lesson needs Android 11: it is a web card.
 
 const { after, review, asked, learned, streak, dayOf } = require("progress");
+const { wanted, stem, near, wordsOf, sizeOf, score, together } = require("find");
 
 const WEEK = 604800; // a lesson doesn't get old
 /** Whether anything is asked: questions after a lesson, practice, the review. */
@@ -56,13 +57,19 @@ if (event?.name === "setup") {
   db.exec("CREATE TABLE IF NOT EXISTS days (learner INTEGER, day INTEGER, PRIMARY KEY (learner, day))");
   db.exec("CREATE TABLE data.subjects (id TEXT PRIMARY KEY, n INTEGER, title TEXT, about TEXT, icon TEXT)");
   db.exec("CREATE TABLE data.chapters (id TEXT PRIMARY KEY, subject TEXT, n INTEGER, title TEXT, level TEXT, part TEXT)");
-  db.exec("CREATE TABLE data.lessons (id TEXT PRIMARY KEY, chapter TEXT, n INTEGER, title TEXT, plain TEXT, about TEXT, minutes INTEGER, solid INTEGER, words TEXT, also TEXT, needs TEXT, lesson TEXT)");
-  db.load("subjects.json", "INSERT INTO data.subjects VALUES (?, ?, ?, ?, ?)", ["id", "n", "title", "about", "icon"]);
+  db.exec("CREATE TABLE data.lessons (id TEXT PRIMARY KEY, chapter TEXT, n INTEGER, title TEXT, plain TEXT, about TEXT, minutes INTEGER, solid INTEGER, words TEXT, also TEXT, needs TEXT, i INTEGER, lesson TEXT)");
+  db.exec("CREATE INDEX data.by_number ON lessons (i)");
+  // Each word that lessons are found by, without its ending too, and the numbers of its lessons.
+  db.exec("CREATE TABLE data.words (word TEXT PRIMARY KEY, stem TEXT, at TEXT)");
+  db.exec("CREATE INDEX data.by_stem ON words (stem)");
+  db.load("words.json", "INSERT INTO data.words VALUES (?, ?, ?)", ["word", "stem", "at"]);
+  // A chapter's row names its subject too.
+  db.load("chapters.json", "INSERT OR IGNORE INTO data.subjects VALUES (?, ?, ?, ?, ?)", ["subject", "place", "name", "about", "icon"]);
   db.load("chapters.json", "INSERT INTO data.chapters VALUES (?, ?, ?, ?, ?, ?)", ["id", "subject", "n", "title", "level", "part"]);
   const subjects = db.query("SELECT id, title FROM data.subjects ORDER BY n");
   subjects.forEach((s, i) => {
     setup.step(s.title, i, subjects.length);
-    db.load(`${s.id}.json`, "INSERT INTO data.lessons VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", ["id", "chapter", "n", "title", "plain", "about", "minutes", "solid", "words", "also", "needs", "lesson"]);
+    db.load(`${s.id}.json`, "INSERT INTO data.lessons VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", ["id", "chapter", "n", "title", "plain", "about", "minutes", "solid", "words", "also", "needs", "i", "lesson"]);
   });
   db.exec("CREATE INDEX data.by_chapter ON lessons (chapter, n)");
   return;
@@ -111,7 +118,7 @@ function read(id) {
 }
 /** A lesson with its chapter and subject, and whether it is done. [where] is SQL on l, c, s and d. */
 const lessons = (where, values = [], order = "s.n, c.n, l.n") => db.query(`
-  SELECT l.id, l.title, l.plain, l.about, l.minutes, l.solid, c.id AS chapter_id, c.title AS chapter, s.id AS subject_id, s.title AS subject, s.icon,
+  SELECT l.i, l.id, l.title, l.plain, l.also, l.words, l.needs, l.about, l.minutes, l.solid, c.id AS chapter_id, c.title AS chapter, s.id AS subject_id, s.title AS subject, s.icon,
     d.day IS NOT NULL AS done
   FROM data.lessons l JOIN data.chapters c ON c.id = l.chapter JOIN data.subjects s ON s.id = c.subject
     LEFT JOIN done d ON d.lesson = l.id AND d.learner = ?
@@ -219,7 +226,16 @@ function chapter(id) {
   }, `${one.title}: ${one.done} of ${many(one.lessons.length, "lesson")} done`);
 }
 
-/** [from] is the lesson whose text had a link to this one: there is a button back to it. */
+/** The lessons that one builds on, and 4 at most of those that build on it: first the ones of its chapter, then of its subject. */
+function around(l) {
+  const needs = l.needs.split(" ").filter(Boolean), far = (x) => (x.chapter_id === l.chapter_id ? 0 : x.subject_id === l.subject_id ? 1 : 2);
+  const row = (x) => ({ ...lessonRow(x), tap: open(`lesson ${x.id} from ${l.id}`, "Open the lesson") });
+  return [
+    ["Before this", needs.length ? lessons(`l.id IN (${needs.map(() => "?").join(", ")})`, needs).sort((a, b) => needs.indexOf(a.id) - needs.indexOf(b.id)) : []],
+    ["From here", lessons("' ' || l.needs || ' ' LIKE ?", [`% ${l.id} %`]).sort((a, b) => far(a) - far(b)).slice(0, 4)],
+  ].filter(([, list]) => list.length).map(([title, list]) => ({ kind: "list", title, items: list.map(row) }));
+}
+/** [from] is the lesson that had a link to this one: there is a button back to it. */
 function lesson(id, from) {
   const before = db.query("SELECT 1 FROM states WHERE learner = ? AND id = ?", [me.id, `${id}:0`]).length;
   const l = lessons("l.id = ?", [id])[0];
@@ -234,7 +250,7 @@ function lesson(id, from) {
       kind: "web", file: "lesson.html",
       data: { lesson: read(id), file: `${l.chapter_id.replace("/", "-")}.js`, solid: !!l.solid, next: after?.title, nextId: after?.id, subject: l.subject_id, learner: me.id, later: before ? "They come back in Review." : "They come back tomorrow, in Review." },
       alt: `A lesson: ${l.title}. ${l.about}`.slice(0, 200),
-    }],
+    }, ...around(l)],
   }, `${l.title}: ${l.about}\n${gui(`lesson ${id}`, "it")}`);
 }
 
@@ -276,15 +292,36 @@ function mixed(list) {
   return out;
 }
 
-/** Lessons with all of these words: in the title first, then in what they explain, then anywhere. */
+/** Lessons by words, in the order the website has them (modules/find.js): { hits, part }, each hit a lesson with { field, name, text }, which say why. */
+function search(text) {
+  const typed = wanted(text), numbers = new Set();
+  const fits = typed.map((t) => {
+    const s = stem(t), fit = Object.create(null);
+    // The words that are the same or begin like it. When there are none, it may be misspelled: then all that are about as long.
+    let rows = db.query("SELECT word, at FROM data.words WHERE stem = ? OR substr(word, 1, ?) = ? OR substr(word, 1, ?) = ?", [s, t.length, t, s.length, s]), list = near(t, rows.map((r) => r.word));
+    if (!list.length && t.length > 3) { rows = db.query("SELECT word, at FROM data.words WHERE length(word) BETWEEN ? AND ?", [t.length - 5, t.length + 3]); list = near(t, rows.map((r) => r.word)); }
+    for (const [n, v] of list) { fit[rows[n].word] = v; for (const i of rows[n].at.split(" ")) numbers.add(Number(i)); }
+    return fit;
+  });
+  if (!typed.length) return { hits: [], part: false };
+  const found = new Map(), take = (rows) => { for (const l of rows) found.set(l.i, l); return rows; }, names = new Map();
+  const list = take(numbers.size ? lessons(`l.i IN (${[...numbers].join(", ")})`) : []).map((l) => {
+    const all = [["title", l.title], ["plain", l.plain], ...l.also.split(", ").map((t) => ["also", t]), ...l.words.split("\n").map((t) => ["term", t]), ["about", l.about], ["chapter", `${l.chapter} ${l.subject}`]].filter(([, t]) => t);
+    names.set(l.i, all);
+    return { i: l.i, ...score(all.map(([field, t]) => { const words = wordsOf(t); return [field, words, sizeOf(words)]; }), fits) };
+  }).filter((s) => s.all);
+  const { hits, part } = together(list, typed.length, () => {
+    const like = typed.map((t) => stem(t)).map((s) => (s.length > 3 ? `%${s}%` : `% ${s}%`));
+    return take(lessons(like.map(() => "l.lesson LIKE ?").join(" AND "), like)).map((l) => l.i);
+  });
+  return { part, hits: hits.map(({ i, at, text: inside }) => { const [field, name] = names.get(i)?.[at] ?? []; return { ...found.get(i), field, name, text: inside }; }) };
+}
 function find(text) {
-  const words = text.toLowerCase().split(/\s+/).filter(Boolean).slice(0, 6);
-  const like = words.map((w) => `%${w.replace(/[%_\\]/g, "\\$&")}%`);
-  const has = (column) => like.map(() => `${column} LIKE ? ESCAPE '\\'`).join(" AND ");
-  const list = words.length ? lessons(`(${has("l.title || ' ' || l.about || ' ' || l.words || ' ' || c.title")}) OR (${has("l.lesson")})`, [...like, ...like, ...like, ...like],
-    `CASE WHEN ${has("l.title")} THEN 0 WHEN ${has("l.words || ' ' || c.title")} THEN 1 ELSE 2 END, s.n, c.n, l.n`).slice(0, 40) : [];
-  const said = list.length ? `${many(list.length, "lesson")} about ${text}` : `No lesson about ${text}`;
-  if (!page.show({ title: "Find", subtitle: text.slice(0, 80), staleAfter: WEEK, cards: [{ kind: "list", empty: said, items: list.map((l) => lessonRow(l)) }] })) {
+  const { hits, part } = search(text), list = hits.slice(0, 40);
+  const said = part ? "No lesson has all of these words. These have some" : hits.length ? `${many(hits.length, "lesson")} about ${text}` : `No lesson about ${text}`;
+  // Why a lesson is here, where its title and the name books use don't say it: a word that it explains, or its text.
+  const row = (l) => ({ ...lessonRow(l), detail: `${l.field === "term" && !l.text ? `${l.name} · ` : plain(l)}${l.subject}, ${l.chapter}${l.text ? ", in its text" : ""}`.slice(0, 120) });
+  if (!page.show({ title: "Find", subtitle: (part ? said : text).slice(0, 80), staleAfter: WEEK, cards: [{ kind: "list", empty: said, items: list.map(row) }] })) {
     log(said, ...(list.length ? [fmt.table(list.slice(0, 12).map((l) => [l.title, `${l.subject}, ${l.chapter}`])), gui(text)] : []));
   }
 }

@@ -2,7 +2,7 @@
 // Uses the website as a person would, in a browser without a window: from the first page through a lesson to the next one, the review
 // some days later, learners, a file out and in, and all of it without a connection. It makes the site itself, in a folder of its own.
 //
-//   node tools/try-site.mjs [--out <folder>] [--only <page>]     with pictures of every page, at 380 and 1200 px, light and dark
+//   node tools/try-site.mjs [--out <folder>] [--only <page>]     with pictures of every page, at 360 and 1200 px, light and dark
 //
 //   --moving    with animations on, as most people have them
 //
@@ -281,6 +281,29 @@ try {
     is('search finds a word that is explained', (await b.js(`(async () => 1)()`), await look(term), (await words('#found')).includes(term)), `${term} of ${where}`);
     is('search says when there is nothing', !(await look('zzzz')) && /Nothing/.test(await words('#state')));
 
+    const marked = async (text) => { await look(text); return words('#found'); };
+    is('a misspelled word finds the lesson, and its other name says why', (await marked('pythagorus')).includes('Pythagor'), await words('#found'));
+    is('words that no lesson has together are said to be so', /No lesson has all/.test((await marked(`${term} zzzz`), await words('#state'))) && !!await b.js(`document.querySelector('.found a')`).catch(() => true), await words('#state'));
+    await until('performance.getEntriesByType("resource").some((e) => /texts\\.json/.test(e.name))');
+    await sleep(300);
+    is('a word that is only in the texts is found there', await b.js(`(async () => { const t = JSON.parse(await (await fetch(performance.getEntriesByType('resource').find((e) => /texts\\.json/.test(e.name)).name)).text()); return t.split('\\n').find((l) => /^[a-z]{9,} \\w+$/.test(l)).split(' ')[0]; })()`).then(async (w) => /in its text/.test(await marked(w))), await words('#found'));
+    await b.js('window.here = 1');
+    await click('main > p a.quiet');
+    await heading('All words');
+    await click('.letters a:nth-child(5)');
+    await sleep(300);
+    is('all words: a letter is a tap away', await same() && await b.js(`(() => { const h = document.activeElement, r = h.getBoundingClientRect(); return h.matches('.all-words h2') && r.top >= 0 && r.top < innerHeight; })()`));
+
+    // What comes before a lesson and after it, and the way to say that something is wrong.
+    const needing = made.lessons.find((l) => data[l.key].needs?.length), needed = made.lessons.find((l) => l.id === data[needing.key].needs[0]);
+    await b.open(`${site.url}${needing.key}/`);
+    await until('!!window.learn?.drawn');
+    await b.js('window.here = 1');
+    await click('[aria-labelledby=before] a');
+    await heading(needed.title);
+    is('a lesson leads to the one it needs, and that one back to it', await same() && await b.js(`[...document.querySelectorAll('[aria-labelledby=from-here] a')].length`) > 0);
+    is('the link for a mistake names this lesson', await b.js(`(() => { const a = document.querySelector('.foot-note a[href^="https://github.com/"]'); return !!a && decodeURIComponent(a.href).includes(${JSON.stringify(needed.key)}) && a.getBoundingClientRect().height >= 44; })()`));
+
     // Groups of chapters, and a link in a text.
     await b.open(`${site.url}math/`);
     await b.js('window.here = 1');
@@ -539,13 +562,14 @@ try {
     const today = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), done = made.lessons.filter((_, i) => i % 3 !== 2).slice(0, 9);
     const some = { done: Object.fromEntries(done.map((l) => [l.id, today - 2])), last: done.at(-1).id, days: [today - 2, today - 1, today], states: Object.fromEntries(done.flatMap((l, k) => Array.from({ length: 3 }, (_, i) => [`${l.id}:${i}`, { step: 1, due: today + k - 1 }]))) };
     const linking = made.lessons.find((l) => !data[l.key].young && /\[\[/.test(JSON.stringify(data[l.key].name.text)));
-    const PAGES = { home: '', 'home-back': '', subject: `${subject}/`, groups: 'math/', link: `${linking.key}/`, 'lesson-1': `${first.key}/`, 'lesson-2': `${first.key}/`, 'lesson-3': `${first.key}/`, 'lesson-4': `${first.key}/`, ...(small ? { 'small-subject': `${small.key.split('/')[0]}/`, 'small-lesson': `${small.key}/`, 'small-end': `${small.key}/` } : {}), 'off-home': '', 'off-lesson': `${first.key}/`, 'off-you': 'you/', 'off-review': 'review/', review: 'review/', 'review-later': 'review/', search: 'search/?q=ch', you: 'you/', about: 'about/', lost: '404.html' };
-    for (const [name, path] of Object.entries(PAGES).filter(([n]) => !only || n.startsWith(only))) for (const theme of ['light', 'dark']) for (const width of [380, 1200]) {
+    const around = made.lessons.find((l) => data[l.key].needs?.length && made.lessons.filter((x) => data[x.key].needs?.includes(l.id)).length > 2);
+    const PAGES = { words: 'words/', around: `${around.key}/`, 'around-end': `${around.key}/`, 'search-text': 'search/?q=javascript', 'search-some': 'search/?q=golden%20pendulum', home: '', 'home-back': '', subject: `${subject}/`, groups: 'math/', link: `${linking.key}/`, 'lesson-1': `${first.key}/`, 'lesson-2': `${first.key}/`, 'lesson-3': `${first.key}/`, 'lesson-4': `${first.key}/`, ...(small ? { 'small-subject': `${small.key.split('/')[0]}/`, 'small-lesson': `${small.key}/`, 'small-end': `${small.key}/` } : {}), 'off-home': '', 'off-lesson': `${first.key}/`, 'off-you': 'you/', 'off-review': 'review/', review: 'review/', 'review-later': 'review/', search: 'search/?q=ch', you: 'you/', about: 'about/', lost: '404.html' };
+    for (const [name, path] of Object.entries(PAGES).filter(([n]) => !only || n.startsWith(only))) for (const theme of ['light', 'dark']) for (const width of [360, 1200]) {
       await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
       await b.size(width, width > 500 ? 860 : 780, 1);
       await b.open(`${site.url}about/`);
       await b.js(`localStorage.clear()`);
-      if (/back|subject|groups|review|you|search|lesson|off|end|link/.test(name)) {
+      if (/back|subject|groups|review|you|search|lesson|off|end|link|around/.test(name)) {
         const s = structuredClone(some);
         if (name === 'review-later') for (const x of Object.values(s.states)) x.due = Math.max(x.due, today + 1);
         if (/^off/.test(name)) await b.js(`localStorage['kolahal-learn:questions'] = 'off'`);
@@ -557,6 +581,8 @@ try {
       // The steps of a lesson, and the first of its questions after them.
       const step = Number(/^lesson-(\d)/.exec(name)?.[1] ?? 0);
       if (name === 'link') await b.js('running.go("name")');
+      if (name === 'around') await b.js(`document.querySelector('.beside').scrollIntoView()`);
+      if (name === 'around-end') await b.js(`(document.querySelector('.foot-note').scrollIntoView({ block: 'end' }), scrollTo(0, 1e6))`);
       if (name === 'small-end') await b.js('running.go("keep")');
       for (let i = 1; i < Math.min(step, 3); i++) await click('.foot button:last-child');
       if (step > 3) await click('.offer .tonal');

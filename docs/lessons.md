@@ -65,6 +65,12 @@ Four fields beside `title` and `about`, all optional, for lessons of both forms:
 - `"needs": ["circular-motion"]`: 0 to 3 lessons, by their ids, that one should have seen before this one, from any subject. No circle.
 - `"until": "2029"`: when a fact in the lesson gets old, the year in which to look at it again. `node tools/check.mjs --due` lists the lessons whose year has come.
 
+Below a lesson stand "Before this" (its `needs`) and "From here" (the lessons that need it, 4 at most), on the website and in the plugin.
+
+**The search** looks for what was typed in the title, then `plain` and `also`, then the `terms`, `about` and the chapter with its subject, and when that gives little in all
+texts of the lessons. The rules are in `shared/find.js`, for the website and the plugin alike. `tools/find-words.txt` has what people look for, each with the lessons that have to be
+among the first five: when a lesson should be found by a word and isn't, add the word to its `also`, and a line there. Every word in `terms` is on the page `words/` too.
+
 `node tools/fields.mjs <table>` writes the first three for many lessons at once, from a table with a line for each: `id | plain | also, separated by commas | needs, separated by spaces`.
 
 ## Chapters and groups
@@ -72,6 +78,9 @@ Four fields beside `title` and `about`, all optional, for lessons of both forms:
 `courses/<subject>/course.json` names the chapters of a subject in their order. With more than about six, they stand in groups of 3 to 7 with names of 1 to 3 words:
 `"chapters": [{ "group": "Numbers", "chapters": ["numbers", "remainders"] }, …]`. Then each chapter is in one. The groups are headings on the website and in the plugin; the address of a
 lesson doesn't have them. A chapter that is named and has no file yet is left out.
+
+`"for"` in the same file says whom the subject is for, and so where it stands on the first page: `children`, `school` or `university`. Without it, it is for everyone.
+A plugin has 20 files of data at most, so there can be 18 subjects.
 
 ## The JSON
 

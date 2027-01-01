@@ -1,5 +1,6 @@
 // The website around the lessons: from page to page without loading again, what a person has done, the review, the search.
-// tools/site.mjs puts shared/progress.js and site/voice.js before this in one file, and gives the names of the two lists ('LIST' and 'WORDS').
+// tools/site.mjs puts shared/progress.js and site/voice.js before this in one file, and gives the names of its files:
+// 'LIST' is every lesson, and what only the search loads is 'SEARCH', 'NAMES' and 'TEXTS' (shared/find.js, tools/find.mjs).
 // The kit (lessons/kit.js) is loaded by the first page that shows a lesson.
 (() => {
 const root = document.documentElement, $ = (s, from = document) => from.querySelector(s), $$ = (s, from = document) => [...from.querySelectorAll(s)];
@@ -308,12 +309,18 @@ const PAGES = {
     form.addEventListener('submit', (e) => { e.preventDefault(); $('.found a', main)?.click(); });
     field.value = new URLSearchParams(location.search).get('q') ?? '';
     const look = async () => {
-      const [all, words] = await Promise.all([lessons(), get('WORDS')]);
-      if (page === main) found(field.value, all, words);
+      let search;
+      try { search = await searching(); } catch { if (page === main) $('#state', main).textContent = 'The lessons can\'t be loaded. Try again with a connection.'; return; }
+      if (page === main) found(field.value, search);
     };
+    // Loaded before the first letter. The texts come after the names, and may change what is there.
+    searching().then(async (s) => { if (await s.whole() && page === main && field.value.trim()) look(); }).catch(() => {});
+    let soon = 0;
     field.addEventListener('input', () => {
       history.replaceState(history.state, '', field.value.trim() ? `?q=${encodeURIComponent(field.value.trim())}` : location.pathname);
-      look();
+      // After a fast typist's next letter, so that the letters never wait for the list.
+      clearTimeout(soon);
+      soon = setTimeout(look, 50);
     });
     if (field.value) look();
     if (!matchMedia('(pointer: coarse)').matches) field.focus();
@@ -417,32 +424,37 @@ async function tryOut(box) {
 // ---- Search ----
 
 const plain = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-function found(text, all, words) {
-  const state = $('#state', main), box = $('#found', main), parts = plain(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  box.replaceChildren();
-  if (!parts.length) { state.textContent = 'Titles of lessons, and the words they explain.'; return; }
-  /** How well all parts are in a text: 3 when it begins with them, 2 at the start of words, 1 within words. */
-  const fit = (t) => { const p = plain(t); return Math.min(...parts.map((x) => (p.startsWith(x) ? 3 : new RegExp(`(^|[^\\p{L}\\p{N}])${x}`, 'u').test(p) ? 2 : x.length > 2 && p.includes(x) ? 1 : 0))); };
-  const hits = [];
-  all.forEach((l, i) => {
-    const title = fit(l.title), mine = words.filter((w) => w[2] === l.key).map((w) => [fit(w[0]), w]).sort((a, b) => b[0] - a[0])[0];
-    const rest = Math.max(fit(l.about), fit(`${l.title} ${l.about} ${l.chapter} ${l.subject}`)), word = mine?.[0] ?? 0;
-    const score = Math.max(title * 10, word * 9, rest * 3);
-    if (score) hits.push({ l, i, score, word: word && word * 9 >= title * 10 ? mine[1] : null });
+let searched = null;
+/** What the search needs, loaded once: { all, look, whole }. whole() is done when the texts of the lessons are in it too. */
+function searching() {
+  searched ??= Promise.all([lessons(), get('NAMES'), script('SEARCH')]).then(([all, names]) => {
+    const one = finder(all.map((l, i) => ({ ...l, also: names[i][0], terms: names[i][1] }))), texts = get('TEXTS').then((t) => { one.read(t); setTimeout(one.warm, 200); return true; });
+    return { all, names, look: one.look, whole: () => texts };
   });
-  hits.sort((a, b) => b.score - a.score || a.i - b.i);
-  state.textContent = hits.length ? many(hits.length, 'lesson') : 'Nothing found.';
-  if (!hits.length) return;
-  const r = record();
-  box.append(el('ul', { class: 'card found' }, hits.slice(0, 40).map(({ l, word }) => el('li', {}, el('a', { class: `item${l.id in r.done ? ' is-done' : ''}`, href: at(`${l.key}/`) },
-    el('span', { class: 'what' }, el('span', { class: 'title' }, lit(word ? word[0] : l.title, parts)), el('span', { class: 'dim' }, word ? word[1] : l.about), el('span', { class: 'dim' }, `${l.subject}, ${l.chapter}${word ? `: ${l.title}` : ''}`)), icon(NEXT))))));
+  searched.catch(() => { searched = null; });
+  return searched;
 }
-/** The text with what was looked for marked. */
+function found(text, { all, names, look }) {
+  const state = $('#state', main), box = $('#found', main), { hits, part, typed, marks } = look(text);
+  box.replaceChildren();
+  if (!typed.length) { state.textContent = 'Titles of lessons, and the words they explain.'; return; }
+  state.textContent = part ? 'No lesson has all of these words. These have some.' : hits.length ? many(hits.length, 'lesson') : 'Nothing found.';
+  if (!hits.length) return;
+  const r = record(), dim = (...inside) => el('span', { class: 'dim' }, ...inside);
+  box.append(el('ul', { class: 'card found' }, hits.slice(0, 40).map(({ i, field, at: n, text: inside }) => {
+    const l = all[i], word = field === 'term' && !inside ? names[i][1][n] : null, where = `${l.subject}, ${l.chapter}`;
+    // Why it is here, where its title doesn't say it: the word with its meaning, the name books use, or that it is in the text.
+    const why = word ? [word[1]] : [l.plain ? [lit(l.plain, marks), ' · '] : [], lit(l.about, marks)].flat(2);
+    return el('li', {}, el('a', { class: `item${l.id in r.done ? ' is-done' : ''}`, href: at(`${l.key}/`) },
+      el('span', { class: 'what' }, el('span', { class: 'title' }, lit(word ? word[0] : l.title, marks)), dim(why), dim(word ? `${where}: ${l.title}` : inside ? `${where}, in its text` : where)), icon(NEXT)));
+  })));
+}
+/** The text with the words marked that begin like one of [parts]. */
 function lit(text, parts) {
   const low = plain(text);
   if (low.length !== text.length) return [text];
   const on = Array.from(text, () => false), out = [];
-  for (const p of parts) for (let i = low.indexOf(p); i >= 0; i = low.indexOf(p, i + 1)) on.fill(true, i, i + p.length);
+  for (const p of parts) for (let i = low.indexOf(p); i >= 0; i = low.indexOf(p, i + 1)) if (!i || !/[\p{L}\p{N}]/u.test(low[i - 1])) on.fill(true, i, i + p.length);
   for (let i = 0, k; i < text.length; i = k) { for (k = i; k < text.length && on[k] === on[i]; k++); out.push(on[i] ? el('mark', {}, text.slice(i, k)) : text.slice(i, k)); }
   return out;
 }

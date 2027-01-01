@@ -1,7 +1,7 @@
 // The pages of the website, as functions that give HTML. tools/site.mjs calls them. Every link is relative to its page: `up` is the
 // way to the top of the site ("../../" and so on). What a person has done is put in later, by site.js.
 import { TONES } from './colors.mjs';
-import { groupsOf } from '../tools/data.mjs';
+import { FOR, groupsOf } from '../tools/data.mjs';
 import { bare, escape, rich, words } from './words.mjs';
 
 export const NAME = 'Kolahal Learn';
@@ -32,7 +32,7 @@ const NAV = [['home', '', 'Lessons', 'lessons'], ['review', 'review/', 'Review',
 /** A whole page. [page] is { kind, up, title, about, path, main, load }. [site] is { version, css, js, policy, url }. */
 export function whole(page, site) {
   const { kind, up, path } = page, title = page.title === NAME ? NAME : `${page.title} · ${NAME}`;
-  const at = (kind === 'subject' || kind === 'lesson') ? 'home' : kind;
+  const at = (kind === 'subject' || kind === 'lesson') ? 'home' : kind === 'words' ? 'search' : kind;
   return `<!doctype html>
 <html lang="en" data-version="${site.version}" data-base="${up || './'}" data-page="${kind}">
 <head>
@@ -68,19 +68,21 @@ const LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 28C12 11 1
 
 const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
 const picture = (svg) => `<div class="picture stage" aria-hidden="true">${svg ?? ''}</div>`;
-const list = (names) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]);
 
 /** The line under a lesson's title: the name books use, where the title doesn't say it, then what it is about. */
 const under = (l, short) => [l.plain && `<span class="plain-name">${escape(l.plain)}</span>`, short ? '' : escape(bare(l.about))].filter(Boolean).join(' · ');
 /** Lessons to choose from. [from] is the way from this page to the chapter's folder. */
 const items = (chapter, from, now) => `<ol class="items">${chapter.lessons.map((l, i) => `<li><a class="item" href="${from}${l.id}/" data-lesson="${l.id}"${l === now ? ' aria-current="page"' : ''}><span class="mark"><span>${i + 1}</span>${icon('done')}</span><span class="what"><span class="title">${escape(bare(l.title))}</span>${under(l, now) && ` <span class="dim">${under(l, now)}</span>`}</span>${now ? '' : ` <span class="dim time">${l.minutes} min</span>`}</a></li>`).join('')}</ol>`;
 
+/** What is here, in one sentence: the heading of the first page. */
+export const ABOUT = 'Lessons in math, science, computers and engineering, and on how things around us work';
+
 export function home({ courses, pictures, first }) {
-  // The subjects for engineers are one word here, and the first steps have a sentence of their own. The cards below name each.
-  const young = courses.find((c) => c.id === 'first'), names = [...new Set(courses.filter((c) => c !== young && c.id !== 'primary').map((c) => (c.id.startsWith('engineering') ? 'engineering' : c.title.toLowerCase())))];
+  // The cards name each subject. Here it is what all of them are about.
+  const young = courses.find((c) => c.id === 'first'), parts = FOR.map(([id, name]) => ({ id, name, courses: courses.filter((c) => (c.for ?? 'everyone') === id) })).filter((p) => p.courses.length);
   return `<div class="hello">
 <div class="intro">
-<h1>Lessons in ${list(names)}</h1>
+<h1>${ABOUT}</h1>
 <p class="lead">Each takes a few minutes: you move a drawing, and read what it shows. <span class="asks">Questions are there for those who want them. </span>It is free, and there is no account.${young ? ` For grades 1 and 2 there are first steps, with pictures and few words.` : ''}</p>
 </div>
 <section class="again" aria-label="Where you were"></section>
@@ -91,10 +93,10 @@ ${first ? `<section class="try" data-key="${first.key}" data-url="${first.url}">
 <div class="task" aria-live="polite" hidden></div>
 <a class="button tonal" href="${first.key}/">Open this lesson</a>
 </section>` : ''}
-<section class="all">
-<h2>Subjects</h2>
-<div class="subjects">${courses.map((c) => `<a class="card subject of-${c.id}" href="${c.id}/">${picture(c.picture)}<span class="what"><span class="title">${escape(c.title)}</span> <span class="dim">${escape(c.about)}</span> <span class="dim count" data-count="${c.id}/">${plural(c.chapters.reduce((n, x) => n + x.lessons.length, 0), 'lesson')}</span></span></a>`).join('\n')}</div>
-</section>
+<div class="all">
+${parts.map((p) => `<section aria-labelledby="for-${p.id}"><h2 id="for-${p.id}">${p.name}</h2>
+<div class="subjects">${p.courses.map((c) => `<a class="card subject of-${c.id}" href="${c.id}/">${picture(c.picture)}<span class="what"><span class="title">${escape(c.title)}</span> <span class="dim">${escape(c.about)}</span> <span class="dim count" data-count="${c.id}/">${plural(c.chapters.reduce((n, x) => n + x.lessons.length, 0), 'lesson')}</span></span></a>`).join('\n')}</div></section>`).join('\n')}
+</div>
 </div>`;
 }
 
@@ -116,7 +118,15 @@ ${cards(g.chapters)}
 </section>`).join('\n') : `<div class="of-${course.id}">${cards(course.chapters)}</div>`}`;
 }
 
-export function lesson({ course, chapter, lesson: l, key, film }) {
+/** Lessons somewhere else than in this list's chapter: { lesson, chapter, key }. [here] is the chapter of the page. */
+const others = (id, name, list, here) => (list.length ? `<nav aria-labelledby="${id}"><h2 id="${id}">${name}</h2>
+<ul class="items">${list.map(({ lesson: l, chapter: c, key }) => `<li><a class="item" href="../../../${key}/"><span class="what"><span class="title">${escape(bare(l.title))}</span> <span class="dim">${[l.plain && escape(l.plain), c.id !== here.id && escape(bare(c.title))].filter(Boolean).join(' · ') || escape(bare(l.about))}</span></span>${icon('next')}</a></li>`).join('')}</ul></nav>
+` : '');
+/** Where to say that something is wrong: a new issue with the lesson's name and address in it, and nothing else. */
+const report = (l, address) => `https://github.com/mtwabpin/kolahal-learn/issues/new?title=${encodeURIComponent(`Something is wrong in "${bare(l.title)}"`)}&body=${encodeURIComponent(`Lesson: ${bare(l.title)}\nAddress: ${address}\n\nWhat is wrong:\n`)}`;
+
+/** before: the lessons it needs, from: those that need it, address: where the page is. */
+export function lesson({ course, chapter, lesson: l, key, film, before = [], from = [], address = key }) {
   return `<div class="sheet card">
 <div class="lesson-head"><a class="round" href="../../#${chapter.id}" aria-label="Back to ${escape(course.title)}: ${escape(bare(chapter.title))}">${icon('back')}</a>
 <div><p class="over">${escape(bare(chapter.title))}</p><h1>${escape(bare(l.title))}</h1>${l.plain ? `<p class="over">${escape(l.plain)}</p>` : ''}</div></div>
@@ -124,11 +134,12 @@ export function lesson({ course, chapter, lesson: l, key, film }) {
 <div id="words">${words(l)}</div>
 </div>
 <div class="beside">
-<nav aria-labelledby="in-chapter"><h2 id="in-chapter">In this chapter</h2>
+${others('before', 'Before this', before, chapter)}${others('from-here', 'From here', from, chapter)}<nav aria-labelledby="in-chapter"><h2 id="in-chapter">In this chapter</h2>
 ${items(chapter, '../', l)}</nav>
 <div class="foot-note">
 <p><button type="button" class="quiet" id="asking" hidden></button></p>
 ${film ? `<a class="quiet" href="../../../film/#${key}" data-whole>${icon('film')}Make a video</a>` : ''}
+<p><a class="quiet" href="${escape(report(l, address))}" rel="noreferrer">Something is wrong here</a></p>
 </div>
 </div>`;
 }
@@ -143,7 +154,26 @@ export const search = () => `<div class="page-head"><h1>Search</h1></div>
 ${SCRIPT}
 <form class="find" role="search">${icon('search')}<input type="search" id="find" name="q" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="A lesson or a word" aria-label="Search lessons and words"></form>
 <p class="lead" id="state" role="status">Titles of lessons, and the words they explain.</p>
-<div id="found"></div>`;
+<div id="found"></div>
+<p><a class="quiet" href="../words/">All words by letter</a></p>`;
+
+const KEY = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/^[^\p{L}\p{N}]+/u, '');
+/** Every word the lessons explain, by letter. [terms] are { term, sign, meaning, key, subject }. The signs of formulas, and what doesn't begin with a letter from a to z, come last. */
+export function allWords({ terms }) {
+  const list = terms.map((t) => ({ ...t, by: KEY(t.term) })).sort((a, b) => (a.by < b.by ? -1 : a.by > b.by ? 1 : 0)), times = new Map(), letters = new Map();
+  for (const t of list) {
+    times.set(t.by, (times.get(t.by) ?? 0) + 1);
+    const l = !t.sign && /^[a-z]/.test(t.by) ? t.by[0] : 'other';
+    if (!letters.has(l)) letters.set(l, []);
+    letters.get(l).push(t);
+  }
+  const all = [...letters].sort(([a], [b]) => (a === 'other') - (b === 'other') || (a < b ? -1 : 1)), name = (l) => (l === 'other' ? 'Signs' : l.toUpperCase());
+  return `<div class="page-head"><h1>All words</h1>
+<p class="lead">What the lessons explain, each word with its lesson.</p>
+<nav class="groups letters" aria-label="Letters">${all.map(([l]) => `<a href="#group-${l}">${name(l)}</a>`).join('')}</nav></div>
+${all.map(([l, of]) => `<section class="card all-words" aria-labelledby="group-${l}"><h2 id="group-${l}" tabindex="-1">${name(l)}</h2>
+<ul>${of.map((t) => `<li><a href="../${t.key}/"><b>${escape(t.term)}</b> ${times.get(t.by) > 1 ? `<i>${escape(t.subject)}</i> ` : ''}${escape(t.meaning)}</a></li>`).join('\n')}</ul></section>`).join('\n')}`;
+}
 
 export const you = () => `<div class="page-head"><h1>You</h1><p class="lead">What you have done is kept in this browser, and sent nowhere.</p></div>
 ${SCRIPT}
@@ -169,6 +199,8 @@ export const about = ({ courses }) => `<div class="page-head"><h1>About</h1></di
 <p>Kolahal is a launcher for Android. The same lessons are a plugin for it.</p>
 <h2>Sources and license</h2>
 <p>Every lesson names its sources at its foot. The texts, the drawings and the program are free under the MIT license: you may use, change and share them, as long as the license stays with them.</p>
+<h2>Words</h2>
+<p>All words that the lessons explain are <a href="../words/">on one page, by letter</a>.</p>
 <h2>The lessons</h2>
 <ul>${courses.map((c) => `<li><a href="../${c.id}/">${escape(c.title)}</a>: ${c.chapters.map((x) => escape(bare(x.title))).join(', ')}</li>`).join('')}</ul>
 </div>`;

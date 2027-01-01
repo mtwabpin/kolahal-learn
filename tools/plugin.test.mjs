@@ -11,7 +11,7 @@ const all = courses(), files = data(all);
 
 test('every lesson is a row of its subject, with its chapter', () => {
   const chapters = new Set(files['chapters.json'].map((c) => c.id)), seen = new Set();
-  for (const s of files['subjects.json']) {
+  for (const s of all) {
     for (const row of files[`${s.id}.json`]) {
       assert.ok(chapters.has(row.chapter), `${row.id}: no chapter ${row.chapter}`);
       assert.ok(!seen.has(row.id), `${row.id} is there twice: the plugin finds a lesson by its id alone`);
@@ -32,7 +32,8 @@ test("a chapter's drawings are one script, each under its name", () => {
   }
 });
 
-test('a file of data is small enough for the setup', () => {
+test('a file of data is small enough for the setup, and there are 20 at most', () => {
+  assert.ok(Object.keys(files).length <= 20, `${Object.keys(files).length} files`);
   for (const [name, rows] of Object.entries(files)) assert.ok(JSON.stringify(rows).length < 8e6, `${name} is too large`);
 });
 
@@ -42,6 +43,7 @@ test('every file that the plugin names is there', () => {
     const { to } = plugin(out), code = readFileSync(join(to, 'learn.js'), 'utf8'), named = (k) => [...code.matchAll(new RegExp(`^// @${k} (.*)`, 'gm'))].flatMap((m) => m[1].split(', '));
     for (const f of named('web')) assert.ok(existsSync(join(to, 'web', f)), f);
     for (const f of named('data')) assert.ok(existsSync(join(to, 'data', f)), f);
+    for (const f of named('modules')) assert.ok(existsSync(join(to, 'modules', `${f}.js`)), f);
     assert.ok(named('web').includes('young.js'));
   } finally { rmSync(out, { recursive: true, force: true }); }
 });

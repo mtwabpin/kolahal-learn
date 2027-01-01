@@ -1,37 +1,11 @@
-// The plugin itself (plugin/learn.js), run as Kolahal runs it: with a database and a store that stay, and stand-ins for what it shows. Node's own SQLite is the
-// database. What is looked at: that a lesson counts without an answer, and that nothing asks anything once questions are turned off.
+// The plugin itself (plugin/learn.js) on the stand-in phone of tools/phone.mjs. What is looked at: that a lesson counts without an answer, and that nothing
+// asks anything once questions are turned off.
 import { strict as is } from 'node:assert';
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { join } from 'node:path';
 import { test } from 'node:test';
-import { ROOT, courses } from './data.mjs';
-import { data } from './plugin.mjs';
+import { courses } from './data.mjs';
+import { phone } from './phone.mjs';
 
-const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite');
-const all = courses(), files = data(all), code = readFileSync(join(ROOT, 'plugin/learn.js'), 'utf8'), module = { exports: {} };
-new Function('module', readFileSync(join(ROOT, 'shared/progress.js'), 'utf8'))(module);
-
-/** A phone with the plugin: run(line) gives what it showed, as { page, widget, log }. */
-function phone() {
-  const sql = new DatabaseSync(':memory:'), kept = new Map();
-  sql.exec("ATTACH ':memory:' AS data");
-  const db = {
-    exec: (text, values = []) => { sql.prepare(text).run(...values); },
-    query: (text, values = []) => sql.prepare(text).all(...values),
-    load(name, text, columns) { const s = sql.prepare(text); for (const row of files[name]) s.run(...columns.map((c) => (typeof row[c] === 'object' ? JSON.stringify(row[c]) : typeof row[c] === 'boolean' ? Number(row[c]) : row[c]))); },
-    transaction: (act) => act(),
-  };
-  const store = { get: (k) => kept.get(k) ?? null, set: (k, v) => { if (v === null) kept.delete(k); else kept.set(k, v); } };
-  const run = (line = '', event = { name: 'page' }) => {
-    const args = line.split(' ').filter(Boolean), said = { log: [] };
-    new Function('db', 'store', 'event', 'args', 'argline', 'page', 'widget', 'log', 'fmt', 'setup', 'require', code)(db, store, event, args, line,
-      { show: (p) => { said.page = p; return true; } }, { show: (w) => { said.widget = w; } }, (...t) => said.log.push(...t), { color: (_, t) => t, table: (r) => JSON.stringify(r) }, { step() {} }, () => module.exports);
-    return said;
-  };
-  run('', { name: 'setup' });
-  return { run, store, db };
-}
+const all = courses();
 const school = all.find((s) => s.id !== 'first').chapters[0].lessons, [one, two] = school, small = all.find((s) => s.id === 'first').chapters[0].lessons[0];
 /** What the page of a lesson keeps when it is done, and again with its answers: see lessons/lesson.html. */
 const does = (p, lesson, results, ago = 0) => p.store.set('answers', JSON.stringify({ learner: 1, at: Date.now() - ago * 864e5, lesson: lesson.id, results: results.map((r, i) => [i, r]) }));

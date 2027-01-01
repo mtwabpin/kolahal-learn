@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { THEMES } from '../site/colors.mjs';
 import { words } from '../site/words.mjs';
-import { lessons } from './data.mjs';
+import { FOR, courses, lessons } from './data.mjs';
 import { build } from './site.mjs';
 
 const top = mkdtempSync(join(tmpdir(), 'learn-test-')), out = join(top, 'learn'), URL_ = 'https://example.org/learn/', made = build({ out, url: URL_ });
@@ -16,12 +16,15 @@ const all = readdirSync(out, { recursive: true }).filter((f) => statSync(join(ou
 const pages = all.filter((f) => f.endsWith('.html') && !f.startsWith('film/')).map((f) => ({ f, html: readFileSync(join(out, f), 'utf8') }));
 const values = (html, name) => [...html.matchAll(new RegExp(`\\s${name}="([^"]*)"`, 'g'))].map((m) => m[1].replace(/&amp;/g, '&'));
 
+/** The one way out of the site: to say that something is wrong in a lesson. */
+const REPORT = 'https://github.com/mtwabpin/kolahal-learn/issues/new?';
 test('every link leads to a file', () => {
   const ids = new Map(pages.map(({ f, html }) => [f, new Set(values(html, 'id'))]));
   for (const { f, html } of pages) {
     const canonical = /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1];
     for (const link of [...values(html, 'href'), ...values(html, 'src'), ...values(html, 'data-next'), ...[...html.matchAll(/url=([^"]+)"/g)].map((m) => m[1])]) {
       if (link === canonical || link.startsWith('#') && ids.get(f).has(link.slice(1))) continue;
+      if (link.startsWith(REPORT)) continue;
       const to = new URL(link, URL_ + f.replace(/index\.html$/, ''));
       is.ok(to.href.startsWith(URL_), `${f}: ${link} leaves the site`);
       let path = decodeURIComponent(to.pathname.slice(new URL(URL_).pathname.length));
@@ -95,6 +98,49 @@ test('first steps come first, and the home page is about the school subjects', (
   is.equal(/class="card subject of-([\w-]+)/.exec(html)[1], 'first');
   is.doesNotMatch(/<h1>([^<]*)/.exec(html)[1], /first steps/i);
   is.match(html, /grades 1 and 2/);
+});
+test('the first page has every subject once, under whom it is for', () => {
+  const html = readFileSync(join(out, 'index.html'), 'utf8'), shown = [...html.matchAll(/class="card subject of-([\w-]+)"/g)].map((m) => m[1]), there = new Set(made.lessons.map((l) => l.key.split('/')[0]));
+  is.deepEqual([...shown].sort(), [...there].sort());
+  const headings = [...html.matchAll(/<h2 id="for-(\w+)">/g)].map((m) => m[1]), wanted = FOR.map(([id]) => id).filter((id) => courses().some((c) => there.has(c.id) && (c.for ?? 'everyone') === id));
+  is.deepEqual(headings, wanted);
+});
+test('a lesson names what it needs and what builds on it, and nothing where there is nothing', () => {
+  const there = new Set(made.lessons.map((l) => l.key)), every = lessons().filter((l) => there.has(l.key)), read = (key) => readFileSync(join(out, key, 'index.html'), 'utf8');
+  const part = (html, id) => [...(new RegExp(`<nav aria-labelledby="${id}">.*?</nav>`, 's').exec(html)?.[0] ?? '').matchAll(/href="\.\.\/\.\.\/\.\.\/([^"]+)\/"/g)].map((m) => m[1]);
+  const keys = new Map(every.map((l) => [l.lesson.id, l.key]));
+  for (const { key, lesson } of every) {
+    const html = read(key), on = every.filter((l) => l.lesson.needs?.includes(lesson.id)).map((l) => l.key), shown = part(html, 'from-here');
+    is.deepEqual(part(html, 'before'), (lesson.needs ?? []).map((id) => keys.get(id)).filter(Boolean), key);
+    is.equal(shown.length, Math.min(4, on.length), key);
+    is.ok(shown.every((k) => on.includes(k)), key);
+    is.equal(html.includes('>From here<'), on.length > 0, key);
+  }
+});
+test('a lesson has a link to say that something is wrong, with its title and address in it and nothing else', () => {
+  const there = new Set(made.lessons.map((l) => l.key));
+  for (const { key, lesson } of lessons().filter((l, i) => i % 50 === 0 && there.has(l.key))) {
+    const links = values(readFileSync(join(out, key, 'index.html'), 'utf8'), 'href').filter((h) => h.startsWith(REPORT));
+    is.equal(links.length, 1, key);
+    const asked = new URL(links[0]).searchParams;
+    is.deepEqual([...asked.keys()], ['title', 'body']);
+    is.ok(asked.get('body').includes(`${URL_}${key}/`) && asked.get('title').startsWith('Something is wrong in "'), lesson.id);
+  }
+});
+test('the page of all words has each one once for each lesson, in order, with its subject where there are more', () => {
+  const html = readFileSync(join(out, 'words/index.html'), 'utf8'), rows = [...html.matchAll(/<li><a href="\.\.\/([^"]+)\/"><b>(.*?)<\/b> (?:<i>(.*?)<\/i> )?/g)], there = new Set(made.lessons.map((l) => l.key)), count = lessons().filter((l) => there.has(l.key)).reduce((n, { lesson: l }) => n + (l.name.terms ?? []).length, 0);
+  is.equal(rows.length, count);
+  const times = new Map();
+  for (const [, , term] of rows) times.set(term.toLowerCase(), (times.get(term.toLowerCase()) ?? 0) + 1);
+  for (const [, key, term, subject] of rows) if (times.get(term.toLowerCase()) > 1) is.ok(subject, `${term} in ${key}`);
+  const letters = [...html.matchAll(/<h2 id="group-(\w+)"/g)].map((m) => m[1]);
+  is.deepEqual(letters, [...letters].sort((a, b) => (a === 'other') - (b === 'other') || (a < b ? -1 : 1)));
+  for (const f of ['search/index.html', 'about/index.html']) is.ok(values(readFileSync(join(out, f), 'utf8'), 'href').includes('../words/'), f);
+});
+test('what only the search loads is on no other page, and not kept before it is used', () => {
+  const sw = readFileSync(join(out, 'sw.js'), 'utf8');
+  is.doesNotMatch(sw, /find\.json|texts\.json|app\/search\./);
+  for (const { f, html } of pages) is.doesNotMatch(html, /find\.json|texts\.json|app\/search\./, f);
 });
 test('a page teaches first: its questions are at the very end, and nothing before them asks', () => {
   for (const { key, lesson } of lessons()) {

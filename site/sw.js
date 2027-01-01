@@ -27,11 +27,11 @@ addEventListener('message', (event) => {
   event.waitUntil(caches.open(KEPT).then((cache) => Promise.allSettled(event.data.filter((u) => typeof u === 'string' && u.startsWith(BASE.href) && !u.startsWith(full('film/')) && !u.endsWith('/sw.js')).map((u) => keep(cache, u)))));
 });
 
-/** Drops the files that no kept page and no kept data names any more. */
+/** Drops the files that no kept page, no kept data and not the program name any more. */
 async function tidy() {
   const cache = await caches.open(KEPT), all = await cache.keys(), files = all.filter((r) => fixed(new URL(r.url))), needed = new Set(FILES.map(full));
   let texts = '';
-  for (const r of all) if (/\/$|\.json$/.test(new URL(r.url).pathname)) texts += await (await cache.match(r)).text();
+  for (const r of all) if (/\/$|\.json$/.test(new URL(r.url).pathname) || (needed.has(r.url) && /\/site\.\w+\.js$/.test(r.url))) texts += await (await cache.match(r)).text();
   for (const r of files) if (!needed.has(r.url) && !texts.includes(r.url.slice(BASE.href.length))) await cache.delete(r);
 }
 
