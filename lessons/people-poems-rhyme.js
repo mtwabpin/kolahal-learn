@@ -1,6 +1,6 @@
 // Four lines to put in another order. The letters follow the sound of the last word, and the bows join what rhymes.
 visual('people-poems-rhyme', (stage) => {
-  const LAST = [['Soon it is late at', 'night', 'ite'], ['I tie a tail to my', 'kite', 'ite'], ['Somewhere a clock strikes', 'eight', 'ate']];
+  const LAST = [['Soon it is late at', 'night', 'ite', 'light'], ['I tie a tail to my', 'kite', 'ite', 'light'], ['Somewhere a clock strikes', 'eight', 'ate', 'late']];
   const LINES = { s: ['The rain runs down the', 'street', 'eet'], f: ['I hear the sound of', 'feet', 'eet'], l: ['A lamp gives yellow', 'light', 'ite'] };
   const X = 8, WIDE = 262, HIGH = 54, Y = (i) => 34 + i * 62, COLORS = { eet: 'a', ite: 'b', ate: 'c' }, NAMES = { AABB: 'in pairs', ABAB: 'in turn', ABBA: 'one inside the other' };
   let order = [...'sfln'], last = 0, drag = null;
@@ -29,7 +29,7 @@ visual('people-poems-rhyme', (stage) => {
     }
     const scheme = marks.join('');
     all.add('text', { x: X + 4, y: 280, class: 'strong' }, `${scheme}${NAMES[scheme] ? `: ${NAMES[scheme]}` : ''}`);
-    all.add('text', { x: 350, y: 280, class: `${COLORS[LAST[last][2]]} end` }, `${LAST[last][1]}: "${LAST[last][2]}"`);
+    all.add('text', { x: 350, y: 280, class: `${COLORS[LAST[last][2]]} end` }, `${LAST[last][1]}: as in "${LAST[last][3]}"`);
   });
   const put = (k, i) => { const rest = order.filter((o) => o !== k); rest.splice(i, 0, k); order = rest; };
   for (const k of 'sfln') {
