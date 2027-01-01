@@ -1,0 +1,947 @@
+{
+  "id": "hard-problems",
+  "title": "Hard problems",
+  "about": "What to do when nobody knows a way that is always quick",
+  "level": "Grades 11 and up",
+  "lessons": [
+    {
+      "id": "hard-yes-and-no",
+      "title": "A yes is shown, a no is proven",
+      "about": "Six weights, two sides, and a split that isn't there",
+      "minutes": 5,
+      "plain": "Partition problem, NP and co-NP",
+      "also": [
+        "partition problem",
+        "subset sum",
+        "co-np",
+        "certificate",
+        "np-complete",
+        "exhaustive search",
+        "fair split"
+      ],
+      "needs": [
+        "limits-check"
+      ],
+      "guess": {
+        "ask": "A heap of 40 stones of different weights is to be split into two halves of equal weight. Ann says that she has found a way, Ben says that there is none. Who can show you more quickly that it is so?",
+        "options": [
+          "Ann: she shows her split",
+          "Ben: he shows a split that isn't equal",
+          "Neither: you have to try everything in both cases"
+        ],
+        "right": 0,
+        "then": "One equal split shows that Ann is right. One that isn't equal shows nothing: another one could be. Ben needs a reason that holds for all splits."
+      },
+      "move": {
+        "visual": "programming-hard-split",
+        "say": "Six weights, each [a:over] or [b:under] the line. Tap a weight to move it to the other side. Each split that you try leaves a dot at its difference.",
+        "tasks": [
+          {
+            "check": "even",
+            "ask": "Make both sides equally heavy.",
+            "done": "Both sides weigh 38. Whoever doubts it can add up the two sides and is convinced in a few seconds."
+          },
+          {
+            "check": "near",
+            "ask": "Take the second set: one weight is now 6 in place of 10. Find a split with a difference of only 2.",
+            "done": "37 and 35. Is there one with 0? That you haven't found one doesn't answer it."
+          },
+          {
+            "check": "all",
+            "ask": "Let the machine try all splits of the second set.",
+            "done": "None of the 32 splits has the difference 0. Now the no is proven, but it took all of them."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A yes has a short proof: the split itself. That is what puts a question into **NP**. For a no, such a short proof is missing here. Sometimes there is one: if the total is odd, no even split exists. But nobody knows a kind of short proof that works for every set of weights.",
+          "Trying everything does work, and each further weight doubles the splits: 6 weights have 32, and 30 have more than 500 million. Nobody knows a way that is quick for every set of weights. Nobody has proven either that there is none."
+        ],
+        "formula": "\\text{splits of } n \\text{ weights} = 2^{n-1}",
+        "terms": [
+          [
+            "co-NP",
+            "The questions for which each no has a proof that can be checked quickly"
+          ]
+        ],
+        "more": [
+          "A split and its mirror image count as one, so it is $2^{n-1}$ and not $2^n$.",
+          "If the weights are small whole numbers, a table as in \"[[remember-pack]]\" finds the answer quickly, yes or no. It gets hard when there are many weights and their numbers have many digits.",
+          "Whether every no in NP has a short proof too is open, like \"P or NP\". Most who study it think not. What P and NP are is in \"[[limits-check]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Five weights are to be split into two sides, over and under a line. A split and its mirror image count as one. How many splits are there?",
+          "number": 16,
+          "hint": "Each weight has two places. Then halve the number.",
+          "why": "$2^5 = 32$, and half of it is 16."
+        },
+        {
+          "ask": "The weights 3, 5, 8, 9 and 12 are to be split into two equally heavy sides. What shows at once that it can't be done?",
+          "options": [
+            "Their number is odd",
+            "Their total is odd",
+            "The largest is heavier than the smallest"
+          ],
+          "right": 1,
+          "why": [
+            "Five weights can have an even split: 1, 1, 1, 1 and 4 do.",
+            "The total is 37. Two equal sides of whole numbers always have an even total.",
+            "That is so for almost every set, also for those that can be split."
+          ]
+        },
+        {
+          "ask": "Somebody tried 1000 splits of 30 weights by chance. None was even. What is known?",
+          "options": [
+            "There is no even split",
+            "An even split is there, but rare",
+            "There may be one or not"
+          ],
+          "right": 2,
+          "why": [
+            "There are more than 500 million splits. The even one could be among the others.",
+            "That it is there has not been shown.",
+            "A search that isn't complete can show a yes, but not a no."
+          ]
+        },
+        {
+          "ask": "Which of these claims can be shown by a single example?",
+          "options": [
+            "These towns can be visited in less than 100 km",
+            "No tour through these towns is under 100 km",
+            "Every tour through these towns is over 100 km"
+          ],
+          "right": 0,
+          "why": [
+            "One tour of 98 km is enough, and adding it up is quick.",
+            "One tour says nothing about all the others.",
+            "This speaks of every tour, so one isn't enough."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The weights 2, 3, 4, 6 and 9 are split into two sides of equal weight. How heavy is each side?",
+          "number": 12,
+          "hint": "Add up all weights first.",
+          "why": "The total is 24, so each side is 12: 9 + 3 and 6 + 4 + 2."
+        },
+        {
+          "ask": "A machine tries all splits of 20 weights into two sides in 1 second. How many seconds does it need for 25 weights?",
+          "number": 32,
+          "hint": "Each further weight doubles the splits.",
+          "why": "Five more weights: 2 · 2 · 2 · 2 · 2 = 32.",
+          "unit": "s"
+        },
+        {
+          "ask": "The weights 5, 6, 7 and 8 go to two sides, one of them may be empty. What is the smallest difference that is possible?",
+          "number": 0,
+          "hint": "What is half of the total?",
+          "why": "The total is 26, and 5 + 8 = 13 = 6 + 7."
+        },
+        {
+          "ask": "All weights are even numbers, and half of their total is odd. Can they be split into two equally heavy sides?",
+          "options": [
+            "Yes, always",
+            "No, never",
+            "It depends on the weights"
+          ],
+          "right": 1,
+          "why": [
+            "Each side would have to weigh an odd number, out of even weights.",
+            "Even numbers added up are even, but each side would have to be odd. So here a no has a short proof.",
+            "For every such set the same reason holds."
+          ]
+        },
+        {
+          "ask": "What does it take to check the claim that an even split of 50 weights exists, if somebody hands you one?",
+          "options": [
+            "About 50 additions",
+            "About $2^{50}$ splits",
+            "It can't be checked"
+          ],
+          "right": 0,
+          "why": [
+            "Add up each side, see that every weight is there once, and compare.",
+            "That many there are to search. To check one, you don't need the others.",
+            "Adding up the two sides is enough."
+          ]
+        },
+        {
+          "ask": "A puzzle is in NP. What can't be said from that alone?",
+          "options": [
+            "That a solution can be checked quickly",
+            "That a missing solution can be shown quickly",
+            "That trying everything would find a solution if there is one"
+          ],
+          "right": 1,
+          "why": [
+            "That is exactly what NP says.",
+            "NP speaks of the yes only. Whether each no has a short proof is open.",
+            "The solutions are of limited size, so they can all be tried, if there is time enough."
+          ]
+        }
+      ],
+      "keep": "A yes is shown by one example. A no needs a reason that holds for all cases, and often nobody knows a short one.",
+      "sources": [
+        "Wikipedia: Partition problem",
+        "Wikipedia: Co-NP",
+        "Jeff Erickson: Algorithms, chapter 12, NP-Hardness"
+      ]
+    },
+    {
+      "id": "hard-three-dresses",
+      "title": "One riddle in three dresses",
+      "about": "Guards, guests and a team: the same seven points",
+      "minutes": 5,
+      "plain": "Vertex cover, independent set, clique",
+      "also": [
+        "vertex cover",
+        "independent set",
+        "clique",
+        "clique problem",
+        "reduction",
+        "complement graph",
+        "karp"
+      ],
+      "needs": [
+        "limits-same",
+        "networks-handshakes"
+      ],
+      "guess": {
+        "ask": "A museum has 20 rooms. 12 guards are enough to watch every corridor from one of its ends, and fewer are not. Now rooms are wanted of which no two are joined by a corridor. How many can there be at most?",
+        "options": [
+          "8",
+          "10",
+          "12"
+        ],
+        "right": 0,
+        "then": "The rooms without a guard are such rooms: if two of them were joined, their corridor would have no guard. And with more than 8 of them, fewer than 12 guards would do."
+      },
+      "move": {
+        "visual": "programming-hard-guards",
+        "say": "Seven rooms, joined by corridors. A guard in a room watches all corridors that end there. Tap rooms to put a [b:guard] in or take one out.",
+        "tasks": [
+          {
+            "check": "watch",
+            "ask": "Watch every corridor, with at most 5 guards.",
+            "done": "Every corridor has a guard at one end at least. So no corridor joins two rooms that are both without one."
+          },
+          {
+            "check": "four",
+            "ask": "Do it with only 4 guards.",
+            "done": "Four is the smallest number here. Three rooms are left without a guard, and no corridor joins two of them."
+          },
+          {
+            "check": "guests",
+            "ask": "Take the second riddle. A line now joins two who quarrel. Invite 3 guests without a quarrel.",
+            "done": "Those who are invited are the points that had no guard. To need few guards and to have many guests is the same riddle."
+          },
+          {
+            "check": "team",
+            "ask": "Take the third riddle. Now a line joins each two who were not joined before: they know each other.",
+            "done": "The same three again. No two of them were joined before, so now each two are: a team in which all know each other."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The three riddles are famous under other names: **vertex cover** (few [b:guards] for all lines), **independent set** (many [d:guests] without a line between them) and **clique** (many points, each joined to [a:each other]).",
+          "To get from one to the other, you swap the points that are picked with the others, or the lines that are there with those that aren't. Both are done quickly. So a quick way for one would be a quick way for all three. All three are **NP-complete**: nobody knows a way that is always quick."
+        ],
+        "formula": "\\b{\\text{fewest guards}} + \\d{\\text{most guests}} = n",
+        "terms": [
+          [
+            "Reduction",
+            "A quick recipe that turns each riddle of one kind into one of another kind"
+          ]
+        ],
+        "more": [
+          "How a riddle about switches turns into one about points is in \"[[limits-same]]\".",
+          "Strictly speaking, the questions that are NP-complete have a yes or no: \"do 4 guards do?\"",
+          "A dress can matter for answers that are only good enough. For guards there is a quick way that never takes more than twice the fewest. For guests, no quick way can promise a fixed share of the most, such as half or a hundredth, unless P = NP."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a net of 15 points, 9 is the smallest number of points that touch every line. How many points can be picked at most, so that no line joins two of them?",
+          "number": 6,
+          "hint": "Which points are left when the 9 are taken away?",
+          "why": "15 − 9 = 6."
+        },
+        {
+          "ask": "A network has 10 points, and a line between two people who know each other. You look for the largest group in which all know each other. Your program only finds the largest group without any line. What do you give it?",
+          "options": [
+            "The same network",
+            "A network with the missing lines only",
+            "A network without lines"
+          ],
+          "right": 1,
+          "why": [
+            "Then you get people of whom no two know each other.",
+            "No line in the new network means a line in the old one: those two know each other.",
+            "Then it would pick all ten."
+          ]
+        },
+        {
+          "ask": "Among 7 points there are 21 pairs. 10 of them are joined by a line. Now each pair that is joined is parted, and each other pair joined. How many lines are there?",
+          "number": 11,
+          "hint": "Each pair has a line either before or after.",
+          "why": "21 − 10 = 11."
+        },
+        {
+          "ask": "A guard in a room watches the corridors that end there. Two rooms without a guard are joined by a corridor. What follows?",
+          "options": [
+            "There are too many guards",
+            "This corridor isn't watched",
+            "The corridor is watched twice"
+          ],
+          "right": 1,
+          "why": [
+            "The number of guards says nothing about this corridor.",
+            "A corridor is watched from its ends only, and there is no guard at either.",
+            "It would be with a guard at each end."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Four rooms in a ring: each is joined to the next, and the last to the first. How many guards are needed at least, so that each of the 4 corridors has a guard at one end?",
+          "number": 2,
+          "hint": "How many corridors does one guard watch?",
+          "why": "Each guard watches two corridors, so two are needed. Two opposite rooms do it."
+        },
+        {
+          "ask": "Five points in a ring, each joined to the next one. How many can be picked at most, so that no two of them are joined?",
+          "number": 2,
+          "hint": "Go round the ring and leave out each neighbor.",
+          "why": "After two points, each of the others is a neighbor of one of them. With three, two would be neighbors."
+        },
+        {
+          "ask": "Six points, each joined to each other one. How many points are needed at least to touch every line?",
+          "number": 5,
+          "hint": "What if two points were left out?",
+          "why": "If two were left out, the line between them would have neither. So only one can be left out."
+        },
+        {
+          "ask": "Exams are points, and a line joins two that have a student in common. Which exams can be held at the same time?",
+          "options": [
+            "Points that are all joined to each other",
+            "Points of which no two are joined",
+            "Points that touch every line"
+          ],
+          "right": 1,
+          "why": [
+            "These are the ones of which no two can be at the same time.",
+            "No student would have to be in two rooms.",
+            "Two of them may be joined, and then a student has both."
+          ]
+        },
+        {
+          "ask": "You have the fewest points that touch every line of a network. Now you want the most points with no line between any two. How much work is that?",
+          "options": [
+            "As much as solving the riddle anew",
+            "Very little: take all the other points",
+            "It can't be done"
+          ],
+          "right": 1,
+          "why": [
+            "The hard part is done already.",
+            "The points that were not picked are the answer.",
+            "It works for every network."
+          ]
+        },
+        {
+          "ask": "A program picks points that touch every line of a network. Of 100 points 90 are needed, and it takes 95. Those left over have no line between them. How large is their group, beside the largest of this kind?",
+          "options": [
+            "Half as large as the largest",
+            "Nearly as large as the largest",
+            "Exactly as large as the largest"
+          ],
+          "right": 0,
+          "why": [
+            "5 points are left, where 10 would be possible. A small error in one dress is a large one in the other.",
+            "The points picked are only about 6% too many. But of the others, half are missing.",
+            "With 95 points picked only 5 are left, and 10 would be possible."
+          ]
+        }
+      ],
+      "keep": "The points that touch every line, and those with no line between them, are two sides of one riddle. Solve one, and you have the other.",
+      "sources": [
+        "Wikipedia: Vertex cover",
+        "Wikipedia: Independent set (graph theory)",
+        "Jeff Erickson: Algorithms, chapter 12, NP-Hardness"
+      ]
+    },
+    {
+      "id": "hard-quick-plan",
+      "title": "A quick plan with a promise",
+      "about": "Put six jobs in order, and make a simple rule look bad",
+      "minutes": 5,
+      "plain": "List scheduling",
+      "also": [
+        "list scheduling",
+        "load balancing",
+        "makespan",
+        "approximation algorithm",
+        "graham",
+        "identical machines",
+        "longest processing time first",
+        "greedy"
+      ],
+      "needs": [
+        "greedy-coins",
+        "limits-tour"
+      ],
+      "guess": {
+        "ask": "Three printers, and a pile of jobs. Each job goes to the printer that is free first. Nobody plans ahead. How much later than with the best plan can it all be done?",
+        "options": [
+          "There is no limit",
+          "Less than twice as late",
+          "It is always as early as with the best plan"
+        ],
+        "right": 1,
+        "then": "While the last job waits, all printers are busy. So it begins before the best plan would be done, and it is itself no longer than the best plan. Together that is less than twice."
+      },
+      "move": {
+        "visual": "programming-hard-jobs",
+        "say": "Six jobs wait in a row. The first in the row goes to the machine that is free first, then the next. Pull a job to another place in the row, and see when all is done.",
+        "tasks": [
+          {
+            "check": "nine",
+            "ask": "Make the plan bad: all done only after 9 hours or more.",
+            "done": "The rule is the same, and so are the jobs. Only their order is another."
+          },
+          {
+            "check": "ten",
+            "ask": "Make it as bad as it can be: 10 hours.",
+            "done": "The three machines shared the small jobs evenly, and then the longest one came. For three machines the rule can't do worse than this, compared with the best."
+          },
+          {
+            "check": "best",
+            "ask": "Now find an order with which all is done after 6 hours.",
+            "done": "No plan is shorter: there are 18 hours of work for 3 machines, and job E alone takes 6."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "To find the [d:best] plan is a hard problem: for many jobs, nobody knows a way that is always quick. The rule \"next job to the machine that is free first\" takes no time at all, and it has a **promise**.",
+          "Look at the job that ends last. Until it began, all machines were busy. So it began no later than the machines would be done with all other jobs, shared evenly. That is less than the best plan takes. And no plan is shorter than this one job. Together: less than twice the best. For 3 machines the exact limit is 5/3."
+        ],
+        "formula": "\\frac{\\text{quick plan}}{\\d{\\text{best plan}}} \\le 2 - \\frac{1}{m}",
+        "terms": [
+          [
+            "$m$",
+            "The number of machines"
+          ],
+          [
+            "Approximation",
+            "A method with a promise how far from the best its result can be"
+          ]
+        ],
+        "more": [
+          "Put the longest jobs first, and the promise gets better: at most 4/3 of the best, less 1/(3m). For three machines that is 11/9.",
+          "The promise holds when jobs don't depend on each other and all machines are alike. Ronald Graham proved it in the 1960s, one of the first promises of this kind.",
+          "Another promise is in \"[[limits-tour]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Two machines, and jobs of 2, 2 and 4 hours in this order. Each job goes to the machine that is free first. After how many hours is all done?",
+          "number": 6,
+          "hint": "When is the first machine free for the 4 hours?",
+          "why": "Both machines have 2 hours. Then the long job runs from 2 to 6. The best plan would take 4.",
+          "unit": "h"
+        },
+        {
+          "ask": "Four machines have 40 hours of work in all, and the longest job takes 13 hours. What is certain about the best plan?",
+          "options": [
+            "It takes 10 hours exactly",
+            "It takes 13 hours at least",
+            "It takes 53 hours at most, and nothing more is known"
+          ],
+          "right": 1,
+          "why": [
+            "10 would be the even share. But one job alone takes longer.",
+            "The job of 13 hours has to run on one machine, from its beginning to its end.",
+            "That it takes 13 at least is known too."
+          ]
+        },
+        {
+          "ask": "What is the promise of a quick method good for, if the best plan isn't known?",
+          "options": [
+            "You know how far off the plan can be at most",
+            "You know that the plan is the best",
+            "You know how long the best plan takes"
+          ],
+          "right": 0,
+          "why": [
+            "Without ever seeing the best plan, you know that at most so much can be gained.",
+            "It may be, but the promise doesn't say so.",
+            "You only know a range for it."
+          ]
+        },
+        {
+          "ask": "A quick plan takes 15 hours. Its method promises at most 1.5 times the best. How many hours does the best plan take at least?",
+          "number": 10,
+          "hint": "What number, times 1.5, gives 15?",
+          "why": "15 ÷ 1.5 = 10.",
+          "unit": "h"
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Three machines have jobs of 5, 4, 4, 2, 2 and 1 hours. What is the shortest time in which all can be done?",
+          "number": 6,
+          "hint": "Add up all hours, and share them among three.",
+          "why": "18 ÷ 3 = 6, and it can be done: 5 + 1, 4 + 2 and 4 + 2.",
+          "unit": "h"
+        },
+        {
+          "ask": "The limit for the rule is 2 − 1/m times the best plan, with m machines. What is the limit for 2 machines?",
+          "number": 1.5,
+          "hint": "Put 2 in the place of m.",
+          "why": "2 − 1/2 = 1.5."
+        },
+        {
+          "ask": "Two machines, and jobs of 6, 5, 4 and 3 hours in this order. Each job goes to the machine that is free first. After how many hours is all done?",
+          "number": 9,
+          "hint": "The first two go to different machines. Which of them is free first?",
+          "why": "6 on the first, 5 and 4 on the second, until hour 9. At hour 6 the first takes the 3, until hour 9.",
+          "unit": "h"
+        },
+        {
+          "ask": "Which order of the jobs helps the rule \"next job to the machine that is free first\" most often?",
+          "options": [
+            "Long jobs first",
+            "Short jobs first",
+            "Long and short by turns"
+          ],
+          "right": 0,
+          "why": [
+            "The short ones then fill the gaps at the end.",
+            "Then a long job may begin last and stick out.",
+            "Then a long job can still come near the end."
+          ]
+        },
+        {
+          "ask": "Each job in a row goes to the machine that is free first. Why can't the last job begin after the time that the best plan takes?",
+          "options": [
+            "Until it begins all machines are busy, with work that the best plan has too",
+            "The last job in the row is always the shortest one of all",
+            "The rule looks for the best plan first, and keeps to it"
+          ],
+          "right": 0,
+          "why": [
+            "If all m machines were busy for longer than the best plan, they would have done more than all the work.",
+            "It can be the longest. Then the plan is at its worst.",
+            "The rule doesn't know the best plan."
+          ]
+        },
+        {
+          "ask": "A method was always within 5% of the best in 200 tests. What is missing for a promise?",
+          "options": [
+            "A faster computer",
+            "A proof that holds for every case",
+            "A few more tests"
+          ],
+          "right": 1,
+          "why": [
+            "How fast it runs says nothing about the results.",
+            "The next case could be one that is bad for the method.",
+            "However many there are, they are not all cases."
+          ]
+        }
+      ],
+      "keep": "Give each job to the machine that is free first: on equal machines that never takes twice as long as the best plan.",
+      "sources": [
+        "R. L. Graham: Bounds on Multiprocessing Timing Anomalies. SIAM Journal on Applied Mathematics, 1969",
+        "Wikipedia: List scheduling",
+        "Wikipedia: Longest-processing-time-first scheduling"
+      ]
+    },
+    {
+      "id": "hard-step-by-step",
+      "title": "Better step by step, and stuck",
+      "about": "Untangle a tour by hand, and learn why it isn't the best",
+      "minutes": 5,
+      "plain": "Local search, 2-opt",
+      "also": [
+        "2-opt",
+        "local search",
+        "local optimum",
+        "local minimum",
+        "hill climbing",
+        "traveling salesman",
+        "random restart",
+        "simulated annealing"
+      ],
+      "needs": [
+        "limits-tour"
+      ],
+      "guess": {
+        "ask": "A tour through some towns can't be made shorter by changing any two of its roads. What is known about it?",
+        "options": [
+          "It is the shortest of all",
+          "No tour like it with one such change is shorter",
+          "It is at most 1% longer than the shortest"
+        ],
+        "right": 1,
+        "then": "Only the near neighbors of the tour were looked at. One that differs in three or more roads can still be shorter."
+      },
+      "move": {
+        "visual": "programming-hard-untangle",
+        "say": "A round tour through nine towns, full of detours. Pull from one town to another to join the two. The tour changes if that makes it shorter, and else stays as it is.",
+        "tasks": [
+          {
+            "check": "shorter",
+            "ask": "Get the tour down to 112 km or less. Places where roads cross are a good start.",
+            "done": "Each pull took two roads out and put two others in. Where two roads cross on a flat map, one such change always makes the tour shorter."
+          },
+          {
+            "check": "stuck",
+            "ask": "Go on until no single pull helps.",
+            "done": "No change of two roads makes it shorter now. That alone doesn't show that it is the shortest tour."
+          },
+          {
+            "check": "best",
+            "ask": "The shortest tour has 97 km. If yours is longer, take another start, and go on again.",
+            "done": "The shortest of all. Where you end depends on where you start, so it pays to try several starts."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is **local search**: take any answer, look at all small changes, and make one that helps. Repeat until none does. Then you are at a [b:local optimum]: no neighbor is better, but it is perhaps not the [d:best of all]. Here the small change is to swap two roads for two others.",
+          "Chance helps to get away: begin again at another tour, or now and then take a step that makes it worse. Both are used for tours, or to plan which job runs on which machine. How near to the best they get isn't known beforehand, but they often give good answers in a short time."
+        ],
+        "terms": [
+          [
+            "Local optimum",
+            "An answer that no small change makes better"
+          ],
+          [
+            "2-opt",
+            "The name of this change: two roads out, two in, and the part between them runs the other way"
+          ]
+        ],
+        "more": [
+          "The drawing knows the shortest tour because it has looked at all combinations. For nine towns that is quick, and for hundreds of them hopeless in this way.",
+          "When two roads cross, the other way of joining their four ends is shorter: two sides of a triangle are longer than the third.",
+          "The starts here were picked, so that the first two can end at a tour that isn't the shortest. A tour with a promise is in \"[[limits-tour]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A program improves a timetable by swapping two lessons, as long as that helps. It stops. What is the cheapest way to a better one, if there is one?",
+          "options": [
+            "Let it run on",
+            "Start it again from another timetable",
+            "Check all swaps once more"
+          ],
+          "right": 1,
+          "why": [
+            "It stopped because no swap helps. That doesn't change by waiting.",
+            "From another start it can end at another, better timetable.",
+            "They were all checked before it stopped."
+          ]
+        },
+        {
+          "ask": "A round tour has 10 roads. In how many ways can two roads be picked that don't share a town?",
+          "number": 35,
+          "hint": "For each road, which of the others share no town with it? Each pair counts once.",
+          "why": "Each road has 9 others, and 2 of them are its neighbors. 10 · 7 ÷ 2 = 35."
+        },
+        {
+          "ask": "From a start by chance, a search finds the best tour in half of the cases. It is started 3 times. What is the chance, in percent, that the best tour is found at least once?",
+          "number": 87.5,
+          "hint": "How likely is it that all three miss?",
+          "why": "All three miss with ½ · ½ · ½ = 12.5%. 100% − 12.5% = 87.5%.",
+          "unit": "%"
+        },
+        {
+          "ask": "Two roads of a round tour cross on a flat map. What is certain?",
+          "options": [
+            "The tour can be made shorter",
+            "The tour is the longest",
+            "One of the roads is too long"
+          ],
+          "right": 0,
+          "why": [
+            "Join the four ends the other way that gives one round tour: both new roads together are shorter.",
+            "There may be others with more crossings.",
+            "A road by itself isn't too long or too short. The pair can be replaced."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Roads of 50 km and 40 km are taken out of a tour of 300 km. Roads of 30 km and 35 km are put in. How long is the tour now?",
+          "number": 275,
+          "hint": "What goes out, and what comes in?",
+          "why": "300 − 90 + 65 = 275.",
+          "unit": "km"
+        },
+        {
+          "ask": "The numbers 3, 5, 4, 2, 6, 9, 7 stand in a row. Start at the 3, and always go to the larger neighbor, until none is larger. At which number do you end?",
+          "number": 5,
+          "hint": "Look only at the numbers beside you.",
+          "why": "From 3 to 5. Beside it are 3 and 4, both smaller. The 9 isn't seen from there."
+        },
+        {
+          "ask": "The numbers 3, 5, 4, 2, 6, 9, 7 stand in a row. You may start at any of the 7 and always go to the larger neighbor. From how many starts do you end at the 9?",
+          "number": 4,
+          "hint": "The 2 has a larger neighbor on each side. Take the larger of them.",
+          "why": "From 6, 9 and 7, and from 2, since 6 is larger than 4. From 3, 5 and 4 you end at the 5."
+        },
+        {
+          "ask": "Why does a search sometimes take a step that makes the answer worse?",
+          "options": [
+            "To get out of a place where no small step helps",
+            "To save steps",
+            "Because worse answers are quicker to check"
+          ],
+          "right": 0,
+          "why": [
+            "Behind a worse answer a much better one may lie.",
+            "It takes more steps in all.",
+            "They take as long to check."
+          ]
+        },
+        {
+          "ask": "A search by small steps ends at an answer. Which question can it not answer?",
+          "options": [
+            "Whether a small change helps",
+            "How good the answer is, compared with the start",
+            "How far the best of all is away"
+          ],
+          "right": 2,
+          "why": [
+            "It has checked exactly that before it ended.",
+            "Both are known, so they can be compared.",
+            "It has seen only a few answers and knows nothing of the rest."
+          ]
+        },
+        {
+          "ask": "A round tour on a flat map has no roads that cross. Is it the shortest through these towns?",
+          "options": [
+            "Yes",
+            "Not necessarily",
+            "No, never"
+          ],
+          "right": 1,
+          "why": [
+            "There are often many tours without a crossing, and not all are equally long.",
+            "On a flat map the shortest tour has no crossings, but not every tour without them is the shortest.",
+            "The shortest tour can have none as well."
+          ]
+        }
+      ],
+      "keep": "Small steps lead to an answer that no small step improves. That needn't be the best: try more than one start.",
+      "sources": [
+        "Wikipedia: 2-opt",
+        "Wikipedia: Local search (optimization)",
+        "Wikipedia: Simulated annealing"
+      ]
+    },
+    {
+      "id": "hard-chance-prime",
+      "title": "Chance as a helper",
+      "about": "Ask numbers by chance whether 91 is a prime",
+      "minutes": 5,
+      "plain": "Miller-Rabin primality test",
+      "also": [
+        "miller-rabin",
+        "miller rabin",
+        "primality test",
+        "prime test",
+        "fermat test",
+        "randomized algorithm",
+        "monte carlo algorithm",
+        "rsa keys",
+        "factoring"
+      ],
+      "needs": [
+        "limits-check",
+        "random-pond"
+      ],
+      "guess": {
+        "ask": "A number has 300 digits. A test shows that it is no prime. Which are the numbers that it can be divided by?",
+        "options": [
+          "The test gives them too",
+          "The test doesn't have to know them",
+          "They can be found quickly now"
+        ],
+        "right": 1,
+        "then": "There are quick tests that show that a number isn't a prime without finding a divisor. To find the divisors of so large a number, nobody knows a way that is always quick."
+      },
+      "move": {
+        "visual": "programming-hard-witness",
+        "say": "91 is tested for being a prime. Pull the [e:ring] to a number and let go: it is raised to the power 45 and divided by 91. What counts is the remainder.",
+        "tasks": [
+          {
+            "check": "proof",
+            "ask": "Ask numbers until one shows that 91 is no prime.",
+            "done": "For a prime, the remainder would be 1 or 90. It isn't, so 91 is no prime. Which numbers divide it, this doesn't say. They are 7 and 13."
+          },
+          {
+            "check": "quiet",
+            "ask": "Most numbers give 91 away. Find one between 2 and 89 that says nothing.",
+            "done": "16 numbers between 2 and 89 say nothing, and so do 1 and 90. If you ask only these 18, you learn nothing."
+          },
+          {
+            "check": "ten",
+            "ask": "Test 83, and ask ten numbers by chance.",
+            "done": "Ten numbers, and no proof against 83. If it weren't a prime, ten by chance would all say nothing less than once in a million times."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "For a prime, this remainder is **always** 1 or one less than the prime. Any other remainder is a proof that the number is no prime: the number that was asked is a **witness**. But if no witness turns up, was it a prime, or bad luck?",
+          "For every odd number that is no prime, at least three quarters of the numbers below it are witnesses (with one more step for some numbers, see below). So each one asked by chance misses at most one time in 4. After ten that is less than one in a million, and after 50 nobody has to worry."
+        ],
+        "formula": "\\left(\\frac{1}{4}\\right)^{10} = \\frac{1}{\\text{1 048 576}}",
+        "code": [
+          "r = pow(a, (n - 1) // 2, n)",
+          "if r != 1 and r != n - 1:",
+          "    print(\"no prime\")"
+        ],
+        "terms": [
+          [
+            "`pow(a, e, n)`",
+            "The remainder of $a^e$ divided by n, worked out quickly"
+          ]
+        ],
+        "more": [
+          "Here (n − 1) ÷ 2 is odd. If it is even, the **Miller-Rabin test** halves it further and looks at several remainders. Only then does the \"three quarters\" hold for every number.",
+          "Since 2002 a way without chance is known that is always quick in theory. In practice the one with chance is much faster. It is used to find the large primes for keys.",
+          "The numbers must really come by chance. Somebody who knows which ones you ask could hand you a number that they all miss."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A test by chance misses at most one time in 4. It is made 3 times, each time with a new number by chance. All three miss at most one time in how many?",
+          "number": 64,
+          "hint": "Multiply for each test.",
+          "why": "4 · 4 · 4 = 64."
+        },
+        {
+          "ask": "A test for primes finds a witness against n: a number whose remainder no prime would give. How certain is it that n is no prime?",
+          "options": [
+            "75%",
+            "Completely",
+            "As certain as the number of tests"
+          ],
+          "right": 1,
+          "why": [
+            "The 75% say how often a witness turns up. Once it is there, it is a proof.",
+            "For a prime such a remainder can't come up. One is enough.",
+            "One witness is enough. More tests don't make it more certain."
+          ]
+        },
+        {
+          "ask": "A test for primes asks 20 numbers by chance about n, and none is a witness against it. What follows?",
+          "options": [
+            "n is proven to be a prime",
+            "n is proven to be no prime",
+            "n is a prime, with hardly any doubt"
+          ],
+          "right": 2,
+          "why": [
+            "It isn't a proof. But nobody has to fear this error in practice.",
+            "For that a witness would be needed, and there was none.",
+            "Less than once in $4^{20}$ times, which is over a million million."
+          ]
+        },
+        {
+          "ask": "What is known about finding the divisors of very large numbers?",
+          "options": [
+            "Nobody knows a way that is always quick on usual computers",
+            "It is proven that no quick way exists",
+            "It is as quick as testing for a prime"
+          ],
+          "right": 0,
+          "why": [
+            "That is what many keys rely on. It isn't proven.",
+            "There is no such proof so far.",
+            "A quick test for primes is known. It doesn't give the divisors."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the remainder of $2^5$ divided by 11?",
+          "number": 10,
+          "hint": "Work out $2^5$ first.",
+          "why": "32 = 2 · 11 + 10. That is one less than 11, as it may be for a prime. The square of this remainder always leaves 1 for a prime, by Fermat's little theorem, and only 1 and one less than the prime have such a square."
+        },
+        {
+          "ask": "The number 2 is asked about 15: what is the remainder of $2^7$ divided by 15?",
+          "number": 8,
+          "hint": "$2^4 = 16$ leaves 1. What is left of the 7 times then?",
+          "why": "$2^7 = 128 = 8 \\cdot 15 + 8$. It is neither 1 nor 14, so 15 is no prime."
+        },
+        {
+          "ask": "A box has 100 tickets, and 75 of them are red. You draw one, put it back and draw again. What is the chance, in percent, that neither is red?",
+          "number": 6.25,
+          "hint": "What is the chance that one draw isn't red?",
+          "why": "0.25 · 0.25 = 0.0625, which is 6.25%.",
+          "unit": "%"
+        },
+        {
+          "ask": "Two copies of a huge file are compared at some places that are chosen by chance. One place is different. What is known?",
+          "options": [
+            "The files are different",
+            "The files are probably different",
+            "Nothing"
+          ],
+          "right": 0,
+          "why": [
+            "One difference is a proof, like a witness.",
+            "It is certain. What would be only probable is that they are alike, if no difference was found.",
+            "They would have to agree at every place."
+          ]
+        },
+        {
+          "ask": "Two huge files differ only in a single place. 100 places by chance are compared. Why is this no good test?",
+          "options": [
+            "Chance is never a good helper",
+            "The place that gives it away is hardly ever hit",
+            "100 places take too long"
+          ],
+          "right": 1,
+          "why": [
+            "It is, if there are many witnesses.",
+            "The test for primes works since most numbers are witnesses. Here there is one place among very many.",
+            "100 places are compared in a moment."
+          ]
+        },
+        {
+          "ask": "A test for primes asks numbers by chance. Why not always 2, 3 and 5?",
+          "options": [
+            "Small numbers give wrong remainders",
+            "For some numbers that are no primes, all of a fixed few say nothing",
+            "Numbers by chance are quicker to work with"
+          ],
+          "right": 1,
+          "why": [
+            "The remainders are right. They may only say nothing.",
+            "With numbers by chance, any number that is no prime is very likely found out, after enough of them.",
+            "Small numbers are at least as quick."
+          ]
+        }
+      ],
+      "keep": "If most numbers can give a secret away, ask a few by chance. One witness is proof, and many without one leave little doubt.",
+      "sources": [
+        "Wikipedia: Miller-Rabin primality test",
+        "Wikipedia: AKS primality test",
+        "Wikipedia: Integer factorization",
+        "Wikipedia: Euler's criterion"
+      ]
+    }
+  ]
+}
