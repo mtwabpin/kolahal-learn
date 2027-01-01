@@ -1,0 +1,955 @@
+{
+  "id": "walls-heat",
+  "title": "Heat through walls and fins",
+  "about": "Resistances for heat, covers, fins, cooling over time, and two streams that exchange heat",
+  "level": "Second year of engineering",
+  "lessons": [
+    {
+      "id": "walls-resistances",
+      "title": "Resistances for heat",
+      "about": "Make a window thicker, then split it in two",
+      "minutes": 6,
+      "plain": "Thermal resistances in series",
+      "also": [
+        "thermal resistance",
+        "double glazing",
+        "u-value",
+        "r-value",
+        "overall heat transfer coefficient",
+        "conduction and convection",
+        "composite wall",
+        "low-e glass",
+        "film coefficient",
+        "condensation on windows"
+      ],
+      "needs": [
+        "house-loses-heat",
+        "lamps-series-parallel"
+      ],
+      "guess": {
+        "ask": "A window has one pane, 4 mm thick. It is replaced by a pane of the same glass, three times as thick. What happens to the heat it loses?",
+        "options": [
+          "It falls to about a third",
+          "It falls by less than a tenth",
+          "It stays exactly the same"
+        ],
+        "right": 1,
+        "then": "Most of the resistance is in the air at both surfaces, not in the glass. A 12 mm pane loses about 7% less than one of 4 mm."
+      },
+      "move": {
+        "visual": "engineering-walls-window",
+        "say": "A window from the warm room to the cold outside, with the [c:temperature] drawn through it. Pull the point to make the glass thicker.",
+        "tasks": [
+          {
+            "check": "thick",
+            "ask": "Make the one pane three times as thick: 12 mm.",
+            "done": "214 W/m², where 4 mm lose 231. Three times the glass saves only 7%, because nearly all of the temperature falls in the [b:air] on both sides."
+          },
+          {
+            "check": "dry",
+            "ask": "Take two panes, and widen the [d:gap] until the glass in the room stays dry.",
+            "done": "The surface is above 9.3 °C now, so no drops form. In the lower picture the [d:gap] is the longest piece, and it takes the largest step of temperature."
+          },
+          {
+            "check": "coat",
+            "ask": "Take the coated panes, and bring the heat below 65 W/m².",
+            "done": "The coating lets hardly any radiation cross the gap. Of its two ways for heat, little more than the still air is left."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "When nothing changes with time, the same [c:heat] $\\c{q}$ passes through each layer, one after another. Each layer takes a step of temperature, $\\Delta T = \\c{q} R$: the larger its resistance, the larger the step. It is like Ohm's law, with heat for the current.",
+          "A solid layer of thickness $L$ has $R = L/k$. The [b:air] at a surface counts too, with $R = 1/h$. Against the thickness the temperature is a line with bends. Against the resistance it is one straight line.",
+          "Through the [d:gap] heat has two ways side by side: still air and radiation. There the values $1/R$ add up, as for resistors in parallel."
+        ],
+        "formula": [
+          "\\c{q} = \\frac{T_{\\text{in}} - T_{\\text{out}}}{\\frac{1}{h_{\\text{in}}} + \\frac{L}{k} + \\frac{1}{h_{\\text{out}}}}",
+          "\\frac{1}{R_{\\text{gap}}} = \\frac{k_{\\text{air}}}{L} + h_{\\text{rad}}"
+        ],
+        "terms": [
+          [
+            "$k$",
+            "Conductivity, or λ, in W/(m·K). Glass 0.78, still air 0.026"
+          ],
+          [
+            "$h$",
+            "Heat transfer coefficient: the heat from 1 m² of surface to the air for each degree"
+          ],
+          [
+            "$q$",
+            "Heat in each second through 1 m², in W/m²"
+          ]
+        ],
+        "more": [
+          "$h$ is taken as 10 inside and 40 outside, in W/(m²·K), radiation included. In a gap much wider than 12 mm the air circulates, and $k/L$ no longer holds. Emissivity: glass 0.89, coating 0.1, at a mean of 5 °C. Drops form below 9.3 °C at a humidity of 50%. The frame is left out, and the bend of the line in the air is only sketched."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A window pane has a resistance of 0.005 m²·K/W. The air in the room adds 0.1 and the air outside 0.025. The room has 20 °C, outside it is −6 °C. How much heat passes, in W/m²?",
+          "number": 200,
+          "unit": "W/m²",
+          "hint": "Add the three resistances. How large is the difference of temperature?",
+          "why": "$26 \\div 0.13 = 200$ W/m²."
+        },
+        {
+          "ask": "Three layers of a wall have resistances of 0.1, 0.7 and 0.2 m²·K/W. The temperature falls by 20 °C in all. By how many degrees does it fall in the layer with 0.7?",
+          "number": 14,
+          "unit": "°C",
+          "hint": "Each layer gets a share of the 20 °C as large as its share of the resistance.",
+          "why": "$0.7 \\div 1.0 = 0.7$, and $0.7 \\cdot 20 = 14$ °C."
+        },
+        {
+          "ask": "A wall has a layer of brick and a layer of foam, and its temperatures have stopped changing. Through which layer does more heat pass in each second?",
+          "options": [
+            "Through the brick",
+            "Through the foam",
+            "The same through both"
+          ],
+          "right": 2,
+          "why": [
+            "Brick conducts better, but what comes out of it has to go through the foam too.",
+            "The foam takes the larger step of temperature, not the larger flow.",
+            "Otherwise heat would pile up between them, and the temperature there would change."
+          ],
+          "fixed": true
+        },
+        {
+          "ask": "Heat crosses a gap in two ways at once. The air alone would have a resistance of 0.6 m²·K/W, the radiation alone 0.3. What is the resistance of the gap, in m²·K/W?",
+          "number": 0.2,
+          "unit": "m²·K/W",
+          "hint": "The two ways are side by side, so add $1/R$.",
+          "why": "$\\frac{1}{0.6} + \\frac{1}{0.3} = 5$, and $1 \\div 5 = 0.2$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the resistance of a pane of glass 4 mm thick with k = 0.8 W/(m·K), in m²·K/W?",
+          "number": 0.005,
+          "unit": "m²·K/W",
+          "hint": "$L/k$ with $L$ in meters.",
+          "why": "$0.004 \\div 0.8 = 0.005$ m²·K/W."
+        },
+        {
+          "ask": "A window has a total resistance of 0.5 m²·K/W, and 0.1 of it is the air at the inner surface. The room has 20 °C, outside it is −10 °C. How warm is the inner surface, in °C?",
+          "number": 14,
+          "unit": "°C",
+          "hint": "First the heat, then the step in the air of the room.",
+          "why": "$30 \\div 0.5 = 60$ W/m², the step is $60 \\cdot 0.1 = 6$ °C, and $20 - 6 = 14$ °C."
+        },
+        {
+          "ask": "The coefficient h at the outside of a wall is 20 W/(m²·K). What is the resistance of the air there, in m²·K/W?",
+          "number": 0.05,
+          "unit": "m²·K/W",
+          "hint": "It is $1/h$.",
+          "why": "$1 \\div 20 = 0.05$ m²·K/W."
+        },
+        {
+          "ask": "Layers of steel, brick and foam lie on each other, each 5 cm thick. Heat passes steadily through them. Where is the temperature line steepest?",
+          "options": [
+            "In the foam",
+            "In the steel",
+            "It has the same slope in all three"
+          ],
+          "right": 0,
+          "why": [
+            "The same heat passes everywhere, so the slope $q/k$ is largest where $k$ is smallest.",
+            "Steel conducts well, so a small slope is enough for the same heat.",
+            "The heat is the same, the slope is $q/k$ and differs."
+          ]
+        },
+        {
+          "ask": "Foam is fixed on the inside of a brick wall, or the same foam on the outside. It is winter, and all temperatures have settled. What differs?",
+          "options": [
+            "The heat that gets out",
+            "The temperature of the brick",
+            "Both"
+          ],
+          "right": 1,
+          "why": [
+            "The resistances add up to the same in either order.",
+            "With the foam outside, the brick is on the warm side of the largest step.",
+            "The heat is the same: the total resistance doesn't depend on the order."
+          ]
+        },
+        {
+          "ask": "Wind makes the h at the outside of a well insulated wall twice as large. What does that do to the loss of heat through the wall?",
+          "options": [
+            "It hardly changes",
+            "It doubles",
+            "It halves"
+          ],
+          "right": 0,
+          "why": [
+            "The outer air was a small part of the total resistance already, and only that part is halved.",
+            "It would if the outer air were the only resistance.",
+            "A larger $h$ means less resistance, so the loss can't fall."
+          ]
+        }
+      ],
+      "keep": "In a steady flow of heat, layers on each other add their resistances, and the largest one takes the largest step of temperature.",
+      "sources": [
+        "Y. A. Çengel, Heat Transfer: A Practical Approach, 2nd edition, chapter 3, examples 3-2 and 3-3 (windows with one and two panes), and table 1-1",
+        "Pilkington: Understanding the Government's data on U values (double glazing by gap and emissivity)",
+        "Wikipedia: Dew point (Magnus formula)"
+      ]
+    },
+    {
+      "id": "walls-critical-radius",
+      "title": "When more insulation loses more",
+      "about": "Put plastic around a hot wire, and watch the wire cool down",
+      "minutes": 6,
+      "plain": "Critical radius of insulation",
+      "also": [
+        "critical insulation thickness",
+        "insulated wire",
+        "cylindrical shell",
+        "pipe insulation",
+        "radial conduction",
+        "cable temperature",
+        "logarithmic resistance",
+        "lagging"
+      ],
+      "needs": [
+        "walls-resistances"
+      ],
+      "guess": {
+        "ask": "A bare wire, 3 mm thick, carries a current and is hot. Now it gets a cover of plastic, 2 mm thick, and the current stays the same. What happens to the temperature of the metal?",
+        "options": [
+          "It rises, because plastic insulates",
+          "It falls",
+          "It stays the same"
+        ],
+        "right": 1,
+        "then": "The plastic holds heat back, but the surface to the air becomes more than twice as wide. For so thin a wire that counts for more."
+      },
+      "move": {
+        "visual": "engineering-walls-cable",
+        "say": "A current heats a wire, cut across here, with 16 W on each meter. Pull the point to wrap it in [d:plastic].",
+        "tasks": [
+          {
+            "check": "cover",
+            "ask": "Give the wire a cover of 2 mm, so an outer radius of 3.5 mm.",
+            "done": "105 °C, where the bare wire has 171 °C. The [d:plastic] adds a resistance, but the wider surface takes away much more at the [a:air]."
+          },
+          {
+            "check": "coldest",
+            "ask": "Find the radius where the wire is coldest.",
+            "done": "About 83 °C, near 12.5 mm. Here one more layer of plastic adds as much resistance as its wider surface saves. Beyond it, the wire gets warmer again."
+          },
+          {
+            "check": "pipe",
+            "ask": "Take the hot pipe, and bring its heat below 20 W on each meter.",
+            "done": "For this pipe each millimeter of glass wool saves heat, from the first one on. Its radius is 15 mm, and the turning point would be at 4.3 mm."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Around a cylinder two resistances lie one after the other. The [d:cover] has $\\ln(r/r_1)$: each new layer is longer around, so it adds less than the one before. The [a:air] has $1/(2\\pi r h)$: the wider the surface, the less it resists.",
+          "Their sum is smallest at the **critical radius** $r_c = k/h$. A thinner wire or tube resists less with each layer, up to this radius. One that is thicker resists more with each layer.",
+          "With glass wool or foam $r_c$ is about 1 cm at most, with plastic up to a few cm. So it matters for thin wires and tubes. On a flat wall the surface doesn't grow: there is no such radius."
+        ],
+        "formula": [
+          "R' = \\d{\\frac{\\ln(r/r_1)}{2\\pi k}} + \\a{\\frac{1}{2\\pi r h}}",
+          "r_c = \\frac{k}{h}"
+        ],
+        "terms": [
+          [
+            "$R'$",
+            "Resistance of 1 m of length, in K·m/W"
+          ],
+          [
+            "$r_1$, $r$",
+            "Inner and outer radius of the cover"
+          ],
+          [
+            "$k$, $h$",
+            "Conductivity of the cover, and the heat transfer coefficient at its surface"
+          ]
+        ],
+        "more": [
+          "Wire: $k = 0.15$ W/(m·K), $h = 12$ W/(m²·K), air at 30 °C. Pipe: kept at 80 °C, glass wool with $k = 0.043$, $h = 10$, air at 20 °C. The values of $h$ are chosen, and stay the same at every radius. In still air $h$ falls as a cylinder gets thicker. Then the turning point is at about $0.75k/h$, with the $h$ found there. For a ball the critical radius is $2k/h$."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A cover has k = 0.2 W/(m·K), and h at its surface is 10 W/(m²·K). What is the critical radius of the cylinder, in mm?",
+          "number": 20,
+          "unit": "mm",
+          "hint": "$k/h$ gives meters.",
+          "why": "$0.2 \\div 10 = 0.02$ m, so 20 mm."
+        },
+        {
+          "ask": "A hot pipe has a radius of 30 mm. Its insulation has k = 0.04 W/(m·K), and h = 8 W/(m²·K). It is kept at the same temperature. What does a first thin layer of insulation do?",
+          "options": [
+            "The pipe loses less heat",
+            "The pipe loses more heat",
+            "It makes no difference"
+          ],
+          "right": 0,
+          "why": [
+            "The critical radius is $0.04 \\div 8 = 5$ mm, and the pipe is thicker than that.",
+            "It would if the pipe were thinner than the critical radius of 5 mm.",
+            "Only right at the critical radius would a thin layer make no difference."
+          ]
+        },
+        {
+          "ask": "A cable makes 15 W of heat on each meter. Cover and air together have a resistance of 4 K·m/W. The air has 20 °C. How hot is the metal, in °C?",
+          "number": 80,
+          "unit": "°C",
+          "hint": "The step of temperature is heat times resistance.",
+          "why": "$15 \\cdot 4 = 60$ °C, and $20 + 60 = 80$ °C."
+        },
+        {
+          "ask": "The cover of a cylinder gets thicker, and h stays the same. What happens to the two resistances?",
+          "options": [
+            "That of the cover grows, that of the air falls",
+            "Both grow",
+            "That of the cover falls, that of the air grows"
+          ],
+          "right": 0,
+          "why": [
+            "There is more material to cross, and a wider surface to give off the heat.",
+            "The surface to the air gets wider, so the air resists less.",
+            "More material can't resist less."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Insulation with k = 0.05 W/(m·K) lies around a tube in still air with h = 5 W/(m²·K). What is the critical radius, in mm?",
+          "number": 10,
+          "unit": "mm",
+          "hint": "$k/h$, then from meters to millimeters.",
+          "why": "$0.05 \\div 5 = 0.01$ m, so 10 mm."
+        },
+        {
+          "ask": "A pipe of 80 °C lies in air of 20 °C. Insulation and air together have 3 K·m/W. How much heat does each meter lose, in W?",
+          "number": 20,
+          "unit": "W",
+          "hint": "Difference of temperature divided by resistance.",
+          "why": "$60 \\div 3 = 20$ W on each meter."
+        },
+        {
+          "ask": "The cover of a wire has k = 0.2 W/(m·K). A fan raises h from 10 to 40 W/(m²·K). What is the critical radius with the fan, in mm?",
+          "number": 5,
+          "unit": "mm",
+          "hint": "A larger $h$ makes it smaller.",
+          "why": "$0.2 \\div 40 = 0.005$ m, so 5 mm. Without the fan it was 20 mm."
+        },
+        {
+          "ask": "Why is there no critical thickness for insulation on a flat wall?",
+          "options": [
+            "The surface to the air doesn't grow with the thickness",
+            "Flat insulation conducts less well",
+            "The air doesn't resist at a flat wall"
+          ],
+          "right": 0,
+          "why": [
+            "So the resistance of the air stays, and that of the insulation is added to it.",
+            "The conductivity belongs to the material, not to its shape.",
+            "It does, with $1/h$ for each square meter."
+          ]
+        },
+        {
+          "ask": "A tube is kept at a fixed temperature. Its cover reaches exactly to the critical radius. What is true of the heat that it loses?",
+          "options": [
+            "It is as large as it can get by choosing the thickness",
+            "It is as small as it can get by choosing the thickness",
+            "It is the same as without a cover"
+          ],
+          "right": 0,
+          "why": [
+            "The resistance is smallest there, so the heat is largest.",
+            "The resistance is smallest there, not largest.",
+            "A thinner bare tube has more resistance at its surface, so it loses less."
+          ]
+        },
+        {
+          "ask": "A wire makes the same heat all the time. Its cover is thinner than the critical radius, and gets a little thicker. What happens?",
+          "options": [
+            "The metal gets cooler, and the heat given off stays the same",
+            "The metal gets cooler, and more heat is given off",
+            "The metal gets hotter"
+          ],
+          "right": 0,
+          "why": [
+            "In the end the wire gives off what the current makes. With less resistance a smaller step of temperature is enough.",
+            "Once it has settled, it can only give off what the current makes, and that is the same.",
+            "It would only beyond the critical radius."
+          ]
+        }
+      ],
+      "keep": "Insulation can cool a thin wire: up to the critical radius k/h, the wider surface helps more than the cover holds back.",
+      "sources": [
+        "Y. A. Çengel, Heat Transfer: A Practical Approach, 2nd edition, section 3-5 and example 3-9 (an insulated electric wire)",
+        "Electronics Cooling: The critical radius in cylindrical systems (October 2024)"
+      ]
+    },
+    {
+      "id": "walls-fin-length",
+      "title": "A fin that is too long",
+      "about": "Pull a metal rod out of a hot wall, then cut it into pieces",
+      "minutes": 6,
+      "plain": "Fin equation",
+      "also": [
+        "cooling fins",
+        "heat sink",
+        "fin efficiency",
+        "extended surface",
+        "pin fin",
+        "hyperbolic tangent",
+        "tanh",
+        "radiator fins",
+        "heatsink",
+        "fin effectiveness"
+      ],
+      "needs": [
+        "walls-resistances",
+        "half-life-window"
+      ],
+      "guess": {
+        "ask": "A metal rod stands out from a hot wall and gives off heat to the air. It is made twice as long. What happens to the heat that it gives off?",
+        "options": [
+          "It doubles, since the surface doubles",
+          "It grows, but to less than twice as much",
+          "It falls, since the heat has further to go"
+        ],
+        "right": 1,
+        "then": "The rod gets cooler along its length, so the added part is less warm than the first and gives off less."
+      },
+      "move": {
+        "visual": "engineering-walls-fin",
+        "say": "A rod of aluminum stands on a wall of 100 °C, in moving air of 25 °C. Pull its end. The [c:arrows] are the heat that leaves it.",
+        "tasks": [
+          {
+            "check": "full",
+            "ask": "Pull the aluminum rod to its full length of 200 mm.",
+            "done": "6.4 W, and the end is almost as cool as the air. The outer half gives off only about 15% of the heat."
+          },
+          {
+            "check": "enough",
+            "ask": "Make it short again, at most 84 mm, but keep 5.77 W or more. That is 90% of an endless rod.",
+            "done": "Less than half the length gives about nine tenths of the heat."
+          },
+          {
+            "check": "cut",
+            "ask": "Use all 200 mm of the rod again, but cut in 4 pieces.",
+            "done": "18.9 W in all, nearly three times as much as in one piece. Each short piece is warm up to its end."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Heat comes in at the foot and leaves through the sides on its way. So less and less passes on, and the rod gets cooler. What decides is $m$: where a rod is long, its difference from the air falls to 37% on each length of $1/m$.",
+          "The [c:heat] grows with $\\tanh(mL)$. At $mL = 1$ that is 76% of an endless rod, at 2 it is 96%, and after that there is hardly anything to gain.",
+          "So fins are short and many, and of a metal that conducts well. They help most in a gas, where $h$ is small."
+        ],
+        "formula": [
+          "m = \\sqrt{\\frac{h \\, p}{k \\, A}}",
+          "\\c{Q} = \\sqrt{h p k A} \\; (T_b - T_{\\text{air}}) \\tanh(mL)"
+        ],
+        "terms": [
+          [
+            "$p$, $A$",
+            "Perimeter and area of the cross section. For a round rod $p/A = 4/D$"
+          ],
+          [
+            "$T_b$",
+            "Temperature at the foot of the fin"
+          ],
+          [
+            "Fin efficiency",
+            "Its heat, compared with a fin as hot as its foot all over: $\\tanh(mL)/(mL)$"
+          ]
+        ],
+        "more": [
+          "The rods are 5 mm thick. $h = 100$ W/(m²·K) is chosen, a usual size for fast air. $k$ in W/(m·K): copper 401, aluminum 237, stainless steel 14.9. The formula for $Q$ leaves out the heat from the end of the rod. The drawing counts it. The temperature is taken as equal across the rod: that is good while $hD/k$ is below about 0.2. The pieces don't warm each other's air here, and the bare wall isn't counted."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A fin has m = 20 per meter. At what length, in mm, does it give off 76% of the heat of an endless one, so that mL = 1?",
+          "number": 50,
+          "unit": "mm",
+          "hint": "$L = 1/m$.",
+          "why": "$1 \\div 20 = 0.05$ m, so 50 mm."
+        },
+        {
+          "ask": "An endless rod would give off 8 W. A shorter one of the same kind has mL = 2, and tanh 2 ≈ 0.96. How much heat does it give off, in W? Round to one decimal.",
+          "number": 7.7,
+          "within": 0.05,
+          "unit": "W",
+          "hint": "Multiply by tanh.",
+          "why": "$8 \\cdot 0.96 \\approx 7.7$ W."
+        },
+        {
+          "ask": "In a car's radiator, water flows in the tubes and air past the outside. Why are the fins on the side of the air?",
+          "options": [
+            "There h is small, so more surface helps most",
+            "There it is colder, so the metal conducts better",
+            "On the side of the water they would melt"
+          ],
+          "right": 0,
+          "why": [
+            "The air has the largest resistance, and surface brings it down.",
+            "The conductivity changes little with such differences.",
+            "The water is far below the melting point of the metal."
+          ]
+        },
+        {
+          "ask": "A rod with mL = 4 cools a chip. Which change brings the most heat from the same amount of metal?",
+          "options": [
+            "Cut it into four rods, side by side",
+            "Make it half as thick and four times as long",
+            "Leave it: it is long enough to give off the most"
+          ],
+          "right": 0,
+          "why": [
+            "Each has mL = 1 and gives 76%, so together about three times as much.",
+            "It was already as good as endless, so the length brings nothing, and a thinner endless rod carries less.",
+            "It gives the most that one rod of this kind can. Four short ones give more."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A round fin is 0.01 m thick and has k = 400 W/(m·K), with h = 100 W/(m²·K). What is m, in 1/m? Use m = √(4h/(kD)).",
+          "number": 10,
+          "unit": "1/m",
+          "hint": "First $4h/(kD)$.",
+          "why": "$400 \\div (400 \\cdot 0.01) = 100$, and the root of it is 10."
+        },
+        {
+          "ask": "Two very long rods have the same shape and the same air. One conducts 16 times as well. By what factor is its heat larger?",
+          "number": 4,
+          "hint": "The heat of an endless rod goes with the root of $k$.",
+          "why": "$\\sqrt{16} = 4$."
+        },
+        {
+          "ask": "A fin has mL = 1, and tanh 1 ≈ 0.76. What is its efficiency, tanh(mL)/(mL), in percent?",
+          "number": 76,
+          "unit": "%",
+          "hint": "Divide, then write it as a percentage.",
+          "why": "$0.76 \\div 1 = 0.76$, so 76%."
+        },
+        {
+          "ask": "A very long rod has a foot of 120 °C, in air of 20 °C. At the distance 1/m the difference from the air is 37% of that at the foot. What is the temperature there, in °C?",
+          "number": 57,
+          "unit": "°C",
+          "hint": "37% of which difference?",
+          "why": "$0.37 \\cdot 100 = 37$ °C above the air, and $20 + 37 = 57$ °C."
+        },
+        {
+          "ask": "The outer half of a long fin is almost as cool as the air. What does this half do?",
+          "options": [
+            "It gives off little heat and costs metal",
+            "It gives off most of the heat, since it is the coolest",
+            "It warms the inner half"
+          ],
+          "right": 0,
+          "why": [
+            "Heat leaves in proportion to the difference from the air, and that is small there.",
+            "What gives off much heat is much warmer than the air.",
+            "Heat goes from warm to cool, so from the inner half outward."
+          ]
+        },
+        {
+          "ask": "A fan makes h larger for a fin that stays as it is. What happens to its efficiency, the heat compared with a fin that is as hot as its foot all over?",
+          "options": [
+            "It falls",
+            "It rises",
+            "It stays the same"
+          ],
+          "right": 0,
+          "why": [
+            "$m$ grows, so the fin is cooler toward its end. It still gives off more heat than before.",
+            "The heat rises, but the efficiency compares it with an ideal fin, which gains even more.",
+            "It depends on $mL$, and $m$ contains $h$."
+          ]
+        }
+      ],
+      "keep": "A fin gets cooler along its length, so beyond about mL = 2 more length brings almost nothing. Cut into short fins, the same metal does more.",
+      "sources": [
+        "Y. A. Çengel, Heat Transfer: A Practical Approach, 2nd edition, section 3-6 and table 3-3 (tanh aL), and table 1-1",
+        "Rose-Hulman Institute of Technology, ME 302: Example, fins (an endless fin and a short one)",
+        "NPTEL, Heat and mass transfer, module 3: worked examples (two long copper rods)",
+        "University of Waterloo, ECE 309: solutions for chapter 11 of Çengel (stainless steel, k = 14.9)"
+      ]
+    },
+    {
+      "id": "walls-biot",
+      "title": "Cooling as a whole, or from outside in",
+      "about": "Cool an iron ball and a tomato, and look inside",
+      "minutes": 7,
+      "plain": "Biot number, lumped capacitance",
+      "also": [
+        "biot number",
+        "lumped capacitance",
+        "transient conduction",
+        "newton's law of cooling",
+        "fourier number",
+        "lumped system analysis",
+        "unsteady heat conduction",
+        "time constant",
+        "quenching",
+        "characteristic length"
+      ],
+      "needs": [
+        "walls-resistances",
+        "half-life-window"
+      ],
+      "guess": {
+        "ask": "A hot tomato and a hot iron ball of the same size are put into fast cold water. After each has given off half its heat, where is it still hot in the middle?",
+        "options": [
+          "In the tomato",
+          "In the iron ball, since iron holds more heat",
+          "In both alike"
+        ],
+        "right": 0,
+        "then": "The tomato conducts about 140 times less well than iron. Its skin is cold long before the middle cools."
+      },
+      "move": {
+        "visual": "engineering-walls-ball",
+        "say": "A ball of 80 °C, cut in half, in a fluid of 20 °C. Below is the [c:temperature] from side to side. Pull the slider to let it cool.",
+        "tasks": [
+          {
+            "check": "whole",
+            "ask": "Let the iron ball in air give off half its heat.",
+            "done": "The line stays flat: about 50 °C in the middle and at the surface. The air takes the heat so slowly that the iron evens it out."
+          },
+          {
+            "check": "outside",
+            "ask": "Take the tomato, which lies in fast water, and let it give off half its heat.",
+            "done": "The skin is nearly as cold as the water, and the middle is still near 80 °C. The [e:dashed line], which takes the ball as one temperature, is far off."
+          },
+          {
+            "check": "small",
+            "ask": "Take the iron ball in fast water. Change its size until Bi is 0.1 or less.",
+            "done": "At 12 mm or less it cools nearly as a whole, even in this water. For the same metal and water, the size decides."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Heat has two resistances to pass: from the inside to the surface, and from the surface into the fluid. The **Biot number** compares them. The length $L_c$ is the volume divided by the surface.",
+          "If Bi is at most about 0.1, the inside evens out much faster than the surface gives off heat. Then the body has nearly one temperature, and it falls exponentially with the time constant $\\tau$.",
+          "If Bi is large, the surface is soon as cold as the fluid, and the cold creeps inward. Then it is the inside that decides how long it takes, and the time grows with the square of the size."
+        ],
+        "formula": [
+          "\\text{Bi} = \\frac{h L_c}{k}, \\quad L_c = \\frac{V}{A}",
+          "\\frac{\\c{T} - T_{\\text{fluid}}}{T_0 - T_{\\text{fluid}}} = e^{-t/\\tau}, \\quad \\tau = \\frac{\\rho c L_c}{h}"
+        ],
+        "terms": [
+          [
+            "$L_c$",
+            "Characteristic length. For a ball $r/3$, for a long cylinder $r/2$, for a plate cooled on both sides half its thickness"
+          ],
+          [
+            "$\\rho c$",
+            "Heat that 1 m³ takes for each degree"
+          ],
+          [
+            "Lumped",
+            "Counted as one temperature"
+          ]
+        ],
+        "more": [
+          "In an exam: tables for the exact solution often use $\\text{Bi} = hr/k$ with the full radius, three times the value here. The [c:solid line] is that exact solution. Iron has $k = 80.2$ W/(m·K), the tomato 0.59. $h$ is chosen: 20 W/(m²·K) in air, 2000 in fast water, always and all over. At Bi = 0.1 and half the heat, the lumped line is 1 °C below the ball's mean, 4 °C below its middle."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A ball has a radius of 30 mm. What is its characteristic length, volume divided by surface, in mm?",
+          "number": 10,
+          "unit": "mm",
+          "hint": "For a ball that is $r/3$.",
+          "why": "$30 \\div 3 = 10$ mm."
+        },
+        {
+          "ask": "A piece of steel has a characteristic length of 0.01 m and k = 50 W/(m·K), and h = 50 W/(m²·K). What is its Biot number, h·L/k?",
+          "number": 0.01,
+          "hint": "Multiply $h$ by the length, then divide by $k$.",
+          "why": "$50 \\cdot 0.01 \\div 50 = 0.01$, so it can be counted as one temperature."
+        },
+        {
+          "ask": "A ball has a Biot number of 0.2 when the length is volume by surface. A table asks for Bi = hr/k with the full radius r. What value belongs there?",
+          "number": 0.6,
+          "hint": "For a ball volume by surface is a third of the radius.",
+          "why": "$3 \\cdot 0.2 = 0.6$."
+        },
+        {
+          "ask": "A body has a Biot number of 20, and it is cooled in a stream of water. The water is made to flow twice as fast. How much does that shorten the cooling?",
+          "options": [
+            "Hardly at all",
+            "To about half the time",
+            "To about a quarter of the time"
+          ],
+          "right": 0,
+          "why": [
+            "The resistance sits inside the body, and the water doesn't change that.",
+            "It could if the resistance at the surface were the large one.",
+            "A time that changes with the square belongs to the size, not to the flow."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the characteristic length of a cube with edges of 60 mm, its volume divided by its surface, in mm?",
+          "number": 10,
+          "unit": "mm",
+          "hint": "Volume $a^3$, surface $6a^2$.",
+          "why": "$a/6 = 60 \\div 6 = 10$ mm."
+        },
+        {
+          "ask": "A small metal part cools as a whole, with a time constant of 100 s. It starts at 100 °C in air of 20 °C. How warm is it after 100 s, in °C? After one time constant 37% of the difference is left. Round to a whole number.",
+          "number": 50,
+          "within": 1,
+          "unit": "°C",
+          "hint": "What is 37% of 80 °C?",
+          "why": "$0.37 \\cdot 80 \\approx 30$, and $20 + 30 = 50$ °C. With more digits of $e^{-1}$ it is 49.4 °C."
+        },
+        {
+          "ask": "Two metal balls cool in the same air with the same h, both with a tiny Biot number. One has twice the radius. By what factor is its time constant longer?",
+          "number": 2,
+          "hint": "$\\tau = \\rho c L_c / h$.",
+          "why": "The characteristic length is twice as large, so the time is twice as long."
+        },
+        {
+          "ask": "Two balls of the same poorly conducting material are in fast water, which holds their surfaces at its own temperature. One has twice the radius. By what factor longer does its middle take to cool equally far?",
+          "number": 4,
+          "hint": "Here the inside decides, and time goes with the square of the size.",
+          "why": "$2^2 = 4$."
+        },
+        {
+          "ask": "A glass of milk warms in hot water. Its Biot number, worked out with the k of milk, is 2. It is stirred all the time. Can it still be counted as one temperature?",
+          "options": [
+            "Yes, stirring evens out the milk",
+            "No, the Biot number is above 0.1",
+            "Only if the glass is very thin"
+          ],
+          "right": 0,
+          "why": [
+            "The Biot number assumes that heat is only conducted inside. Stirring carries it much faster.",
+            "That limit holds for a body in which heat is only conducted.",
+            "A thick glass would slow the warming, but the stirred milk would still have one temperature."
+          ]
+        },
+        {
+          "ask": "What does a very small Biot number say about a body that cools?",
+          "options": [
+            "Its temperature is nearly the same all through",
+            "It cools quickly",
+            "It has nearly the temperature of the fluid"
+          ],
+          "right": 0,
+          "why": [
+            "The inside evens out faster than the surface gives off heat.",
+            "It may take hours: a large piece of copper in still air has a small one too.",
+            "At the start it can be far hotter. The number says nothing about that."
+          ]
+        }
+      ],
+      "keep": "A body cools as a whole when heat passes through it much faster than it leaves the surface: the Biot number is at most about 0.1.",
+      "sources": [
+        "University of Waterloo, ECE 309: solutions for chapter 11 of Çengel (problems 11-14 and 11-17, and the tomato's k and α in 11-36)",
+        "Portland State University, G. Recktenwald: Transient conduction in a sphere with convective boundary conditions",
+        "Wikipedia: Biot number",
+        "Y. A. Çengel, Heat Transfer: A Practical Approach, 2nd edition, tables 1-1, 1-4 and 1-5"
+      ]
+    },
+    {
+      "id": "walls-exchanger",
+      "title": "Two streams past each other",
+      "about": "Turn one stream of a heat exchanger around",
+      "minutes": 6,
+      "plain": "Heat exchanger, counterflow",
+      "also": [
+        "counter-current",
+        "parallel flow",
+        "cocurrent",
+        "log mean temperature difference",
+        "lmtd",
+        "ntu",
+        "effectiveness",
+        "double pipe",
+        "heat recovery",
+        "countercurrent exchange"
+      ],
+      "needs": [
+        "walls-resistances"
+      ],
+      "guess": {
+        "ask": "Hot water of 80 °C gives heat to cold water of 20 °C through the wall of a pipe. The two streams are equally large. Can the cold water leave warmer than the hot water does?",
+        "options": [
+          "No, at best both leave at 50 °C",
+          "Yes, if they flow against each other",
+          "Yes, if the pipe is long enough, whichever way they flow"
+        ],
+        "right": 1,
+        "then": "Then the cold water leaves where the hot water comes in. If both run the same way, they can only meet in between."
+      },
+      "move": {
+        "visual": "engineering-walls-streams",
+        "say": "A [c:hot stream] runs in a pipe, a [a:cold stream] around it. Both flow to the right. Pull the point to make the pipe longer.",
+        "tasks": [
+          {
+            "check": "long",
+            "ask": "Keep the streams equal, and make the pipe as long as it gets: 30 m.",
+            "done": "Both leave at 50 °C. The last ten meters did almost nothing, because there was hardly any difference left to push the heat."
+          },
+          {
+            "check": "turn",
+            "ask": "Let the equal streams run against each other, in the same 30 m.",
+            "done": "The [a:cold stream] leaves at 69 °C and the [c:hot stream] at 31 °C. The same pipe moves 10.2 kW in place of 6.3."
+          },
+          {
+            "check": "hotter",
+            "ask": "Against each other, bring the [a:cold stream] to 75 °C or more.",
+            "done": "It is less than 5 °C below the hot stream's start. But a smaller stream carries less: an equal one in the same pipe would take more heat, and leave cooler."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "At each place heat crosses in proportion to the [b:difference] between the streams there. Running the same way, they start far apart and end close together, so the cold one never gets past the hot one.",
+          "**Against each other**, the cold stream meets hotter and hotter water. It can leave warmer than the hot stream does. If it isn't the larger stream, it can come as close as one likes to the temperature at which the hot one came in.",
+          "The difference changes along the pipe as an exponential. The mean that gives the right heat is the logarithmic one, from the [b:differences] at the two ends."
+        ],
+        "formula": [
+          "Q = U A \\, \\b{\\Delta T_{lm}}",
+          "\\b{\\Delta T_{lm}} = \\frac{\\b{\\Delta T_1} - \\b{\\Delta T_2}}{\\ln(\\Delta T_1 / \\Delta T_2)}"
+        ],
+        "terms": [
+          [
+            "$U$",
+            "Heat through 1 m² of wall for each degree between the streams"
+          ],
+          [
+            "$\\Delta T_1$, $\\Delta T_2$",
+            "The difference between the streams at one end and at the other"
+          ],
+          [
+            "Counterflow",
+            "The two streams run against each other"
+          ]
+        ],
+        "more": [
+          "Both streams are water. The pipe is 15 mm wide, and $U = 640$ W/(m²·K) is chosen, the same everywhere. In a real one $U$ changes with speed and temperature. No heat is lost to the outside. The dashed line marks how warm the hot stream leaves. With equal streams against each other the difference is the same all along. The formula gives 0/0 then, and the mean is that same difference."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Two equal streams of water run against each other. The hot one comes in at 80 °C and leaves at 40 °C. The cold one comes in at 20 °C. At what temperature does it leave, in °C?",
+          "number": 60,
+          "unit": "°C",
+          "hint": "What the hot one gives, the cold one takes.",
+          "why": "The hot one cools by 40 °C, so the cold one warms by 40 °C: $20 + 40 = 60$ °C. It leaves warmer than the hot one."
+        },
+        {
+          "ask": "A heat exchanger has U = 500 W/(m²·K) and 2 m² of wall. The logarithmic mean difference is 30 °C. How much heat crosses, in kW?",
+          "number": 30,
+          "unit": "kW",
+          "hint": "$U A \\, \\Delta T_{lm}$, then from W to kW.",
+          "why": "$500 \\cdot 2 \\cdot 30 = 30 000$ W, so 30 kW."
+        },
+        {
+          "ask": "In a heat exchanger both streams run the same way. What is true at the outlet, however long it is?",
+          "options": [
+            "The cold stream is not warmer than the hot one",
+            "The cold stream can be warmer than the hot one",
+            "Both leave at the mean of their two inlet temperatures"
+          ],
+          "right": 0,
+          "why": [
+            "As they come close, the difference that drives the heat goes to zero.",
+            "For that, heat would have to go from cooler to warmer.",
+            "That holds only for equal streams in a long pipe."
+          ]
+        },
+        {
+          "ask": "Two streams run against each other in a very long exchanger. The cold stream is much smaller than the hot one. How warm can the cold one get, at most?",
+          "options": [
+            "As warm as the hot stream comes in",
+            "As warm as the hot stream goes out",
+            "Halfway between the two inlets"
+          ],
+          "right": 0,
+          "why": [
+            "It leaves where the hot stream comes in, and the large hot stream hardly cools.",
+            "That is the limit when both run the same way.",
+            "That is the limit for two equal streams that run the same way."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Two equal streams of water, of 90 °C and 10 °C, run the same way through a very long exchanger. At what temperature do both leave, in °C?",
+          "number": 50,
+          "unit": "°C",
+          "hint": "They end at the same temperature, and what one gives the other takes.",
+          "why": "$(90 + 10) \\div 2 = 50$ °C."
+        },
+        {
+          "ask": "Hot water of 80 °C and cold water of 20 °C run the same way through a very long exchanger. The hot stream is 3 times as large. At what temperature do both leave, in °C?",
+          "number": 65,
+          "unit": "°C",
+          "hint": "A mean in which the hot stream counts 3 times.",
+          "why": "$(3 \\cdot 80 + 20) \\div 4 = 65$ °C."
+        },
+        {
+          "ask": "In a heat exchanger the streams differ by 60 °C at one end and 30 °C at the other. What is the logarithmic mean difference, in °C? Take ln 2 ≈ 0.69 and round to a whole number.",
+          "number": 43,
+          "within": 0.5,
+          "unit": "°C",
+          "hint": "$(60 - 30) \\div \\ln(60/30)$.",
+          "why": "$30 \\div 0.69 \\approx 43$ °C. The plain mean would be 45 °C, too much."
+        },
+        {
+          "ask": "In an exchanger 2 kg/s of hot water cool by 30 °C, and 1 kg/s of cold water takes up all of that heat. By how many degrees does it warm up?",
+          "number": 60,
+          "unit": "°C",
+          "hint": "Half as much water takes the same heat.",
+          "why": "$2 \\cdot 30 \\div 1 = 60$ °C."
+        },
+        {
+          "ask": "Steam condenses in a heat exchanger and keeps its temperature all along. Does it matter whether the cooling water runs with it or against it?",
+          "options": [
+            "No",
+            "Yes, against it is better",
+            "Yes, with it is better"
+          ],
+          "right": 0,
+          "why": [
+            "The steam is equally warm everywhere, so the water meets the same temperature either way.",
+            "That helps when both streams change their temperature.",
+            "With one temperature constant, both ways give the same heat."
+          ],
+          "fixed": true
+        },
+        {
+          "ask": "Two exchangers have to give the same temperatures in and out, and both streams change theirs. In one the streams run the same way, in the other against each other. Which needs less wall?",
+          "options": [
+            "The one against each other",
+            "The one the same way",
+            "Both need the same"
+          ],
+          "right": 0,
+          "why": [
+            "Its logarithmic mean difference is larger for the same four temperatures, so less area does.",
+            "It has a large difference at the start, but a small one at the end, and its mean is smaller.",
+            "The heat is the same, but the mean difference isn't."
+          ]
+        }
+      ],
+      "keep": "Two streams exchange more heat against each other than the same way, and the cold one can leave warmer than the hot one.",
+      "sources": [
+        "Massachusetts Institute of Technology, Unified Engineering, Thermodynamics notes: Heat exchangers",
+        "Wikipedia: NTU method",
+        "Rose-Hulman Institute of Technology, ME 302: Examples, heat exchangers (a counterflow double pipe with U = 640 W/(m²·K))"
+      ]
+    }
+  ]
+}
