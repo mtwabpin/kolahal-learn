@@ -1,7 +1,7 @@
 // Four kinds of moves, each with one thing to pull: the arm of a turn, the line of a mirror, a corner to stretch, the top
 // edge to shear. The columns of the matrix are drawn as arrows all the time.
 visual('math-matrix-known-moves', (stage) => {
-  const W = 360, H = 304, U = 44, CX = 180, CY = 152, ARM = 3, FRAME = [2, 1.5]; // the frame round the lorry
+  const W = 360, H = 304, U = 44, CX = 180, CY = 152, ARM = 3, FRAME = [2, 1.5]; // the frame around the truck
   const rad = (d) => d * TAU / 360, ring = (x, y, r) => Array.from({ length: 24 }, (_, k) => [x + r * Math.cos(k * TAU / 24), y + r * Math.sin(k * TAU / 24)]);
   const BODY = [[[0.1, 0.3], [1.25, 0.3], [1.25, 1.35], [0.1, 1.35]], [[1.35, 0.3], [1.95, 0.3], [1.95, 0.7], [1.7, 1.1], [1.35, 1.1]]];
   const WHEELS = [ring(0.45, 0.22, 0.2), ring(1.6, 0.22, 0.2)];
@@ -16,15 +16,15 @@ visual('math-matrix-known-moves', (stage) => {
   const see = ([x, y]) => [CX + x * U, CY - y * U];
   const path = (points, end = 'Z') => `M${points.map((p) => see(p).map((v) => v.toFixed(1)).join(' ')).join('L')}${end}`;
 
-  const svg = stage.svg(W, H, 'A lorry before and after a move, and the point that sets the move');
+  const svg = stage.svg(W, H, 'A truck before and after a move, and the point that sets the move');
   let d = '';
   for (let k = -4; k <= 4; k++) d += path([[k, -3.4], [k, 3.4]], '') + (Math.abs(k) < 4 ? path([[-4.05, k], [4.05, k]], '') : '');
   svg.add('path', { d, class: 'grid' });
   svg.add('path', { d: path([[-4.05, 0], [4.05, 0]], '') + path([[0, -3.4], [0, 3.4]], ''), class: 'axis' });
   svg.add('path', { d: [...BODY, ...WHEELS].map((s) => path(s)).join(''), class: 'f dashed' });
-  const cut = svg.add('clipPath', { id: 'lorry-sheet' });
+  const cut = svg.add('clipPath', { id: 'truck-sheet' });
   cut.append(svg.add('rect', { x: 0, y: 0, width: W, height: H }));
-  const inside = svg.group({ 'clip-path': 'url(#lorry-sheet)' }), guide = inside.add('path', { class: 'e dashed bold' });
+  const inside = svg.group({ 'clip-path': 'url(#truck-sheet)' }), guide = inside.add('path', { class: 'e dashed bold' });
   const body = inside.add('path', { class: 'd area bold' }), wheels = inside.add('path', { class: 'd solid' });
   const arrows = ['a', 'b'].map((c) => svg.arrow(`${c} heavy`)), names = ['a', 'b'].map((c) => svg.add('text', { class: `${c} strong middle` }, c));
   const halo = svg.add('circle', { r: 14, class: 'e halo' }), grip = svg.add('circle', { r: 8, class: 'e grip' });
