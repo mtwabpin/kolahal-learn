@@ -1,0 +1,509 @@
+{
+  "id": "number-formats",
+  "title": "Numbers inside a computer",
+  "about": "Sixteens, minus signs, points and text, all kept in bits",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "number-hex",
+      "title": "Counting in sixteens",
+      "about": "Fill a square of 16 by 16",
+      "minutes": 4,
+      "guess": {
+        "ask": "A website gives a color as #FF8000. What is FF?",
+        "options": ["A short name for a bright red", "A number", "A code that only browsers know"],
+        "right": 1,
+        "then": "It is 255, written in sixteens. This way of writing needs six digits more than 0 to 9, and takes A to F for them."
+      },
+      "move": {
+        "visual": "programming-number-hex",
+        "say": "A byte has 256 values, as many as this square has cells. Pull the point: the cells before it are filled. Row and column give the two digits.",
+        "tasks": [
+          { "check": "rows", "ask": "Fill exactly two rows.", "done": "20 in sixteens is 32. The first digit counts rows of 16." },
+          { "check": "most", "ask": "Fill as many cells as possible.", "done": "FF is 255. One cell stays empty, as 0 is a value too." },
+          { "check": "orange", "ask": "Three such numbers are a color. Make #FF8000.", "done": "[c:Red] full, [d:green] half, and no [a:blue]: orange." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is the **hexadecimal** way to write numbers, hex for short. There are 16 digits: 0 to 9, then A for 10, B for 11, up to F for 15. Each place is worth **16 times** the one to its right.",
+          "It is used because it fits bits well. Four bits have 16 patterns, so each hex digit stands for exactly four bits, and two digits for a byte. Nobody has to add anything to go from one to the other."
+        ],
+        "formula": ["\\text{2F} = 2 \\cdot 16 + 15 = 47", "\\text{2F} = 0010 \\; 1111_2"],
+        "terms": [
+          ["Hexadecimal", "Numbers written with 16 digits, 0 to 9 and A to F"],
+          ["0x2F", "The same number in most programming languages: 0x says that hex follows"]
+        ],
+        "more": ["In a color, the first two digits are red, then green, then blue: see \"Text and colors as numbers\" in the chapter \"How data is kept\". Small letters mean the same: #ff8000. Two more digits can say how opaque the color is: at the end on websites (#FF800080 is half see-through), in front in Android (#80FF8000). Addresses in memory and fingerprints of files are mostly shown in hex too."]
+      },
+      "questions": [
+        {
+          "ask": "Which number is 3A, written in tens?",
+          "number": 58,
+          "hint": "3 full rows of 16, and A is 10.",
+          "why": "3 · 16 + 10 = 58."
+        },
+        {
+          "ask": "How is 200 written in hex?",
+          "options": ["C8", "8C", "20", "128"],
+          "right": 0,
+          "why": ["12 · 16 = 192, and 8 more. 12 is C.", "8 · 16 + 12 is 140.", "2 · 16 + 0 is only 32.", "As hex this would have three digits. 200 fits into a byte, so two are enough."]
+        },
+        {
+          "ask": "Which bits are A5?",
+          "options": ["1010 0101", "0101 1010", "1010 5", "1111 0101"],
+          "right": 0,
+          "why": ["A is 10, which is 1010. 5 is 0101.", "These are the two halves in the wrong order: 5A.", "Each digit becomes four bits, the 5 too.", "1111 is F, not A."]
+        },
+        {
+          "ask": "How many hex digits are needed for a number of 32 bits?",
+          "number": 8,
+          "hint": "How many bits does one digit stand for?",
+          "why": "32 ÷ 4 = 8."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Which number is 2C, written in tens?",
+          "number": 44,
+          "hint": "C is 12.",
+          "why": "2 · 16 + 12 = 44."
+        },
+        {
+          "ask": "In hex, 1 is added to 9. What comes next?",
+          "options": ["10", "A", "0"],
+          "right": 1,
+          "why": ["10 in hex is already 16.", "After 9 come six more digits. A is 10.", "The place isn't full yet. This happens after F."]
+        },
+        {
+          "ask": "Which number is 100 in hex, written in tens?",
+          "number": 256,
+          "hint": "The third place is worth 16 · 16.",
+          "why": "1 · 256 + 0 + 0 = 256. It is one more than FF, and no longer fits into a byte."
+        },
+        {
+          "ask": "How are the bits 0111 1110 written in hex?",
+          "options": ["7E", "E7", "714", "6E"],
+          "right": 0,
+          "why": ["0111 is 7, and 1110 is 14, which is E.", "The left four bits give the left digit.", "14 has to be one digit: E.", "0110 would be 6. Here it is 0111."]
+        },
+        {
+          "ask": "Which color is #000080?",
+          "options": ["A dark blue", "A bright blue", "A dark red"],
+          "right": 0,
+          "why": ["No red and no green, and blue at 128 of 255: half.", "This would be #0000FF.", "Red is given by the first two digits, and they are 0."]
+        },
+        {
+          "ask": "How much is B0 − AF? Give the number in tens.",
+          "number": 1,
+          "hint": "What comes after AF when you count?",
+          "why": "After AF the last digit starts at 0 again and the first one goes up: B0. In tens: 176 − 175 = 1."
+        }
+      ],
+      "keep": "One hex digit is four bits, two are a byte. 00 to FF is 0 to 255.",
+      "sources": ["Charles Petzold, Code: The Hidden Language of Computer Hardware and Software", "CSS Color Module Level 4, W3C: The RGB hexadecimal notations"]
+    },
+    {
+      "id": "number-wheel",
+      "title": "Below zero in bits",
+      "about": "Turn a wheel of bits past its end",
+      "minutes": 5,
+      "guess": {
+        "ask": "Bits have no minus sign. Four bits are at 0000, and 1 is taken away. What do they show?",
+        "options": ["It can't be done", "1111", "1001, a 1 for minus and then 001"],
+        "right": 1,
+        "then": "Turned back from 0000, a counter shows 1111. So this is taken as −1."
+      },
+      "move": {
+        "visual": "programming-number-wheel",
+        "say": "These are all 16 patterns of four bits. Pull the [e:point] round: one step is one more or one less.",
+        "tasks": [
+          { "check": "back", "ask": "From 0, go one step back.", "done": "1111 means −1. Add 1, and it is 0000 again." },
+          { "check": "over", "ask": "Go on to one step after 7.", "done": "7 + 1 became −8, the smallest number." },
+          { "check": "add", "ask": "Choose **Start at 5**. Go 13 steps on.", "done": "This ends at 2, as 3 steps back do. 13 and −3 are the same pattern." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is called **two's complement**. The patterns that begin with 1 are taken as numbers below zero. The first place is worth −8 and not 8, and the others are as always.",
+          "The point of it: a computer needs no second circuit for minus. 5 − 3 is 5 + 1101, and what goes over the edge is dropped.",
+          "To get from a number to its opposite, turn all bits round and add 1: 3 is 0011, turned 1100, plus 1 is 1101."
+        ],
+        "formula": "1101_2 = \\c{-8} + \\a{4} + \\a{0} + \\a{1} = -3",
+        "terms": [
+          ["Two's complement", "The usual way to keep whole numbers below zero in bits"],
+          ["Overflow", "A result that no longer fits, so that the wheel jumps"]
+        ],
+        "more": ["One number has no opposite: −8. Turn 1000 round and add 1, and it is 1000 again. Computers mostly use 8, 16, 32 or 64 bits. The wheel is larger then, and all else is the same: 8 bits go from −128 to 127, 32 bits from about −2.1 to 2.1 billion. Some languages report an overflow, some jump silently, and Python takes more bits by itself. Only the program knows whether bits are meant with a sign."]
+      },
+      "questions": [
+        {
+          "ask": "Four bits with a sign: which number is 1110?",
+          "number": -2,
+          "hint": "The first place is worth −8.",
+          "why": "−8 + 4 + 2 + 0 = −2."
+        },
+        {
+          "ask": "How is −4 written in four bits?",
+          "options": ["1100", "0100", "1011", "1010"],
+          "right": 0,
+          "why": ["−8 + 4 = −4.", "Without a 1 in front it is 4.", "This is 4 with its bits turned round. The 1 still has to be added.", "−8 + 2 is −6."]
+        },
+        {
+          "ask": "A number has 8 bits and a sign. It is 127, and 1 is added. What does it show then, if nobody notices?",
+          "number": -128,
+          "hint": "What lies one step after the largest number on the wheel?",
+          "why": "01111111 becomes 10000000. The first place is worth −128 here, and all others are 0."
+        },
+        {
+          "ask": "Why isn't the first bit taken as a plain minus sign, so that 1011 would be −3?",
+          "options": ["Then there would be two zeros, and adding would need a rule of its own", "Then numbers below zero would be longer", "Then there would be no −3"],
+          "right": 0,
+          "why": ["0000 and 1000 would both be zero, and 5 + 1011 wouldn't give 2. On the wheel, adding is always the same.", "They would take the same four bits.", "There would be one, 1011. But it couldn't be added as it is."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Four bits with a sign: which number is 1001?",
+          "number": -7,
+          "hint": "−8, and then what the other places are worth.",
+          "why": "−8 + 1 = −7."
+        },
+        {
+          "ask": "Four bits with a sign go from −8 to 7. What does 6 + 4 give on this wheel?",
+          "number": -6,
+          "hint": "6 + 4 = 10. Which pattern is that, and how is it read with a sign?",
+          "why": "10 is 1010, and with a sign this is −8 + 2 = −6. 10 − 16 gives the same."
+        },
+        {
+          "ask": "A sensor sends the byte 200, meant without a sign. A program reads it with a sign. What does it get?",
+          "number": -56,
+          "hint": "A full turn of this wheel has 256 steps.",
+          "why": "200 is more than 127, so it is taken as 200 − 256 = −56."
+        },
+        {
+          "ask": "How is −1 written in 8 bits?",
+          "options": ["11111111", "10000001", "00000001", "10000000"],
+          "right": 0,
+          "why": ["One step back from 00000000. Add 1, and all places carry over to 0.", "This is −128 + 1 = −127.", "This is 1.", "This is the smallest number, −128."]
+        },
+        {
+          "ask": "Many old programs count the seconds since 1970 in 32 bits with a sign. In January 2038 the largest number is reached. Which date do they show one second later?",
+          "options": ["One in the year 1901", "1 January 1970", "Still the same second of 2038"],
+          "right": 0,
+          "why": ["The number jumps to the smallest one, about −2.1 billion seconds. This is 68 years before 1970.", "For this it would have to jump to 0. The wheel goes to the smallest number.", "The bits don't stop. They go on to the next pattern."]
+        },
+        {
+          "ask": "How many numbers below zero can be kept in 8 bits with a sign?",
+          "number": 128,
+          "hint": "Half of the patterns begin with 1.",
+          "why": "256 ÷ 2 = 128: from −1 to −128. The other half is 0 to 127."
+        }
+      ],
+      "keep": "Bits are a wheel. One step back from 0 is all ones, and that is −1.",
+      "sources": ["Randal Bryant, David O'Hallaron, Computer Systems: A Programmer's Perspective, chapter Representing and Manipulating Information", "Charles Petzold, Code: The Hidden Language of Computer Hardware and Software"]
+    },
+    {
+      "id": "number-tenths",
+      "title": "Why 0.1 + 0.2 isn't 0.3",
+      "about": "Lay lengths on squared paper that never fits",
+      "minutes": 5,
+      "guess": {
+        "ask": "Python says that 0.1 + 0.2 is 0.30000000000000004. Why?",
+        "options": ["A mistake in Python", "0.1 and 0.2 can't be kept exactly", "It adds sloppily to be quick"],
+        "right": 1,
+        "then": "Neither number can be written exactly in binary. So the sum is a tiny bit off too."
+      },
+      "move": {
+        "visual": "programming-number-tenths",
+        "say": "On this paper only whole cells count, so each bar goes to the nearest line. Pull the [e:cell] smaller. It is halved each time.",
+        "tasks": [
+          { "check": "luck", "ask": "Pull the cell smaller until both bars end at the same line.", "done": "This is luck. The thin lines show that no bar is exact." },
+          { "check": "again", "ask": "Go on until they differ again.", "done": "The error is smaller, but 0.1 never ends on a line." },
+          { "check": "fits", "ask": "Try **0.125 + 0.25** with the largest cell.", "done": "0.125 is 1/8, one cell. This fits exactly." }
+        ]
+      },
+      "name": {
+        "text": [
+          "After the point, binary places are worth 1/2, 1/4, 1/8 and so on. A number can be kept exactly only if it is a whole number of such parts. 1/10 isn't: in binary it goes on forever, as 1/3 does in the usual way.",
+          "So the nearest number is taken. A computer uses a very fine grid, and the error comes at about the 17th digit. Mostly nobody sees it. But never ask whether two such numbers are **equal**. Ask whether they are close enough."
+        ],
+        "formula": ["\\frac{1}{3} = 0.33333\\dots", "\\frac{1}{10} = 0.0001100110011\\dots_2"],
+        "code": ["0.1 + 0.2 == 0.3   # False", "abs(0.1 + 0.2 - 0.3) < 1e-9  # True"],
+        "terms": [
+          ["Rounding error", "The distance from a number to the nearest one that can be kept"]
+        ],
+        "more": ["A real grid gets finer near 0, as the next lesson shows. In Python, 0.1 is really 0.1000000000000000055511…, and the nearest number to 0.3 is 0.2999999999999999888977… The sum is rounded to the grid once more, and ends one step above that. Python shows the shortest text that leads back to the same number."]
+      },
+      "questions": [
+        {
+          "ask": "Which of these can be kept exactly in binary?",
+          "options": ["0.1", "0.75", "0.3", "0.6"],
+          "right": 1,
+          "why": ["1/10 is no whole number of halves, quarters, eighths and so on.", "1/2 + 1/4.", "3/10 has the same trouble as 1/10.", "6/10 is 3/5, and a 5 below never goes away by halving."]
+        },
+        {
+          "ask": "A cell is 1/16. How many cells does 0.3 get, to the nearest line?",
+          "number": 5,
+          "unit": "cells",
+          "hint": "0.3 · 16",
+          "why": "0.3 · 16 = 4.8, and the nearest whole number is 5."
+        },
+        {
+          "ask": "This loop should stop when t reaches 1. What happens in Python?",
+          "code": ["t = 0", "while t != 1:", "    t = t + 0.1"],
+          "options": ["It stops after 10 rounds", "It never stops", "It stops after 11 rounds"],
+          "right": 1,
+          "why": ["After 10 rounds t is 0.9999999999999999, and this isn't 1.", "t goes past 1 without ever being exactly 1. `while t < 0.95` would end.", "Then t is about 1.1, and that isn't 1 either."]
+        },
+        {
+          "ask": "How does a shop's program best keep a price of 19.90?",
+          "options": ["As the decimal number 19.90", "As 1990 cents, a whole number", "As 20, and the rest is forgotten"],
+          "right": 1,
+          "why": ["19.90 can't be kept exactly, and with many prices the errors can add up.", "Whole numbers are exact, and so are their sums.", "Somebody would miss the 10 cents."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many eighths are 0.625?",
+          "number": 5,
+          "hint": "0.625 · 8",
+          "why": "0.625 · 8 = 5. It is a whole number, so 0.625 can be kept exactly."
+        },
+        {
+          "ask": "Which of these fractions comes to an end in binary?",
+          "options": ["3/8", "1/5", "1/3", "7/10"],
+          "right": 0,
+          "why": ["8 is 2 · 2 · 2. Only such numbers below the line come to an end.", "By halving, fifths are never reached.", "Thirds go on forever in binary too.", "10 = 2 · 5, and the 5 is in the way."]
+        },
+        {
+          "ask": "A cell is 1/16. 0.1 gets 2 cells. How far is this from 0.1?",
+          "number": 0.025,
+          "hint": "2/16 as a decimal number",
+          "why": "2/16 = 0.125, and 0.125 − 0.1 = 0.025."
+        },
+        {
+          "ask": "A cell is 1/32. How many cells does 0.1 get, to the nearest line?",
+          "number": 3,
+          "unit": "cells",
+          "hint": "0.1 · 32",
+          "why": "0.1 · 32 = 3.2, and the nearest whole number is 3."
+        },
+        {
+          "ask": "0.5 + 0.25 == 0.75 is true in Python, and 0.1 + 0.2 == 0.3 is false. Why does the first one work?",
+          "options": ["All three numbers fit on the binary grid", "It has fewer digits", "Python knows that sum by heart"],
+          "right": 0,
+          "why": ["They are 2, 1 and 3 quarters. Nothing has to be rounded.", "0.1 + 0.2 has fewer digits still. What counts is whether halves, quarters and so on are enough.", "It works out both sums in the same way."]
+        },
+        {
+          "ask": "Two measured values a and b should count as equal. What is the best question?",
+          "options": ["a == b", "abs(a - b) < 0.001", "a - b == 0"],
+          "right": 1,
+          "why": ["The smallest rounding error makes this false.", "It asks whether they are close enough, and you choose how close.", "This is the same question as a == b."]
+        }
+      ],
+      "keep": "0.1 has no end in binary, so a computer keeps the nearest number. Compare such numbers by their distance, never with ==.",
+      "sources": ["The Python Tutorial, chapter Floating-Point Arithmetic: Issues and Limitations", "David Goldberg, What Every Computer Scientist Should Know About Floating-Point Arithmetic, ACM Computing Surveys, 1991"]
+    },
+    {
+      "id": "number-gaps",
+      "title": "Gaps between numbers",
+      "about": "Follow the numbers as their gaps grow",
+      "minutes": 5,
+      "guess": {
+        "ask": "A 32-bit number with a point is at 16 777 216. A game adds 1. What does it get?",
+        "options": ["16 777 217", "16 777 216", "0"],
+        "right": 1,
+        "then": "The format has no 16 777 217. Its neighbors are 16 777 216 and 16 777 218, and the first one is taken."
+      },
+      "move": {
+        "visual": "programming-number-gaps",
+        "say": "A toy computer keeps only three binary digits, but it may choose where they stand. Each [a:mark] is a number it can have. Pull the point.",
+        "tasks": [
+          { "check": "four", "ask": "Find numbers with a [b:gap] of 4 to the next one.", "done": "They begin at 16. When numbers double, the gaps double." },
+          { "check": "stay", "ask": "Pull the point to 7. Press **+ 1** until it stays.", "done": "It stops at 8, as there is no 9 here." },
+          { "check": "quarter", "ask": "Find numbers that lie only ¼ apart.", "done": "They are below 2. The three digits stand further right." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a number with a **floating point**. It has a fixed count of digits, and a second number that says where they stand. Large numbers are kept as they are on a pocket calculator: 6.02 × 10²³.",
+          "So the error isn't the same everywhere. It is about the same **part** of the number. In 32 bits, the length of a building is kept to a hundredth of a millimeter, and the way to the sun to about ten kilometers."
+        ],
+        "formula": ["10 = \\e{1.01}_2 \\times 2^{\\b{3}}", "\\text{number} = \\e{\\text{digits}} \\times 2^{\\b{\\text{place}}}"],
+        "terms": [
+          ["Floating point", "A number as its first digits and a place for the point"],
+          ["float, double", "The usual sizes: 32 bits with 24 digits in binary, and 64 bits with 53"]
+        ],
+        "more": ["24 binary digits are about 7 of the usual ones, and 53 are about 16. Real formats also hold a sign and values for \"infinite\" and \"not a number\", and the gaps go on getting finer far below 1. Here the finest gap is ¼. In the middle between two numbers, the one whose last binary digit is 0 is taken: this is the usual rule. The gap shown is the one to the next larger number."]
+      },
+      "questions": [
+        {
+          "ask": "In the toy with three binary digits, the numbers after 8 are 10, 12, 14, 16. What comes after 16?",
+          "number": 20,
+          "hint": "From 8 to 16 the gap is 2. At 16 the gaps double.",
+          "why": "16 + 4 = 20."
+        },
+        {
+          "ask": "Which number can't be kept with three binary digits?",
+          "options": ["14", "18", "20", "24"],
+          "right": 1,
+          "why": ["1110: the three digits 111, and then a zero.", "10010 has its ones too far apart. It would need four digits.", "10100: the three digits 101, and then zeros.", "11000: 110, and then zeros."]
+        },
+        {
+          "ask": "In a huge game world everything is smooth near the middle. Far outside, figures begin to jitter. Why?",
+          "options": ["The gaps between possible places are larger there", "The phone has more to draw there", "The numbers need more bits there, which takes longer"],
+          "right": 0,
+          "why": ["The places are kept as floats. Far from 0 the next possible place is a visible step away.", "Then it would be slow, not jittering.", "They have the same number of bits everywhere. This is the reason for the gaps."]
+        },
+        {
+          "ask": "A float has 24 binary digits. At 8 388 608, which is 2^23, the gap is 1. How large is it at 2^25?",
+          "number": 4,
+          "hint": "The gap doubles each time the number doubles.",
+          "why": "From 2^23 to 2^25 the number doubles twice, so the gap is 1 · 2 · 2 = 4."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many numbers with three binary digits are there from 16 up to 31?",
+          "number": 4,
+          "hint": "The gap is 4 there.",
+          "why": "16, 20, 24 and 28. Between each number and its double there are equally many."
+        },
+        {
+          "ask": "Which number is this?",
+          "code": ["1.01 (binary) × 2^4"],
+          "number": 20,
+          "hint": "1.01 in binary is 1 + 1/4.",
+          "why": "1.25 · 16 = 20."
+        },
+        {
+          "ask": "The toy with three binary digits works from left to right and rounds after each step. In the middle it takes the number whose last digit is 0. What does 8 + 1 + 1 give?",
+          "number": 8,
+          "hint": "Which number does it have after 8 + 1?",
+          "why": "9 can't be kept and becomes 8. Then the same happens again. With 1 + 1 first it would be 10: small numbers are best added first."
+        },
+        {
+          "ask": "JavaScript has 53 binary digits. What does it give for 9007199254740992 + 1, which is 2^53 + 1?",
+          "options": ["9007199254740993", "9007199254740992", "An error"],
+          "right": 1,
+          "why": ["This number is odd, and from 2^53 on only even ones can be kept.", "The gap is 2 from here on, and in the middle the even one is taken.", "Nothing is reported. This is why long numbers such as those of accounts are kept as text."]
+        },
+        {
+          "ask": "A whole number and a float both have 32 bits. What does the float have more of?",
+          "options": ["More values in all", "A larger range, with larger gaps", "Exact results"],
+          "right": 1,
+          "why": ["32 bits have 2^32 patterns, for both of them.", "It reaches to about 3 · 10^38, and pays for it with gaps.", "The whole number is the exact one, as long as it fits."]
+        },
+        {
+          "ask": "A program adds a million small amounts to a large one. Which order gives the better result?",
+          "options": ["The large one first", "The small ones first, then the large one", "The order never matters"],
+          "right": 1,
+          "why": ["Each small amount may be lost in the gap of the large number.", "Together they are large enough not to be lost.", "On paper this is true. With rounding after each step it isn't."]
+        }
+      ],
+      "keep": "The larger a floating point number is, the larger are the gaps. What is smaller than a gap gets lost.",
+      "sources": ["IEEE 754: Standard for Floating-Point Arithmetic", "David Goldberg, What Every Computer Scientist Should Know About Floating-Point Arithmetic, ACM Computing Surveys, 1991"]
+    },
+    {
+      "id": "number-signs",
+      "title": "One sign, many bytes",
+      "about": "Pull an emoji apart",
+      "minutes": 5,
+      "guess": {
+        "ask": "A message may have 100 bytes. How many signs is this?",
+        "options": ["100", "It depends on the signs", "50"],
+        "right": 1,
+        "then": "An A takes one byte, a € takes three, and some emoji take more than ten."
+      },
+      "move": {
+        "visual": "programming-number-signs",
+        "say": "Pull the [e:point] down. First comes the number of the sign, then the bytes in which it is kept.",
+        "tasks": [
+          { "check": "two", "ask": "Choose é, and pull it open down to its bytes.", "done": "One number, two bytes. The [c:red bits] say how many belong together." },
+          { "check": "several", "ask": "Choose the woman with a laptop. Pull her open too.", "done": "Meant as one sign, but three numbers and 11 bytes." },
+          { "check": "apart", "ask": "Take the joiner out.", "done": "Two signs again. The joiner asks the font for one picture of both." }
+        ]
+      },
+      "name": {
+        "text": [
+          "**Unicode** gives each sign a number, written U+ and then hex. There are more than 150 000 of them. How a number is kept in bytes is a second question, and the usual answer is **UTF-8**: one to four bytes, small numbers in few.",
+          "And what a person calls one sign can be **several numbers**: an emoji with a skin color, a flag, a family. So \"how long is this text?\" has three answers: signs, numbers and bytes."
+        ],
+        "code": ["\"€\".encode().hex(\" \")   # e2 82 ac"],
+        "terms": [
+          ["Code point", "The number of a sign, or character, in Unicode, such as U+20AC"],
+          ["UTF-8", "The rule that turns these numbers into 1 to 4 bytes"],
+          ["Joiner", "U+200D. It asks for the signs beside it to be shown as one"]
+        ],
+        "more": ["The first 128 numbers are the old ASCII code and take one byte, so old English texts are UTF-8 too. The first byte of a longer sign begins with as many ones as it has bytes: 1110 for three. The others begin with 10. An é can also be kept as an e and a second number for the accent: it looks the same. The font decides how an emoji looks. One without a picture for a joined sign shows its parts side by side."]
+      },
+      "questions": [
+        {
+          "ask": "How many bytes does `Zoë` take in UTF-8? The ë is U+00EB.",
+          "number": 4,
+          "hint": "ë is beyond the first 128 numbers, as é is.",
+          "why": "1 + 1 + 2 = 4."
+        },
+        {
+          "ask": "A page shows \"cafÃ©\" in place of \"café\". What has happened?",
+          "options": ["The two bytes of é were read as two signs", "The é was typed wrongly", "The font has no é"],
+          "right": 0,
+          "why": ["C3 and A9 were read by an old rule that has one sign for each byte: Ã and ©.", "The bytes are right. They are read by the wrong rule.", "Then there would be an empty box, and only one."]
+        },
+        {
+          "ask": "A byte begins with the bits 1110. How many bytes belong to this sign?",
+          "number": 3,
+          "hint": "Count the ones before the first 0.",
+          "why": "Three ones: this byte and two more, which both begin with 10."
+        },
+        {
+          "ask": "A program cuts every message after exactly 20 bytes. What can go wrong?",
+          "options": ["A sign can be cut in the middle", "Nothing, a byte is a sign", "The message gets longer"],
+          "right": 0,
+          "why": ["Then the last bytes are no whole sign, and something strange is shown. Cut between signs.", "This is true only for the first 128 numbers.", "It gets shorter, and maybe broken at its end."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many bytes does `5 €` take in UTF-8? There is a space between the two.",
+          "number": 5,
+          "hint": "The space is a sign too, with the number 32.",
+          "why": "1 for the 5, 1 for the space and 3 for the €."
+        },
+        {
+          "ask": "An emoji shows a family of four. In the text there are four people with a joiner between each two neighbors. How many numbers is this?",
+          "number": 7,
+          "hint": "How many joiners fit between four people in a row?",
+          "why": "4 people and 3 joiners."
+        },
+        {
+          "ask": "The same family: each person takes 4 bytes in UTF-8, and a joiner takes 3. How many bytes are needed for this one sign?",
+          "number": 25,
+          "hint": "4 people, 3 joiners.",
+          "why": "4 · 4 + 3 · 3 = 25."
+        },
+        {
+          "ask": "A search for \"é\" finds nothing, although it is clearly to be seen in the text. What is a likely reason?",
+          "options": ["In the text it is an e and an accent, two numbers", "Searching works only with English letters", "The text is too long"],
+          "right": 0,
+          "why": ["Both look the same, but the numbers differ. Good programs bring both to the same form first.", "Numbers are compared, and every sign has one.", "The length changes only how long it takes."]
+        },
+        {
+          "ask": "You jump into the middle of a UTF-8 text and land on a byte that begins with 10. What does this mean?",
+          "options": ["A sign begins here", "You are in the middle of a sign", "The text is damaged"],
+          "right": 1,
+          "why": ["A first byte begins with 0 or with 11.", "Go left until a byte begins with 0 or 11. This takes three steps at most.", "Such bytes are normal. Every sign beyond the first 128 numbers has them."]
+        },
+        {
+          "ask": "You send an emoji, and the other phone shows two emoji side by side. Why?",
+          "options": ["Its font has no picture for the joined sign", "A byte got lost on the way", "The message was sent twice"],
+          "right": 0,
+          "why": ["Then the parts are shown one by one. The text is the same.", "Then something would be broken, and not two good emoji.", "Then the whole text would be there twice."]
+        }
+      ],
+      "keep": "A sign has a number, kept in 1 to 4 bytes. What looks like one sign can be several numbers.",
+      "sources": ["The Unicode Standard, chapter General Structure", "RFC 3629: UTF-8, a transformation format of ISO 10646"]
+    }
+  ]
+}
