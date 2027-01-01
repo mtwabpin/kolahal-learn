@@ -8,7 +8,7 @@ const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const read = (path) => JSON.parse(readFileSync(join(ROOT, path), 'utf8'));
 
 /** The order of the subjects, in Kolahal and on the website. */
-export const SUBJECTS = ['first', 'primary', 'math', 'statistics', 'physics', 'chemistry', 'biology', 'earth', 'things', 'economy', 'programming', 'engineering-math', 'engineering-physics', 'engineering'];
+export const SUBJECTS = ['first', 'primary', 'math', 'statistics', 'physics', 'chemistry', 'biology', 'earth', 'things', 'economy', 'programming', 'computers', 'learning-machines', 'engineering-math', 'engineering-physics', 'engineering'];
 
 /** What can't be read: a chapter that isn't written yet is left out without a word, and one with a mistake in its JSON is named here. */
 export const unread = [];

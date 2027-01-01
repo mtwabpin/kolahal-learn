@@ -5,7 +5,7 @@ export const THEMES = {
   dark: { page: '#191724', card: '#26233a', text: '#e0def4', muted: '#a5a1bd', accent: '#ebbcba', 'on-accent': '#191724', tile: '#ffffff14', line: '#403d52', good: '#9ccfa0', warn: '#f6c177', bad: '#f084a2', info: '#9ccfd8', link: '#c4a7e7' },
 };
 /** Each subject's color: a name of the theme's. */
-export const TONES = { first: 'accent', primary: 'link', math: 'info', statistics: 'info', earth: 'good', things: 'accent', economy: 'warn', physics: 'warn', chemistry: 'bad', biology: 'good', programming: 'accent', 'engineering-math': 'info', 'engineering-physics': 'link', engineering: 'warn' };
+export const TONES = { first: 'accent', primary: 'link', math: 'info', statistics: 'info', earth: 'good', things: 'accent', economy: 'warn', physics: 'warn', chemistry: 'bad', biology: 'good', programming: 'accent', computers: 'link', 'learning-machines': 'good', 'engineering-math': 'info', 'engineering-physics': 'link', engineering: 'warn' };
 
 const block = (name) => `color-scheme:${name};${Object.entries(THEMES[name]).map(([k, v]) => `--${k}:${v}`).join(';')}`;
 /** Light or dark by the system, or by the person: data-theme on <html>. */
