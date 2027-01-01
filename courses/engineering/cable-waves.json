@@ -1,0 +1,294 @@
+{
+  "id": "cable-waves",
+  "title": "Waves on a cable",
+  "about": "What a long cable does to a fast signal, and how to keep echoes away",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "cable-front",
+      "title": "A cable isn't a wire",
+      "about": "Pull a front of voltage along 20 m of cable",
+      "minutes": 6,
+      "plain": "Characteristic impedance",
+      "also": ["transmission line", "coaxial cable", "coax", "50 ohm", "75 ohm", "velocity factor", "wave impedance", "speed of a signal in a cable", "z0"],
+      "needs": ["alternating-impedance"],
+      "guess": {
+        "ask": "A voltage of 10 V is switched onto a long cable with nothing connected at its far end. What flows from the battery in the first moment?",
+        "options": ["A current that the build of the cable sets", "No current, since the circuit is open", "A current without limit, since the cable is a short circuit"],
+        "right": 0,
+        "then": "What is at the far end can't act on the battery yet. The battery charges the cable, piece after piece, and that takes a steady current."
+      },
+      "move": {
+        "visual": "engineering-cable-front",
+        "say": "A voltage of 10 V has been switched onto a coaxial cable. Pull the [e:front] of the voltage along it. Above, the same cable is cut across: pull the [b:inner wire] thicker or thinner.",
+        "tasks": [
+          { "check": "end", "ask": "Pull the front to the far end, and watch the current.", "done": "With plastic inside, the 20 m take 100 ns. All the while the same current flowed from the battery, though nothing is connected at the end." },
+          { "check": "thin", "ask": "With plastic inside, make the inner wire thinner, until the battery gives less than 0.15 A.", "done": "A thinner wire takes less charge for each meter at 10 V, so a smaller current is enough. The speed hasn't changed." },
+          { "check": "air", "ask": "Take air inside. Bring the cable back to about 50 Ω: anything from 45 to 55 Ω.", "done": "The inner wire is about 3 mm thick now. And the front runs 30 cm in a nanosecond, not 20: the speed comes from the insulation." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Inner wire and shield are a long capacitor, and a long coil too, as the current has a magnetic field. Each bit has to be filled with energy before the next one. So the [e:front] takes time.",
+          "Behind the front, voltage and [c:current] have a fixed ratio: the **characteristic impedance** $Z_0$. It depends on shape and insulation, not on the length. It makes no heat: the energy is in the cable and travels on.",
+          "When does this matter? When the signal changes faster than it gets there and back. At the 50 Hz of the mains, a few meters of cable are only a wire."
+        ],
+        "formula": ["Z_0 = \\sqrt{\\frac{L'}{C'}} \\approx \\frac{60\\,\\text{Ω}}{\\sqrt{\\varepsilon_r}} \\cdot \\ln \\frac{D}{d}", "v = \\frac{c}{\\sqrt{\\varepsilon_r}}"],
+        "terms": [
+          ["$L'$, $C'$", "Inductance and capacitance of each meter"],
+          ["$D$, $d$", "Diameter inside the shield, here 7 mm, and of the inner wire"],
+          ["$\\varepsilon_r$", "Permittivity of the insulation: 2.25 for the plastic here, 1 for air"]
+        ],
+        "more": [
+          "A real cable makes the front weaker and less steep on its way. The battery has no resistance of its own here. What happens at the end is in \"[[cable-echo]]\".",
+          "The signs are charges. Each electron moves only a tiny way, while the front runs on."
+        ]
+      },
+      "questions": [
+        { "ask": "A voltage of 12 V is switched onto a long cable of 75 Ω. How many amperes flow before anything has come back from its far end?", "number": 0.16, "unit": "A", "hint": "The ratio of voltage and current is the characteristic impedance.", "why": "12 V ÷ 75 Ω = 0.16 A." },
+        { "ask": "A signal runs 20 cm in each nanosecond. How many nanoseconds does it need for a cable of 30 m?", "number": 150, "unit": "ns", "hint": "30 m are 3000 cm.", "why": "3000 cm ÷ 20 cm = 150, so 150 ns." },
+        { "ask": "A voltage is switched onto a cable of 50 Ω, 100 m long. Then onto one of the same kind, 200 m long. How do the two currents compare in the first moment?", "options": ["They are equal", "The longer cable takes half the current", "The longer cable takes twice the current"], "right": 0, "why": ["In the first moment only the first bit of the cable is being charged, and it is the same in both.", "That would be right for the resistance of a wire. This ratio has nothing to do with the length.", "The longer cable takes the same current for twice as long."] },
+        { "ask": "An ohmmeter with a steady voltage is connected to a cable of 50 Ω with an open end. What does it show after a second?", "options": ["A very large resistance", "50 Ω", "0 Ω"], "right": 0, "why": ["By then the cable is charged, and no current flows any more.", "The 50 Ω hold only while a wave runs along, here for a tiny part of a second.", "Inner wire and shield don't touch."] }
+      ],
+      "practice": [
+        { "ask": "A voltage of 5 V is switched onto a cable of 50 Ω. How many milliamperes flow while the front is on its way?", "number": 100, "unit": "mA", "hint": "5 V ÷ 50 Ω, in mA.", "why": "0.1 A = 100 mA." },
+        { "ask": "A cable has 250 nH and 100 pF in each meter. How large is its characteristic impedance in ohms?", "number": 50, "unit": "Ω", "hint": "$\\sqrt{\\frac{L'}{C'}}$, with $250 \\cdot 10^{-9}$ and $100 \\cdot 10^{-12}$.", "why": "$\\frac{250 \\cdot 10^{-9}}{100 \\cdot 10^{-12}} = 2500$, and the root of it is 50." },
+        { "ask": "A front needs 20 ns for 4 m of cable. How many centimeters does it run in a nanosecond?", "number": 20, "unit": "cm", "hint": "4 m are 400 cm.", "why": "400 cm ÷ 20 = 20 cm, two thirds of the speed of light." },
+        { "ask": "In a coaxial cable the plastic is replaced by air, and all sizes stay. What changes?", "options": ["The impedance is higher and the front is faster", "The impedance is lower and the front is faster", "The impedance is higher and the front is slower"], "right": 0, "why": ["Less capacitance in each meter: less current for the same voltage, and less to fill.", "Less capacitance takes less current, so V ÷ I grows.", "With less to fill in each meter, the front gets ahead faster."] },
+        { "ask": "All sizes of a coaxial cable are doubled: shield and inner wire. The insulation stays. What happens to its characteristic impedance?", "options": ["It stays the same", "It doubles", "It falls to half"], "right": 0, "why": ["Only the ratio of the two diameters counts.", "That would take another ratio of the diameters or another insulation.", "A thicker wire has less resistance, but that is something else."] },
+        { "ask": "For which signal do you have to treat 2 m of cable as more than a wire?", "options": ["A wave of 1 GHz", "A wave of 50 Hz", "A steady voltage"], "right": 0, "why": ["In 2 m of common cable it has about 10 wavelengths, so each place has another voltage.", "Its wavelength is thousands of kilometers, so the whole cable has nearly the same voltage.", "Once it is switched on and settled, it is the same all along."] }
+      ],
+      "keep": "In a wave that runs one way along a cable, voltage and current have a fixed ratio, set by shape and insulation, not by length.",
+      "sources": ["S. W. Ellingson, Electromagnetics I, section 3.10: coaxial line, with the values of the cable RG-59", "Wikipedia, Coaxial cable: impedance and velocity factor"]
+    },
+    {
+      "id": "cable-echo",
+      "title": "An echo from the far end",
+      "about": "Find the echo that makes voltage and current fit",
+      "minutes": 7,
+      "plain": "Reflection coefficient and termination",
+      "also": ["reflection on a line", "reflection coefficient", "terminator", "terminating resistor", "termination", "time domain reflectometer", "tdr", "impedance mismatch", "find a break in a cable"],
+      "needs": ["cable-front"],
+      "guess": {
+        "ask": "A step of 10 V runs along a cable and arrives at an open end. What voltage does the end get?",
+        "options": ["20 V", "10 V", "0 V"],
+        "right": 0,
+        "then": "No current can flow on at an open end. An echo of +10 V cancels the current and adds its voltage."
+      },
+      "move": {
+        "visual": "engineering-cable-echo",
+        "say": "10 V and 0.2 A have arrived at the end of a 50 Ω cable. But the load there wants another ratio. Pull the [b:echo] that runs back up or down, until it fits.",
+        "tasks": [
+          { "check": "large", "ask": "The load is 150 Ω. Pull the echo until volts divided by amperes at the end is 150 Ω.", "done": "+5 V. At the end there are 15 V and 0.1 A now. The echo adds its voltage, but its current flows back, so it is taken away." },
+          { "check": "open", "ask": "Open the end: nothing is connected. Find the echo.", "done": "+10 V: all comes back. No current is left at the end, and the voltage is twice what arrived." },
+          { "check": "short", "ask": "Take 0 Ω, a short circuit. Find the echo.", "done": "−10 V. A short circuit allows no voltage, and the current is twice what arrived." },
+          { "check": "none", "ask": "Choose the load that needs no echo, and set the echo to 0.", "done": "50 Ω, as much as the cable. 10 V and 0.2 A fit as they come, and the load takes all the power." }
+        ]
+      },
+      "name": {
+        "text": [
+          "On a cable of 50 Ω, 10 V always come with 0.2 A. A load of 150 Ω can't take these two together. So at the end a second wave starts, the [b:echo], with the voltage that makes the sum fit.",
+          "The **reflection coefficient** $\\Gamma$ says what part of the voltage comes back. It is +1 for an open end, −1 for a short circuit, and 0 for a load that equals the cable: then it is **matched**.",
+          "That is why many fast data lines end in a resistor as large as their impedance: without echoes, one bit doesn't disturb the next. And an echo can be of use: from the time it takes, one finds the place where a cable is broken.",
+          "A rope does the same with a hump: \"[[stand-end-returns]]\"."
+        ],
+        "formula": ["\\b{\\Gamma} = \\frac{Z_L - Z_0}{Z_L + Z_0}", "\\b{V_\\text{echo}} = \\b{\\Gamma} \\cdot \\a{V_\\text{arriving}}"],
+        "terms": [
+          ["$Z_L$", "The load at the end"],
+          ["$Z_0$", "The characteristic impedance of the cable"],
+          ["Power", "The part $\\Gamma^2$ of the power comes back"]
+        ],
+        "more": [
+          "The load is a pure resistance here. A coil or a capacitor changes the shape of the echo.",
+          "When the echo arrives at the beginning of the cable, it can be sent back once more, if the source isn't matched. Then echoes run to and fro until they have died away."
+        ]
+      },
+      "questions": [
+        { "ask": "A cable of 50 Ω ends in 150 Ω. How large is the reflection coefficient $\\Gamma$?", "number": 0.5, "hint": "$\\frac{150 - 50}{150 + 50}$", "why": "100 ÷ 200 = 0.5." },
+        { "ask": "A cable of 75 Ω ends in 25 Ω. How large is the reflection coefficient $\\Gamma$? It can be less than zero.", "number": -0.5, "hint": "$\\frac{25 - 75}{25 + 75}$", "why": "−50 ÷ 100 = −0.5: the echo has the opposite sign." },
+        { "ask": "A pulse is sent into a cable, and its echo comes back after 400 ns. The signal runs 20 cm in each nanosecond. How many meters away is the fault?", "number": 40, "unit": "m", "hint": "There and back.", "why": "400 · 20 cm = 80 m there and back, so 40 m." },
+        { "ask": "At the end of a cable $\\Gamma$ = 0.5. What percentage of the power that arrives comes back?", "number": 25, "unit": "%", "hint": "Power goes with the square of the voltage.", "why": "$0.5^2 = 0.25$, so 25%. The other 75% goes into the load." }
+      ],
+      "practice": [
+        { "ask": "A step of 8 V runs along a cable of 50 Ω to a load of 150 Ω. What voltage does the load get when it arrives, in volts?", "number": 12, "unit": "V", "hint": "$\\Gamma$ = 0.5. Add the echo.", "why": "8 V + 4 V = 12 V." },
+        { "ask": "At the end of a 50 Ω cable $\\Gamma$ = 0.2. How many ohms has the load?", "number": 75, "unit": "Ω", "hint": "$\\frac{Z_L - 50}{Z_L + 50} = 0.2$", "why": "$Z_L - 50 = 0.2 \\cdot Z_L + 10$, so $0.8 \\cdot Z_L = 60$ and $Z_L$ = 75 Ω." },
+        { "ask": "A fast data line of 100 Ω ends in a resistor of 100 Ω between its two wires. What is the resistor for?", "options": ["It takes up the wave, so that no echo runs back", "It makes the signal stronger", "It limits the current so that the wires stay cool"], "right": 0, "why": ["A load as large as the characteristic impedance fits the wave as it comes.", "A resistor takes power and gives none.", "Its value is chosen to equal the impedance of the line."] },
+        { "ask": "A pulse of +5 V is sent into a cable, and some time later a pulse of −4.5 V comes back. What is most likely at the fault?", "options": ["A short circuit", "An open end", "A resistor that matches the cable"], "right": 0, "why": ["There the voltage must be zero, so the echo has the opposite sign.", "An open end sends back the same sign.", "Nothing would come back."] },
+        { "ask": "A step of 10 V with 0.2 A arrives at the open end of a 50 Ω cable. How many amperes flow at the end then?", "number": 0, "unit": "A", "hint": "Where could a current go?", "why": "The echo brings 0.2 A in the opposite direction, and the sum is 0." },
+        { "ask": "The end of a 50 Ω cable has 30 Ω. What echo does a step of 10 V make?", "options": ["A small one with the opposite sign", "A small one with the same sign", "None, since 30 Ω is less than 50 Ω"], "right": 0, "why": ["$\\Gamma$ = −20 ÷ 80 = −0.25, so −2.5 V.", "The same sign comes back from a load larger than the cable.", "Smaller loads send something back too. Only 50 Ω doesn't."] }
+      ],
+      "keep": "A cable sends back what its end doesn't fit. A load as large as the characteristic impedance sends nothing back.",
+      "sources": ["S. W. Ellingson, Electromagnetics I, section 3.12: voltage reflection coefficient, with the signs for voltage and current", "Wikipedia, Reflections of signals on conducting lines"]
+    },
+    {
+      "id": "cable-probe",
+      "title": "A closed box, read from outside",
+      "about": "Measure along a cable what its end is",
+      "minutes": 6,
+      "plain": "Standing wave ratio",
+      "also": ["swr", "vswr", "standing wave on a line", "slotted line", "antenna swr", "swr meter", "voltage maximum and minimum"],
+      "needs": ["cable-echo", "stand-two-make-one"],
+      "guess": {
+        "ask": "A steady wave runs along a cable, and its end sends a part of it back. How far does the voltage swing along the cable?",
+        "options": ["Far at some places, less at others, and these places stay", "Equally far everywhere", "Less and less, the closer to the end"],
+        "right": 0,
+        "then": "Where wave and echo are in step they add up, and where they are against each other they cancel in part. These places don't move."
+      },
+      "move": {
+        "visual": "engineering-cable-probe",
+        "say": "A wave of 10 V runs into a closed box, and some of it comes back. Pull the [b:probe] along the cable. It measures how far the voltage swings at its place.",
+        "tasks": [
+          { "check": "most", "ask": "Box A: find a place where the voltage swings the most.", "done": "± 15 V. Here the wave and its echo are in step: 10 V + 5 V." },
+          { "check": "least", "ask": "Go to a place where it swings the least.", "done": "± 5 V: here they swing against each other, 10 V − 5 V. From a largest swing to the next smallest it is 50 cm, a quarter of the wavelength." },
+          { "check": "other", "ask": "Choose box B. Measure right at the box.", "done": "Here it swings the least, so B has less than 50 Ω: 50 ÷ 3, about 17 Ω. Right at box A it swings the most, and A has 3 · 50 = 150 Ω." },
+          { "check": "even", "ask": "Choose box C, and pull the probe at least 50 cm along the cable.", "done": "± 10 V everywhere. Nothing comes back, so box C has 50 Ω like the cable." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The wave and its echo make a pattern that stays in place, as in \"[[stand-two-make-one]]\". If the echo is weaker than the wave, the smallest swing isn't zero. The pattern repeats every half wavelength.",
+          "The largest swing divided by the smallest is the **standing wave ratio**, SWR. It is 1 for a matched end, and it grows without limit toward a short circuit or an open end.",
+          "If the end is a pure resistance, the ratio also says how large it is: SWR times the impedance of the cable if the swing is largest at the end, and the impedance divided by SWR if it is smallest there."
+        ],
+        "formula": ["\\text{SWR} = \\frac{\\b{V_\\text{max}}}{\\b{V_\\text{min}}} = \\frac{1 + \\left| \\Gamma \\right|}{1 - \\left| \\Gamma \\right|}"],
+        "terms": [
+          ["$\\left| \\Gamma \\right|$", "The strength of the echo, in parts of the wave that arrives"],
+          ["Slotted line", "A cable with a slit for a probe, made for this measurement"]
+        ],
+        "more": [
+          "Here the wave has 100 MHz and runs 20 cm in a nanosecond, so it is 2 m long. The cable has no losses, and the three boxes are pure resistances.",
+          "The gray curve is the voltage at one moment. A coil or a capacitor in the box moves the places of the largest swing along the cable. How one reads that is in \"[[cable-round-chart]]\"."
+        ]
+      },
+      "questions": [
+        { "ask": "Along a cable, the voltage swings by 12 V at the most and by 4 V at the least. How large is the standing wave ratio?", "number": 3, "hint": "The largest divided by the smallest.", "why": "12 ÷ 4 = 3." },
+        { "ask": "The places with the smallest swing on a cable are 30 cm apart, one from the next. How long is the wave on the cable, in cm?", "number": 60, "unit": "cm", "hint": "The pattern repeats every half wavelength.", "why": "2 · 30 cm = 60 cm." },
+        { "ask": "An end sends back 0.2 of the voltage that arrives. How large is the standing wave ratio?", "number": 1.5, "hint": "$\\frac{1 + 0.2}{1 - 0.2}$", "why": "1.2 ÷ 0.8 = 1.5." },
+        { "ask": "A radio is connected to its antenna with a cable, and the standing wave ratio is 1. What does that say?", "options": ["The antenna sends nothing back into the cable", "The antenna sends everything back into the cable", "The antenna and the radio have the same size"], "right": 0, "why": ["The voltage swings equally far everywhere, as there is no echo.", "Then the ratio would be without limit, with places that don't swing at all.", "The ratio is about the fit of antenna and cable."] }
+      ],
+      "practice": [
+        { "ask": "The standing wave ratio on a 50 Ω cable is 2, and the swing is largest right at its end, a pure resistance. How many ohms has the end?", "number": 100, "unit": "Ω", "hint": "Larger than the cable, by the ratio.", "why": "2 · 50 Ω = 100 Ω." },
+        { "ask": "The standing wave ratio on a 50 Ω cable is 2, and the swing is smallest right at its end, a pure resistance. How many ohms has the end?", "number": 25, "unit": "Ω", "hint": "Smaller than the cable, by the ratio.", "why": "50 Ω ÷ 2 = 25 Ω." },
+        { "ask": "A wave of 10 V runs along a cable, and an echo of 2 V comes back. By how many volts does the voltage swing at the most?", "number": 12, "unit": "V", "hint": "In step.", "why": "10 V + 2 V = 12 V. At the least it is 8 V." },
+        { "ask": "The standing wave ratio on a cable is 3. What part of the voltage comes back? As a decimal number.", "number": 0.5, "hint": "$\\frac{3 - 1}{3 + 1}$", "why": "2 ÷ 4 = 0.5." },
+        { "ask": "The smallest swings on a cable are 1 m apart, one from the next. The wave runs 20 cm in each nanosecond. What frequency is it, in MHz?", "number": 100, "unit": "MHz", "hint": "The wave is 2 m long. How long does it take for that?", "why": "200 cm ÷ 20 = 10 ns for one wave, and 1 ÷ 10 ns = 100 MHz." },
+        { "ask": "The end of a cable is a short circuit. Where does the voltage not swing at all?", "options": ["At the end and every half wavelength before it", "At the end only", "A quarter wavelength before the end"], "right": 0, "why": ["The voltage is zero at the short circuit, and the pattern repeats every half wavelength.", "The echo is as strong as the wave, so they cancel at other places too.", "There it swings the most."] }
+      ],
+      "keep": "Wave and echo make a pattern that stays. The largest swing divided by the smallest tells how strong the echo is.",
+      "sources": ["S. W. Ellingson, Electromagnetics I, section 3.13 and 3.14: standing waves, standing wave ratio", "Wikipedia, Standing wave ratio: resistive loads, slotted line"]
+    },
+    {
+      "id": "cable-quarter",
+      "title": "Two echoes that cancel",
+      "about": "Pull a piece of cable until nothing comes back",
+      "minutes": 7,
+      "plain": "Quarter-wave transformer",
+      "also": ["impedance matching", "quarter wave transformer", "matching section", "lambda/4", "quarter wavelength", "match a load to a cable", "matching an antenna"],
+      "needs": ["cable-echo", "alternating-arrows"],
+      "guess": {
+        "ask": "A cable of 50 Ω meets a load of 200 Ω, and a large part of the wave comes back. A piece of 100 Ω cable is put between them. What can it do?",
+        "options": ["It makes a second echo that can cancel the first", "It can only add to the echo, with one more joint", "It turns the echo into heat"],
+        "right": 0,
+        "then": "Two echoes of equal strength cancel if one is half a wave later than the other. The length of the piece sets that."
+      },
+      "move": {
+        "visual": "engineering-cable-quarter",
+        "say": "A [d:piece] of 100 Ω cable lies before the load. The [a:first echo] comes from its beginning, the [b:other] out of the piece. Pull its end, and watch both arrows and waves.",
+        "tasks": [
+          { "check": "gone", "ask": "Find the shortest piece with which nothing comes back.", "done": "50 cm, a quarter of the wave. The echo from its far end goes there and back, half a wave more, and comes out against the first one." },
+          { "check": "again", "ask": "Pull on, to the next length with which nothing comes back.", "done": "150 cm, three quarters. There and back is now one whole wave more than before, and the arrow points the same way again." },
+          { "check": "twice", "ask": "Go back to 50 cm, and send twice the frequency: 200 MHz.", "done": "The wave is only 1 m long now, so the piece is half a wave. Both echoes come in step, and 60% of the voltage comes back, as if the piece weren't there." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each joint between different impedances sends an [a:echo]. With a piece of the right impedance both echoes are equally strong. With the right length, the second comes half a wave late, and they cancel. All the power then goes into the load.",
+          "This is a **quarter-wave transformer**. Its impedance is the geometric mean of cable and load: here 100 Ω, twice 50 Ω and half of 200 Ω.",
+          "It is right for one frequency, and for those at which the piece is three quarters of a wave, five quarters and so on. In between, something comes back. So it suits signals in a narrow band, for example before an antenna."
+        ],
+        "formula": ["\\d{Z_1} = \\sqrt{Z_0 \\cdot Z_L}", "\\d{\\ell} = \\frac{\\lambda}{4}"],
+        "terms": [
+          ["$Z_0$, $Z_L$", "Impedance of the cable, and the load"],
+          ["$\\lambda$", "Wavelength on the piece itself, here 2 m at 100 MHz"]
+        ],
+        "more": [
+          "Inside the piece a part of the wave runs to and fro several times. The second arrow holds all that comes out of it, added up exactly, so its length changes a little as it turns. The dashed line is the way of its tip.",
+          "The load is a pure resistance, and nothing is lost in the cable. A load with a coil or a capacitor takes one more step: see \"[[cable-round-chart]]\"."
+        ]
+      },
+      "questions": [
+        { "ask": "A cable of 75 Ω should feed a load of 300 Ω without an echo, through a piece a quarter wave long. What impedance does the piece need, in ohms?", "number": 150, "unit": "Ω", "hint": "The root of the product.", "why": "$\\sqrt{75 \\cdot 300} = \\sqrt{22500} = 150$." },
+        { "ask": "A wave is 1.2 m long on a cable. How many centimeters long is a quarter-wave piece of it?", "number": 30, "unit": "cm", "hint": "A fourth.", "why": "120 cm ÷ 4 = 30 cm." },
+        { "ask": "A quarter-wave piece cancels the echo of a pure resistance at 100 MHz. At which of these frequencies does it do so too?", "options": ["300 MHz", "200 MHz", "400 MHz"], "right": 0, "why": ["There it is three quarters of a wave long, and the second echo comes one and a half waves late.", "There it is half a wave long, and the echoes come in step.", "There it is a whole wave long, and the second echo comes two whole waves late: in step."] },
+        { "ask": "A piece of cable before a load is a quarter of a wave long, but its impedance is the same as that of the load. What comes back?", "options": ["As much as without the piece", "Nothing", "Twice as much as without the piece"], "right": 0, "why": ["There is no joint between piece and load, so there is no second echo that could cancel the first.", "For this a second echo of the same strength is needed.", "There is only one echo, at the beginning of the piece."] }
+      ],
+      "practice": [
+        { "ask": "A cable of 50 Ω meets a load of 112.5 Ω. What impedance does a quarter-wave piece need, so that nothing comes back? In ohms.", "number": 75, "unit": "Ω", "hint": "$\\sqrt{50 \\cdot 112.5}$", "why": "$\\sqrt{5625} = 75$." },
+        { "ask": "A quarter-wave piece of 80 Ω matches a load to a cable of 40 Ω. How many ohms has the load?", "number": 160, "unit": "Ω", "hint": "$Z_1^2 = Z_0 \\cdot Z_L$", "why": "6400 ÷ 40 = 160." },
+        { "ask": "A wave has 200 MHz and runs 20 cm in each nanosecond. How many centimeters long is a quarter of it?", "number": 25, "unit": "cm", "hint": "One swing at 200 MHz takes 5 ns.", "why": "5 · 20 cm = 100 cm for the whole wave, and 25 cm for a quarter." },
+        { "ask": "At a load, 60% of the voltage that arrives comes back. What percentage of the power is that?", "number": 36, "unit": "%", "hint": "The square.", "why": "$0.6^2 = 0.36$." },
+        { "ask": "A piece of cable half a wave long lies between a cable and a load. What does it do to the echo, if nothing is lost in it?", "options": ["Nothing, as if the load were connected directly", "It cancels the echo completely", "It doubles the voltage of the echo"], "right": 0, "why": ["The second echo comes one whole wave late, which is in step. Together they give what the load alone would send back.", "For this the piece would have to be a quarter of a wave long, with a fitting impedance.", "Both echoes come in step, but together they are only what the load alone would send back."] },
+        { "ask": "A piece of cable 40 cm long is a quarter of a wave and cancels the echo of a pure resistance. How many centimeters long is the next longer piece of the same cable that does so at the same frequency?", "number": 120, "unit": "cm", "hint": "The second echo has to come one whole wave later than now.", "why": "There and back is one whole wave more with half a wave more of cable: 40 cm + 80 cm = 120 cm, three quarters of a wave." }
+      ],
+      "keep": "A piece of cable a quarter wave long, with the right impedance, makes a second echo that cancels the first at one frequency.",
+      "sources": ["S. W. Ellingson, Electromagnetics I, section 3.19: quarter-wavelength transmission line", "Wikipedia, Quarter-wave impedance transformer"]
+    },
+    {
+      "id": "cable-round-chart",
+      "title": "One round chart",
+      "about": "All loads in a circle, and a walk around its middle",
+      "minutes": 8,
+      "plain": "Smith chart",
+      "also": ["smith chart", "smith diagram", "reflection coefficient plane", "impedance chart", "toward the generator", "normalized impedance", "phillip smith", "mizuhashi", "volpert"],
+      "needs": ["cable-quarter", "alternating-impedance"],
+      "guess": {
+        "ask": "You look at a load of 100 Ω through a quarter wavelength of 50 Ω cable. What do you measure?",
+        "options": ["25 Ω", "100 Ω", "150 Ω"],
+        "right": 0,
+        "then": "The echo comes back half a wave late and so with the opposite sign. Twice the impedance of the cable becomes half of it."
+      },
+      "move": {
+        "visual": "engineering-cable-chart",
+        "say": "Each point of this circle is a load at the end of a 50 Ω cable. Pull [b:L]. The blue point [a:S] is what one sees from further along the cable.",
+        "tasks": [
+          { "check": "middle", "ask": "Pull the load to the middle, 50 Ω.", "done": "No echo. The distance from the middle is the strength of the echo, and at the edge all of it comes back." },
+          { "check": "quarter", "ask": "Pull L to 100 Ω on the straight line. Then go along the cable until S is about 25 Ω.", "done": "A quarter of a wave is half a turn. Twice the impedance of the cable has become half of it." },
+          { "check": "mirror", "ask": "Pull L to 50 + j50 Ω. Go along the cable until S is about 50 − j50 Ω.", "done": "After about 0.18 of a wave. A coil of +j50 Ω in series here cancels the −j50 Ω. What is left is 50 Ω: the middle, without an echo." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The chart is the plane of the echo $\\Gamma$: its distance from the middle is its strength, its angle is its phase. Each load gives one echo, so each has its place. This is the **Smith chart**.",
+          "Its lines tell the impedance. On a circle the resistance stays the same, on an arc the reactance does. Above the straight line lie loads with a coil, below it those with a capacitor.",
+          "Along the cable the echo gets no weaker, only later. So [a:S] goes around the middle, clockwise on the way to the source. Half a wavelength is one full turn, since the way counts there and back.",
+          "To match a load, go along the cable until you meet the [d:circle of 50 Ω]. There a coil or a capacitor in series does the rest."
+        ],
+        "formula": ["\\Gamma = \\frac{z - 1}{z + 1}, \\quad z = \\frac{Z}{Z_0}"],
+        "terms": [
+          ["$z$", "The impedance in parts of that of the cable, normalized"],
+          ["j", "Marks the reactance: + for a coil, − for a capacitor, as in \"[[alternating-impedance]]\""]
+        ],
+        "more": [
+          "Printed charts show z, with 1 in the middle, so that they fit every cable. Here it is multiplied by 50 Ω. The cable has no losses: with losses S would spiral toward the middle.",
+          "Phillip H. Smith published the chart in 1939. Tōsaku Mizuhashi in 1937 and Amiel Volpert in 1939 found it on their own."
+        ]
+      },
+      "questions": [
+        { "ask": "A load of 100 + j50 Ω is at the end of a 50 Ω cable. Which point on a Smith chart is it, as $z$?", "options": ["2 + j1", "100 + j50", "0.5 + j1"], "right": 0, "why": ["Both parts are divided by 50 Ω.", "These are ohms. The chart uses parts of the impedance of the cable.", "100 ÷ 50 is 2, not 0.5."] },
+        { "ask": "You go an eighth of a wavelength along a cable toward the source. By how many degrees does the point on the Smith chart turn?", "number": 90, "unit": "°", "hint": "Half a wavelength is a full turn of 360°.", "why": "An eighth is a fourth of a half, and 360° ÷ 4 = 90°." },
+        { "ask": "A cable without losses ends in a short circuit. What do you see a quarter wavelength before the end?", "options": ["An open end", "A short circuit", "The impedance of the cable"], "right": 0, "why": ["Half a turn leads from the left end of the chart to its right end.", "You see that again after half a wavelength, a full turn.", "The point stays on the edge and never comes to the middle."] },
+        { "ask": "A point lies in the lower half of a Smith chart for impedances, not on its edge. What kind of load is it?", "options": ["A resistance with a capacitor", "A resistance with a coil", "A pure resistance"], "right": 0, "why": ["Below the straight line the reactance is negative.", "Those lie in the upper half.", "Those lie on the straight line."] }
+      ],
+      "practice": [
+        { "ask": "You look at 200 Ω through a quarter wavelength of 50 Ω cable. How many ohms do you see?", "number": 12.5, "unit": "Ω", "hint": "200 Ω is 4 times the cable.", "why": "4 times becomes a fourth: 50 Ω ÷ 4 = 12.5 Ω." },
+        { "ask": "You look at 30 Ω through half a wavelength of 50 Ω cable without losses. How many ohms do you see?", "number": 30, "unit": "Ω", "hint": "How far does the point on the Smith chart turn?", "why": "One full turn, back to where it was." },
+        { "ask": "You go along a cable without losses, away from its load. What stays the same on the Smith chart?", "options": ["The distance from the middle", "The resistance", "The reactance"], "right": 0, "why": ["The echo keeps its strength and only gets later.", "The point goes around the middle and crosses the circles of equal resistance.", "The point goes around the middle and crosses the arcs of equal reactance."] },
+        { "ask": "A load lies right on the edge of a Smith chart. What does it do with the power that arrives?", "options": ["It sends all of it back", "It takes all of it", "It takes half of it"], "right": 0, "why": ["At the edge the echo is as strong as the wave. Such loads have no resistance, or are open.", "That is the middle.", "Then the echo would have about 71% of the voltage, and the point would lie inside."] },
+        { "ask": "The wave on a cable is 2 m long. How many centimeters along the cable are one full turn on the Smith chart?", "number": 100, "unit": "cm", "hint": "The way counts there and back.", "why": "Half a wavelength: 1 m = 100 cm." },
+        { "ask": "At some place on a 50 Ω cable you see 50 + j30 Ω. What do you put in series there, so that nothing comes back?", "options": ["A capacitor of −j30 Ω", "A coil of +j30 Ω", "A resistor of 30 Ω"], "right": 0, "why": ["It cancels the +j30 Ω, and 50 Ω is left.", "Then there would be 50 + j60 Ω, even further from the middle.", "Then there would be 80 + j30 Ω. A resistor doesn't cancel a reactance."] }
+      ],
+      "keep": "On the Smith chart each load is a point. Along a cable without losses it goes around the middle, one turn for half a wave.",
+      "sources": ["Wikipedia, Smith chart", "S. W. Ellingson, Electromagnetics I, section 3.15: input impedance of a terminated lossless line, and its period of half a wavelength"]
+    }
+  ]
+}
