@@ -1,6 +1,6 @@
-// learn.js: lessons in math, physics, chemistry, biology, programming and engineering physics, with drawings to move. No network, no permissions.
+// learn.js: lessons in math, physics, chemistry, biology, programming and engineering, with drawings to move. No network, no permissions.
 // @command
-// @desc Lessons in math, physics, chemistry, biology, programming and engineering physics, each with a drawing to move and questions that come back
+// @desc Lessons in math, physics, chemistry, biology, programming and engineering, each with a drawing to move and questions that come back
 // @usage [<words to find>|review]
 // @title Learn
 // @icon school

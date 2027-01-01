@@ -1,6 +1,6 @@
 # kolahal-learn
 
-Lessons in math, physics, chemistry, biology and programming for grades 6 to 12, and in engineering physics for the first year of a degree. A lesson takes some minutes: a guess, a drawing you move
+Lessons in math, physics, chemistry, biology and programming for grades 6 to 12, and in engineering for the first year of a degree. A lesson takes some minutes: a guess, a drawing you move
 with a finger, what it is called, and a few questions. The questions come back days later until you know them.
 
 **Open the lessons: https://mtwabpin.github.io/kolahal-learn/**
