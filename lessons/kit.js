@@ -366,6 +366,91 @@ class Stage {
     return g;
   }
 
+  /**
+   * A rectangle that a small shader paints, behind the drawing that stage.svg() made: at [x], [y] of it, [width] by [height] units. [code] is GLSL (ES 3.00)
+   * with a function `vec3 color(vec2 p)`, which is asked for every pixel: p is its place in the rectangle in the drawing's units, from the top left, y down.
+   * [values] are what it can use: a number is a float, a list of 2 to 4 numbers a vec, and a string a color of the theme ('a', 'card', 'text') as a vec3.
+   * `px` is the size of a pixel in units, for smooth edges. set({ r: 40 }) changes values and paints again, and code(text) changes the shader.
+   */
+  shader({ x = 0, y = 0, width = this.view.width, height = this.view.height, code, values = {} }) {
+    const { box, view } = this, now = { ...values };
+    let canvas, gl, program, gone = false;
+    Object.assign(box.style, { position: 'relative', isolation: 'isolate' }); // behind the shapes, and not behind the page
+    const kind = (v) => (typeof v === 'number' ? 'float' : `vec${typeof v === 'string' ? 3 : v.length}`);
+    const pen = make('canvas').getContext('2d', { willReadFrequently: true });
+    const rgb = (name) => { pen.fillStyle = this.color(name); pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255); };
+    const build = () => {
+      const made = gl.createProgram(), names = Object.entries(now).map(([name, v]) => `uniform ${kind(v)} ${name};`).join(' ');
+      for (const [type, text] of [
+        [gl.VERTEX_SHADER, '#version 300 es\nvoid main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0., 1.); }'],
+        [gl.FRAGMENT_SHADER, `#version 300 es\nprecision highp float; uniform vec2 size_, units_; uniform float px; out vec4 out_; ${names}\n#line 1\n${code}\nvoid main() { out_ = vec4(color(vec2(gl_FragCoord.x, size_.y - gl_FragCoord.y) * units_ / size_), 1.); }`],
+      ]) {
+        const part = gl.createShader(type);
+        gl.shaderSource(part, text);
+        gl.compileShader(part);
+        if (!gl.getShaderParameter(part, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(`The shader has a mistake: ${gl.getShaderInfoLog(part)}`);
+        gl.attachShader(made, part);
+        gl.deleteShader(part);
+      }
+      gl.linkProgram(made);
+      if (program) gl.deleteProgram(program);
+      program = made;
+    };
+    const paint = () => {
+      if (gone || !gl || gl.isContextLost()) return;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.useProgram(program);
+      const all = { ...now, size_: [canvas.width, canvas.height], units_: [width, height], px: width / canvas.width };
+      for (const [name, v] of Object.entries(all)) {
+        const list = typeof v === 'number' ? [v] : typeof v === 'string' ? rgb(v) : v;
+        gl[`uniform${list.length}fv`](gl.getUniformLocation(program, name), list);
+      }
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    const fit = () => {
+      const all = box.getBoundingClientRect(), b = view.root.getBoundingClientRect(), part = (v) => `${v * 100}%`;
+      if (gone || !all.width || !all.height) return;
+      const style = { left: part((b.left - all.left + x / view.width * b.width) / all.width), top: part((b.top - all.top + y / view.height * b.height) / all.height),
+        width: part(width / view.width * b.width / all.width), height: part(height / view.height * b.height / all.height) };
+      Object.assign(canvas.style, style);
+      const scale = Math.min(devicePixelRatio || 1, 2), [w, h] = [canvas.clientWidth, canvas.clientHeight].map((v) => Math.max(1, Math.round(v * scale)));
+      if (canvas.width !== w || canvas.height !== h) [canvas.width, canvas.height] = [w, h];
+      paint();
+    };
+    const start = () => {
+      canvas?.remove();
+      program = null;
+      canvas = make('canvas');
+      canvas.setAttribute('aria-hidden', 'true');
+      canvas.style.cssText = 'position:absolute;z-index:-1;border-radius:0;aspect-ratio:auto;max-width:none';
+      box.prepend(canvas);
+      gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false });
+      if (gl) build();
+      canvas.addEventListener('webglcontextlost', () => { if (!gone) setTimeout(() => { if (!gone) { start(); fit(); } }, 300); }, { once: true });
+    };
+    start();
+    if (!gl) this.box.append(make('p', 'muted', 'This browser can\'t run shaders, so their picture is missing here.'));
+    fit();
+    const watch = new ResizeObserver(fit);
+    for (const e of [box, view.root]) watch.observe(e);
+    themed.add(paint);
+    this.ends.push(() => {
+      gone = true;
+      watch.disconnect();
+      themed.delete(paint);
+      gl?.getExtension('WEBGL_lose_context')?.loseContext(); // a page has only a few of these
+    });
+    return {
+      set(next) { Object.assign(now, next); paint(); },
+      code(text) {
+        const before = code;
+        code = text;
+        if (gl) try { build(); } catch (e) { code = before; throw e; } // one with a mistake changes nothing
+        paint();
+      },
+    };
+  }
+
   /** Balls and bars in 3D that a finger turns and two zoom: see solid.js. */
   solid(options) { return solidStage(this, options); }
 
