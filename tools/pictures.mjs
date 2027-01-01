@@ -18,7 +18,7 @@ const WANTED = {
   'math/algebra': 'equation-as-balance', 'math/trigonometry': 'trig-sine-wave', 'math/derivatives': 'growing-square', 'math/integrals': 'area-between',
   'physics/forces': 'friction-crate', 'biology/cells': 'cell-parts', 'programming/basics': 'loop-turtle', 'programming/copy-on-write': 'cow-tree',
   'engineering-physics/damping': 'damping-two-pendulums', 'engineering-physics/interference': 'interference-newtons-rings',
-  'engineering-math/fourier': 'fourier-to-spectrum', 'engineering-math/laplace': 'laplace-push-answer', 'engineering/circuits': 'circuits-node-heights', 'engineering/alternating': 'alternating-arrows',
+  'engineering-math/fourier': 'fourier-to-spectrum', 'engineering-math/laplace': 'laplace-push-answer', 'engineering/circuits': 'circuits-node-heights', 'engineering/alternating': 'alternating-to-and-fro',
   'math/circles': 'circle-two-tangents', 'math/growth': 'growth-where-e', 'programming/compilers': 'compiler-tree', 'programming/number-formats': 'number-wheel', 'programming/containers': 'container-fence', 'programming/inside-databases': 'inside-btree',
   'programming/raid': 'raid-parity', 'programming/backups': 'pool-layout', 'programming/processes': 'process-slices', 'programming/memory': 'memory-pages', 'programming/git': 'git-commit', 'programming/git-branches': 'git-merge',
   'programming/nix-language': 'nix-lazy', 'programming/nix-store': 'store-ripple', 'programming/nix-building': 'build-sandbox', 'programming/nix-system': 'system-generations',
