@@ -1,0 +1,314 @@
+{
+  "id": "mohr",
+  "title": "Mohr's circle",
+  "about": "The same stress seen at every angle, and when a metal yields",
+  "level": "Engineering, years 1 and 2",
+  "lessons": [
+    {
+      "id": "mohr-tilted-cut",
+      "title": "The same pull, seen on a slant",
+      "about": "Tilt a cut through a pulled bar and find shear in it",
+      "minutes": 6,
+      "plain": "Stress on an inclined plane",
+      "also": ["inclined plane stress", "oblique section", "normal and shear stress", "scarf joint", "glued joint", "slip at 45 degrees", "stress components on a cut"],
+      "needs": ["strength-steel-pull"],
+      "guess": {
+        "ask": "A bar is pulled straight along its length. Is there any shear stress in it?",
+        "options": ["No, since it is only pulled", "Yes, on each cut that is slanted", "Only near the places where it is held"],
+        "right": 1,
+        "then": "On a slanted cut the pull has a part that runs along the cut, and this part is shear. At 45° it is largest."
+      },
+      "move": {
+        "visual": "engineering-mohr-tilted-cut",
+        "say": "The bar is pulled with 100 MPa, and its right part is cut off. Tilt the [e:cut]. What the right part did splits into [b:across] the cut and [c:along] it.",
+        "tasks": [
+          { "check": "most", "ask": "Tilt the cut until the stress along it is largest.", "done": "At 45° it is 50 MPa, half of the 100 MPa. Across this cut there are 50 MPa too." },
+          { "check": "quarter", "ask": "Tilt it until only a quarter of the 100 MPa is left across it.", "done": "At 60° half of the force points across the cut, and the cut is twice as large. Half of a half is a quarter." },
+          { "check": "glue", "ask": "Glue two pieces. Tilt the joint until this glue holds.", "done": "From 64° on it holds. The joint is more than twice as large as a straight one, and little of the pull is left across it." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Stress isn't an arrow that a place in the bar has. It is a force for each bit of area **on a certain cut**, and the same place can be cut in many directions.",
+          "Tilt the cut by $\\theta$, and its area grows by $1/\\cos\\theta$. The force has the part $\\cos\\theta$ across the cut and $\\sin\\theta$ along it. So the cosine comes in twice: once by the force, once by the area.",
+          "The stress across is the **normal stress** $\\b{\\sigma}$, the one along is the **shear stress** $\\c{\\tau}$. In a bar that is pulled, $\\c{\\tau}$ is at most half of the pull."
+        ],
+        "formula": [
+          "\\b{\\sigma} = \\a{\\sigma_0} \\cos^2 \\theta",
+          "\\c{\\tau} = \\a{\\sigma_0} \\sin \\theta \\cos \\theta = \\frac{\\a{\\sigma_0}}{2} \\sin 2\\theta"
+        ],
+        "terms": [
+          ["$\\a{\\sigma_0}$", "The stress on a straight cut, here 100 MPa"],
+          ["$\\theta$", "Between the cut and a straight one. Some books measure it from the axis of the bar: then sine and cosine change places"]
+        ],
+        "more": [
+          "The arrows at the cut are forces, the bars below them stresses. The size of the shear is shown without a sign here. The glue's 20 and 40 MPa are chosen for this example, and each is checked for itself. Real glue is tested with both at once."
+        ]
+      },
+      "questions": [
+        { "ask": "A bar is pulled with 80 MPa. How large is the largest shear stress on any cut through it?", "number": 40, "unit": "MPa", "hint": "At 45° it is half.", "why": "80 MPa ÷ 2 = 40 MPa." },
+        { "ask": "A bar is pulled with 120 MPa. How large is the normal stress on a cut that is tilted by 60° from a straight one?", "number": 30, "unit": "MPa", "hint": "$\\cos 60\\degree = \\frac{1}{2}$, and it comes in twice.", "why": "$120 \\cdot \\left(\\frac{1}{2}\\right)^2 = 30$ MPa." },
+        { "ask": "On the polished surface of a soft steel bar that is pulled until it yields, fine slanted lines appear. What is it about the slant?", "options": ["Metals yield by sliding, and at 45° shear is largest", "Metals yield by tearing, and at 45° the pull is largest", "The bar was pulled at a slant and not along its length"], "right": 0, "why": ["Layers of the metal slide on each other where the shear stress is largest. In thin sheets another angle, near 55° to the pull, is common too.", "The pull is largest on the straight cut, and yielding isn't tearing.", "Such lines appear when the pull is exactly along the bar."] },
+        { "ask": "On which cut through a pulled bar are normal stress and shear stress both zero?", "options": ["One along the bar", "One at 45°", "A straight one, at right angles to the bar"], "right": 0, "why": ["The pull runs beside this cut and not through it.", "There both are half of the pull.", "There the normal stress is largest. Only the shear stress is zero."] }
+      ],
+      "practice": [
+        { "ask": "A bar with a cross section of 200 mm² is pulled with 16 kN. How large is the largest shear stress on a slanted cut?", "number": 40, "unit": "MPa", "hint": "First the stress on the straight cut.", "why": "16 000 N ÷ 200 mm² = 80 MPa, and half of it is 40 MPa." },
+        { "ask": "A cut through a bar is tilted by 60° from a straight one. How many times as large as the straight cut is its area?", "number": 2, "hint": "$\\frac{1}{\\cos \\theta}$", "why": "$\\frac{1}{\\cos 60\\degree} = 2$." },
+        { "ask": "A bar is pulled with 60 MPa. How large is the normal stress on a cut that is tilted by 45° from a straight one?", "number": 30, "unit": "MPa", "hint": "$\\cos^2 45\\degree = \\frac{1}{2}$", "why": "60 MPa ÷ 2 = 30 MPa." },
+        { "ask": "Wooden boards are made longer by gluing two with a long, slanted joint. What is the slant good for?", "options": ["The glued area is larger, and little of the pull is across it", "The glue then carries no stress", "The board then has a smaller stress on its straight cuts"], "right": 0, "why": ["Both help: more area for the same force, and most of what is left is shear.", "It carries less for each bit of area, but not nothing.", "On a straight cut beside the joint the stress is what it was."] },
+        { "ask": "A short block of concrete is pressed until it breaks. It often breaks along slanted faces. Which stress acts on a slanted face but not on one straight across?", "options": ["Shear stress", "Normal stress", "None: both faces have the same"], "right": 0, "why": ["Pressing gives shear on slanted cuts, as pulling does, with the other sign.", "The straight face has the largest normal stress of all.", "On the straight face there is no shear."] },
+        { "ask": "A cut through a pulled bar is tilted by 30° to the left, another one by 30° to the right. How do their shear stresses compare?", "options": ["Equally large, with opposite signs", "The left one is twice as large", "Both are zero"], "right": 0, "why": ["$\\sin 2\\theta$ only changes its sign when the angle does.", "The bar is the same from both sides.", "They are zero only on a cut straight across or along the bar."] }
+      ],
+      "keep": "Stress belongs to a cut. In a bar that is only pulled, a cut at 45° has shear, half as large as the pull.",
+      "sources": [
+        "D. Roylance, Transformation of Stresses and Strains, Massachusetts Institute of Technology, 2001",
+        "D. Roylance, Yield and Plastic Flow, Massachusetts Institute of Technology, 2001: the largest shear at 45° is half of the pull"
+      ]
+    },
+    {
+      "id": "mohr-circle",
+      "title": "All angles on one circle",
+      "about": "Turn a small square and watch its stress go round",
+      "minutes": 7,
+      "plain": "Mohr's circle of stress",
+      "also": ["mohr circle", "stress transformation", "plane stress", "principal stresses", "maximum in-plane shear stress", "stress element", "twice the angle", "sigma x sigma y tau xy"],
+      "needs": ["mohr-tilted-cut", "strength-twisted-shaft"],
+      "guess": {
+        "ask": "A square marked on a loaded plate has a pull and a shear on each face. You mark it turned by another angle instead. Can it have no shear at all?",
+        "options": ["No, the shear is in the plate", "Yes, at the right angle", "Only if the plate is unloaded"],
+        "right": 1,
+        "then": "How a stress splits into pull and shear depends on the cut. For each loaded plate there is an angle without any shear."
+      },
+      "move": {
+        "visual": "engineering-mohr-circle",
+        "say": "All squares show the same place of a loaded plate. Turn the [e:square]. What its [e:marked face] bears is the [e:point] on the right: [b:σ] to the right, [c:τ] downward.",
+        "tasks": [
+          { "check": "swap", "ask": "Turn the square by 90°.", "done": "The point has gone half around, by 180°, to the other end of the line through the center. The marked face now has what its neighbor had: −10 MPa." },
+          { "check": "most", "ask": "Make the shear as large as it gets.", "done": "50 MPa, the radius of the circle. All faces now have 20 MPa of pull, the average of the two normal stresses." },
+          { "check": "free", "ask": "Now turn it until there is no shear on any face.", "done": "The point lies on the [b:σ] axis. One pair of faces has 70 MPa, the other −30 MPa. From the largest shear it is a turn of 45°, and 90° on the circle." }
+        ]
+      },
+      "name": {
+        "text": [
+          "For each direction a cut has a pair of [b:σ] and [c:τ]. As the cut turns, this pair runs around a circle: **Mohr's circle**. Two faces at right angles are the two ends of a diameter.",
+          "The center is the average of the two normal stresses. It never moves, so their sum is the same at every angle. Where the circle meets the axis are the **principal stresses** $\\sigma_1$ and $\\sigma_2$, without shear: the largest and the smallest of all. The radius is the largest shear in the plane."
+        ],
+        "formula": [
+          "\\sigma_{1,2} = \\frac{\\b{\\sigma_x} + \\b{\\sigma_y}}{2} \\pm R",
+          "R = \\sqrt{\\left( \\frac{\\b{\\sigma_x} - \\b{\\sigma_y}}{2} \\right)^2 + \\c{\\tau_{xy}}^2}",
+          "\\tan 2\\theta_p = \\frac{2 \\c{\\tau_{xy}}}{\\b{\\sigma_x} - \\b{\\sigma_y}}"
+        ],
+        "terms": [
+          ["Signs here", "A pull is positive. $\\c{\\tau_{xy}}$ is positive when it points up on the right face. The $\\c{\\tau}$ axis points **down**: so square and point turn the same way"],
+          ["Other books", "Many let $\\tau$ point up. Then the point runs the other way round, or a shear is called positive when it turns the square clockwise"]
+        ],
+        "more": [
+          "The plate starts with $\\sigma_x = 50$, $\\sigma_y = -10$ and $\\tau_{xy} = 40$ MPa. This is for a place where nothing acts on the surface: plane stress. A cut that is slanted to the surface can have more shear, as \"[[mohr-yield]]\" shows."
+        ]
+      },
+      "questions": [
+        { "ask": "At a place in a plate the stresses are σx = 90 MPa, σy = 10 MPa and τxy = 30 MPa. How large is the largest principal stress?", "number": 100, "unit": "MPa", "hint": "The center is at 50 MPa. The radius is the long side of a right triangle with the sides 40 and 30.", "why": "$50 + \\sqrt{40^2 + 30^2} = 50 + 50 = 100$ MPa." },
+        { "ask": "Two principal stresses in a plate are 80 MPa and −40 MPa. How large is the largest shear stress in the plane of the plate?", "number": 60, "unit": "MPa", "hint": "It is the radius of Mohr's circle.", "why": "(80 − (−40)) ÷ 2 = 60 MPa." },
+        { "ask": "On Mohr's circle the point of a cut and that of the largest principal stress are 50° apart, seen from the center. By how many degrees do you have to turn the cut at least to get rid of the shear?", "number": 25, "unit": "°", "hint": "Angles on the circle are twice those in the plate.", "why": "50° ÷ 2 = 25°." },
+        { "ask": "A plate is pulled equally in both directions, without any shear: σx = σy. What does its Mohr's circle look like?", "options": ["It is a single point", "It has its center at zero", "Its radius is as large as the pull"], "right": 0, "why": ["The radius is zero. Each cut across the plate has the same pull and no shear.", "The center lies at the average, which is the pull itself.", "The radius is half of the difference, and there is none."] }
+      ],
+      "practice": [
+        { "ask": "At a place in a plate σx = 70 MPa and σy = 10 MPa. The plate's square is turned by some angle, and the one normal stress is now 55 MPa. How large is the other one?", "number": 25, "unit": "MPa", "hint": "Their sum stays the same.", "why": "70 + 10 = 80, and 80 − 55 = 25 MPa." },
+        { "ask": "At a place in a plate σx = 100 MPa, σy = 20 MPa and τxy = 30 MPa. How large is the radius of Mohr's circle?", "number": 50, "unit": "MPa", "hint": "Half the difference of the normal stresses, and the shear, at right angles.", "why": "$\\sqrt{40^2 + 30^2} = 50$ MPa." },
+        { "ask": "At a place in a plate σx = −20 MPa, σy = −140 MPa and τxy = 80 MPa. How large is the largest principal stress? Give the sign.", "number": 20, "unit": "MPa", "hint": "The center is at −80 MPa.", "why": "$-80 + \\sqrt{60^2 + 80^2} = -80 + 100 = 20$ MPa: a pull, though both faces are pressed." },
+        { "ask": "What is true on the two cuts that bear the principal stresses?", "options": ["There is no shear stress on them", "The shear stress is largest on them", "There is no normal stress on them"], "right": 0, "why": ["On the circle they lie on the axis of the normal stress.", "It is largest on the cuts at 45° to them.", "They have the largest and the smallest normal stress."] },
+        { "ask": "How far apart are the directions of the largest normal stress and of the largest shear stress in a plate, as angles of the cuts?", "options": ["45°", "90°", "180°"], "right": 0, "why": ["On the circle they are a quarter turn apart, 90°, and half of it in the plate.", "That is the angle on the circle, or between the two principal directions.", "A cut turned by 180° is the same cut again."] },
+        { "ask": "At a place in a plate the principal stresses are 90 MPa and 10 MPa. How large is the normal stress on the cuts with the largest shear in the plane?", "number": 50, "unit": "MPa", "hint": "They lie above and below the center of the circle.", "why": "(90 + 10) ÷ 2 = 50 MPa." }
+      ],
+      "keep": "Turn a cut by an angle, and its stress runs around a circle by twice that angle. Where the circle meets the axis, there is no shear.",
+      "sources": [
+        "D. Roylance, Transformation of Stresses and Strains, Massachusetts Institute of Technology, 2001. It counts a clockwise shear as positive, upward",
+        "Wikipedia, Mohr's circle, on the sign conventions"
+      ]
+    },
+    {
+      "id": "mohr-chalk",
+      "title": "Why twisted chalk breaks in a screw line",
+      "about": "Pull, press and twist a brittle rod",
+      "minutes": 6,
+      "plain": "Principal stresses in torsion",
+      "also": ["chalk torsion fracture", "helical fracture", "brittle failure", "spiral fracture", "combined loading", "maximum normal stress theory", "prestressed concrete", "cast iron shaft"],
+      "needs": ["mohr-circle"],
+      "guess": {
+        "ask": "You twist a stick of chalk until it breaks. What does the break look like?",
+        "options": ["Straight across the stick", "A screw line, slanted by about 45°", "Lengthwise along the stick"],
+        "right": 1,
+        "then": "Twisting pulls hardest along a slant. Chalk bears a pull badly and opens at right angles to it."
+      },
+      "move": {
+        "visual": "engineering-mohr-chalk",
+        "say": "Pull the [a:end] of the rod to the right, press it to the left, or twist it by going up or down. The [c:heavy line] is where the rod would crack: across its [b:largest pull].",
+        "tasks": [
+          { "check": "pull", "ask": "Only pull, with 40 MPa or more.", "done": "The crack goes straight across. The largest pull is the one you gave, along the rod." },
+          { "check": "twist", "ask": "Only twist, to 40 MPa of shear.", "done": "The largest pull is 40 MPa as well, but slanted by 45°. The crack at right angles to it runs around the rod as a screw line." },
+          { "check": "press", "ask": "Twist with 40 MPa and press the rod, until the largest pull is only 20 MPa.", "done": "With 60 MPa of pressure the circle has moved to the left. It is larger than for the twist alone, but less of it lies on the side of pull." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **brittle** material such as chalk, glass or cast iron breaks roughly when its largest pull, the principal stress $\\b{\\sigma_1}$, gets too large. It opens at right angles to that pull.",
+          "In a rod that is only twisted, cuts straight across have nothing but shear. Mohr's circle then lies around zero: $\\b{\\sigma_1}$ is as large as the shear, and its direction is slanted by 45°.",
+          "Pressing moves the circle toward pressure. Concrete beams are pressed together by steel cables for this reason: **prestressing** leaves less pull in them, or none."
+        ],
+        "formula": [
+          "\\b{\\sigma_1} = \\frac{\\a{\\sigma}}{2} + \\sqrt{\\left( \\frac{\\a{\\sigma}}{2} \\right)^2 + \\a{\\tau}^2}"
+        ],
+        "terms": [
+          ["$\\a{\\sigma}$", "The stress along the rod, by pulling (+) or pressing (−)"],
+          ["$\\a{\\tau}$", "The shear stress at the surface, by twisting"]
+        ],
+        "more": [
+          "Around the rod there is no stress, so one point of the circle always lies at $\\sigma = 0$. As in \"[[mohr-circle]]\", positive shear points down in the circle. The line shows where a crack begins: once it runs into the rod, the stress changes, and the last piece often breaks lengthwise. The numbers are larger than chalk can bear. A tough steel shaft yields by shear, and often breaks straight across."
+        ]
+      },
+      "questions": [
+        { "ask": "A cast iron rod is twisted until the shear stress at its surface is 90 MPa. How large is the largest pull there?", "number": 90, "unit": "MPa", "hint": "Mohr's circle has its center at zero.", "why": "With shear alone, $\\sigma_1 = \\tau = 90$ MPa." },
+        { "ask": "At the surface of a shaft there are 60 MPa of pull along it and 40 MPa of shear by twisting. How large is the largest principal stress?", "number": 80, "unit": "MPa", "hint": "$30 + \\sqrt{30^2 + 40^2}$", "why": "$30 + 50 = 80$ MPa." },
+        { "ask": "A shin bone breaks in a long spiral. What load does a doctor suspect?", "options": ["The leg was twisted", "The leg was bent by a hit from the side", "The leg was pulled lengthwise"], "right": 0, "why": ["Bone bears a pull less well than pressure, and twisting pulls along a slant around the bone.", "A bend pulls one side lengthwise, and the break starts straight across.", "Then the break would go straight across."] },
+        { "ask": "A concrete beam is pressed lengthwise by steel cables before it carries a load. What is this good for?", "options": ["The pull by the later load first has to use up the pressure", "Pressed concrete weighs less", "The cables lift the whole load of the beam"], "right": 0, "why": ["So the largest pull stays small, and the concrete doesn't crack.", "Its weight stays as it was.", "The concrete still carries its part. The cables keep the pull in it small."] }
+      ],
+      "practice": [
+        { "ask": "At the surface of a shaft there are 80 MPa of pressure along it and 30 MPa of shear by twisting. How large is the largest principal stress?", "number": 10, "unit": "MPa", "hint": "The center of the circle is at −40 MPa.", "why": "$-40 + \\sqrt{40^2 + 30^2} = -40 + 50 = 10$ MPa." },
+        { "ask": "A rod is only pulled, with 50 MPa. How large is its smallest principal stress in the plane of its surface?", "number": 0, "unit": "MPa", "hint": "Nothing pulls around the rod.", "why": "$25 - \\sqrt{25^2} = 0$." },
+        { "ask": "Two rods are twisted until they break. One breaks straight across, the other along a screw line of 45°. Which one was brittle?", "options": ["The one with the screw line", "The one that broke straight across", "Both, since both broke"], "right": 0, "why": ["It opened across its largest pull. The other one slid apart by shear, which is largest straight across.", "Straight across the shear is largest: this metal was tough and slid.", "Tough metals break too, after they have yielded."] },
+        { "ask": "A brittle rod is twisted and pulled a little at the same time. How does its crack run, compared with twisting alone?", "options": ["Closer to straight across", "Closer to lengthwise", "At 45° as before"], "right": 0, "why": ["The pull along the rod turns the largest pull toward the rod's axis, and the crack is at right angles to it.", "That is so when the rod is pressed.", "45° holds for twisting alone."] },
+        { "ask": "A rod is twisted with 40 MPa of shear. Without changing that, what pull along the rod brings the largest principal stress to 80 MPa?", "number": 60, "unit": "MPa", "hint": "$80 = \\frac{\\sigma}{2} + \\sqrt{\\left(\\frac{\\sigma}{2}\\right)^2 + 40^2}$. Try round numbers.", "why": "$30 + \\sqrt{30^2 + 40^2} = 30 + 50 = 80$ MPa, so the pull is 60 MPa." },
+        { "ask": "A chalk stick is twisted the other way round than before. What changes about its break?", "options": ["The screw line turns the other way", "It breaks straight across", "Nothing at all"], "right": 0, "why": ["The largest pull is slanted to the other side, and the crack with it.", "The direction of the twist only mirrors the picture.", "It looks the same in a mirror only."] }
+      ],
+      "keep": "A brittle thing opens across its largest pull. In a twisted rod this pull is slanted by 45°, so the crack becomes a screw line.",
+      "sources": [
+        "D. Roylance, Transformation of Stresses and Strains, Massachusetts Institute of Technology, 2001: chalk in torsion",
+        "Wikipedia, Torsion (mechanics), on the failure of brittle and ductile shafts"
+      ]
+    },
+    {
+      "id": "mohr-rosette",
+      "title": "Strain has a circle too",
+      "about": "Turn three strain gauges and find what never changes",
+      "minutes": 6,
+      "plain": "Strain rosette",
+      "also": ["strain gauge rosette", "mohr circle of strain", "principal strains", "45 degree rosette", "gamma over 2", "measuring stress", "microstrain", "hooke's law in two dimensions"],
+      "needs": ["mohr-circle"],
+      "guess": {
+        "ask": "You want to know how a plate is stretched: how much, and in which direction most. How many strain gauges, each measuring along one line, does it take?",
+        "options": ["One", "Two at right angles", "Three in different directions"],
+        "right": 2,
+        "then": "Three things are unknown: the two principal strains and their direction. So it takes three readings."
+      },
+      "move": {
+        "visual": "engineering-mohr-rosette",
+        "say": "The plate is stretched, and the dashed circle became the gray shape. Three gauges [a:A], [b:B] and [d:C] measure along their own line. Turn all three at [a:A].",
+        "tasks": [
+          { "check": "most", "ask": "Turn them until A reads the most.", "done": "A reads 600, the largest strain, and C the smallest, −200. B, halfway between, reads 200: the average of both." },
+          { "check": "same", "ask": "Turn them until A and C read the same.", "done": "Both read 200, the center of the circle. Now B lies in a principal direction and reads one end of the circle." },
+          { "check": "still", "ask": "Find a direction in which the plate is as long as before: A reads 0.", "done": "Such a direction lies between the stretched and the shrunk one. The circle is still the same: center 200, radius 400." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **strain gauge** is a thin wire or strip of foil, laid to and fro and glued on. It gets longer with the plate, and that changes its electric resistance. It feels the strain $\\varepsilon$ along its own line only, and no shear.",
+          "Strain turns as stress does, so it has a **Mohr's circle** as well. The up and down axis is half of the shear strain, $\\gamma/2$. Three gauges, a **rosette**, fix the circle. With 45° between them, A and C are the ends of a diameter, and B gives the third point.",
+          "The stresses then follow with Hooke's law in two directions."
+        ],
+        "formula": [
+          "m = \\frac{\\a{\\varepsilon_A} + \\d{\\varepsilon_C}}{2}",
+          "R = \\sqrt{\\left( \\frac{\\a{\\varepsilon_A} - \\d{\\varepsilon_C}}{2} \\right)^2 + (\\b{\\varepsilon_B} - m)^2}",
+          "\\sigma_1 = \\frac{E}{1 - \\nu^2} (\\varepsilon_1 + \\nu \\varepsilon_2)"
+        ],
+        "terms": [
+          ["Readings", "In millionths: 600 means 0.6 mm on each meter"],
+          ["$m$, $R$", "Center and radius of the circle. $\\varepsilon_1 = m + R$, $\\varepsilon_2 = m - R$"],
+          ["$\\nu$ (nu)", "Poisson's ratio: strain across by strain along, in a pulled bar. About 0.3 for steel"]
+        ],
+        "more": [
+          "The change of shape is drawn 400 times as large. As in \"[[mohr-circle]]\" the shear axis points down, so that gauges and points turn the same way. Other books let it point up. Gauges at 0°, 60° and 120° have other formulas."
+        ]
+      },
+      "questions": [
+        { "ask": "Three gauges with 45° between them read A = 500, B = 400 and C = 100, in millionths. Where is the center of Mohr's circle of strain?", "number": 300, "hint": "Only A and C count for the center.", "why": "(500 + 100) ÷ 2 = 300 millionths." },
+        { "ask": "Gauges at 0°, 45° and 90° read 700, 600 and 100 millionths. How large is the radius of Mohr's circle, in millionths? Round to a whole number.", "number": 361, "within": 1, "hint": "The center is at 400. The sides are 300 and 200.", "why": "$\\sqrt{300^2 + 200^2} \\approx 361$." },
+        { "ask": "A strain gauge lies along a line in which a plate is neither longer nor shorter. What does this gauge tell about the stress in the plate?", "options": ["Nothing by itself: the plate can be highly stressed", "The stress in the plate is zero", "The shear stress in the plate is zero"], "right": 0, "why": ["Between a stretched and a shrunk direction there is one with no change. Other gauges show what happens.", "In other directions the plate can be stretched a lot.", "There can be much shear. One gauge can't feel it."] },
+        { "ask": "A sheet of metal is stretched sideways with 400 millionths and up and down with 400 millionths, without shear. What does a gauge at 45° read, in millionths?", "number": 400, "hint": "How large is the circle?", "why": "The circle is a single point, so each direction reads 400." }
+      ],
+      "practice": [
+        { "ask": "The principal strains of a plate are 800 and −200 millionths. What does a gauge read that lies at 45° to both directions, in millionths?", "number": 300, "hint": "The center of the circle.", "why": "(800 − 200) ÷ 2 = 300." },
+        { "ask": "Three gauges with 45° between them read A = 300, B = 500 and C = 300 millionths. How large is the largest strain in the plate, in millionths?", "number": 500, "hint": "A and C are equal, so B lies in a principal direction.", "why": "The center is at 300 and the radius is 200: 300 + 200 = 500." },
+        { "ask": "Two gauges at right angles read 450 and −50 millionths. The pair is turned by some angle. One now reads 300. What does the other one read, in millionths?", "number": 100, "hint": "Two gauges at right angles always have the same sum.", "why": "450 − 50 = 400, and 400 − 300 = 100." },
+        { "ask": "Mohr's circle of strain has a radius of 250 millionths. How large is the largest shear strain in the plane, in millionths?", "number": 500, "hint": "The axis shows half of the shear strain.", "why": "$\\gamma = 2 \\cdot 250 = 500$ millionths." },
+        { "ask": "A steel bar is pulled lengthwise. What does a gauge read that is glued across it?", "options": ["A negative value, about 0.3 of the one lengthwise", "Zero, since nothing pulls across", "The same value as lengthwise"], "right": 0, "why": ["The bar gets thinner as it gets longer: Poisson's ratio.", "The stress across is zero, but the strain isn't.", "Then the bar would get thicker as it gets longer."] },
+        { "ask": "The direction of the load on a bar is known, and nothing else acts on it. Why is one gauge enough here?", "options": ["The principal direction is known, and there is only one stress", "A bar has no strain across its length", "One gauge measures in all directions"], "right": 0, "why": ["With one gauge along the bar, $\\sigma = E \\varepsilon$ gives the stress.", "It gets thinner too. But that follows from the strain along it.", "It feels only the strain along its own line."] }
+      ],
+      "keep": "Three gauges fix the whole circle of strain: how much a surface is stretched, and in which direction most.",
+      "sources": [
+        "A. B. Zavatsky, Stress and Strain, lecture 8, University of Oxford, 2008: strain rosettes, with an example",
+        "D. Roylance, Transformation of Stresses and Strains, Massachusetts Institute of Technology, 2001"
+      ]
+    },
+    {
+      "id": "mohr-yield",
+      "title": "When does it yield?",
+      "about": "Load a sheet two ways and search for its limit",
+      "minutes": 7,
+      "plain": "Tresca and von Mises criteria",
+      "also": ["von mises stress", "tresca", "yield criterion", "equivalent stress", "failure theories", "maximum shear stress theory", "distortion energy", "yield surface", "safety factor"],
+      "needs": ["mohr-circle", "strength-steel-pull"],
+      "guess": {
+        "ask": "A steel sheet is pulled sideways, almost until it yields. What is more dangerous in addition?",
+        "options": ["To pull it up and down as well, equally hard", "To press it from above and below, equally hard", "Both are equally dangerous"],
+        "right": 1,
+        "then": "Steel yields by sliding, which takes shear. A pull one way and pressure the other way give much more shear than two pulls."
+      },
+      "move": {
+        "visual": "engineering-mohr-yield",
+        "say": "Pull the [a:point]: to the right it pulls the sheet sideways, upward it pulls it up and down. The other ways press. This steel yields at 240 MPa in a tensile test.",
+        "tasks": [
+          { "check": "one", "ask": "Load the sheet in one direction only, until it yields.", "done": "At 240 MPa, as in the tensile test. The [c:largest circle] has reached a shear of 120 MPa, half of that." },
+          { "check": "both", "ask": "Load both directions alike, with 240 MPa each.", "done": "It is at the limit again, no worse than with one. The largest circle still has a shear of 120 MPa." },
+          { "check": "against", "ask": "Pull one way and press the other way equally hard, until it yields.", "done": "[e:Tresca] says 120 MPa, [d:von Mises] says 139 MPa. Both are far less than 240." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Metals yield when their layers slide. So shear decides, and not the largest stress. There are three principal stresses, and three circles between them. In a sheet the third stress, across it, is zero. It counts too.",
+          "**Tresca**: it yields when the largest circle is as large as in the tensile test. That is the [e:hexagon].",
+          "**Von Mises**: it yields when the energy that changes the shape, and not the volume, is as large as in the tensile test. That is the [d:ellipse]. One number, $\\d{\\sigma_v}$, is compared with the yield strength. It fits most measurements on metals somewhat better. Tresca is on the safe side."
+        ],
+        "formula": [
+          "\\e{\\sigma_\\text{max} - \\sigma_\\text{min}} = \\sigma_Y",
+          "\\d{\\sigma_v} = \\sqrt{\\sigma_1^2 - \\sigma_1 \\sigma_2 + \\sigma_2^2} = \\sigma_Y"
+        ],
+        "terms": [
+          ["$\\sigma_\\text{max}$, $\\sigma_\\text{min}$", "The largest and the smallest of $\\sigma_1$, $\\sigma_2$ and 0"],
+          ["Shear alone", "Yields at $0.5 \\, \\sigma_Y$ by Tresca, at $0.577 \\, \\sigma_Y$ by von Mises"]
+        ],
+        "more": [
+          "Here $\\sigma_1$ is the stress sideways and $\\sigma_2$ the one up and down, whichever is larger. Many books number them by size. Both criteria are for tough metals that are alike in all directions. Brittle materials break by other rules, as in \"[[mohr-chalk]]\". With shear $\\tau$ on the faces, von Mises for one pull $\\sigma$ is $\\sqrt{\\sigma^2 + 3 \\tau^2}$."
+        ]
+      },
+      "questions": [
+        { "ask": "A steel yields at 300 MPa in the tensile test. At which shear stress does a twisted shaft of it yield, by Tresca?", "number": 150, "unit": "MPa", "hint": "The largest circle is as large as in the tensile test.", "why": "300 MPa ÷ 2 = 150 MPa." },
+        { "ask": "The principal stresses in a sheet are 160 MPa and 100 MPa, both pulls. How large is the largest shear stress at this place, slanted cuts through the thickness included?", "number": 80, "unit": "MPa", "hint": "The third principal stress is zero.", "why": "(160 − 0) ÷ 2 = 80 MPa. In the plane of the sheet alone it is only 30 MPa." },
+        { "ask": "A steel ball lies deep in the sea and is pressed equally from all sides. What do Tresca and von Mises say?", "options": ["It doesn't yield, however large the pressure is", "It yields when the pressure reaches the yield strength", "It yields at half of the yield strength"], "right": 0, "why": ["All three principal stresses are equal. There is no shear on any cut, so nothing slides.", "That is so for a bar pressed from two ends only.", "Half the yield strength is a limit for shear, and here there is none."] },
+        { "ask": "At a place in a machine part the principal stresses are 100 MPa and −100 MPa. How large is the von Mises stress? Round to a whole number.", "number": 173, "within": 1, "unit": "MPa", "hint": "$\\sqrt{100^2 + 100 \\cdot 100 + 100^2}$", "why": "$\\sqrt{30\\,000} \\approx 173$ MPa." }
+      ],
+      "practice": [
+        { "ask": "The principal stresses in a sheet are 150 MPa and −50 MPa. What yield strength does the metal need at least, by Tresca?", "number": 200, "unit": "MPa", "hint": "The largest minus the smallest.", "why": "150 − (−50) = 200 MPa." },
+        { "ask": "In a shaft there are 80 MPa of bending stress and 60 MPa of shear at the same place. How large is the von Mises stress? Use $\\sqrt{\\sigma^2 + 3\\tau^2}$ and round to a whole number.", "number": 131, "within": 1, "unit": "MPa", "hint": "$6400 + 3 \\cdot 3600$", "why": "$\\sqrt{17\\,200} \\approx 131$ MPa." },
+        { "ask": "A sheet has the principal stresses 200 MPa and 200 MPa. How large is the von Mises stress?", "number": 200, "unit": "MPa", "hint": "$\\sqrt{200^2 - 200 \\cdot 200 + 200^2}$", "why": "$\\sqrt{200^2} = 200$ MPa: the same as for one pull alone." },
+        { "ask": "A metal part is safe by Tresca. What does von Mises say about it?", "options": ["It is safe as well", "It may yield", "Nothing, the two can't be compared"], "right": 0, "why": ["The hexagon of Tresca lies inside the ellipse of von Mises and touches it at six points.", "The other way round that can happen: safe by von Mises and not by Tresca.", "Both use the same yield strength, so their limits can be drawn in one picture."] },
+        { "ask": "A program shows a von Mises stress of 180 MPa at a place in a steel part. The steel yields at 270 MPa. By what factor could all loads grow before it yields there?", "number": 1.5, "hint": "All stresses grow with the loads, and so does the von Mises stress.", "why": "270 ÷ 180 = 1.5." },
+        { "ask": "A pipe of tough steel has pull along it and pull around it, 100 MPa and 200 MPa. Its largest circle of stress reaches from where to where?", "options": ["From 0 to 200 MPa", "From 100 to 200 MPa", "From −100 to 200 MPa"], "right": 0, "why": ["Through the wall the stress is nearly zero, and it is the smallest of the three.", "This is the circle in the plane of the wall. A larger one goes down to the third stress, zero.", "Nothing is pressed with 100 MPa here."] }
+      ],
+      "keep": "A tough metal yields by shear. A second pull at right angles changes little, a pressure there makes it yield much sooner.",
+      "sources": [
+        "D. Roylance, Yield and Plastic Flow, Massachusetts Institute of Technology, 2001",
+        "Wikipedia, Von Mises yield criterion"
+      ]
+    }
+  ]
+}
