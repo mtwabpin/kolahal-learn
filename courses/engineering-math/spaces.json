@@ -1,0 +1,936 @@
+{
+  "id": "spaces",
+  "title": "Spaces, bases and rank",
+  "about": "What arrows reach, how a grid is chosen, and what a matrix loses",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "spaces-reach",
+      "title": "What a few arrows can reach",
+      "about": "Pull a point over the sheet that two arrows span",
+      "minutes": 5,
+      "plain": "Span and subspace",
+      "also": [
+        "linear combination",
+        "span of vectors",
+        "column space",
+        "subspaces",
+        "vector space",
+        "linear hull",
+        "r3",
+        "linear algebra"
+      ],
+      "needs": [
+        "vector-sum-boat",
+        "point-in-space"
+      ],
+      "guess": {
+        "ask": "Two arrows in space start at the same point and don't lie on one line. You may make each longer or shorter or reverse it, and then add them. Where can you get?",
+        "options": [
+          "To every point in space",
+          "To every point of one plane",
+          "Only to points on the two lines"
+        ],
+        "right": 1,
+        "then": "Each sum stays in the plane in which both arrows lie. Two numbers to choose give two dimensions, not three."
+      },
+      "move": {
+        "visual": "engineering-math-spaces-reach",
+        "say": "Pull the [e:point]. Each place it gets to is an amount of arrow [a:a] plus an amount of arrow [b:b], and leaves a dot.",
+        "tasks": [
+          {
+            "check": "sheet",
+            "ask": "Pull the point to the goal g.",
+            "done": "One [a:a] forward and two [b:b] backward lead there. With these two arrows alone, every place is on the flat [d:sheet]."
+          },
+          {
+            "check": "inside",
+            "ask": "Choose \"with c\". Get to g again, this time with a part of [c:c].",
+            "done": "[c:c] lies in the sheet itself: it is $\\b{\\vec{b}} - \\a{\\vec{a}}$. It gives another way to a place, and no new place."
+          },
+          {
+            "check": "out",
+            "ask": "The goal h floats above the sheet. Choose \"with d\" and get there.",
+            "done": "[c:d] points out of the sheet. With it, every point in space can be reached."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "All places $x\\a{\\vec{a}} + y\\b{\\vec{b}}$, for any numbers $x$ and $y$, are the **span** of the two arrows. If they aren't on one line, it is a [d:plane] through the start. Here the third coordinate of each of its points is half the sum of the other two. For h it isn't.",
+          "A span contains the start, and with any two arrows also their sum and all their multiples. Such a set is a **subspace**: in space the start alone, a line or a plane through it, or the whole space.",
+          "Written as the columns of a matrix $A$, the arrows give $A\\vec{x}$. So $A\\vec{x} = \\vec{b}$ has a solution exactly when $\\vec{b}$ is in the span of the columns."
+        ],
+        "formula": [
+          "\\matrix{\\a{2} & \\b{0} \\\\ \\a{0} & \\b{2} \\\\ \\a{1} & \\b{1}} \\matrix{1 \\\\ -2} = \\matrix{2 \\\\ -4 \\\\ -1}",
+          "1 \\, \\a{\\matrix{2 \\\\ 0 \\\\ 1}} - 2 \\, \\b{\\matrix{0 \\\\ 2 \\\\ 1}} = \\matrix{2 \\\\ -4 \\\\ -1}"
+        ],
+        "terms": [
+          [
+            "Span",
+            "All sums of multiples of some arrows"
+          ],
+          [
+            "Subspace",
+            "A set that sums and multiples don't lead out of"
+          ],
+          [
+            "Column space",
+            "The span of the columns of a matrix"
+          ]
+        ],
+        "more": [
+          "The drawing moves in half steps and shows a piece of the sheet. The numbers can be any, and the sheet goes on without an end."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The point $(6, 2, r)$ is in the span of $(2, 0, 1)$ and $(0, 2, 1)$. What is $r$?",
+          "number": 4,
+          "before": "$r =$",
+          "hint": "The first coordinate says how much of the first arrow is needed, the second one how much of the other.",
+          "why": "3 of the first and 1 of the second: $r = 3 + 1 = 4$."
+        },
+        {
+          "ask": "What do the arrows (1, 2) and (2, 4) span?",
+          "options": [
+            "A line",
+            "The whole plane",
+            "Only the two points (1, 2) and (2, 4)"
+          ],
+          "right": 0,
+          "why": [
+            "(2, 4) is twice (1, 2), so each sum stays on the line through both.",
+            "For the whole plane they would have to point along two different lines.",
+            "All multiples belong to it too, such as (3, 6) and (−1, −2)."
+          ]
+        },
+        {
+          "ask": "When does $A\\vec{x} = \\vec{b}$ have a solution?",
+          "options": [
+            "When $\\vec{b}$ is in the span of the columns of $A$",
+            "Only when $A$ has as many rows as columns",
+            "For each $\\vec{b}$ that isn't 0"
+          ],
+          "right": 0,
+          "why": [
+            "$A\\vec{x}$ is so much of each column, added up. That is what the span is.",
+            "A matrix of another shape can have a solution too, such as one with three rows and two columns.",
+            "If the columns don't span everything, some $\\vec{b}$ are out of reach."
+          ]
+        },
+        {
+          "ask": "Which of these sets in the plane is a subspace?",
+          "options": [
+            "The line $y = 2x$",
+            "The line $y = 2x + 1$",
+            "All points with $x \\ge 0$"
+          ],
+          "right": 0,
+          "why": [
+            "It goes through (0, 0), and sums and multiples of its points stay on it.",
+            "It misses (0, 0), and every subspace contains that.",
+            "(1, 0) is in it, but −1 times (1, 0) isn't."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the third coordinate of $2 \\cdot (1, 0, 3) - (0, 1, 1)$?",
+          "number": 5,
+          "hint": "Only the third coordinates count: 3 and 1.",
+          "why": "2 · 3 − 1 = 5."
+        },
+        {
+          "ask": "$(1, 3, k)$ is in the span of $(1, 1, 0)$ and $(0, 1, 1)$. What is $k$?",
+          "number": 2,
+          "before": "$k =$",
+          "hint": "The first coordinate says that one of the first arrow is needed.",
+          "why": "One of the first gives (1, 1, 0). Two of the second are missing: (1, 1, 0) + (0, 2, 2) = (1, 3, 2)."
+        },
+        {
+          "ask": "$(4, 7) = x \\cdot (1, 1) + y \\cdot (0, 1)$. What is $y$?",
+          "number": 3,
+          "before": "$y =$",
+          "hint": "The first coordinate gives $x$ alone.",
+          "why": "$x = 4$, and then $4 + y = 7$."
+        },
+        {
+          "ask": "What do (1, 0, 0), (0, 1, 0) and (5, 7, 0) span?",
+          "options": [
+            "The plane with third coordinate 0",
+            "The whole space",
+            "A line"
+          ],
+          "right": 0,
+          "why": [
+            "All three lie in it, and the first two alone span it.",
+            "No sum of them gets a third coordinate other than 0.",
+            "(1, 0, 0) and (0, 1, 0) already point along two different lines."
+          ]
+        },
+        {
+          "ask": "A machine can move its arm by any multiple of (1, 0, 0) and of (0, 1, 1), forward and back. From (0, 0, 0), can the arm get to (3, 2, 1)?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "right": 1,
+          "fixed": true,
+          "why": [
+            "The second and the third coordinate always change by the same amount, so they can't be 2 and 1.",
+            "Each place it reaches has a second and a third coordinate that are equal."
+          ]
+        },
+        {
+          "ask": "Two arrows span a plane in space. A third arrow that lies in this plane is added. What do all three span?",
+          "options": [
+            "The same plane",
+            "The whole space",
+            "A larger plane"
+          ],
+          "right": 0,
+          "why": [
+            "The third arrow is itself a sum of multiples of the other two.",
+            "For that, the third one would have to point out of the plane.",
+            "The plane has no end already."
+          ]
+        }
+      ],
+      "keep": "The span of some arrows is everything that sums of their multiples reach. It always goes through the start.",
+      "sources": [
+        "D. Margalit, J. Rabinoff, Interactive Linear Algebra (Georgia Institute of Technology), section 2.2: Vector Equations and Spans, and section 2.6: Subspaces",
+        "G. Strang, Linear Algebra 18.06, MIT OpenCourseWare, lecture 6: Column space and nullspace"
+      ]
+    },
+    {
+      "id": "spaces-one-too-many",
+      "title": "One arrow too many",
+      "about": "Find a walk of three arrows that comes home",
+      "minutes": 5,
+      "plain": "Linear independence",
+      "also": [
+        "linearly dependent",
+        "linearly independent",
+        "dependence",
+        "redundant vector",
+        "zero combination",
+        "nontrivial solution",
+        "linear algebra"
+      ],
+      "needs": [
+        "spaces-reach"
+      ],
+      "guess": {
+        "ask": "Three arrows lie in a plane, and no two of them are on one line. Is each of them needed to reach every point of the plane?",
+        "options": [
+          "Yes, since all three point in different directions",
+          "No, any two of them are enough",
+          "That depends on their lengths"
+        ],
+        "right": 1,
+        "then": "Two arrows that aren't on one line already reach the whole plane. The third one is a sum of multiples of them."
+      },
+      "move": {
+        "visual": "engineering-math-spaces-loop",
+        "say": "Lay arrows [a:a], [b:b] and [c:c] tip to tail. With a minus, an arrow is walked backward. The top left shows one of each.",
+        "tasks": [
+          {
+            "check": "flag",
+            "ask": "Walk to the flag.",
+            "done": "You are at (4, 0). The buttons allow one more way to get here."
+          },
+          {
+            "check": "again",
+            "ask": "Find the other way to the flag.",
+            "done": "$2\\a{a} + 2\\b{b}$ and $\\b{b} + \\c{c}$ end at the same place. So the numbers don't follow from the place."
+          },
+          {
+            "check": "home",
+            "ask": "Now walk back to the start, with at least one arrow on the way.",
+            "done": "Two [a:a] and one [b:b] one way, one [c:c] the other way, and you are home. So $\\c{c} = 2\\a{a} + \\b{b}$: what [c:c] does, the others can do."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "If a walk comes home with at least one number that isn't 0, the arrows are **linearly dependent**. If only the walk without any step does, they are **linearly independent**.",
+          "An arrow that is part of such a round walk can be left out. The others still reach the same places.",
+          "The two ways to the flag differ by the round walk: $(2, 2, 0) - (0, 1, 1) = (2, 1, -1)$. With independent arrows there is at most one way to each place."
+        ],
+        "formula": [
+          "2\\,\\a{\\matrix{1 \\\\ 1}} + 1\\,\\b{\\matrix{1 \\\\ -1}} - 1\\,\\c{\\matrix{3 \\\\ 1}} = \\matrix{0 \\\\ 0}",
+          "x\\a{\\vec{a}} + y\\b{\\vec{b}} + z\\c{\\vec{c}} = \\vec{0}",
+          "\\text{independent: only for } x = y = z = 0"
+        ],
+        "terms": [
+          [
+            "Independent",
+            "Only without a step does the walk come home"
+          ],
+          [
+            "Dependent",
+            "At least one is a sum of multiples of the others"
+          ]
+        ],
+        "more": [
+          "Three arrows in a plane are always dependent, and so are four in space. It isn't enough to compare two at a time: here no two arrows are on one line, and still one is too many.",
+          "In the drawing the numbers are whole and small. In general they can be any, and $4\\vec{a} + 2\\vec{b} - 2\\vec{c}$ comes home as well."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "For which $k$ are (1, 2) and (3, $k$) linearly dependent?",
+          "number": 6,
+          "before": "$k =$",
+          "hint": "Two arrows are dependent when they are on one line.",
+          "why": "(3, 6) is 3 times (1, 2). For every other $k$ they are independent."
+        },
+        {
+          "ask": "Are (1, 0), (0, 1) and (1, 1) linearly independent?",
+          "options": [
+            "Yes, no two of them are on one line",
+            "No, the third is the sum of the other two",
+            "Yes, none of them is 0"
+          ],
+          "right": 1,
+          "why": [
+            "That is true, but it compares only two at a time.",
+            "(1, 0) + (0, 1) − (1, 1) = (0, 0): a walk that comes home.",
+            "None is 0, but that isn't enough to be independent."
+          ]
+        },
+        {
+          "ask": "How many arrows with 4 coordinates each can be linearly independent, at most?",
+          "number": 4,
+          "hint": "In the plane it is 2, in space it is 3.",
+          "why": "With $n$ coordinates, more than $n$ arrows are always dependent."
+        },
+        {
+          "ask": "The columns of $A$ are linearly independent. How many solutions does $A\\vec{x} = \\vec{0}$ have?",
+          "options": [
+            "One, $\\vec{x} = \\vec{0}$",
+            "None",
+            "Endlessly many"
+          ],
+          "right": 0,
+          "why": [
+            "$A\\vec{x}$ is a walk along the columns. Only the one without a step comes home.",
+            "$\\vec{x} = \\vec{0}$ is always a solution here.",
+            "That happens when the columns are dependent."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$(7, 3) = x \\cdot (1, 1) + y \\cdot (1, -1)$. What is $x$?",
+          "number": 5,
+          "before": "$x =$",
+          "hint": "$x + y = 7$ and $x - y = 3$. Add both.",
+          "why": "$2x = 10$, so $x = 5$ and $y = 2$."
+        },
+        {
+          "ask": "For which $k$ are (1, 0, 1), (0, 1, 1) and (2, 3, $k$) linearly dependent?",
+          "number": 5,
+          "before": "$k =$",
+          "hint": "The first two coordinates say how much of each of the first two arrows is needed.",
+          "why": "2 · (1, 0, 1) + 3 · (0, 1, 1) = (2, 3, 5)."
+        },
+        {
+          "ask": "$3\\vec{a} - 6\\vec{b} = \\vec{0}$. How many times $\\vec{b}$ is $\\vec{a}$?",
+          "number": 2,
+          "hint": "Bring $6\\vec{b}$ to the other side.",
+          "why": "$3\\vec{a} = 6\\vec{b}$, so $\\vec{a} = 2\\vec{b}$."
+        },
+        {
+          "ask": "Three arrows in space, and no two are on one line. Must they be linearly independent?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "right": 1,
+          "fixed": true,
+          "why": [
+            "They may all lie in one plane, such as (1, 0, 0), (0, 1, 0) and (1, 1, 0).",
+            "If all three lie in one plane, one of them is a sum of multiples of the others."
+          ]
+        },
+        {
+          "ask": "One of three arrows is the zero arrow. What follows?",
+          "options": [
+            "The three are linearly dependent",
+            "The three are linearly independent",
+            "It depends on the other two"
+          ],
+          "right": 0,
+          "why": [
+            "5 times the zero arrow and nothing of the others comes home, with a number that isn't 0.",
+            "For that, only the numbers 0, 0, 0 would be allowed to give 0.",
+            "The others don't matter: they can get the number 0."
+          ]
+        },
+        {
+          "ask": "Two arrows in space are linearly independent. What do they span?",
+          "options": [
+            "A plane",
+            "A line",
+            "The whole space"
+          ],
+          "right": 0,
+          "why": [
+            "They aren't on one line, so they span a plane through the start.",
+            "That would be so if one were a multiple of the other.",
+            "For that, three independent arrows are needed."
+          ]
+        }
+      ],
+      "keep": "Arrows are linearly dependent when one of them is a sum of multiples of the others.",
+      "sources": [
+        "D. Margalit, J. Rabinoff, Interactive Linear Algebra (Georgia Institute of Technology), section 2.5: Linear Independence",
+        "G. Strang, Linear Algebra 18.06, MIT OpenCourseWare, lecture 9: Independence, basis, and dimension"
+      ]
+    },
+    {
+      "id": "spaces-other-grid",
+      "title": "The same point, another grid",
+      "about": "Pull the grid and watch the coordinates change",
+      "minutes": 5,
+      "plain": "Basis and coordinates",
+      "also": [
+        "change of basis",
+        "basis vectors",
+        "dimension",
+        "coordinate system",
+        "change of coordinates",
+        "standard basis",
+        "slanted grid",
+        "linear algebra"
+      ],
+      "needs": [
+        "spaces-one-too-many",
+        "matrix-way-back"
+      ],
+      "guess": {
+        "ask": "A point has the coordinates (4, 2). Somebody else describes the same point and says (2, 0). Can both be right?",
+        "options": [
+          "No, a point has only one pair of coordinates",
+          "Yes, if they measure along other arrows",
+          "Only if the point has moved"
+        ],
+        "right": 1,
+        "then": "Coordinates say how much of each arrow leads to the point. With other arrows they are other numbers."
+      },
+      "move": {
+        "visual": "engineering-math-spaces-grid",
+        "say": "The point [d:P] stays where it is. Pull the arrows [a:b₁] and [b:b₂], and the grid follows. Below stands how much of each leads to P.",
+        "tasks": [
+          {
+            "check": "two",
+            "ask": "Pull the grid until [d:P] is 2 of [a:b₁] and 1 of [b:b₂].",
+            "done": "On this grid the coordinates of P are (2, 1). The point itself hasn't moved."
+          },
+          {
+            "check": "along",
+            "ask": "Make the coordinates of [d:P] (2, 0).",
+            "done": "[a:b₁] is (2, 1) now, half of the way to P. Where [b:b₂] points doesn't matter for this point, as long as there is a grid."
+          },
+          {
+            "check": "flat",
+            "ask": "Pull [b:b₂] onto the line of [a:b₁], on the other side of the start.",
+            "done": "The grid has shrunk to one line. Two arrows on one line give no coordinates for the plane."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Arrows that reach everything, with none too many, are a **basis**. Then exactly one pair of numbers leads to each point: its **coordinates** in this basis.",
+          "So coordinates belong to a point and a basis together. The usual ones count steps of (1, 0) and (0, 1).",
+          "With the basis as the columns of a matrix $B$, the coordinates $\\vec{c}$ give the point: $B\\vec{c} = \\vec{p}$. The inverse goes the other way.",
+          "Every basis of a plane has 2 arrows, and every basis of space has 3. This number is the **dimension**."
+        ],
+        "formula": [
+          "2\\,\\a{\\matrix{1 \\\\ 0}} + 1\\,\\b{\\matrix{2 \\\\ 2}} = \\d{\\matrix{4 \\\\ 2}}",
+          "\\vec{c} = B^{-1} \\, \\d{\\vec{p}}"
+        ],
+        "more": [
+          "A basis is chosen so that a problem gets short. If a matrix has a basis of eigenvectors, it only stretches along them, as in \"[[eigen-direction]]\".",
+          "In the drawing the arrows end on whole points, and not too near to each other, so that a finger can hold each one."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The basis is $\\vec{b}_1 = (1, 1)$ and $\\vec{b}_2 = (1, -1)$. What is the first coordinate of the point $(5, 1)$ in it?",
+          "number": 3,
+          "hint": "$x + y = 5$ and $x - y = 1$.",
+          "why": "3 · (1, 1) + 2 · (1, −1) = (5, 1). The coordinates are (3, 2)."
+        },
+        {
+          "ask": "Which arrows are a basis of the plane?",
+          "options": [
+            "(1, 2) and (2, 1)",
+            "(1, 2) and (2, 4)",
+            "(1, 0), (0, 1) and (1, 1)"
+          ],
+          "right": 0,
+          "why": [
+            "They aren't on one line, and there are two of them.",
+            "Both are on one line, so most of the plane is out of reach.",
+            "They reach everything, but one is too many, so each point has more than one description."
+          ]
+        },
+        {
+          "ask": "Both arrows of a basis are made twice as long. What happens to the coordinates of a fixed point?",
+          "options": [
+            "They are halved",
+            "They are doubled",
+            "They stay as they are"
+          ],
+          "right": 0,
+          "why": [
+            "Each step is twice as long, so half as many are needed.",
+            "That would lead to a point twice as far away.",
+            "The point stays, the numbers don't."
+          ]
+        },
+        {
+          "ask": "In the basis $\\vec{b}_1 = (3, 1)$, $\\vec{b}_2 = (1, 4)$ a point has the coordinates $(2, -1)$. What is its usual first coordinate?",
+          "number": 5,
+          "hint": "2 times the first arrow, less the second one.",
+          "why": "2 · 3 − 1 · 1 = 5. The point is (5, −2)."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the second coordinate of $(1, 5)$ in the basis $\\vec{b}_1 = (2, 1)$, $\\vec{b}_2 = (-1, 1)$?",
+          "number": 3,
+          "hint": "$2x - y = 1$ and $x + y = 5$. Add both.",
+          "why": "$3x = 6$, so $x = 2$ and $y = 3$."
+        },
+        {
+          "ask": "What is the first coordinate of $(7, 3)$ in the basis $\\vec{b}_1 = (1, 0)$, $\\vec{b}_2 = (1, 1)$?",
+          "number": 4,
+          "hint": "The height 3 comes from the second arrow alone.",
+          "why": "3 of the second arrow give (3, 3). 4 of the first are missing."
+        },
+        {
+          "ask": "What is the dimension of the plane $x + y + z = 0$ in space?",
+          "number": 2,
+          "hint": "How many arrows does a basis of it have?",
+          "why": "(1, −1, 0) and (0, 1, −1) are a basis of it. Each has three coordinates, but there are two arrows."
+        },
+        {
+          "ask": "The basis is $\\vec{b}_1 = (0, 1)$, $\\vec{b}_2 = (-1, 0)$. What are the coordinates of the point $(3, 2)$ in it?",
+          "options": [
+            "(2, −3)",
+            "(−3, 2)",
+            "(3, 2)"
+          ],
+          "right": 0,
+          "why": [
+            "2 · (0, 1) − 3 · (−1, 0) = (3, 2).",
+            "These are the right numbers in the wrong order: −3 · (0, 1) + 2 · (−1, 0) = (−2, −3).",
+            "These are the usual coordinates, for (1, 0) and (0, 1)."
+          ]
+        },
+        {
+          "ask": "Why can't three arrows be a basis of a plane?",
+          "options": [
+            "One of them is too many",
+            "They can't reach every point",
+            "They would need three coordinates each"
+          ],
+          "right": 0,
+          "why": [
+            "In a plane three arrows are always dependent, so the coordinates wouldn't be unique.",
+            "Three arrows can reach every point of the plane. That isn't the trouble.",
+            "How many coordinates an arrow has says nothing about how many arrows a basis has."
+          ]
+        },
+        {
+          "ask": "A length is written in meters, then in centimeters. The unit gets 100 times smaller. What happens to the number?",
+          "options": [
+            "It gets 100 times larger",
+            "It gets 100 times smaller",
+            "It stays the same"
+          ],
+          "right": 0,
+          "why": [
+            "The same length, in smaller steps: a basis of one arrow, made shorter.",
+            "With smaller steps, more of them are needed.",
+            "2 m are 200 cm."
+          ]
+        }
+      ],
+      "keep": "Coordinates belong to a point and a basis together. With another basis, the same point has other numbers.",
+      "sources": [
+        "D. Margalit, J. Rabinoff, Interactive Linear Algebra (Georgia Institute of Technology), section 2.7: Basis and Dimension, and section 2.8: Bases as Coordinate Systems",
+        "G. Strang, Linear Algebra 18.06, MIT OpenCourseWare, lecture 31: Change of basis; image compression"
+      ]
+    },
+    {
+      "id": "spaces-flattened",
+      "title": "What a matrix flattens",
+      "about": "Move the sun until a rod casts no more than a dot",
+      "minutes": 6,
+      "plain": "Rank and null space",
+      "also": [
+        "kernel",
+        "nullity",
+        "rank nullity theorem",
+        "image of a matrix",
+        "nullspace",
+        "dimension theorem",
+        "singular matrix",
+        "rank of a matrix"
+      ],
+      "needs": [
+        "spaces-reach",
+        "matrix-moves-plane"
+      ],
+      "guess": {
+        "ask": "A matrix turns each point of space into a point of a floor. Which points can end in the same place?",
+        "options": [
+          "None, different points have different images",
+          "All points on a line in a certain direction",
+          "Only points that lie close together"
+        ],
+        "right": 1,
+        "then": "Going from three dimensions to two, at least one direction is lost. All points along it get the same image."
+      },
+      "move": {
+        "visual": "engineering-math-spaces-sun",
+        "say": "A matrix is at work here as sunlight: it takes each point of the [a:sheet] to the floor, as its [d:shadow]. Pull the [b:sun].",
+        "tasks": [
+          {
+            "check": "edge",
+            "ask": "Pull the sun until the [d:shadow] of the whole sheet is only a line.",
+            "done": "The light runs along the sheet now. One direction in the sheet is lost, the other one is left."
+          },
+          {
+            "check": "rod",
+            "ask": "Now pull it until the [c:rod] casts only a dot.",
+            "done": "The light runs along the rod. The matrix takes (2, 2, 2), and each multiple of it, to (0, 0)."
+          },
+          {
+            "check": "all",
+            "ask": "Choose \"Onto the x axis\": the shadow is pressed onto that line. Let the whole sheet end in one point.",
+            "done": "This matrix loses two directions, and the sheet runs along both. Of the three dimensions of space, one is left."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "All arrows that $A$ takes to $\\vec{0}$ are its **null space**, also called kernel. For the first matrix it is the line along the light. Two points that differ by such an arrow have the same image.",
+          "What comes out is the span of the columns. Its dimension is the **rank** of $A$: 2 for the floor, 1 for the axis.",
+          "What is lost and what is left add up to what went in, the number of columns $n$. This holds for every matrix."
+        ],
+        "formula": [
+          "\\matrix{1 & 0 & -1 \\\\ 0 & 1 & -1} \\c{\\matrix{2 \\\\ 2 \\\\ 2}} = \\matrix{0 \\\\ 0}",
+          "\\d{\\text{rank}} + \\c{\\text{nullity}} = n",
+          "\\d{2} + \\c{1} = 3, \\quad \\d{1} + \\c{2} = 3"
+        ],
+        "terms": [
+          [
+            "Rank",
+            "How many dimensions come out"
+          ],
+          [
+            "Nullity",
+            "The dimension of the null space"
+          ],
+          [
+            "Null space",
+            "All solutions of $A\\vec{x} = \\vec{0}$"
+          ]
+        ],
+        "more": [
+          "The rays are parallel, as sunlight nearly is on Earth. The sun is drawn near only to have something to pull.",
+          "The rank is also the number of linearly independent rows. For a square matrix, a null space with more than the zero arrow means that the determinant is 0."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A matrix has 5 columns and rank 3. What is the dimension of its null space?",
+          "number": 2,
+          "hint": "Rank and this dimension add up to the number of columns.",
+          "why": "5 − 3 = 2."
+        },
+        {
+          "ask": "What is the rank of $\\matrix{1 & 2 \\\\ 2 & 4}$?",
+          "number": 1,
+          "hint": "Is one column a multiple of the other?",
+          "why": "The second column is twice the first. Together they span a line, so the rank is 1."
+        },
+        {
+          "ask": "Which arrow does $\\matrix{1 & 2 \\\\ 2 & 4}$ take to $(0, 0)$?",
+          "options": [
+            "(2, −1)",
+            "(1, 2)",
+            "(−1, 2)"
+          ],
+          "right": 0,
+          "why": [
+            "1 · 2 − 2 · 1 = 0 and 2 · 2 − 4 · 1 = 0.",
+            "It becomes (5, 10).",
+            "It becomes (3, 6)."
+          ]
+        },
+        {
+          "ask": "The null space of $A$ has only $\\vec{0}$ in it. What follows?",
+          "options": [
+            "Different arrows have different images",
+            "Every arrow has the image 0",
+            "The rank of A is 0"
+          ],
+          "right": 0,
+          "why": [
+            "If two arrows had the same image, their difference would go to $\\vec{0}$.",
+            "Then every arrow would be in the null space.",
+            "The rank is then as large as the number of columns."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$\\matrix{1 & 0 & -2 \\\\ 0 & 1 & -3}$ takes $(k, 3, 1)$ to $(0, 0)$. What is $k$?",
+          "number": 2,
+          "before": "$k =$",
+          "hint": "The first row gives $k - 2 \\cdot 1 = 0$.",
+          "why": "$k = 2$, and the second row fits too: $3 - 3 = 0$."
+        },
+        {
+          "ask": "What is the rank of $\\matrix{1 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 1 & 2 & 1}$?",
+          "number": 2,
+          "hint": "Add the first two rows.",
+          "why": "The third row is the sum of the first two, and these two are independent. So the rank is 2."
+        },
+        {
+          "ask": "A matrix has 4 columns, and its null space is a line. What is its rank?",
+          "number": 3,
+          "hint": "A line has dimension 1.",
+          "why": "4 − 1 = 3."
+        },
+        {
+          "ask": "Can a matrix with 2 rows and 3 columns take only $\\vec{0}$ to $\\vec{0}$?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "right": 1,
+          "fixed": true,
+          "why": [
+            "The rank is 2 at most, so at least one dimension is lost.",
+            "With 2 rows the rank is 2 at most. So the null space has dimension 1 at least."
+          ]
+        },
+        {
+          "ask": "$A$ takes $(3, 1)$ to $(5, 5)$, and $(1, -1)$ to $(0, 0)$. Where does it take $(4, 0)$?",
+          "options": [
+            "To (5, 5)",
+            "To (6, 4)",
+            "To (0, 0)"
+          ],
+          "right": 0,
+          "why": [
+            "(4, 0) = (3, 1) + (1, −1), and the second part adds nothing.",
+            "(1, −1) is added before the matrix, and its image is (0, 0).",
+            "(4, 0) isn't a multiple of (1, −1)."
+          ]
+        },
+        {
+          "ask": "A square matrix has determinant 0. What is sure about its null space?",
+          "options": [
+            "It has more in it than the zero arrow",
+            "It has only the zero arrow in it",
+            "It is the whole space"
+          ],
+          "right": 0,
+          "why": [
+            "The columns are dependent, so at least one direction is lost.",
+            "Then the matrix could be taken back, and its determinant wouldn't be 0.",
+            "That is so only for the matrix with nothing but zeros."
+          ]
+        }
+      ],
+      "keep": "The dimensions that a matrix keeps and those it loses add up to the number of its columns.",
+      "sources": [
+        "D. Margalit, J. Rabinoff, Interactive Linear Algebra (Georgia Institute of Technology), section 2.9: The Rank Theorem",
+        "G. Strang, Linear Algebra 18.06, MIT OpenCourseWare, lecture 6: Column space and nullspace"
+      ]
+    },
+    {
+      "id": "spaces-all-solutions",
+      "title": "All solutions: one of them and a shift",
+      "about": "Drive water around a loop, and the balance stays",
+      "minutes": 6,
+      "plain": "Solution set of a linear system",
+      "also": [
+        "general solution",
+        "particular solution",
+        "homogeneous equation",
+        "underdetermined system",
+        "free variable",
+        "ax = b",
+        "network flow",
+        "mesh current"
+      ],
+      "needs": [
+        "spaces-flattened"
+      ],
+      "guess": {
+        "ask": "Three linear equations for three unknowns have two different solutions. How many are there in all?",
+        "options": [
+          "Two",
+          "Three",
+          "Endlessly many"
+        ],
+        "right": 2,
+        "then": "The equations are linear, so every point on the line through two solutions is a solution as well."
+      },
+      "move": {
+        "visual": "engineering-math-spaces-pipes",
+        "say": "Water flows through three pipes. What comes to a junction has to leave it again. The number in a circle says how much is too much there.",
+        "tasks": [
+          {
+            "check": "even",
+            "ask": "Set the three flows until all circles show 0.",
+            "done": "This is one solution of the three equations."
+          },
+          {
+            "check": "empty",
+            "ask": "Turn the [e:wheel]: it drives water around the loop. Turn it until the [c:pipe from A to C] is empty.",
+            "done": "The flows are 5, 3 and 0. Turning the wheel changes all three, and the balance at the junctions stays."
+          },
+          {
+            "check": "back",
+            "ask": "Turn it until the water in the [b:second pipe] runs backward, from C to B. Its flow is below 0 then.",
+            "done": "Still balanced. Each step of the wheel adds 1, 1 and −1 to the flows, or takes them away."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each junction is an equation: $A\\vec{x} = \\vec{b}$. The round trip $\\e{\\vec{n}} = (1, 1, -1)$ brings nothing to any junction, so $A\\e{\\vec{n}} = \\vec{0}$: it is in the null space.",
+          "So with one solution $\\d{\\vec{p}}$, each $\\d{\\vec{p}} + t\\,\\e{\\vec{n}}$ is a solution too. And there are no others: the difference of two solutions is always in the null space.",
+          "Three equations, and still no single answer: the third is the first less the second, so it says nothing of its own. The rank is 2, and one number stays free."
+        ],
+        "formula": [
+          "\\matrix{1 & 0 & 1 \\\\ 1 & -1 & 0 \\\\ 0 & 1 & 1} \\vec{x} = \\matrix{5 \\\\ 2 \\\\ 3}",
+          "\\vec{x} = \\d{\\matrix{2 \\\\ 0 \\\\ 3}} + t \\, \\e{\\matrix{1 \\\\ 1 \\\\ -1}}"
+        ],
+        "more": [
+          "If 6 flowed out and 5 in, there would be no solution at all. Every linear system has none, one or endlessly many.",
+          "Real water has one answer here: the friction in the pipes adds one more equation. The same pattern comes back with linear differential equations: one solution, and all those of the equation with 0 on the right."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "$A\\vec{p} = (4, 1)$ and $A\\vec{n} = (0, 0)$. What is the first coordinate of $A(\\vec{p} + 5\\vec{n})$?",
+          "number": 4,
+          "hint": "$A(\\vec{p} + 5\\vec{n}) = A\\vec{p} + 5A\\vec{n}$.",
+          "why": "(4, 1) + 5 · (0, 0) = (4, 1)."
+        },
+        {
+          "ask": "$\\vec{p}$ and $\\vec{q}$ both solve $A\\vec{x} = \\vec{b}$, and $\\vec{b}$ isn't 0. What is sure about $\\vec{p} - \\vec{q}$?",
+          "options": [
+            "It solves $A\\vec{x} = \\vec{0}$",
+            "It solves $A\\vec{x} = \\vec{b}$ too",
+            "It is $\\vec{0}$"
+          ],
+          "right": 0,
+          "why": [
+            "$A\\vec{p} - A\\vec{q} = \\vec{b} - \\vec{b} = \\vec{0}$.",
+            "It gives $\\vec{b} - \\vec{b}$, which is $\\vec{0}$.",
+            "Only if there is no second solution."
+          ]
+        },
+        {
+          "ask": "A system with 4 unknowns has a solution, and its matrix has rank 3. How many numbers can be chosen freely?",
+          "number": 1,
+          "hint": "This is the dimension of the null space.",
+          "why": "4 − 3 = 1. All solutions lie on a line."
+        },
+        {
+          "ask": "A linear system has two different solutions. How many does it have?",
+          "options": [
+            "Exactly two",
+            "Endlessly many",
+            "As many as it has unknowns"
+          ],
+          "right": 1,
+          "why": [
+            "The point halfway between the two is a solution as well.",
+            "All points on the line through the two solve it.",
+            "A system has none, one or endlessly many, whatever the number of unknowns."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "All solutions are $(1, 4) + t \\cdot (2, -1)$. In one of them the second number is 0. What is the first?",
+          "number": 9,
+          "hint": "$4 - t = 0$.",
+          "why": "$t = 4$, and $1 + 2 \\cdot 4 = 9$."
+        },
+        {
+          "ask": "Three one-way roads join the crossings A, B and C: from A to B, from B to C and from A to C. Each minute 7 cars come in at A, 4 leave at B and 3 at C. From A to B go 5. How many go from B to C?",
+          "number": 1,
+          "hint": "What comes to B has to leave it.",
+          "why": "Of the 5 cars that come to B, 4 leave there. 1 goes on to C, and 2 came straight from A."
+        },
+        {
+          "ask": "What is the dimension of the set of all solutions of $x + y + z = 6$?",
+          "number": 2,
+          "hint": "How many of the three numbers can you choose?",
+          "why": "$x$ and $y$ are free, and $z$ follows. It is a plane in space."
+        },
+        {
+          "ask": "$A\\vec{x} = \\vec{b}$ has exactly one solution. How many does $A\\vec{x} = \\vec{0}$ have?",
+          "options": [
+            "Only $\\vec{x} = \\vec{0}$",
+            "None",
+            "Endlessly many"
+          ],
+          "right": 0,
+          "why": [
+            "Any other one could be added to the solution, and there would be two.",
+            "$\\vec{x} = \\vec{0}$ always solves it.",
+            "Then $A\\vec{x} = \\vec{b}$ would have endlessly many too."
+          ]
+        },
+        {
+          "ask": "$\\vec{b}$ isn't $\\vec{0}$. Are the solutions of $A\\vec{x} = \\vec{b}$ a subspace?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "right": 1,
+          "fixed": true,
+          "why": [
+            "$\\vec{x} = \\vec{0}$ gives $\\vec{0}$ and not $\\vec{b}$, so the zero arrow isn't in the set.",
+            "The set doesn't contain the zero arrow. It is a subspace that was shifted away from it, or it is empty."
+          ]
+        },
+        {
+          "ask": "Into a network of pipes flow 5 liters a second. Out of it should flow 2 at one place and 4 at another, and nothing is stored. How many solutions are there for the flows?",
+          "options": [
+            "None",
+            "One",
+            "Endlessly many"
+          ],
+          "right": 0,
+          "why": [
+            "All junctions together would need 5 = 6.",
+            "No choice of the flows makes up for the missing liter.",
+            "A loop changes nothing about what is missing."
+          ]
+        }
+      ],
+      "keep": "All solutions of a linear system are one of them, plus everything that the matrix takes to 0.",
+      "sources": [
+        "D. Margalit, J. Rabinoff, Interactive Linear Algebra (Georgia Institute of Technology), section 2.4: Solution Sets",
+        "G. Strang, Linear Algebra 18.06, MIT OpenCourseWare, lecture 8: Solving Ax = b: row reduced form R, and lecture 12: Graphs, networks, incidence matrices"
+      ]
+    }
+  ]
+}
