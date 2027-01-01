@@ -220,7 +220,10 @@ try {
 
     // Search.
     await b.open(`${site.url}search/`);
-    const look = async (text) => { await b.js(`(() => { const i = document.querySelector('#find'); i.value = ${JSON.stringify(text)}; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); await sleep(150); return b.js(`document.querySelector('.found a')?.getAttribute('href') ?? ''`); };
+    const look = async (text) => { await b.js(`(() => { const i = document.querySelector('#find'); i.value = ${JSON.stringify(text)}; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); await sleep(150);
+      // The first search loads the lists, which takes as long as it takes.
+      for (let i = 0; i < 50 && /^Titles of lessons/.test(await words('#state')); i++) await sleep(100);
+      return b.js(`document.querySelector('.found a')?.getAttribute('href') ?? ''`); };
     is('search finds a title', (await look(first.title)).endsWith(`${first.key}/`));
     const [term, , where] = made.lessons.flatMap((l) => (data[l.key].name.terms ?? []).map(([t, d]) => [t, d, l.key])).find(([t]) => /^[\w ]+$/.test(t));
     is('search finds a word that is explained', (await b.js(`(async () => 1)()`), await look(term), (await words('#found')).includes(term)), `${term} of ${where}`);
