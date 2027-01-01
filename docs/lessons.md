@@ -118,6 +118,8 @@ From `kit.js` also: `round`, `say` (a number in words, with a real minus), `is` 
 
 A drag must do something else than a slider would: pull the thing itself. Two or three controls are enough. Everything a finger does,
 a keyboard can do too: `handle` with `axes`, or a slider for the same value.
+A drawing with a drag of its own (painting, a robot) puts an HTML pad over the drawing with `touch-action: none`, as in `programming-run-counter.js`: on a shape
+inside an SVG that style has no effect, and the page scrolls away under the finger.
 
 The film (a lesson as a short upright video) uses the same: it moves the controls and handles from where they are to where `solve` puts them,
 with a finger to be seen. So `solve` sets the same variables as the controls do, and a drawing that is only tapped or dragged by its own code
