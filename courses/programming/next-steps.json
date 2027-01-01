@@ -1,0 +1,1055 @@
+{
+  "id": "next-steps",
+  "title": "Next steps in code",
+  "about": "Lists in loops, conditions with more parts, objects, scope and tests",
+  "level": "Grades 7 to 11",
+  "lessons": [
+    {
+      "id": "list-walk",
+      "title": "Going through a list",
+      "about": "One loop that adds up, finds or keeps",
+      "minutes": 5,
+      "guess": {
+        "ask": "You hear the heights of 30 people, one after the other, and want to know the largest. How many numbers must you keep in mind at once?",
+        "options": [
+          "All 30",
+          "Two: the largest so far and the new one",
+          "Half of them"
+        ],
+        "right": 1,
+        "then": "If the new one is larger, it takes the place of the old one. All others can be forgotten."
+      },
+      "move": {
+        "visual": "programming-list-walk",
+        "say": "Pull the [e:frame] from left to right. Each bar it gets to goes through the loop once, as `n`. You can also pull the bars.",
+        "tasks": [
+          {
+            "check": "total",
+            "ask": "Go through the whole list, and watch [d:total].",
+            "done": "Each round added one number to what was there. After the last round it is the sum of all."
+          },
+          {
+            "check": "best",
+            "ask": "Choose \"Largest\" and go through the list. When does [d:best] change?",
+            "done": "Only when a number was larger than all before it. For the others the condition was False."
+          },
+          {
+            "check": "once",
+            "ask": "Pull the bars so that best changes only once, and go to the end.",
+            "done": "The largest number is now the first, and nothing after it is larger."
+          },
+          {
+            "check": "keep",
+            "ask": "Choose \"Keep some\". Make it keep four of the five numbers.",
+            "done": "Four are more than 4, so they went into a new list. The old list is as it was."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "`for n in nums:` runs the lines below it once for each value in the list. In the first round `n` is the first value, in the next round the second, and so on.",
+          "Most such loops have the same plan. **Before** the loop a variable gets its start: 0, or an empty list `[]`. **In** the loop it is brought up to date. **After** it, the result is there.",
+          "To keep only the values for which a condition is True is called **filtering**."
+        ],
+        "code": [
+          "total = 0",
+          "for n in nums:",
+          "    total = total + n",
+          "print(total)"
+        ],
+        "terms": [
+          [
+            "`[]`",
+            "An empty list"
+          ],
+          [
+            "`big.append(n)`",
+            "Puts n at the end of the list big"
+          ],
+          [
+            "Filter",
+            "To keep those that fit a condition"
+          ]
+        ],
+        "more": [
+          "Python has short ways for all three: `sum(nums)`, `max(nums)` and `[n for n in nums if n > 4]`. Inside they do the same. Starting with `best = 0` works here because no number is below 0. What goes wrong otherwise is in the last lesson of this chapter."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "t = 0",
+            "for n in [3, 8, 3]:",
+            "    t = t + n",
+            "print(t)"
+          ],
+          "number": 14,
+          "hint": "Write down t after each round.",
+          "why": "0, then 3, 11 and 14."
+        },
+        {
+          "ask": "How many times does best change in the loop?",
+          "code": [
+            "best = 0",
+            "for n in [5, 2, 8, 8, 6]:",
+            "    if n > best:",
+            "        best = n"
+          ],
+          "number": 2,
+          "hint": "Compare each number with the best one before it.",
+          "why": "5 is more than 0, and 8 is more than 5. 2, 8 and 6 aren't more than what was there."
+        },
+        {
+          "ask": "This should add up the list, but it prints 6. Why?",
+          "code": [
+            "for n in [1, 2, 6]:",
+            "    t = 0",
+            "    t = t + n",
+            "print(t)"
+          ],
+          "options": [
+            "t is set to 0 again in each round",
+            "The loop runs only once",
+            "The 6 is the largest number"
+          ],
+          "right": 0,
+          "why": [
+            "So only the last number is left. The line must stand before the loop.",
+            "It runs three times. But each round forgets the one before.",
+            "It is, but nothing here compares. With [6, 2, 1] it would print 1."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "count = 0",
+            "for n in [7, 5, 9, 1, 6]:",
+            "    if n > 5:",
+            "        count = count + 1",
+            "print(count)"
+          ],
+          "number": 3,
+          "hint": "How often is the condition True?",
+          "why": "7, 9 and 6 are more than 5. Each of them adds 1, not its own value."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "p = 1",
+            "for n in [2, 3, 4]:",
+            "    p = p * n",
+            "print(p)"
+          ],
+          "number": 24,
+          "hint": "The start is 1, and each round multiplies.",
+          "why": "1 · 2 = 2, then 2 · 3 = 6, then 6 · 4 = 24. `*` is times."
+        },
+        {
+          "ask": "How many numbers are in the list small at the end?",
+          "code": [
+            "small = []",
+            "for n in [3, 4, 8, 1]:",
+            "    if n < 4:",
+            "        small.append(n)"
+          ],
+          "number": 2,
+          "hint": "Less than 4: does 4 itself count?",
+          "why": "3 and 1. The 4 isn't less than 4."
+        },
+        {
+          "ask": "What is `low` at the end?",
+          "code": [
+            "low = 9",
+            "for n in [4, 2, 6]:",
+            "    if n < low:",
+            "        low = n"
+          ],
+          "number": 2,
+          "hint": "The condition asks for smaller ones.",
+          "why": "It starts with 9, then 4 and then 2 take its place. 6 isn't smaller than 2."
+        },
+        {
+          "ask": "A list has 1000 numbers. How many rounds does `for n in nums:` take to find the largest?",
+          "options": [
+            "1000",
+            "As many as the largest number",
+            "It stops at the largest one"
+          ],
+          "right": 0,
+          "why": [
+            "Each number could be the largest, so each is looked at once.",
+            "The size of the numbers doesn't matter.",
+            "It can't know that no larger one comes."
+          ]
+        },
+        {
+          "ask": "What should stand before the loop to collect words in a new list?",
+          "options": [
+            "`found = []`",
+            "`found = 0`",
+            "`found.append(word)`"
+          ],
+          "right": 0,
+          "why": [
+            "The start is a list with nothing in it.",
+            "You can't append to a number.",
+            "That belongs in the loop, and found must exist before it."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "t = 0",
+            "for n in [1, 4]:",
+            "    t = t + n",
+            "t = t * 2",
+            "print(t)"
+          ],
+          "number": 10,
+          "hint": "The last line isn't set in from the left.",
+          "why": "After the loop t is 1 + 4 = 5. Then it is doubled once."
+        }
+      ],
+      "keep": "Start with a variable before the loop, bring it up to date for each value, and the result is there at the end.",
+      "sources": [
+        "Python documentation, The Python Tutorial: More Control Flow Tools (for Statements), Data Structures (More on Lists)",
+        "Allen B. Downey, Think Python: Lists"
+      ]
+    },
+    {
+      "id": "and-or-not-days",
+      "title": "And, or, not",
+      "about": "Pick days with a condition of two parts",
+      "minutes": 5,
+      "guess": {
+        "ask": "A sign says: free entry for children under 6 or people over 65. A program checks `age < 6 and age > 65`. Who gets in free?",
+        "options": [
+          "All children and all old people",
+          "Nobody",
+          "Everybody"
+        ],
+        "right": 1,
+        "then": "Nobody is under 6 and over 65 at the same time. In a program the word has to be `or`."
+      },
+      "move": {
+        "visual": "programming-and-or-not",
+        "say": "Twelve days, by temperature and rain. Pull the [e:crossing] to say from where a day is [b:warm], and below what it is [a:dry]. The green days pass.",
+        "tasks": [
+          {
+            "check": "four",
+            "ask": "With `warm and dry`, pull the crossing until exactly 4 days pass.",
+            "done": "Each of the four is both warm and dry. One of the two alone isn't enough."
+          },
+          {
+            "check": "or",
+            "ask": "Leave the crossing there. Choose the condition for days that are warm, or dry, or both.",
+            "done": "For `or`, one of the two is enough. Days that are both pass too."
+          },
+          {
+            "check": "neither",
+            "ask": "Now the days that are neither warm nor dry.",
+            "done": "`not` turns True into False, and False into True. These are exactly the days that `or` left out."
+          },
+          {
+            "check": "wet",
+            "ask": "Last, the warm days on which it rained more.",
+            "done": "`warm and not dry`: here `not` belongs only to `dry`."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "`a and b` is True only if both are True. `a or b` is True if at least one is. `not a` is True if a is False.",
+          "In everyday speech \"or\" often means one or the other. In a program it always includes both.",
+          "A condition can have a name: `warm = temp >= 20` puts True or False in warm. That makes long conditions readable."
+        ],
+        "code": [
+          "warm = temp >= 20",
+          "dry = rain < 3",
+          "if warm and not dry:",
+          "    print(\"Take a raincoat\")"
+        ],
+        "terms": [
+          [
+            "`True`, `False`",
+            "The two values that a condition can have"
+          ],
+          [
+            "`not (a or b)`",
+            "The same as `not a and not b`: neither of the two"
+          ]
+        ],
+        "more": [
+          "Each side is a whole condition: `x > 5 and x < 10`, not `x > 5 and < 10`. Without brackets Python does `not` first, then `and`, then `or`. So `a or b and c` means `a or (b and c)`. If you aren't sure, write the brackets. In some languages the three are written `&&`, `||` and `!`."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "x is 7. Which condition is True?",
+          "options": [
+            "`x > 5 and x < 10`",
+            "`x > 5 and x > 10`",
+            "`x < 5 or x > 10`"
+          ],
+          "right": 0,
+          "why": [
+            "7 is more than 5, and it is less than 10.",
+            "7 isn't more than 10, so the whole is False.",
+            "Neither of the two is True."
+          ]
+        },
+        {
+          "ask": "The numbers 1 to 10 go through this condition one by one. How many pass?",
+          "code": [
+            "n < 4 or n > 8"
+          ],
+          "number": 5,
+          "hint": "Which are less than 4, and which are more than 8?",
+          "why": "1, 2 and 3, and 9 and 10."
+        },
+        {
+          "ask": "Which condition says the same as `not (rain or wind)`?",
+          "options": [
+            "`not rain and not wind`",
+            "`not rain or not wind`",
+            "`rain and wind`"
+          ],
+          "right": 0,
+          "why": [
+            "Neither of the two: both must be False.",
+            "This is True also when it rains without wind, as one is enough.",
+            "That asks for both, which is nearly the opposite."
+          ]
+        },
+        {
+          "ask": "The numbers 1 to 20 go through this condition one by one. How many pass?",
+          "code": [
+            "n >= 10 and n <= 15"
+          ],
+          "number": 6,
+          "hint": "The smallest is 10. What is the largest?",
+          "why": "10, 11, 12, 13, 14 and 15. Both ends count."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The numbers 1 to 10 go through this condition one by one. How many pass?",
+          "code": [
+            "not (n > 7)"
+          ],
+          "number": 7,
+          "hint": "How many are more than 7?",
+          "why": "8, 9 and 10 are more than 7. The other 7 numbers aren't."
+        },
+        {
+          "ask": "A game ends when the time is up or all lives are gone. Which condition is right?",
+          "options": [
+            "`time == 0 or lives == 0`",
+            "`time == 0 and lives == 0`",
+            "`not (time == 0)`"
+          ],
+          "right": 0,
+          "why": [
+            "One of the two is enough.",
+            "Then you could play on without lives until the time is up.",
+            "This is True while there is time left."
+          ]
+        },
+        {
+          "ask": "In a class 12 play football, 9 play chess, and 4 of these play both. For how many is `football or chess` True?",
+          "number": 17,
+          "hint": "Those who play both are counted twice.",
+          "why": "12 + 9 − 4 = 17."
+        },
+        {
+          "ask": "20 parcels: 8 are heavy, 5 are urgent, 3 of these are both. For how many is `heavy and not urgent` True?",
+          "number": 5,
+          "hint": "Start with the heavy ones.",
+          "why": "8 are heavy, and 3 of them are urgent too. 8 − 3 = 5."
+        },
+        {
+          "ask": "a is True and b is False. What is `a and not b`?",
+          "options": [
+            "True",
+            "False",
+            "Neither of the two"
+          ],
+          "right": 0,
+          "why": [
+            "`not b` is True, and a is True too.",
+            "It would be, without the not.",
+            "A condition is always one of the two."
+          ]
+        },
+        {
+          "ask": "Python does `and` before `or`. a is True, b is False and c is False. What is `a or b and c`?",
+          "options": [
+            "True",
+            "False",
+            "An error"
+          ],
+          "right": 0,
+          "why": [
+            "It is read as `a or (b and c)`, and a is True.",
+            "`(a or b) and c` would be False. But and goes first.",
+            "Python has a rule for the order, so it is no error."
+          ]
+        }
+      ],
+      "keep": "With `and` both must be True, with `or` one is enough, and `not` turns an answer round.",
+      "sources": [
+        "Python documentation, The Python Language Reference: Boolean operations",
+        "Python documentation, The Python Standard Library: Boolean Operations (and, or, not)"
+      ]
+    },
+    {
+      "id": "object-cards",
+      "title": "Things that belong together",
+      "about": "Four cats, in three lists or as four objects",
+      "minutes": 5,
+      "guess": {
+        "ask": "A program keeps names in one list and ages in another, in the same order. Someone sorts the names by the alphabet. What about the ages?",
+        "options": [
+          "They are sorted along with the names",
+          "They stay, and now belong to the wrong names",
+          "The program stops with an error"
+        ],
+        "right": 1,
+        "then": "The two lists know nothing of each other. That the first name and the first age belong together was only in the head of the one who wrote it."
+      },
+      "move": {
+        "visual": "programming-object-cards",
+        "say": "Four cats, each with a [a:name], an [b:age] and a [d:coat]. Mia is the ginger one, 3 years old. Pull a name to another place.",
+        "tasks": [
+          {
+            "check": "apart",
+            "ask": "Pull Mia's name to the front.",
+            "done": "Only the list of names changed. Mia now stands over the age and the coat of Tom."
+          },
+          {
+            "check": "together",
+            "ask": "Choose \"Four objects\" and pull Mia to the front again.",
+            "done": "Name, age and coat came along, because they are parts of one thing."
+          },
+          {
+            "check": "older",
+            "ask": "Mia has her birthday. Tap her card, and set her age to 4. The others stay as they are.",
+            "done": "`cats[0]` is the first cat, and `.age` is its age. Only this one field changed."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "An **object** keeps together what belongs together. Its parts are **fields**, each with a name: a [a:name], an [b:age], a [d:coat].",
+          "A dot leads to a field: `mia.age` is the age of mia, to read or to change. In a list the place comes first: `cats[0].age`. This number, the **index**, counts from 0.",
+          "The fields are written once, in a **class**. Each cat is then made from it."
+        ],
+        "code": [
+          "@dataclass",
+          "class Cat:",
+          "    name: str",
+          "    age: int",
+          "    coat: str",
+          "mia = Cat(\"Mia\", 3, \"ginger\")",
+          "mia.age = mia.age + 1"
+        ],
+        "terms": [
+          [
+            "Object",
+            "One thing with its fields, such as one cat"
+          ],
+          [
+            "Class",
+            "The plan for all objects of a kind"
+          ],
+          [
+            "`str`, `int`",
+            "A text, a whole number: what should go in the field"
+          ]
+        ],
+        "more": [
+          "`@dataclass` makes `Cat(…)` put the values in the brackets into the fields, in their order. It has to be fetched first, with `from dataclasses import dataclass`. Classes can also have functions of their own."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "a = Cat(\"Tim\", 2, \"gray\")",
+            "b = Cat(\"Lea\", 3, \"gray\")",
+            "a.age = a.age + 1",
+            "print(a.age + b.age)"
+          ],
+          "number": 6,
+          "hint": "Only one of the two cats gets older.",
+          "why": "a.age goes from 2 to 3, and 3 + 3 = 6."
+        },
+        {
+          "ask": "names, ages and coats are three lists in the same order. You take out `names[1]`. What else must you do?",
+          "options": [
+            "Take out `ages[1]` and `coats[1]` too",
+            "Nothing, the others follow",
+            "Put a 0 in `ages[1]`"
+          ],
+          "right": 0,
+          "why": [
+            "Else all names behind it stand over the wrong age and coat. With objects one line would do.",
+            "Lists don't know of each other.",
+            "The names have moved up by one, and the ages haven't."
+          ]
+        },
+        {
+          "ask": "How do you write the coat of the third cat in the list cats?",
+          "options": [
+            "`cats[2].coat`",
+            "`cats[3].coat`",
+            "`cats.coat[2]`"
+          ],
+          "right": 0,
+          "why": [
+            "The index counts from 0, and the dot leads to the field.",
+            "That is the fourth one.",
+            "A list has no field coat. Its cats have one."
+          ]
+        },
+        {
+          "ask": "The list cats has cats of 7, 2, 3 and 9 years. What does this program print?",
+          "code": [
+            "count = 0",
+            "for cat in cats:",
+            "    if cat.age > 5:",
+            "        count = count + 1",
+            "print(count)"
+          ],
+          "number": 2,
+          "hint": "In how many rounds is the condition True?",
+          "why": "7 and 9 are more than 5."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A game has 20 players. Each has a name, points, lives and a level. How many lists does it take without objects?",
+          "number": 4,
+          "hint": "One for each kind of value.",
+          "why": "names, points, lives and levels. With objects it is one list of players."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "box = Box(5, 4)    # width, height",
+            "box.width = 3",
+            "print(box.width * box.height)"
+          ],
+          "number": 12,
+          "hint": "box.width is 3 when the last line runs.",
+          "why": "3 · 4 = 12. The 5 was replaced."
+        },
+        {
+          "ask": "The list cats has cats of 4, 1 and 6 years. What does this program print?",
+          "code": [
+            "total = 0",
+            "for cat in cats:",
+            "    total = total + cat.age",
+            "print(total)"
+          ],
+          "number": 11,
+          "hint": "The loop adds one field of each cat.",
+          "why": "4 + 1 + 6 = 11."
+        },
+        {
+          "ask": "What is the difference between a class and an object?",
+          "options": [
+            "A class is the plan for its objects",
+            "A class is a list of objects",
+            "They are two words for the same"
+          ],
+          "right": 0,
+          "why": [
+            "From one class Cat you can make many cats.",
+            "A list keeps objects, but a class says what they are made of.",
+            "Cat isn't a cat with an age. mia is."
+          ]
+        },
+        {
+          "ask": "`a` and `b` are two cats of 3 years. The line `a.age = 4` runs. What is `b.age`?",
+          "options": [
+            "3",
+            "4",
+            "7"
+          ],
+          "right": 0,
+          "why": [
+            "Each object has fields of its own.",
+            "Only the cat a was changed.",
+            "Nothing was added up."
+          ]
+        },
+        {
+          "ask": "A list has 50 books. Each is an object with a title, an author and a year. How many values are kept in all?",
+          "number": 150,
+          "hint": "3 for each book.",
+          "why": "50 · 3 = 150."
+        }
+      ],
+      "keep": "What belongs together goes into one object, so that it can't be torn apart by accident.",
+      "sources": [
+        "Python documentation, dataclasses: Data Classes",
+        "Python documentation, The Python Tutorial: Classes",
+        "Allen B. Downey, Think Python: Classes and objects"
+      ]
+    },
+    {
+      "id": "scope-room",
+      "title": "The same name, inside and outside",
+      "about": "Carry a value into a function and out again",
+      "minutes": 5,
+      "guess": {
+        "ask": "What does this program print?",
+        "code": [
+          "def double(x):",
+          "    x = x * 2",
+          "",
+          "x = 5",
+          "double(x)",
+          "print(x)"
+        ],
+        "options": [
+          "10",
+          "5",
+          "Nothing"
+        ],
+        "right": 1,
+        "then": "The x in the function is another variable, with the same name. It was doubled, and then it was gone."
+      },
+      "move": {
+        "visual": "programming-scope-room",
+        "say": "Outside is a box [a:points], with 5 in it. Pull the number up into the function: that is a call. Pull the result down again, and the call is over.",
+        "tasks": [
+          {
+            "check": "inside",
+            "ask": "Pull the number into the function.",
+            "done": "It got a box of its own, also called [b:points], and worked with that one. The box outside didn't change."
+          },
+          {
+            "check": "lost",
+            "ask": "Pull the result out, and look at the box outside.",
+            "done": "The same as before. The result came back, but the line `bonus(points)` doesn't keep it. The inner box is gone."
+          },
+          {
+            "check": "kept",
+            "ask": "Choose the other line, and get 15 into the box outside.",
+            "done": "`points =` puts what came back in the box outside. Now it is 15."
+          },
+          {
+            "check": "twice",
+            "ask": "Go on until there is 35 outside.",
+            "done": "Each call began with a new inner box, and got what was outside at that moment."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A variable that a function makes, and its parameters too, are **local**: they exist only in this function and only while the call runs. This is their **scope**.",
+          "So a local name can be the same as one outside without getting in its way.",
+          "What should get out is given back with `return`. The call then stands for that value, and something outside has to take it: `points = bonus(points)`."
+        ],
+        "code": [
+          "def bonus(points):",
+          "    points = points + 10",
+          "    return points",
+          "",
+          "points = 5",
+          "points = bonus(points)"
+        ],
+        "terms": [
+          [
+            "Local variable",
+            "A variable that belongs to one call of a function"
+          ],
+          [
+            "Scope",
+            "The part of a program in which a name can be used"
+          ],
+          [
+            "`return`",
+            "Gives a value back"
+          ]
+        ],
+        "more": [
+          "A function can read a name from outside if it has none of its own with that name. Putting a new value in it makes a local one, though. With a list it is different: the inner name leads to the same list, so `nums.append(1)` in a function changes the list outside too."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "def more(n):",
+            "    n = n + 3",
+            "    return n",
+            "",
+            "n = 4",
+            "more(n)",
+            "print(n)"
+          ],
+          "number": 4,
+          "hint": "Does anything keep what the call gives back?",
+          "why": "The call gives back 7, but no name takes it. n outside is still 4."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "def more(n):",
+            "    return n + 6",
+            "",
+            "print(more(more(4)))"
+          ],
+          "number": 16,
+          "hint": "The inner call is done first.",
+          "why": "`more(4)` gives 10, and `more(10)` gives 16."
+        },
+        {
+          "ask": "What happens in the last line?",
+          "code": [
+            "def add(a, b):",
+            "    s = a + b",
+            "    return s",
+            "",
+            "add(3, 4)",
+            "print(s)"
+          ],
+          "options": [
+            "An error: no s is known there",
+            "It prints 7",
+            "It prints 0"
+          ],
+          "right": 0,
+          "why": [
+            "s was local to the function, and is gone when the call is over.",
+            "7 was given back, but the name s didn't come along.",
+            "Python doesn't make up a value for a name it doesn't know."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "def square(x):",
+            "    x = x * x",
+            "    return x",
+            "",
+            "x = 3",
+            "y = square(x)",
+            "print(y)"
+          ],
+          "number": 9,
+          "hint": "What is y when the call gets 3?",
+          "why": "`square(3)` gives 9, and y takes it. x is still 3."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "def change():",
+            "    a = 9",
+            "",
+            "a = 2",
+            "change()",
+            "print(a)"
+          ],
+          "number": 2,
+          "hint": "The function has an a of its own.",
+          "why": "The 9 goes in the local a, and is gone after the call."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "def up(n):",
+            "    return n + 5",
+            "",
+            "n = 5",
+            "for i in range(3):",
+            "    n = up(n)",
+            "print(n)"
+          ],
+          "number": 20,
+          "hint": "Three calls, and each result is kept.",
+          "why": "5, then 10, 15 and 20."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "def half(n):",
+            "    return n // 2",
+            "",
+            "print(half(10) + half(4))"
+          ],
+          "number": 7,
+          "hint": "`//` divides and leaves out the rest. The two results are added.",
+          "why": "`half(10)` is 5 and `half(4)` is 2, and 5 + 2 = 7."
+        },
+        {
+          "ask": "Two functions written by two people both use a variable i. What happens when one calls the other?",
+          "options": [
+            "Nothing bad, each has its own i",
+            "They overwrite each other's i",
+            "Python refuses to run it"
+          ],
+          "right": 0,
+          "why": [
+            "Both are local.",
+            "They would if all functions shared one i.",
+            "The same name in two functions is fine."
+          ]
+        },
+        {
+          "ask": "A function works out a price but has no return. What does `p = price(3)` put in p?",
+          "options": [
+            "None, which stands for no value",
+            "The price",
+            "3"
+          ],
+          "right": 0,
+          "why": [
+            "Python gives back None when a function ends without return.",
+            "It was worked out, but it stayed inside.",
+            "That is what went in, not what came out."
+          ]
+        },
+        {
+          "ask": "Which line makes the result of `bonus(20)` usable later?",
+          "options": [
+            "`new = bonus(20)`",
+            "`bonus(20)`",
+            "`def bonus(20):`"
+          ],
+          "right": 0,
+          "why": [
+            "new keeps what comes back.",
+            "The function runs, but its result is dropped.",
+            "def describes a function, and a parameter must be a name."
+          ]
+        }
+      ],
+      "keep": "Names in a function are its own. Values go in through the brackets and come out with return.",
+      "sources": [
+        "Python documentation, The Python Tutorial: More Control Flow Tools, Defining Functions",
+        "Python documentation, The Python Tutorial: Classes, Python Scopes and Namespaces",
+        "Allen B. Downey, Think Python: Functions"
+      ]
+    },
+    {
+      "id": "test-cards",
+      "title": "Error messages and tests",
+      "about": "Find the numbers that break a function",
+      "minutes": 6,
+      "guess": {
+        "ask": "A program stops with a message of 12 lines. Where do you read first?",
+        "options": [
+          "At the top",
+          "At the last line",
+          "Nowhere, run it again"
+        ],
+        "right": 1,
+        "then": "In Python the last line says what went wrong, and the lines right above it say where."
+      },
+      "move": {
+        "visual": "programming-test-cards",
+        "say": "The function should give the largest number of a list, and `None` for an empty one. Pull [a:cards] up into the list, or out of it. It is called at once.",
+        "tasks": [
+          {
+            "check": "silent",
+            "ask": "Version 1 is right for 7 and 4. Find cards for which it gives a wrong number.",
+            "done": "It gives 0, which isn't on any card. `best` began at 0, and no number was larger. There is no message: only the test shows it."
+          },
+          {
+            "check": "stops",
+            "ask": "Version 2 begins with the first number. Find the list with which it stops.",
+            "done": "The empty list. Read the message from below: a list index is out of range, in line 2. An empty list has no `nums[0]`."
+          },
+          {
+            "check": "both",
+            "ask": "Try version 3 with both: with the empty list, and with only numbers below 0. `len(nums)` is how many numbers are in the list.",
+            "done": "Both are right now. Keep such tests: they show at once if a later change breaks it again."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "An error message has three parts: the **kind** of error and what is meant in the last line, and above it the **line** of the program and its number. Together they are called a **traceback**.",
+          "The line named is where the program could not go on. The cause can be earlier.",
+          "A **test** calls a function with values for which you know the right answer. Good tests are at the edges: an empty list, one value, zero, numbers below zero, all equal."
+        ],
+        "code": [
+          "assert largest([7, 4]) == 7",
+          "assert largest([-2, -5]) == -2",
+          "assert largest([]) == None"
+        ],
+        "terms": [
+          [
+            "`IndexError`",
+            "There is no such place in the list"
+          ],
+          [
+            "`NameError`",
+            "A name that isn't known, often a typing mistake"
+          ],
+          [
+            "`TypeError`",
+            "This can't be done with this kind of value"
+          ],
+          [
+            "`assert`",
+            "Stops with an error if what follows is False"
+          ]
+        ],
+        "more": [
+          "A real message also names the file, and every call that led there. People write `is None` rather than `== None`, which does the same here. Tests can show a mistake, but never that there is none."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In which line of the program should you look first?",
+          "code": [
+            "Traceback (most recent call last):",
+            "  line 4, in <module>",
+            "    print(ag)",
+            "NameError: name 'ag' is not defined"
+          ],
+          "number": 4,
+          "hint": "The number stands right above the last line.",
+          "why": "The message names line 4, and the name ag, which is probably a typing mistake for age."
+        },
+        {
+          "ask": "This works out the mean of a list. Which test makes it stop with an error?",
+          "code": [
+            "def mean(nums):",
+            "    return sum(nums) / len(nums)"
+          ],
+          "options": [
+            "`mean([])`",
+            "`mean([0, 0])`",
+            "`mean([-3])`"
+          ],
+          "right": 0,
+          "why": [
+            "`len([])` is 0, and nothing can be divided by 0. The message is a ZeroDivisionError.",
+            "0 / 2 is 0, which is right.",
+            "−3 / 1 is −3, which is right."
+          ]
+        },
+        {
+          "ask": "This should say whether someone may vote, from 18 on. For which age does it give the wrong answer?",
+          "code": [
+            "def may_vote(age):",
+            "    return age > 18"
+          ],
+          "number": 18,
+          "hint": "Try the values round the edge.",
+          "why": "`18 > 18` is False, but at 18 one may. It must be `>=`."
+        },
+        {
+          "ask": "All five tests of a function pass. What do you know?",
+          "options": [
+            "It is right for these five cases",
+            "It has no mistakes",
+            "The tests were too few"
+          ],
+          "right": 0,
+          "why": [
+            "Well chosen cases say a lot, but never all.",
+            "A sixth case could still show one.",
+            "That depends on which cases they are, not on their number alone."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A program stops with `IndexError: list index out of range`. The list has 3 values. Which line can be the cause?",
+          "options": [
+            "`x = nums[3]`",
+            "`x = nums[0]`",
+            "`x = nums[2]`"
+          ],
+          "right": 0,
+          "why": [
+            "The places are 0, 1 and 2.",
+            "The first place exists.",
+            "That is the last place, and it exists."
+          ]
+        },
+        {
+          "ask": "This version of largest is called with the list [−8, −3, −6]. What does it give?",
+          "code": [
+            "best = 0",
+            "for n in nums:",
+            "    if n > best:",
+            "        best = n",
+            "return best"
+          ],
+          "number": 0,
+          "hint": "Is any of the numbers more than best?",
+          "why": "None is more than 0, so best stays 0. The right answer would be −3."
+        },
+        {
+          "ask": "This should add up all numbers. What does it give for the list [5, 1, 2], though 8 is right?",
+          "code": [
+            "t = 0",
+            "for i in range(1, len(nums)):",
+            "    t = t + nums[i]",
+            "return t"
+          ],
+          "number": 3,
+          "hint": "`range(1, 3)` counts 1, 2. Which index is left out?",
+          "why": "It begins with index 1, so the 5 is left out: 1 + 2 = 3."
+        },
+        {
+          "ask": "This is run with the list [4, 6, 9]. In which round of the loop does it stop with an error?",
+          "code": [
+            "for i in range(len(nums)):",
+            "    print(nums[i + 1])"
+          ],
+          "number": 3,
+          "hint": "i is 0, 1 and 2. Which place is asked for?",
+          "why": "In round 3, i is 2, and `nums[3]` doesn't exist."
+        },
+        {
+          "ask": "The message is `TypeError: can only concatenate str (not \"int\") to str`. Which line causes it?",
+          "options": [
+            "`print(\"Age: \" + 12)`",
+            "`print(\"Age: \" + \"12\")`",
+            "`print(10 + 12)`"
+          ],
+          "right": 0,
+          "why": [
+            "A text and a number can't be joined with +.",
+            "Two texts can be joined.",
+            "Two numbers can be added."
+          ]
+        },
+        {
+          "ask": "You have found a bug and put it right. What is a good next step?",
+          "options": [
+            "Keep the test that showed it",
+            "Delete all tests",
+            "Test only other functions from now on"
+          ],
+          "right": 0,
+          "why": [
+            "If the bug ever comes back, the test will say so.",
+            "Then nothing would show that it came back.",
+            "The place where one bug was is a good place to look at again."
+          ]
+        }
+      ],
+      "keep": "Read an error from its last line up. And test the edges, since a wrong result brings no message.",
+      "sources": [
+        "Python documentation, The Python Tutorial: Errors and Exceptions",
+        "Python documentation, The Python Language Reference: The assert statement",
+        "Allen B. Downey, Think Python: appendix on debugging"
+      ]
+    }
+  ]
+}
