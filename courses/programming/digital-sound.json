@@ -1,0 +1,545 @@
+{
+  "id": "digital-sound",
+  "title": "Digital sound",
+  "about": "How a wave becomes numbers, and what can be done with them. To see, not to hear",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "sound-how-often",
+      "title": "How often to measure",
+      "about": "Pull a tone so high that another one comes back",
+      "minutes": 5,
+      "plain": "Sampling rate and aliasing",
+      "also": ["sample rate", "44.1 khz", "48 khz", "nyquist", "sampling theorem", "aliasing in audio", "anti-aliasing filter", "phone sounds dull"],
+      "needs": ["sound-in-air"],
+      "guess": {
+        "ask": "A tone swings 7000 times a second. A device measures it 8000 times a second and plays back what the numbers say. What comes back?",
+        "options": ["The same tone, a little quieter", "A much lower tone", "Nothing"],
+        "right": 1,
+        "then": "Between two measurements the tone swings almost once. That gives the same numbers as a slow tone that swings 1000 times a second."
+      },
+      "move": {
+        "visual": "programming-sound-fold",
+        "say": "A [a:wave] is measured at the dots, 8000 times a second. Pull the [e:point] to higher tones. The [c:red wave] is what comes back from the dots alone.",
+        "tasks": [
+          { "check": "wrong", "ask": "Find a tone above 1 kHz that comes back as 1 kHz.", "done": "Both waves go through the same dots, so the numbers can't tell them apart. The line is folded at [b:half the rate], and again at the full rate." },
+          { "check": "filter", "ask": "Put a **filter** before it, and play 7 kHz.", "done": "The filter takes tones above half the rate away before they are measured. So nothing comes back, and no wrong tone either." },
+          { "check": "often", "ask": "Now bring 7 kHz back as 7 kHz.", "done": "Measured 16 000 times a second, there are more than two dots for each swing. The fold has moved up to 8 kHz." }
+        ]
+      },
+      "name": {
+        "text": [
+          "To store a sound, its wave is measured many times a second. Each number is a **sample**, and how many there are in a second is the **sampling rate**.",
+          "A tone below half the rate comes back as it was. A higher one comes back folded down, as a tone that was never played: an **alias**. Afterward nobody can find it out from the numbers. So a filter comes before the measuring.",
+          "People hear up to about 20 kHz, and less with age. That is why music is often stored with 44 100 or 48 000 samples a second."
+        ],
+        "formula": "\\text{highest tone} < \\frac{\\b{\\text{sampling rate}}}{2}",
+        "terms": [
+          ["kHz", "Kilohertz: 1000 swings a second"],
+          ["Alias", "A wrong tone that gives the same samples as the real one"]
+        ],
+        "more": [
+          "The filter here is a perfect one: it takes away all from half the rate on, and nothing below. Real filters need some room between, which is why the rate is a little more than twice 20 kHz. How a wheel in a film turns backward by the same rule is in \"[[signals-aliasing]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A recorder measures 48 000 times a second. Tones have to stay below how many kHz so that they come back right?",
+          "number": 24,
+          "unit": "kHz",
+          "hint": "Half the rate. 1 kHz is 1000 a second.",
+          "why": "48 000 ÷ 2 = 24 000 a second, or 24 kHz."
+        },
+        {
+          "ask": "A tone of 6 kHz is measured 10 000 times a second, without a filter. What tone comes back, in kHz?",
+          "number": 4,
+          "unit": "kHz",
+          "hint": "The line is folded at 5 kHz. How far past the fold is 6?",
+          "why": "1 kHz past the fold at 5 goes back to 4. Or: 10 − 6 = 4."
+        },
+        {
+          "ask": "A recording was made without a filter, and now it has a wrong low tone in it. Somebody puts a filter for high tones over the finished file. Does that help?",
+          "options": ["Yes, the high tone that caused it is taken away", "No, in the file it is a low tone like any other", "Yes, if the file is played more slowly"],
+          "right": 1,
+          "why": ["The high tone isn't in the file at all. Only the low one is.", "The samples are the same as those of a real low tone. The filter has to come before the measuring.", "Then all tones get lower, and the wrong one stays."]
+        },
+        {
+          "ask": "Many telephone calls are measured 8000 times a second. Why do \"s\" and \"f\" sound so much alike there?",
+          "options": ["What makes them different lies mostly above 4 kHz", "The line makes all sounds quieter", "Both are too short to be measured"],
+          "right": 0,
+          "why": ["Above half the rate everything is taken away, and with it much of the hiss by which we tell them apart.", "Quieter isn't more alike: you could turn it up.", "Each lasts for hundreds of samples."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A sound is measured 44 100 times a second. How many samples is that in 10 seconds?",
+          "number": 441000,
+          "hint": "Ten times as many as in one second.",
+          "why": "44 100 · 10 = 441 000, for one channel. Stereo has twice as many."
+        },
+        {
+          "ask": "A bat calls at 45 kHz. At least how many kHz must a recorder's sampling rate be above, to catch the call as it is?",
+          "number": 90,
+          "unit": "kHz",
+          "hint": "Twice the tone.",
+          "why": "2 · 45 = 90. A usual music recorder would lose the call, or fold it down without a filter."
+        },
+        {
+          "ask": "A tone of 9 kHz is measured 8000 times a second, without a filter. What tone comes back, in kHz?",
+          "number": 1,
+          "unit": "kHz",
+          "hint": "How far is 9 from the full rate, 8?",
+          "why": "From dot to dot it swings once and a bit more. The bit more is what counts: 9 − 8 = 1 kHz."
+        },
+        {
+          "ask": "A tone is exactly as fast as the sampling rate. All samples are taken at the same point of its swing. What do the numbers look like?",
+          "options": ["All are equal", "They go up and down", "They grow more and more"],
+          "right": 0,
+          "why": ["One whole swing lies between two samples, so each finds the wave at the same place.", "For that the samples would have to meet different points of the swing.", "The tone doesn't get louder."]
+        },
+        {
+          "ask": "Would music stored with 96 000 samples a second let people hear higher tones than with 48 000?",
+          "options": ["Yes, twice as high", "No, both reach past what people hear", "Yes, but only the low ones get better"],
+          "right": 1,
+          "why": ["The file can hold them, but ears can't hear them.", "With 48 000 the limit is 24 kHz, and people hear up to about 20 kHz. For editing, more samples can still be of use.", "Low tones come back right with both."]
+        },
+        {
+          "ask": "A filter before the recorder lets only tones below 8 kHz pass. What is the least sampling rate for which nothing is folded back? Answer in kHz.",
+          "number": 16,
+          "unit": "kHz",
+          "hint": "The fold has to lie at 8 kHz.",
+          "why": "Half the rate has to be 8, so the rate is 16 kHz."
+        }
+      ],
+      "keep": "Sound has to be measured more than twice in each swing of its highest tone. A tone that is too high comes back as a wrong, low one.",
+      "sources": ["Steven W. Smith, The Scientist and Engineer's Guide to Digital Signal Processing, chapter 3, \"The Sampling Theorem\"", "RFC 3551: RTP Profile for Audio and Video Conferences, table 4, on telephone sound with 8000 samples a second"]
+    },
+    {
+      "id": "sound-how-finely",
+      "title": "How finely to measure",
+      "about": "Turn a wave down until the numbers lose it",
+      "minutes": 4,
+      "plain": "Bit depth and quantization noise",
+      "also": ["16 bit", "24 bit audio", "bit depth", "quantization", "dynamic range", "dither", "noise floor", "bitcrusher"],
+      "needs": ["sound-how-often"],
+      "guess": {
+        "ask": "A recording stores each sample with 8 bits in place of 16. What do you notice?",
+        "options": ["The high tones are missing", "There is more noise, mainly in quiet places", "The music plays faster"],
+        "right": 1,
+        "then": "Fewer bits mean rougher steps, and the rounding is heard as noise. In loud places the music covers it."
+      },
+      "move": {
+        "visual": "programming-sound-steps",
+        "say": "Each measured value of the [a:wave] goes to the nearest [d:step]. In red is what the [c:rounding] does wrong. Pull how loud the wave is, and change the bits.",
+        "tasks": [
+          { "check": "fine", "ask": "Leave the wave loud. Add bits until it is off by less than 2%.", "done": "One more bit gives twice as many steps, each half as high. So each bit about halves what the rounding does wrong." },
+          { "check": "gone", "ask": "Go to 4 bits. Make the wave so quiet that only one step is used, the 0.", "done": "The wave is still there, but it is less than half a step high. All its samples are rounded to 0: in the file there is silence." },
+          { "check": "back", "ask": "Leave it as quiet, and add bits until it uses 16 steps or more.", "done": "Now the quiet wave has steps of its own again. The bits that a loud wave hardly needs are for the quiet places." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A sample is stored as a whole number of steps. With $n$ **bits** there are $2^n$ steps. What lies between two of them is rounded, by half a step at most.",
+          "In the sound this error is mostly heard as a soft hiss. It doesn't get quieter when the music does. So quiet places suffer first, and what is smaller than half a step can vanish.",
+          "Music is often stored with 16 bits: 65 536 steps. Studios often record with 24, so that they needn't come close to the loudest value."
+        ],
+        "formula": "\\d{\\text{steps}} = 2^n, \\quad \\c{\\text{error}} \\le \\frac{\\text{step}}{2}",
+        "terms": [
+          ["Bit depth", "How many bits each sample has"],
+          ["Dynamic range", "How far the loudest sound is from the noise. Each bit adds about 6 dB"]
+        ],
+        "more": [
+          "The percentages are parts of the largest value that fits. A quiet wave needn't vanish completely: before rounding, a tiny random noise can be added, called dither. Then the samples jump between two steps, more often to the one that is nearer, and the ear still hears the wave, with a little hiss."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "How many steps are there with 8 bits?",
+          "number": 256,
+          "hint": "Start from 2 and double it, once for each further bit.",
+          "why": "$2^8 = 256$."
+        },
+        {
+          "ask": "A recorder rounds with an error of 4% at most. It gets 2 more bits. What is the largest error now, in percent?",
+          "number": 1,
+          "unit": "%",
+          "hint": "Each bit halves it.",
+          "why": "4 to 2 to 1%."
+        },
+        {
+          "ask": "Each bit adds about 6 dB between the loudest sound and the noise. About how many dB is that for 16 bits?",
+          "number": 96,
+          "unit": "dB",
+          "hint": "Multiply.",
+          "why": "16 · 6 = 96 dB, about from a very quiet room to a loud concert."
+        },
+        {
+          "ask": "A voice was recorded much too quietly, with few bits. Later the file is made ten times as loud. What happens to the noise of the rounding?",
+          "options": ["It gets louder by as much as the voice", "It stays as quiet as it was", "It goes away, since the voice is loud now"],
+          "right": 0,
+          "why": ["It is in the same numbers as the voice, so both are multiplied.", "Nothing in the file tells noise from voice.", "The distance between voice and noise stays the same."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A sample has 16 bits and a byte has 8. Music has 44 100 samples a second, for each of two channels. How many bytes is that in one second?",
+          "number": 176400,
+          "hint": "2 bytes for a sample, and two channels.",
+          "why": "44 100 · 2 · 2 = 176 400 bytes."
+        },
+        {
+          "ask": "Steps are 0.1 high and begin at 0. A sample of 0.34 is rounded to the nearest step. What is stored?",
+          "number": 0.3,
+          "hint": "Is 0.34 nearer to 0.3 or to 0.4?",
+          "why": "0.3 is 0.04 away, 0.4 is 0.06 away."
+        },
+        {
+          "ask": "A recording goes from 10 bits to 12 bits. How many times as many steps are there?",
+          "number": 4,
+          "hint": "Each bit doubles them.",
+          "why": "2 · 2 = 4: from 1024 to 4096."
+        },
+        {
+          "ask": "A piano note fades away. In a file with very few bits, the end of it sounds rough and then stops all at once. Why?",
+          "options": ["Its swings get smaller than the steps", "The note gets too low for the sampling rate", "The file is at its end"],
+          "right": 0,
+          "why": ["First only a few steps are used, then none but 0.", "A fading note keeps its pitch.", "The rest of the music goes on."]
+        },
+        {
+          "ask": "Which of these changes takes away the high tones of a recording?",
+          "options": ["Fewer bits for each sample", "Fewer samples a second", "A quieter recording"],
+          "right": 1,
+          "why": ["That makes the rounding rougher, at every pitch.", "Half the sampling rate is the limit for the tones, so the limit gets lower.", "All tones get quieter alike."]
+        },
+        {
+          "ask": "A wave is at most 0.03 high, and the steps are 0.1 apart, with one at 0. Nothing is added to it before rounding. How many different values are stored?",
+          "number": 1,
+          "hint": "To which step is 0.03 rounded, and to which one −0.03?",
+          "why": "Everything between −0.05 and 0.05 becomes 0. One value only: silence."
+        }
+      ],
+      "keep": "Each further bit halves the largest rounding error of a sound. The error stays when the sound gets quiet, so quiet places need the bits.",
+      "sources": ["Steven W. Smith, The Scientist and Engineer's Guide to Digital Signal Processing, chapter 3, \"Quantization\""]
+    },
+    {
+      "id": "sound-mix-clipping",
+      "title": "Mixing without clipping",
+      "about": "Add three waves, and see what goes past the largest number",
+      "minutes": 4,
+      "plain": "Clipping and headroom",
+      "also": ["audio clipping", "distortion", "0 dbfs", "gain staging", "headroom", "how to mix audio", "peaking", "add two sounds", "normalize audio"],
+      "needs": ["sound-how-finely"],
+      "guess": {
+        "ask": "A recording is too loud: the tops of its waves are cut off flat. You turn the finished file down to half. Is it clean now?",
+        "options": ["Yes, it is no longer too loud", "No, the tops stay flat, only lower", "Yes, but only on good loudspeakers"],
+        "right": 1,
+        "then": "The numbers that were too large aren't in the file. Turning it down makes flat tops into smaller flat tops."
+      },
+      "move": {
+        "visual": "programming-sound-mix",
+        "say": "Three waves are added up. Each fits by itself, but a file has a largest number, the red line. Pull the [a:bass], the [b:voice] and the [d:bell] up and down.",
+        "tasks": [
+          { "check": "cut", "ask": "Leave the whole at the top. Make the three so loud that a good part of the sum is [c:cut off].", "done": "Sounds are mixed by adding their numbers. Where the tops meet, the sum gets too large, and all that is left there is the largest number." },
+          { "check": "later", "ask": "It is too loud. Turn only [e:the whole] down, to half or less.", "done": "It comes out quieter, and the tops are still flat. What was cut off is gone." },
+          { "check": "whole", "ask": "Now get it loud and whole: what comes out reaches 0.8 or more, nothing is cut, and all three are in it.", "done": "Turned down before the adding, the three keep their shape. Then the whole can stay loud." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Two sounds at once are one wave: at each moment their numbers are added. That is all that mixing does, beside making each of them louder or quieter.",
+          "A file with whole numbers has a largest one. A sum above it is cut to it. This is **clipping**. Flat tops have corners, and those bring in new tones that nobody played, many of them high. It sounds harsh.",
+          "So turn the parts down before they are added, and leave some room, the **headroom**. What is flat already can't be made round again by turning it down."
+        ],
+        "formula": "\\e{\\text{sum}} = \\a{g_1 x_1} + \\b{g_2 x_2} + \\d{g_3 x_3}",
+        "terms": [
+          ["$x$ and $g$", "The sample of a part, and how much it is turned up or down"],
+          ["Headroom", "The distance from the highest top to the largest number that fits"]
+        ],
+        "more": [
+          "The parts here are plain tones, and 1 is the largest number. Many programs calculate with numbers that can go past 1 for a while (see \"[[number-gaps]]\"). There the sum is cut only when it goes to a loudspeaker or into a file with whole numbers, and turning the whole down before that does help. Repair tools can guess the missing tops from the wave beside them. It stays a guess."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "At one moment the samples of three parts are 0.5, 0.4 and −0.2. What is their sum?",
+          "number": 0.7,
+          "hint": "One of them is less than zero.",
+          "why": "0.5 + 0.4 − 0.2 = 0.7. It fits below 1."
+        },
+        {
+          "ask": "Two parts reach 0.8 and 0.7 at most. The largest number that fits is 1. What would their sum be if both tops came at the same moment?",
+          "number": 1.5,
+          "hint": "Add them.",
+          "why": "0.8 + 0.7 = 1.5, so everything above 1 would be cut off."
+        },
+        {
+          "ask": "Two parts, each as high as 0.6, are added. The sum never goes past 0.9. How can that be?",
+          "options": ["Their tops never come at the same moment", "Adding makes sounds quieter", "One of the two was left out"],
+          "right": 0,
+          "why": ["1.2 would need both tops at once. Mostly one is high while the other isn't.", "It can at some moments, where one is above zero and the other below. It isn't a rule.", "Then the sum would reach only 0.6."]
+        },
+        {
+          "ask": "You record a friend's drum. You don't know how loud it will get. What is the safer choice?",
+          "options": ["So loud that the level touches the top", "Somewhat too quiet, and turned up later", "Too loud, and turned down later"],
+          "right": 1,
+          "why": ["The next beat may be louder, and its top is lost.", "That brings up a little noise, which with enough bits is hardly heard. Cut tops can't be brought back.", "What was cut off while recording stays cut off."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The largest sample in a file is 0.25, and 1 is the most that fits. By what factor can the file be made louder before something is cut off?",
+          "number": 4,
+          "hint": "0.25 times what is 1?",
+          "why": "4 · 0.25 = 1."
+        },
+        {
+          "ask": "In a program with 16 bits the largest sample is 32 767. Two samples of 20 000 are added. What is stored if the sum is cut?",
+          "number": 32767,
+          "hint": "Is the sum larger than what fits?",
+          "why": "40 000 is too large, so the largest number is stored: 32 767."
+        },
+        {
+          "ask": "Four voices are at most 0.5 high each. By what factor must the sum be multiplied so that it can't go past 1, whatever they do?",
+          "number": 0.5,
+          "hint": "What is the worst case of the sum?",
+          "why": "At worst 4 · 0.5 = 2. Half of that is 1."
+        },
+        {
+          "ask": "A plain tone is made far too loud, so that it is cut. What does it look like in the end?",
+          "options": ["Almost like a wave with square corners", "Like the same plain tone, only higher", "Like a flat line at zero"],
+          "right": 0,
+          "why": ["It rushes from one limit to the other and stays there, flat.", "Higher doesn't fit. That is the trouble.", "It still goes up and down between the two limits."]
+        },
+        {
+          "ask": "Two copies of the same wave are added. In one of them every number has its sign turned around. What comes out?",
+          "options": ["Silence", "The wave, twice as high", "The wave, cut at the top"],
+          "right": 0,
+          "why": ["Each number meets its opposite, and the sum is 0. Headphones that take away noise work with this.", "That happens if both have the same sign.", "No sum is larger than 0 here."]
+        },
+        {
+          "ask": "A program multiplies all samples of a quiet voice by 3. What happens to the noise in the recording?",
+          "options": ["It gets louder by the same factor", "It stays as it is", "It gets quieter"],
+          "right": 0,
+          "why": ["The noise is part of the same numbers.", "The program can't tell noise from voice by multiplying.", "Nothing is divided here."]
+        }
+      ],
+      "keep": "Mixing is adding. Turn the parts down before they are added: a top that was cut off doesn't come back by turning it down.",
+      "sources": ["Chris Donahue, Principles of Computer Music (Carnegie Mellon University), section 1.4, \"Clipping\"", "W3C, Web Audio API, section 1.19, on a compressor that helps to avoid clipping"]
+    },
+    {
+      "id": "sound-echo-list",
+      "title": "An echo from a list",
+      "about": "Pull echoes along a list, and build another room",
+      "minutes": 5,
+      "plain": "Convolution reverb and impulse response",
+      "also": ["reverb", "echo effect", "impulse response", "convolution", "how does reverb work", "delay effect", "room sound", "fir filter"],
+      "needs": ["sound-mix-clipping"],
+      "guess": {
+        "ask": "A song was recorded in a small room. In a film it sounds as if it were sung in a cathedral. What does a program need from the cathedral for that?",
+        "options": ["A recording of the song, sung there", "What a single clap sounds like there", "The height of its walls, nothing else"],
+        "right": 1,
+        "then": "After a clap, the echoes come back one by one. They are a list: when, and how strong. This list can be used on any sound."
+      },
+      "move": {
+        "visual": "programming-sound-echo",
+        "say": "The list says: the sound [a:at once], then a [b:first echo], then a [d:second]. Pull the two echoes sideways for later, and up for stronger. Below, all is added up.",
+        "tasks": [
+          { "check": "half", "ask": "Make the first echo come after 7 steps or more, and half as strong as the sound.", "done": "The same bars stand there once more, later and half as high. An echo in numbers is a copy: moved, and multiplied." },
+          { "check": "room", "ask": "The [c:dashed line] is the same clap in another room. Pull both echoes until the sum fits it.", "done": "5 steps and 0.5, 14 steps and 0.25: you have read the other room's list from its sound." },
+          { "check": "word", "ask": "Leave the list. Take **A word** in place of the clap.", "done": "It fits again. The list belongs to the room, not to the sound. Where copies overlap, they are added." }
+        ]
+      },
+      "name": {
+        "text": [
+          "In a room, sound reaches the ear straight, and then again from the walls, later and weaker. Each echo is a copy of the sound.",
+          "So a room can be written as a **list**: after how many samples, how strong. For each entry, the sound is moved by that much, multiplied, and added. This is called **convolution**.",
+          "The list is found with a very short sound: what comes back of it is the list itself, the **impulse response**. Real lists have tens of thousands of entries."
+        ],
+        "formula": "y_n = \\a{x_n} + \\b{g_1 \\cdot x_{n-k_1}} + \\d{g_2 \\cdot x_{n-k_2}}",
+        "terms": [
+          ["$x$, $y$", "The sound alone, and the sound in the room"],
+          ["$k$, $g$", "An entry of the list: how much later, and how strong"]
+        ],
+        "more": [
+          "Sound is above and below zero. Here it is drawn with bars above zero only, and with far fewer samples than a real one. Real walls also take away high tones, so each echo is a longer piece of the list and not a single stick. Instead of a clap, a slowly rising tone is often used, from which the list is calculated. Long lists are worked out with a faster method than adding copy by copy."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A program works with 48 000 samples a second. An echo should come a quarter of a second later. After how many samples is that?",
+          "number": 12000,
+          "hint": "A quarter of 48 000.",
+          "why": "48 000 ÷ 4 = 12 000."
+        },
+        {
+          "ask": "A sound has the samples 4, 2. The list says: at once with 1, and 1 sample later with 0.5. What is the second sample of the result?",
+          "number": 4,
+          "hint": "The sound's own second sample, and the first one of the copy.",
+          "why": "2 + 0.5 · 4 = 4. The whole result is 4, 4, 1."
+        },
+        {
+          "ask": "A sound is 3 samples long. The last entry of the list comes 10 samples after the start. How many samples long is the result?",
+          "number": 13,
+          "hint": "The last copy begins 10 samples late. How long is it?",
+          "why": "10 samples pass, and then come the 3 of the last copy: 13."
+        },
+        {
+          "ask": "A list has a single entry: at once, with the strength 1. What does it do to a sound?",
+          "options": ["Nothing, the sound comes out as it was", "It makes it silent", "It doubles it"],
+          "right": 0,
+          "why": ["One copy, not moved and not changed. A field of snow without walls comes near to that.", "For that the strength would have to be 0.", "For that the strength would have to be 2, or there would have to be two entries."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Sound travels about 340 m in a second. An echo comes from a wall 17 m away. How many milliseconds after the sound itself does it reach the one who clapped?",
+          "number": 100,
+          "unit": "ms",
+          "hint": "There and back is 34 m.",
+          "why": "34 ÷ 340 = 0.1 s, or 100 ms."
+        },
+        {
+          "ask": "A sample of 8 goes through a list with the strengths 1, 0.5 and 0.25, each at another time. What is the sum of all samples in the result?",
+          "number": 14,
+          "hint": "Each entry makes a copy of the 8.",
+          "why": "8 + 4 + 2 = 14."
+        },
+        {
+          "ask": "You clap once in an empty hall and record it. What have you recorded, nearly?",
+          "options": ["The hall's list of echoes", "The sound of your hands, and nothing of the hall", "The pitch of the hall"],
+          "right": 0,
+          "why": ["A clap is very short, so every echo stands by itself, with its time and its strength.", "Near you the clap is loudest, but all echoes are on the recording too.", "A hall has no single pitch. It answers every sound with its echoes."]
+        },
+        {
+          "ask": "A list has 5 entries, and a sound has 100 samples. How many multiplications does it take to add all copies, if each sample of each copy is multiplied once?",
+          "number": 500,
+          "hint": "100 for each copy.",
+          "why": "5 · 100 = 500. With a real list of 50 000 entries this grows enormously, and a faster method is used."
+        },
+        {
+          "ask": "Two entries of a list lie only 2 samples apart. The sound is 1000 samples long. What does the result look like?",
+          "options": ["Two separate sounds, one after the other", "One sound, nearly as long as before, with the copies added", "Silence, since the copies cancel"],
+          "right": 1,
+          "why": ["For that the second would have to begin after the first has ended.", "The copies overlap almost everywhere, so their samples are added. Some tones get stronger by it, others weaker.", "To cancel, they would have to be opposite at each moment. Two strengths above zero don't do that for a whole sound."]
+        },
+        {
+          "ask": "The list of a small tiled bathroom and that of a room full of blankets are compared. What is different?",
+          "options": ["In the bathroom the entries stay strong for longer", "With blankets there are more strong entries", "Both are the same, if the rooms are equally large"],
+          "right": 0,
+          "why": ["Tiles throw most of the sound back, so it comes again and again.", "Blankets swallow sound, so little comes back.", "Size sets when echoes come. What the walls are made of sets how strong they are."]
+        }
+      ],
+      "keep": "A room is a list of echoes: how late, how strong. For each entry a copy of the sound is moved, multiplied and added.",
+      "sources": ["Steven W. Smith, The Scientist and Engineer's Guide to Digital Signal Processing, chapter 6, \"Convolution\" and \"The Input Side Algorithm\"", "Web Audio API: Convolution Architecture (webaudio.github.io), \"Convolution Reverb\" and \"Recording Impulse Responses\""]
+    },
+    {
+      "id": "sound-masked",
+      "title": "What the ear doesn't miss",
+      "about": "Move a loud tone, and see which quiet ones can go",
+      "minutes": 5,
+      "plain": "Auditory masking (perceptual coding)",
+      "also": ["mp3", "aac", "opus", "how does mp3 work", "psychoacoustics", "masking", "lossy audio", "audio compression", "hearing threshold", "bark scale"],
+      "needs": ["loud-in-decibels", "ear-spiral"],
+      "guess": {
+        "ask": "A music file can be made about ten times smaller, and many people hear hardly any difference. What has been left out?",
+        "options": ["Every tenth second", "What the louder sounds cover anyway", "All high tones"],
+        "right": 1,
+        "then": "Beside a loud tone the ear doesn't notice quiet ones of a similar pitch. They can be left out or kept very roughly."
+      },
+      "move": {
+        "visual": "programming-sound-masked",
+        "say": "Nine [d:quiet tones], low ones at the left. What lies below the [c:line] nobody hears. Pull the [a:loud tone], and the line goes with it.",
+        "tasks": [
+          { "check": "one", "ask": "Make the quiet tone at 1 kHz disappear, with the loud one at 65 dB or less.", "done": "It still sounds, but the loud tone covers it. For the ear it makes no difference whether it is stored." },
+          { "check": "most", "ask": "Now it may be louder. Find a place for it where at least 5 of the 9 can't be heard.", "done": "The hill is steep toward low tones and gentle toward high ones. So a loud tone covers more above its own pitch than below it." },
+          { "check": "none", "ask": "Turn the loud tone down until it covers none of them.", "done": "One is still not heard, at about 90 Hz. Low tones have to be much stronger before we hear them, even when all else is silent." }
+        ]
+      },
+      "name": {
+        "text": [
+          "In the ear, each pitch moves a place of its own, and its neighbors a little with it. A loud tone moves them so much that a quiet one nearby makes no difference. This is **masking**.",
+          "Formats such as MP3 use it. They take the sound apart into pitches, many times a second, and calculate the [c:line] below which nothing is heard. What lies below it is left out.",
+          "The rest is rounded as roughly as the line allows, so that the noise of the rounding stays hidden under it too. Much of the saving comes from this."
+        ],
+        "terms": [
+          ["Masking", "One sound makes another one impossible to hear"],
+          ["Threshold of hearing", "How strong a tone must be to be heard in silence. Dashed in the drawing"]
+        ],
+        "more": [
+          "The line is a simple model from listening tests: 14.5 dB below the loud tone, then falling by 25 dB for each of the ear's 24 bands toward low tones, and by 10 dB toward high ones. Real ears differ, and real formats put the line for rounding noise lower still. Only the loud tone covers others here. A loud sound also hides quiet ones shortly after it, for 50 to 300 thousandths of a second."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A loud tone of 500 Hz plays. Beside it two quiet ones, equally strong, of 400 Hz and of 625 Hz. One of them is covered, the other can still be heard. Which one is covered?",
+          "options": ["The one of 400 Hz", "The one of 625 Hz"],
+          "right": 1,
+          "fixed": true,
+          "why": ["Toward lower tones the hill is steep, so less is covered there.", "Toward higher tones the hill falls gently. So 625 Hz lies deeper below the line than 400 Hz."]
+        },
+        {
+          "ask": "In a model, the line lies at 60 dB at the loud tone's own pitch, and falls by 10 dB for each band toward higher tones. How high is it three bands up, in dB?",
+          "number": 30,
+          "unit": "dB",
+          "hint": "Three times 10 dB less.",
+          "why": "60 − 3 · 10 = 30 dB. A tone of 25 dB there would be covered, one of 35 dB would be heard."
+        },
+        {
+          "ask": "Stereo music takes 1400 thousand bits a second as plain samples. A file for listening has 140 thousand. How many times smaller is it?",
+          "number": 10,
+          "hint": "Divide.",
+          "why": "1400 ÷ 140 = 10. Part of it comes from packing without loss, the rest from what the ear doesn't miss."
+        },
+        {
+          "ask": "Somebody wants to change a song later: take out the singer and make the quiet parts loud. Why should the file not be one that leaves out what is covered?",
+          "options": ["What was covered is missing when the singer is gone", "Such files can't be opened for editing", "Such files have no quiet parts"],
+          "right": 0,
+          "why": ["What was covered depends on everything that plays. Take the loud part away, and gaps and noise come out.", "They can be opened. What is missing stays missing.", "They have them, with their noise hidden for normal listening."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A quiet tone has 32 dB. At its pitch, the line below which nothing is heard lies at 20 dB. By how many dB must the line rise at least until it reaches the tone?",
+          "number": 12,
+          "unit": "dB",
+          "hint": "The difference.",
+          "why": "32 − 20 = 12 dB."
+        },
+        {
+          "ask": "You talk beside a waterfall, and your friend only sees your lips move. What is this an example of?",
+          "options": ["Masking", "An echo", "Folding"],
+          "right": 0,
+          "why": ["The water's noise has all pitches of your voice, and is louder in each.", "An echo is your own voice, later.", "Only measuring at regular times folds tones, and nobody measures here."]
+        },
+        {
+          "ask": "In a piece of sound, a program finds 200 pitches. 120 of them lie below the line and aren't stored. What percentage is stored?",
+          "number": 40,
+          "unit": "%",
+          "hint": "How many are left of the 200?",
+          "why": "80 are left, and 80 of 200 is 40%."
+        },
+        {
+          "ask": "A tone is rounded with an error of 18 dB. The line at this pitch lies at 30 dB. Can the rounding be heard?",
+          "options": ["No, it lies below the line", "Yes, every error can be heard", "Only with very good headphones"],
+          "right": 0,
+          "why": ["So it can even be rounded more roughly, up to nearly 30 dB.", "Below the line an error is covered like any other sound.", "Headphones don't change what the ear covers."]
+        },
+        {
+          "ask": "A music file is made small, then opened and made small again, several times. What happens?",
+          "options": ["It gets a little worse with most rounds", "It stays as it is after the first time", "It gets better, since less is left to go wrong"],
+          "right": 0,
+          "why": ["Each time it is rounded anew, and the noise adds up. After enough rounds it is no longer hidden.", "That holds for packing without loss.", "What was left out doesn't come back."]
+        },
+        {
+          "ask": "In a model, a loud tone covers tones up to 46 dB at its own pitch. Toward lower tones this falls by 25 dB for each band. How many dB can a tone one band lower have and still be covered?",
+          "number": 21,
+          "unit": "dB",
+          "hint": "One band lower, 25 dB less.",
+          "why": "46 − 25 = 21 dB."
+        }
+      ],
+      "keep": "A loud tone covers quiet ones of a similar pitch, above it more than below. What isn't heard needn't be stored.",
+      "sources": ["T. Painter and A. Spanias, Perceptual Coding of Digital Audio, Proceedings of the IEEE 88 (2000), sections II.A to II.D"]
+    }
+  ]
+}
