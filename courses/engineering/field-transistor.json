@@ -1,0 +1,319 @@
+{
+  "id": "field-transistor",
+  "title": "The field-effect transistor",
+  "about": "A voltage that opens a channel, as a switch and in every gate of a chip",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "fet-channel",
+      "title": "A voltage opens a channel",
+      "about": "Raise the gate and call electrons to the surface",
+      "minutes": 6,
+      "plain": "MOSFET and threshold voltage",
+      "also": ["mosfet", "field effect transistor", "fet", "nmos", "n-channel", "inversion layer", "depletion layer", "gate oxide", "source gate drain"],
+      "needs": ["electronics-doped-silicon", "electronics-diode"],
+      "guess": {
+        "ask": "The gate of a field-effect transistor lies on a layer of glass that lets no current through. How can it still switch a current below it?",
+        "options": ["Its field pulls electrons to the surface of the silicon", "A little current gets through the glass and opens the way", "The gate touches the silicon when it is switched on"],
+        "right": 0,
+        "then": "The gate and the silicon are like the two plates of a capacitor. Plus on one of them calls minus to the other, and that layer of electrons conducts."
+      },
+      "move": {
+        "visual": "engineering-fet-channel",
+        "say": "Pull the [b:gate voltage] up. Red plus signs are [c:holes], dots are [a:electrons]. A minus in a ring is an atom with a fixed charge.",
+        "tasks": [
+          { "check": "empty", "ask": "Raise the gate to 0.5 V or a little more, but not to 1 V.", "done": "Plus on the gate drives the [c:holes] away. What stays behind are fixed charges, and they can't carry a current." },
+          { "check": "first", "ask": "Find the voltage at which the first electrons gather under the gate.", "done": "From about 1.0 V on. Now a thin layer of [a:electrons] joins source and drain, and a current flows." },
+          { "check": "twice", "ask": "At 2 V the channel has about 1000 Ω. Make it half as much.", "done": "3 V: twice as far above 1 V, twice as many electrons, half the resistance." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is an n-channel **MOSFET**: metal, oxide, semiconductor. Its **source** and **drain** are n-type, the body between them p-type. Without a channel one of the two junctions blocks, as in \"[[electronics-diode]]\".",
+          "A positive [b:gate] first empties the silicon below it of holes: the **depletion layer**. From the **threshold voltage** $V_\\text{th}$ on, more voltage brings [a:electrons] to the surface. This layer is the **channel**.",
+          "Gate and channel are a capacitor, so the charge grows with the voltage above the threshold. With little voltage at the drain the channel is a resistor."
+        ],
+        "formula": [
+          "\\a{Q} = C_\\text{ox} \\cdot (\\b{V_{GS}} - V_\\text{th})",
+          "R = \\frac{1}{k \\cdot (\\b{V_{GS}} - V_\\text{th})}"
+        ],
+        "terms": [
+          ["$V_{GS}$", "Voltage from gate to source"],
+          ["$C_\\text{ox}$, $Q$", "Capacitance and charge for each area"],
+          ["$k$", "Large for a wide, short channel. Here 1 mA/V²"]
+        ],
+        "more": [
+          "Calculated for 20 nm of oxide and 1.35 · 10¹⁷ boron atoms in each cm³. At 0 V a depletion layer is there already, since the n-type silicon of this gate differs from the body. The channel is drawn far too thick: it is a few nanometers.",
+          "Below the threshold a real transistor lets through a tiny current, which grows tenfold for each 0.06 to 0.1 V. Some transistors have a channel at 0 V."
+        ]
+      },
+      "questions": [
+        { "ask": "An n-channel MOSFET has a threshold of 1.0 V. How does its channel change when the gate goes from 2.0 V to 4.0 V, with little voltage at the drain?", "options": ["It has 3 times as many electrons", "It has 2 times as many electrons", "It has 4 times as many electrons"], "right": 0, "why": ["What counts is the voltage above the threshold: 3.0 V in place of 1.0 V.", "That would be right if the electrons came from 0 V on. Up to 1.0 V there are none.", "The charge grows in proportion to the voltage above the threshold, not with its square."] },
+        { "ask": "An n-channel MOSFET has $k$ = 2.0 mA/V² and a threshold of 1.0 V. Its gate is at 3.5 V, with little voltage at the drain. How large is the resistance of the channel in ohms?", "number": 200, "unit": "Ω", "hint": "$R = \\frac{1}{k \\cdot (V_{GS} - V_\\text{th})}$", "why": "0.0020 A/V² · 2.5 V = 0.0050 A/V, and 1 ÷ 0.0050 = 200 Ω." },
+        { "ask": "The gate of an n-channel MOSFET is positive, but below the threshold. What is right under the oxide?", "options": ["A layer with almost no charges that can move", "A layer of electrons that joins source and drain", "A layer with more holes than before"], "right": 0, "why": ["The holes have been driven away, and there are hardly any electrons yet.", "That layer comes only from the threshold on.", "Plus on the gate drives the positive holes away."] },
+        { "ask": "A MOSFET is switched on, and nothing changes any more. How large is the current into its gate?", "options": ["Nearly zero", "About a hundredth of the current at the drain", "As large as the current at the drain"], "right": 0, "why": ["The oxide insulates. Current flows into the gate only while it is charged or discharged.", "That is the base current of a bipolar transistor. A MOSFET needs a voltage, not a steady current.", "The current at the drain goes to the source, not through the gate."] }
+      ],
+      "practice": [
+        { "ask": "An n-channel MOSFET has a threshold of 0.50 V, and the gate has 1.5 V. To which gate voltage do you go, so that the channel has half the resistance? The voltage at the drain is small.", "number": 2.5, "unit": "V", "hint": "Twice the voltage above the threshold.", "why": "1.5 V is 1.0 V above it. Twice as much is 2.0 V, so 2.5 V." },
+        { "ask": "Gate and channel of a MOSFET have a capacitance of 3.0 fF together. The gate is 0.80 V above the threshold. How much charge is in the channel, in femtocoulombs?", "number": 2.4, "unit": "fC", "hint": "$Q = C \\cdot (V_{GS} - V_\\text{th})$", "why": "3.0 fF · 0.80 V = 2.4 fC, about 15 000 electrons." },
+        { "ask": "The channel of a MOSFET has 400 Ω when the gate is 2.0 V above the threshold. How large is $k$ in mA/V²?", "number": 1.25, "unit": "mA/V²", "hint": "$k = \\frac{1}{R \\cdot (V_{GS} - V_\\text{th})}$", "why": "1 ÷ (400 Ω · 2.0 V) = 0.00125 A/V² = 1.25 mA/V²." },
+        { "ask": "What does a p-channel MOSFET need for a channel?", "options": ["A gate that is negative against its source", "A gate that is positive against its source", "A current into its gate"], "right": 0, "why": ["Everything is turned around: the body is n-type, and minus on the gate calls holes to the surface.", "That is the n-channel type. Here plus would keep the holes away.", "No MOSFET needs a steady current into the gate."] },
+        { "ask": "Two MOSFETs differ only in width: one is 5 times as wide. What is true at the same voltages?", "options": ["The wide one lets through 5 times the current", "Both let through the same current", "The wide one has 5 times the threshold"], "right": 0, "why": ["It is like 5 narrow ones side by side: $k$ is 5 times as large.", "The same voltages give the same charge for each area, and the wide one has more area.", "Width doesn't change the threshold in this model."] },
+        { "ask": "Why does no current flow from drain to source of an n-channel MOSFET when its gate is at 0 V?", "options": ["One of its two pn junctions blocks", "The oxide lies between source and drain", "Source and drain have no free electrons"], "right": 0, "why": ["n, p, n: whichever way the voltage points, one junction is in reverse.", "The oxide lies between the gate and the silicon.", "They are n-type and full of them. The p-type part between them is the barrier."] }
+      ],
+      "keep": "A voltage at the gate calls electrons to the surface, and above the threshold they form a channel that conducts.",
+      "sources": [
+        "C. Hu, Modern Semiconductor Devices for Integrated Circuits, chapter 5, sections 5.4 and 5.5: threshold, equation (5.4.3) and figure 5-8",
+        "Wikipedia, MOSFET, section on modes of operation"
+      ]
+    },
+    {
+      "id": "fet-regions",
+      "title": "Where the current stops growing",
+      "about": "Pull the drain until the channel closes at its end",
+      "minutes": 7,
+      "plain": "Triode region and saturation",
+      "also": ["pinch-off", "square law", "output characteristic", "ohmic region", "linear region", "active region", "drain current", "overdrive voltage", "i-v curve"],
+      "needs": ["fet-channel"],
+      "guess": {
+        "ask": "A MOSFET is switched on, and the voltage at its drain is raised more and more. What does the current do?",
+        "options": ["It rises at first, then it hardly changes", "It rises evenly, as in a resistor", "It rises faster and faster"],
+        "right": 0,
+        "then": "The drain takes away the voltage that holds the channel together at that end. Once the channel has closed there, more voltage brings hardly any more current."
+      },
+      "move": {
+        "visual": "engineering-fet-regions",
+        "say": "Pull the [e:point] to the right: the drain gets more voltage. Above, the [a:channel] is drawn lengthwise. The threshold is 1 V.",
+        "tasks": [
+          { "check": "edge", "ask": "Leave the gate at 3 V. Find the lowest drain voltage at which the channel is closed at its end.", "done": "2 V: there the gate has only 1 V more than the drain, and that is the threshold. The current is 2 mA." },
+          { "check": "on", "ask": "Pull the drain on to 5 V or more.", "done": "Still 2 mA. The voltage that came on top lies over the short gap at the end." },
+          { "check": "quarter", "ask": "Leave the drain there. Lower the gate until a quarter of the current is left.", "done": "2 V at the gate: 1 V above the threshold in place of 2 V. Half the voltage above it gives a quarter of the current." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The voltage along the [a:channel] rises from the source to the drain. So less is left above the threshold, and the channel gets thinner. $V_\\text{ov} = V_{GS} - V_\\text{th}$ is what is left at the source, the **overdrive voltage**.",
+          "**Triode region**, $V_{DS} < V_\\text{ov}$: the channel reaches from end to end. For small voltages it is a resistor, then the curve bends.",
+          "**Saturation**, $V_{DS} \\ge V_\\text{ov}$: the channel is **pinched off** at the drain. Electrons that reach its end are pulled across by the field, and how many come depends on the gate. On the [d:dashed edge] both formulas agree."
+        ],
+        "formula": [
+          "\\e{I_D} = k \\left( V_\\text{ov} V_{DS} - \\frac{V_{DS}^2}{2} \\right)",
+          "\\e{I_D} = \\frac{k}{2} V_\\text{ov}^2"
+        ],
+        "terms": [
+          ["First formula", "Triode region. $k$ is 1 mA/V² here"],
+          ["Second formula", "Saturation: the **square law**"]
+        ],
+        "more": [
+          "Some books write $K$ for half of this $k$. With bipolar transistors \"saturation\" means the opposite end: fully switched on.",
+          "Left out: in a real transistor the current still rises a little in saturation, since the channel gets shorter (channel-length modulation). In very short channels the electrons reach a top speed. Then saturation begins earlier, and the current grows with less than the square. The gap is drawn too long."
+        ]
+      },
+      "questions": [
+        { "ask": "An n-channel MOSFET has a threshold of 1.5 V, and its gate is at 4.0 V. From which drain voltage on is it in saturation? The source is at 0 V.", "number": 2.5, "unit": "V", "hint": "$V_{DS} = V_{GS} - V_\\text{th}$", "why": "4.0 V − 1.5 V = 2.5 V." },
+        { "ask": "A MOSFET has $k$ = 2.0 mA/V² and is 2.0 V above its threshold. The drain has 1.0 V. How large is the current in mA?", "number": 3, "unit": "mA", "hint": "1.0 V is less than 2.0 V: triode region.", "why": "$2.0 \\cdot (2.0 \\cdot 1.0 - \\frac{1.0^2}{2}) = 2.0 \\cdot 1.5 = 3.0$ mA." },
+        { "ask": "A MOSFET in saturation is 0.50 V above its threshold. By what factor does the current grow when it is 1.5 V above it, still in saturation?", "number": 9, "hint": "The square law.", "why": "Three times the overdrive voltage, and $3^2 = 9$." },
+        { "ask": "A MOSFET is in saturation, its channel pinched off at the drain. Why does a current still flow?", "options": ["Electrons at the end of the channel are pulled across the gap by the field", "The current goes around the gap through the gate", "The gap is filled with holes that carry the current"], "right": 0, "why": ["The gap has no channel, but a strong field toward the drain. Whatever arrives is swept across.", "The gate is insulated.", "The field in the gap drives holes away from the drain."] }
+      ],
+      "practice": [
+        { "ask": "A MOSFET has $k$ = 4.0 mA/V² and is 1.0 V above its threshold. The drain has 5.0 V. How large is the current in mA?", "number": 2, "unit": "mA", "hint": "5.0 V is more than 1.0 V: saturation.", "why": "$\\frac{4.0}{2} \\cdot 1.0^2 = 2.0$ mA." },
+        { "ask": "In saturation a MOSFET lets 8.0 mA through when it is 2.0 V above its threshold. How large is the current at 1.0 V above it, in mA?", "number": 2, "unit": "mA", "hint": "Half the overdrive voltage.", "why": "A quarter: 8.0 ÷ 4 = 2.0 mA." },
+        { "ask": "An n-channel MOSFET with a threshold of 1.0 V has its gate joined to its drain, and both are at 3.0 V. Its source is at 0 V. In which region is it?", "options": ["Saturation", "Triode region", "Switched off"], "right": 0, "why": ["$V_{DS}$ = 3.0 V is more than $V_{GS} - V_\\text{th}$ = 2.0 V. With gate and drain joined this is always so.", "For that the drain would have to be below 2.0 V.", "3.0 V at the gate is well above the threshold."] },
+        { "ask": "A MOSFET is used as a switch, and it is on. In which region should it work?", "options": ["Triode region, with a small voltage at the drain", "Saturation, with a large voltage at the drain", "Slightly below the threshold"], "right": 0, "why": ["There it is a small resistance, and little voltage is lost.", "There the current depends on the gate only, and a large voltage times the current becomes heat.", "There hardly any current flows."] },
+        { "ask": "A MOSFET has $k$ = 1.0 mA/V² and is 2.0 V above its threshold. How large is the current in mA right at the edge between triode region and saturation?", "number": 2, "unit": "mA", "hint": "There $V_{DS}$ is 2.0 V, and both formulas hold.", "why": "$\\frac{1.0}{2} \\cdot 2.0^2 = 2.0$ mA. The other one gives $4.0 - 2.0 = 2.0$ mA too." },
+        { "ask": "What makes a MOSFET in saturation useful for an amplifier?", "options": ["The gate sets the current, nearly whatever the drain voltage is", "The current follows the drain voltage and hardly the gate", "No voltage lies between drain and source"], "right": 0, "why": ["A small change at the gate becomes a change of current, and a resistor turns it into a larger voltage.", "It is the other way round.", "A certain voltage is needed there, or the transistor falls back into the triode region."] }
+      ],
+      "keep": "Once the channel is pinched off at the drain, the gate sets the current: it goes with the square of the voltage above the threshold.",
+      "sources": [
+        "C. Hu, Modern Semiconductor Devices for Integrated Circuits, chapter 6, section 6.6: equations (6.6.4) to (6.6.7) with m = 1, and section 6.9 on short channels",
+        "D. L. Lau, EE461g Introduction to Electronic Circuits, lecture 9, University of Kentucky: operating regions, and the example with 10 V and 1 kΩ"
+      ]
+    },
+    {
+      "id": "fet-switch",
+      "title": "Cool when off, cool when on",
+      "about": "Open a transistor slowly and find where it gets hot",
+      "minutes": 6,
+      "plain": "The MOSFET as a switch",
+      "also": ["power mosfet", "mosfet switch", "logic level mosfet", "load line", "on-resistance", "rds(on)", "transistor gets hot", "low-side switch", "heat sink"],
+      "needs": ["fet-regions", "power-and-kilowatt-hours"],
+      "guess": {
+        "ask": "A transistor switches a heater. When does the transistor itself get hottest?",
+        "options": ["When it is half open", "When it is fully open and the most current flows", "When it is off and has the full voltage"],
+        "right": 0,
+        "then": "Heat is voltage times current. Switched off there is no current, fully on hardly any voltage. Only in between it has a good deal of both."
+      },
+      "move": {
+        "visual": "engineering-fet-switch",
+        "say": "Pull the [b:gate] up. The areas on the right are powers: [d:the heater's] and [c:the transistor's]. The dashed yellow line marks the threshold.",
+        "tasks": [
+          { "check": "on", "ask": "Switch the heater fully on: 10 V at the gate.", "done": "Nearly all 12 V lie on the [d:heater], about 24 W. The transistor has a tenth of a volt or less, and stays below 0.2 W." },
+          { "check": "hot", "ask": "Find the gate voltage at which the [c:transistor] gets hottest.", "done": "6 W at the most, a little above the threshold. There it has half of the voltage and half of the current: the largest area under the dashed line." },
+          { "check": "low", "ask": "A small computer gives only 3.3 V. Get more than 20 W into the heater with 3.3 V or less.", "done": "It takes the transistor with the lower threshold. The other one has only begun to open at 3.3 V." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Heater and transistor share the 12 V. The same current $\\e{I}$ flows through both, so each gets a part of the power: its voltage times $\\e{I}$. The corner of the two areas moves along a straight line, the **load line**.",
+          "**Off**, no current flows. **On**, the transistor is in the triode region, a small resistance $R_\\text{on}$. Both times it makes little heat. On the way from one to the other it makes much more, so a switch should be quick.",
+          "The threshold is where a channel **begins**. To be fully on, the gate needs several volts more. Data sheets give the gate voltage for which $R_\\text{on}$ holds."
+        ],
+        "formula": [
+          "\\c{P} = V_{DS} \\cdot \\e{I}",
+          "\\c{P_\\text{on}} = R_\\text{on} \\cdot \\e{I}^2"
+        ],
+        "terms": [
+          ["Load line", "All pairs of voltage and current that the supply and the heater allow"],
+          ["Logic level", "Said of a MOSFET that is fully on with the voltage of a digital output"]
+        ],
+        "more": [
+          "Solved with the square law and $k$ = 4 A/V². Large real switches have a $k$ ten times that and more, so even less voltage is lost. The thresholds are examples: in real parts they scatter from one piece to the next, and fall as it gets warm, while $R_\\text{on}$ grows.",
+          "A motor or a coil in place of the heater needs a diode beside it, since its current doesn't stop at once: see \"[[supply-chopper]]\". The gate has to be charged for each switching: see \"[[fet-energy]]\"."
+        ]
+      },
+      "questions": [
+        { "ask": "A MOSFET that is fully on has $R_\\text{on}$ = 50 mΩ and carries 4.0 A. How much heat does it make, in watts?", "number": 0.8, "unit": "W", "hint": "$P = R_\\text{on} \\cdot I^2$", "why": "0.050 Ω · 16 A² = 0.80 W." },
+        { "ask": "A heater of 8.0 Ω and a MOSFET are in series on 24 V. The MOSFET is opened slowly. What is the most heat it makes on the way, in watts?", "number": 18, "unit": "W", "hint": "Half of the voltage and half of the largest current.", "why": "12 V · 1.5 A = 18 W. The heater gets 72 W when the switch is fully on." },
+        { "ask": "A MOSFET has a threshold of 3 V. Its data sheet gives $R_\\text{on}$ for 10 V. Somebody puts 3.3 V on its gate to switch a large lamp. What happens?", "options": ["The lamp stays dim, because the channel has only begun to open", "The lamp is fully on, because 3.3 V is more than 3 V", "The MOSFET stays fully off"], "right": 0, "why": ["0.3 V above the threshold give a small current. It is made to be fully on at 10 V.", "The threshold is where the channel begins, not where the switch is fully on.", "It is above the threshold, so a little current flows."] },
+        { "ask": "A lamp is dimmed by a MOSFET that is switched on and off 1000 times a second. Why does the MOSFET stay cooler than one that is held half open?", "options": ["It is nearly always either fully on or fully off", "No current flows through it at all", "The lamp takes over its heat"], "right": 0, "why": ["In both states voltage times current is small. Only in the short moments between them is it large.", "While it is on, the lamp's full current flows through it.", "Each part makes its own heat, from its own voltage and the current."] }
+      ],
+      "practice": [
+        { "ask": "A MOSFET carries 10 A, and 0.20 V lie between its drain and source. How much heat does it make, in watts?", "number": 2, "unit": "W", "hint": "Voltage times current.", "why": "0.20 V · 10 A = 2.0 W." },
+        { "ask": "A heater and a MOSFET are in series on 12 V. At this moment the current is 1.5 A, and the heater has 9.0 V. How much heat does the MOSFET make, in watts?", "number": 4.5, "unit": "W", "hint": "What is left of the 12 V lies on the MOSFET.", "why": "3.0 V · 1.5 A = 4.5 W." },
+        { "ask": "The current through a MOSFET that is fully on doubles. By what factor does its heat grow, if $R_\\text{on}$ stays the same?", "number": 4, "hint": "$R_\\text{on} \\cdot I^2$", "why": "$2^2 = 4$." },
+        { "ask": "In the data sheet of a MOSFET you look for the gate voltage that switches it fully on. Which line tells you?", "options": ["The one that gives $R_\\text{on}$ and the gate voltage it holds for", "The one that gives the threshold voltage", "The one that gives the highest drain voltage"], "right": 0, "why": ["There the maker says at which gate voltage the small resistance was measured.", "At the threshold only a tiny current flows, often a fraction of a milliampere.", "That one says what the part can block when it is off."] },
+        { "ask": "A heater of 10 Ω is switched by a MOSFET on 20 V. At what voltage across the MOSFET does it make the most heat?", "number": 10, "unit": "V", "hint": "Half of the supply.", "why": "10 V, with 1.0 A: 10 W. With more or less voltage the product is smaller." },
+        { "ask": "A MOSFET switches slowly, because its gate is charged through a large resistor. What gets worse?", "options": ["It gets warmer, since it is half open for longer", "Its resistance when fully on grows for good", "The supply voltage falls"], "right": 0, "why": ["Each switching passes the hot place between off and on, and slowly means more heat each time.", "That depends on the gate voltage it reaches in the end, which is the same.", "The resistor at the gate has nothing to do with the supply of the load."] }
+      ],
+      "keep": "A transistor as a switch makes little heat when it is fully off or fully on, and much more in between.",
+      "sources": [
+        "D. L. Lau, EE461g Introduction to Electronic Circuits, lecture 9, University of Kentucky: load line and the three regions with a resistor",
+        "Wikipedia, MOSFET, section on modes of operation"
+      ]
+    },
+    {
+      "id": "fet-gate",
+      "title": "One pulls up, the other down",
+      "about": "Wire four transistors so that they never fight",
+      "minutes": 7,
+      "plain": "CMOS gates",
+      "also": ["cmos", "nand", "nor", "inverter", "pmos", "pull-up network", "pull-down network", "complementary", "logic gate from transistors"],
+      "needs": ["fet-channel", "switches-and-gates"],
+      "guess": {
+        "ask": "A gate on a chip holds its output at 1 for an hour. How much current does it take for that, in the ideal case?",
+        "options": ["None", "A small one, all the time", "A large one, since a 1 needs energy"],
+        "right": 0,
+        "then": "Its output is joined to plus, and the way to ground is blocked. So no current runs through. Real transistors leak a little."
+      },
+      "move": {
+        "visual": "engineering-fet-gate",
+        "say": "The two upper transistors conduct when their input is 0, the lower ones when it is 1. Tap a row to see it, and wire each pair below.",
+        "tasks": [
+          { "check": "nand", "ask": "Wire the lower pair so that no row is a [c:short] any more.", "done": "The output is 0 only when both inputs are 1. This is a NAND gate." },
+          { "check": "nor", "ask": "Now make a gate whose output is 1 only when both inputs are 0.", "done": "A NOR gate: the same four transistors, with the two ways of wiring swapped." },
+          { "check": "open", "ask": "Put both pairs in series, and pick a row where nothing holds the output.", "done": "With two different inputs neither pair conducts. The output isn't 0 and isn't 1: it is left open." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The lower transistors are n-channel: a 1 at the [b:gate] opens them. The upper ones, drawn with a circle, are **p-channel**: a 0 opens them. One of each is the smallest gate, **NOT**: a 1 joins the output to ground, and a 0 joins it to plus.",
+          "With two inputs the pairs have to be opposites. Where one is **in series** (A **and** B), the other is **side by side** (A **or** B). Then in each row of the table exactly one of the two pairs conducts.",
+          "So no current runs from plus to ground while nothing changes. This is **CMOS**, and most digital chips are built with it."
+        ],
+        "formula": [
+          "\\text{NAND: } \\text{out} = \\text{not } (A \\text{ and } B)",
+          "\\text{NOR: } \\text{out} = \\text{not } (A \\text{ or } B)"
+        ],
+        "terms": [
+          ["CMOS", "Complementary MOS: n-channel and p-channel together"],
+          ["Short", "Both pairs conduct: a current runs from plus to ground"]
+        ],
+        "more": [
+          "Here a transistor either conducts or blocks. In a real gate an input between 0 and 1 opens both a little, so for a moment during each change a small current runs through. And each transistor that blocks leaks a little.",
+          "n-channel transistors pass a 0 well and a 1 badly, p-channel ones the other way round. So they sit below and above, and such a gate always turns something around: an AND is a NAND with a NOT behind it. Holes move less freely than electrons, and two p-channel transistors in series make a NOR slower. That is one reason why NAND is used more often."
+        ]
+      },
+      "questions": [
+        { "ask": "In a CMOS NAND gate with two inputs, one input is 0 and the other is 1. What is the output?", "options": ["1, because one of the upper transistors conducts", "0, because one of the lower transistors conducts", "Open, because the inputs differ"], "right": 0, "why": ["The upper two are side by side, so one is enough. The lower two are in series, and one of them blocks.", "The lower two are in series. One alone doesn't lead to ground.", "In a gate that is wired right the output is never left open."] },
+        { "ask": "How many transistors does a CMOS NAND gate with 3 inputs have?", "number": 6, "hint": "Each input goes to one above and one below.", "why": "3 n-channel ones in series and 3 p-channel ones side by side." },
+        { "ask": "In a CMOS gate the lower transistors are in series. How are the upper ones wired?", "options": ["Side by side", "In series too", "It makes no difference"], "right": 0, "why": ["If the lower ones need A and B, the upper ones have to conduct when A or B is missing.", "Then some inputs would leave the output open.", "Wired in the same way, some inputs would give a short or an open output."] },
+        { "ask": "Why does a CMOS chip take much less current when its clock is stopped?", "options": ["Each gate then blocks the way from plus to ground", "Its transistors all switch off", "Its supply voltage falls to zero"], "right": 0, "why": ["What is left is leakage. Charge flows only when something switches.", "Each output is still held at 0 or 1 by transistors that are on.", "The voltage stays, or the chip would lose what it has stored."] }
+      ],
+      "practice": [
+        { "ask": "How many transistors does an AND with two inputs need, if it is built as a CMOS NAND with a CMOS NOT behind it?", "number": 6, "hint": "NAND: 4. NOT: one of each kind.", "why": "4 + 2 = 6." },
+        { "ask": "A CMOS NOR gate has two inputs. For how many of the 4 combinations of inputs is the output 1?", "number": 1, "hint": "Its upper transistors are in series.", "why": "Only when both inputs are 0 do both upper ones conduct." },
+        { "ask": "A CMOS NAND gate has 4 inputs. For how many of the 16 combinations of inputs is its output 0?", "number": 1, "hint": "Its lower transistors are in series.", "why": "Only when all 4 inputs are 1 do all 4 conduct." },
+        { "ask": "The input of a CMOS inverter is at half of the supply voltage. What happens, if the thresholds are well below that?", "options": ["Both conduct a little, from plus to ground", "Both are off, and no current flows", "The input is taken as a clear 1"], "right": 0, "why": ["Each has more than its threshold. So inputs shouldn't be left in between.", "For that, half of the supply would have to be below both thresholds.", "It is neither a clear 0 nor a clear 1. Small disturbances can tip it either way."] },
+        { "ask": "What opens a p-channel transistor in a CMOS gate, whose source is at plus?", "options": ["A 0 at its gate", "A 1 at its gate", "A current into its gate"], "right": 0, "why": ["Then its gate is negative against the source, and holes form the channel.", "Then gate and source have the same voltage, and there is no channel.", "The gate is insulated. It needs a voltage."] },
+        { "ask": "Both pairs of a CMOS gate conduct at once, by a fault. What is the result?", "options": ["A large current from plus to ground, and no clear output", "An output of 1, since plus is stronger", "An output that is left open"], "right": 0, "why": ["It is a short circuit through the transistors. The output lies somewhere between.", "Neither side wins by rule: it depends on their resistances.", "Open means that neither pair conducts."] }
+      ],
+      "keep": "In a CMOS gate either the upper transistors or the lower ones conduct, never both, so holding a 0 or a 1 takes almost no current.",
+      "sources": [
+        "C. Hu, Modern Semiconductor Devices for Integrated Circuits, chapter 6, section 6.7: CMOS inverter, and figure 6-21 with the NAND gate",
+        "Wikipedia, CMOS, sections on inversion, duality and the NAND gate"
+      ]
+    },
+    {
+      "id": "fet-energy",
+      "title": "Why switching costs energy",
+      "about": "Fill a wire with charge and empty it again",
+      "minutes": 6,
+      "plain": "Dynamic power of a chip",
+      "also": ["cv2f", "dynamic power", "switching power", "switching energy", "why do chips get hot", "clock speed and heat", "undervolting", "power consumption of cmos", "activity factor"],
+      "needs": ["fet-gate", "capacitor-fills"],
+      "guess": {
+        "ask": "A chip gets a supply of half the voltage and does the same number of switchings. How much energy does that take?",
+        "options": ["A quarter", "Half", "The same"],
+        "right": 0,
+        "then": "Half the voltage moves only half the charge into each wire, and each bit of charge brings half the energy. Together a quarter."
+      },
+      "move": {
+        "visual": "engineering-fet-energy",
+        "say": "Pull the [b:input] down to 0 and wait until the [d:wire] is full. Then pull it up again. The bars count the energy.",
+        "tasks": [
+          { "check": "cycle", "ask": "With 1.0 V: fill the wire once and empty it again.", "done": "The supply gave 1 fJ for each filling. Now all of it is [c:heat]: half came from the filling, half from the emptying." },
+          { "check": "half", "ask": "Do the same with a supply of 0.5 V.", "done": "0.25 fJ for a filling and an emptying: a quarter." },
+          { "check": "slow", "ask": "Still with 0.5 V, take the narrow transistors. Fill and empty the wire once more.", "done": "It takes longer, and costs the same: 0.25 fJ. The resistance of the transistors doesn't matter." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The wire behind a gate, and the gates it leads to, are a small capacitor $C$. To make a 1, the upper transistor fills it: the supply moves the charge $C V$ and gives the energy $\\b{C V^2}$.",
+          "Only half of that is [d:stored]. The other half became [c:heat] in the upper transistor. To make a 0, the lower one empties the wire, and the stored half becomes heat too.",
+          "A chip has very many wires, and in each beat of the **clock** $f$ only a part $\\alpha$ of them is filled. That gives its **dynamic power**."
+        ],
+        "formula": [
+          "\\b{E} = C \\cdot V^2",
+          "P = \\alpha \\cdot C \\cdot V^2 \\cdot f"
+        ],
+        "terms": [
+          ["$\\alpha$", "Activity: which part of the capacitance is filled in each beat"],
+          ["1 fJ", "A millionth of a billionth of a joule. 1 fF · (1 V)² = 1 fJ"]
+        ],
+        "more": [
+          "An example: a billion wires of 1 fF, each filled 100 million times a second from 1 V, make 100 W. The wire has 1 fF here, the narrow transistors have 4 times the resistance, and time runs many billion times too slowly. The transistors are taken as resistors. With the square law the curve is different, and the energy the same.",
+          "Left out: the short moment in which both transistors conduct, and **leakage**, which flows all the time and can be a large part of the total. Less voltage also makes transistors slower. That is why it can't be lowered at will."
+        ]
+      },
+      "questions": [
+        { "ask": "A wire on a chip has 2.0 fF and is filled from 1.5 V. How much energy does the supply give for one filling, in femtojoules?", "number": 4.5, "unit": "fJ", "hint": "$E = C V^2$", "why": "2.0 fF · 2.25 V² = 4.5 fJ." },
+        { "ask": "An output drives 50 pF at 5.0 V, and is filled and emptied a million times a second. How much power does that take, in milliwatts?", "number": 1.25, "unit": "mW", "hint": "$P = C V^2 f$", "why": "$50 \\cdot 10^{-12} \\cdot 25 \\cdot 10^6 = 1.25 \\cdot 10^{-3}$ W." },
+        { "ask": "A wire on a chip is filled through a transistor with half the resistance. What happens to the heat of one filling?", "options": ["It stays the same", "It halves", "It doubles"], "right": 0, "why": ["Twice the current for half the time: $\\frac{1}{2} C V^2$ in both cases.", "The resistance is smaller, but the current is larger, and it counts squared.", "The current doubles, but only for half as long and through half the resistance."] },
+        { "ask": "A processor has little to do. It lowers its clock to 0.5 times and its voltage to 0.8 times what they were. What part of its dynamic power is left?", "number": 0.32, "hint": "The voltage counts squared.", "why": "$0.5 \\cdot 0.8^2 = 0.32$. With the slower clock alone it would be 0.5." }
+      ],
+      "practice": [
+        { "ask": "A chip's dynamic power is 80 W at 1.0 V. How large is it at 0.50 V with the same clock, in watts?", "number": 20, "unit": "W", "hint": "The voltage counts squared.", "why": "80 W ÷ 4 = 20 W." },
+        { "ask": "A wire of 3.0 fF was filled to 1.0 V. How much energy is stored in it, in femtojoules?", "number": 1.5, "unit": "fJ", "hint": "$\\frac{1}{2} C V^2$", "why": "Half of 3.0 fJ. The other half became heat while it was filled." },
+        { "ask": "A chip has 20 nF in all its wires together. In each beat a tenth of it is filled, from 1.0 V, at 2.0 GHz. How large is the dynamic power in watts?", "number": 4, "unit": "W", "hint": "$\\alpha C V^2 f$", "why": "$0.1 \\cdot 20 \\cdot 10^{-9} \\cdot 1 \\cdot 2.0 \\cdot 10^9 = 4.0$ W." },
+        { "ask": "A capacitor of a wire is filled from a supply through a transistor. Where does half of the supply's energy go at once?", "options": ["Into heat in the transistor", "Back into the supply", "Into the gate of the transistor"], "right": 0, "why": ["The charge starts with the full voltage of the supply, and the wire has less until it is full. The difference is lost in the transistor.", "Nothing flows back in this circuit.", "The gate has its own small charge, from the gate before it."] },
+        { "ask": "A part of a chip isn't needed for a while, so its clock is switched off but its supply stays on. What does it still cost?", "options": ["Only the leakage", "As much as before", "Half of the dynamic power"], "right": 0, "why": ["With no switching, $f$ or $\\alpha$ is zero. Leakage needs only the voltage.", "The dynamic part is gone.", "Without switching there is no dynamic power at all."] },
+        { "ask": "The wires of a chip get shorter in a newer design, so that $C$ is 0.70 of what it was. Voltage, clock and activity stay. What part of the dynamic power is left?", "number": 0.7, "hint": "$P$ is in proportion to $C$.", "why": "0.70, since $C$ stands in the formula once." }
+      ],
+      "keep": "Each time a wire is filled and emptied, the energy C·V² becomes heat, however fast the transistors are. Half the voltage costs a quarter.",
+      "sources": [
+        "C. Hu, Modern Semiconductor Devices for Integrated Circuits, chapter 6, section 6.7.3: power consumption, equation (6.7.6)",
+        "Wikipedia, CMOS, section on power: switching and leakage"
+      ]
+    }
+  ]
+}
