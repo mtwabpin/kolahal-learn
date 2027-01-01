@@ -585,7 +585,8 @@ class Stage {
       if (finger !== null) return;
       finger = e.pointerId;
       try { box.setPointerCapture(finger); } catch { /* a finger that is gone already */ }
-      [from, start] = [at(), [e.clientX, e.clientY]];
+      // A copy: at() may give the drawing's own list, and to() then changes it.
+      [from, start] = [[...at()], [e.clientX, e.clientY]];
       // Two fingers can hold two things: held is over when the last one lets go. A first finger starts anew.
       if (e.isPrimary || !this.fingers) this.fingers = new Set();
       this.fingers.add(finger);
