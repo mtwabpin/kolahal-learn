@@ -1,0 +1,544 @@
+{
+  "id": "fast-cpu",
+  "title": "Inside a fast processor",
+  "about": "How it works on many instructions at once, and what it guesses",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "fast-pipeline",
+      "title": "An assembly line for instructions",
+      "about": "Cut the work into pieces, and see what sets the pace",
+      "minutes": 5,
+      "plain": "Pipelining",
+      "also": ["pipeline", "instruction pipeline", "clock rate", "clock speed", "gigahertz", "throughput and latency", "pipeline stages", "superpipelining"],
+      "needs": ["small-processor"],
+      "guess": {
+        "ask": "A processor works like an assembly line, with five instructions in it at once. What gets better by this?",
+        "options": ["Each instruction is done in less time", "More instructions are finished each second", "The program needs fewer instructions"],
+        "right": 1,
+        "then": "A single instruction even takes a little longer. But one is finished at each tick, and the ticks are short."
+      },
+      "move": {
+        "visual": "computers-fast-pipeline",
+        "say": "All the work on an instruction takes 600 picoseconds. Pull the [e:cut]: while #2 is in the first piece, #1 is in the second.",
+        "tasks": [
+          { "check": "half", "ask": "Make the ticks as short as one cut allows.", "done": "Both pieces take 300 ps. The [c:longest piece] sets the tick, and 20 ps come on top to keep its result." },
+          { "check": "five", "ask": "Use four cuts, and get a tick of 150 ps or less.", "done": "Up to five instructions are in work at the same moment, and one is finished at each tick." },
+          { "check": "none", "ask": "Take all cuts away. How long does one instruction take now, and how many are finished?", "done": "One instruction takes 620 ps, less than with the cuts. But only 4 are finished in the same time." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The work on an instruction goes through many gates, one after another. In a **pipeline** it is cut into **stages**, and each stage hands its result on at a tick of the clock. Then it is free for the next instruction.",
+          "The tick has to be long enough for the [c:longest stage], and for keeping the result. So equal pieces are best. Cuts don't make a single instruction quicker, as each one costs a little. They let more instructions be [e:in work at once]."
+        ],
+        "formula": ["\\text{tick} = \\c{\\text{longest stage}} + 20 \\text{ ps}", "n \\text{ instructions} = (\\text{stages} + n - 1) \\cdot \\text{tick}"],
+        "terms": [
+          ["Stage", "One piece of a pipeline. It works on one instruction at a time"],
+          ["Picosecond", "A millionth of a millionth of a second. Light goes 0.3 mm in it"]
+        ],
+        "more": [
+          "The times are invented, but of a usual size. A small classic pipeline has five stages: fetch, read the registers, calculate, memory, write. Many processors have 10 to 20. Real work can't be cut at every place.",
+          "More stages don't help without end: each costs its 20 ps, and there is more to throw away when something goes wrong (see \"[[fast-branch]]\"). A shorter tick also makes a chip hotter."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The stages of a pipeline take 200, 350 and 250 ps, and keeping a result takes 20 ps. How long is a tick?",
+          "number": 370,
+          "unit": "ps",
+          "hint": "Every stage gets the same time. Which one needs the most?",
+          "why": "The longest stage takes 350 ps, and 20 ps come on top: 370 ps. The other stages wait for a part of the tick."
+        },
+        {
+          "ask": "A pipeline has 5 stages and a tick of 200 ps. After how many ps are 10 instructions finished?",
+          "number": 2800,
+          "unit": "ps",
+          "hint": "The first one takes 5 ticks. Then one is finished at each tick.",
+          "why": "5 ticks for the first and 9 more for the others: 14 · 200 = 2800 ps."
+        },
+        {
+          "ask": "One stage of five is made twice as fast. It wasn't the longest one. What changes?",
+          "options": ["The ticks get shorter", "Nothing, the longest stage still sets the tick", "Each instruction skips one stage"],
+          "right": 1,
+          "why": ["For this the longest stage would have to get faster.", "The faster stage is ready earlier, and waits.", "All instructions go through all stages."]
+        },
+        {
+          "ask": "The work on an instruction is cut into more stages, all equally long. How long does one instruction take then?",
+          "options": ["A little longer", "Exactly as long", "Much less time"],
+          "right": 0,
+          "fixed": true,
+          "hint": "What does each cut cost?",
+          "why": "The work stays the same, and at each cut the result has to be kept, which takes some time."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A laundry has a washing machine (40 min), a dryer (40 min) and a table for folding (40 min). Each can work on another load. After how many minutes are 4 loads finished?",
+          "number": 240,
+          "unit": "min",
+          "hint": "The first load takes 3 steps. Then one is finished every 40 minutes.",
+          "why": "3 + 3 = 6 steps of 40 minutes: 240. One load after another would take 4 · 120 = 480 minutes."
+        },
+        {
+          "ask": "A processor finishes one instruction at each tick, and a tick takes 250 ps. How many billion instructions does it finish each second? (1 s is 1000 billion ps.)",
+          "number": 4,
+          "unit": "billion",
+          "hint": "How many times does 250 go into 1000?",
+          "why": "1000 billion ÷ 250 = 4 billion."
+        },
+        {
+          "ask": "800 ps of work are cut into 4 equal stages. Keeping a result takes 20 ps. How long does one instruction take from start to end?",
+          "number": 880,
+          "unit": "ps",
+          "hint": "First work out one tick.",
+          "why": "A tick is 800 ÷ 4 + 20 = 220 ps, and the instruction takes 4 of them: 880 ps. Without cuts it would be 820 ps."
+        },
+        {
+          "ask": "How many instructions at most are in a simple pipeline with 7 stages at the same moment?",
+          "number": 7,
+          "hint": "Each stage has one.",
+          "why": "Each stage works on another instruction, so 7. Processors with several pipelines side by side have more."
+        },
+        {
+          "ask": "600 ps of work are cut in two. Which cut gives the shortest tick?",
+          "options": ["100 and 500 ps", "200 and 400 ps", "300 and 300 ps"],
+          "right": 2,
+          "why": ["The tick would have to last for the 500 ps.", "The tick would have to last for the 400 ps.", "The longest piece is as short as it can be."]
+        },
+        {
+          "ask": "Why doesn't anybody build a pipeline with 1000 stages?",
+          "options": ["Keeping the results would take more time than the work", "Programs have fewer than 1000 instructions", "A clock can only count up to 100"],
+          "right": 0,
+          "why": ["Each stage would do next to nothing, and still cost the same to end.", "Programs run billions of them.", "A clock only ticks. Counting isn't its job."]
+        }
+      ],
+      "keep": "A pipeline doesn't make an instruction quicker. It lets many be in work at once, and the longest stage sets the pace.",
+      "sources": ["Wikipedia, Instruction pipelining", "Wikipedia, Classic RISC pipeline"]
+    },
+    {
+      "id": "fast-hazard",
+      "title": "One that waits for the other",
+      "about": "Put five lines in an order in which none has to wait",
+      "minutes": 5,
+      "plain": "Data hazards and forwarding",
+      "also": ["data hazard", "forwarding", "bypassing", "pipeline stall", "pipeline bubble", "load-use", "instruction scheduling", "reorder instructions", "read after write"],
+      "needs": ["fast-pipeline"],
+      "guess": {
+        "ask": "The same five lines of a program are put in another order, with the same result. Can this make them faster?",
+        "options": ["No, it is the same work", "Yes, if a line no longer waits for the one right before it", "Yes, short lines have to come first"],
+        "right": 1,
+        "then": "A result isn't there at once. If something else can be done in between, no time is lost."
+      },
+      "move": {
+        "visual": "computers-fast-hazard",
+        "say": "**F**etch, **R**ead, **C**alculate, **M**emory, **W**rite: a line goes through all five. [c:Dots] are waits, and the [e:arrows] show a result on its way.",
+        "tasks": [
+          { "check": "short", "ask": "Choose **Shortcut**: a result goes directly to where it is needed.", "done": "A line needn't wait for W any more. But what is loaded comes only after M: a line that needs it right after the load still waits once." },
+          { "check": "slow", "ask": "Choose **Write, then read** again. Pull a line to another place, so that it takes 12 cycles.", "done": "3 waits are left in place of 6. While one line loads, another that doesn't need the result can work." },
+          { "check": "nine", "ask": "Now lose no cycle at all: use a good order and the shortcut.", "done": "Both loads come first. While one loads, the other begins, and x is calculated when a is there. Only both together take away all waits of these five lines." }
+        ]
+      },
+      "name": {
+        "text": [
+          "In a pipeline a line starts before the one before it is finished. If it needs that result, it has to [c:wait]: the stages behind it stand still, and a **bubble** goes through the pipeline. This is a **data hazard**.",
+          "Two things help. A [e:shortcut] in the chip gives a result to the next calculation before it is written (**forwarding**). And the lines can be put in another order, as long as each still comes after those whose results it uses. Compilers do this, and large processors do it themselves while they run."
+        ],
+        "formula": "\\text{cycles for 5 lines} = 5 + 4 + \\text{waits}",
+        "terms": [
+          ["Cycle", "One tick of the clock"],
+          ["Forwarding", "Giving a result on as soon as it is there. Also called bypassing"]
+        ],
+        "more": [
+          "This is the classic pipeline of textbooks, with one line at a time. Here a register can be written and read in the same cycle. \"load\" gets a number from memory, which is taken to be near, in a cache. If it isn't, the wait is not one cycle but hundreds.",
+          "`x = a + 1` stands for one instruction that works with registers."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Five stages and the shortcut. The result of a load can be used after one wait, all others at once. How many cycles do these lines take?",
+          "code": ["load p", "q = p + 1", "r = q + 1"],
+          "number": 8,
+          "hint": "Without waits it would be 5 + 2. Where is a wait?",
+          "why": "3 lines take 5 + 2 = 7 cycles. q needs p right after the load: one wait. r needs q, which comes by the shortcut. 7 + 1 = 8."
+        },
+        {
+          "ask": "A pipeline has the shortcut, so a loaded number can be used after one wait. Which line can be moved between the first two, so that the second doesn't wait and all results stay the same?",
+          "code": ["load a", "b = a + 1", "c = b + 1", "d = e + 1"],
+          "options": ["c = b + 1", "d = e + 1", "None of them"],
+          "right": 1,
+          "why": ["It needs b, which wouldn't be there yet.", "It uses nothing that is made here, and nobody here needs d.", "There is one: look for a line that uses nothing from the others."]
+        },
+        {
+          "ask": "What does the shortcut (forwarding) do?",
+          "options": ["It leaves out an instruction that isn't needed", "It gives a result to the next calculation before it is written", "It makes the memory answer faster"],
+          "right": 1,
+          "why": ["All instructions are done.", "The number is there after the calculation. Writing it down can wait.", "What is loaded still comes when it comes."]
+        },
+        {
+          "ask": "Why can't the shortcut take away the wait right after a load?",
+          "options": ["The number isn't in the processor yet", "Loads aren't allowed to use it", "The number is too large for it"],
+          "right": 0,
+          "why": ["It comes out of memory one stage later than the calculation would need it.", "They use it too, one cycle later.", "The size of a number makes no difference here."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A pipeline with 5 stages runs 100 instructions, and 20 times there is a wait of one cycle. How many cycles does it take?",
+          "number": 124,
+          "hint": "The first takes 5 cycles, then one is finished in each cycle, and the waits come on top.",
+          "why": "5 + 99 + 20 = 124."
+        },
+        {
+          "ask": "Every fifth instruction of a program is followed by a wait of one cycle. How many cycles does an instruction take on average, in a long program?",
+          "number": 1.2,
+          "hint": "How many cycles do five instructions take?",
+          "why": "Five instructions take 5 + 1 = 6 cycles. 6 ÷ 5 = 1.2."
+        },
+        {
+          "ask": "Which two lines may swap places without changing any result?",
+          "code": ["1  a = 5", "2  b = a + 1", "3  c = 7"],
+          "options": ["1 and 2", "2 and 3", "None"],
+          "right": 1,
+          "why": ["Line 2 needs the a of line 1.", "Line 3 uses nothing of line 2, and line 2 nothing of line 3.", "Two of them have nothing to do with each other."]
+        },
+        {
+          "ask": "You write two lines in your program in an order that makes the processor wait. Who can repair this, without you?",
+          "options": ["The compiler or the processor", "The memory", "Nobody, the order is fixed"],
+          "right": 0,
+          "why": ["Both may change the order, as long as the results are the same.", "It gives and takes numbers, and doesn't know the program.", "Only the results have to be as if the order were kept."]
+        },
+        {
+          "ask": "Without the shortcut, a line that needs the result of the one right before it waits 2 cycles. The program is a row of 4 such lines, each needing the one before. How many cycles are lost to waiting?",
+          "number": 6,
+          "hint": "The first line waits for nobody.",
+          "why": "Three of the four lines wait, 2 cycles each: 6."
+        },
+        {
+          "ask": "While one line waits in the pipeline, what do the lines right behind it do, if they are kept in order?",
+          "options": ["They wait as well", "They overtake it", "They are deleted"],
+          "right": 0,
+          "why": ["There is only one way through, and it is taken.", "In a pipeline that keeps the order nobody can.", "They go on as soon as the one before them does."]
+        }
+      ],
+      "keep": "A line that needs a result has to wait for it. Shortcuts and a good order of the lines fill the gap.",
+      "sources": ["Wikipedia, Classic RISC pipeline", "Wikipedia, Hazard (computer architecture)", "Cornell University, CS 3410: Pipelining (slides)"]
+    },
+    {
+      "id": "fast-branch",
+      "title": "Guessing at the fork",
+      "about": "Sort numbers or mix them, and count the wrong guesses",
+      "minutes": 5,
+      "plain": "Branch prediction",
+      "also": ["branch prediction", "branch predictor", "misprediction", "why is a sorted array faster", "two-bit counter", "saturating counter", "control hazard", "speculative execution", "branchless"],
+      "needs": ["fast-pipeline", "if-else-parcels"],
+      "guess": {
+        "ask": "A program adds up all numbers over 50 in a long list. Is it faster if the list is sorted?",
+        "options": ["No, it looks at every number in both cases", "It can be much faster, as the processor guesses better", "It is slower, as the large ones come last"],
+        "right": 1,
+        "then": "At each \"is it over 50?\" the processor guesses before it knows. In a sorted list its guesses are nearly all right."
+      },
+      "move": {
+        "visual": "computers-fast-branch",
+        "say": "`if (x > 50) sum = sum + x` runs for each bar. The processor guesses yes or no before it knows. Pull the bars with your finger.",
+        "tasks": [
+          { "check": "sorted", "ask": "Sort them.", "done": "At most two guesses are wrong, where the small numbers end. The counter follows, and is sure again." },
+          { "check": "one", "ask": "Pull one of the last bars down below the line, but not the very last.", "done": "The one that is out of line is guessed wrong, the one after it right. A single surprise doesn't change a sure mind." },
+          { "check": "worst", "ask": "Now trick the counter: get 13 or more wrong.", "done": "Nearly each time it has changed to one answer, the other one comes. Here a coin would guess better." }
+        ]
+      },
+      "name": {
+        "text": [
+          "At an `if` a program goes one way or the other. The pipeline can't wait until this is known, as it would run empty. So the processor **guesses** and goes on. If the guess was right, no time was lost. If it was [c:wrong], what was begun is thrown away.",
+          "It guesses from what happened before at this place. The [e:counter] here has four states: each yes moves it up, each no moves it down. From a \"strong\" state it takes two surprises to change the guess."
+        ],
+        "formula": "\\text{lost} = \\c{\\text{wrong guesses}} \\cdot 15 \\text{ cycles}",
+        "terms": [
+          ["Branch", "A place where a program goes one way or another, such as an `if` or the end of a loop"],
+          ["Misprediction", "A wrong guess. It costs 10 to 20 cycles on many processors, and 15 here"]
+        ],
+        "more": [
+          "Mixed orders here are picked so that 6 to 10 of 16 guesses are wrong, as in about three of four by chance. Real processors also remember patterns, so they soon learn \"yes, no, yes, no\". They can't learn chance.",
+          "Compilers can turn such a line into one without a fork. Then the order makes no difference. Many forks in programs can be guessed well: a loop that goes around 1000 times says \"go on\" nearly each time."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A program comes to forks 1000 times. 4% of the guesses are wrong, and each of these costs 15 cycles. How many cycles are lost?",
+          "number": 600,
+          "hint": "How many guesses are wrong?",
+          "why": "4% of 1000 are 40, and 40 · 15 = 600."
+        },
+        {
+          "ask": "A counter with four states stands at \"strong yes\". The fork goes: yes, no, yes, yes. How many guesses are wrong?",
+          "number": 1,
+          "hint": "Where is the counter after the no?",
+          "why": "Only the no is guessed wrong. After it the counter stands at \"weak yes\", and still guesses yes."
+        },
+        {
+          "ask": "Which of these forks is the hardest to guess?",
+          "options": ["Is this die roll over 3?", "Is this the last of 1000 rounds of the loop?", "Is this age over 200?"],
+          "right": 0,
+          "why": ["Yes and no come by chance, half and half. No rule can do better than half.", "999 times the answer is no.", "The answer is always no."]
+        },
+        {
+          "ask": "What happens with the work that was begun after a wrong guess?",
+          "options": ["It is thrown away", "It is kept for later", "It makes the result wrong"],
+          "right": 0,
+          "why": ["The results aren't handed in, and the processor starts again at the fork.", "It belongs to a way that the program didn't go.", "The program never gets to see it. Only time is lost."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A counter with four states stands at \"strong no\". The fork goes: yes, yes, yes, yes. How many guesses are wrong?",
+          "number": 2,
+          "hint": "Strong no, weak no, weak yes, strong yes: where is it after each yes?",
+          "why": "It guesses no twice. After two times yes it stands at \"weak yes\", and is right from then on."
+        },
+        {
+          "ask": "A processor finishes one instruction in each cycle. Of 100 instructions 20 are forks, 1 of which is guessed wrong, and this costs 15 cycles. How many cycles do 100 instructions take on average?",
+          "number": 115,
+          "hint": "100 cycles without mistakes. What comes on top?",
+          "why": "100 + 1 · 15 = 115. One wrong guess in 20 makes the program 15% slower."
+        },
+        {
+          "ask": "A list of 10 000 numbers is mixed, half of them over 50. An `if` asks for each whether it is over 50. About how many guesses are wrong?",
+          "options": ["About 50", "About 500", "About 5000"],
+          "right": 2,
+          "fixed": true,
+          "hint": "What can you know about the next number in a mixed list?",
+          "why": "In a list without any order the guesses are right half of the time, whatever the rule."
+        },
+        {
+          "ask": "A longer pipeline has more stages between the guess and the moment when the answer is known. What does this do to a wrong guess?",
+          "options": ["It costs more cycles", "It costs fewer cycles", "It happens less often"],
+          "right": 0,
+          "why": ["More was begun in the meantime, and all of it is thrown away.", "It would be fewer with a shorter pipeline.", "How often depends on the rule for guessing, and on the program."]
+        },
+        {
+          "ask": "Why do processors guess at all, when a wrong guess costs so much?",
+          "options": ["Waiting would cost time at every fork", "Guesses are always right", "Programs need some chance"],
+          "right": 0,
+          "why": ["A right guess costs nothing. Since most are right, much is gained.", "They aren't. But there are far more right ones.", "The result of a program doesn't depend on guesses."]
+        },
+        {
+          "ask": "A loop runs 9 rounds and then ends. The guess \"another round\" is made each time. How many of the 10 guesses are right?",
+          "number": 9,
+          "hint": "Which one is wrong?",
+          "why": "Only the last one is wrong, when the loop ends. 9 of 10 are right."
+        }
+      ],
+      "keep": "A processor guesses which way a program goes. What has an order is guessed well, and each wrong guess costs time.",
+      "sources": ["Wikipedia, Branch predictor", "Paul Kocher and others, Spectre Attacks: Exploiting Speculative Execution, section II: Branch Prediction"]
+    },
+    {
+      "id": "fast-out-of-order",
+      "title": "Out of order, back in order",
+      "about": "Pull the clock while later lines overtake a slow one",
+      "minutes": 5,
+      "plain": "Out-of-order execution",
+      "also": ["out of order execution", "ooo", "reorder buffer", "instruction window", "retire", "commit", "tomasulo", "superscalar", "instruction level parallelism"],
+      "needs": ["fast-hazard"],
+      "guess": {
+        "ask": "The first line of a program waits long for memory. What does a large processor do with the lines after it?",
+        "options": ["They wait, as the order counts", "It does those that don't need the first one", "It leaves out the slow line"],
+        "right": 1,
+        "then": "What has all it needs can be done. The results are then handed in by the order of the program, so the program gets the same numbers as line by line."
+      },
+      "move": {
+        "visual": "computers-fast-out-of-order",
+        "say": "Pull the [e:clock]. At most two lines work at once. `load a` takes long, as its number is far away.",
+        "tasks": [
+          { "check": "early", "ask": "Find a moment when three later lines are done and can't be handed in yet.", "done": "b, y and z are ready, but `load a` comes before them. So their results are kept back, and don't count yet." },
+          { "check": "one", "ask": "Let the processor look at 1 line only, and pull the clock to its end.", "done": "Each line now waits until the one before is handed in. That takes 23 cycles in place of 13." },
+          { "check": "least", "ask": "What is the smallest number of lines to look at that is as fast as all 6?", "done": "Four: then `y = b · 3` can begin early. With three it would be 16 cycles." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A large processor looks at many instructions at once, in a [e:window]. One that has all the numbers it needs may [b:work], even while an older one still waits. This is **out-of-order execution**.",
+          "The results are [d:handed in] by the order of the program, oldest first (**retiring**). One that is done too early waits. So a program sees everything as if it had run line by line. If a line fails, or a guess at a fork was wrong, all that comes after it can still be thrown away."
+        ],
+        "terms": [
+          ["Window", "The instructions that a processor looks at together, from the oldest one that isn't handed in yet"],
+          ["Retire", "To hand in a result for good. Also called commit"]
+        ],
+        "more": [
+          "The cycles are those of a small model, with two lines at work and two handed in per cycle. Real windows have hundreds of instructions. A number from memory can take some 200 cycles, and even a large window is often full before that.",
+          "The place where results wait is called the reorder buffer. Several instructions can also use the same register for different things. The processor then gives each one a place of its own, so that they don't get in each other's way. A program on another core can sometimes notice a changed order: see \"[[memory-ready]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "`load a` takes very long. Which of the other lines can be done meanwhile?",
+          "code": ["load a", "b = a + 1", "c = d + 1", "e = b + c"],
+          "options": ["b = a + 1", "c = d + 1", "e = b + c"],
+          "right": 1,
+          "why": ["It needs a.", "It needs only d, which is there.", "It needs b, and b needs a."]
+        },
+        {
+          "ask": "These lines take 8, 1, 3 and 1 cycles. The processor looks at all of them, and has room for all to work at once. After how many cycles is the last one done?",
+          "code": ["load a    (8)", "b = a + 1 (1)", "c = d · d (3)", "e = b + c (1)"],
+          "number": 10,
+          "hint": "Which lines wait for which? Look for the longest row.",
+          "why": "a, then b, then e: 8 + 1 + 1 = 10. c is done after 3 cycles, beside them. One after another it would be 13."
+        },
+        {
+          "ask": "A later line is done, but an older one isn't. Why is its result not handed in at once?",
+          "options": ["The older one could still fail", "Results are handed in by their size", "The program has ended by then"],
+          "right": 0,
+          "why": ["Then it must be as if the later one had never run.", "Their order is that of the program.", "It goes on, and will see the result in its turn."]
+        },
+        {
+          "ask": "In which program does a large window help the least?",
+          "options": ["Each line needs the result of the line before", "No line needs another one", "Every second line needs the one before"],
+          "right": 0,
+          "why": ["There is nothing that could be done early, however far it looks.", "Here it helps most.", "Each pair can still run beside the other pairs."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Four lines take 5 cycles each, and none needs another. The processor can do two at once. After how many cycles are all done?",
+          "number": 10,
+          "hint": "How many lines are done after 5 cycles?",
+          "why": "Two after 5 cycles, and the other two after 10."
+        },
+        {
+          "ask": "A line waits 200 cycles for memory. The processor takes 4 new instructions into its window in each cycle, and the window has room for 400. After how many cycles is it full?",
+          "number": 100,
+          "hint": "How many times does 4 go into 400?",
+          "why": "400 ÷ 4 = 100 cycles. For the other 100 nothing new can come in."
+        },
+        {
+          "ask": "Lines 1, 2 and 3 are done in the order 3, 1, 2. In which order are they handed in?",
+          "options": ["3, 1, 2", "1, 2, 3", "All when the window is full"],
+          "right": 1,
+          "why": ["This is the order in which they worked.", "Line 3 waits until 1 and 2 are handed in.", "Each goes as soon as all older ones are gone."]
+        },
+        {
+          "ask": "In a kitchen soup cooks for 30 minutes, and bread is cut in 2. Somebody cuts the bread while the soup cooks, and serves the soup first. What is this like?",
+          "options": ["Work out of order, results in order", "A wrong guess", "A longer pipeline"],
+          "right": 0,
+          "why": ["The bread is done early, and waits for its turn.", "Nobody guessed anything.", "No work was cut into smaller pieces."]
+        },
+        {
+          "ask": "In line 5 a program divides by 0, and the processor stops it there. Lines 6 and 7 are done already. What does the program see?",
+          "options": ["Lines 1 to 4 are done, 6 and 7 never ran", "Lines 6 and 7 are done, and 5 isn't", "Nothing of it was done"],
+          "right": 0,
+          "why": ["6 and 7 weren't handed in, and are thrown away.", "This can't be seen, as they are handed in only after line 5.", "1 to 4 come before the error, and were handed in."]
+        },
+        {
+          "ask": "Three lines take 6, 2 and 4 cycles. The second needs the first, the third needs nothing. All can work at once. After how many cycles is everything done?",
+          "number": 8,
+          "hint": "Which two lines stand in a row?",
+          "why": "First and second: 6 + 2 = 8. The third is done after 4."
+        }
+      ],
+      "keep": "Whatever has all it needs is done early. The results are handed in by the order of the program.",
+      "sources": ["Wikipedia, Out-of-order execution", "Paul Kocher and others, Spectre Attacks: Exploiting Speculative Execution, section II: Out-of-order Execution"]
+    },
+    {
+      "id": "fast-left-behind",
+      "title": "What a wrong guess leaves behind",
+      "about": "Measure eight boxes, and find the one that was near",
+      "minutes": 5,
+      "plain": "Side channels (Spectre)",
+      "also": ["spectre", "meltdown", "side channel", "cache timing", "speculative execution", "transient execution", "processor vulnerability", "microcode update", "cpu security"],
+      "needs": ["fast-branch", "fast-out-of-order"],
+      "guess": {
+        "ask": "A processor guessed wrong and threw all results away. Is everything as if it had never guessed?",
+        "options": ["Yes, a wrong guess leaves nothing", "No, what it fetched from memory is still near", "No, the wrong results stay in the program"],
+        "right": 1,
+        "then": "The results are gone. But what was fetched stays in the cache, and a later look at the time can show this."
+      },
+      "move": {
+        "visual": "computers-fast-left-behind",
+        "say": "The processor read a secret number from 0 to 7 by a wrong guess, and dropped it. Pull the [e:point] over the boxes: each is fetched and timed.",
+        "tasks": [
+          { "check": "found", "ask": "Find the box that was near already.", "done": "It took 4 cycles, and others take 200. The number was dropped, and still its box tells which one it was." },
+          { "check": "clean", "ask": "Let the processor **Wait** at the fork, and measure all 8 boxes.", "done": "All take 200 cycles, so nothing was read ahead. The price is 200 cycles of waiting at the fork." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **cache** is a small, fast memory in the processor. It keeps what was fetched last. When a guess was wrong, its results are thrown away, but [d:what it brought into the cache] stays. That changes no result, only how long the next fetch takes.",
+          "Time can be measured. So a program may find out something that it was never allowed to read. Such a way around is a **side channel**. This one was made known in 2018 as Spectre, and it concerned processors of several makers."
+        ],
+        "terms": [
+          ["Cache", "A small memory close to the processor, for what was used last"],
+          ["Side channel", "A way in which something leaks out that isn't a result: time, power, sound"]
+        ],
+        "more": [
+          "This is a model of the principle. 4 and 200 cycles are typical sizes, and real measurements have a lot of noise. Here a fetched box stays near, so only the first time of each counts.",
+          "Protection: programs with secrets make the processor wait at forks that matter, or make sure that a wrong guess can't reach beyond a list. Several browsers keep each site in a process of its own. Newer processors separate more. For a person it means: install updates."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A box in the cache takes 4 cycles, one in memory 200. Eight boxes are fetched once each, and one of them was in the cache. How many cycles does it take together?",
+          "number": 1404,
+          "hint": "How many come from memory?",
+          "why": "7 · 200 + 4 = 1404."
+        },
+        {
+          "ask": "After a wrong guess, what is NOT put back as it was?",
+          "options": ["The registers", "The content of the cache", "The place in the program"],
+          "right": 1,
+          "why": ["The results of the guess are dropped.", "It changes no result, so it was long thought to be harmless.", "The program goes on with the right way at the fork."]
+        },
+        {
+          "ask": "Why isn't guessing turned off everywhere?",
+          "options": ["Programs would become much slower", "It can't be turned off anywhere", "Without guesses the results would be wrong"],
+          "right": 0,
+          "why": ["So programs wait only at the forks where a secret is near.", "There are instructions that make a processor wait.", "Guesses only save time. The results are the same."]
+        },
+        {
+          "ask": "Which of these is a side channel too?",
+          "options": ["A light in a window shows that somebody is at home", "Somebody tells a friend the password", "A letter is read by the one it was sent to"],
+          "right": 0,
+          "why": ["Nobody said it, and still it can be known from something beside.", "That is the direct way.", "That is what a letter is for."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "You fetch the same box twice in a row. The first time takes 200 cycles. What about the second time?",
+          "options": ["It is much faster", "It takes 200 cycles again", "It is slower"],
+          "right": 0,
+          "why": ["The box is in the cache now, unless it was pushed out meanwhile.", "Then there would be no cache.", "A box that was fetched is near, not further away."]
+        },
+        {
+          "ask": "A processor does 3 billion cycles each second. How many cycles go by in 100 nanoseconds (100 billionths of a second)?",
+          "number": 300,
+          "hint": "How many cycles are there in one nanosecond?",
+          "why": "3 cycles in each nanosecond, so 3 · 100 = 300. Waiting for memory costs about that much."
+        },
+        {
+          "ask": "90 of 100 fetches find their number in the cache and take 4 cycles. The other 10 take 200. How many cycles does a fetch take on average?",
+          "number": 23.6,
+          "hint": "Add up all 100 fetches first.",
+          "why": "90 · 4 + 10 · 200 = 2360 cycles for 100 fetches: 23.6 on average."
+        },
+        {
+          "ask": "A program checks a password letter by letter, and stops at the first wrong one. Why is this a risk?",
+          "options": ["The time shows how many letters were right", "The password is shown on the screen", "Letters are easier to read than digits"],
+          "right": 0,
+          "why": ["Each right letter makes the check a little longer. Good programs always compare all of them.", "The program shows nothing. The time is what tells.", "This has nothing to do with how it is checked."]
+        },
+        {
+          "ask": "What can an ordinary person do about holes like Spectre?",
+          "options": ["Install the updates of the system and the browser", "Turn off the cache by hand", "Use the computer only at night"],
+          "right": 0,
+          "why": ["The makers have built in ways around it, and they come with updates.", "The computer would be very slow, and there is mostly no switch for it.", "The time of day changes nothing."]
+        },
+        {
+          "ask": "A guess was wrong. Meanwhile the processor had fetched something from memory. Which trace is left?",
+          "options": ["A wrong number in a file", "Something in the cache", "A message on the screen"],
+          "right": 1,
+          "why": ["Nothing of a wrong guess is ever written to a file.", "What was fetched is still near. It shows in no result, only in how long a later fetch takes.", "Programs don't notice a wrong guess."]
+        }
+      ],
+      "keep": "A wrong guess is undone, but what it fetched stays in the cache. Time can tell what no result tells.",
+      "sources": ["Paul Kocher and others, Spectre Attacks: Exploiting Speculative Execution", "Linux kernel documentation: Spectre Side Channels"]
+    }
+  ]
+}
