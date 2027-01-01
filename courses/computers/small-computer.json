@@ -1,0 +1,961 @@
+{
+  "id": "small-computer",
+  "title": "Build a small computer",
+  "about": "Memory, orders, a bus, a loop and a call, on a machine with 16 cells",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "small-word",
+      "title": "One row answers",
+      "about": "Write a number into one word of a small memory",
+      "minutes": 5,
+      "plain": "Address decoder",
+      "also": [
+        "random access memory",
+        "ram",
+        "how does memory work",
+        "memory cell",
+        "word line",
+        "write enable",
+        "decoder",
+        "memory address",
+        "address lines"
+      ],
+      "needs": [
+        "binary-lamps",
+        "switches-and-gates"
+      ],
+      "guess": {
+        "ask": "A memory has millions of places. How does it find the one with a given number?",
+        "options": [
+          "It looks through them from the start",
+          "The number itself switches on that one place",
+          "It keeps a list of what is where"
+        ],
+        "right": 1,
+        "then": "The bits of the address go to all rows at once, and the gates are wired so that one row answers. Nothing is searched, so it makes hardly any difference where the place is."
+      },
+      "move": {
+        "visual": "computers-small-word",
+        "say": "This memory has eight words of four bits. Tap the [b:address bits] and follow the yellow lines: a row stays in as long as its digits agree.",
+        "tasks": [
+          {
+            "check": "five",
+            "ask": "Choose word 5 with the three [b:address bits].",
+            "done": "5 is 101. Each bit leaves half of the rows that were still in: 8, 4, 2, 1."
+          },
+          {
+            "check": "nine",
+            "ask": "Now write 9 into word 5.",
+            "done": "The [a:bits to write] stand at every row. Only the chosen row took them."
+          },
+          {
+            "check": "both",
+            "ask": "Write 6 into word 2. Word 5 has to keep its 9.",
+            "done": "When the 6 was written, word 5 wasn't chosen. So it kept its bits while others passed by."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A memory is a row of numbered **words**, each with the same number of bits. The number of a word is its [b:address]. An **address decoder** has a gate for each word, which gives 1 only if all address bits fit.",
+          "The [a:bits to write] go to all words on the same wires. Only the chosen word takes them, and only at the moment of **Write**. For reading it is the other way around: only the chosen word puts its bits on the wires.",
+          "So nothing is searched, and every word is reached in the same way. That is why it is called random access: any word, in any order."
+        ],
+        "formula": "\\text{words} = 2^{\\b{\\text{address bits}}}",
+        "terms": [
+          [
+            "Word",
+            "The bits that a memory gives or takes together"
+          ],
+          [
+            "Address decoder",
+            "Gates that turn the bits of an address into one line that is on"
+          ]
+        ],
+        "more": [
+          "In a large memory the gates aren't all in one column. A part of the address chooses a row, another part a few places in that row. Then it does matter a little whether a row is open already.",
+          "What a single cell is made of is in \"[[cells-latch]]\" and \"[[cells-leak]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A memory has 4 address bits. How many words can it have?",
+          "number": 16,
+          "hint": "Each further bit doubles the number of words.",
+          "why": "2 · 2 · 2 · 2 = 16 words, with the addresses 0 to 15."
+        },
+        {
+          "ask": "A memory chip has 256 words. How many address bits does it need at least?",
+          "number": 8,
+          "hint": "How many times do you have to double, from 1 to 256?",
+          "why": "2 to the power of 8 is 256."
+        },
+        {
+          "ask": "The bits to write lie at all words of a memory at once. Why don't all words take them?",
+          "options": [
+            "Only the word with this address is switched to take them",
+            "The other words are full",
+            "The bits are used up by the first word"
+          ],
+          "right": 0,
+          "why": [
+            "The decoder gives a 1 to one word only.",
+            "A word always has bits in it. Writing puts others in their place.",
+            "A voltage on a wire can be read by many, and stays."
+          ]
+        },
+        {
+          "ask": "A memory gets one more address bit. What does this change?",
+          "options": [
+            "It can have one more word",
+            "It can have twice as many words",
+            "Each word can have one more bit"
+          ],
+          "right": 1,
+          "why": [
+            "Each address so far now exists twice, with a 0 and with a 1 in front.",
+            "All old addresses exist twice, with a 0 and with a 1 in front.",
+            "How wide a word is doesn't depend on the address."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The address bits of a memory are 1 1 0, and the left one is worth the most. Which word is chosen? Answer as a normal number.",
+          "number": 6,
+          "hint": "The bits are worth 4, 2 and 1.",
+          "why": "4 + 2 + 0 = 6."
+        },
+        {
+          "ask": "A memory has 10 address bits, and each word has 8 bits. How many words does it have?",
+          "number": 1024,
+          "hint": "Double 1 ten times.",
+          "why": "2 to the power of 10 is 1024. The 8 bits in each word play no part in this."
+        },
+        {
+          "ask": "A memory has 16 words of 8 bits. How many bits does it keep in all?",
+          "number": 128,
+          "hint": "Each word has 8 bits.",
+          "why": "16 · 8 = 128."
+        },
+        {
+          "ask": "In a memory with 32 words, the first address bit is known. How many words are still possible?",
+          "number": 16,
+          "hint": "Half of all addresses begin with a 0, the other half with a 1.",
+          "why": "Each bit leaves half: 32 ÷ 2 = 16."
+        },
+        {
+          "ask": "Word 3 of a memory has 12. You write 7 into word 3. What about the 12?",
+          "options": [
+            "It moves on to word 4",
+            "It is gone",
+            "It is kept under the 7"
+          ],
+          "right": 1,
+          "why": [
+            "Nothing moves. Word 4 wasn't chosen.",
+            "A word holds one number. The new one takes its place.",
+            "The same cells hold the 7 now, and have no second layer."
+          ]
+        },
+        {
+          "ask": "Which of these is like an address decoder?",
+          "options": [
+            "A librarian who walks along the shelf and reads each title",
+            "A row of doors, each with a lock that opens for one number, and the number is sent to all at once",
+            "A list that is sorted by size"
+          ],
+          "right": 1,
+          "why": [
+            "That is a search, and it takes longer for a book at the end.",
+            "All locks get the number at the same time, and one opens.",
+            "A sorted list still has to be looked through."
+          ]
+        }
+      ],
+      "keep": "An address goes to all words of a memory at once, and only the word that it fits gives or takes its bits.",
+      "sources": [
+        "Wikipedia, Address decoder",
+        "Wikipedia, Random-access memory"
+      ]
+    },
+    {
+      "id": "small-orders",
+      "title": "Numbers that are orders",
+      "about": "Pull a point over all orders that eight bits can be",
+      "minutes": 5,
+      "plain": "Machine code and opcodes",
+      "also": [
+        "machine code",
+        "machine language",
+        "opcode",
+        "operand",
+        "instruction encoding",
+        "instruction set",
+        "stored program",
+        "assembly language",
+        "what does a cpu read"
+      ],
+      "needs": [
+        "small-processor",
+        "binary-lamps"
+      ],
+      "guess": {
+        "ask": "A cell of a memory has the bits 0010 0110. Is this a number, or an order to the processor?",
+        "options": [
+          "A number, as orders are kept elsewhere",
+          "An order, as it starts with 0",
+          "It depends on what the processor uses it for"
+        ],
+        "right": 2,
+        "then": "The bits are the same. If the counter leads to the cell, they are carried out. If an order asks for the cell, they are a number."
+      },
+      "move": {
+        "visual": "computers-small-orders",
+        "say": "A cell has eight bits. The [a:left half] can stand for an order, the [b:right half] for a cell. Pull the point over the map, and watch the bits and the number.",
+        "tasks": [
+          {
+            "check": "add",
+            "ask": "Pull the point to the order ADD 6.",
+            "done": "ADD is 2, which is 0010. With cell 6 behind it, the same bits are the number 2 · 16 + 6 = 38."
+          },
+          {
+            "check": "number",
+            "ask": "Now find the number 63. Which order is it?",
+            "done": "SUB 15, the end of a row. One more would be 64, which is STORE 0: the left half has gone up by 1."
+          },
+          {
+            "check": "bits",
+            "ask": "Find the point with the bits 0101 0101.",
+            "done": "JUMP 5, or 85. Both halves are 5, and each half means something else."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A processor doesn't read words such as ADD, only bits. Here the [a:left four bits] say what to do (the **opcode**), and the [b:right four] say with which cell. This is **machine code**. The words are for people, and a program called an assembler turns them into bits.",
+          "A cell doesn't say whether it has an order or a number. What the counter leads to is **carried out**. What an order asks for is **calculated with**. So one memory can keep both, and a program can be loaded, copied and sent like any other data."
+        ],
+        "formula": "\\text{number} = 16 \\cdot \\a{\\text{order}} + \\b{\\text{cell}}",
+        "terms": [
+          [
+            "Opcode",
+            "The part of an instruction that says what to do"
+          ],
+          [
+            "Assembler",
+            "A program that turns words such as ADD 6 into machine code"
+          ]
+        ],
+        "more": [
+          "This computer and its list of orders are made up for this chapter, in the style of small teaching computers with 16 cells of 8 bits. Each kind of real processor has its own list, and on many of them an instruction is longer than 8 bits.",
+          "STOP and RETURN need no cell, so their right half doesn't matter. JUMPZ is explained in \"[[small-jump-zero]]\", CALL and RETURN in \"[[small-way-back]]\".",
+          "As a mistake can make a processor carry out data, systems mark parts of the memory as not to be carried out."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a small computer an order is a number: 16 · the order + the cell. LOAD is order 1. Which number is LOAD 9?",
+          "number": 25,
+          "hint": "Put 1 and 9 into the rule.",
+          "why": "16 · 1 + 9 = 25."
+        },
+        {
+          "ask": "In a small computer an order is a number: 16 · the order + the cell. A cell has the number 74. Which cell does this order use?",
+          "number": 10,
+          "hint": "How many times does 16 go into 74, and what is left?",
+          "why": "74 = 4 · 16 + 10. So it is order 4, with cell 10."
+        },
+        {
+          "ask": "A program has an error: its counter runs on into cells where numbers are kept. What does a small computer without any protection do?",
+          "options": [
+            "It carries out the numbers as orders",
+            "It notices that they are numbers and stops",
+            "It skips them"
+          ],
+          "right": 0,
+          "why": [
+            "The bits look the same, so it does whatever order they stand for.",
+            "It can't see a difference. Real systems need an extra mark for this.",
+            "To skip them it would have to know that they are no orders."
+          ]
+        },
+        {
+          "ask": "Four bits say which order is meant. How many different orders can there be at most?",
+          "number": 16,
+          "hint": "Each bit has two values.",
+          "why": "2 · 2 · 2 · 2 = 16."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The left four bits are the order: 0001 LOAD, 0010 ADD, 0011 SUB. The right four are the cell. What is 0011 0100?",
+          "options": [
+            "ADD 4",
+            "SUB 4",
+            "SUB 8"
+          ],
+          "right": 1,
+          "why": [
+            "ADD is 0010.",
+            "0011 is SUB, and 0100 is 4.",
+            "8 would be 1000 on the right."
+          ]
+        },
+        {
+          "ask": "In a small computer an order is the number 16 · the order + the cell. A program adds 1 to the number of ADD 6. To which cell does the order lead now?",
+          "number": 7,
+          "hint": "What happens to the right half?",
+          "why": "The right half goes up by 1: ADD 7. Early programs went through lists in this way."
+        },
+        {
+          "ask": "The eight bits of an order are divided: 3 for the order, 5 for the cell. How many cells can be reached?",
+          "number": 32,
+          "hint": "Only the 5 bits count here.",
+          "why": "2 to the power of 5 is 32. In exchange there are only 8 orders."
+        },
+        {
+          "ask": "Which number is 0100 0001, if the bits are worth 128, 64, 32, 16, 8, 4, 2 and 1?",
+          "number": 65,
+          "hint": "Add up what the two ones are worth.",
+          "why": "64 + 1 = 65."
+        },
+        {
+          "ask": "What does an assembler do?",
+          "options": [
+            "It turns words such as ADD 6 into bits",
+            "It adds numbers in the processor",
+            "It puts the parts of a computer together"
+          ],
+          "right": 0,
+          "why": [
+            "Each line becomes one instruction in machine code.",
+            "That is done by gates.",
+            "The name sounds like it, but it is a program."
+          ]
+        },
+        {
+          "ask": "Why can a program be sent over a network like a picture?",
+          "options": [
+            "Both are rows of bits",
+            "Programs are turned into pictures first",
+            "Networks know all orders of a processor"
+          ],
+          "right": 0,
+          "why": [
+            "What the bits are for is decided by the one who uses them.",
+            "Nothing of this kind is needed.",
+            "A network passes bits on, whatever they mean."
+          ]
+        }
+      ],
+      "keep": "An order is a number like any other. Whether it is carried out depends on whether the counter leads to it.",
+      "sources": [
+        "Simon Fraser University, CMPT 150: The SAP-1 and introduction to instructions (lecture notes), parts III and IV",
+        "Wikipedia, Machine code"
+      ]
+    },
+    {
+      "id": "small-bus",
+      "title": "One gives, one takes",
+      "about": "Carry an addition over the bus, tick by tick",
+      "minutes": 6,
+      "plain": "Bus and control signals",
+      "also": [
+        "computer bus",
+        "data bus",
+        "fetch cycle",
+        "memory address register",
+        "instruction register",
+        "accumulator",
+        "alu",
+        "control unit",
+        "microcode",
+        "register transfer",
+        "data path"
+      ],
+      "needs": [
+        "small-processor",
+        "small-orders"
+      ],
+      "guess": {
+        "ask": "A processor carries out ADD 6, which adds the number in cell 6. How many ticks of the clock does this take in a small computer with one bus?",
+        "options": [
+          "One, as it is one order",
+          "Several, as its values take turns on the bus",
+          "None, as the adding is done by gates"
+        ],
+        "right": 1,
+        "then": "The bus carries one value at a time. Address, order, address again, number and result each need it."
+      },
+      "move": {
+        "visual": "computers-small-bus",
+        "say": "All parts share one [e:bus]. Pull the knob of a part onto another part: the first gives its value, the second takes it. That is one tick.",
+        "tasks": [
+          {
+            "check": "fetch",
+            "ask": "Fetch the first order: pull the **counter** to the **address**, then the **memory** to the **instruction**.",
+            "done": "The order from cell 0 is in the instruction now. The counter has gone on to 1 by itself."
+          },
+          {
+            "check": "load",
+            "ask": "Carry out LOAD 5: the **instruction** gives its 5 to the **address**. Then the **memory** gives to A.",
+            "done": "20 came from cell 5 into A. Each time, one part gave and one took."
+          },
+          {
+            "check": "add",
+            "ask": "**Fetch** the next order. Carry out ADD 6: its number has to go to B, then the sum to A.",
+            "done": "A has 42. The gates of the sum always add A and B, and their result only had to be fetched."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **bus** is a bundle of wires that all parts share. At each tick of the clock, one part puts its value on it and another takes it. Two that give at once would spoil each other's bits.",
+          "The **control unit** says who gives and who takes. You did its work here. It reads the left half of the [a:instruction] and sends the right signals tick by tick. **Fetch** is the same for every order, and what follows depends on the order. For ADD 6 it is: instruction to address, memory to [d:B], sum to [d:A]."
+        ],
+        "terms": [
+          [
+            "Bus",
+            "Wires that several parts share, for one value at a time"
+          ],
+          [
+            "Control unit",
+            "The part that says at each tick who gives and who takes"
+          ],
+          [
+            "Register A",
+            "The place for the number that is being worked with"
+          ]
+        ],
+        "more": [
+          "The same parts are in teaching computers that people build from a few dozen chips. The instruction gives only its right half, the cell. Here the counter goes on in the tick that fetches the order. In some designs it gets a tick of its own.",
+          "You could also pull values that no order asks for. A real control unit sends only what is fixed for its orders. Fast processors have many ways side by side, and work on several orders at once: \"[[fast-pipeline]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Why does the number for ADD go into register B first, and not directly from the memory to the adder in a computer with one bus?",
+          "options": [
+            "The bus is needed for the result later, so the number has to be kept",
+            "B is faster than the memory",
+            "A number can only be added once it has been copied twice"
+          ],
+          "right": 0,
+          "why": [
+            "Without B the number would be gone as soon as the bus carries the sum.",
+            "That may be, but it isn't what the place is needed for.",
+            "One copy is enough."
+          ]
+        },
+        {
+          "ask": "In a small computer with one bus, fetching takes 2 ticks. LOAD needs 2 more, ADD 3 more and STORE 2 more. How many ticks does this program take?",
+          "code": [
+            "LOAD 5",
+            "ADD 6",
+            "STORE 7"
+          ],
+          "number": 13,
+          "hint": "Count 2 ticks for fetching at each line.",
+          "why": "4 + 5 + 4 = 13."
+        },
+        {
+          "ask": "What happens if two parts put different values on the same bus at the same moment?",
+          "options": [
+            "Both values arrive, one after the other",
+            "The wires can't show both, so the value is spoiled",
+            "The larger value wins"
+          ],
+          "right": 1,
+          "why": [
+            "A wire has one voltage at a time. To come one after the other they need two ticks.",
+            "One pulls a wire to 1, the other to 0. That may even harm them.",
+            "A bus doesn't compare anything."
+          ]
+        },
+        {
+          "ask": "In a small computer, which step is the same for every order?",
+          "options": [
+            "Fetching the order from the memory",
+            "Bringing the sum to A",
+            "Writing into the memory"
+          ],
+          "right": 0,
+          "why": [
+            "Only then does the control unit know which order it is.",
+            "Only orders that calculate do this.",
+            "Only an order such as STORE does this."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In a small computer with one bus, ADD takes 5 ticks, the fetching included. The clock makes 1000 ticks each second. How many ADDs can it do in a second?",
+          "number": 200,
+          "hint": "How many times does 5 go into 1000?",
+          "why": "1000 ÷ 5 = 200."
+        },
+        {
+          "ask": "A has 30, and B has 12. The sum is carried to A, and right after that once more. What does A have then?",
+          "number": 54,
+          "hint": "After the first time, A is a different number. The sum changes with it.",
+          "why": "30 + 12 = 42, and then 42 + 12 = 54. B still has its 12."
+        },
+        {
+          "ask": "In a small computer, which two steps carry out STORE 7, after it was fetched? A is the register with the number.",
+          "options": [
+            "Instruction gives 7 to the address, then A gives to the memory",
+            "Instruction gives 7 to A, then A gives to the memory",
+            "Memory gives to A, then A gives to the address"
+          ],
+          "right": 0,
+          "why": [
+            "First which cell, then what goes into it.",
+            "Then the 7 itself would be written, and the number in A would be lost.",
+            "That would load a number, and take it for an address."
+          ]
+        },
+        {
+          "ask": "One part puts a value on the bus. How many others could take it at the same tick?",
+          "options": [
+            "Only one",
+            "As many as are told to"
+          ],
+          "right": 1,
+          "why": [
+            "Taking is only looking at the voltage. It leaves it as it is.",
+            "All see the same voltage. Only giving has to be left to one."
+          ]
+        },
+        {
+          "ask": "Fetching takes 2 ticks. In a program of 6 lines, the lines need 15 more ticks together for carrying them out. How many ticks is that in all?",
+          "number": 27,
+          "hint": "Each line is fetched once.",
+          "why": "6 · 2 + 15 = 27."
+        },
+        {
+          "ask": "What does the control unit of a processor do?",
+          "options": [
+            "It calculates the sums of numbers",
+            "It says who gives and who takes at each tick",
+            "It keeps the program while it runs"
+          ],
+          "right": 1,
+          "why": [
+            "That is done by the adder.",
+            "It turns an order into a row of such signals.",
+            "The program is in the memory."
+          ]
+        }
+      ],
+      "keep": "On a bus one part gives and others take, tick by tick. An order is a short row of such steps.",
+      "sources": [
+        "Simon Fraser University, CMPT 150: The SAP-1 and introduction to instructions (lecture notes), parts III and IV",
+        "Wikipedia, Bus (computing)"
+      ]
+    },
+    {
+      "id": "small-jump-zero",
+      "title": "Jump if zero",
+      "about": "Make a machine that can only add multiply",
+      "minutes": 5,
+      "plain": "Conditional jump",
+      "also": [
+        "conditional branch",
+        "conditional jump",
+        "branch if zero",
+        "zero flag",
+        "loop in assembly",
+        "multiply by adding",
+        "repeated addition",
+        "how loops work",
+        "jz"
+      ],
+      "needs": [
+        "small-processor",
+        "loop-turtle"
+      ],
+      "guess": {
+        "ask": "A processor can add, take away and jump, but not multiply. Can it still work out 9 · 3?",
+        "options": [
+          "No, it needs gates for multiplying",
+          "Yes, if it adds 9 three times and counts",
+          "Only if the program has a line for each time"
+        ],
+        "right": 1,
+        "then": "A loop adds the same number again, counts down, and ends when the count is 0."
+      },
+      "move": {
+        "visual": "computers-small-jump-zero",
+        "say": "Each round adds the number once and counts down by 1. The line at the right shows where the counter is. Pull the [b:goal] of JUMPZ: it jumps only if the register is 0.",
+        "tasks": [
+          {
+            "check": "stop",
+            "ask": "The program never ends. Pull the [b:goal] of JUMPZ to the line where it should go on when the count is 0.",
+            "done": "At 0 it leaves the loop and stops. By then it has added the number as many times as the count said: it has multiplied."
+          },
+          {
+            "check": "few",
+            "ask": "Set number and count so that 27 comes out, with as few steps as you can.",
+            "done": "9 added 3 times takes 27 steps, by chance the same number as the result. 3 added 9 times would take 75."
+          },
+          {
+            "check": "zero",
+            "ask": "Set the count to 0.",
+            "done": "The result is 0, as it should be. The test comes before the adding, so not even one round is done."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "**JUMPZ** looks at the register. If it has 0, the program goes on at the [b:goal]. If not, it goes on with the next line. This is how a processor decides: it has the choice between two next lines.",
+          "With a jump back and a jump out, a few lines can be repeated as many times as a number says. An `if` or a `while` of a language usually becomes jumps like these. And what a processor has no order for, such as multiplying here, can be done by a loop."
+        ],
+        "formula": "\\text{steps} = 8 \\cdot \\text{count} + 3",
+        "terms": [
+          [
+            "Conditional jump",
+            "A jump that is done only if something is true"
+          ],
+          [
+            "Loop",
+            "Lines that are repeated, here until the count is 0"
+          ]
+        ],
+        "more": [
+          "Cell 12 starts with 0, and cell 15 has a 1, for counting down. Numbers have 8 bits, so a result over 255 would start again from 0.",
+          "The processors of phones and computers multiply with gates of their own. If a small one can't, its programs can shift and add. That takes one round for each bit of the count, so 4 rounds for a count of 10 and not 10."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The register has 3 at the start, and cell 9 has 1. JUMPZ 3 goes to line 3 if the register is 0. How many times is SUB 9 done?",
+          "code": [
+            "0  JUMPZ 3",
+            "1  SUB 9",
+            "2  JUMP 0",
+            "3  STOP"
+          ],
+          "number": 3,
+          "hint": "Write down the register after each SUB.",
+          "why": "3 → 2 → 1 → 0. At 0 the jump leaves the loop."
+        },
+        {
+          "ask": "A loop counts down, and JUMPZ is its only way out. By mistake, JUMPZ leads to the next line. What happens?",
+          "options": [
+            "The loop never ends, not even at 0",
+            "The program stops at once",
+            "The loop is done once"
+          ],
+          "right": 0,
+          "why": [
+            "Jump or no jump: both ways lead to the same line.",
+            "Nothing leads to STOP.",
+            "The jump back is still there, so it goes around again and again."
+          ]
+        },
+        {
+          "ask": "A processor multiplies by adding in a loop. A round takes 8 steps, and all else 3 steps. How many steps does it take for a count of 10?",
+          "number": 83,
+          "hint": "First the rounds, then the 3 on top.",
+          "why": "8 · 10 + 3 = 83."
+        },
+        {
+          "ask": "A program adds one number as many times as another number says. For 2 · 50, which one should be the count?",
+          "options": [
+            "2",
+            "50",
+            "It takes the same time"
+          ],
+          "right": 0,
+          "why": [
+            "Two rounds are enough: 50 + 50.",
+            "That would be 50 rounds, for the same result.",
+            "The result is the same, but each round takes time."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Cell 8 has 0, cell 9 has 7. If the register is 0, JUMPZ 3 goes to line 3. What is in the register at the end?",
+          "code": [
+            "0  LOAD 8",
+            "1  JUMPZ 3",
+            "2  STOP",
+            "3  LOAD 9",
+            "4  ADD 9",
+            "5  STOP"
+          ],
+          "number": 14,
+          "hint": "Is the jump done?",
+          "why": "Cell 8 is 0, so the jump leads to line 3, which loads 7. Line 4 adds 7 again: 14."
+        },
+        {
+          "ask": "What does JUMPZ do if the register is 4?",
+          "options": [
+            "It goes to line 4",
+            "It goes on with the next line",
+            "It stops the program"
+          ],
+          "right": 1,
+          "why": [
+            "The register isn't an address here. It is only compared with 0.",
+            "It jumps only at 0.",
+            "Only STOP does this."
+          ]
+        },
+        {
+          "ask": "A loop ends when its count is exactly 0. The count starts at 5 and goes down by 1 each round. How many rounds are there?",
+          "number": 5,
+          "hint": "At the start of which rounds isn't it 0?",
+          "why": "5, 4, 3, 2, 1: at the sixth look it is 0, and the loop ends."
+        },
+        {
+          "ask": "A count starts at 5 and goes down by 2 each round. The loop ends only at exactly 0. Numbers can be negative. What happens?",
+          "options": [
+            "It ends after 3 rounds",
+            "It misses the 0",
+            "It ends after 2 rounds"
+          ],
+          "right": 1,
+          "why": [
+            "After 3 rounds the count is −1, which isn't 0.",
+            "5, 3, 1, −1: it goes past 0. A test for \"0 or less\" would be safer.",
+            "After 2 rounds the count is 1."
+          ]
+        },
+        {
+          "ask": "Which order makes it possible for a program to do different things for different numbers?",
+          "options": [
+            "A jump that depends on the register",
+            "A jump that is always done",
+            "LOAD"
+          ],
+          "right": 0,
+          "why": [
+            "So the next line depends on a value.",
+            "It always leads to the same line.",
+            "It changes the number, but not which line comes next."
+          ]
+        },
+        {
+          "ask": "A processor does 1000 steps each second. It multiplies by adding, with 8 steps a round and 2 steps for the rest. After how many seconds is a count of 1000 done? Round to a whole number.",
+          "number": 8,
+          "unit": "s",
+          "hint": "How many steps are 1000 rounds?",
+          "why": "8 · 1000 + 2 = 8002 steps. 8002 ÷ 1000 ≈ 8 s."
+        }
+      ],
+      "keep": "A jump that depends on a value turns a few lines into a loop, and lets a processor decide.",
+      "sources": [
+        "Wikipedia, Branch (computer science)",
+        "Wikipedia, Multiplication algorithm"
+      ]
+    },
+    {
+      "id": "small-way-back",
+      "title": "A subroutine and its way back",
+      "about": "Follow two calls, and see where each one returns",
+      "minutes": 5,
+      "plain": "Call, return and the call stack",
+      "also": [
+        "subroutine",
+        "call stack",
+        "return address",
+        "stack pointer",
+        "call and return",
+        "nested calls",
+        "how do functions return",
+        "recursion",
+        "procedure call",
+        "link register"
+      ],
+      "needs": [
+        "small-processor",
+        "function-towers"
+      ],
+      "guess": {
+        "ask": "The same few lines of a program are used from three places. How does the processor know where to go on after them?",
+        "options": [
+          "The last of these lines names the place",
+          "The place is written down at each call",
+          "It goes on with the line below"
+        ],
+        "right": 1,
+        "then": "The way back can be a different one each time. So it is noted at the call, and looked up at the end."
+      },
+      "move": {
+        "visual": "computers-small-way-back",
+        "say": "\"times 4\" works by calling \"times 2\" twice. Pull the [e:clock] to go through the program: A starts with 5, and 20 should come out.",
+        "tasks": [
+          {
+            "check": "fixed",
+            "ask": "The parts end with a [b:fixed jump]. Pull the [e:clock] to its end.",
+            "done": "JUMP 5 fits the first call only. After the second it leads to line 5 again, and so on without end."
+          },
+          {
+            "check": "one",
+            "ask": "Choose **One note**, where each call notes the next line in cell 10. Pull the [e:clock] to its end.",
+            "done": "\"times 2\" came back right both times. But its notes wiped out the 2 from main, so line 6 finds 6, and leads to itself."
+          },
+          {
+            "check": "pile",
+            "ask": "Choose **A pile** of notes, and pull the [e:clock] until the program stops.",
+            "done": "The 2 lay under the other notes until it was needed. The last note is the first one to be used, and 20 is in cell 14."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **subroutine** is a part of a program that can be used from many places. **CALL** notes the line after it and jumps. **RETURN** goes to the line that was noted.",
+          "If one subroutine calls another, one note isn't enough. So the notes go on a pile, the **stack**: [b:CALL] puts one on top, [b:RETURN] takes the top one away. The one that was called last returns first, so the right note is always on top."
+        ],
+        "terms": [
+          [
+            "Subroutine",
+            "A part of a program that is called and then goes back. Many languages call it a function"
+          ],
+          [
+            "Return address",
+            "The line where it goes on after a call"
+          ],
+          [
+            "Stack",
+            "A pile in memory: what was put on last is taken first"
+          ]
+        ],
+        "more": [
+          "A computer of 1965 with very small memory, the PDP-8, kept one note for each subroutine, in the cell right before its first line. Then one can call another. But if one calls itself, the second call wipes out the first note, unless the program saves it elsewhere. Some processors put the newest note in a register, and the program moves it to the stack before the next call.",
+          "Real programs put more on the stack, such as the variables of each call: \"[[memory-stack-heap]]\". Cell 13 is used here to double the number. The pile has room for two notes here, real ones for thousands."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Line 8 of a program is CALL 20. Which line is noted for the way back?",
+          "options": [
+            "8",
+            "9",
+            "20"
+          ],
+          "right": 1,
+          "why": [
+            "Then the call would be done again and again.",
+            "It goes on with the line after the call.",
+            "That is where the subroutine begins."
+          ]
+        },
+        {
+          "ask": "main calls a, a calls b, and b calls c. None has returned. How many notes for the way back are on the stack?",
+          "number": 3,
+          "hint": "Who has to go back to whom?",
+          "why": "One for each call that hasn't returned: back to main, to a and to b."
+        },
+        {
+          "ask": "CALL 5 calls the part from line 5, which adds cell 9 to the register. Cell 8 has 1, cell 9 has 10. What is in the register at the STOP in line 3?",
+          "code": [
+            "0  LOAD 8",
+            "1  CALL 5",
+            "2  CALL 5",
+            "3  STOP",
+            "4  STOP",
+            "5  ADD 9",
+            "6  RETURN"
+          ],
+          "number": 21,
+          "hint": "The two lines 5 and 6 are done twice.",
+          "why": "1 + 10 = 11 in the first call, 21 in the second."
+        },
+        {
+          "ask": "A stack has the notes 4, 9 and 15. The 15 was put on last. Where does the next RETURN lead?",
+          "options": [
+            "To 4",
+            "To 9",
+            "To 15"
+          ],
+          "right": 2,
+          "why": [
+            "That one lies at the bottom, and comes last.",
+            "It comes after the 15.",
+            "The top note is used first, and is gone then."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A subroutine has 12 lines and is used at 5 places of a program. How many lines are saved by calls, if each call takes one line? Count the 12 lines once.",
+          "number": 43,
+          "hint": "How many lines would it be if it were copied to all 5 places?",
+          "why": "Written out it would be 5 · 12 = 60 lines. With calls it is 12 + 5 = 17. 60 − 17 = 43."
+        },
+        {
+          "ask": "Why must a subroutine not end with a jump to a fixed line?",
+          "options": [
+            "It can be called from several places",
+            "Jumps are slower than returns",
+            "Lines can't be used twice"
+          ],
+          "right": 0,
+          "why": [
+            "A fixed line would fit only one of them.",
+            "Speed isn't the point: it would come out at the wrong place.",
+            "They can, and that is the idea of it."
+          ]
+        },
+        {
+          "ask": "A subroutine calls itself and never stops doing so. What happens to the stack?",
+          "options": [
+            "It stays as it is",
+            "It grows until there is no more room",
+            "It gets shorter with each call"
+          ],
+          "right": 1,
+          "why": [
+            "Each call puts a note on it.",
+            "No RETURN ever takes a note away. This is called a stack overflow.",
+            "Only a RETURN makes it shorter."
+          ]
+        },
+        {
+          "ask": "From the start of a program to one moment there were 9 CALLs and 6 RETURNs. How many notes are on the stack?",
+          "number": 3,
+          "hint": "What does each of the two do with the stack?",
+          "why": "Each call adds one, each return takes one away: 9 − 6 = 3."
+        },
+        {
+          "ask": "On which of these does the last one come first?",
+          "options": [
+            "People who wait in line for bread",
+            "A pile of plates",
+            "The pages of a book that you read"
+          ],
+          "right": 1,
+          "why": [
+            "The one who came first is served first.",
+            "You put on top and take from the top.",
+            "You read them in order, from the first."
+          ]
+        },
+        {
+          "ask": "A computer keeps only one single note for the way back. What goes wrong?",
+          "options": [
+            "A subroutine can't be called from two places",
+            "A subroutine that calls another one loses its own way back",
+            "Nothing"
+          ],
+          "right": 1,
+          "why": [
+            "That works: each call writes its own line into the note.",
+            "The second call writes over the note of the first.",
+            "It works only as long as no subroutine calls another."
+          ]
+        }
+      ],
+      "keep": "A call notes where to go on. Notes on a pile let one call another: the last call returns first.",
+      "sources": [
+        "Wikipedia, Call stack",
+        "Douglas W. Jones, University of Iowa: The Digital Equipment Corporation PDP-8, Memory Reference Instructions (JMS)"
+      ]
+    }
+  ]
+}
