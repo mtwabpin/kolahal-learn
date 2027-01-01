@@ -75,7 +75,7 @@ visual('math-solid-net', (stage) => {
   const film = (p) => async (hand) => { await hand.set(0, 0); await hand.set(1, p); await hand.set(0, 1); };
   return {
     checks: { closed: () => fold === 1 && !covered(), other: () => fold === 1 && !covered() && place !== 1, open: () => fold === 1 && covered() !== null },
-    solve: { closed: go(1), other: go(3), open: go(5) },
-    film: { other: film(3), open: film(5) },
+    solve: { closed: go(1), other: go(3), open: go(4) },
+    film: { other: film(3), open: film(4) },
   };
 });

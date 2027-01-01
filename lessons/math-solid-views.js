@@ -86,7 +86,7 @@ visual('math-solid-views', (stage) => {
   stage.numbers(() => `**${cubes()}** cubes | ${fits() ? 'all three views fit' : 'the views do not fit yet'}`);
   const choose = (k) => { if (k !== plan) { plan = k; heights = PLANS[k].start.map((r) => [...r]); at = k ? [2, 0] : [1, 1]; } };
   stage.choice({ label: 'Plan', options: PLANS.map((p) => p.name), get: () => plan, set: choose });
-  const LESS = [[3, 1, 1], [1, 3, 1], [1, 1, 3]], SOME = [[3, 3, 3], [3, 3, 1], [3, 1, 1]];
+  const LESS = [[3, 1, 1], [1, 3, 1], [1, 1, 3]], SOME = [[3, 3, 3], [1, 3, 3], [1, 1, 3]];
   const go = (k, h) => () => { choose(k); heights = h.map((r) => [...r]); stage.update(); };
   const film = (k, h) => async (hand) => {
     if (plan !== k) await hand.press(PLANS[k].name);
