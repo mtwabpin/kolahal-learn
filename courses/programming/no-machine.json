@@ -1,0 +1,957 @@
+{
+  "id": "no-machine",
+  "title": "What a computer can't do",
+  "about": "Questions that no computer can answer, and puzzles that take one too long",
+  "level": "Grades 11 and up",
+  "lessons": [
+    {
+      "id": "limits-tape",
+      "title": "A machine with a tape",
+      "about": "Change four rules, and see how long a tiny computer runs",
+      "minutes": 5,
+      "plain": "Turing machine",
+      "also": [
+        "alan turing",
+        "busy beaver",
+        "universal machine",
+        "state table",
+        "church-turing thesis",
+        "smallest computer",
+        "what is an algorithm"
+      ],
+      "needs": [
+        "cat-states",
+        "small-processor"
+      ],
+      "guess": {
+        "ask": "A phone can run any app. What does a machine need, so that it can work out everything a phone can work out?",
+        "options": [
+          "A processor with many kinds of instructions",
+          "A small table of rules and enough tape to write on",
+          "A memory as large as the phone's and the same chip"
+        ],
+        "right": 1,
+        "then": "Large instructions can be put together from small ones. One fixed table with a few dozen rules can imitate every other machine, if it gets enough tape and time."
+      },
+      "move": {
+        "visual": "programming-limits-tape",
+        "say": "The machine begins in state [a:A] on a tape of zeros. Tap a part of a rule to change it. Below, the tape stands upright, drawn again for each step.",
+        "tasks": [
+          {
+            "check": "never",
+            "ask": "With 2 states, change the rules so that the machine never stops.",
+            "done": "Nothing in its rules looks wrong, and yet it goes on forever. With 2 states, a machine that hasn't stopped after 6 steps never will. That has been proven."
+          },
+          {
+            "check": "six",
+            "ask": "Now make it stop after 6 steps.",
+            "done": "6 steps are the most that a machine with 2 states can do before it stops. At the end it has 4 ones on its tape at most."
+          },
+          {
+            "check": "four",
+            "ask": "Take the 4 states. This machine stops after 107 steps. Change it so that it stops sooner.",
+            "done": "107 steps are the most for 4 states. Any single change to that table gives a machine that stops within 16 steps, or still after 107, or never."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **Turing machine**. It has a tape with as many cells as it needs, a head that sees one cell, and a state. For each state and each sign, a rule says what to write, which way to move and which state comes next. Nothing else happens.",
+          "So little is enough to work out what any computer can work out, only with many more steps. One fixed table can even imitate all other machines: their rules are written on its tape, and it reads them and does what they say. In the same way one processor runs all your programs."
+        ],
+        "terms": [
+          [
+            "State",
+            "What the machine remembers besides the tape: one of a few letters"
+          ],
+          [
+            "Universal machine",
+            "A machine that reads the rules of any other machine from its tape and follows them"
+          ]
+        ],
+        "more": [
+          "The last step, the one to \"stop\", writes and moves like the others, and it is counted.",
+          "The longest runs that end have 6 steps with 2 states, 21 with 3, 107 with 4 and 47 176 870 with 5. The last one was proven in 2024. No program can work out this number for every number of states.",
+          "That such a machine can work out whatever can be worked out by following rules is called the Church-Turing thesis. It can't be proven like a theorem, because \"following rules\" has no exact definition of its own, but no counterexample is known."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A machine starts in state A on a tape of zeros. A reads 0: write 1, move right, go to B. B reads 0: write 1, move right, stop. How many ones are on the tape when it has stopped?",
+          "number": 2,
+          "hint": "Go through it: what does A write, and what does B write?",
+          "why": "A writes a 1 and moves to the next cell. B reads a 0 there, writes a 1 and stops."
+        },
+        {
+          "ask": "A machine has 3 states, and its tape has the signs 0 and 1. How many rules does its table need, so that there is one for every case?",
+          "number": 6,
+          "hint": "In each state it can read a 0 or a 1.",
+          "why": "Each of the 3 states needs a rule for 0 and one for 1: 3 · 2 = 6."
+        },
+        {
+          "ask": "One fixed machine with a tape can do what every other such machine does. How?",
+          "options": [
+            "It has a state for every program",
+            "It changes its own rules while it runs",
+            "It reads the other machine's rules from its tape"
+          ],
+          "right": 2,
+          "why": [
+            "There is no end to the number of programs, and a table has a fixed number of states.",
+            "Its rules stay as they are. What changes is the tape.",
+            "The rules of the other machine are written on the tape, and the fixed table says how to follow them."
+          ]
+        },
+        {
+          "ask": "What does a Turing machine have that a real computer doesn't have?",
+          "options": [
+            "More kinds of instructions",
+            "A tape that never runs out",
+            "A faster clock"
+          ],
+          "right": 1,
+          "why": [
+            "It has far fewer: write, move, and go to the next state.",
+            "A real computer has a fixed amount of memory. The tape is as long as it has to be.",
+            "Speed plays no part in it. Only the number of steps is counted."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "State A reads 0: write 1, move right, go to B. State B reads 0: write 0, move right, go to A. The machine starts in A on a tape of zeros. How many ones are on the tape after 10 steps?",
+          "number": 5,
+          "hint": "In which of the steps is a 1 written?",
+          "why": "A is at work in steps 1, 3, 5, 7 and 9, and writes a 1 each time. B writes zeros."
+        },
+        {
+          "ask": "One rule of a tape machine says: write 0 or 1, move left or right, and go to A, to B or stop. How many different rules are possible?",
+          "number": 12,
+          "hint": "Multiply the choices: 2, 2 and 3.",
+          "why": "2 · 2 · 3 = 12."
+        },
+        {
+          "ask": "The table of a tape machine has 4 places, and 12 different rules are possible for each. How many different tables are there?",
+          "number": 20736,
+          "hint": "12 · 12 = 144. What comes after that?",
+          "why": "12 · 12 · 12 · 12 = 144 · 144 = 20 736."
+        },
+        {
+          "ask": "A reads 1: write 1, move right, stay in A. A reads 0: write 1, move right, stop. The machine starts in A on the first of three ones in a row, and all other cells are 0. What does it do?",
+          "options": [
+            "It leaves four ones in a row",
+            "It erases the three ones",
+            "It never stops"
+          ],
+          "right": 0,
+          "why": [
+            "It goes over the three ones, turns the first 0 into a 1 and stops. So it adds 1.",
+            "Where it reads a 1, it writes a 1 again.",
+            "After three ones it reads a 0, and for that the rule says stop."
+          ]
+        },
+        {
+          "ask": "Two machines have tables that differ in a single place. One of them stops after 107 steps. What follows for the other?",
+          "options": [
+            "It stops after about 107 steps",
+            "It never stops",
+            "Nothing: it may stop at once, or never"
+          ],
+          "right": 2,
+          "why": [
+            "A small change in the table isn't a small change in what happens.",
+            "That is possible, but it doesn't follow.",
+            "One other rule can send the machine on a completely different way."
+          ]
+        },
+        {
+          "ask": "\"A new chip with more transistors can work out things that no Turing machine can.\" What is right?",
+          "options": [
+            "True: more parts can do more",
+            "False: the chip is faster, but it gets no other results",
+            "False: a Turing machine is as fast as the chip"
+          ],
+          "right": 1,
+          "why": [
+            "More parts make it faster. What can be worked out at all stays the same.",
+            "The Turing machine gets the same results, with many more steps.",
+            "It is the first half that is right. In speed, a chip is far ahead."
+          ]
+        }
+      ],
+      "keep": "A small table of rules and enough tape can work out whatever a computer can. Often the table alone doesn't show whether it will end.",
+      "sources": [
+        "A. M. Turing: On Computable Numbers, with an Application to the Entscheidungsproblem. Proceedings of the London Mathematical Society, 1936 to 1937, section 6",
+        "Tibor Radó: On Non-Computable Functions. Bell System Technical Journal, 1962",
+        "Wikipedia: Busy beaver, the table of known values"
+      ]
+    },
+    {
+      "id": "limits-stop",
+      "title": "Does it ever stop?",
+      "about": "Make 15 claims about programs right, and try the 16th",
+      "minutes": 5,
+      "plain": "Halting problem",
+      "also": [
+        "halting problem",
+        "undecidable",
+        "endless loop",
+        "infinite loop checker",
+        "turing proof",
+        "rice's theorem",
+        "entscheidungsproblem",
+        "can a program check programs"
+      ],
+      "needs": [
+        "limits-tape"
+      ],
+      "guess": {
+        "ask": "A program hangs. Could there be a checker that says beforehand, for every program, whether it will run forever?",
+        "options": [
+          "Yes, on a computer that is fast enough",
+          "No, not one that is right about every program",
+          "Yes, but nobody has written it so far"
+        ],
+        "right": 1,
+        "then": "For every checker there is a program that it gets wrong: one that asks the checker about itself and then does the opposite. A checker that is right about many programs is possible."
+      },
+      "move": {
+        "visual": "programming-limits-stop",
+        "say": "says(program, text) claims whether a program stops when it reads a text. Here the texts are the programs themselves. Tap a claim to turn it round.",
+        "tasks": [
+          {
+            "check": "three",
+            "ask": "Make all claims about A, B and C right.",
+            "done": "A stops whatever it reads, and B never stops. C runs forever if it finds the word \"while\" in its text. Only A's text doesn't have it."
+          },
+          {
+            "check": "fifteen",
+            "ask": "Now make 15 of the 16 claims right.",
+            "done": "The one that is still wrong is about D reading its own text. D asks what is claimed about this, and does the opposite."
+          },
+          {
+            "check": "last",
+            "ask": "Turn round the one claim that is wrong.",
+            "done": "It is wrong again. D asked for the claim once more, got the other answer, and again did the opposite."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Suppose somebody has written `says`, and it is right about every program and every text. Then program D can be written too. It asks `says` about a program that reads its own text. If the answer is \"stops\", D runs forever. If it is \"forever\", D stops. When D reads its own text, it asks about itself. So `says` is wrong, whatever it answers.",
+          "No better `says` helps, because a D can be written against each one. So **no program can tell, for every program and every text, whether it stops**. Such a question is called **undecidable**. This is proven, and a faster computer doesn't change it."
+        ],
+        "terms": [
+          [
+            "`pass`",
+            "Do nothing. In a loop after `while`: go round once more"
+          ],
+          [
+            "Undecidable",
+            "No program answers the question correctly in every case"
+          ]
+        ],
+        "more": [
+          "A `says` that gives no answer about D isn't what was asked for either: it always has to answer.",
+          "Checkers that find many endless loops do exist. For some programs they have to say \"I don't know\".",
+          "By Rice's theorem the same holds for every yes-or-no question about what a program works out (not how it is written), unless all programs have the same answer.",
+          "A computer with a fixed memory has a limited number of states, so in principle you could wait until a state comes back. But a thousand bits already have more states than the visible universe has atoms."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A program has been running for a week and hasn't stopped. What is known for certain?",
+          "options": [
+            "It will never stop",
+            "It hasn't stopped so far",
+            "It will stop soon"
+          ],
+          "right": 1,
+          "why": [
+            "It may stop in the next minute. Waiting can't show that a program never stops.",
+            "More can't be learned from waiting.",
+            "Nothing says so. It may also run forever."
+          ]
+        },
+        {
+          "ask": "Which of these programs can't exist?",
+          "options": [
+            "One that finds many endless loops before the start",
+            "One that tells whether another program stops within 1000 steps",
+            "One that tells for every program whether it will ever stop"
+          ],
+          "right": 2,
+          "why": [
+            "Such checkers exist. They don't find all of them.",
+            "It can let the other one run for 1000 steps and look.",
+            "That is the halting problem, and it is undecidable."
+          ]
+        },
+        {
+          "ask": "For how many of the whole numbers n from 1 to 10 does this loop stop?",
+          "number": 5,
+          "hint": "Which numbers get to exactly 1 when 2 is taken away again and again?",
+          "why": "The odd numbers 1, 3, 5, 7 and 9 get to 1. An even number goes from 2 to 0 and on below zero, and never is 1.",
+          "code": [
+            "while n != 1:",
+            "    n = n - 2"
+          ]
+        },
+        {
+          "ask": "Program D asks a checker whether D will stop, and then does the opposite. The checker answers: \"D runs forever.\" What does D do?",
+          "options": [
+            "It stops",
+            "It runs forever",
+            "It asks again"
+          ],
+          "right": 0,
+          "why": [
+            "It does the opposite of what the checker said. So the checker was wrong.",
+            "Then the checker would be right, but D does the opposite of its answer.",
+            "D asks once, and then acts."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many times does the line in the loop run?",
+          "number": 6,
+          "hint": "Halve 64 until the number is 1.",
+          "why": "64, 32, 16, 8, 4, 2, 1: that is 6 times.",
+          "code": [
+            "n = 64",
+            "while n > 1:",
+            "    n = n / 2"
+          ]
+        },
+        {
+          "ask": "A tiny machine has 3 bits of memory and nothing else. How many different states can its memory have?",
+          "number": 8,
+          "hint": "Each bit doubles the number.",
+          "why": "2 · 2 · 2 = 8. If its next state depends only on the one before, then after 8 steps at the latest it has stopped or is in a state for the second time, and goes round forever. For so small a machine the question can be answered."
+        },
+        {
+          "ask": "For how many of the whole numbers n from 1 to 10 does this loop stop?",
+          "number": 4,
+          "hint": "Count back from 10 in steps of 3.",
+          "why": "10, 7, 4 and 1 get to exactly 10. All others jump over it.",
+          "code": [
+            "while n != 10:",
+            "    n = n + 3"
+          ]
+        },
+        {
+          "ask": "A checker may answer \"stops\", \"runs forever\" or \"I don't know\", and the first two have to be true. Can it exist?",
+          "options": [
+            "No, the halting problem rules it out",
+            "Yes, and such checkers are in use",
+            "Yes, but only one that never says more than \"I don't know\""
+          ],
+          "right": 1,
+          "why": [
+            "It rules out a checker that gives one of the first two answers for every program.",
+            "It may leave open the cases that are too hard for it.",
+            "Better ones are possible: it is clear, for example, that a program without loops and calls stops."
+          ]
+        },
+        {
+          "ask": "Nobody can write a checker that tells for every program whether it stops. What would a computer change that is a million times as fast?",
+          "options": [
+            "Nothing about that",
+            "Such a checker could be written then",
+            "It could be written, but would need more memory"
+          ],
+          "right": 0,
+          "why": [
+            "The proof doesn't speak of time at all.",
+            "The program that does the opposite of what the checker says would exist there too.",
+            "The proof doesn't speak of memory either."
+          ]
+        },
+        {
+          "ask": "In the proof a program does the opposite of what a checker says about it. What do you have to know about the inside of the checker?",
+          "options": [
+            "That it lets the program run to try it",
+            "That it is slower than the program",
+            "Nothing"
+          ],
+          "right": 2,
+          "why": [
+            "It may also only read the text. The proof holds for both.",
+            "How fast it is plays no part.",
+            "Only its answer is used, so the proof holds for every checker."
+          ]
+        }
+      ],
+      "keep": "No program can tell for every program whether it will stop. That is proven, and no faster computer changes it.",
+      "sources": [
+        "A. M. Turing: On Computable Numbers, with an Application to the Entscheidungsproblem. Proceedings of the London Mathematical Society, 1936 to 1937, section 8",
+        "Wikipedia: Halting problem",
+        "Wikipedia: Rice's theorem"
+      ]
+    },
+    {
+      "id": "limits-check",
+      "title": "Quick to check, slow to find",
+      "about": "Set switches by rules, then let a machine try",
+      "minutes": 5,
+      "plain": "P, NP and satisfiability",
+      "also": [
+        "p versus np",
+        "p = np",
+        "p vs np",
+        "satisfiability",
+        "sat solver",
+        "brute force",
+        "exponential time",
+        "millennium problem"
+      ],
+      "needs": [
+        "growth-of-work",
+        "and-or-not-days"
+      ],
+      "guess": {
+        "ask": "You get a filled-in sudoku and an empty one with a few numbers. What is more work?",
+        "options": [
+          "To check the filled one",
+          "To fill in the empty one",
+          "Both are the same work"
+        ],
+        "right": 1,
+        "then": "To check it, you go once through the rows, columns and boxes. To fill it in, you have to find out among many possibilities which one fits."
+      },
+      "move": {
+        "visual": "programming-limits-find",
+        "say": "A rule is kept when at least one of its three words is true. Tap the [b:switches], or let the machine try one setting after another.",
+        "tasks": [
+          {
+            "check": "hand",
+            "ask": "Keep all 14 rules, by your own hand.",
+            "done": "Of the 64 settings, this is the only one that keeps them all. That it is right could be seen at once."
+          },
+          {
+            "check": "machine",
+            "ask": "Take 18 switches and let the machine try.",
+            "done": "It found the only solution after 161 626 settings and about 5 seconds. With 6 switches, the same machine tries all 64 settings in less than a hundredth of a second."
+          },
+          {
+            "check": "one",
+            "ask": "Turn one switch of this solution.",
+            "done": "At once it is clear that it doesn't keep all rules any more. To check a setting takes 72 looks at most, one for each rule."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "To **check** a setting, you go through the rules once. To **find** one by trying, each further switch doubles the work: 18 switches have 262 144 settings. With 60 switches this machine would need about a million years for all of them.",
+          "Questions whose solution can be checked quickly are called **NP**. Those that can be answered quickly are called **P**. \"Quickly\" means that the work grows no faster than some power of the size, such as $n^2$. Doubling with each step is faster than that. Is everything that can be checked quickly also quick to solve? **Nobody knows.** Most who study it believe that the answer is no, but there is no proof."
+        ],
+        "formula": "\\text{settings} = 2^{n}",
+        "terms": [
+          [
+            "P",
+            "Questions that can be answered quickly in this sense"
+          ],
+          [
+            "NP",
+            "Questions for which a solution, once it is there, can be checked quickly. All of P is in NP too"
+          ]
+        ],
+        "more": [
+          "So this puzzle isn't proven to be hard. No method is known that is quick for every set of rules. Much better methods than trying everything do exist, and they solve many large puzzles from practice.",
+          "The rules were drawn by chance and picked so that there is one solution. The machine here tries 32 768 settings a second. Faster ones exist, but each switch doubles their work too.",
+          "Strictly speaking, P and NP are about questions with yes or no: is there a setting that keeps all rules?"
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A puzzle has 10 switches, each on or off. How many settings are there?",
+          "number": 1024,
+          "hint": "Start with 2 for one switch and double.",
+          "why": "$2^{10} = 1024$."
+        },
+        {
+          "ask": "A machine tries all settings of 20 switches in 1 second. How many seconds does it need for all settings of 26 switches?",
+          "number": 64,
+          "hint": "How many more switches is that?",
+          "why": "Each switch doubles the time: $2^6 = 64$."
+        },
+        {
+          "ask": "A question is in NP. What does that say?",
+          "options": [
+            "It can't be answered quickly",
+            "It is proven that there is no quick method",
+            "A solution can be checked quickly"
+          ],
+          "right": 2,
+          "why": [
+            "It may be quick to answer: everything in P is in NP too.",
+            "No such proof is known for any question in NP.",
+            "That is its meaning. How long it takes to find one is left open."
+          ]
+        },
+        {
+          "ask": "What is known about P and NP?",
+          "options": [
+            "It is proven that they are the same",
+            "Neither is proven",
+            "It is proven that they are different"
+          ],
+          "right": 1,
+          "why": [
+            "No such proof exists, and most who study it don't believe it.",
+            "It is one of the great open questions of mathematics.",
+            "Most believe this, but believing isn't a proof."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A puzzle has 5 switches and 12 rules. A machine goes through all settings and looks at every rule each time. How many looks is that?",
+          "number": 384,
+          "hint": "How many settings do 5 switches have?",
+          "why": "$2^5 = 32$ settings with 12 looks each: 32 · 12 = 384."
+        },
+        {
+          "ask": "A method needs $n^2$ steps for a puzzle of size $n$. The size goes from 10 to 20. How many times as many steps does it need?",
+          "number": 4,
+          "hint": "Compare 10 · 10 and 20 · 20.",
+          "why": "400 is 4 times 100. With $2^n$ steps it would be 1024 times as many."
+        },
+        {
+          "ask": "A machine tries all settings of some switches. How many more switches can it do in the same time, if it gets 8 times as fast?",
+          "number": 3,
+          "hint": "One more switch is twice the work.",
+          "why": "$8 = 2^3$, so 3 more."
+        },
+        {
+          "ask": "Switches are to be set so that all given rules are kept. Is it proven that every method for this needs time that doubles with each switch?",
+          "options": [
+            "Yes, because there are $2^n$ settings",
+            "No, a quick method for all cases is known",
+            "No, but no quick method for all cases is known"
+          ],
+          "right": 2,
+          "why": [
+            "A method needn't look at every setting, so their number proves nothing.",
+            "None is known. Whoever finds one will have solved the question of P and NP.",
+            "Both are open: a quick method, and the proof that there is none."
+          ]
+        },
+        {
+          "ask": "A name is found in a sorted list of a million names with about 20 looks. What does this show about puzzles with very many possibilities?",
+          "options": [
+            "Many possibilities alone don't make a puzzle hard",
+            "All of them can be solved with about 20 looks",
+            "Sorted lists aren't in P"
+          ],
+          "right": 0,
+          "why": [
+            "Order in the list allows leaving out half of it with each look.",
+            "That works only where one look rules out half of what is left.",
+            "They are: the work for them grows even more slowly than the list."
+          ]
+        },
+        {
+          "ask": "Two prime numbers are multiplied. Somebody gets only the large product and looks for the two. Somebody else claims to have them. What is quick in any case?",
+          "options": [
+            "To find the two numbers",
+            "To check the claim",
+            "Neither"
+          ],
+          "right": 1,
+          "why": [
+            "No method is known that is quick for all large products on usual computers.",
+            "One multiplies the two numbers and compares.",
+            "Multiplying is quick, even with hundreds of digits."
+          ]
+        }
+      ],
+      "keep": "A solution can be quick to check and still take ages to find. Whether that has to be so is the open question of P and NP.",
+      "sources": [
+        "Wikipedia: P versus NP problem",
+        "Jeff Erickson: Algorithms, chapter 12, NP-Hardness",
+        "Clay Mathematics Institute: Millennium Prize Problems, P vs NP"
+      ]
+    },
+    {
+      "id": "limits-same",
+      "title": "One hard puzzle dressed as another",
+      "about": "Pick points without a line between them to set switches",
+      "minutes": 5,
+      "plain": "Reduction and NP-completeness",
+      "also": [
+        "np-complete",
+        "np-hard",
+        "reduction",
+        "independent set",
+        "3-sat",
+        "cook-levin theorem",
+        "karp"
+      ],
+      "needs": [
+        "limits-check"
+      ],
+      "guess": {
+        "ask": "Somebody finds a quick method for every sudoku, even for very large ones. What would that mean for timetables and for packing trucks?",
+        "options": [
+          "Nothing: those are other puzzles",
+          "It would help with puzzles about numbers only",
+          "They could be solved quickly too"
+        ],
+        "right": 2,
+        "then": "Each of these puzzles can be rewritten as a large sudoku, with little work. So one quick method would do for all of them. Nobody has found one."
+      },
+      "move": {
+        "visual": "programming-limits-same",
+        "say": "Each triangle is a rule about the switches A to D, with a corner for each of its three words. A [c:line] joins words that contradict each other. Tap corners to pick them.",
+        "tasks": [
+          {
+            "check": "all",
+            "ask": "Pick one corner in each triangle, so that no line joins two of them.",
+            "done": "This was a puzzle about points and lines. But your pick also sets the switches at the top, and all four rules are kept."
+          },
+          {
+            "check": "other",
+            "ask": "Find another pick, which sets the switches differently.",
+            "done": "Every such pick keeps the rules. It works the other way too: from a setting that keeps them, take one true word in each triangle, and no line joins those."
+          },
+          {
+            "check": "free",
+            "ask": "Find a pick that leaves two switches open.",
+            "done": "The two with a question mark may be on or off. The other two keep all four rules by themselves."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "To set switches by rules, or to pick points without a line between them: the two look different, but a short recipe turns each puzzle of the first kind into one of the second. The solution is turned back with as little work. This is called a **reduction**.",
+          "So a quick method for the points is a quick method for the switches too. In 1971 it was proven that **every** question in NP can be turned quickly into one about switches and rules. Since then thousands of others were found to be like that. They are called **NP-complete**. A quick method for a single one would be one for all, and P and NP would be the same."
+        ],
+        "terms": [
+          [
+            "Reduction",
+            "A quick recipe that turns each puzzle of one kind into one of another kind"
+          ],
+          [
+            "NP-complete",
+            "In NP, and every question in NP can be turned into it quickly"
+          ]
+        ],
+        "more": [
+          "The direction matters. To show that a puzzle is at least as hard as another, you turn the other one **into it**, not the other way round.",
+          "In books the second puzzle is called independent set: are there 4 points without a line between them? The sides of the triangles are lines too, so each triangle can give only one.",
+          "NP-complete doesn't mean that no program solves it. Trying everything does, and small or friendly cases are often quick. What is missing is a method that is quick in every case."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Seven rules with three words each are turned into triangles, with a corner for each word. How many corners are there?",
+          "number": 21,
+          "hint": "How many corners does one rule have?",
+          "why": "7 · 3 = 21. The drawing grows in step with the rules, so the recipe stays quick."
+        },
+        {
+          "ask": "You want to show that a puzzle X is at least as hard as the puzzle with switches and rules. What do you need?",
+          "options": [
+            "A quick recipe that turns every X into switches and rules",
+            "A quick recipe that turns all switches and rules into an X",
+            "One example of an X that takes very long"
+          ],
+          "right": 1,
+          "why": [
+            "That shows that X is at most as hard: a method for switches would solve it.",
+            "Then a quick method for X would be one for the switches too.",
+            "Another method could be quick for this example."
+          ]
+        },
+        {
+          "ask": "Rules about switches are drawn as triangles, with a corner for each word. Why does a line join the corners \"A on\" and \"A off\"?",
+          "options": [
+            "So that not both are picked",
+            "So that at least one of them is picked",
+            "Because they belong to the same rule"
+          ],
+          "right": 0,
+          "why": [
+            "A switch can't be on and off. A pick with both wouldn't be a setting.",
+            "A line only forbids. It is also fine if neither is picked.",
+            "The sides of a triangle show what belongs to one rule."
+          ]
+        },
+        {
+          "ask": "Somebody proves that an NP-complete puzzle can be solved quickly in every case. What follows?",
+          "options": [
+            "Only this one puzzle is solved",
+            "It can also be told for every program whether it stops",
+            "Every question in NP can be answered quickly"
+          ],
+          "right": 2,
+          "why": [
+            "All questions in NP can be turned into this one.",
+            "No. That question is undecidable, and no quick method for a puzzle in NP changes that.",
+            "Turn it into the solved puzzle, solve that, and turn the solution back."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "One rule says: A on or B on or C on. Another says: A off or B off or C on. A line is drawn between each two words of different rules that contradict each other. How many lines is that?",
+          "number": 2,
+          "hint": "Compare A with A, B with B and C with C.",
+          "why": "\"A on\" and \"A off\", \"B on\" and \"B off\". C is on in both, which is no contradiction."
+        },
+        {
+          "ask": "Among the words of several rules, \"A on\" comes up 2 times and \"A off\" 3 times, all in different rules. A line joins each \"A on\" with each \"A off\". How many lines is that?",
+          "number": 6,
+          "hint": "How many lines start at one \"A on\"?",
+          "why": "2 · 3 = 6."
+        },
+        {
+          "ask": "A puzzle has 50 rules. To turn it into points takes 3 steps for each rule, to solve the points 1000 steps, and to turn the solution back 1 step for each rule. How many steps is that in all?",
+          "number": 1200,
+          "hint": "Turning: 50 · 3 and 50 · 1.",
+          "why": "150 + 1000 + 50 = 1200. Turning there and back is a small part of the work."
+        },
+        {
+          "ask": "What does it mean that a puzzle is NP-complete?",
+          "options": [
+            "No program can solve it",
+            "It is in NP, and every question in NP can be turned into it quickly",
+            "It is proven that every method for it takes ages"
+          ],
+          "right": 1,
+          "why": [
+            "It can be solved by trying everything. It only takes a long time.",
+            "So it is as hard as anything in NP.",
+            "That isn't proven. Most believe that it is so."
+          ]
+        },
+        {
+          "ask": "You have a good program for packing. A new puzzle can be turned into a packing puzzle quickly. What do you gain?",
+          "options": [
+            "The program solves the new puzzle as well",
+            "It is proven that the new puzzle is hard",
+            "It is proven that packing can be solved quickly"
+          ],
+          "right": 0,
+          "why": [
+            "Turn the puzzle into packing, let the program run, and turn the solution back.",
+            "This only shows that the new puzzle is at most as hard as packing.",
+            "How hard packing is doesn't change by this."
+          ]
+        },
+        {
+          "ask": "A planning puzzle turns out to be NP-complete. What is a sensible next step?",
+          "options": [
+            "To give up, since no program can do it",
+            "To wait for a computer that is twice as fast",
+            "To look for plans that are good enough, or a method for the usual cases"
+          ],
+          "right": 2,
+          "why": [
+            "Programs can do it. They aren't quick in every case.",
+            "When everything has to be tried, twice the speed is enough for about one more switch.",
+            "Both are often possible, and much used."
+          ]
+        }
+      ],
+      "keep": "Many hard puzzles are the same one in different clothes. A quick method for one NP-complete puzzle would be one for all of NP.",
+      "sources": [
+        "Jeff Erickson: Algorithms, chapter 12, NP-Hardness",
+        "Wikipedia: NP-completeness",
+        "Stephen A. Cook: The Complexity of Theorem-Proving Procedures. 1971"
+      ]
+    },
+    {
+      "id": "limits-tour",
+      "title": "Good enough instead of best",
+      "about": "Pull towns on a map, and compare a quick tour with the best",
+      "minutes": 5,
+      "plain": "Approximation: the traveling salesman",
+      "also": [
+        "travelling salesman",
+        "traveling salesman problem",
+        "tsp",
+        "approximation algorithm",
+        "heuristic",
+        "minimum spanning tree",
+        "delivery route",
+        "round trip"
+      ],
+      "needs": [
+        "limits-check",
+        "shortest-way"
+      ],
+      "guess": {
+        "ask": "A van starts at the depot, visits 19 other places and comes back. How many different tours are there?",
+        "options": [
+          "About 400",
+          "About 40 million",
+          "More than a million times a billion"
+        ],
+        "right": 2,
+        "then": "For the first place there are 19 choices, then 18, then 17, and so on. Each tour counts for both directions, so it is $19! \\div 2$, about $6 \\cdot 10^{16}$."
+      },
+      "move": {
+        "visual": "programming-limits-tour",
+        "say": "Pull the towns. The broad [d:net] joins them with as little road as possible. The [e:quick tour] walks around the net and leaves out towns where it has been.",
+        "tasks": [
+          {
+            "check": "same",
+            "ask": "Pull towns until the quick tour is as short as the best one.",
+            "done": "Here the quick way has found a best tour. No tour can be shorter than the net: if one leaves out one of its roads, a tour joins all towns too."
+          },
+          {
+            "check": "bad",
+            "ask": "Now make the quick tour at least 25% longer than the best.",
+            "done": "On a map it can be a good deal longer, but never more than twice as long. Around the net each road is walked twice, and a straight short cut is never longer than the way round."
+          },
+          {
+            "check": "ten",
+            "ask": "Take 10 towns and look at the best tour.",
+            "done": "It is the shortest of 181 440 tours. For 20 towns there would be about 60 million billion."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "For the shortest tour through many towns, no method is known that is quick in every case. But often the best isn't needed. The quick tour is found in a moment, and on a map it has a **promise**: never more than twice as long as the best.",
+          "The [d:net] proves it. Take one road out of the [a:best] tour: the rest still joins all towns, so it is at least as long as the net. And the [e:quick] tour is at most as long as a walk around the net, along each of its roads twice, because short cuts never make it longer."
+        ],
+        "formula": [
+          "\\d{\\text{net}} \\le \\a{\\text{best}} \\le \\e{\\text{quick}}",
+          "\\e{\\text{quick}} \\le 2 \\cdot \\d{\\text{net}} \\le 2 \\cdot \\a{\\text{best}}"
+        ],
+        "terms": [
+          [
+            "Approximation",
+            "A method with a promise how far from the best its result can be"
+          ],
+          [
+            "Heuristic",
+            "A method that works well by experience, without such a promise"
+          ]
+        ],
+        "more": [
+          "The promise holds where the straight way is never longer than a detour (triangle inequality), as on this map. With prices for the roads it can fail.",
+          "Another quick method promises at most 1.5 times the best. For points in the plane one can get as near to the best as one likes, with more and more work.",
+          "The best tour isn't out of reach in practice: in 2006 it was found, with proof, for 85 900 points. But nobody has a method that is quick for every map.",
+          "The drawing finds the best tour exactly. One more town about doubles this work."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The shortest net of roads between five towns is 30 km long. A tour walks around this net and takes straight short cuts where it can. How many kilometers long is it at most?",
+          "number": 60,
+          "hint": "How many times is each road of the net walked?",
+          "why": "Twice along each road is 60 km, and short cuts don't make it longer.",
+          "unit": "km"
+        },
+        {
+          "ask": "How many different round tours through 5 towns are there, if a tour and its reverse count as one?",
+          "number": 12,
+          "hint": "From the first town there are 4 choices, then 3, then 2. Then halve.",
+          "why": "4 · 3 · 2 · 1 = 24, and half of it is 12."
+        },
+        {
+          "ask": "The shortest net between some towns is 100 km long. Somebody has found a tour of 120 km. What is certain, without knowing the best tour?",
+          "options": [
+            "It is the best tour",
+            "There is a tour of 100 km",
+            "The best tour is at most 20 km shorter"
+          ],
+          "right": 2,
+          "why": [
+            "There may be one of 110 km.",
+            "No tour is shorter than the net, but whether one is that short isn't said.",
+            "The best tour has at least 100 km, as it joins all towns."
+          ]
+        },
+        {
+          "ask": "A method has found good tours in all tests. Nobody has proven how bad it can get. What is it called?",
+          "options": [
+            "A heuristic",
+            "An exact method",
+            "An approximation with a promise"
+          ],
+          "right": 0,
+          "why": [
+            "It works by experience, and there may be maps on which it does badly.",
+            "An exact method would always find the best tour.",
+            "A promise needs a proof, not only tests."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many different round tours through 7 towns are there, if a tour and its reverse count as one?",
+          "number": 360,
+          "hint": "6 · 5 · 4 · 3 · 2 · 1, and then halve.",
+          "why": "720 ÷ 2 = 360."
+        },
+        {
+          "ask": "A quick tour is 130 km long, and the best one 104 km. By what percentage is the quick tour longer than the best?",
+          "number": 25,
+          "hint": "How many kilometers is it longer, and what part of 104 is that?",
+          "why": "26 km more, and 26 is a quarter of 104.",
+          "unit": "%"
+        },
+        {
+          "ask": "The shortest net between some towns is 80 km long, and a tour 100 km. The best tour isn't known. By what percentage can the tour be longer than the best, at most?",
+          "number": 25,
+          "hint": "The best tour can't be shorter than the net.",
+          "why": "At worst the best tour had 80 km. 20 km more than 80 km is 25%.",
+          "unit": "%"
+        },
+        {
+          "ask": "Why can't a round tour through some towns be shorter than the shortest net that joins them?",
+          "options": [
+            "Because a tour visits each town twice",
+            "Because the tour without one of its roads joins all towns too",
+            "Because a tour has more bends"
+          ],
+          "right": 1,
+          "why": [
+            "It visits each once, and comes back to the start.",
+            "And nothing that joins all of them is shorter than the shortest net.",
+            "Bends play no part. The roads are straight lines."
+          ]
+        },
+        {
+          "ask": "A van with 200 stops has to leave in five minutes. Which plan is sensible?",
+          "options": [
+            "To wait until the best tour is certain",
+            "To drive to the stops in the order of the alphabet",
+            "To take a tour that is found quickly and is a few percent too long"
+          ],
+          "right": 2,
+          "why": [
+            "With so many stops this can take very long in a bad case, and the van stands still.",
+            "This can be many times as long as needed.",
+            "The few percent cost less than the waiting."
+          ]
+        },
+        {
+          "ask": "Flights from A to B and from B to C cost 10 coins each, but the flight from A straight to C costs 100. A method relies on short cuts never costing more. What can go wrong here?",
+          "options": [
+            "Its short cut can cost more than the detour",
+            "Nothing, since three towns are few",
+            "It finds no tour at all"
+          ],
+          "right": 0,
+          "why": [
+            "From A over B to C costs 20, straight to C 100. So its promise doesn't hold for such prices.",
+            "Even with three towns the short cut is five times as expensive.",
+            "It finds one, but perhaps a very expensive one."
+          ]
+        }
+      ],
+      "keep": "When the best takes too much work, a quick method with a promise can do: on a map, a tour never more than twice as long as the best one.",
+      "sources": [
+        "Wikipedia: Travelling salesman problem",
+        "Jeff Erickson: Algorithms, chapter 12, NP-Hardness"
+      ]
+    }
+  ]
+}
