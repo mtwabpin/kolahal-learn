@@ -1,0 +1,967 @@
+{
+  "id": "changing-data",
+  "title": "When two change the same",
+  "about": "What goes wrong between two transactions, and what each isolation level prevents",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "changing-save",
+      "title": "Lost in the second save",
+      "about": "Carry two copies of a row down, and back up again",
+      "minutes": 6,
+      "plain": "Lost update",
+      "also": [
+        "optimistic locking",
+        "version column",
+        "overwrite changes",
+        "last write wins",
+        "read modify write",
+        "etag",
+        "row version",
+        "concurrent edit"
+      ],
+      "needs": [
+        "process-lost-update",
+        "inside-log"
+      ],
+      "guess": {
+        "ask": "Two people open the same product in a shop's office. One changes the price, the other the stock, and both save. Can a change be lost?",
+        "options": [
+          "No, they changed different fields",
+          "Yes, if each save writes the whole row",
+          "Only if they save in the same second"
+        ],
+        "right": 1,
+        "then": "The second save also writes the old value of the field that the first one had changed."
+      },
+      "move": {
+        "visual": "programming-changing-save",
+        "say": "[a:Ana] wants to set the price to 5, [b:Ben] the stock to 9. Pull a point down to read a copy. Push the copy back up to save it.",
+        "tasks": [
+          {
+            "check": "lost",
+            "ask": "Let both save, so that only one of the two changes is in the table at the end.",
+            "done": "Nobody saw an error. The later save wrote an old value back over the other change."
+          },
+          {
+            "check": "both",
+            "ask": "Get both changes into the table.",
+            "done": "Price 5 and stock 9. The last one to save had read the row after the other change was in it."
+          },
+          {
+            "check": "refused",
+            "ask": "Choose **Save if version fits**. Let a save be refused, then get both changes in all the same.",
+            "done": "The refused one read again and saved on top of the other change. That cost a second try, and nothing was lost."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Reading, changing and writing back are three steps. Between them lie milliseconds, or minutes with a form open. Whoever saves a whole copy also writes what was true **when it was read**.",
+          "A **version** in the row makes that visible. The save says which version it was made from. If the row has a different one by now, the condition fits no row, 0 rows are changed, and the program knows that it has to read again.",
+          "For a count there is a shorter way: let the database calculate. `SET stock = stock - 1` starts from the value that the row has then."
+        ],
+        "code": [
+          "UPDATE items",
+          "SET price = 4, stock = 9,",
+          "    version = 8",
+          "WHERE id = 1 AND version = 7;"
+        ],
+        "more": [
+          "We tried it with SQLite: the first such `UPDATE` changed 1 row, the second one 0. The program has to look at this number, as it is no error.",
+          "Within transactions it depends on the level. We tried it with PostgreSQL 18: at Read committed, its default, the old values were written over a change made in between. At Repeatable read the same `UPDATE` ended with \"could not serialize access due to concurrent update\". Other databases do this differently. The same with two threads: \"[[process-lost-update]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The stock is 10. Ana and Ben each sell one. Both programs read 10, calculate, and write their result. What stock is in the table then?",
+          "number": 9,
+          "hint": "What does each of them write?",
+          "why": "Both write 10 − 1 = 9. Two were sold, so 8 would be right."
+        },
+        {
+          "ask": "The stock is 10. Ana and Ben each sell one, and both programs send `SET stock = stock - 1`. What stock is in the table then?",
+          "number": 8,
+          "hint": "From which value does the second one start?",
+          "why": "The second one starts from 9, the value that the row has by then. 9 − 1 = 8."
+        },
+        {
+          "ask": "A save says `WHERE id = 1 AND version = 7`, and the answer is \"0 rows changed\". Row 1 exists. What happened?",
+          "options": [
+            "Somebody else has changed the row since it was read",
+            "The row was locked",
+            "The new values were the same as the old ones"
+          ],
+          "right": 0,
+          "why": [
+            "It has a different version now.",
+            "Then the save would wait, and not come back with 0 rows.",
+            "The version would still fit and count up, so one row would be changed."
+          ]
+        },
+        {
+          "ask": "A save was refused because of the version. What should the program do?",
+          "options": [
+            "Read the row again, and apply the change to it",
+            "Save again without the version",
+            "Save again with version + 1"
+          ],
+          "right": 0,
+          "why": [
+            "Then it builds on what the other one has done.",
+            "Then the other change is lost after all.",
+            "It would fit by guessing, and write the old values over the other change."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A row has version 3. Six programs read it. Then each tries once to save, one after another, with the condition `version = 3`. A save sets the version to 4. How many saves get through?",
+          "number": 1,
+          "hint": "What does the first save do to the version?",
+          "why": "After the first one it is 4, and the other five find no row with version 3."
+        },
+        {
+          "ask": "An app writes only the fields that were changed, not the whole row. Ana changes the price and Ben the stock. Both had read the same row. What is lost?",
+          "options": [
+            "Nothing",
+            "The change that was saved first",
+            "Both changes"
+          ],
+          "right": 0,
+          "why": [
+            "Each writes a different field. If both had changed the price, one would still be lost.",
+            "It is in another field, which the second save doesn't touch.",
+            "Each field gets the one value written to it."
+          ]
+        },
+        {
+          "ask": "The price is 20. Ana's program reads 20 and wants to add 5. Ben's program reads 20 too and wants to add 3. Ana's is written first, then Ben's, each as the result it calculated. What is the price?",
+          "number": 23,
+          "hint": "What did Ben's program calculate?",
+          "why": "Ben's program writes 20 + 3 = 23 over the 25. Both together would be 28."
+        },
+        {
+          "ask": "Why isn't the time of the last change a fully safe version?",
+          "options": [
+            "Two changes can have the same time",
+            "A time can't be compared",
+            "It takes a column of its own"
+          ],
+          "right": 0,
+          "why": [
+            "Both can fall into the same tick of the clock. Then the row has changed and its version hasn't. A number that counts up always differs.",
+            "Times can be compared like numbers.",
+            "A number takes one too."
+          ]
+        },
+        {
+          "ask": "A wiki shows \"This page was changed while you were writing\". What did it compare?",
+          "options": [
+            "The version that was opened with the one there is now",
+            "The words of the page with a dictionary",
+            "The two authors' names"
+          ],
+          "right": 0,
+          "why": [
+            "They differ, so somebody has saved in between.",
+            "Spelling doesn't say who saved when.",
+            "One author with two windows can cause the same clash."
+          ]
+        },
+        {
+          "ask": "Two programs send `UPDATE items SET stock = stock - 1 WHERE id = 1` at the same time, to PostgreSQL at Read committed. What does the second one do?",
+          "options": [
+            "It waits for the first, then uses the new stock",
+            "It uses the stock from before the first",
+            "It ends with an error"
+          ],
+          "right": 0,
+          "why": [
+            "The documentation says so: it goes on with the updated version of the row.",
+            "That would lose an update. It looks at the row again after waiting.",
+            "Errors for this come at Repeatable read and Serializable."
+          ]
+        }
+      ],
+      "keep": "A copy is as old as the moment it was read. Check that before you write it back.",
+      "sources": [
+        "PostgreSQL documentation, section 13.2: Transaction Isolation",
+        "SQLite documentation: UPDATE, and the function changes()"
+      ]
+    },
+    {
+      "id": "changing-twice",
+      "title": "Read twice, two answers",
+      "about": "Push a change between two readings, at four levels",
+      "minutes": 6,
+      "plain": "Isolation levels",
+      "also": [
+        "dirty read",
+        "non-repeatable read",
+        "phantom read",
+        "read committed",
+        "repeatable read",
+        "serializable",
+        "read uncommitted",
+        "acid isolation"
+      ],
+      "needs": [
+        "inside-versions"
+      ],
+      "guess": {
+        "ask": "In one transaction, you ask for the same sum twice. In PostgreSQL, with nothing set, can the two answers differ?",
+        "options": [
+          "No, a transaction sees one moment",
+          "Yes, if somebody else commits in between",
+          "Only after a power cut"
+        ],
+        "right": 1,
+        "then": "Its default is Read committed. There each query sees what was committed when that query began."
+      },
+      "move": {
+        "visual": "programming-changing-twice",
+        "say": "[a:A] asks for a sum twice in one transaction. [b:B] raises it from 100 to 110. Pull B to another time. Below is what A gets at each level.",
+        "tasks": [
+          {
+            "check": "twice",
+            "ask": "With **PostgreSQL**: pull [b:B] to where its commit lies between the two readings.",
+            "done": "At Read uncommitted and Read committed, A gets two answers. At Repeatable read and Serializable all of A's queries see one snapshot, so nothing changes for A."
+          },
+          {
+            "check": "dirty",
+            "ask": "Choose **SQL standard**. Let A read something that isn't committed yet.",
+            "done": "The standard permits this dirty read at Read uncommitted. PostgreSQL never does it: there this level works like Read committed."
+          },
+          {
+            "check": "phantom",
+            "ask": "**SQL standard**, and **B adds a row**. Let B write and commit between the two readings.",
+            "done": "Now Repeatable read can differ as well: the standard permits that rows appear. PostgreSQL gives 100 twice here."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "An **isolation level** says how much a transaction may notice of others that run at the same time. The SQL standard has four, and for each it names what must **not** happen.",
+          "A **dirty read** sees what isn't committed. A **nonrepeatable read** finds a row changed. A **phantom** is a row that has come or gone when you ask again.",
+          "A database may do better than its level demands. So the same name isn't the same thing everywhere: look it up in the documentation of **your** database."
+        ],
+        "terms": [
+          [
+            "Read uncommitted",
+            "In the standard, all three can happen"
+          ],
+          [
+            "Read committed",
+            "No dirty reads"
+          ],
+          [
+            "Repeatable read",
+            "No nonrepeatable reads either. In the standard, phantoms can happen"
+          ],
+          [
+            "Serializable",
+            "None of the three, and the result is as if the transactions had run one after another"
+          ]
+        ],
+        "more": [
+          "We tried all eight cases with PostgreSQL 18, and the drawing shows what came out. For the standard it shows the worst that is permitted.",
+          "At PostgreSQL's two higher levels the first query makes the snapshot, and not `BEGIN`. How it works: \"[[inside-versions]]\". The defaults differ: Read committed in PostgreSQL, Repeatable read in MySQL's InnoDB. SQLite has one writer at a time, and its transactions are normally serializable."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "PostgreSQL, Repeatable read. A reads a sum of 50. B adds a row with 7 and commits. A reads the sum again in the same transaction. What does A get?",
+          "options": [
+            "50",
+            "57",
+            "An error"
+          ],
+          "right": 0,
+          "why": [
+            "All queries of A use the snapshot from A's first query.",
+            "That would be the answer at Read committed.",
+            "Reading alone never ends with such an error at this level."
+          ]
+        },
+        {
+          "ask": "B has changed a row and not committed yet. A reads this row in PostgreSQL at Read uncommitted. What does A see?",
+          "options": [
+            "The old value",
+            "The new value",
+            "Nothing until B commits"
+          ],
+          "right": 0,
+          "why": [
+            "PostgreSQL treats this level like Read committed.",
+            "The standard would permit that, but PostgreSQL doesn't do it.",
+            "Readers don't wait for writers there. They get the old version."
+          ]
+        },
+        {
+          "ask": "What does the SQL standard say about a level such as Repeatable read?",
+          "options": [
+            "What must not happen at it",
+            "Exactly how a database has to do it",
+            "How fast it has to be"
+          ],
+          "right": 0,
+          "why": [
+            "More protection is allowed, so databases differ.",
+            "Snapshots and locks are both possible.",
+            "Speed isn't a part of it."
+          ]
+        },
+        {
+          "ask": "PostgreSQL, Read committed. An account has 200. A reads it. B takes 50 and commits. C takes 30 and hasn't committed. A reads again in the same transaction. What does it get?",
+          "number": 150,
+          "hint": "Whose change is committed?",
+          "why": "B's change is committed, C's isn't: 200 − 50 = 150."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A asks \"how many orders are open?\" and gets 12. Later in the same transaction it gets 13, as somebody has added one. What is this called?",
+          "options": [
+            "A phantom",
+            "A dirty read",
+            "A deadlock"
+          ],
+          "right": 0,
+          "why": [
+            "The same condition now finds a different set of rows.",
+            "The new order was committed.",
+            "Nobody waits here."
+          ]
+        },
+        {
+          "ask": "B writes a value, A reads it, and then B gives up with `ROLLBACK`. A has read something that never counted. What is this called?",
+          "options": [
+            "A dirty read",
+            "A phantom",
+            "A nonrepeatable read"
+          ],
+          "right": 0,
+          "why": [
+            "It is why Read committed and the levels above it forbid it.",
+            "A phantom is a row that comes or goes between two questions.",
+            "That is about two readings of a value that was committed in between."
+          ]
+        },
+        {
+          "ask": "A report in PostgreSQL has five queries whose numbers have to fit together. Which is the lowest level that gives all five the same snapshot?",
+          "options": [
+            "Read committed",
+            "Repeatable read",
+            "Serializable"
+          ],
+          "right": 1,
+          "why": [
+            "There each query has a snapshot of its own.",
+            "One snapshot for the whole transaction.",
+            "That does too, but it is a higher level than needed here."
+          ]
+        },
+        {
+          "ask": "PostgreSQL, Repeatable read. A sum is 100. A begins with `BEGIN` and does nothing. B adds 10 and commits. Only now A asks for the sum, for the first time. What does it get?",
+          "number": 110,
+          "hint": "When is the snapshot made?",
+          "why": "The first query makes the snapshot, and not `BEGIN`. B had committed by then."
+        },
+        {
+          "ask": "A program was written for one database at Repeatable read, and is moved to another one at Repeatable read. What is certain?",
+          "options": [
+            "That nonrepeatable reads are ruled out, if both keep to the standard",
+            "That both behave alike in every case",
+            "That phantoms can't happen in either of them"
+          ],
+          "right": 0,
+          "why": [
+            "This is what the standard demands of the level.",
+            "Each may do more than the standard demands.",
+            "The standard permits them at this level. Each documentation says what its database does."
+          ]
+        },
+        {
+          "ask": "Why doesn't everyone always use the highest level?",
+          "options": [
+            "Transactions may have to be repeated",
+            "Sums come out wrong more often",
+            "It can't be used for writing"
+          ],
+          "right": 0,
+          "why": [
+            "The program has to be ready for that, and the checking costs something.",
+            "Its sums are as if the transactions ran one by one.",
+            "It is made for transactions that write, too."
+          ]
+        }
+      ],
+      "keep": "An isolation level says what others' changes can't do to you. What is left is up to the database.",
+      "sources": [
+        "PostgreSQL documentation, section 13.2: Transaction Isolation, with Table 13.1",
+        "MySQL 8.4 Reference Manual, Transaction Isolation Levels",
+        "SQLite documentation: Isolation In SQLite"
+      ]
+    },
+    {
+      "id": "changing-skew",
+      "title": "Each alone is right, both are wrong",
+      "about": "Two withdrawals that meet where nobody looked",
+      "minutes": 6,
+      "plain": "Write skew",
+      "also": [
+        "snapshot isolation",
+        "serialization anomaly",
+        "ssi",
+        "serializable snapshot isolation",
+        "on-call doctors",
+        "40001",
+        "serialization failure",
+        "business rule"
+      ],
+      "needs": [
+        "changing-twice"
+      ],
+      "guess": {
+        "ask": "Two accounts of one person have 60 and 40. The rule: together never below 0. Two withdrawals run at the same time, and each checks the rule first. Is it kept?",
+        "options": [
+          "Yes, both have checked it",
+          "Not always",
+          "Yes, as they change different rows"
+        ],
+        "right": 1,
+        "then": "Each checked the accounts as they were before the other one. Both together can take more than there is."
+      },
+      "move": {
+        "visual": "programming-changing-skew",
+        "say": "To the right is account A, upward account B. Two withdrawals run at the same time: [a:one from A], [b:one from B]. Pull their points. The ring shows where both lead.",
+        "tasks": [
+          {
+            "check": "wrong",
+            "ask": "Pull both points so that each stops outside the red area, or on its edge, and the ring lies inside it.",
+            "done": "Each withdrawal saw 100 coins and took no more than that. Together they took more."
+          },
+          {
+            "check": "serial",
+            "ask": "Keep both withdrawals, and choose **Serializable**.",
+            "done": "Here the one from B is cancelled and begins again. Now it sees what is left, and the program refuses it. The rule holds."
+          },
+          {
+            "check": "exact",
+            "ask": "With **Serializable**, let the two take exactly 100 together.",
+            "done": "The ring is on the edge, and both got through. In PostgreSQL one of them is begun twice here as well, as the database doesn't know the rule."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Both read 60 and 40. Both find: together 100, enough. Then each changes **a different row**, so neither has to wait, and nothing is written over. Still the rule is broken. This is a **write skew**.",
+          "One snapshot for each transaction doesn't help, as both snapshots are from before. In PostgreSQL it can happen at Repeatable read.",
+          "**Serializable** promises more: what is committed is as if the transactions had run one after another. PostgreSQL watches who read what the other one wrote, and cancels one. The program has to repeat it, **with its check**."
+        ],
+        "formula": "A + B \\ge 0",
+        "more": [
+          "We tried it with PostgreSQL 18, with 70 from A and 80 from B. At Repeatable read both got through, and −10 and −40 were left. At Serializable one ended with \"could not serialize access due to read/write dependencies among transactions\" (code 40001). With 30 and 20, which would have fitted, one was cancelled too. In the drawing the one from A always comes first. In PostgreSQL it can be either.",
+          "Another way is a lock on what the rule depends on, such as both rows with `SELECT … FOR UPDATE`. At Read committed the second one then waits, and reads what the first has left. At Repeatable read it waits too, and then ends with an error."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Two accounts have 50 and 30, and together they mustn't be below 0. At the same time 60 is taken from the first and 70 from the second. Each withdrawal saw the old values. What do the two accounts have together afterwards?",
+          "number": -50,
+          "hint": "The result can be below zero.",
+          "why": "80 − 60 − 70 = −50. Each alone would have left something: 20 and 10."
+        },
+        {
+          "ask": "At least one doctor must stay on call. Two are. Both ask at the same time \"is another one on call?\", get a yes, and sign off. What went wrong?",
+          "options": [
+            "Each answer was true, but old when it was used",
+            "The same row was written twice",
+            "One of them read something uncommitted"
+          ],
+          "right": 0,
+          "why": [
+            "Both read before either wrote.",
+            "Each changed only their own row.",
+            "Both read what was committed."
+          ]
+        },
+        {
+          "ask": "Why does no transaction have to wait for the other in a write skew?",
+          "options": [
+            "They change different rows",
+            "They don't change anything",
+            "They run on different computers"
+          ],
+          "right": 0,
+          "why": [
+            "One has to wait when both change the same row. Here each changes a row of its own.",
+            "Each changes one row.",
+            "That has nothing to do with it."
+          ]
+        },
+        {
+          "ask": "PostgreSQL cancels a transaction at Serializable. What does the program have to repeat?",
+          "options": [
+            "The whole transaction, with its reads and checks",
+            "Only the last `UPDATE`",
+            "Nothing, the database does it"
+          ],
+          "right": 0,
+          "why": [
+            "The check was made with old values, so it has to be made again.",
+            "Then the decision would still rest on the old values.",
+            "PostgreSQL has no automatic repeat for this, as it doesn't know how the program decides."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Accounts with 100 and 20 mustn't be below 0 together. Two withdrawals of 90 each, one from each account, run one after the other, and each checks before it takes. How many get through?",
+          "number": 1,
+          "hint": "What is left after the first one?",
+          "why": "Together there are 120. After the first 90, 30 are left, which isn't enough for the second."
+        },
+        {
+          "ask": "Accounts with 100 and 20 mustn't be below 0 together. Two withdrawals of 90 each, one from each account, run at the same time at Repeatable read in PostgreSQL. Each checks first, with its own snapshot. How many get through?",
+          "number": 2,
+          "hint": "What sum does each snapshot show?",
+          "why": "Both see 120 and go on. They change different rows, so nothing stops them."
+        },
+        {
+          "ask": "A room may be booked once for each hour. Two programs look at the same time, see that 10 o'clock is free, and each adds a row. What stops this most directly?",
+          "options": [
+            "A rule in the table that the hour is unique",
+            "Looking twice before writing",
+            "A faster computer"
+          ],
+          "right": 0,
+          "why": [
+            "The second row is refused, at any isolation level.",
+            "Both can look twice and still see it free.",
+            "The gap gets shorter, but it is still there."
+          ]
+        },
+        {
+          "ask": "What does \"serializable\" promise?",
+          "options": [
+            "A result that some order, one after another, would give too",
+            "That the one who began first is always first",
+            "That no transaction is ever refused"
+          ],
+          "right": 0,
+          "why": [
+            "Which order isn't said.",
+            "It need not be the order in which they began.",
+            "Refusing is how PostgreSQL keeps the promise."
+          ]
+        },
+        {
+          "ask": "Two transactions read the same two rows, and then both change the **same** row. PostgreSQL, Repeatable read. What happens?",
+          "options": [
+            "The second one ends with an error once the first has committed",
+            "Both get through, as in a write skew",
+            "Both are cancelled"
+          ],
+          "right": 0,
+          "why": [
+            "Two changes of one row are noticed at this level.",
+            "A write skew needs different rows.",
+            "The first one can go on."
+          ]
+        },
+        {
+          "ask": "Three on-call nurses, and at least one must stay. All three ask at the same time, see three on call, and sign off, each in their own row and with their own snapshot. How many are on call then?",
+          "number": 0,
+          "hint": "What does each of them see?",
+          "why": "Each sees two others. All three leave, and nobody is left."
+        }
+      ],
+      "keep": "A check is worth only as much as what it read. If another changes that, check again.",
+      "sources": [
+        "PostgreSQL documentation, section 13.2: Transaction Isolation",
+        "PostgreSQL documentation, section 13.5: Serialization Failure Handling",
+        "H. Berenson and others, A Critique of ANSI SQL Isolation Levels, SIGMOD (1995): A5B Write Skew",
+        "Wikipedia: Snapshot isolation (with this example of two accounts)"
+      ]
+    },
+    {
+      "id": "changing-lock",
+      "title": "Lock, or check at the end",
+      "about": "Five transactions wait, or do their work twice",
+      "minutes": 6,
+      "plain": "Pessimistic and optimistic concurrency",
+      "also": [
+        "select for update",
+        "row lock",
+        "optimistic concurrency control",
+        "pessimistic locking",
+        "occ",
+        "contention",
+        "hot row",
+        "retry"
+      ],
+      "needs": [
+        "changing-save"
+      ],
+      "guess": {
+        "ask": "Somebody opens a form and goes to lunch. The program has locked the row until the form is saved. What about the others who want to change this row?",
+        "options": [
+          "They wait until after lunch",
+          "They go first",
+          "They get a copy and nothing is ever lost"
+        ],
+        "right": 0,
+        "then": "A lock is held until the transaction ends, however long that takes."
+      },
+      "move": {
+        "visual": "programming-changing-lock",
+        "say": "Five transactions come one second after another and want the same row. Dashed is [b:waiting]. Pull the [e:end] of the first one.",
+        "tasks": [
+          {
+            "check": "wait",
+            "ask": "Somebody thinks for a while: make the first one 8 s long.",
+            "done": "The other four wait 40 s in all, and the last one is done at 20 s. One slow one holds up everybody."
+          },
+          {
+            "check": "again",
+            "ask": "Choose **Check at the end**.",
+            "done": "Nobody waits, and the other four are done by 15 s. But 31 s of work were for nothing. The slow one needed three tries."
+          },
+          {
+            "check": "apart",
+            "ask": "Let them want different rows, until no work is for nothing.",
+            "done": "Without a clash both ways take the same time. Then locks and checks cost only their own small effort."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "**Lock first**: whoever wants to change a row locks it, and the next one [b:waits]. In many databases this is `SELECT … FOR UPDATE`. It is called pessimistic, as it expects a clash.",
+          "**Check at the end**: all work without a lock. When saving, each looks whether the row has changed since. If so, the work was [c:for nothing] and is repeated. This is called optimistic.",
+          "If clashes are rare, the check at the end is the lighter one. If many want the same row, waiting is cheaper than working in vain. And nobody should hold a lock while a person is thinking."
+        ],
+        "code": [
+          "BEGIN;",
+          "SELECT stock FROM items",
+          "  WHERE id = 1 FOR UPDATE;",
+          "-- work out the new stock",
+          "UPDATE items SET stock = 9",
+          "  WHERE id = 1;",
+          "COMMIT;"
+        ],
+        "more": [
+          "This is a model with five computers that are never busy with anything else. Each of the other four works for 3 s. A refused one starts again at once, the check itself takes no time, and whoever starts at the moment of a save sees it already.",
+          "The check at the end can be a version in the row, as in \"[[changing-save]]\". PostgreSQL's Serializable also works without extra waiting, and cancels one instead. Its documentation warns against leaving transactions open while waiting for a person. SQLite has no `FOR UPDATE`: there only one can write at a time anyway."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Three transactions come at the same moment and want the same row. Each works 4 s with the row locked. After how many seconds is the last one done?",
+          "number": 12,
+          "hint": "They go one after another.",
+          "why": "3 · 4 = 12."
+        },
+        {
+          "ask": "Three transactions begin at the same moment without a lock, each works 4 s on the same row, and each checks at the end. Only one is the first to save. The two others do their work again. How many seconds of work were for nothing in this first round?",
+          "number": 8,
+          "hint": "How many were refused?",
+          "why": "Two of them, with 4 s each: 2 · 4 = 8."
+        },
+        {
+          "ask": "A page in a wiki is edited by people who think for minutes, and two at once are rare. What fits better?",
+          "options": [
+            "Check at the end",
+            "Lock while the page is open"
+          ],
+          "right": 0,
+          "why": [
+            "Nobody is held up, and the rare clash can be put right by hand.",
+            "Then anyone who leaves a window open locks out everybody else."
+          ]
+        },
+        {
+          "ask": "The last 10 tickets of a concert are sold, and thousands want them in the same minute. All change one row. What is the trouble with checking at the end here?",
+          "options": [
+            "Most work is done for nothing",
+            "The check finds no clash",
+            "Nobody ever gets a ticket"
+          ],
+          "right": 0,
+          "why": [
+            "For each one that gets through, all others that had begun are refused.",
+            "It finds one nearly every time.",
+            "In each round one gets through."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A transaction has locked a row with `SELECT … FOR UPDATE` in PostgreSQL. Another one only reads the row with a plain `SELECT`. What happens?",
+          "options": [
+            "It reads at once",
+            "It waits for the lock",
+            "It is cancelled"
+          ],
+          "right": 0,
+          "why": [
+            "A plain `SELECT` isn't held up by a row lock. It gets the last committed version.",
+            "Only transactions that want to change the row, or lock it too, have to wait.",
+            "There is no reason for that."
+          ]
+        },
+        {
+          "ask": "When does PostgreSQL give back a row lock?",
+          "options": [
+            "At the end of the transaction",
+            "After the `UPDATE`",
+            "After one second"
+          ],
+          "right": 0,
+          "why": [
+            "With `COMMIT` or `ROLLBACK`.",
+            "It is still held then. Others mustn't build on a change that may be undone.",
+            "There is no such limit by itself."
+          ]
+        },
+        {
+          "ask": "20 transactions each want a different row, and each works 3 s. All begin at the same moment, and there are enough computers. With locks for each row, after how many seconds is the last one done?",
+          "number": 3,
+          "hint": "Who has to wait for whom?",
+          "why": "Nobody waits, as no row is wanted twice."
+        },
+        {
+          "ask": "At one row, 1 of 10 saves is refused and repeated once, and then it gets through. Each try takes 2 s of work. How many seconds of work do 10 saves take in all?",
+          "number": 22,
+          "hint": "How many tries are there?",
+          "why": "11 tries: 11 · 2 = 22."
+        },
+        {
+          "ask": "What makes waiting for a lock shorter for everybody?",
+          "options": [
+            "Doing the slow part before the lock",
+            "Taking the lock earlier",
+            "Locking the whole table at once"
+          ],
+          "right": 0,
+          "why": [
+            "Then the lock is held for a short time only.",
+            "Then it is held for longer.",
+            "Then those who want other rows have to wait as well."
+          ]
+        },
+        {
+          "ask": "A program checks at the end and is refused. It tries again at once, and is refused again and again, as others are always quicker. What is a good way out?",
+          "options": [
+            "Take a lock after a few tries",
+            "Leave out the check",
+            "Keep trying forever"
+          ],
+          "right": 0,
+          "why": [
+            "Then it gets its turn.",
+            "Then somebody's change is lost.",
+            "There is no promise that it ever gets through."
+          ]
+        }
+      ],
+      "keep": "Rare clashes: check at the end. Many clashes: lock, and hold the lock briefly.",
+      "sources": [
+        "PostgreSQL documentation, section 13.3: Explicit Locking",
+        "H. T. Kung, J. T. Robinson, On Optimistic Methods for Concurrency Control, ACM Transactions on Database Systems 6, 213-226 (1981)",
+        "Wikipedia: Optimistic concurrency control"
+      ]
+    },
+    {
+      "id": "changing-circle",
+      "title": "Two that wait for each other",
+      "about": "Aim three transfers until nobody can go on",
+      "minutes": 6,
+      "plain": "Deadlock in a database",
+      "also": [
+        "deadlock detected",
+        "40p01",
+        "wait-for graph",
+        "lock order",
+        "deadlock victim",
+        "deadlock timeout",
+        "circular wait",
+        "row locks"
+      ],
+      "needs": [
+        "process-deadlock",
+        "changing-lock"
+      ],
+      "guess": {
+        "ask": "Ben sends Ana money, and in the same moment Ana sends Ben some. Each transfer locks the account that pays, then the other one. What can happen?",
+        "options": [
+          "Each waits for the other",
+          "Both amounts are added up",
+          "The larger amount goes first"
+        ],
+        "right": 0,
+        "then": "Each holds the account that the other one needs. The database has to cancel one."
+      },
+      "move": {
+        "visual": "programming-changing-circle",
+        "say": "Each transfer first locks the account where it starts, filled in its color. Then it wants the one it points to. Pull the tips to other accounts.",
+        "tasks": [
+          {
+            "check": "two",
+            "ask": "Make two transfers wait for each other.",
+            "done": "One goes there, the other one back. Each holds what the other one wants."
+          },
+          {
+            "check": "three",
+            "ask": "Now let all three wait in a circle.",
+            "done": "Each waits for the next. No two of them wait for each other, and still nobody can go on."
+          },
+          {
+            "check": "order",
+            "ask": "Keep the circle of arrows, and choose **First the smaller number**.",
+            "done": "The money goes the same ways. But one transfer now waits before it has locked anything, so the others get through."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A transfer changes two rows and holds both locks until its `COMMIT`. If the waiting goes round in a **circle**, nobody in it can ever go on: a **deadlock**.",
+          "Many databases notice it. PostgreSQL looks for a circle when a lock has been waited for a while, and cancels one of the transactions. The others go on, and the program repeats the cancelled one.",
+          "It is better to avoid the circle: everybody locks the rows **in the same order**, such as by their number. Then whoever holds a row waits only for larger ones, and that can't lead back."
+        ],
+        "code": [
+          "BEGIN;",
+          "SELECT id FROM accounts",
+          "  WHERE id IN (3, 1)",
+          "  ORDER BY id FOR UPDATE;",
+          "-- now change both",
+          "COMMIT;"
+        ],
+        "more": [
+          "We tried the circle of three with PostgreSQL 18: one ended with \"deadlock detected\", and the two others were carried out. By default it looks after 1 second. Its documentation says that one shouldn't count on which one is cancelled. MySQL's InnoDB tries to pick a small one.",
+          "In the drawing all three take their first lock at the same moment. Usually one is quicker, and nothing happens. So a deadlock can stay hidden for a long time. The same with two programs and two devices: \"[[process-deadlock]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Transfer A goes from account 1 to 2, B from 2 to 3, and C from 3 to 4. Each locks the account that pays, and then the other one. Can all three get stuck?",
+          "options": [
+            "Yes, each waits for the next",
+            "No, C can finish, then B, then A"
+          ],
+          "right": 1,
+          "why": [
+            "C waits for nobody, as no transfer holds account 4. So there is no circle.",
+            "Nobody holds account 4. A row of waiting isn't a circle."
+          ]
+        },
+        {
+          "ask": "Every transfer locks the account with the smaller number first. One goes from account 7 to account 2. What does it lock first?",
+          "options": [
+            "Account 2",
+            "Account 7",
+            "Both in the same moment"
+          ],
+          "right": 0,
+          "why": [
+            "The direction of the money doesn't matter for the locks.",
+            "7 is the larger number, so it comes second.",
+            "Locks are taken one after another."
+          ]
+        },
+        {
+          "ask": "PostgreSQL reports \"deadlock detected\" to a program. What should it do?",
+          "options": [
+            "Repeat the whole transaction",
+            "Send only the last command again",
+            "Tell the user that the data is damaged"
+          ],
+          "right": 0,
+          "why": [
+            "It was undone in full, so it can begin anew.",
+            "The transaction is over, and its earlier changes are undone.",
+            "Nothing is damaged. The cancelled one has left no trace."
+          ]
+        },
+        {
+          "ask": "Five transactions wait in a circle. How many does a database have to cancel at least, so that the other four can be done?",
+          "number": 1,
+          "hint": "What does a cancelled one do with its locks?",
+          "why": "It gives its locks back. Then the one that waited for it can go on, then the next, and so on."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Transfers go from 1 to 2, from 2 to 1, from 3 to 4 and from 4 to 5, all at once. Each locks the account that pays first, then the other one. How many of the four are in a circle?",
+          "number": 2,
+          "hint": "Follow who waits for whom.",
+          "why": "The first two wait for each other. Nobody holds account 5, so the other two get done."
+        },
+        {
+          "ask": "Two transactions change the rows 1, 2 and 3. Which pair of orders can't lead to a deadlock?",
+          "options": [
+            "1, 2, 3 and 1, 2, 3",
+            "1, 2, 3 and 3, 2, 1",
+            "1, 3, 2 and 2, 1, 3"
+          ],
+          "right": 0,
+          "why": [
+            "Whoever has row 1 gets the rest too. The other one waits and holds nothing.",
+            "One can hold 1 and the other 3.",
+            "The first can hold 1 and 3 and want 2. The second holds 2 and wants 1."
+          ]
+        },
+        {
+          "ask": "Two transactions each do only one thing: they change the same single row. Can they get into a deadlock over this row?",
+          "options": [
+            "No, the first one needs nothing more",
+            "Yes, each time they meet"
+          ],
+          "right": 0,
+          "why": [
+            "A circle needs somebody who holds one thing and wants another.",
+            "The first one finishes and gives the lock back."
+          ]
+        },
+        {
+          "ask": "A waits for a lock that B holds. B holds it for ten minutes, because somebody is at lunch. Is that a deadlock?",
+          "options": [
+            "No, B can still finish",
+            "Yes, as A can't go on"
+          ],
+          "right": 0,
+          "why": [
+            "There is no circle. It ends when B ends.",
+            "A is stuck for now. But B doesn't wait for A, so it isn't a circle."
+          ]
+        },
+        {
+          "ask": "With the smaller number first, these transfers run at once: from 1 to 2, from 2 to 3, and from 3 to 1. How many of them want account 1 as their first lock?",
+          "number": 2,
+          "hint": "What is the smaller number of each?",
+          "why": "The first and the third one. One gets it, the other waits with nothing locked."
+        },
+        {
+          "ask": "A deadlock came up only once in a month. What does that say?",
+          "options": [
+            "The moment has to be right for it, so it is rare",
+            "It was a fault of the hardware",
+            "It won't come again"
+          ],
+          "right": 0,
+          "why": [
+            "Both have to take their first lock before either takes its second.",
+            "Two orders of locking are enough to explain it.",
+            "As long as the orders differ, it can."
+          ]
+        }
+      ],
+      "keep": "Lock the rows in the same order everywhere. Then the waiting can't go round in a circle.",
+      "sources": [
+        "PostgreSQL documentation, section 13.3.4: Deadlocks, and Lock Management (deadlock_timeout)",
+        "MySQL 8.4 Reference Manual, Deadlock Detection"
+      ]
+    }
+  ]
+}
