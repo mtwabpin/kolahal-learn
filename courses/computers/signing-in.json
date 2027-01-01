@@ -1,0 +1,1013 @@
+{
+  "id": "signing-in",
+  "title": "Signing in, and who may do what",
+  "about": "Tickets, seals and limits: what protects an account after the password",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "signin-list",
+      "title": "A ticket that is looked up",
+      "about": "Bring a ticket to the site, and strike it from the list",
+      "minutes": 5,
+      "plain": "Session and session cookie",
+      "also": [
+        "session id",
+        "login session",
+        "stay signed in",
+        "log out everywhere",
+        "sign out other devices",
+        "lost laptop account",
+        "server-side session"
+      ],
+      "needs": [
+        "cookies-remember"
+      ],
+      "guess": {
+        "ask": "Your laptop is lost, and you were signed in to a site on it. What closes that door?",
+        "options": [
+          "Ending the laptop's sign-in from another device",
+          "Closing the site on your phone",
+          "Waiting until the laptop's battery is empty"
+        ],
+        "right": 0,
+        "then": "Many sites show a list of the devices that are signed in, and you can end each one there. The laptop's ticket is then worth nothing."
+      },
+      "move": {
+        "visual": "computers-signin-list",
+        "say": "Ada is signed in on two devices. Each holds a [a:ticket], which is only a number. Pull a ticket to **the site**, or tap a line in its list.",
+        "tasks": [
+          {
+            "check": "phone",
+            "ask": "Bring the phone's ticket to the site.",
+            "done": "The number says nothing about Ada. The site finds it in its list, and there it says who it is."
+          },
+          {
+            "check": "still",
+            "ask": "Tap the laptop's line to sign it out. See whether the phone is still signed in.",
+            "done": "Each device has a ticket of its own. Striking one leaves the other as it was."
+          },
+          {
+            "check": "laptop",
+            "ask": "The laptop is lost. With its line signed out, bring its ticket to the site.",
+            "done": "The laptop still has its number, but no line in the list fits it any more. So the site asks it to sign in."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A site asks for your password once, and not for every page. After that many sites give your browser a **ticket**, a long random number. The site writes the number in a list with your name beside it. This is a **session**. The browser sends the ticket along with each request to this site, mostly as a cookie.",
+          "Whoever shows the ticket is taken for you. So it has to be too long to guess, it travels only over encrypted connections, and the page's own programs should not be able to read it.",
+          "**Signing out** strikes the line from the list. That is why it works even for a device that you don't have in your hands. If only the browser forgot its ticket, a copy of it would still count."
+        ],
+        "terms": [
+          [
+            "Session",
+            "The time between signing in and signing out, and what the site keeps about it"
+          ],
+          [
+            "Session ID",
+            "The random number that stands for a session"
+          ]
+        ],
+        "more": [
+          "The numbers here have five digits, so that they can be read. In fact a ticket should hold at least 64 random bits, and stricter rules ask for 128. Sites also let a ticket run out after some time, and give a new one at each sign-in.",
+          "For a cookie two words do part of this: `Secure` sends it only over encrypted connections, and `HttpOnly` hides it from programs in the page."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A site keeps a list of tickets. What does a ticket itself say about the person?",
+          "options": [
+            "Nothing, it is only a random number",
+            "The name, in a secret writing",
+            "The password"
+          ],
+          "right": 0,
+          "why": [
+            "Name and rights stand in the site's list, beside the number.",
+            "With a list there is no need for that. The number only has to be found there.",
+            "The password is asked for at sign-in, and isn't in the ticket."
+          ]
+        },
+        {
+          "ask": "Somebody signs out, but the site only tells the browser to forget its ticket, and leaves its list as it is. What is wrong with that?",
+          "options": [
+            "A copy of the ticket would still work",
+            "The person can't sign in any more",
+            "The site forgets the password"
+          ],
+          "right": 0,
+          "why": [
+            "The list still has the line. So it has to be struck there.",
+            "They can: the site gives a new ticket for it.",
+            "The password is kept elsewhere, and nothing happens to it."
+          ]
+        },
+        {
+          "ask": "Ada is signed in on a phone, a laptop and a tablet, each with a session of its own. She signs out the laptop from her phone. How many of her sessions are left in the site's list?",
+          "number": 2,
+          "hint": "Only one line is struck.",
+          "why": "3 − 1 = 2: the phone and the tablet."
+        },
+        {
+          "ask": "Why is a session ticket a long random number, and not 1, 2, 3 and so on?",
+          "options": [
+            "So that nobody can guess one that counts",
+            "So that the list stays in order",
+            "So that people can remember it"
+          ],
+          "right": 0,
+          "why": [
+            "Whoever shows a number from the list is taken for that person.",
+            "The order of the list makes no difference. The number only has to be found.",
+            "Nobody has to remember it. The browser keeps it."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many different numbers can be written with 5 digits, if zeros in front are allowed?",
+          "number": 100000,
+          "hint": "Each digit has 10 possibilities.",
+          "why": "10 · 10 · 10 · 10 · 10 = 100 000. For a real ticket that would be far too few."
+        },
+        {
+          "ask": "A ticket for a signed-in browser is a random number. It gets 1 bit longer. By what factor does the number of possible tickets grow?",
+          "number": 2,
+          "hint": "A bit is 0 or 1.",
+          "why": "Each of the old ones can be followed by a 0 or a 1: twice as many."
+        },
+        {
+          "ask": "A site ends a session after 30 minutes without a request. The last request came at 14:50. At how many minutes past 15:00 does the session end?",
+          "number": 20,
+          "hint": "10 minutes are left until 15:00.",
+          "why": "14:50 and 30 minutes is 15:20."
+        },
+        {
+          "ask": "You used a computer in a library. What should you do before you leave?",
+          "options": [
+            "Sign out of the sites you used",
+            "Turn down the screen",
+            "Close only the window"
+          ],
+          "right": 0,
+          "why": [
+            "The site then strikes your ticket, so the next person can't use it.",
+            "The ticket is still in the browser.",
+            "The browser may keep the ticket, and the next person could open the site as you."
+          ]
+        },
+        {
+          "ask": "An account page shows a device that you don't know. What is a good first step?",
+          "options": [
+            "Sign that device out and change the password",
+            "Leave it, as it will run out",
+            "Write to the unknown device"
+          ],
+          "right": 0,
+          "why": [
+            "That ends its session. The new password keeps it from signing in again with the old one.",
+            "Until then somebody may use your account.",
+            "That tells them you know, and their session goes on."
+          ]
+        },
+        {
+          "ask": "What does `Secure` on a cookie mean?",
+          "options": [
+            "It is sent only over encrypted connections",
+            "Its content can't be seen by the owner",
+            "It never runs out"
+          ],
+          "right": 0,
+          "why": [
+            "So nobody on the way can read the ticket.",
+            "You can look at the cookies in your own browser.",
+            "How long it counts is said by other words."
+          ]
+        }
+      ],
+      "keep": "Many sites know you by a random number in their list. Signing out strikes that number, even for a device far away.",
+      "sources": [
+        "OWASP Cheat Sheet Series: Session Management",
+        "OWASP Application Security Verification Standard 5.0, requirement 7.2.3",
+        "MDN Web Docs: Set-Cookie header, on Secure and HttpOnly"
+      ]
+    },
+    {
+      "id": "signin-seal",
+      "title": "A ticket that proves itself",
+      "about": "Change one hour in a ticket, and the seal is wrong",
+      "minutes": 5,
+      "plain": "Signed token (JWT)",
+      "also": [
+        "json web token",
+        "jwt",
+        "hmac",
+        "access token",
+        "token expiry",
+        "stateless session",
+        "bearer token",
+        "revoke token"
+      ],
+      "needs": [
+        "signin-list",
+        "safe-signature"
+      ],
+      "guess": {
+        "ask": "A site gives you a ticket: \"Ada, until 14:00\", with a seal made from these words and a secret key. You write 18:00 in place of 14:00. What does the site notice?",
+        "options": [
+          "The seal doesn't fit the words any more",
+          "Nothing, the hour looks right",
+          "That Ada's password has been changed"
+        ],
+        "right": 0,
+        "then": "The site makes the seal again from what the ticket says now, and gets a different one."
+      },
+      "move": {
+        "visual": "computers-signin-seal",
+        "say": "This ticket says itself whose it is. Its [a:seal] was made for 14:00. Pull the [e:clock], or change the [b:hour in the ticket], and see what the site says.",
+        "tasks": [
+          {
+            "check": "over",
+            "ask": "Leave the ticket as it is, and pull the clock until it is turned away.",
+            "done": "From 14:00 on it is too late. The site has no list: it reads the hour in the ticket and looks at its clock."
+          },
+          {
+            "check": "longer",
+            "ask": "It is 14:00 or later now. Write an hour into the ticket that would be late enough.",
+            "done": "The hour would be fine, but the seal belongs to 14:00. Without the site's secret key nobody can make one that fits."
+          },
+          {
+            "check": "closed",
+            "ask": "Write 14:00 into it again. At 12:00 Ada's account was closed. Find a time when the ticket is let in all the same.",
+            "done": "The seal fits and the hour isn't over. Nothing in the ticket says that the account was closed at 12:00."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A ticket can carry all it needs: the name, what it is for and until when it counts. Under it stands a **seal**, worked out from these words and a **secret key** of the site. To check it, the site works the seal out again. If a single character has changed, a different seal comes out.",
+          "So no list is needed. A site with a hundred servers gives each of them what it needs for the check, and each can check any ticket alone.",
+          "This has two prices. The words are **sealed, not hidden**: whoever has the ticket can read them. And it can't be taken back before its hour. So such tickets are made to last only minutes or hours, or the site keeps a short list of those that no longer count."
+        ],
+        "formula": "\\text{words} + \\text{secret key} \\to \\a{\\text{seal}}",
+        "terms": [
+          [
+            "Token",
+            "Another word for such a ticket"
+          ],
+          [
+            "HMAC",
+            "A way to make a seal from a text and a secret key"
+          ]
+        ],
+        "more": [
+          "The seals in the drawing are real ones, HMAC with SHA-256, of which the first 8 of 64 digits are shown. A common form for such tickets is the JSON Web Token, JWT. It writes the time as a number of seconds.",
+          "With HMAC whoever can check a seal can also make one. If others have to check it, a signature with two keys is used, as in \"[[safe-signature]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A signed, not encrypted ticket holds a person's illness. What is wrong with that?",
+          "options": [
+            "Whoever has the ticket can read it",
+            "The seal doesn't fit long words",
+            "The site can't check it then"
+          ],
+          "right": 0,
+          "why": [
+            "A seal keeps words from being changed, not from being read.",
+            "A seal can be made from a text of any usual length.",
+            "The check works. But the words are open to read."
+          ]
+        },
+        {
+          "ask": "A signed ticket counts for 15 minutes and can't be taken back. It was given out at 9:00. An account is closed at 9:04. For how many minutes can the ticket still be used?",
+          "number": 11,
+          "unit": "min",
+          "hint": "When does it run out?",
+          "why": "It runs out at 9:15, and that is 11 minutes after 9:04."
+        },
+        {
+          "ask": "What does a site need to check a ticket with an HMAC seal?",
+          "options": [
+            "The ticket and the secret key",
+            "A list of all tickets",
+            "The password of the person"
+          ],
+          "right": 0,
+          "why": [
+            "It works out the seal again and compares.",
+            "That is the other way, where the ticket is only a number.",
+            "The password was needed once, to get the ticket."
+          ]
+        },
+        {
+          "ask": "A site wants to end single sessions at once, whenever it likes. Which ticket suits that best?",
+          "options": [
+            "A random number that is looked up in a list",
+            "A sealed ticket that counts for a month",
+            "A sealed ticket without an end"
+          ],
+          "right": 0,
+          "why": [
+            "Strike the line, and the next request is refused.",
+            "It is let in for a month, if no list says otherwise.",
+            "It would be let in for good."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A sealed ticket was given out at 13:20 and counts for 45 minutes. At how many minutes past 14:00 does it run out?",
+          "number": 5,
+          "hint": "40 minutes are left until 14:00.",
+          "why": "13:20 and 45 minutes is 14:05."
+        },
+        {
+          "ask": "A sealed ticket writes its end in seconds: 1000 is now, and it ends at 4600. For how many minutes does it still count?",
+          "number": 60,
+          "unit": "min",
+          "hint": "Subtract, then divide by 60.",
+          "why": "4600 − 1000 = 3600 s, and 3600 ÷ 60 = 60 min."
+        },
+        {
+          "ask": "The seal on a ticket is written with 64 digits, and there are 16 different ones. Each digit stands for 4 bits. How many bits does the seal have?",
+          "number": 256,
+          "hint": "64 times 4.",
+          "why": "64 · 4 = 256. So the method is called SHA-256."
+        },
+        {
+          "ask": "In a sealed ticket somebody changes \"reader\" to \"editor\". What does the site do?",
+          "options": [
+            "It refuses it, as the seal doesn't fit",
+            "It lets the person edit",
+            "It asks the person which one is right"
+          ],
+          "right": 0,
+          "why": [
+            "The seal was made for \"reader\".",
+            "Only if it forgot to check the seal. That must never happen.",
+            "There is nothing to ask: the ticket was changed."
+          ]
+        },
+        {
+          "ask": "The clocks of two servers differ by a few seconds. What do sites often do about it when they check a ticket?",
+          "options": [
+            "They allow a small extra time",
+            "They leave out the end time",
+            "They ask the person for the time"
+          ],
+          "right": 0,
+          "why": [
+            "A few minutes at most, so that a right ticket isn't refused.",
+            "Then a ticket would count for good.",
+            "The person could say anything."
+          ]
+        },
+        {
+          "ask": "What is the advantage of a sealed ticket for a site with many servers?",
+          "options": [
+            "Each server can check it alone",
+            "It can be taken back sooner",
+            "It can't be copied"
+          ],
+          "right": 0,
+          "why": [
+            "No server has to ask a common list.",
+            "It is the other way round: a number in a list can be struck at once.",
+            "It can be copied, like any text. So it has to be kept safe on its way."
+          ]
+        }
+      ],
+      "keep": "A seal shows that a ticket is unchanged. It doesn't hide the words, and can't call the ticket back.",
+      "sources": [
+        "RFC 7519: JSON Web Token, sections 3, 4.1.4 (exp) and 12",
+        "RFC 2104: HMAC, Keyed-Hashing for Message Authentication",
+        "OWASP Cheat Sheet Series: JSON Web Token"
+      ]
+    },
+    {
+      "id": "signin-elsewhere",
+      "title": "Signing in with somebody else",
+      "about": "Carry a question there, and a code back",
+      "minutes": 5,
+      "plain": "OAuth and OpenID Connect",
+      "also": [
+        "oauth",
+        "openid connect",
+        "single sign-on",
+        "sso",
+        "social login",
+        "sign in with another account",
+        "authorization code",
+        "identity provider",
+        "login with"
+      ],
+      "needs": [
+        "signin-list"
+      ],
+      "guess": {
+        "ask": "A site offers: \"Sign in with your account at id.example\". You do so. Who gets to see your password?",
+        "options": [
+          "Only id.example",
+          "Only the site you came from",
+          "Both of them"
+        ],
+        "right": 0,
+        "then": "You type it at id.example. The site is only told who you are."
+      },
+      "move": {
+        "visual": "computers-signin-elsewhere",
+        "say": "Ada wants to order photos at [b:prints.example]. Her account is at [a:id.example]. You are the [e:browser]: pull it from one to the other.",
+        "tasks": [
+          {
+            "check": "there",
+            "ask": "Take the question to id.example.",
+            "done": "Here Ada types her password and says yes. The browser gets a code to bring back."
+          },
+          {
+            "check": "back",
+            "ask": "Bring the code back to prints.example.",
+            "done": "The site hands the code to id.example itself, and is told: this is Ada. It never saw her password."
+          },
+          {
+            "check": "twice",
+            "ask": "Show the same code again.",
+            "done": "It is refused. A code counts once and only for a short time, so a copy that somebody finds later is of no use."
+          },
+          {
+            "check": "old",
+            "ask": "Now choose **Password to the site**.",
+            "done": "Now the site has her password, and could sign in to her account as if it were Ada."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A site can leave signing in to another one, where you have an account already. It sends your browser there with a question. You sign in there, you agree, and the browser comes back with a **code**. The site exchanges the code for a ticket that says who you are.",
+          "So the site never has your password, and can't lose it. If you want to part with the site, you end this one link in your account. Your password stays as it is.",
+          "Check the address before you type the password: it must be the one of your account, \"[[safe-phishing]]\". A page that only looks like it could be anybody's. And know the price: your account learns which sites you use, and whoever gets into it gets into them too. Protect it best of all."
+        ],
+        "terms": [
+          [
+            "OAuth",
+            "The rules by which one site gives another a limited ticket, with the owner's consent"
+          ],
+          [
+            "OpenID Connect",
+            "An addition to OAuth, by which a site is told who signed in"
+          ]
+        ],
+        "more": [
+          "Left out: the question also carries random numbers, which the site checks when the browser comes back. So nobody can slip a code from elsewhere into the exchange. And the site shows who it is when it hands over the code.",
+          "The codes and both names are made up. Real codes are much longer, and should count for 10 minutes at most. If you are signed in at the account already, it may not ask for the password again."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A site uses \"Sign in with your account elsewhere\". Its list of customers is stolen. What about your password for that account?",
+          "options": [
+            "It isn't in the list, as the site never had it",
+            "It is in the list, but well hidden",
+            "It is changed by itself"
+          ],
+          "right": 0,
+          "why": [
+            "You typed it only at the account. The site was told who you are.",
+            "It can't be there in any form. The site never got it.",
+            "Nothing changes it, and here nothing has to."
+          ]
+        },
+        {
+          "ask": "You click \"Sign in with id.example\", and a page asks for your password. What do you look at first?",
+          "options": [
+            "The address of the page",
+            "The logo on the page",
+            "The color of the button"
+          ],
+          "right": 0,
+          "why": [
+            "Only there does it show whose page this is.",
+            "A logo can be copied by anybody.",
+            "It can be copied, like the rest of the looks."
+          ]
+        },
+        {
+          "ask": "You sign in to a site with your account elsewhere. The account gives your browser a code for the site. Why does this code count only once?",
+          "options": [
+            "So that a copy of it is worthless later",
+            "So that the site has less to store",
+            "So that the person has to pay again"
+          ],
+          "right": 0,
+          "why": [
+            "It passes through the browser and may be left in its history.",
+            "A code is a few letters. Room isn't the reason.",
+            "This has nothing to do with paying."
+          ]
+        },
+        {
+          "ask": "What is a drawback of signing in to many sites with one account?",
+          "options": [
+            "Whoever gets into it gets into all of them",
+            "Every site learns the password",
+            "You have to remember one password for each site"
+          ],
+          "right": 0,
+          "why": [
+            "So this account needs the best protection, with a second step.",
+            "None of them does. It is typed only at the account.",
+            "It is the opposite: one is enough."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Someone uses 12 sites, and signs in to 9 of them with one and the same account. Each of the others has a password of its own. How many passwords are there, counting the one for the account?",
+          "number": 4,
+          "hint": "How many sites have a password of their own?",
+          "why": "12 − 9 = 3, and the one for the account: 4."
+        },
+        {
+          "ask": "An account gives out a code at 10:02, and it counts for 10 minutes. At how many minutes past 10 does it run out?",
+          "number": 12,
+          "hint": "2 and 10.",
+          "why": "10:02 and 10 minutes is 10:12."
+        },
+        {
+          "ask": "In which order does signing in with another account go?",
+          "options": [
+            "Site, account, back to the site",
+            "Account, site, back to the account",
+            "Site, then a mail to the account"
+          ],
+          "right": 0,
+          "why": [
+            "The browser brings a question there and a code back.",
+            "It begins where you want to go, which is the site.",
+            "The browser carries it, and no mail is needed."
+          ]
+        },
+        {
+          "ask": "You don't want to use a printing site any more, which you signed in to with your account elsewhere. What ends its access to that account?",
+          "options": [
+            "Removing the site in the settings of the account",
+            "Changing the color of the site",
+            "Deleting the browser's history"
+          ],
+          "right": 0,
+          "why": [
+            "Its tickets then no longer count, or aren't renewed.",
+            "That changes nothing about who may do what.",
+            "That is only the list of pages you have seen on this device."
+          ]
+        },
+        {
+          "ask": "A small app asks you to type in the password of your mail account, \"to find your friends\". What is wrong with that?",
+          "options": [
+            "It could then do everything in your mail",
+            "It would be too slow",
+            "Passwords work only once"
+          ],
+          "right": 0,
+          "why": [
+            "There is a better way: the mail account gives it a ticket for the contacts alone, if you agree.",
+            "Speed isn't the trouble.",
+            "A password works again and again, and that is the danger."
+          ]
+        },
+        {
+          "ask": "You sign in to a site with your account elsewhere. What does the site get from the account in the end?",
+          "options": [
+            "A ticket that says who you are",
+            "Your password, encrypted",
+            "All that is in your account"
+          ],
+          "right": 0,
+          "why": [
+            "It may hold your name or mail address, if you agreed.",
+            "The password doesn't leave the account in any form.",
+            "Only what was asked for, and what you agreed to."
+          ]
+        }
+      ],
+      "keep": "You type your password only where your account is. The site gets a code, and for it the word: this is Ada.",
+      "sources": [
+        "RFC 6749: The OAuth 2.0 Authorization Framework, sections 1, 1.3.1 and 4.1",
+        "RFC 9700: Best Current Practice for OAuth 2.0 Security, sections 2.4, 4.2.4 and 4.3.1",
+        "OpenID Connect Core 1.0, sections 2 and 3.1"
+      ]
+    },
+    {
+      "id": "signin-scope",
+      "title": "Only for this, and only for an hour",
+      "about": "Give an app what it needs, and no more",
+      "minutes": 5,
+      "plain": "Scopes and least privilege",
+      "also": [
+        "least privilege",
+        "app permissions",
+        "oauth scope",
+        "refresh token",
+        "access rights",
+        "authorization",
+        "token lifetime",
+        "what may an app do"
+      ],
+      "needs": [
+        "signin-elsewhere"
+      ],
+      "guess": {
+        "ask": "An app is to print your photos. What should it be allowed to do in your account?",
+        "options": [
+          "See the photos",
+          "See, change and delete all there is",
+          "See the photos and read your mail"
+        ],
+        "right": 0,
+        "then": "For printing it only has to see them. Whatever else it may do can go wrong, by a mistake or when its ticket is lost."
+      },
+      "move": {
+        "visual": "computers-signin-scope",
+        "say": "An app holds a ticket for Ada's account. Each row says what it may do there. Pull the [e:points]. The [d:green rings] show what the app needs, and [c:red] is too much.",
+        "tasks": [
+          {
+            "check": "photos",
+            "ask": "The app prints photos. Give it exactly what it needs.",
+            "done": "It can work, and mail and calendar are closed to it. Whatever goes wrong there can't come from this app."
+          },
+          {
+            "check": "lessons",
+            "ask": "Choose **Plans lessons**: this app writes into the calendar. Give it exactly what it needs.",
+            "done": "Another app needs something else. Here whoever may change may also see, but not delete."
+          },
+          {
+            "check": "short",
+            "ask": "The ticket gets lost at 10:20. Shorten its time so that it opens nothing after 11:00. The app should still be able to work.",
+            "done": "A lost ticket soon runs out by itself. The app gets a new one each time, so it can work all day."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Signing in says **who** somebody is. What they **may do** is another question, and it is asked at every request. An app that acts for you gets a ticket with a list of what it is for, its **scope**.",
+          "The rule is the same for apps, people and programs: as little as the work needs. It is called **least privilege**. It doesn't stop mistakes, but it keeps them small.",
+          "The second limit is time. A ticket for daily use often counts for minutes or hours. For the next one the app keeps a **refresh ticket**, which it shows only to the place that gives out tickets. If you end the app's access there, it gets no more."
+        ],
+        "terms": [
+          [
+            "Scope",
+            "What a ticket may be used for"
+          ],
+          [
+            "Least privilege",
+            "To each only the rights that the work needs"
+          ],
+          [
+            "Refresh token",
+            "A ticket that is only good for getting the next short one"
+          ]
+        ],
+        "more": [
+          "The app, the three rows and their steps are made up. Each service has its own list of rights, and \"change\" doesn't always include \"see\". In the drawing tickets begin at full steps from 0:00.",
+          "If the refresh ticket is lost too, short times alone don't help. So it is guarded better, and can be struck off. On your phone the questions about camera or contacts follow the same rule, \"[[own-permission]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A weather app asks for your contacts. What fits the rule of least privilege?",
+          "options": [
+            "Say no: it doesn't need them for the weather",
+            "Say yes: it might need them one day",
+            "Say yes, as all apps ask for something"
+          ],
+          "right": 0,
+          "why": [
+            "If it ever has a good reason, it can ask again.",
+            "The rule goes by what the work needs now.",
+            "That others ask is no reason to give it."
+          ]
+        },
+        {
+          "ask": "An app gets a new ticket every 30 minutes, day and night. How many tickets is that in 24 hours?",
+          "number": 48,
+          "hint": "How many in one hour?",
+          "why": "2 in an hour, and 2 · 24 = 48."
+        },
+        {
+          "ask": "An app's ticket for an account counts from 8:00 to 9:00. Somebody finds it at 8:45. For how many minutes can it still be misused, if nobody notices?",
+          "number": 15,
+          "unit": "min",
+          "hint": "From 8:45 to 9:00.",
+          "why": "At 9:00 it runs out: 15 minutes."
+        },
+        {
+          "ask": "Ben has signed in with the right password, and wants to see Ada's grades on the school's site. What must the site still check?",
+          "options": [
+            "Whether Ben may see these grades",
+            "Whether Ben's password is long enough",
+            "Nothing, as he is signed in"
+          ],
+          "right": 0,
+          "why": [
+            "Who somebody is and what they may do are two questions.",
+            "That matters when a password is chosen. It says nothing about Ada's grades.",
+            "Then everybody with an account could see everything."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "An account has photos, mail and calendar. In each one can see, change and delete. How many single rights are there?",
+          "number": 9,
+          "hint": "3 kinds of things, 3 rights for each.",
+          "why": "3 · 3 = 9."
+        },
+        {
+          "ask": "An account has 9 single rights, and an app needs 2 of them. It was given all. How many could be taken away without harm to its work?",
+          "number": 7,
+          "hint": "All but those it needs.",
+          "why": "9 − 2 = 7."
+        },
+        {
+          "ask": "An app's ticket counts for 4 hours, and its tickets follow each other from 0:00 on. One is lost at 9:00. For how many hours does it still count?",
+          "number": 3,
+          "unit": "h",
+          "hint": "At which hours do tickets end?",
+          "why": "They end at 4:00, 8:00 and 12:00. From 9:00 to 12:00 it is 3 hours."
+        },
+        {
+          "ask": "A helper should only read the list of members of a club. Which account does she get?",
+          "options": [
+            "One that can only read the list",
+            "The one that the head of the club uses",
+            "One that can do everything, with a strong password"
+          ],
+          "right": 0,
+          "why": [
+            "That is enough for her task, and she can't delete anything by mistake.",
+            "Then nobody knows later who did what, and she could do everything.",
+            "A strong password keeps others out. It doesn't make a mistake smaller."
+          ]
+        },
+        {
+          "ask": "What is a refresh ticket good for?",
+          "options": [
+            "Getting the next short ticket",
+            "Opening all accounts of a person",
+            "Making the password longer"
+          ],
+          "right": 0,
+          "why": [
+            "The app shows it only to the place that gives out tickets.",
+            "It belongs to one app and one account.",
+            "It has nothing to do with the password."
+          ]
+        },
+        {
+          "ask": "A program only makes copies of a database each night. Which rights does it need in the database?",
+          "options": [
+            "Reading",
+            "Reading and deleting",
+            "All, as it runs at night"
+          ],
+          "right": 0,
+          "why": [
+            "To copy something, it has to be read. Nothing in the database changes.",
+            "A fault in the program could then delete what it should protect.",
+            "The hour makes no difference to what the work needs."
+          ]
+        }
+      ],
+      "keep": "Give each app only what its work needs, and for a short time. Then a mistake or a lost ticket stays small.",
+      "sources": [
+        "RFC 6749: The OAuth 2.0 Authorization Framework, sections 1.4, 1.5 and 3.3",
+        "RFC 9700: Best Current Practice for OAuth 2.0 Security, section 2.3: Access Token Privilege Restriction"
+      ]
+    },
+    {
+      "id": "signin-letters",
+      "title": "Another site asks in your name",
+      "about": "How a site tells its own forms from foreign ones",
+      "minutes": 5,
+      "plain": "Cross-site requests and SameSite",
+      "also": [
+        "csrf",
+        "xsrf",
+        "cross-site request forgery",
+        "samesite",
+        "samesite lax",
+        "csrf token",
+        "form token",
+        "cookie sent automatically"
+      ],
+      "needs": [
+        "signin-list",
+        "cookies-remember"
+      ],
+      "guess": {
+        "ask": "You are signed in at your club's site. A page of another site sends a message there. Can your club's ticket go along with it?",
+        "options": [
+          "Yes, if nothing was done against it",
+          "No, the other page can't read it, so it can't go along",
+          "Only if you type your password again"
+        ],
+        "right": 0,
+        "then": "The other page never sees the ticket. But the browser adds it to what goes to the club. So sites protect themselves, and newer browsers help."
+      },
+      "move": {
+        "visual": "computers-signin-letters",
+        "say": "Ada is signed in at her club. Pull a [a:letter] from a page to the club's site. A [d:green point] means: the browser has added Ada's ticket.",
+        "tasks": [
+          {
+            "check": "other",
+            "ask": "Send the form on **other.example** to the club's site.",
+            "done": "The browser added the ticket by itself. So the club changed the address, though Ada never wanted that."
+          },
+          {
+            "check": "own",
+            "ask": "Now send the form on club.example, still without protection.",
+            "done": "To the club both look alike: a form with Ada's ticket. The ticket doesn't say which one she wanted."
+          },
+          {
+            "check": "link",
+            "ask": "Choose **SameSite=Lax**, and send the link on other.example.",
+            "done": "A link that opens a page still takes the ticket along, so Ada is signed in there. Reading the news changes nothing."
+          },
+          {
+            "check": "stop",
+            "ask": "With a protection on, send the form on other.example again. It should be refused.",
+            "done": "The club can now tell the foreign form from its own. Either the ticket is missing, or the secret number is."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A browser adds a site's cookies to what it sends to that site. Without more rules it does so whichever page began it. So a ticket shows **whose browser** sends something, but not that the person **wanted** it.",
+          "The site has to protect itself. A cookie with `SameSite=Lax` isn't added when a form for a change comes from another site. And into its own forms the site puts a **secret number** that another site can't read.",
+          "With Lax, a link from elsewhere still carries the ticket, so that you arrive signed in. Therefore opening a page must never change anything. Good sites use several of these protections together."
+        ],
+        "code": [
+          "Set-Cookie: ticket=…; Secure;",
+          "  HttpOnly; SameSite=Lax"
+        ],
+        "terms": [
+          [
+            "SameSite",
+            "A word on a cookie that says whether it goes along when another site begins the request"
+          ],
+          [
+            "CSRF",
+            "Cross-site request forgery: a request in somebody's name that another site began"
+          ]
+        ],
+        "more": [
+          "Some browsers treat a cookie without this word much as if it said Lax. `SameSite=Strict` leaves the ticket out for links from elsewhere too. The forms in the drawing send with POST, as forms for changes should. With GET, Lax would let the ticket through.",
+          "As a user you can sign out where you are done, and keep the browser up to date. The rest is the work of the site."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A club's site gets a form, and Ada's ticket came with it. What does the ticket alone tell the club?",
+          "options": [
+            "That it comes from a browser with Ada's ticket",
+            "That Ada wanted to send it",
+            "On which page the form stood"
+          ],
+          "right": 0,
+          "why": [
+            "The ticket says no more than that.",
+            "Another page may have begun it. The ticket goes along all the same.",
+            "The ticket is the same, whichever page began it."
+          ]
+        },
+        {
+          "ask": "Why does a secret number in the site's own form help?",
+          "options": [
+            "Another site can't read it, so its form lacks it",
+            "It makes the form load faster",
+            "It takes the place of the password"
+          ],
+          "right": 0,
+          "why": [
+            "The site only takes forms with the right number.",
+            "It is a few more letters to load.",
+            "The password is still needed to sign in."
+          ]
+        },
+        {
+          "ask": "A site deletes a picture when somebody opens the address `/delete?picture=7`. Why is that badly built?",
+          "options": [
+            "A link from elsewhere could delete it",
+            "Addresses must not have numbers",
+            "Pictures can't be deleted on a site"
+          ],
+          "right": 0,
+          "why": [
+            "Opening a page should only show something. Deleting belongs in a protected form.",
+            "Numbers in an address are common and do no harm.",
+            "They can, but by a form and not by opening an address."
+          ]
+        },
+        {
+          "ask": "A cookie has `SameSite=Lax`. You follow a link from a search page to the site. Are you signed in there?",
+          "options": [
+            "Yes, the ticket goes along with such a link",
+            "No, the ticket is never sent from elsewhere",
+            "Only after typing the password"
+          ],
+          "right": 0,
+          "why": [
+            "Lax leaves it out when a foreign form wants to change something, but not for a link that opens the page.",
+            "That would be `Strict`.",
+            "The ticket is there and counts, so the site doesn't ask."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Who adds a site's cookie to a request that goes to this site?",
+          "options": [
+            "The browser, by itself",
+            "The person, by tapping",
+            "The page that began it"
+          ],
+          "right": 0,
+          "why": [
+            "So nobody has to think of it, and that is also the danger.",
+            "People don't notice it at all.",
+            "A foreign page can't even read the cookie."
+          ]
+        },
+        {
+          "ask": "Which of these requests should need a protected form?",
+          "options": [
+            "Changing the mail address of an account",
+            "Reading the news",
+            "Searching for a word"
+          ],
+          "right": 0,
+          "why": [
+            "It changes something that matters.",
+            "It only shows something.",
+            "It only shows results, and can be a plain link."
+          ]
+        },
+        {
+          "ask": "A club uses `SameSite=Lax` and a secret number in each form. Why both?",
+          "options": [
+            "If one fails, the other still holds",
+            "One alone isn't allowed",
+            "The second one is for the colors"
+          ],
+          "right": 0,
+          "why": [
+            "An old browser may not know `SameSite`, and a form may have been forgotten.",
+            "It isn't forbidden, only less safe.",
+            "Neither has to do with the looks."
+          ]
+        },
+        {
+          "ask": "Can a page on other.example read the ticket that your browser keeps for club.example?",
+          "options": [
+            "No, each site gets only its own cookies",
+            "Yes, all pages in a browser share them",
+            "Yes, if both are open at once"
+          ],
+          "right": 0,
+          "why": [
+            "The trouble is another one: the ticket can go along without being read.",
+            "Cookies are kept apart by site.",
+            "It makes no difference which pages are open."
+          ]
+        },
+        {
+          "ask": "A form should work only with a secret number from the site. Where does the browser get it?",
+          "options": [
+            "In the site's own page with the form",
+            "From the other site",
+            "From the person's password"
+          ],
+          "right": 0,
+          "why": [
+            "Whoever opens that page has it in the form. Other sites can't look into the page.",
+            "The other site doesn't know it.",
+            "It is a random number and has nothing to do with the password."
+          ]
+        },
+        {
+          "ask": "A browser has 3 sites open: a club, a library and a shop. Each has given it 2 cookies. How many cookies does the browser send along with a request to the library, if all its cookies fit?",
+          "number": 2,
+          "hint": "Whose cookies go to the library?",
+          "why": "Only the library's own 2."
+        }
+      ],
+      "keep": "A ticket says whose browser it is, not what the person wanted. So a site must know its own forms.",
+      "sources": [
+        "OWASP Cheat Sheet Series: Cross-Site Request Forgery Prevention",
+        "MDN Web Docs: Set-Cookie header, on SameSite"
+      ]
+    }
+  ]
+}
