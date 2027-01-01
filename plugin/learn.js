@@ -189,14 +189,14 @@ function lesson(id) {
       data: { lesson: read(id), file: `${l.chapter_id.replace("/", "-")}.js`, solid: !!l.solid, next: after?.title, nextId: after?.id, subject: l.subject_id, learner: me.id, later: l.done ? "They come back in Review." : "They come back tomorrow, in Review." },
       alt: `A lesson: ${l.title}. ${l.about}`.slice(0, 200),
     }],
-  }, `${l.title}: ${l.about}. ${gui(`lesson ${id}`)}`);
+  }, `${l.title}: ${l.about}\n${gui(`lesson ${id}`, "it")}`);
 }
 
 /** Questions on a page. [what] is what the page shows again once they are answered. */
 const quiz = (title, subtitle, questions, end, what) => show({
   title, subtitle,
   cards: [{ kind: "web", file: "lesson.html", data: { questions, end, what, learner: me.id, at: Date.now() }, alt: `${many(questions.length, "question")} from the lessons you have done` }],
-}, `${title}: ${subtitle}. ${gui(what)}`);
+}, `${title}: ${subtitle}\n${gui(what, "it")}`);
 const question = (id) => { const l = read(id.split(":")[0]); return l && asked(l).find((q) => q.id === id); };
 
 function toReview() {
@@ -254,10 +254,10 @@ function toLearners() {
   }, `Learners: ${list.map(nameOf).join(", ")}`);
 }
 
-const gui = (args) => "Open it with `gui learn " + args + "`";
+const gui = (args, what = "them") => `'gui learn ${args}' opens ${what}`;
 function summary() {
   const { n, done } = db.query("SELECT count(*) AS n, (SELECT count(*) FROM done WHERE learner = ? AND lesson IN (SELECT id FROM data.lessons)) AS done FROM data.lessons", [me.id])[0], due = waiting().length;
-  return `${done} of ${n} lessons done${due ? `, ${many(due, "question")} for today` : ""}. Open them with \`gui learn\``;
+  return `${done} of ${n} lessons done${due ? `, ${many(due, "question")} for today` : ""}\n'gui learn' opens them`;
 }
 
 // ---- What to do ----
