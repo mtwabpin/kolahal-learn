@@ -451,6 +451,73 @@ class Stage {
     };
   }
 
+  /**
+   * Lines of a program in the drawing that stage.svg() made, with numbers in them that a finger pulls sideways, and that arrow keys change. For code that is shown
+   * in AGSL, as Android has it, and painted in GLSL by stage.shader(). The lines are a list of rows, and a row a list of texts and numbers: [['float r = ', R, ';']].
+   * - number(name, label, color, [min, max, step, px], get, set, say) makes a number. It changes by [step] for each [px] units, and say(value) is how it is written.
+   *   It looks the same in the shader under its [name], which is a uniform there, or an expression such as int(count).
+   * - still(name, color, get) is a number that is only read, in its color.
+   * - write(top, rows, high) draws the rows, the first one around y = [top] and [high] units from each to the next. Call it in draw(). A number has 48 px for a
+   *   finger, or all up to the next one over or under it: 58 units between two such rows are 48 px on the narrowest phone.
+   * - glsl(rows) is their text for the shader, with the names of GLSL for the types.
+   * - pull(film, number, goal) is for the film: a finger pulls a number to [goal].
+   */
+  code(svg) {
+    const MONO = 'font-family:var(--mono);font-variant-ligatures:none;stroke:none;fill:var(--text);font-size:15px;white-space:pre';
+    const { width, height } = this.view, lines = svg.group(), ruler = lines.add('text', { style: MONO }, 'mmmmmmmmmm'), CHAR = ruler.getComputedTextLength() / 10 || 9; // each theme has a mono font of its own
+    const pulls = [], part = (v, of) => `${v / of * 100}%`;
+    /** A number gets its handle when it is first drawn. Its touch area is as wide as what is seen of it. */
+    const hold = (n) => {
+      n.handle = this.handle({
+        at: () => n.at ?? [0, 0], way: 'sideways',
+        to: (x) => { n.from ??= n.get(); n.set(limit(round(n.from + Math.round((x - n.at[0]) / n.px) * n.step, 4), n.min, n.max)); },
+        axes: [{ label: n.label, min: n.min, max: n.max, step: n.step, get: n.get, set: n.set, say: n.text }],
+      });
+      n.touch = this.parts.at(-1).box;
+      Object.assign(n.touch.style, { margin: '0', transform: 'translate(-50%, -50%)', borderRadius: '12px' });
+    };
+    return {
+      number(name, label, color, [min, max, step, px], get, set, text = (v) => v.toFixed(1)) {
+        const n = { name, label, color, min, max, step, px, get, set, text, chars: Math.max(text(min).length, text(max).length) };
+        pulls.push(n);
+        return n;
+      },
+      still: (name, color, get, text = (v) => v.toFixed(1)) => ({ name, still: color, get, text }),
+      glsl: (rows) => rows.map((row) => row.map((p) => p.name ?? p).join('')).join('\n').replace(/\b(half|float)([234])\b/g, 'vec$2').replace(/\bhalf\b/g, 'float'),
+      write: (top, rows, high = 38) => {
+        lines.clear();
+        for (const n of pulls) { n.on = false; if (!this.held) n.from = null; }
+        rows.forEach((row, i) => {
+          const y = top + i * high;
+          let x = 8;
+          for (const p of row) {
+            const words = typeof p === 'string' ? p : p.still ? p.text(p.get()) : null;
+            if (words !== null) {
+              lines.add('text', { x: x + (words.length - words.trimStart().length) * CHAR, y: y + 5, class: p.still, style: p.still ? `${MONO};font-weight:700;fill:var(--c)` : MONO }, words.trim());
+              x += words.length * CHAR;
+              continue;
+            }
+            const wide = p.chars * CHAR + 26;
+            Object.assign(p, { at: [x + wide / 2, y], wide, on: true });
+            lines.add('rect', { x: x + 1, y: y - 15, width: wide - 2, height: 30, rx: 10, class: `${p.color} area` });
+            lines.add('path', { d: `M${x + 9} ${y - 3}l-3 3l3 3M${x + wide - 9} ${y - 3}l3 3l-3 3`, class: p.color });
+            lines.add('text', { x: x + wide / 2, y: y + 5, class: 'middle', style: `${MONO};font-weight:700` }, p.text(p.get()));
+            x += wide;
+          }
+        });
+        const on = pulls.filter((n) => n.on);
+        for (const n of pulls) {
+          if (n.on && !n.handle) hold(n);
+          n.handle?.show(n.on);
+          if (!n.on) continue;
+          const near = on.filter((m) => m.at[1] !== n.at[1] && Math.abs(m.at[0] - n.at[0]) < (m.wide + n.wide) / 2 - 12).map((m) => Math.abs(m.at[1] - n.at[1]));
+          Object.assign(n.touch.style, { width: `max(48px, ${part(n.wide, width)})`, height: near.length ? `min(48px, ${part(Math.min(...near), height)})` : '48px' });
+        }
+      },
+      pull: (film, n, goal) => film.move(n.at, [n.at[0] + (goal - n.get()) / n.step * n.px, n.at[1]], 1.2),
+    };
+  }
+
   /** Balls and bars in 3D that a finger turns and two zoom: see solid.js. */
   solid(options) { return solidStage(this, options); }
 
