@@ -1,0 +1,907 @@
+{
+  "id": "failing",
+  "title": "When things fail",
+  "about": "Why something is always broken somewhere, and what keeps a small failure small",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "failing-every-day",
+      "title": "Every day something breaks",
+      "about": "From 25 machines to 1000, and a year to look at",
+      "minutes": 4,
+      "plain": "Failure rates of many machines",
+      "also": [
+        "mtbf",
+        "mean time between failures",
+        "data center",
+        "failure rate",
+        "hardware failure",
+        "murphy",
+        "annual failure rate"
+      ],
+      "needs": [
+        "and-or-not"
+      ],
+      "guess": {
+        "ask": "A lamp lasts about three years on average. A large building has 1000 of them. How often does somebody have to change one?",
+        "options": [
+          "About every three years",
+          "About once a month",
+          "About once a day"
+        ],
+        "right": 2,
+        "then": "Three years are about 1000 days. 1000 lamps in 1000 days, that is one a day."
+      },
+      "move": {
+        "visual": "computers-failing-every-day",
+        "say": "Each machine fails about once in 1000 days, almost three years. Pull the [e:point] to add machines. [c:Red days] are those on which one broke.",
+        "tasks": [
+          {
+            "check": "week",
+            "ask": "Pull until something breaks about once a week: about 52 failures in the year.",
+            "done": "Each single machine is as good as before. There are only more of them."
+          },
+          {
+            "check": "day",
+            "ask": "Pull all the way to 1000 machines.",
+            "done": "Now it is one a day on average: 365 in this year. But on 135 days nothing broke, and on others three or more."
+          },
+          {
+            "check": "better",
+            "ask": "Keep 1000, and take machines that are ten times as good.",
+            "done": "Still 35 failures in the year, about one in ten days. Better machines help, but they don't make it stop."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A machine that fails once in 1000 days is a reliable one. But failures add up: 1000 such machines have **one a day** on average.",
+          "On average doesn't mean regularly. Each machine fails by chance, so some days have several failures and others none. With one a day on average, about 37% of the days have none.",
+          "So a large system can't count on all of its machines running. It is built so that any single one may fail, and the work goes on: with copies, with spare machines, and with programs that notice."
+        ],
+        "formula": [
+          "\\c{\\text{failures a day}} = \\frac{\\text{machines}}{\\text{days until one fails}}",
+          "\\text{day without one: } 0.999^{1000} \\approx 0.37"
+        ],
+        "terms": [
+          [
+            "MTBF",
+            "Mean time between failures: the running time of many machines together, divided by the number of failures"
+          ],
+          [
+            "On average",
+            "Over very many machines or days. It says little about a single one"
+          ]
+        ],
+        "more": [
+          "The drawing is a simulation: each machine fails on each day with a chance of 1 in 1000, whatever the others do. Of several such years, one close to the average was chosen.",
+          "Real failures often come in groups: a power cut, a hot day, a bad delivery of disks, or the same mistake in the program on all machines. In a study of more than 100 000 disks, about 2 to 9% failed in a year, depending on their age."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "500 machines fail about once in 1000 days each. How many days are there on average between two failures?",
+          "number": 2,
+          "unit": "days",
+          "hint": "How many failures is that in 1000 days?",
+          "why": "500 failures in 1000 days: one in 2 days."
+        },
+        {
+          "ask": "10 000 machines have a mean time between failures of 30 years each, about 11 000 days. How many fail in a day on average? Round to a whole number.",
+          "number": 1,
+          "within": 0.1,
+          "hint": "10 000 ÷ 11 000",
+          "why": "10 000 ÷ 11 000 ≈ 0.9, so about 1 a day. Even with very good machines."
+        },
+        {
+          "ask": "A disk is sold with a mean time between failures of 1 000 000 hours. What does that say?",
+          "options": [
+            "Of 1000 such disks, one fails about every 1000 hours",
+            "Each of them runs for 114 years",
+            "None fails in the first million hours"
+          ],
+          "right": 0,
+          "why": [
+            "1000 disks run a million hours together in 1000 hours. The number holds for many disks in their good years, not for the life of one.",
+            "Disks usually wear out long before that.",
+            "It is an average. Some may fail in the first week."
+          ]
+        },
+        {
+          "ask": "100 machines each fail on a day with a chance of 1%. $0.99^{100} \\approx 0.37$. With what chance, in percent, does at least one fail on that day?",
+          "number": 63,
+          "within": 1,
+          "unit": "%",
+          "hint": "0.37 is the chance that none of them fails.",
+          "why": "1 − 0.37 = 0.63, which is 63%."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Of 200 disks, each fails within a year with a chance of 2%. How many failures a year are to be expected?",
+          "number": 4,
+          "hint": "2% of 200",
+          "why": "200 · 0.02 = 4."
+        },
+        {
+          "ask": "3000 machines fail about once in 1000 days each. How many failures a day is that on average?",
+          "number": 3,
+          "hint": "Machines divided by days.",
+          "why": "3000 ÷ 1000 = 3."
+        },
+        {
+          "ask": "One machine a day fails on average, and it takes 2 days until it is repaired. How many are broken at a moment, on average?",
+          "number": 2,
+          "hint": "Those of today and those of yesterday.",
+          "why": "1 a day · 2 days = 2. So there should always be a few to spare."
+        },
+        {
+          "ask": "A company buys machines that fail ten times less often. At the same time it grows to ten times as many. What happens to the number of failures?",
+          "options": [
+            "It stays about the same",
+            "It falls to a tenth",
+            "It rises to ten times as many"
+          ],
+          "right": 0,
+          "why": [
+            "Ten times as many, each with a tenth of the failures.",
+            "That would be so with the same number of machines.",
+            "That would be so with the old machines."
+          ]
+        },
+        {
+          "ask": "With 1000 machines there is one failure a day on average. Today there were three. Does something have to be wrong?",
+          "options": [
+            "No, by chance alone this happens about once in 12 days",
+            "Yes, the average is one, so two are too many",
+            "Yes, as chance spreads failures evenly"
+          ],
+          "right": 0,
+          "why": [
+            "Three or more have a chance of about 8% on a day. If it goes on for a week, it is worth a look.",
+            "An average has days above and below it.",
+            "Chance makes groups and gaps. Even spacing would be the strange thing."
+          ]
+        },
+        {
+          "ask": "A service runs on 1000 machines. Which plan suits it?",
+          "options": [
+            "Any machine may fail at any moment, and the others take over",
+            "All machines are checked well, so that none fails",
+            "When one fails, all stop until it is repaired"
+          ],
+          "right": 0,
+          "why": [
+            "Failures happen about every day at this size, so the work has to go on without the machine that failed.",
+            "Checking helps, but some will still fail each week.",
+            "Then it would stand still on most days."
+          ]
+        }
+      ],
+      "keep": "What is rare for one machine is common among a thousand. So build a system in such a way that any single one may fail.",
+      "sources": [
+        "Mean time between failures, Wikipedia, on what the number says about many parts and about one",
+        "Pinheiro, Weber and Barroso, Failure Trends in a Large Disk Drive Population, USENIX FAST 2007"
+      ]
+    },
+    {
+      "id": "failing-overlap",
+      "title": "Both must run, or one is enough",
+      "about": "Pull two failures together, and apart again",
+      "minutes": 5,
+      "plain": "Availability in series and in parallel",
+      "also": [
+        "uptime",
+        "downtime",
+        "nines",
+        "99.9%",
+        "redundancy",
+        "sla",
+        "single point of failure",
+        "common cause",
+        "failover"
+      ],
+      "needs": [
+        "and-or-not",
+        "failing-every-day"
+      ],
+      "guess": {
+        "ask": "A page needs a web server and a database. Each of them is down for 10 of 100 hours. How long is the page down?",
+        "options": [
+          "10 hours",
+          "20 hours",
+          "10 to 20 hours, it depends on when"
+        ],
+        "right": 2,
+        "then": "If they are down at the same time, it is 10 hours. If one after the other, it is 20."
+      },
+      "move": {
+        "visual": "computers-failing-overlap",
+        "say": "Each server is down for 10 of 100 hours. Pull these [e:gaps], and watch the two services below.",
+        "tasks": [
+          {
+            "check": "short",
+            "ask": "Pull so that \"Both must run\" is down for as short a time as possible.",
+            "done": "Both are down together. So two parts that are both needed are best repaired at the same time."
+          },
+          {
+            "check": "never",
+            "ask": "Now pull so that \"One is enough\" is never down.",
+            "done": "While one is down, the other one works. But what needs both is down for 20 hours now."
+          },
+          {
+            "check": "cable",
+            "ask": "Put both on **One power cable**. Then pull the gap to another place.",
+            "done": "Wherever the gap is, both are down in it. The second server doesn't help against what they share."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The share of time in which something works is its **availability**: 90% for each server here. A service that needs both is down when either of them is. If one is enough, it is down only when both are.",
+          "If the failures have nothing to do with each other, chances are multiplied. Both are up in 0.9 · 0.9 = 81% of the time. Both are down in 0.1 · 0.1 = 1% of the time, so if one is enough, the service works 99% of the time.",
+          "This holds only as long as they fail **independently**. What both share takes both down: a cable, a wrong setting, the same mistake in the program."
+        ],
+        "formula": [
+          "\\text{both needed: } \\a{p} \\cdot \\a{p}",
+          "\\text{one is enough: } 1 - (1 - \\a{p})^2"
+        ],
+        "terms": [
+          [
+            "$p$",
+            "The availability of one server, such as 0.9"
+          ],
+          [
+            "Three nines",
+            "99.9%: about 8.8 hours down in a year. With 99% it is about 3.7 days"
+          ]
+        ],
+        "more": [
+          "Real servers do much better than 90%. With 99.9% each, two that are both needed give 99.8%. Two of which one is enough give 99.9999% on paper. In practice it is less: they often share something, and changing over takes time.",
+          "The same rule for disks is in \"[[raid-stripe]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A service needs two parts that fail independently. Each is available 99% of the time. What is the availability of the service, in percent? Round to a whole number.",
+          "number": 98,
+          "within": 0.1,
+          "unit": "%",
+          "hint": "0.99 · 0.99",
+          "why": "0.99 · 0.99 = 0.9801, about 98%. It is down about twice as long as a single part."
+        },
+        {
+          "ask": "Two servers are each available 80% of the time and fail independently. One is enough. What is the availability in percent?",
+          "number": 96,
+          "unit": "%",
+          "hint": "With what chance are both down?",
+          "why": "0.2 · 0.2 = 0.04, so 1 − 0.04 = 0.96, which is 96%."
+        },
+        {
+          "ask": "A service promises 99.9% in a month of 30 days, which is 43 200 minutes. How many minutes may it be down? Round to a whole number.",
+          "number": 43,
+          "within": 0.5,
+          "unit": "min",
+          "hint": "0.1% of 43 200",
+          "why": "43 200 · 0.001 = 43.2, about 43 minutes."
+        },
+        {
+          "ask": "A second server is bought for safety. It gets the same power socket as the first. What does it not help against?",
+          "options": [
+            "A blown fuse of that socket",
+            "A broken disk in the first server",
+            "A broken fan in the first server"
+          ],
+          "right": 0,
+          "why": [
+            "It takes both at once. A second socket, better on another circuit, would help.",
+            "The second one has its own disk, and takes over.",
+            "The second one has its own fan, and takes over."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A service needs three parts, each available 90% of the time and independent. What is its availability in percent? Round to a whole number.",
+          "number": 73,
+          "within": 0.5,
+          "unit": "%",
+          "hint": "0.9 · 0.9 · 0.9",
+          "why": "0.81 · 0.9 = 0.729, about 73%."
+        },
+        {
+          "ask": "Three servers are each available 90% of the time, independently. One of them is enough. What is the availability in percent?",
+          "number": 99.9,
+          "unit": "%",
+          "hint": "With what chance are all three down?",
+          "why": "0.1 · 0.1 · 0.1 = 0.001. That leaves 99.9%."
+        },
+        {
+          "ask": "A web server and a database are both needed, and each has to be stopped for 2 hours of repairs this month. For how many hours is the page down at least?",
+          "number": 2,
+          "unit": "h",
+          "hint": "When would you repair the second one?",
+          "why": "Both at the same time: 2 hours. One after the other it is 4."
+        },
+        {
+          "ask": "A page asks ten services one after the other and needs all of them. Each is available 99.9% of the time, independently. And the page?",
+          "options": [
+            "About 99%",
+            "99.9%, like each of them",
+            "About 99.99%"
+          ],
+          "right": 0,
+          "why": [
+            "0.999 multiplied ten times by itself is about 0.99. The page is down about ten times as long as a single one of them.",
+            "It is down whenever any of the ten is.",
+            "That would be more than each part it needs."
+          ]
+        },
+        {
+          "ask": "A server is available 99% of the time. How many days is it down in a year of 365 days? Give two decimals.",
+          "number": 3.65,
+          "within": 0.05,
+          "unit": "days",
+          "hint": "1% of 365",
+          "why": "365 · 0.01 = 3.65 days, about 88 hours."
+        },
+        {
+          "ask": "A certain request makes the program on server 1 stop. It is sent to server 2, which has the same program. What is likely?",
+          "options": [
+            "Server 2 stops too",
+            "Server 2 answers, as it is another machine",
+            "Server 1 starts again by itself"
+          ],
+          "right": 0,
+          "why": [
+            "The same mistake is on both, so they don't fail independently. Such a request can take down one server after the other.",
+            "Another machine helps against broken parts, not against the same mistake.",
+            "It may, if somebody set it up so, but the request would stop it again."
+          ]
+        }
+      ],
+      "keep": "Needing both parts makes a service less reliable, needing one of two more reliable, unless both fail for the same reason.",
+      "sources": [
+        "Site Reliability Engineering (sre.google/sre-book), Appendix A, Availability Table",
+        "Reliability block diagram, Wikipedia, on parts in series and in parallel and on independence"
+      ]
+    },
+    {
+      "id": "failing-retries",
+      "title": "When trying again makes it worse",
+      "about": "A short stop, and a server that doesn't recover from it",
+      "minutes": 5,
+      "plain": "Retry storm, metastable failure",
+      "also": [
+        "retry",
+        "overload",
+        "reload the page",
+        "retry budget",
+        "cascading failure",
+        "goodput",
+        "thundering herd",
+        "server overloaded"
+      ],
+      "needs": [
+        "stack-and-queue"
+      ],
+      "guess": {
+        "ask": "A page doesn't load, and thousands of people press \"reload\" again and again. What does that do to the server?",
+        "options": [
+          "It reminds the server to hurry",
+          "It gives the server even more to do",
+          "Nothing, it is the same page after all"
+        ],
+        "right": 1,
+        "then": "Each press is a request of its own. The server works on the old ones too, though nobody waits for them any more."
+      },
+      "move": {
+        "visual": "computers-failing-retries",
+        "say": "A server can do [e:10 requests a second] and gets [a:7]. Then it stands still for a moment. Whoever has no answer after 2 s [c:tries again]. Pull the [e:point] to make the stop longer.",
+        "tasks": [
+          {
+            "check": "stuck",
+            "ask": "Pull until the [d:green answers] don't come back.",
+            "done": "The stop is long over, and the server works as fast as ever. But 28 requests come in a second, and it can do 10."
+          },
+          {
+            "check": "none",
+            "ask": "Keep the long stop. Choose **None**: nobody tries again.",
+            "done": "It works off what has piled up, and then all answers are in time again."
+          },
+          {
+            "check": "some",
+            "ask": "Now only **1 in 10** requests may be one that is tried again.",
+            "done": "It recovers too, a little later. And a single lost request can still be tried again."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "While the server stands still, requests pile up. Then the wait is longer than 2 seconds, so all try again, up to three times more. Each request comes four times.",
+          "The server takes them in order. So it works on requests for which nobody waits any more, and is **too late** for the next ones as well. The load keeps itself up, though what caused it is long gone.",
+          "It goes on until far fewer requests come. So programs should limit how often they try again: not only for each request, but as a **share of all** requests."
+        ],
+        "formula": [
+          "\\a{7} \\cdot (1 + \\c{3}) = 28 > 10",
+          "\\a{7} \\cdot (1 + \\c{0.1}) = 7.7 < 10"
+        ],
+        "terms": [
+          [
+            "Retry",
+            "Sending a request again after it failed or took too long"
+          ],
+          [
+            "Metastable failure",
+            "A bad state that goes on by itself after its cause is gone"
+          ]
+        ],
+        "more": [
+          "This is a model: requests come evenly, each is tried again at once after 2 s, and the line at the server has no limit. Real servers can do more against it: they turn requests away when the line is full, as in \"[[queue-limit]]\", or drop those that are too old.",
+          "Trying again is right when a single request got lost on the way. It does harm when the server has too much to do."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "50 new requests come in a second. When no answer comes, each is tried 2 more times. How many requests in a second can that become?",
+          "number": 150,
+          "hint": "How many times is each one sent at most?",
+          "why": "50 · (1 + 2) = 150."
+        },
+        {
+          "ask": "A server stood still for a while, and many requests were tried again. Now it works as fast as before, and still it stays overloaded. Why?",
+          "options": [
+            "Requests that are tried again keep it busy",
+            "A repaired server is slower for some days",
+            "The old answers use up its disk"
+          ],
+          "right": 0,
+          "why": [
+            "It answers too late, so people try again, so it answers too late.",
+            "It does as many in a second as before.",
+            "Answers are sent away and not kept."
+          ]
+        },
+        {
+          "ask": "Your app tries 3 times in all. For each of these, the server behind it asks a database, also up to 3 times. And the database asks a disk, up to 3 times. How many times can the disk be asked for one tap?",
+          "number": 27,
+          "hint": "It is multiplied at each step.",
+          "why": "3 · 3 · 3 = 27. So only one of the layers should try again."
+        },
+        {
+          "ask": "An app sends 200 new requests a second, and at most 1 more for every 10 of them may be a retry. How many requests a second can there be at most?",
+          "number": 220,
+          "hint": "A tenth of 200 comes on top.",
+          "why": "200 + 20 = 220. With three retries for each it could be 800."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A server can do 100 requests a second, and 40 new ones come. How many more tries may each request have at most, so that the server could still do all of them?",
+          "number": 1,
+          "hint": "40 · 2 = 80",
+          "why": "With one more try it is at most 80 a second, with two it would be 120."
+        },
+        {
+          "ask": "A server stands still for 10 s while 6 requests come in each second. Then it does 10 a second, and 6 new ones still come. Nobody tries again or gives up. After how many seconds is the pile gone?",
+          "number": 15,
+          "unit": "s",
+          "hint": "How many are waiting, and by how many does that fall in a second?",
+          "why": "60 are waiting, and each second there are 10 − 6 = 4 fewer. 60 ÷ 4 = 15 s."
+        },
+        {
+          "ask": "60 requests are waiting at a server that does 10 a second, and 9 new ones come in each second. After how many seconds is the pile gone?",
+          "number": 60,
+          "unit": "s",
+          "hint": "By how many does it get smaller in a second?",
+          "why": "By 10 − 9 = 1 a second: 60 s. With 6 new ones a second it would be 15 s. A server that is nearly full takes much longer to recover."
+        },
+        {
+          "ask": "When is it a good idea for a program to send a request again?",
+          "options": [
+            "The connection broke once in the middle",
+            "The server says that the password is wrong",
+            "The server says that it has too much to do"
+          ],
+          "right": 0,
+          "why": [
+            "A single loss may not happen again. So one or two more tries make sense.",
+            "It will be as wrong the next time.",
+            "Then another request at once is the last thing it needs. Wait, and wait longer each time."
+          ]
+        },
+        {
+          "ask": "A server needs 5 s for an answer, and the app waits for 2 s. What becomes of the work?",
+          "options": [
+            "It is done, and nobody takes the answer",
+            "It is stopped after 2 s",
+            "The answer is kept for the next request"
+          ],
+          "right": 0,
+          "why": [
+            "The server often doesn't know that nobody is waiting. Better if the request says until when the answer is needed.",
+            "Only if the server is told, and looks.",
+            "Only if somebody built it so."
+          ]
+        },
+        {
+          "ask": "A server is overloaded only because everybody tries again and again. What gets it out of that?",
+          "options": [
+            "For a while, let only some of the requests through",
+            "Wait until the people are more patient",
+            "Let the app try again sooner"
+          ],
+          "right": 0,
+          "why": [
+            "When fewer come than it can do, it catches up. Then the others can be let in again, little by little.",
+            "Nothing gets better as long as they try again.",
+            "Then even more requests come."
+          ]
+        }
+      ],
+      "keep": "Trying again helps against bad luck and harms against overload. So there has to be a limit for all tries together.",
+      "sources": [
+        "Site Reliability Engineering (sre.google/sre-book), chapter 21, Handling Overload, and chapter 22, Addressing Cascading Failures",
+        "Bronson, Aghayev, Charapko and Zhu, Metastable Failures in Distributed Systems, HotOS 2021, section 2.1"
+      ]
+    },
+    {
+      "id": "failing-jitter",
+      "title": "Not all at the same moment",
+      "about": "Forty phones that come back in step",
+      "minutes": 5,
+      "plain": "Exponential backoff with jitter",
+      "also": [
+        "backoff",
+        "jitter",
+        "retry delay",
+        "thundering herd",
+        "reconnect",
+        "random delay",
+        "wait before retrying"
+      ],
+      "needs": [
+        "failing-retries"
+      ],
+      "guess": {
+        "ask": "The Wi-Fi was gone for a moment. Forty phones try again after exactly 1 s, then after 2 s more, then after 4 s more. Is that a good plan?",
+        "options": [
+          "Yes, the waits give the others time",
+          "No, they all come at the same moment each time",
+          "No, they should try without any wait"
+        ],
+        "right": 1,
+        "then": "Each phone waits longer and longer. But all follow the same rule, so they meet again every time."
+      },
+      "move": {
+        "visual": "computers-failing-jitter",
+        "say": "The server is back after a failure and takes 2 phones each half second. The others are [c:refused], and wait. The [e:point] sets how much of each wait is left to chance.",
+        "tasks": [
+          {
+            "check": "spread",
+            "ask": "Pull it to the left until all 40 [d:get in].",
+            "done": "No single wait is longer than before. But the phones don't come all at once any more, so more of them get in."
+          },
+          {
+            "check": "often",
+            "ask": "Leave at least half to chance, and choose **always 1 s**.",
+            "done": "All get in, and sooner than with growing waits, as the server is back already. But it takes about twice as many tries, and most of them are refused."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Whoever is refused should wait before the next try, and longer each time: 1, 2, 4, 8 seconds. This is called **exponential backoff**. It makes the tries fewer, the longer the trouble lasts.",
+          "But if all failed at the same moment, they wait equally long and come back together. The server takes 2 and refuses the rest. Until the next column it has nothing to do.",
+          "So each one picks a **random** moment within its wait. This is called **jitter**. Then the tries are spread out, and the server can take a few at a time."
+        ],
+        "formula": "\\text{wait} = \\text{random between } 0 \\text{ and } \\e{2^k} \\text{ s}",
+        "terms": [
+          [
+            "$k$",
+            "How many waits there were before: 0, 1, 2 and so on. Here no wait is over 8 s"
+          ],
+          [
+            "Jitter",
+            "A small random part in a time. In sound and video the word stands for an unwanted one"
+          ]
+        ],
+        "more": [
+          "This is a simulation with 40 phones and the same random numbers for each setting. With all of each wait left to chance, 300 runs with other random numbers gave much the same: with growing waits the last phone was in after 13 to 18 s in most runs, and with always 1 s after 10 or 11 s.",
+          "Growing waits pay off when a failure lasts. As long as the server is away, a phone that waits up to 1 s sends eight times as many tries as one that waits up to 8 s. The limit of 8 s is there so that nobody still waits long after the server is back."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A phone waits 1 s, then 2 s, 4 s and 8 s between its tries, without any chance in it. How many seconds after the first try is the fifth?",
+          "number": 15,
+          "unit": "s",
+          "hint": "Add up all the waits.",
+          "why": "1 + 2 + 4 + 8 = 15 s."
+        },
+        {
+          "ask": "Forty phones lost their server at the same moment. All of them double the wait after each failed try. Why isn't that enough?",
+          "options": [
+            "They all double in step, and come back together",
+            "The waits soon get too short",
+            "Phones can't count such long waits"
+          ],
+          "right": 0,
+          "why": [
+            "They come less often, but still all at once, less the few that got in.",
+            "They get longer each time.",
+            "A few seconds or minutes are no trouble for a phone."
+          ]
+        },
+        {
+          "ask": "120 devices lost their connection. Each picks a random moment within the next 60 s. How many come in a second on average?",
+          "number": 2,
+          "hint": "Spread over the whole minute.",
+          "why": "120 ÷ 60 = 2. Without chance it would be 120 in the same second."
+        },
+        {
+          "ask": "A phone waits 1, 2, 4, 8, 8 and 8 s between its tries, as no wait may be over 8 s. How many seconds are these six waits together?",
+          "number": 31,
+          "unit": "s",
+          "hint": "Add them up.",
+          "why": "1 + 2 + 4 + 8 + 8 + 8 = 31 s."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The first wait is 0.5 s, and each one is twice the one before. How many seconds is the fifth wait?",
+          "number": 8,
+          "unit": "s",
+          "hint": "Double it four times.",
+          "why": "0.5, 1, 2, 4, 8: the fifth is 8 s."
+        },
+        {
+          "ask": "A try comes at a random moment between 0 and 8 s. How many seconds does it take on average?",
+          "number": 4,
+          "unit": "s",
+          "hint": "Each moment is equally likely.",
+          "why": "The middle: 4 s. So with this kind of chance a wait is half as long on average."
+        },
+        {
+          "ask": "600 phones ask for new messages every 10 minutes, each at its own random moment. How many ask in a second on average?",
+          "number": 1,
+          "hint": "How many seconds are 10 minutes?",
+          "why": "10 minutes are 600 s, and 600 ÷ 600 = 1. If all asked on the full ten minutes, it would be 600 at once."
+        },
+        {
+          "ask": "All computers of a large company fetch updates at 3:00 at night, and the network breaks down each time. What helps?",
+          "options": [
+            "Each does it at a random minute",
+            "All of them do it at 4:00",
+            "All of them do it twice"
+          ],
+          "right": 0,
+          "why": [
+            "The same work, spread over some hours.",
+            "Then it breaks down at 4:00.",
+            "That makes the heap twice as high."
+          ]
+        },
+        {
+          "ask": "A server that is full tells all: \"Come back in 30 seconds.\" What should a good app do?",
+          "options": [
+            "Come after 30 s and a random bit more",
+            "Come after exactly 30 s",
+            "Come at once, before the others do"
+          ],
+          "right": 0,
+          "why": [
+            "It keeps to what it was told, and still doesn't come together with all the others.",
+            "Then all come back in the same second.",
+            "The server is full now. If all do so, it stays full."
+          ]
+        },
+        {
+          "ask": "A program doubles the wait after each failed try, but only up to a longest wait, such as 8 s or a minute. Why is there such a limit?",
+          "options": [
+            "So that nobody waits for hours when the server is back",
+            "So that the server gets more requests",
+            "So that all come at the same time again"
+          ],
+          "right": 0,
+          "why": [
+            "After ten times doubling, one second has become 1024 s, over a quarter of an hour.",
+            "It does get more, but that is the price and not the aim.",
+            "This is what the random part prevents."
+          ]
+        }
+      ],
+      "keep": "Wait longer after each failure, and leave the moment to chance. Otherwise all come back together.",
+      "sources": [
+        "Site Reliability Engineering (sre.google/sre-book), chapter 22, Addressing Cascading Failures, on retries",
+        "Marc Brooker, Jitter: Making Things Better With Randomness (2015), brooker.co.za",
+        "Exponential backoff, Wikipedia"
+      ]
+    },
+    {
+      "id": "failing-fuse",
+      "title": "Waiting for one that doesn't answer",
+      "about": "Six workers, and a helper that hangs",
+      "minutes": 5,
+      "plain": "Timeouts and circuit breakers",
+      "also": [
+        "timeout",
+        "circuit breaker",
+        "page hangs",
+        "thread pool",
+        "half-open",
+        "graceful degradation",
+        "cascading failure",
+        "deadline"
+      ],
+      "needs": [
+        "failing-retries"
+      ],
+      "guess": {
+        "ask": "A shop's page asks another server for \"others also bought\". That server hangs: it takes the question and never answers. The page has no limit for the wait. What happens to the shop when many people come?",
+        "options": [
+          "Only this part is missing",
+          "The whole shop stops answering",
+          "The question is answered from memory"
+        ],
+        "right": 1,
+        "then": "Each page waits, and whoever makes it can't make other pages meanwhile. Soon all of them are waiting."
+      },
+      "move": {
+        "visual": "computers-failing-fuse",
+        "say": "Six workers make pages, and each page asks a helper. From second 4 to 14 it doesn't answer. Pull the [e:end of the first wait] to set how long a worker waits at most.",
+        "tasks": [
+          {
+            "check": "none",
+            "ask": "Make the wait so short that no page is [c:turned away], but not too short for a healthy helper.",
+            "done": "While the helper hangs, the pages come without its part. But all of them come."
+          },
+          {
+            "check": "early",
+            "ask": "Now make it as short as it goes.",
+            "done": "Too short: even while the helper is well, some answers are given up on that would have come a moment later."
+          },
+          {
+            "check": "fuse",
+            "ask": "Choose **With a fuse**, and a wait of 1 to 1.5 s.",
+            "done": "After three failures in a row nobody asks any more. Now and then one tries, and when it gets an answer, all ask again."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A worker that waits can't do anything else. 3 pages come in a second. If each waits 6 s, there would have to be 18 workers, and there are 6. So pages are turned away because of a small part of them.",
+          "A **timeout** ends the wait. Too long, and everybody stands there waiting. Too short, and good answers are lost. It should be a little longer than a healthy helper takes.",
+          "A **circuit breaker** is a fuse for questions. After some failures in a row it opens: nobody asks, and nobody waits. After a pause one question is let through as a test. If it is answered, the fuse closes again."
+        ],
+        "formula": "\\text{workers that wait} = 3 \\cdot \\e{6} = 18 > 6",
+        "terms": [
+          [
+            "Timeout",
+            "The time after which one stops waiting for an answer"
+          ],
+          [
+            "Circuit breaker",
+            "A part of a program that stops asking a helper that keeps failing"
+          ]
+        ],
+        "more": [
+          "Why 3 a second times 6 s is 18 waiting is in \"[[queue-inside]]\". In the drawing a healthy helper takes 0.3 to 0.9 s, chosen at random. The fuse opens after 3 failures in a row, for 3 s, and one good answer closes it. Real ones are set for each helper: some look at the share of failures, and some want several good answers.",
+          "This works when the page is of use without the helper. If the helper is needed, as for paying, the page has to say that it isn't possible at the moment."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "5 pages come in a second. A worker makes each of them, and waits up to 4 s for a helper that hangs. How many workers are needed so that no page is turned away?",
+          "number": 20,
+          "hint": "How many pages are waiting at the same time?",
+          "why": "5 · 4 = 20."
+        },
+        {
+          "ask": "3 pages come in a second, and 12 workers make them. Each waits for a helper that hangs. How many seconds can the longest wait be if the workers are to be enough?",
+          "number": 4,
+          "unit": "s",
+          "hint": "Pages a second times the wait must not be over 12.",
+          "why": "12 ÷ 3 = 4 s."
+        },
+        {
+          "ask": "A healthy helper answers after 0.1 to 0.8 s. Which timeout suits it?",
+          "options": [
+            "1 s",
+            "0.3 s",
+            "60 s"
+          ],
+          "right": 0,
+          "why": [
+            "A little more than the longest healthy answer. So nothing good is lost, and nobody waits long for nothing.",
+            "Then many good answers are given up on.",
+            "If it hangs, each worker stands there for a minute."
+          ]
+        },
+        {
+          "ask": "A circuit breaker stops questions to a helper that keeps failing. What happens to a question while it is open?",
+          "options": [
+            "It fails at once, without being sent",
+            "It waits until the breaker closes",
+            "It is sent twice, to be sure"
+          ],
+          "right": 0,
+          "why": [
+            "That is the point: the worker goes on at once, and the helper gets time to recover.",
+            "Then the workers would stand there waiting again.",
+            "A helper in trouble needs fewer questions, not more."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A circuit breaker stays open for 30 s, then it lets one test through. The test fails at once, and it stays open for the next 30 s. About how many tests are there in 10 minutes?",
+          "number": 20,
+          "hint": "How many times do 30 s go into 10 minutes?",
+          "why": "600 s ÷ 30 s = 20. Without it every single question would be sent."
+        },
+        {
+          "ask": "10 pages come in a second, and each waits 2 s for a helper that hangs. This goes on for 60 s. How many seconds of waiting is that for all pages together?",
+          "number": 1200,
+          "unit": "s",
+          "hint": "How many pages are there in 60 s?",
+          "why": "10 · 60 = 600 pages, and 600 · 2 = 1200 s. With a circuit breaker nearly all of that is saved."
+        },
+        {
+          "ask": "There are 8 workers. 2 pages a second ask a helper that hangs, and the timeout is 3 s. How many workers are left for all other pages?",
+          "number": 2,
+          "hint": "How many are waiting?",
+          "why": "2 · 3 = 6 are waiting, and 8 − 6 = 2 are left."
+        },
+        {
+          "ask": "After a pause a circuit breaker lets only one question through to the helper, not all. Why?",
+          "options": [
+            "If the helper still hangs, only one waits for nothing",
+            "The helper can only answer one in all",
+            "The first answer is enough for everybody"
+          ],
+          "right": 0,
+          "why": [
+            "And a helper that is recovering isn't flooded at once.",
+            "A healthy one answers all of them.",
+            "Each page needs an answer of its own."
+          ]
+        },
+        {
+          "ask": "A page waits 1 s for server B. B waits up to 5 s for server C, which hangs. What is wrong?",
+          "options": [
+            "B waits on when nobody needs its answer",
+            "The page waits too long for an answer of B",
+            "C should wait for B, and not B for C"
+          ],
+          "right": 0,
+          "why": [
+            "After 1 s the page has gone on. So a server should wait less long than the one that asks it.",
+            "It gives up after 1 s already.",
+            "C is asked by B. It has nothing to wait for."
+          ]
+        },
+        {
+          "ask": "A shop's page asks a helper for paying, and it hangs. What should the page do?",
+          "options": [
+            "Say that paying isn't possible now",
+            "Show that everything is paid",
+            "Load on and on without a word"
+          ],
+          "right": 0,
+          "why": [
+            "The basket is kept, and everybody knows where they stand.",
+            "Then nobody knows who has paid.",
+            "People press \"pay\" again and again, and the workers are used up by waiting."
+          ]
+        }
+      ],
+      "keep": "Never wait without an end. And if a helper keeps failing, stop asking it for a while.",
+      "sources": [
+        "Martin Fowler, CircuitBreaker (2014), martinfowler.com",
+        "Azure Architecture Center, Circuit Breaker pattern (learn.microsoft.com)",
+        "Site Reliability Engineering (sre.google/sre-book), chapter 22, Addressing Cascading Failures, on deadlines"
+      ]
+    }
+  ]
+}
