@@ -1,0 +1,934 @@
+{
+  "id": "triangles",
+  "title": "From triangle to picture",
+  "about": "What a graphics card does with corners, depth and pictures, step by step",
+  "level": "Grades 10 to 12, programmers",
+  "lessons": [
+    {
+      "id": "tri-inside",
+      "title": "Three corners and what is inside",
+      "about": "Pull a corner and see which pixels are painted",
+      "minutes": 5,
+      "plain": "Rasterizing a triangle",
+      "also": [
+        "rasterization",
+        "rasterisation",
+        "edge function",
+        "point in triangle",
+        "back-face culling",
+        "winding order",
+        "top-left rule"
+      ],
+      "needs": [
+        "screen-places"
+      ],
+      "guess": {
+        "ask": "A triangle covers a corner of a pixel, but not its center. Edges aren't smoothed. What happens to the pixel?",
+        "options": [
+          "It is painted, because it is touched",
+          "It is painted in a lighter color",
+          "It is left as it was"
+        ],
+        "right": 2,
+        "then": "Without smoothing, only the center of a pixel is asked. What touches the rest of it doesn't count."
+      },
+      "move": {
+        "visual": "programming-tri-inside",
+        "say": "Each small dot is the center of a pixel. Pull the corner C, and watch which pixels are painted.",
+        "tasks": [
+          {
+            "check": "framed",
+            "ask": "Pull C until the framed pixel is painted.",
+            "done": "Its center is on the inner side of all three edges now: three times +."
+          },
+          {
+            "check": "none",
+            "ask": "Keep C above the edge AB. Make a triangle with an area of at least 1 pixel that paints nothing.",
+            "done": "The triangle is there, but no center lies inside it. So not one pixel is painted."
+          },
+          {
+            "check": "back",
+            "ask": "Pull C well below the edge AB.",
+            "done": "The way A, B, C now runs clockwise: the triangle shows its back. Here such triangles are left out."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Most bodies in games are made of triangles. For each one the graphics card has to find its pixels. It asks only for a pixel's **center**: is it on the inner side of [a:AB], of [b:BC] and of [d:CA]?",
+          "An **edge function** answers that with a few multiplications. Its sign says on which side of the edge a place P is. Three times + means inside.",
+          "When all corners are passed the other way round, the signs turn too. So the same number tells front from back. Seen from outside, the backs of a closed, solid body are hidden anyway, and leaving them out saves work."
+        ],
+        "formula": "E = u_x \\cdot w_y - u_y \\cdot w_x",
+        "terms": [
+          [
+            "$\\vec{u}$",
+            "The way from A to B"
+          ],
+          [
+            "$\\vec{w}$",
+            "The way from A to P"
+          ],
+          [
+            "E",
+            "Above 0: P is to the left of the way from A to B, when y points up"
+          ]
+        ],
+        "more": [
+          "Example: A (0, 0), B (4, 0), P (1, 2). Then u is (4, 0), w is (1, 2), and E = 4 · 2 − 0 · 1 = 8. E is also twice the area of the triangle A, B, P.",
+          "When a center lies exactly on an edge, a rule decides (the top-left rule). It makes sure that of two triangles side by side only one paints the pixel. With smoothed edges, a card tests several places in each pixel and not only the center. Which way round is the front is a setting."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The way from A to B is (4, 1), and the way from A to P is (2, 3). What is E = 4 · 3 − 1 · 2?",
+          "number": 10,
+          "hint": "First both products, then the difference.",
+          "why": "12 − 2 = 10. It is above 0, so with y upward P is to the left of the way from A to B."
+        },
+        {
+          "ask": "For a front triangle A, B, C, a pixel's center has these edge functions: AB 5, BC −2, CA 7. Where is it?",
+          "options": [
+            "Inside, because two of three are above 0",
+            "Outside, beyond the edge BC",
+            "Exactly on the edge BC"
+          ],
+          "right": 1,
+          "why": [
+            "All three have to be above 0.",
+            "One sign is −, so it is on the outer side of BC.",
+            "On the edge, the value would be 0."
+          ]
+        },
+        {
+          "ask": "Two triangles share an edge, and a pixel's center lies exactly on it. Both are half transparent. What should happen?",
+          "options": [
+            "Both paint the pixel",
+            "One of them paints it",
+            "Neither paints it"
+          ],
+          "right": 1,
+          "why": [
+            "Then the color lies there twice, and a darker seam is seen.",
+            "No gap and no double color: the top-left rule decides which of the two it is.",
+            "Then there is a hole between the two."
+          ]
+        },
+        {
+          "ask": "In a game without smoothed edges, a thin wire far away breaks into dashes. Why?",
+          "options": [
+            "The wire is too far away to be calculated",
+            "Its triangles are sorted in the wrong order",
+            "In places it runs between the centers of the pixels"
+          ],
+          "right": 2,
+          "why": [
+            "It is calculated like everything else.",
+            "The order decides what covers what, not where a wire has gaps.",
+            "Where no center lies inside, no pixel is painted."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The way from A to B is (6, 2), the way from A to P is (3, 4). What is the edge function E = 6 · 4 − 2 · 3?",
+          "number": 18,
+          "hint": "Two products and a difference.",
+          "why": "24 − 6 = 18."
+        },
+        {
+          "ask": "The way from A to B is (5, 5), the way from A to P is (4, 4). What is the edge function 5 · 4 − 5 · 4?",
+          "number": 0,
+          "hint": "Both products are the same.",
+          "why": "20 − 20 = 0. P lies on the line through A and B."
+        },
+        {
+          "ask": "A is (0, 0), B is (8, 0) and C is (3, 5). The edge function of AB at C is 8 · 5 − 0 · 3. What is the area of the triangle?",
+          "number": 20,
+          "hint": "The edge function is twice the area.",
+          "why": "40 ÷ 2 = 20. It is also base 8 times height 5, divided by 2."
+        },
+        {
+          "ask": "A cube is made of 12 triangles, two for each face. At least how many of them show you their back, wherever you stand outside?",
+          "number": 6,
+          "hint": "How many faces of a cube can be seen at once?",
+          "why": "At most 3 of the 6 faces are seen. The other 3 have 6 triangles."
+        },
+        {
+          "ask": "A triangle has its corners in the order A, B, C and shows its front. A program sends them as A, C, B. What does the graphics card see?",
+          "options": [
+            "The same front, moved a little",
+            "The same triangle from its back",
+            "A triangle with an area of 0"
+          ],
+          "right": 1,
+          "why": [
+            "No corner has moved.",
+            "The way round has turned, and with it all signs.",
+            "The area is the same, only the sign of the edge functions has turned."
+          ]
+        },
+        {
+          "ask": "A leaf of a tree is one flat triangle. Why shouldn't its back be left out?",
+          "options": [
+            "Seen from behind, the leaf would be gone",
+            "A flat triangle has no back",
+            "Leaving it out takes longer than painting it"
+          ],
+          "right": 0,
+          "why": [
+            "It isn't a closed body, so nothing else covers its back.",
+            "It has one: the side from which its corners run the other way round.",
+            "Leaving out is the cheaper of the two."
+          ]
+        }
+      ],
+      "keep": "Without smoothing, a pixel belongs to a triangle when its center is on the inner side of all three edges.",
+      "sources": [
+        "Microsoft, Direct3D 11 documentation: Rasterization Rules (triangles, top-left rule)",
+        "Scratchapixel: Rasterization, The Rasterization Stage (edge function, winding)",
+        "LearnOpenGL: Face culling"
+      ]
+    },
+    {
+      "id": "tri-far",
+      "title": "Far is small",
+      "about": "Push a box away and see every corner divided by its depth",
+      "minutes": 4,
+      "plain": "Perspective division",
+      "also": [
+        "perspective projection",
+        "vanishing point",
+        "divide by z",
+        "divide by w",
+        "projection matrix",
+        "foreshortening"
+      ],
+      "needs": [
+        "tri-inside"
+      ],
+      "guess": {
+        "ask": "A box stands 4 m from a camera, then 8 m. How tall is it in the second picture, compared with the first?",
+        "options": [
+          "Half as tall",
+          "A quarter as tall",
+          "It depends on how tall the box is"
+        ],
+        "right": 0,
+        "then": "The height on the screen is the real height divided by the distance. Twice the distance makes half of it."
+      },
+      "move": {
+        "visual": "programming-tri-far",
+        "say": "Above is the picture, below the same from the side. The left box stays 3 m away. Pull the box below, and the right one moves.",
+        "tasks": [
+          {
+            "check": "half",
+            "ask": "Pull it until its [b:front] is half as tall in the picture as that of the left box.",
+            "done": "The left box is 3 m away, this one 6 m. Twice as far is half as tall."
+          },
+          {
+            "check": "near",
+            "ask": "Pull it so near that its [a:back] is less than half as tall as its [b:front].",
+            "done": "The back is more than twice as far away as the front. So near the eye, the lines to the back slant strongly."
+          },
+          {
+            "check": "far",
+            "ask": "Pull it as far away as it goes.",
+            "done": "Front 8 m, back 10 m: the back is four fifths as tall. From far away, a box looks flatter."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A straight line goes from each corner to the eye. Where it crosses the screen, the corner is painted. That makes two triangles of the same shape, a small one and a large one.",
+          "So on a screen 1 m from the eye, a height is the real height divided by the **depth**, the distance straight ahead. Left and right work the same way. Three divisions place a triangle, and everything farther away gets smaller by itself."
+        ],
+        "formula": "h_\\text{screen} = h \\cdot \\frac{d}{z}",
+        "terms": [
+          [
+            "h",
+            "The real height"
+          ],
+          [
+            "z",
+            "The depth: how far away, straight ahead"
+          ],
+          [
+            "d",
+            "From the eye to the screen, here 1 m"
+          ]
+        ],
+        "more": [
+          "In the drawing a box is 2 m tall. At 3 m it is 2 ÷ 3 ≈ 0.67 m on the screen, at 6 m 2 ÷ 6 ≈ 0.33 m. The picture above shows the screen enlarged.",
+          "A graphics card keeps the depth of a corner as a fourth number, w, and divides x, y and z by it. In [[space-ray]] the same lines go the other way: from the eye through each pixel."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A tree is 6 m tall and 12 m away. The screen is 1 m from the eye. How tall is the tree on the screen, in meters?",
+          "number": 0.5,
+          "unit": "m",
+          "hint": "Height times 1, divided by the depth.",
+          "why": "6 ÷ 12 = 0.5."
+        },
+        {
+          "ask": "A car drives from 5 m away to 15 m away. How tall is it on the screen afterward?",
+          "options": [
+            "A third as tall",
+            "10 m less tall",
+            "A ninth as tall"
+          ],
+          "right": 0,
+          "why": [
+            "Three times the depth, a third of the height.",
+            "The difference of the distances doesn't count, only how many times as far it is.",
+            "That is its area on the screen: a third as tall and a third as wide."
+          ]
+        },
+        {
+          "ask": "In a photo taken from very near, a nose looks large and the ears look small. Why?",
+          "options": [
+            "The lens makes all round things larger",
+            "The ears are nearly twice as far away as the nose",
+            "The nose gets more light"
+          ],
+          "right": 1,
+          "why": [
+            "It happens with flat and angular things too.",
+            "For example 20 cm and 35 cm. From 3 m away, the two distances are almost the same.",
+            "Light changes the brightness, not the size."
+          ]
+        },
+        {
+          "ask": "Two rails are 1.5 m apart. How far apart are they on a screen 1 m from the eye, at a place 30 m ahead? In centimeters.",
+          "number": 5,
+          "unit": "cm",
+          "hint": "1.5 m divided by 30, then into centimeters.",
+          "why": "1.5 ÷ 30 = 0.05 m, and that is 5 cm."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A door is 2 m tall and 8 m away. The screen is 2 m from the eye. How tall is the door on the screen, in meters?",
+          "number": 0.5,
+          "unit": "m",
+          "hint": "Height times 2, divided by 8.",
+          "why": "2 · 2 ÷ 8 = 0.5."
+        },
+        {
+          "ask": "A post 10 m away is 20 cm tall in a picture. At which distance would it be 40 cm tall, in meters?",
+          "number": 5,
+          "unit": "m",
+          "hint": "Twice as tall: how far is that?",
+          "why": "Half the distance makes it twice as tall: 10 ÷ 2 = 5."
+        },
+        {
+          "ask": "The front of a cube is 2 m away, its back 3 m. In the picture, what percentage of the front's height does the back have? Round to a whole number.",
+          "number": 67,
+          "unit": "%",
+          "within": 0.5,
+          "hint": "The heights are as 1/3 to 1/2.",
+          "why": "(1/3) ÷ (1/2) = 2/3, and that is about 67%."
+        },
+        {
+          "ask": "Two posts are equally tall in a picture. The second one is three times as far away. What do you know about it?",
+          "options": [
+            "It is as tall as the first",
+            "It is three times as tall",
+            "It is a third as tall"
+          ],
+          "right": 1,
+          "why": [
+            "Then it would look a third as tall.",
+            "Three times the depth takes away what three times the height gives.",
+            "Then it would look a ninth as tall."
+          ]
+        },
+        {
+          "ask": "Before the division, triangles are cut off shortly in front of the eye. Which problem does that avoid?",
+          "options": [
+            "Far things would be too small",
+            "The picture would be upside down",
+            "A depth of 0 can't be divided by"
+          ],
+          "right": 2,
+          "why": [
+            "They are far from this cut.",
+            "The cut doesn't turn the picture.",
+            "Behind the eye, the depth is even below 0, and a corner would land at a wrong place."
+          ]
+        },
+        {
+          "ask": "Construction drawings leave out the division by the depth. What is gained?",
+          "options": [
+            "Nothing gets smaller with distance",
+            "The drawing looks more real",
+            "Hidden edges can be seen"
+          ],
+          "right": 0,
+          "why": [
+            "So one can measure in the drawing. The usual kind is called an orthographic projection.",
+            "To the eye it looks less real, because far things don't get smaller.",
+            "What is hidden is a question of order, not of this division."
+          ]
+        }
+      ],
+      "keep": "To put a corner on the screen, divide by its depth: twice as far is half as large.",
+      "sources": [
+        "LearnOpenGL: Coordinate Systems (perspective projection, division by w)",
+        "Wikipedia: 3D projection (perspective projection)"
+      ]
+    },
+    {
+      "id": "tri-depth",
+      "title": "Who is in front?",
+      "about": "Let two triangles pass through each other, pixel by pixel",
+      "minutes": 5,
+      "plain": "Depth buffer, z-buffer",
+      "also": [
+        "z buffer",
+        "depth test",
+        "painter's algorithm",
+        "z-fighting",
+        "hidden surface",
+        "overdraw"
+      ],
+      "needs": [
+        "tri-inside",
+        "tri-far"
+      ],
+      "guess": {
+        "ask": "A program paints triangles from the farthest to the nearest, each over the last. For which two does no order work?",
+        "options": [
+          "For two of the same color",
+          "For two that pass through each other",
+          "For two side by side"
+        ],
+        "right": 1,
+        "then": "Each of the two is in front at one side and behind at the other. So whichever is painted last is wrong somewhere."
+      },
+      "move": {
+        "visual": "programming-tri-depth",
+        "say": "Below, the framed row of pixels is seen from above. [a:Blue] is behind [c:red], but it was painted last and covers it. Pull blue's ends nearer or farther.",
+        "tasks": [
+          {
+            "check": "compare",
+            "ask": "Let each pixel keep the nearer one.",
+            "done": "Now each pixel compares the depths. The thick dots show what it keeps."
+          },
+          {
+            "check": "swap",
+            "ask": "Let blue be painted first.",
+            "done": "Where the depths differ, the picture is the same as with red first."
+          },
+          {
+            "check": "through",
+            "ask": "Pull one end of blue before red and the other behind it, until both colors are seen where they overlap.",
+            "done": "Blue passes through red. Painting one whole triangle and then the other can't give this picture, in either order."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The card keeps a second picture of the same size, with no colors in it: for each pixel the depth of what is there. It is called the **depth buffer**. At the start it is filled with \"very far\".",
+          "A pixel of a triangle is painted only if it is nearer than what is stored there. Then its depth is stored too. So solid things can come in any order, and nothing has to be sorted."
+        ],
+        "code": [
+          "if (z < depth[x][y]) {",
+          "  depth[x][y] = z;",
+          "  picture[x][y] = color;",
+          "}"
+        ],
+        "terms": [
+          [
+            "Painter's algorithm",
+            "Painting from far to near, each thing over the last. It fails when things pass through each other or cover each other in a ring"
+          ]
+        ],
+        "more": [
+          "Here the depth changes evenly from pixel to pixel, as in a drawing without perspective. With perspective, 1 ÷ z does that, and so cards usually store a value that follows 1 ÷ z, often with fine steps near the eye and coarse ones far away.",
+          "Glass usually still needs an order: what is seen through it has to be there first. And two surfaces at nearly the same depth flicker, because rounding decides which one is nearer."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A pixel starts with \"very far\". Four triangles reach it one after the other, at depths of 7, 3, 5 and 2. How many times is its color written?",
+          "number": 3,
+          "hint": "Go through them in order. Is it nearer than what is stored?",
+          "why": "7 is written, 3 too, 5 isn't, and 2 is. That makes 3."
+        },
+        {
+          "ask": "All things are solid and a depth buffer is used. Which order saves the most work on colors?",
+          "options": [
+            "Near things first",
+            "Far things first",
+            "The order doesn't matter for the work"
+          ],
+          "right": 0,
+          "why": [
+            "What comes later behind them fails the test, and its color needn't be calculated.",
+            "Then many colors are calculated and covered again.",
+            "The picture is the same, but not the number of colors calculated for it."
+          ]
+        },
+        {
+          "ask": "In a game, a poster is stuck exactly onto a wall, at the same depth. Stripes of the wall flicker through it. Why?",
+          "options": [
+            "The poster is too thin to be painted",
+            "The poster is half transparent",
+            "Rounding decides at each pixel which of the two is nearer"
+          ],
+          "right": 2,
+          "why": [
+            "In a game nothing needs a thickness.",
+            "Then the wall would shine through evenly.",
+            "It is called z-fighting. Moving the poster a little forward helps."
+          ]
+        },
+        {
+          "ask": "A window of colored glass stands in front of a house. Both are to be seen. What has to be painted first?",
+          "options": [
+            "The glass",
+            "The house",
+            "Either, the depth buffer sorts it out"
+          ],
+          "right": 1,
+          "why": [
+            "If the glass stores its depth, the house behind it then fails the test.",
+            "The color of the glass is mixed into what is there already.",
+            "It keeps one depth for each pixel, so it can't hold both."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A pixel starts with \"very far\". Triangles reach it at depths of 4, 6, 4.5 and 1, in this order. How many times is its color written?",
+          "number": 2,
+          "hint": "Only what is nearer than the stored depth is written.",
+          "why": "4 is written, 6 and 4.5 are not, and 1 is."
+        },
+        {
+          "ask": "A screen has 1000 × 2000 pixels, and each depth takes 4 bytes. How many megabytes does the depth buffer need? 1 MB is 1 000 000 bytes.",
+          "number": 8,
+          "unit": "MB",
+          "hint": "First the number of pixels.",
+          "why": "2 000 000 pixels times 4 bytes are 8 000 000 bytes."
+        },
+        {
+          "ask": "Across 80 pixels, the depth of a wall grows evenly from 2 to 10. A curtain hangs at a depth of 4. After how many pixels does the wall go behind the curtain?",
+          "number": 20,
+          "hint": "The depth grows by 8 over 80 pixels.",
+          "why": "From 2 to 4 is a quarter of the way from 2 to 10, and a quarter of 80 is 20."
+        },
+        {
+          "ask": "Card A lies partly over B, B partly over C, and C partly over A. Which of these gives the right picture?",
+          "options": [
+            "Painting them from the farthest to the nearest",
+            "Painting the largest one first",
+            "Comparing the depth at each pixel"
+          ],
+          "right": 2,
+          "why": [
+            "None of the three is the farthest everywhere they overlap.",
+            "The size says nothing about what is in front.",
+            "At each pixel one of them is in front, and nothing has to be sorted."
+          ]
+        },
+        {
+          "ask": "What does a depth buffer hold for a pixel?",
+          "options": [
+            "The color of the farthest triangle",
+            "How near the nearest thing so far is",
+            "A list of all triangles that cover it"
+          ],
+          "right": 1,
+          "why": [
+            "It holds no colors.",
+            "One number for each pixel.",
+            "One number is enough, because only the nearest counts."
+          ]
+        },
+        {
+          "ask": "A program draws one picture after the other and never resets its depth buffer. What goes wrong?",
+          "options": [
+            "What was near in an old picture keeps hiding things",
+            "The colors get darker each time",
+            "Nothing, the values are overwritten"
+          ],
+          "right": 0,
+          "why": [
+            "Its depth is still stored, though it is long gone.",
+            "The buffer has nothing to do with the brightness.",
+            "Only by something nearer. Things farther away fail the test."
+          ]
+        }
+      ],
+      "keep": "For each pixel the depth of the nearest thing is kept. So solid triangles can come in any order.",
+      "sources": [
+        "LearnOpenGL: Depth testing (depth buffer, z-fighting, precision)",
+        "LearnOpenGL: Blending (glass and the order of painting)",
+        "Wikipedia: Z-buffering"
+      ]
+    },
+    {
+      "id": "tri-wrap",
+      "title": "A picture on a turned wall",
+      "about": "Turn a wall and find where the middle of its picture went",
+      "minutes": 5,
+      "plain": "Texture mapping, perspective-correct",
+      "also": [
+        "texture mapping",
+        "uv coordinates",
+        "uv mapping",
+        "affine texture",
+        "perspective correct interpolation",
+        "texture warping"
+      ],
+      "needs": [
+        "tri-far"
+      ],
+      "guess": {
+        "ask": "A long wall with a picture on it is seen at a slant. Where on the screen is the middle of the picture?",
+        "options": [
+          "Nearer to the wall's far end",
+          "Exactly halfway between its ends",
+          "Nearer to the wall's near end"
+        ],
+        "right": 0,
+        "then": "The far half of the wall takes up less room on the screen. So the middle is nearer to the far end."
+      },
+      "move": {
+        "visual": "programming-tri-wrap",
+        "say": "The same picture, flat and on a wall. The [b:point] on the wall finds its place in the picture. Turn the wall, and pull the point.",
+        "tasks": [
+          {
+            "check": "turned",
+            "ask": "Turn the wall by 60° or more.",
+            "done": "The [c:red line] is the middle of the picture. On the screen it has moved toward the far edge."
+          },
+          {
+            "check": "middle",
+            "ask": "Pull the point onto the red line.",
+            "done": "In the picture it is halfway. On the screen it is at about 61% of the way."
+          },
+          {
+            "check": "even",
+            "ask": "Now let the picture go on in even steps.",
+            "done": "Each of the two triangles divides its part evenly on the screen. At the seam the lines break."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each corner of a body also carries its place in a flat picture, two numbers called **u** and **v**. The picture is called a **texture**. Between the corners, the card works out u and v for every pixel.",
+          "Even steps on the screen aren't even steps on the wall: the far half takes up less room. What does change evenly on the screen is $1/z$, and also $u/z$. So the card follows these two, and divides one by the other at each pixel."
+        ],
+        "formula": "u = \\frac{u / z}{1 / z}",
+        "terms": [
+          [
+            "u, v",
+            "The place in the picture, from 0 to 1 across and down"
+          ],
+          [
+            "z",
+            "The depth of the place on the wall"
+          ]
+        ],
+        "more": [
+          "Example: the near edge has u = 0 at a depth of 2, the far edge u = 1 at a depth of 6. Halfway on the screen, 1/z is the mean of 1/2 and 1/6, which is 1/3. u/z is the mean of 0 and 1/6, which is 1/12. So u = 1/12 ÷ 1/3 = 1/4.",
+          "A wall is two triangles. A round body is many small ones, each with three places in the picture. The smaller they are on the screen, the less the mistake with even steps is seen."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A wall's near edge (u = 0) has a depth of 1, its far edge (u = 1) a depth of 3. Halfway between them on the screen, 1/z is 2/3 and u/z is 1/6. What is u there?",
+          "number": 0.25,
+          "hint": "Divide u/z by 1/z.",
+          "why": "1/6 ÷ 2/3 = 1/6 · 3/2 = 1/4. Only a quarter of the picture is in the near half."
+        },
+        {
+          "ask": "When do even steps on the screen give the right picture on a wall?",
+          "options": [
+            "When the wall is very large",
+            "When all of the wall has the same depth",
+            "When the picture has few colors"
+          ],
+          "right": 1,
+          "why": [
+            "A large wall at a slant shows the mistake most clearly.",
+            "Then 1/z is the same everywhere, and dividing by it changes nothing.",
+            "The colors only make the mistake harder to see."
+          ]
+        },
+        {
+          "ask": "An old game takes even steps, and its floor tiles bend. Which change helps, without any division at each pixel?",
+          "options": [
+            "Cutting the floor into many small triangles",
+            "Taking a larger picture for the floor",
+            "Painting the floor last"
+          ],
+          "right": 0,
+          "why": [
+            "Inside a small triangle the depth hardly changes, so the mistake is small.",
+            "The picture gets finer, but it lands at the same wrong places.",
+            "The order decides what covers what, not where a picture lands."
+          ]
+        },
+        {
+          "ask": "What does each corner of a triangle carry, so that a picture can be put on it?",
+          "options": [
+            "A color from the picture",
+            "A small copy of the picture",
+            "Its place in the picture"
+          ],
+          "right": 2,
+          "why": [
+            "Then there would be three colors, and the card could only blend them.",
+            "There is one picture for all corners.",
+            "Two numbers, u and v. The places between are worked out."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A wall goes from a depth of 1 (u = 0) to a depth of 4 (u = 1). Halfway on the screen, 1/z is 5/8 and u/z is 1/8. What is u there?",
+          "number": 0.2,
+          "hint": "Divide u/z by 1/z.",
+          "why": "1/8 ÷ 5/8 = 1/5 = 0.2."
+        },
+        {
+          "ask": "The two edges of a wall have depths of 2 and 6. Halfway between them on the screen, 1/z is the mean of 1/2 and 1/6. What is the depth z there?",
+          "number": 3,
+          "hint": "1/2 is 3/6. What is the mean of 3/6 and 1/6?",
+          "why": "The mean of 3/6 and 1/6 is 2/6, so z = 3. It is less than 4, the mean of the depths."
+        },
+        {
+          "ask": "Both edges of a wall with a picture are 5 m deep. What percentage of the picture lies to the left of the middle of the wall on the screen?",
+          "number": 50,
+          "unit": "%",
+          "hint": "Is one half of the wall farther away than the other?",
+          "why": "With equal depths, both halves are drawn equally wide."
+        },
+        {
+          "ask": "A texture is 512 dots wide. In which column of dots, counted from 0, does u = 0.25 begin?",
+          "number": 128,
+          "hint": "A quarter of 512.",
+          "why": "512 · 0.25 = 128."
+        },
+        {
+          "ask": "A wall is seen at a slant. Which two values change evenly from pixel to pixel across it?",
+          "options": [
+            "z and u",
+            "1/z and u/z",
+            "u and v"
+          ],
+          "right": 1,
+          "why": [
+            "They change slowly near the eye and quickly far away.",
+            "So they can be added up in equal steps, and one division gives u.",
+            "They change evenly on the wall, not on the screen."
+          ]
+        },
+        {
+          "ask": "A wall is made of two triangles, and its picture is put on in even steps. Along which line do its straight lines break?",
+          "options": [
+            "Along the wall's far edge",
+            "Along the middle of the picture",
+            "Along the edge that the two triangles share"
+          ],
+          "right": 2,
+          "why": [
+            "There the corners are at the right places.",
+            "The middle is nothing special for the card.",
+            "Each triangle knows only its own three corners, so the steps are different on the two sides."
+          ]
+        }
+      ],
+      "keep": "Halfway on the screen isn't halfway on a slanted wall. The depth has to be counted in.",
+      "sources": [
+        "Wikipedia: Texture mapping (affine and perspective-correct)",
+        "LearnOpenGL: Coordinate Systems (division by w)"
+      ]
+    },
+    {
+      "id": "tri-copies",
+      "title": "Smaller copies for far away",
+      "about": "Let one pixel cover many dots, and see thin lines flicker",
+      "minutes": 5,
+      "plain": "Mipmaps",
+      "also": [
+        "mipmap",
+        "mip map",
+        "mipmapping",
+        "trilinear filtering",
+        "moiré",
+        "texture shimmering",
+        "why do patterns flicker in the distance"
+      ],
+      "needs": [
+        "tri-wrap"
+      ],
+      "guess": {
+        "ask": "A wall of thin bricks flickers far away when you walk in a game. Where does the flicker come from?",
+        "options": [
+          "The screen is too slow for the small bricks",
+          "A pixel hits a gap in one picture and a brick in the next",
+          "The light in the game changes"
+        ],
+        "right": 1,
+        "then": "A pixel that takes its color from one place only gets another one whenever the picture moves a little."
+      },
+      "move": {
+        "visual": "programming-tri-copies",
+        "say": "The farther away a picture is, the more of its dots one pixel covers. Pull the [b:square of one pixel] larger. It takes its color at the [c:red point] in its middle.",
+        "tasks": [
+          {
+            "check": "four",
+            "ask": "Make the square 4 by 4 dots, with the color from one dot.",
+            "done": "The pixel covers 16 dots and takes the color of one. The other 15 are left out."
+          },
+          {
+            "check": "hit",
+            "ask": "Leave it there. Move the picture until all pixels have the color of the lines.",
+            "done": "Now each pixel hits a line, and at other places none does. In a moving picture that flickers."
+          },
+          {
+            "check": "copy",
+            "ask": "Take the color from a copy.",
+            "done": "In the copy with 8 × 8 dots, each dot is the mean of 16. The gray is right and stays when the picture moves."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A pixel should show the mean of all the dots that it covers. Far away these can be thousands, too many to add up for each pixel. So it is done in advance.",
+          "From a texture, copies are made, each half as wide and half as high as the one before, down to a single dot. In each, a dot is the mean of four. They are called **mipmaps**. A pixel then takes the copy whose dots are about as large as itself."
+        ],
+        "formula": [
+          "k = \\log_2 \\b{s}",
+          "1 + \\frac{1}{4} + \\frac{1}{16} + … = \\frac{4}{3}"
+        ],
+        "terms": [
+          [
+            "s",
+            "How many dots a pixel covers in a row"
+          ],
+          [
+            "k",
+            "How many times the picture was halved"
+          ],
+          [
+            "4/3",
+            "With all its copies, a picture takes a third more memory"
+          ]
+        ],
+        "more": [
+          "With s = 4, k is 2: the picture was halved twice. When k lies between two whole numbers, two copies are mixed here, and that is called trilinear filtering. In a copy, a place between dots is mixed from the four around it.",
+          "The square shows a picture that is seen straight on. On a floor a pixel covers a long, narrow strip, and a copy for its length is blurred across. Cards then take several places along the strip (anisotropic filtering)."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A texture is 1024 dots wide and is seen 128 pixels wide. How many times was the picture halved for the copy that fits?",
+          "number": 3,
+          "hint": "How many dots does a pixel cover in a row? 2 to which power is that?",
+          "why": "1024 ÷ 128 = 8 = 2³, so it was halved 3 times."
+        },
+        {
+          "ask": "A texture takes 12 MB. How much does it take together with all its copies, in megabytes?",
+          "number": 16,
+          "unit": "MB",
+          "hint": "The copies need a third more.",
+          "why": "A third of 12 is 4, and 12 + 4 = 16."
+        },
+        {
+          "ask": "You stand so near a wall that one dot of its texture covers many pixels. Which copy is used?",
+          "options": [
+            "The smallest",
+            "The large picture itself",
+            "None: the wall can't be shown"
+          ],
+          "right": 1,
+          "why": [
+            "Its one dot is the mean of the whole picture.",
+            "No copy is finer than it, so the dots look large or blurred.",
+            "The dots are shown large, or smoothed."
+          ]
+        },
+        {
+          "ask": "Why doesn't a card take the mean of all covered dots at the moment it paints?",
+          "options": [
+            "It would give a wrong color",
+            "Dots of a texture can't be read twice",
+            "For things far away, each pixel would have to read very many dots"
+          ],
+          "right": 2,
+          "why": [
+            "The mean is the very color that is wanted.",
+            "They can be read as often as one likes.",
+            "With copies, a few dots are enough, however far away a thing is."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A texture is 512 dots wide. A pixel covers 8 dots in a row. How wide is the copy that fits, in dots?",
+          "number": 64,
+          "hint": "Halved how many times?",
+          "why": "512 ÷ 8 = 64."
+        },
+        {
+          "ask": "Four dots next to each other have a brightness of 0, 40, 80 and 40. What brightness has the one dot for them in the next smaller copy?",
+          "number": 40,
+          "hint": "It is their mean.",
+          "why": "160 ÷ 4 = 40."
+        },
+        {
+          "ask": "A texture has 16 × 16 dots. How many dots do all its smaller copies have together?",
+          "number": 85,
+          "hint": "8 × 8, then 4 × 4, and so on.",
+          "why": "64 + 16 + 4 + 1 = 85, about a third of 256."
+        },
+        {
+          "ask": "A texture is 256 × 256 dots. How many pictures are there with all copies down to 1 × 1, the texture itself counted too?",
+          "number": 9,
+          "hint": "256, 128, 64, …",
+          "why": "256, 128, 64, 32, 16, 8, 4, 2 and 1: that makes 9."
+        },
+        {
+          "ask": "A pixel covers 3 dots of a texture in a row. What does trilinear filtering do?",
+          "options": [
+            "It mixes the copies for 2 and for 4 dots",
+            "It makes a copy for 3 dots at once",
+            "It takes three dots and leaves out the rest"
+          ],
+          "right": 0,
+          "why": [
+            "3 lies between the two, so both are asked and mixed.",
+            "Copies are made in advance, only for halvings.",
+            "The three in its name isn't a number of dots: it mixes in two directions and between copies."
+          ]
+        },
+        {
+          "ask": "A street is seen far ahead at a low angle, and its markings look blurred. Each pixel covers one dot across and 16 along the street. Why does a single copy blur it?",
+          "options": [
+            "The copy has lost the colors",
+            "The copy was made from another street",
+            "A copy is halved in both directions, also where it wasn't needed"
+          ],
+          "right": 2,
+          "why": [
+            "A mean keeps the colors, only mixed.",
+            "It comes from the same picture.",
+            "A copy for 16 dots along the street has lost the detail across it too."
+          ]
+        }
+      ],
+      "keep": "Far away, a pixel needs the mean of many dots. Copies, each halved again, have it ready.",
+      "sources": [
+        "Pharr, Jakob, Humphreys: Physically Based Rendering, 4th edition, Image Texture (MIP maps), pbr-book.org",
+        "Wikipedia: Mipmap"
+      ]
+    }
+  ]
+}
