@@ -1,0 +1,730 @@
+{
+  "id": "clean-memory",
+  "title": "Cleaning up memory",
+  "about": "How a program finds the memory it no longer needs, and what each way leaves behind",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "clean-counting",
+      "title": "Counting who points here",
+      "about": "Pull arrows away, and see what is freed at once",
+      "minutes": 5,
+      "plain": "Reference counting",
+      "also": ["refcount", "garbage collection", "garbage collector", "reference cycle", "weak reference", "arc", "smart pointer", "shared_ptr"],
+      "needs": ["memory-stack-heap"],
+      "guess": {
+        "ask": "A program counts how many arrows lead to each thing, and frees a thing when its count is 0. Two things lead to each other, and no name leads to them any more. What happens to them?",
+        "options": ["Both are freed", "They stay, though nobody can get to them", "One of them is freed"],
+        "right": 1,
+        "then": "Each of them still has a count of 1, because of the other. Counting sees no reason to free them."
+      },
+      "move": {
+        "visual": "programming-clean-counting",
+        "say": "The number in a thing says how many arrows lead to it. Pull from a [e:name] or a [a:thing] to another thing, or into the empty space: then its arrow leads there, or nowhere.",
+        "tasks": [
+          {
+            "check": "free",
+            "ask": "Pull the arrow of a name away, so that something is freed.",
+            "done": "Its count fell to 0, and at that moment it was freed. Nobody had to look through the memory for it."
+          },
+          {
+            "check": "chain",
+            "ask": "Start again. Free three things with a single pull.",
+            "done": "Each one that went took its arrow along, so the next count fell to 0 as well. In a long chain, one pull can set off a lot of work."
+          },
+          {
+            "check": "open",
+            "ask": "Start again. Free C and F, which lead to each other in a ring.",
+            "done": "One of the two arrows had to go while a name still led there. That opened the ring, and counting did the rest."
+          },
+          {
+            "check": "ring",
+            "ask": "Start again. Now leave things behind that no name leads to, but that aren't freed.",
+            "done": "No name leads there any more, but in the ring each one is held by another. Their counts don't fall to 0, so they stay."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is **reference counting**. Each thing keeps a number: how many arrows lead to it. Whoever stores an arrow adds 1, and whoever takes one away subtracts 1. At 0 nobody can get to the thing any more, so it is freed at once.",
+          "Nothing has to stop to look through the memory. The price is a little work at each change of an arrow, and the **ring**: things that lead to each other in a circle hold each other, even when [c:no name leads there].",
+          "CPython, the usual Python, counts like this, and has a second collector that looks for such rings. In Swift the program has to open a ring itself, or make one of its arrows a **weak** one, which isn't counted."
+        ],
+        "formula": "\\text{count} = 0 \\;\\Rightarrow\\; \\text{free}",
+        "terms": [
+          ["Reference", "An arrow in memory: the address of a thing, kept in a name or in another thing"],
+          ["Weak reference", "An arrow that isn't counted, so it doesn't keep the thing"]
+        ],
+        "more": [
+          "Here each thing has one arrow. Real ones can have none or many, and the rules are the same. A ring that is out of reach can't be pulled at in the drawing, because the program has no arrow to it either.",
+          "When a long chain is freed, that takes time as well. Some systems put such things on a list and free them bit by bit."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Three names and two entries of a list lead to the same picture. One name is set to something else, and one of the two entries is deleted. What is the reference count of the picture now?",
+          "number": 3,
+          "hint": "How many arrows were there at first?",
+          "why": "3 + 2 = 5 arrows at first, and 2 of them are gone."
+        },
+        {
+          "ask": "In Python, `p` leads to a picture, and a list holds the same picture. Then the program runs `del p`. What happens to the picture?",
+          "options": ["It is freed, because its name is gone", "It stays until the program ends", "It stays, because the list leads to it"],
+          "right": 2,
+          "why": [
+            "`del p` takes away one arrow. The one from the list is still counted.",
+            "Not for that long, if the list lets go of it earlier and nothing else leads to it.",
+            "The count falls from 2 to 1, and only 0 frees it."
+          ]
+        },
+        {
+          "ask": "A name leads to the first of 1000 things. Each thing leads to the next one, and nothing else leads to any of them. References are counted. The name is taken away. How many things are freed?",
+          "number": 1000,
+          "hint": "What happens to the arrow of a thing that is freed?",
+          "why": "The first is freed and its arrow goes, so the second has a count of 0, and so on to the last."
+        },
+        {
+          "ask": "In a tree, each parent has references to its children, and each child one to its parent. Only counting frees memory. Which references should be weak?",
+          "options": ["Those from a parent to its children", "Those from a child to its parent", "All of them"],
+          "right": 1,
+          "why": [
+            "Then nothing would hold the children, and they would be freed while the tree is in use.",
+            "The parents hold their children, and the way back isn't counted. So there is no ring of counted arrows.",
+            "Then nothing in the tree would hold anything else, and the children would be freed at once."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A program runs `x = Picture()`, then `y = x`, then `x = None`. How many of its names lead to the picture now?",
+          "number": 1,
+          "hint": "`y = x` makes a second arrow to the same picture.",
+          "why": "There were two arrows, from `x` and from `y`. The one from `x` is gone."
+        },
+        {
+          "ask": "A and B lead to each other. Two names lead to A as well, and one name to B. What is the reference count of A?",
+          "number": 3,
+          "hint": "Count all arrows that end at A.",
+          "why": "Two from names and one from B."
+        },
+        {
+          "ask": "With reference counting, what does it cost to copy a reference from one name to another, compared with a program that doesn't count?",
+          "options": ["The whole thing is copied", "Nothing more", "A number has to be changed as well"],
+          "right": 2,
+          "why": [
+            "Only the reference is copied. Both names lead to the same thing.",
+            "The count has to go up by 1, and later down again.",
+            "Each copy adds 1 to the count, and each name that goes subtracts 1."
+          ]
+        },
+        {
+          "ask": "A and B lead to each other, and B leads to C too. All names that led to them are gone. Memory is freed by counting only. How many of the three stay in memory?",
+          "number": 3,
+          "hint": "C has a count too. Who leads to it?",
+          "why": "A and B hold each other, and B holds C. None of the counts is 0."
+        },
+        {
+          "ask": "A file is open as long as an object in memory exists. With reference counting, when is the file closed?",
+          "options": ["When the last reference to the object goes", "When memory gets short", "At a moment that nobody can know"],
+          "right": 0,
+          "why": [
+            "At that moment the count is 0, and the object is freed.",
+            "That is how collectors work that run now and then.",
+            "With counting it is known: it is the moment when the count falls to 0."
+          ]
+        },
+        {
+          "ask": "An app frees memory by counting only. Each window leads to its button, and each button back to its window. 50 windows were opened and closed, and no memory came back. What is the likely reason?",
+          "options": ["The counts were wrong", "Each window and its button hold each other", "Closing a window only hides the button"],
+          "right": 1,
+          "why": [
+            "They are right: each is 1, and that is the trouble.",
+            "It is a ring of two. The app has to cut one of the arrows when it closes a window, or make it weak.",
+            "A hidden button would still be freed with its window, if the two didn't hold each other."
+          ]
+        }
+      ],
+      "keep": "A count of 0 frees a thing at once. Things in a ring keep each other's counts above 0, so counting alone never frees them.",
+      "sources": [
+        "CPython, InternalDocs, Garbage collector design, section Abstract",
+        "Wikipedia, Reference counting: advantages and disadvantages, reference cycles, weak references"
+      ]
+    },
+    {
+      "id": "clean-marking",
+      "title": "Mark what can be reached",
+      "about": "Be the collector: follow the arrows, then sweep",
+      "minutes": 5,
+      "plain": "Mark and sweep",
+      "also": ["tracing garbage collection", "garbage collection", "gc roots", "reachable", "mark-sweep", "memory leak in java", "unreachable objects"],
+      "needs": ["clean-counting"],
+      "guess": {
+        "ask": "A program keeps old messages in a list and never looks at them again. What does its garbage collector do with them?",
+        "options": ["It frees them, because nobody uses them", "It frees them when memory gets short", "It keeps them, because the list leads to them"],
+        "right": 2,
+        "then": "A collector sees only which things can be reached. What the program is still going to use, it can't know."
+      },
+      "move": {
+        "visual": "programming-clean-marking",
+        "say": "You are the collector. [b:Dashed] things wait: an arrow was seen that leads to them. Tap one to [d:mark] it. Then all that it leads to waits as well.",
+        "tasks": [
+          {
+            "check": "clean",
+            "ask": "Tap what waits, until nothing waits any more. Then press **Sweep**.",
+            "done": "11 things were marked. The sweep went over all 24 places and freed the other 6, the ring of Q and S too."
+          },
+          {
+            "check": "early",
+            "ask": "Start again, and sweep too early, so that something in use is lost.",
+            "done": "A [c:red arrow] leads to a place that is free. So the sweep has to wait until nothing waits any more."
+          },
+          {
+            "check": "hold",
+            "ask": "Start again. The program doesn't need its list any more: tap the name `list` to take it away. Then clean up.",
+            "done": "10 were freed this time, not 6. The name had kept the four things of the list, needed or not."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is **mark and sweep**. It begins at the **roots**, the names that the program can use directly. It follows all arrows and [d:marks] what it gets to. Then it sweeps over the memory and frees what has no mark.",
+          "It doesn't ask how many arrows lead to a thing. So a ring that nobody can get to is freed like everything else. Marking is work for all that is in use, and sweeping for the whole memory.",
+          "What can be reached may still be useless, like a list that only grows. No collector can know that, so programs in Java, Go or JavaScript can have [[memory-stack-heap|memory leaks]] too."
+        ],
+        "terms": [["Root", "A place where the search begins, such as the variables of the calls that are going on"], ["Live", "Can be reached from a root"]],
+        "more": [
+          "The order in which you mark doesn't change the result. F and H both lead to I, and it is marked once.",
+          "Here each thing takes one place, and the sweep comes right after the marking. Many real collectors sweep bit by bit, when room is needed. What is freed leaves gaps: see \"[[clean-copying]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A leads to B and to C, and C leads to D. E leads to D. A name leads to A, and there is no other name. How many of the five things does mark and sweep free?",
+          "number": 1,
+          "hint": "Follow the arrows from A. An arrow that leads away from a thing doesn't help it.",
+          "why": "A, B, C and D can be reached. E leads to one of them, but nothing leads to E."
+        },
+        {
+          "ask": "X and Y lead to each other, and no name leads to either. What does a collector with mark and sweep do with them?",
+          "options": ["It never gets to them, so it frees both", "It keeps both, because an arrow leads to each", "It marks both and then waits"],
+          "right": 0,
+          "why": [
+            "What isn't marked is freed. That an arrow leads to it from garbage doesn't count.",
+            "That is what happens when only references are counted.",
+            "It begins at the names, and no way leads from there to X or Y."
+          ]
+        },
+        {
+          "ask": "A memory holds 300 things. From the roots, 120 of them can be reached. How many does mark and sweep free?",
+          "number": 180,
+          "hint": "What isn't marked goes.",
+          "why": "300 − 120 = 180."
+        },
+        {
+          "ask": "Two programs have equally many things in use. The second one has a heap ten times as large, full of garbage. Which part of mark and sweep is more work in the second one?",
+          "options": ["Marking", "Sweeping", "Both, equally much more"],
+          "right": 1,
+          "why": [
+            "Marking follows the things in use, and these are equally many.",
+            "The sweep goes over the whole memory, also over the garbage.",
+            "Only the sweep depends on the size of the whole memory."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In a model, marking takes 1 step for each thing that can be reached, and sweeping 1 step for each place. A memory has 2000 places, and 300 things can be reached. How many steps is a whole collection?",
+          "number": 2300,
+          "hint": "Add the steps of both parts.",
+          "why": "300 for marking and 2000 for sweeping."
+        },
+        {
+          "ask": "A collector has marked some things. Others have been seen, but their arrows haven't been followed yet. It sweeps now. What can go wrong?",
+          "options": ["All of the garbage stays", "Something in use is freed", "The marks are lost"],
+          "right": 1,
+          "why": [
+            "Some garbage is freed rightly. The trouble is what goes besides that.",
+            "Behind the arrows that weren't followed may lie things that the collector has never seen.",
+            "The sweep reads the marks. They are only too few."
+          ]
+        },
+        {
+          "ask": "A memory holds 100 things. One name leads to 40 of them, another to 30, and 10 are in both groups. The second name is taken away. How many things are garbage now?",
+          "number": 60,
+          "hint": "What can the first name still get to?",
+          "why": "The first name still reaches 40. The other 60 can't be reached."
+        },
+        {
+          "ask": "Which of these is a root for the collector?",
+          "options": ["The thing that lies first in memory", "The largest of all things in use", "A local variable of a running function"],
+          "right": 2,
+          "why": [
+            "Where a thing lies says nothing about who can use it.",
+            "How large it is doesn't matter.",
+            "The program can use it directly, so the search begins there."
+          ]
+        },
+        {
+          "ask": "A program with a garbage collector needs more memory each day. All of it can be reached. What helps?",
+          "options": ["Dropping references it has no use for", "Starting the collector more often", "A collector that also looks for rings"],
+          "right": 0,
+          "why": [
+            "Only the program knows what it still needs. When the last arrow goes, the collector can free it.",
+            "Each collection would find the same things in use.",
+            "Mark and sweep frees rings that nobody can reach. Here everything can be reached."
+          ]
+        },
+        {
+          "ask": "In a program, P leads to Q, Q to R, and R back to P. A name leads to Q. How many of the three things are marked?",
+          "number": 3,
+          "hint": "Go along the arrows from Q.",
+          "why": "From Q to R, from R to P. All three can be reached."
+        }
+      ],
+      "keep": "What can be reached from the names is kept, and all else is freed. What can be reached but isn't needed stays too.",
+      "sources": [
+        "A Guide to the Go Garbage Collector (go.dev/doc/gc-guide), sections Tracing Garbage Collection and The GC cycle",
+        "Robert Nystrom, Crafting Interpreters, chapter 26, Garbage Collection, sections Reachability and Mark-Sweep Garbage Collection"
+      ]
+    },
+    {
+      "id": "clean-copying",
+      "title": "Move out, leave the rest behind",
+      "about": "Find room for a large thing among small gaps",
+      "minutes": 5,
+      "plain": "Copying garbage collection",
+      "also": ["cheney", "semispace", "semi-space", "fragmentation", "compaction", "compacting", "bump allocation", "stop and copy"],
+      "needs": ["clean-marking"],
+      "guess": {
+        "ask": "10 of 24 places in memory are free, but a thing that needs 5 places can't be put in. Why?",
+        "options": ["The free places lie in pieces that are too small", "A part has to stay free", "It needs 5 free places for each of its 5"],
+        "right": 0,
+        "then": "A thing needs its room in one piece. Four gaps of 1 to 4 places have none for 5."
+      },
+      "move": {
+        "visual": "programming-clean-copying",
+        "say": "The new thing [b:N] needs its room in one piece. Pull it into the half with the [a:things in use]. **Copy** moves everything that a [e:name] leads to into the other half.",
+        "tasks": [
+          {
+            "check": "gap",
+            "ask": "Make N small enough for a gap, and put it in.",
+            "done": "Free room in pieces is good for small things only. A larger one can find no place, though enough is free in all."
+          },
+          {
+            "check": "large",
+            "ask": "Start again. Let N need 5 places or more, press **Copy**, and put it in.",
+            "done": "The things in use lie side by side now, so what is free is in one piece behind them."
+          },
+          {
+            "check": "cheap",
+            "ask": "Start again. Tap names to let go of their things, so that **Copy** moves 4 places at most, but not none.",
+            "done": "What no name leads to was left behind, and wasn't touched. The less is in use, the less work copying is."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Free room in many small pieces is called **fragmentation**. A **copying collector** gets rid of it. It uses only one half of its memory. When that is full, it moves all that can be reached into the other half, one thing behind the other, and sets the arrows to the new places.",
+          "The old half is then free as a whole, without a look at the garbage in it. The next new thing goes right behind the last one, so there is no search for a gap.",
+          "The work depends on what is in use, not on how large the memory is. The price: one half always lies empty."
+        ],
+        "terms": [["Fragmentation", "Free room in pieces that are too small for what is needed"]],
+        "more": [
+          "The gaps at the start are those that a sweep has left. A collector that always copies has none of them: only garbage lies between its things.",
+          "As things move, a program can't keep their addresses as plain numbers: the collector has to find and change every one. Go's collector, for example, doesn't move things."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A copying collector has two halves of 512 MB. In the half that is used, 60 MB can still be reached. How many MB does it copy?",
+          "number": 60,
+          "hint": "What is left behind isn't touched.",
+          "why": "Only what can be reached is moved."
+        },
+        {
+          "ask": "The gaps in a memory have 3, 6, 2 and 5 KB. A picture needs 8 KB in one piece and doesn't fit. How many KB are free in all?",
+          "number": 16,
+          "hint": "Add up the gaps.",
+          "why": "3 + 6 + 2 + 5 = 16, twice as much as needed, but in pieces."
+        },
+        {
+          "ask": "When is copying much less work than going over the whole memory?",
+          "options": ["When nearly everything is still in use", "When little of it is still in use", "When the things are all equally large"],
+          "right": 1,
+          "why": [
+            "Then nearly everything has to be moved.",
+            "Only what is in use is moved. The garbage costs nothing.",
+            "The sizes don't decide it. What counts is how much is in use."
+          ]
+        },
+        {
+          "ask": "A copying collector has moved a picture. What if it forgot to change a name that led to the old place?",
+          "options": [
+            "Nothing, because the old copy stays as good as the moved one",
+            "The picture would be there twice for good",
+            "The name would lead to a place that later holds something else"
+          ],
+          "right": 2,
+          "why": [
+            "The old copy is still there at first, but changes to the picture no longer get to it, and later it is overwritten.",
+            "The old half counts as empty, so the old copy will be overwritten.",
+            "The old half is free and will be filled again. So every arrow has to be changed."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "800 MB are given to a copying collector with two equal halves. How many MB can the program have in use at most at one time?",
+          "number": 400,
+          "hint": "One half stays empty.",
+          "why": "Only one of the two halves of 400 MB is filled."
+        },
+        {
+          "ask": "One half has 24 places. Things of 4, 2, 5 and 3 places are in use when it is copied. How many free places lie in one piece afterward?",
+          "number": 10,
+          "hint": "How many places are in use?",
+          "why": "4 + 2 + 5 + 3 = 14, and 24 − 14 = 10, all behind the last thing."
+        },
+        {
+          "ask": "A half is full, but nothing in it can be reached any more. How much is copied?",
+          "options": ["The whole half", "Half of it", "Nothing"],
+          "right": 2,
+          "why": [
+            "Only what can be reached is moved.",
+            "It doesn't depend on how full the half is.",
+            "The other half stays empty, and the old one is free as a whole."
+          ]
+        },
+        {
+          "ask": "Why is it so quick to find room for a new thing after copying?",
+          "options": ["It goes right behind the last one", "The gaps are sorted by size", "New things are always small"],
+          "right": 0,
+          "why": [
+            "All that is free is in one piece, so nothing has to be searched.",
+            "There are no gaps any more.",
+            "Their size doesn't matter, as long as the rest of the half is large enough."
+          ]
+        },
+        {
+          "ask": "One half has 100 MB. After each copying, 20 MB are in use. How many MB of new things can the program make until the next copying?",
+          "number": 80,
+          "hint": "What is free in the half?",
+          "why": "100 − 20 = 80."
+        },
+        {
+          "ask": "In C, a program can calculate with addresses as with other numbers. Why is a copying collector hard to add there?",
+          "options": ["C programs have no garbage", "It can't know for sure which numbers are addresses", "C things are too large to move"],
+          "right": 1,
+          "why": [
+            "They do: what isn't freed by the program stays.",
+            "If it changed a number that only looks like an address, the program would calculate wrongly. If it left out a real one, that would lead to the wrong place.",
+            "Their size is no hindrance."
+          ]
+        }
+      ],
+      "keep": "Copying is work only for what is in use, and it leaves the free room in one piece. For that, half of the memory stays empty.",
+      "sources": [
+        "C. J. Cheney, A Nonrecursive List Compacting Algorithm, Communications of the ACM 13, 1970",
+        "Wikipedia, Cheney's algorithm, and Tracing garbage collection, section on copying",
+        "A Guide to the Go Garbage Collector (go.dev/doc/gc-guide), section Tracing Garbage Collection: moving and non-moving collectors"
+      ]
+    },
+    {
+      "id": "clean-young",
+      "title": "Most things die young",
+      "about": "Pull the time between two collections, and count the work",
+      "minutes": 5,
+      "plain": "Generational garbage collection",
+      "also": ["young generation", "old generation", "nursery", "eden", "minor gc", "major gc", "tenured", "scavenger"],
+      "needs": ["clean-copying"],
+      "guess": {
+        "ask": "A program makes 1000 small things: texts, lists, results in between. A moment later the collector comes. In most programs, how many of them are still needed?",
+        "options": ["Most of them", "A few", "About half"],
+        "right": 1,
+        "then": "Many programs need most of their things only briefly. Collectors are built around that."
+      },
+      "move": {
+        "visual": "programming-clean-young",
+        "say": "Each [a:bar] is a thing, for as long as it is needed. At each [e:line] the collector comes. Each [b:dot] is a thing it finds in use: that is its work. Pull the first line, and the others follow.",
+        "tasks": [
+          {
+            "check": "few",
+            "ask": "Get the work down to 9 or less.",
+            "done": "There are fewer lines now, and by the time one comes, most of the young are dead already. Dead ones cost no work."
+          },
+          {
+            "check": "all",
+            "ask": "Choose **Everything**, and pull the line to the left until the work is 40 or more.",
+            "done": "The long bars have a dot at every line. They were in use the last time, and they are looked at again each time."
+          },
+          {
+            "check": "stuck",
+            "ask": "Go back to **Only the young**. Leave at most 5 [c:dead among the old].",
+            "done": "They lived across one line and died later. Who collects only the young doesn't look at them, so they stay until everything is collected."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Most things are needed only for a moment. This is the **generational hypothesis**, and it holds for many programs. So new things go into an area of their own, the **young generation**, and that is cleaned often.",
+          "What is [b:still in use] there is moved to the [d:old generation], and then left alone. So the work is only for the few that live on, and not again and again for those that stay long.",
+          "The price: what dies among the old [c:stays for a while]. Now and then, such as when the old area is full, everything is collected, and that usually takes longer."
+        ],
+        "terms": [
+          ["Young generation", "Where new things are made. Cleaning it is a minor collection"],
+          ["Old generation", "Where those go that lived through it. In Java also called tenured"]
+        ],
+        "more": [
+          "How long each of the 48 things lives is invented here. One line is enough to get old. In Java's collectors a thing can be moved several times among the young first.",
+          "An old thing can lead to a young one. So the program notes each arrow that is stored from old to young, and the collector begins there as well as at the names."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A program has made 1000 new things. When the young generation is collected, 3% of them are still in use. How many have to be moved?",
+          "number": 30,
+          "hint": "What is 1% of 1000?",
+          "why": "1% is 10, so 3% are 30. The other 970 cost nothing."
+        },
+        {
+          "ask": "A picture was in use for a long time and is in the old generation. Now nobody needs it any more. When is it freed?",
+          "options": ["At once", "At the next collection of the young generation", "When the old generation is collected too"],
+          "right": 2,
+          "why": ["That is how counting references works.", "That one doesn't look among the old.", "Until then the garbage takes up room there."]
+        },
+        {
+          "ask": "An old list gets a new entry. Nothing else leads to this entry. Then only the young generation is collected. What does the collector have to know?",
+          "options": ["That an arrow leads from the old list to the entry", "How old the list is", "How many entries the list has"],
+          "right": 0,
+          "why": [
+            "If it began only at the names and skipped the old things, it would take the entry for garbage.",
+            "The age doesn't help to find the entry.",
+            "What matters is that one of them is young."
+          ]
+        },
+        {
+          "ask": "500 things are in use the whole time. In each of 10 collections, 5 young ones are in use besides, other ones each time. Each collection looks at everything that is in use. How many looks is that in all?",
+          "number": 5050,
+          "hint": "How many are looked at in one collection?",
+          "why": "505 each time, 10 times. If the 500 were left alone, it would be 50."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A program makes only things that it keeps until its end. What do generations bring it?",
+          "options": ["Little: all of the young have to be moved", "Very much: nothing is ever garbage", "The old generation stays empty"],
+          "right": 0,
+          "why": [
+            "The gain comes from the young ones that are dead already. Here there are none.",
+            "That there is no garbage is the trouble here: every thing is moved, and no room comes back.",
+            "On the contrary: everything gets there."
+          ]
+        },
+        {
+          "ask": "The young generation has 32 MB, and a collection comes when it is full. A program makes 320 MB of new things in a second. How many collections of the young are there in a second?",
+          "number": 10,
+          "hint": "How many times is the area filled?",
+          "why": "320 ÷ 32 = 10."
+        },
+        {
+          "ask": "The young generation is made twice as large. The program makes as many new things as before. What follows?",
+          "options": ["It is collected twice as often", "It is collected about half as often", "Nothing changes"],
+          "right": 1,
+          "why": [
+            "It takes longer to fill, so the collections are further apart.",
+            "It takes twice as long until it is full. Meanwhile more of the young die.",
+            "A collection comes when the area is full, and that takes longer now."
+          ]
+        },
+        {
+          "ask": "5000 young things, and 2% of them are in use when the collector comes. How many are moved?",
+          "number": 100,
+          "hint": "1% of 5000 is 50.",
+          "why": "2 · 50 = 100."
+        },
+        {
+          "ask": "Which of these will most likely die young?",
+          "options": ["The list of open windows", "The settings that the app reads at its start", "A text for one line of output"],
+          "right": 2,
+          "why": [
+            "It is needed as long as the app runs.",
+            "They are read at the start and needed until the end.",
+            "After the line is written, nobody needs it."
+          ]
+        },
+        {
+          "ask": "In a minute, a program has 50 collections of the young with 2 ms each, and one of everything with 80 ms. How many ms is that together?",
+          "number": 180,
+          "hint": "First the 50 short ones.",
+          "why": "50 · 2 = 100, and 100 + 80 = 180."
+        }
+      ],
+      "keep": "In many programs most things are needed only briefly. So the young are collected often, and the old only now and then.",
+      "sources": [
+        "Oracle, Java SE 8 HotSpot Virtual Machine Garbage Collection Tuning Guide, section 3, Generations",
+        "V8 blog, Trash talk: the Orinoco garbage collector (v8.dev/blog/trash-talk), sections Generational layout and Minor GC (Scavenger)",
+        "Robert Nystrom, Crafting Interpreters, chapter 26, Garbage Collection, design note Generational Collectors"
+      ]
+    },
+    {
+      "id": "clean-meanwhile",
+      "title": "While the program runs on",
+      "about": "Put two actions at the wrong moment, and lose a thing in use",
+      "minutes": 6,
+      "plain": "Tri-color marking",
+      "also": [
+        "gc pause",
+        "stop the world",
+        "concurrent garbage collection",
+        "incremental garbage collection",
+        "write barrier",
+        "white gray black",
+        "tricolor",
+        "stutter",
+        "lag"
+      ],
+      "needs": ["clean-marking"],
+      "guess": {
+        "ask": "A collector marks what is in use, and the program goes on meanwhile. What is the worst that can happen without any further rule?",
+        "options": ["Some garbage stays a while longer", "Something in use is freed", "The program has to wait"],
+        "right": 1,
+        "then": "The program can move an arrow to a place where the collector has been already. Then the collector may never see where it leads."
+      },
+      "move": {
+        "visual": "programming-clean-meanwhile",
+        "say": "The collector looks at one thing after another, from A on. The program goes on. Pull to say when it gives A an [e:arrow to X], and when D loses its [a:arrow to X].",
+        "tasks": [
+          {
+            "check": "lose",
+            "ask": "Pull both so that X is freed, though A leads to it.",
+            "done": "A had been [d:looked at] before it got its arrow. D had lost its own before it was looked at. So the collector never saw an arrow to X."
+          },
+          {
+            "check": "late",
+            "ask": "Pull the arrow of A to **never**. Then find a moment for D at which garbage stays.",
+            "done": "X had been seen before D let go of it. It is garbage now, and it stays until the next round. Nothing in use is lost."
+          },
+          {
+            "check": "rule",
+            "ask": "Pull both so that X is lost again. Then choose **Storing marks**.",
+            "done": "When A gets its arrow, X is marked as waiting. So the collector comes to it later, and keeps it."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "If the program has to stop for the whole collection, it can stutter: that is a **pause**. So many collectors work in small pieces, or beside the program. Each thing is then in one of three states: not seen, [b:waiting], or [d:looked at].",
+          "For an error, two things have to come together: something that was looked at gets an arrow to something not seen, and every other way to it is cut before the collector gets there.",
+          "A **write barrier** prevents that: a little extra work when the program stores an arrow. What becomes garbage after it was seen stays for now, and goes in the next round."
+        ],
+        "terms": [
+          ["Pause", "Time in which the program stands still for the collector. Also \"stop the world\""],
+          ["Write barrier", "A few steps that run when the program stores an arrow, and tell the collector"]
+        ],
+        "more": [
+          "Books call the three states white, gray and black. The rule here makes the target of a new arrow gray. Other collectors mark what the old arrow led to, before it is changed.",
+          "The program reads the arrow of D first and then gives it to A, so A's arrow never comes after D's is gone. Real collectors with this method still stop the program briefly: Go's, for example, when it goes from one phase to the next."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A has been looked at by the collector, and X hasn't been seen. The program stores an arrow to X in A and deletes the only other arrow to X. There is no write barrier. What happens?",
+          "options": ["X is kept, because A leads to it", "X is freed, though it is in use", "A is looked at again"],
+          "right": 1,
+          "why": [
+            "The collector doesn't come back to A, so it never learns of the arrow.",
+            "It was never marked, and the sweep frees what has no mark.",
+            "Without a rule, nobody tells the collector that A has changed."
+          ]
+        },
+        {
+          "ask": "A collection is 120 ms of work. It is split into pieces of 3 ms, and the program runs between them. How many pieces does that make?",
+          "number": 40,
+          "hint": "Divide the work by one piece.",
+          "why": "120 ÷ 3 = 40. Each pause is then about 3 ms instead of 120 ms."
+        },
+        {
+          "ask": "What does a program pay for a collector that can work beside it?",
+          "options": ["A little more work when it stores arrows", "It can't make new things during that time", "It has to free its memory itself"],
+          "right": 0,
+          "why": [
+            "That is the write barrier. Some collectors need it only while they mark. It costs a little, and saves a long pause.",
+            "It can. New things are treated so that they aren't lost.",
+            "The collector still does that."
+          ]
+        },
+        {
+          "ask": "The collector has seen a thing and marked it. A moment later the program takes away the last arrow to it. What happens?",
+          "options": ["It is freed in the same round", "It is never freed", "It stays until a later round"],
+          "right": 2,
+          "why": [
+            "It has its mark, and the sweep frees only what has none.",
+            "In the next round nobody leads to it, and it gets no mark.",
+            "The next round begins again at the names and doesn't get to it."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A game shows a new picture every 20 ms. The collector stops it for 100 ms. For how many pictures is that as long?",
+          "number": 5,
+          "hint": "How many times does 20 go into 100?",
+          "why": "100 ÷ 20 = 5. That can be seen as a stutter."
+        },
+        {
+          "ask": "A collector marks 30 000 things in 60 ms. How many microseconds does it take for one? 1 ms is 1000 microseconds.",
+          "number": 2,
+          "hint": "60 ms are 60 000 microseconds.",
+          "why": "60 000 ÷ 30 000 = 2."
+        },
+        {
+          "ask": "A thing is \"gray\" for the collector. What does that mean?",
+          "options": [
+            "It was seen, and nothing leads to it any more",
+            "It was seen, and its arrows still have to be followed",
+            "It was made during this round of the collector"
+          ],
+          "right": 1,
+          "why": [
+            "A thing is either in use or not. Gray is about how far the collector is.",
+            "It waits. When its arrows have been followed, it is black.",
+            "What is made during the round has a rule of its own."
+          ]
+        },
+        {
+          "ask": "Which of these two errors can a collector never afford?",
+          "options": ["Freeing something in use", "Keeping garbage for one more round", "Both are equally bad"],
+          "right": 0,
+          "why": [
+            "The program would go on with an arrow to a place that holds something else soon.",
+            "That costs room for a while, and the next round frees it.",
+            "One costs some room, the other makes the program wrong."
+          ]
+        },
+        {
+          "ask": "The collector does its work in pieces of 2 ms instead of all at once. What gets better?",
+          "options": ["The whole work gets less", "Each pause gets shorter", "More garbage is found"],
+          "right": 1,
+          "why": [
+            "It gets a little more, because of the write barrier and the changes in between.",
+            "The longest pause gets shorter. That counts for everything that has to answer quickly.",
+            "The same garbage is found, and some of it only in the next round."
+          ]
+        },
+        {
+          "ask": "A collector works on one of 4 processor cores, and the program on the others. What percentage of the cores is left for the program?",
+          "number": 75,
+          "unit": "%",
+          "hint": "One core of four is a quarter.",
+          "why": "3 of 4 cores are 75%."
+        }
+      ],
+      "keep": "If the collector works while the program runs, it has to be told of changed arrows. Otherwise something in use can be freed.",
+      "sources": [
+        "E. W. Dijkstra, L. Lamport and others, On-the-fly Garbage Collection: an Exercise in Cooperation, Communications of the ACM 21, 1978",
+        "A Guide to the Go Garbage Collector (go.dev/doc/gc-guide), section The GC cycle, Latency",
+        "Robert Nystrom, Crafting Interpreters, chapter 26, Garbage Collection, section The tricolor abstraction"
+      ]
+    }
+  ]
+}
