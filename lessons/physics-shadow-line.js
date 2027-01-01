@@ -4,8 +4,8 @@ visual('physics-shadow-line', (stage) => {
   const EARTH = 6371, MOON = 1737, RAD = TAU / 360, TILT = 5.1;
   // The full and the new Moons of 2026: the day of the year from 0, how far the Moon is above the line from the Sun through the Earth
   // in degrees, and its distance in thousands of km (worked out with the main terms of Meeus, Astronomical Algorithms, chapter 47).
-  const FULL = [[2, 4.29, 363], [31, 2.29, 372], [61, -0.37, 387], [91, -2.88, 394], [120, -4.55, 402], [150, -4.97, 406], [179, -4.06, 405], [209, -2.07, 399], [239, 0.47, 390], [268, 2.91, 380], [298, 4.57, 370], [327, 4.97, 361], [357, 3.91, 357]];
-  const NEW = [[17, -3.36, 396], [47, -0.9, 383], [77, 1.79, 373], [106, 3.93, 364], [135, 4.96, 358], [165, 4.69, 357], [194, 3.22, 360], [223, 0.92, 367], [253, -1.65, 376], [282, -3.82, 387], [312, -4.93, 397], [342, -4.6, 405]];
+  const FULL = [[2, 4.29, 363], [31, 2.29, 372], [61, -0.36, 383], [91, -2.88, 394], [120, -4.55, 402], [150, -4.97, 406], [179, -4.06, 405], [209, -2.07, 399], [239, 0.47, 390], [268, 2.91, 380], [298, 4.57, 370], [327, 4.97, 361], [357, 3.91, 357]];
+  const NEW = [[17, -3.36, 396], [47, -0.93, 384], [77, 1.79, 373], [106, 3.93, 364], [135, 4.96, 358], [165, 4.69, 357], [194, 3.22, 360], [223, 0.9, 367], [253, -1.65, 376], [282, -3.82, 387], [312, -4.93, 397], [342, -4.6, 405]];
   const NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const MONTHS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   let dark = false, pick = 5, tilt = TILT; // dark: the new Moons
@@ -69,7 +69,7 @@ visual('physics-shadow-line', (stage) => {
     svg.set(earth, { cx: ex });
     svg.set(earthName, { x: ex });
     for (const e of [moon, around]) svg.set(e, { cx: mx, cy: y });
-        svg.set(moonName, { x: dark ? Math.max(mx, 38) : mx, y: y > Y ? y + 22 : y - 14, class: 'e middle' });
+    svg.set(moonName, { x: dark ? Math.max(mx, 38) : mx, y: y > Y ? y + 22 : y - 14, class: 'e middle' });
     // The full shadow: behind the Earth it gets slowly narrower, behind the Moon it ends in a point near the Earth.
     const r = EARTH * UNIT, q = UMBRA * UNIT, n = MOON * UNIT;
     svg.set(shade, { d: dark ? `M${mx} ${y - n}L${ex} ${y}L${mx} ${y + n}Z` : `M${ex} ${Y - r}L${ex + 290} ${Y - q}H${W}V${Y + q}H${ex + 290}L${ex} ${Y + r}Z` });
@@ -118,7 +118,8 @@ visual('physics-shadow-line', (stage) => {
     at: () => [KNOB, MID - tilt * DEG], way: 'upright', to: (x, y) => { tilt = snap(limit((MID - y) / DEG, 0, TILT), 0.1); },
     axes: [{ label: 'Tilt of the path of the Moon', min: 0, max: TILT, step: 0.1, get: () => tilt, set: (v) => { tilt = snap(v, 0.1); }, say: (v) => `${say(v, 1)} degrees` }],
   });
-  const turn = (on) => { const d = it()[0]; dark = on; near(d); };
+  // From a full Moon to the new one two weeks later, and back.
+  const turn = (on) => { if (on === dark) return; const d = it()[0] + (on ? 15 : -15); dark = on; near(d); };
   stage.choice({ label: 'Which Moons', options: ['Full Moons', 'New Moons'], get: () => (dark ? 1 : 0), set: (i) => turn(!!i) });
   const real = () => tilt > TILT - 0.15;
   return {

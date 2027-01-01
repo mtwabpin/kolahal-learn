@@ -74,6 +74,14 @@ visual('physics-space-stretch', (stage) => {
   });
   const near = (x, y) => ALL.reduce((best, _, i) => { const [px, py] = at(i), d = Math.hypot(px - x, py - y); return d < best[1] ? [i, d] : best; }, [-1, 30])[0];
   stage.tap((x, y) => { const i = y < TALL ? near(x, y) : -1; if (i >= 0 && i !== home) { home = i; stage.update(); } });
+  // The galaxy with the ring lies under its handle, which takes the tap: so a short touch there, without a pull, makes it home.
+  const knob = stage.parts.at(-1).box;
+  let touched = null;
+  knob.addEventListener('pointerdown', (e) => { touched = [e.clientX, e.clientY, e.timeStamp]; });
+  knob.addEventListener('pointerup', (e) => {
+    if (touched && Math.hypot(e.clientX - touched[0], e.clientY - touched[1]) < 6 && e.timeStamp - touched[2] < 400) { home = pulled(); stage.update(); }
+    touched = null;
+  });
   // The same as a tap, for a keyboard.
   stage.stepper({ label: 'Home galaxy', min: 1, max: ALL.length, get: () => home + 1, set: (v) => { home = v - 1; } });
   const go = (i) => () => { home = i; stage.update(); }, tapOn = (i) => async (film) => { await film.wait(0.4); await film.tap(...at(i())); await film.wait(1); };
