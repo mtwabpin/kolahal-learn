@@ -5,7 +5,7 @@
 // @title Learn
 // @icon school
 // @author Kolahal
-// @version 1.7
+// @version 1.8
 // @widget list 4x2
 // @page
 // @modules progress
