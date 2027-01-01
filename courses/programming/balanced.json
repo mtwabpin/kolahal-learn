@@ -1,0 +1,798 @@
+{
+  "id": "balanced",
+  "title": "Trees that stay balanced",
+  "about": "Search trees, how they lean over, and how a turn sets them upright",
+  "level": "Grades 10 and up",
+  "lessons": [
+    {
+      "id": "balanced-search",
+      "title": "A sorted tree",
+      "about": "Pull a number along, and see its way down the tree",
+      "minutes": 5,
+      "plain": "Binary search tree",
+      "also": [
+        "bst",
+        "tree data structure",
+        "ordered map",
+        "insert into a tree",
+        "tree search",
+        "left smaller right larger"
+      ],
+      "needs": ["sorted-search", "list-insert"],
+      "guess": {
+        "ask": "A sorted list of a million numbers is quick to search. What is slow about it?",
+        "options": ["Putting a new number in", "Finding the smallest number", "Finding a number near the end"],
+        "right": 0,
+        "then": "All numbers behind the new one have to move one place. A tree keeps the order too, and nothing in it has to move."
+      },
+      "move": {
+        "visual": "programming-balanced-search",
+        "say": "Pull the [b:number] along the line. At each step down, smaller goes left and larger goes right. The [e:band] is what is still possible.",
+        "tasks": [
+          {
+            "check": "find",
+            "ask": "Look for 12.",
+            "done": "12 is smaller than 16, so left. It is larger than 8, so right. There it is, after 3 looks."
+          },
+          {
+            "check": "put",
+            "ask": "Pull to a number that isn't in the tree, and put it in.",
+            "done": "The search ended at an empty place. The new number goes right there, and no other number had to move."
+          },
+          {
+            "check": "deep",
+            "ask": "Put numbers in until the tree has 5 levels.",
+            "done": "For each missing number there is only one place where it can go. Which one that is depends on the numbers that came before it."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **binary search tree**. Each number sits in a **node**, with at most two nodes below it. Everything in the part to the left is smaller, everything in the part to the right is larger.",
+          "To find a number, begin at the top, the **root**, and go left or right at each node. Each look leaves only [e:the part between two numbers]. If you come to an empty place, the number isn't there, and this is where it belongs."
+        ],
+        "code": [
+          "def find(t, n):",
+          "    while t and t.n != n:",
+          "        if n < t.n:",
+          "            t = t.low",
+          "        else:",
+          "            t = t.high",
+          "    return t",
+          "",
+          "def put(t, n):",
+          "    if t is None:",
+          "        return Node(n)",
+          "    if n < t.n:",
+          "        t.low = put(t.low, n)",
+          "    elif n > t.n:",
+          "        t.high = put(t.high, n)",
+          "    return t"
+        ],
+        "more": [
+          "`Node(n)` makes a node with the number `n` and with `low` and `high` set to `None`.",
+          "In memory the nodes can lie anywhere. Each keeps the addresses of the two below it. The tree for disks in \"[[inside-btree]]\" has many numbers in each node instead of one."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A search tree has 50 at the top. Below it are 30 on the left and 70 on the right. Below 30 are 20 and 40, below 70 are 60 and 80. How many numbers are looked at to find 60?",
+          "number": 3,
+          "hint": "Begin with 50, and count each number that is compared.",
+          "why": "50, then 70, then 60: 3 looks."
+        },
+        {
+          "ask": "The same search tree: 50 at the top, 30 and 70 below it, then 20 and 40 under 30, and 60 and 80 under 70. Where does 65 go?",
+          "options": ["Under 60, to the right", "Under 70, to the right", "Under 40, to the right"],
+          "right": 0,
+          "why": [
+            "65 is larger than 50, smaller than 70 and larger than 60. Right of 60 is free.",
+            "To the right of 70 is only what is larger than 70.",
+            "40 is in the left part, where all numbers are smaller than 50."
+          ]
+        },
+        {
+          "ask": "A search tree has all its levels full: 1 number on the first, 2 on the second, 4 on the third, and so on. It has 10 levels. How many numbers are in it?",
+          "number": 1023,
+          "hint": "Add up 1 + 2 + 4 + …, ten numbers in all. How far is that from the next power of two?",
+          "why": "The sum is 2¹⁰ − 1 = 1023. So 10 looks at most find one among 1023 numbers."
+        },
+        {
+          "ask": "How can a program write out all numbers of a search tree in order, from the smallest on?",
+          "options": [
+            "For each node: first its left part, then itself, then its right part",
+            "Level by level, from the top down",
+            "For each node: first itself, then its left part, then its right part"
+          ],
+          "right": 0,
+          "why": [
+            "Everything on the left is smaller, and everything on the right is larger.",
+            "That begins with the root, which is the smallest only if nothing is on its left.",
+            "Then a node comes before the smaller ones on its left."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The numbers 40, 20, 60, 10, 30 are put into an empty search tree, in this order. How many numbers are looked at to find 30?",
+          "number": 3,
+          "hint": "The first number stays at the top. Where does 20 go, and where does 30?",
+          "why": "40 at the top, 20 to its left, 30 to the right of 20: 3 looks."
+        },
+        {
+          "ask": "In a binary search tree, where is the smallest number?",
+          "options": ["Go left from the root until nothing is on the left", "On the lowest level, at the far left", "At the root"],
+          "right": 0,
+          "why": [
+            "Each step to the left leads to smaller numbers. The last one has nothing smaller.",
+            "It can be on a higher level, when it has no left part and others go deeper.",
+            "The root is the smallest only if it has no left part."
+          ]
+        },
+        {
+          "ask": "A search tree has 5 full levels: 1, 2, 4, 8 and 16 numbers. How many looks does it take at most to find a number in it?",
+          "number": 5,
+          "hint": "At each level, one number is looked at.",
+          "why": "One look for each level, and there are 5 levels."
+        },
+        {
+          "ask": "A search tree has 31 numbers. How many empty places does it have where a new number could go?",
+          "number": 32,
+          "hint": "Try it with 1 number, then with 2 and with 3. What is the pattern?",
+          "why": "Each number that is put in fills one empty place and makes two new ones. So there is always one more than there are numbers."
+        },
+        {
+          "ask": "A search in a binary search tree for 25 has looked at 40, then 10, then 30. Which numbers are still possible in the part where it goes on?",
+          "options": ["Between 10 and 30", "Between 10 and 40", "Smaller than 10"],
+          "right": 0,
+          "why": [
+            "25 is larger than 10 and smaller than 30, so it goes left from 30.",
+            "That was so before the look at 30.",
+            "At 10 the search went to the right, to the larger ones."
+          ]
+        },
+        {
+          "ask": "A program needs all numbers from 200 to 250, in order. They are in a binary search tree. Does the tree help?",
+          "options": [
+            "Yes, it can leave out parts that are too small or too large",
+            "No, it has to go through the whole tree",
+            "No, a tree can only find single numbers"
+          ],
+          "right": 0,
+          "why": [
+            "At 180, for example, the whole left part is smaller and isn't needed.",
+            "Whole parts can be left out after one look at the node above them.",
+            "The order is in the tree, so it also finds all numbers between two others."
+          ]
+        }
+      ],
+      "keep": "Smaller to the left, larger to the right: each look leads down one level, and a new number goes where the search for it ends.",
+      "sources": [
+        "Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 3.2: Binary Search Trees",
+        "Thomas H. Cormen and others, Introduction to Algorithms, chapter Binary Search Trees"
+      ]
+    },
+    {
+      "id": "balanced-order",
+      "title": "When a tree becomes a line",
+      "about": "Let the same seven numbers come in a different order",
+      "minutes": 5,
+      "plain": "Height of a search tree",
+      "also": [
+        "degenerate tree",
+        "unbalanced tree",
+        "skewed tree",
+        "treap",
+        "random binary search tree",
+        "worst case of a bst",
+        "tree height"
+      ],
+      "needs": ["balanced-search"],
+      "guess": {
+        "ask": "The numbers 1 to 1000 are put into a search tree, one after another in order. How many levels does it get?",
+        "options": ["About 10", "About 20", "1000"],
+        "right": 2,
+        "then": "Each number is larger than all before it, so it goes under the last one, to the right. The tree is a line."
+      },
+      "move": {
+        "visual": "programming-balanced-order",
+        "say": "Each number has its column. How high it stands says when it came. Pull one up to let it come earlier, and the tree is rebuilt.",
+        "tasks": [
+          {
+            "check": "line",
+            "ask": "Find an order that gives 7 levels.",
+            "done": "No number has two below it. To reach the lowest, you look at all 7, one after another."
+          },
+          {
+            "check": "flat",
+            "ask": "Now find an order that gives only 3 levels.",
+            "done": "4 came first, 2 came before 1 and 3, and 6 before 5 and 7. So each number has as many on its left as on its right."
+          },
+          {
+            "check": "chance",
+            "ask": "Leave it to chance: shuffle 8 times.",
+            "done": "In the list are the levels of each try. Of all 5040 orders only 80 give 3 levels, and only 64 give 7."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The same numbers can make very different trees. What came first is at the top, and the order of coming decides the rest. The number of levels is what a search costs at most.",
+          "If the numbers come sorted, each goes under the one before, and the tree becomes a line. That is a common case: times, or numbers counted up, often come in order.",
+          "In a random order, trees stay quite low: with 1000 numbers about 22 levels. The least possible is 10, and the most is 1000."
+        ],
+        "code": [
+          "def levels(t):",
+          "    if t is None:",
+          "        return 0",
+          "    return 1 + max(levels(t.low),",
+          "                   levels(t.high))"
+        ],
+        "more": [
+          "The 22 is the mean over all orders, worked out exactly: 22.04. Many books count the height in steps, which is one less than the levels.",
+          "Some programs use chance on purpose: each new number gets a random rank, as if it had come at a random time, and the tree is arranged by that. It is called a treap. Then the order in which the numbers come no longer matters."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In which order do 1, 2 and 3 have to be put into an empty search tree so that it has only 2 levels?",
+          "options": ["2, 1, 3", "1, 2, 3", "3, 1, 2"],
+          "right": 0,
+          "why": [
+            "2 is at the top, with 1 on its left and 3 on its right.",
+            "Each goes to the right of the one before: 3 levels.",
+            "3 is at the top, 1 to its left, and 2 to the right of 1: 3 levels."
+          ]
+        },
+        {
+          "ask": "The numbers 9, 8, 7, 6 and 5 are put into an empty search tree, in this order. How many levels does it get?",
+          "number": 5,
+          "hint": "Where does each number go, compared with the one before?",
+          "why": "Each is smaller than all before it, so it goes to the left under the last one. 5 numbers, 5 levels."
+        },
+        {
+          "ask": "What is the least number of levels for a search tree with 100 numbers?",
+          "number": 7,
+          "hint": "How many numbers fit on 6 full levels, and how many on 7?",
+          "why": "6 full levels hold 63 numbers, and 7 hold 127."
+        },
+        {
+          "ask": "A program puts the entries of a diary into a plain search tree, by date, each day one. After some years it has become slow. What is the reason?",
+          "options": [
+            "The dates come in order, so the tree is a line",
+            "Dates are harder to compare than numbers",
+            "The tree has too many empty places"
+          ],
+          "right": 0,
+          "why": [
+            "Each date is later than all before it and goes to the far right.",
+            "One comparison takes about as long as at the start. It is their number that has grown.",
+            "A tree always has one more empty place than it has entries. They cost nothing when searching."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The numbers 1, 3, 2 are put into an empty search tree, in this order. How many levels does it get?",
+          "number": 3,
+          "hint": "Where does 3 go, and where does 2 go after that?",
+          "why": "3 goes to the right of 1, and 2 goes to the left of 3. It is a line with a bend."
+        },
+        {
+          "ask": "What is the most levels that a search tree with 20 numbers can have?",
+          "number": 20,
+          "hint": "What if they come in order?",
+          "why": "In a line, each level has one number."
+        },
+        {
+          "ask": "The numbers 4, 2, 6, 1, 3, 5, 7 are put into an empty search tree in this order. Then 8 comes. How many levels does the tree have now?",
+          "number": 4,
+          "hint": "The first seven fill three levels.",
+          "why": "8 goes to the right of 7, which is on level 3."
+        },
+        {
+          "ask": "A search tree is made of the numbers 1 to 7, and 1 came first. What is true in any case?",
+          "options": ["The left part below the root is empty", "The tree is a line", "The tree has 3 levels"],
+          "right": 0,
+          "why": [
+            "1 is the root, and nothing is smaller.",
+            "The other six can still spread, for example if 4 comes second.",
+            "3 full levels need 4 at the top."
+          ]
+        },
+        {
+          "ask": "You have a sorted list and want to put it into a plain search tree with few levels. Which order is good?",
+          "options": [
+            "The middle one first, then the middle of each half",
+            "As they are in the list",
+            "From the last one to the first"
+          ],
+          "right": 0,
+          "why": [
+            "Then each node has as many on its left as on its right, or one more.",
+            "That makes a line to the right.",
+            "That makes a line to the left."
+          ]
+        },
+        {
+          "ask": "A search tree with 1000 numbers has become a line. How many looks does it take on average to find one of them, if each is looked for equally often?",
+          "number": 500.5,
+          "hint": "The first takes 1 look, the last 1000. What is the mean?",
+          "why": "The mean of 1 to 1000 is (1 + 1000) / 2 = 500.5."
+        }
+      ],
+      "keep": "The order of coming gives a search tree its shape. Sorted numbers make a line, and then a search may have to look at all of them.",
+      "sources": [
+        "Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 3.2: Binary Search Trees",
+        "Wikipedia: Random binary tree; Treap"
+      ]
+    },
+    {
+      "id": "balanced-turn",
+      "title": "One turn",
+      "about": "Pull a number up over the one above it",
+      "minutes": 5,
+      "plain": "Tree rotation",
+      "also": ["rotate left", "rotate right", "avl tree", "balancing a tree", "self-balancing tree", "double rotation"],
+      "needs": ["balanced-order"],
+      "guess": {
+        "ask": "A search tree with a million numbers leans to one side. What does it take to lift one number up a level, without breaking the order?",
+        "options": ["All numbers are put in again", "A few links are changed", "All numbers below it are moved"],
+        "right": 1,
+        "then": "Three links down are set at most. What hangs below comes along with them."
+      },
+      "move": {
+        "visual": "programming-balanced-turn",
+        "say": "Pull a number up over the one above it. Each stays in its column, so from left to right the order can't change.",
+        "tasks": [
+          {
+            "check": "one",
+            "ask": "Pull any number up by one level.",
+            "done": "The one above has become the one below. If something hung between the two, it changed sides, and [b:its link is marked]."
+          },
+          {
+            "check": "flat",
+            "ask": "Start again with \"A line\", and bring it to 3 levels. It can be done in 4 turns.",
+            "done": "The line has become a full tree, without putting one number in again."
+          },
+          {
+            "check": "bend",
+            "ask": "Choose \"A bend\", and bring this one to 3 levels too.",
+            "done": "With a bend, the number in the middle of it has to go up twice. Pulling up the one above it only turns the bend round."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **rotation**. A node goes up, and the one above it goes down to the other side. Nothing else in the tree is touched.",
+          "[b:What lies between the two] has to change sides. It is larger than the one and smaller than the other, so there is exactly one place for it. That is why the order holds after each rotation.",
+          "Some trees do this by themselves. An **AVL tree**, for example, goes back up after a number was put in, and turns where one side has become too deep."
+        ],
+        "code": [
+          "def turn_left(t):",
+          "    up = t.high",
+          "    t.high = up.low  # the middle",
+          "    up.low = t",
+          "    return up        # the new top"
+        ],
+        "terms": [
+          [
+            "AVL tree",
+            "A search tree in which the two sides of each node differ by one level at most. Turns keep it so"
+          ]
+        ],
+        "more": [
+          "The link from above has to lead to the new top: `p.high = turn_left(p.high)`. With that, three links are set. If each node also keeps a link to the one above it, those change too.",
+          "A turn costs the same in a tree of ten numbers and in one of a million."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a search tree, 20 is above 30, and 25 is to the left of 30. Now 30 is turned up over 20. Where is 25 afterwards?",
+          "options": ["Below 20, to the right", "Below 30, to the right", "Below 20, to the left"],
+          "right": 0,
+          "why": [
+            "25 is larger than 20 and smaller than 30. Right below 20 is the only place for it.",
+            "To the right of 30 is only what is larger than 30.",
+            "To the left of 20 is only what is smaller than 20."
+          ]
+        },
+        {
+          "ask": "A search tree is a line: 1, then 2 to its right, then 3 to the right of 2. How many turns does it take to get it to 2 levels?",
+          "number": 1,
+          "hint": "Which number has to be at the top in the end?",
+          "why": "2 is turned up over 1. Then 1 is on its left and 3 on its right."
+        },
+        {
+          "ask": "A search tree has a bend: 3 at the top, 1 to its left, and 2 to the right of 1. How many turns does it take at least to get it to 2 levels?",
+          "number": 2,
+          "hint": "Which number has to be at the top, and how many levels is it below?",
+          "why": "2 has to go up twice: first over 1, then over 3."
+        },
+        {
+          "ask": "What does a turn in a search tree never change?",
+          "options": ["The order from left to right", "The number of levels", "The number at the top"],
+          "right": 0,
+          "why": [
+            "Everything smaller stays to the left, everything larger to the right.",
+            "That is what it is used for, though it can also stay the same.",
+            "If the turn is at the root, another number is at the top."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In a search tree, 50 is the root and 80 is below it. 80 is turned up over 50. On which level is 50 after that, if the top is level 1?",
+          "number": 2,
+          "hint": "What comes to the top?",
+          "why": "80 is the root now, and 50 is right below it."
+        },
+        {
+          "ask": "In a search tree, 40 is above 30. To the left of 30 is 10, to its right is 35. Now 30 is turned up over 40. Which number gets another one above it, besides 30 and 40?",
+          "options": ["35", "10", "None"],
+          "right": 0,
+          "why": [
+            "35 lies between 30 and 40. It was below 30 and is now below 40.",
+            "10 was below 30 and stays there.",
+            "After the turn 40 is to the right of 30, where 35 was."
+          ]
+        },
+        {
+          "ask": "In a line of 7 numbers, 1 at the top and each next one to the right, the number 4 is pulled up until it is the root, one turn at a time. How many turns does that take?",
+          "number": 3,
+          "hint": "On which level is 4 at the start?",
+          "why": "4 is on level 4. Each turn lifts it by one level: 3 turns."
+        },
+        {
+          "ask": "One node of a search tree has 2 levels on its left side and 4 on its right. In an AVL tree the two sides may differ by 1 at most. By how many levels is the difference too large?",
+          "number": 1,
+          "hint": "What is the difference, and what is allowed?",
+          "why": "The difference is 4 − 2 = 2, and 1 is allowed."
+        },
+        {
+          "ask": "A program has turned 9 up over 5 and now wants it back as it was. What does it have to do?",
+          "options": ["Turn 5 up over 9", "Turn 9 up once more", "Put both numbers in again"],
+          "right": 0,
+          "why": [
+            "Each turn has one that undoes it. What lay between goes back too.",
+            "That lifts 9 even higher.",
+            "It isn't needed: a turn the other way is enough."
+          ]
+        },
+        {
+          "ask": "After this code, which node is the new top?",
+          "code": ["def turn_left(t):", "    up = t.high", "    t.high = up.low", "    up.low = t", "    return up"],
+          "options": ["The one that was to the right of `t`", "The one that was to the left of `t`", "`t` itself"],
+          "right": 0,
+          "why": [
+            "`up` is what `t.high` was, and it is given back.",
+            "`t.low` isn't touched at all.",
+            "`t` is now to the left below the new top."
+          ]
+        }
+      ],
+      "keep": "A turn lifts one node over the one above it. A few links change, and the order stays.",
+      "sources": [
+        "Thomas H. Cormen and others, Introduction to Algorithms, chapter Red-Black Trees",
+        "Wikipedia: Tree rotation; AVL tree"
+      ]
+    },
+    {
+      "id": "balanced-red-black",
+      "title": "Red and black",
+      "about": "Two rules that stop a tree from leaning too far",
+      "minutes": 6,
+      "plain": "Red-black tree",
+      "also": [
+        "rb tree",
+        "rbtree",
+        "treemap",
+        "self-balancing binary search tree",
+        "std::map",
+        "black height",
+        "recoloring"
+      ],
+      "needs": ["balanced-turn"],
+      "guess": {
+        "ask": "A tree should never lean too far. Does it have to have all its ways down equally long for that?",
+        "options": [
+          "Yes, or a search can get slow",
+          "No, if none is more than twice as long as another",
+          "No, the length of the ways doesn't matter"
+        ],
+        "right": 1,
+        "then": "With a million numbers, no way is then longer than 39. That is good enough, and far less work than keeping all equal."
+      },
+      "move": {
+        "visual": "programming-balanced-red-black",
+        "say": "Pull the [c:red node] into a free place, a small square. The number in each square counts the black nodes on the way to it.",
+        "tasks": [
+          {
+            "check": "drop",
+            "ask": "Drop the first one into any place.",
+            "done": "A new one comes in red, so the number of black ones is still the same on all ways."
+          },
+          {
+            "check": "repair",
+            "ask": "Now drop one right under a red one. Then press \"Repair\" until no two reds are in a row.",
+            "done": "Both rules hold again. Look at the squares: the numbers in them are all the same."
+          },
+          {
+            "check": "twice",
+            "ask": "Lean the tree as far as you can: the longest way twice as long as the shortest. Try one side only.",
+            "done": "The shortest way is all black. On the longest, every second one is red. More isn't possible."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "In a **red-black tree** each node has a color, and two rules hold. **No red one is right under a red one.** And **on each way from the root to a free place there are equally many black ones**.",
+          "So with 2 black ones on each way, a way has 2 nodes at least and 4 at most: black, red, black, red. No way is more than twice as long as another.",
+          "A new node is red. If it lands under a red one, the tree is repaired: with new colors alone if the node beside the parent is red too, else with one or two turns and new colors. That first way can move the trouble up, to the top at most."
+        ],
+        "formula": "\\text{levels} \\le 2 \\cdot \\log_2(n + 1)",
+        "more": [
+          "The root is always black here. The formula is an upper limit: for a million numbers it gives 39, and the deepest possible red-black tree of that size has 37 levels. The letters R and B stand for the colors, and the numbers themselves are left out: only the order from left to right matters.",
+          "Taking a node out has more cases than putting one in, and isn't shown. Java's `TreeMap` is a red-black tree (documentation of Java 21), and the Linux kernel has one too, for example for timers."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a red-black tree, a new node comes in red and lands under a black one. What has to be repaired?",
+          "options": ["Nothing", "The new node becomes black", "The tree makes one turn"],
+          "right": 0,
+          "why": [
+            "There are no two reds in a row, and the black ones on each way are as many as before.",
+            "Then the ways through it would have one black node more than the others.",
+            "A turn is needed only if the new one is under a red one, and not always then."
+          ]
+        },
+        {
+          "ask": "In a red-black tree, each way from the root to a free place has 5 black nodes. How many nodes does the longest way have at most?",
+          "number": 10,
+          "hint": "How many red ones fit between black ones, if the root is black and no two reds are in a row?",
+          "why": "After each of the 5 black ones there can be one red one: 5 + 5 = 10."
+        },
+        {
+          "ask": "Why does a new node come into a red-black tree with other nodes as a red one, not black?",
+          "options": [
+            "A black one always breaks the equal numbers",
+            "A red one never needs a repair",
+            "Red nodes are found faster"
+          ],
+          "right": 0,
+          "why": [
+            "The ways through it would have one black node more. A red one breaks a rule only if it lands under a red one.",
+            "It does if it lands under a red one.",
+            "The color plays no part in a search."
+          ]
+        },
+        {
+          "ask": "A red-black tree with n numbers has at most $2 \\cdot \\log_2(n + 1)$ levels. How many is that at most for 1023 numbers?",
+          "number": 20,
+          "hint": "1024 is a power of two. Which one?",
+          "why": "1024 = 2¹⁰, so 2 · 10 = 20. A full tree would have 10."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A way in a red-black tree goes: black, red, red, black. What is wrong?",
+          "options": ["Two reds are in a row", "It has too many black ones", "It ends with a black one"],
+          "right": 0,
+          "why": [
+            "No red one may be right under a red one.",
+            "One way alone can't have too many. What counts is that all have the same number.",
+            "A way may end with either color."
+          ]
+        },
+        {
+          "ask": "In a red-black tree, one way from the root to a free place has 7 nodes, and 3 of them are red. Another way has no red ones at all. How many nodes does it have?",
+          "number": 4,
+          "hint": "How many black ones does the first way have?",
+          "why": "7 − 3 = 4 black ones, and each way has as many."
+        },
+        {
+          "ask": "In a red-black tree, the shortest way from the root to a free place has 6 nodes, all of them black. How many nodes can the longest way have at most?",
+          "number": 12,
+          "hint": "After each black one, one red one is allowed.",
+          "why": "6 black ones and 6 red ones: 12."
+        },
+        {
+          "ask": "In a search tree, one way from the root to a free place has 3 nodes, and another has 7. Can it be colored as a red-black tree?",
+          "options": ["No", "Yes, if the long way has enough red ones", "Yes, if the root is red"],
+          "right": 0,
+          "why": [
+            "The short way has 3 black ones at most. With 3 black ones, a way has 6 nodes at most.",
+            "With 3 black ones it would need 4 red ones, and two of them would be in a row.",
+            "The root is black in such trees. Even with a red root the two rules can't both hold here."
+          ]
+        },
+        {
+          "ask": "When should a program use a red-black tree instead of a hash table?",
+          "options": [
+            "When it often needs the keys in order",
+            "When it has more than a million keys",
+            "When each key is looked up only once"
+          ],
+          "right": 0,
+          "why": [
+            "A tree gives the next larger key, or all between two others. A hash table has no order.",
+            "A hash table can deal with that, and often finds a key with fewer looks.",
+            "For single keys, the hash table is the usual choice."
+          ]
+        },
+        {
+          "ask": "In a red-black tree with a million numbers, no way is longer than 39. Each look takes 100 ns, as it has to fetch a node from memory. How many µs does a search take at most? (1 µs = 1000 ns)",
+          "unit": "µs",
+          "number": 3.9,
+          "hint": "How many ns are 39 looks?",
+          "why": "39 · 100 ns = 3900 ns = 3.9 µs."
+        }
+      ],
+      "keep": "No two reds in a row, and equally many blacks on each way: so the longest way is at most twice the shortest.",
+      "sources": [
+        "Thomas H. Cormen and others, Introduction to Algorithms, chapter Red-Black Trees",
+        "Java SE 21 documentation: java.util.TreeMap",
+        "The Linux kernel documentation: Red-black Trees (rbtree) in Linux",
+        "Wikipedia: Red–black tree"
+      ],
+      "until": "2029"
+    },
+    {
+      "id": "balanced-heap",
+      "title": "A tree in a row",
+      "about": "Pull a bar down, and it makes its way to the front",
+      "minutes": 6,
+      "plain": "Binary heap, priority queue",
+      "also": ["heap", "min-heap", "heapq", "heapsort", "sift up", "sift down", "scheduler", "always the smallest"],
+      "needs": ["balanced-search"],
+      "guess": {
+        "ask": "A program always needs only the smallest of its numbers, and new ones keep coming. Does it have to keep them sorted?",
+        "options": ["Yes, or it can't know the smallest", "No, a looser order is enough", "No, it can take any number"],
+        "right": 1,
+        "then": "It is enough that none is larger than the two below it. Then the smallest is at the front, and the rest needs no full order."
+      },
+      "move": {
+        "visual": "programming-balanced-heap",
+        "say": "A [e:bow] leads from each bar to the two below it in a tree. The rule: none may be larger than these two. Pull a bar, and let go.",
+        "tasks": [
+          {
+            "check": "up",
+            "ask": "Pull a bar from place 3 to 6 down, so that it becomes the smallest of all.",
+            "done": "It changed places with the one above it, twice, and is [d:at the front]. Only the two on its way have moved, each one level down."
+          },
+          {
+            "check": "down",
+            "ask": "Now make the bar at the front the largest of all.",
+            "done": "It changed places with the smaller of the two below it, as often as needed. Now the next smallest is at the front."
+          },
+          {
+            "check": "take",
+            "ask": "Take the smallest, 4 times in all.",
+            "done": "What is taken is always the smallest of those left. Each time the last bar goes to the front and sinks to its place."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **heap**: a tree in which no number is larger than the two below it. So the smallest is at the top. Left and right have no order between them, and the row isn't sorted.",
+          "A heap needs no links. It fills its levels one after another, so it can lie in a list: below place $i$ are the places $2i + 1$ and $2i + 2$. It can't lean, as new numbers go to the end.",
+          "One that is too small goes up, one that is too large sinks. With a million numbers that is at most 19 swaps."
+        ],
+        "code": [
+          "import heapq",
+          "",
+          "jobs = [12, 30, 21, 55, 42]",
+          "heapq.heappush(jobs, 5)",
+          "print(heapq.heappop(jobs))    # 5",
+          "print(jobs[0])                # 12"
+        ],
+        "formula": "i \\to 2i + 1, \\; 2i + 2",
+        "terms": [
+          ["Priority queue", "Gives back the smallest first (or the most urgent), no matter when it came"]
+        ],
+        "more": [
+          "The other way round: above place k is the place `(k - 1) // 2`, with the half rounded down.",
+          "Taking the smallest again and again sorts a list. This is the idea of heapsort. \"[[shortest-way]]\" always goes on from the nearest place, and a heap is a good way to find it. Memory for programs is called a heap too, in \"[[memory-stack-heap]]\", and has nothing to do with this."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A heap lies in a list, counted from 0. Below place i are the places 2i + 1 and 2i + 2. At which place is the one above place 9?",
+          "number": 4,
+          "hint": "For which i is 2i + 1 or 2i + 2 equal to 9?",
+          "why": "2 · 4 + 1 = 9, so it is place 4."
+        },
+        {
+          "ask": "Which list is a heap with the smallest in front? Below place i are the places 2i + 1 and 2i + 2, counted from 0.",
+          "options": ["[2, 7, 3, 9, 8]", "[2, 7, 3, 5, 8]", "[3, 2, 7, 8, 9]"],
+          "right": 0,
+          "why": [
+            "2 is at most 7 and 3, and 7 is at most 9 and 8.",
+            "7 is at place 1, and below it at place 3 is 5, which is smaller.",
+            "3 is in front, and 2 below it is smaller."
+          ]
+        },
+        {
+          "ask": "A heap has its smallest number in front. Where can the second smallest be, if all numbers are different?",
+          "options": ["At place 1 or 2", "Only at place 1", "Anywhere"],
+          "right": 0,
+          "why": [
+            "Only the smallest may be above it, and that is at place 0.",
+            "The two below the front have no order between them.",
+            "Farther back, it would have another one above it besides the smallest. That one would be larger than it is."
+          ]
+        },
+        {
+          "ask": "A heap has 1000 numbers. Its levels hold 1, 2, 4, 8 … numbers. How many swaps does a new number need at most on its way from the end to the front?",
+          "number": 9,
+          "hint": "On which level is the last of 1000 numbers, if the front is level 1?",
+          "why": "9 levels hold 511 numbers, 10 hold 1023. From level 10 to level 1 there are 9 swaps."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The heap [4, 9, 6, 15, 10] has its smallest in front. Below place i are the places 2i + 1 and 2i + 2. The number 5 is added at the end and goes up as needed. At which place is it then, counted from 0?",
+          "number": 2,
+          "hint": "It is added at place 5. Which place is above it, and what is there?",
+          "why": "Above place 5 is place 2, with 6. They change places. Above place 2 is the front with 4, which is smaller."
+        },
+        {
+          "ask": "From the heap [1, 5, 2, 9, 6, 8] the smallest is taken. The last number goes to the front and sinks: it changes places with the smaller of the two below, as long as that one is smaller. Which number is in front then?",
+          "number": 2,
+          "hint": "Which is the last number, and which two are below the front?",
+          "why": "8 goes to the front. Below are 5 and 2, and 2 is smaller, so 2 goes up."
+        },
+        {
+          "ask": "A program has a list of a million numbers and needs the smallest exactly once. What is best?",
+          "options": ["Go through the list once", "Sort the list first", "Put them into a search tree first"],
+          "right": 0,
+          "why": [
+            "A million looks, and nothing has to be moved. A heap pays off when it is needed again and again.",
+            "That is far more work than one way through.",
+            "Each number would have to find its place, for one single answer."
+          ]
+        },
+        {
+          "ask": "How can you tell if a certain number is in a heap with its smallest in front?",
+          "options": [
+            "In the worst case, by looking at all numbers",
+            "By going left or right at each step",
+            "By looking in the middle of the list first"
+          ],
+          "right": 0,
+          "why": [
+            "The order doesn't say in which half it is. Only parts below a number that is larger already can be left out.",
+            "Left and right have no order here. That works in a search tree.",
+            "That needs a sorted list."
+          ]
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "import heapq",
+            "h = []",
+            "for n in [8, 3, 9, 4]:",
+            "    heapq.heappush(h, n)",
+            "heapq.heappop(h)",
+            "print(h[0])"
+          ],
+          "number": 4,
+          "hint": "heappop gives back the smallest and takes it out. What is the smallest after that?",
+          "why": "First 3 is taken out. Then 4 is the smallest, and it is printed."
+        },
+        {
+          "ask": "A heap has 31 numbers, which fill 5 levels. The smallest is taken, and the last number goes to the front. How many levels can it sink at most?",
+          "number": 4,
+          "hint": "How many levels are below the front?",
+          "why": "From level 1 down to level 5 there are 4 steps. 30 numbers are left, and they still reach level 5."
+        }
+      ],
+      "keep": "In a heap, none is larger than the two below it. So the smallest is always in front, and the rest needs no full order.",
+      "sources": [
+        "Python documentation: heapq, Heap queue algorithm",
+        "Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 2.4: Priority Queues"
+      ]
+    }
+  ]
+}
