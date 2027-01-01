@@ -1,0 +1,527 @@
+{
+  "id": "queues",
+  "title": "Queues and load",
+  "about": "Why lines grow, at a counter and in a server, and what can be done",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "queue-busy",
+      "title": "Why 90% full is slow",
+      "about": "Take away the free time, and watch the line grow",
+      "minutes": 5,
+      "plain": "Utilization and waiting time",
+      "also": ["server load", "queueing theory", "queuing", "m/m/1", "why is the server slow", "cpu usage", "capacity planning", "waiting in line"],
+      "guess": {
+        "ask": "A server is busy for 90% of the time. More people come, and it is busy for 95%. What happens to the average time until an answer?",
+        "options": ["It grows by about 5%", "It hardly changes, as there is still room", "It about doubles"],
+        "right": 2,
+        "then": "What counts is the free time. It fell from 10% to 5%, so by half, and the average time doubles."
+      },
+      "move": {
+        "visual": "computers-queue-busy",
+        "say": "Requests come to a server by chance, and each is 10 ms of work on average. Pull the edge between [a:busy] and [d:free]. The [b:hills] show how many requests are inside, and the dashed line their average.",
+        "tasks": [
+          { "check": "eighty", "ask": "The same requests come closer together: pull until the server is busy for 80% of the time.", "done": "About 4 are inside on average. An answer takes nearly 5 times as long as the work alone." },
+          { "check": "ninety", "ask": "Now leave half as much free time: 90% busy.", "done": "Only 10 percentage points more, and about twice as many are inside. The time until an answer doubles too." },
+          { "check": "last", "ask": "Halve the free time once more: 95% busy.", "done": "It doubles again. At the worst moment about 50 are inside, though the server still has nothing to do for 5% of the time." }
+        ]
+      },
+      "name": {
+        "text": [
+          "If the requests came evenly, and each took the same time, nobody would wait at 90%. But they come by chance. Sometimes several come close together, and a line forms. It goes away again only because the server can do more than what comes on average. How much more, that is the [d:free share].",
+          "Half as much free time means twice as long until the answer, on average. At 99% busy, 10 ms of work take a whole second.",
+          "So a server for people who wait needs some time in which it has nothing to do. What looks unused keeps the line short."
+        ],
+        "formula": "\\text{time until the answer} = \\frac{\\text{work alone}}{\\d{\\text{free share}}}",
+        "terms": [
+          ["Utilization", "The share of the time in which a server, or a person at a counter, is busy"],
+          ["Response time", "From the moment a request comes until it is done: waiting and work together"]
+        ],
+        "more": [
+          "The rule holds for one server that takes requests in turn, if the gaps between them and the work of each vary in the way that is called exponential: many short ones, a few long ones. This model is called M/M/1. If the times vary less, the line is shorter. But as long as they vary at all, it grows without limit toward 100%.",
+          "The drawing works through up to 1900 requests in 20 seconds, drawn by chance once and then kept. They were picked so that this short run comes near to the rule, which gives averages over a long time."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A request is 20 ms of work on average. Requests come by chance, and the server is busy for 75% of the time. How long does an answer take on average, by the rule?",
+          "number": 80, "unit": "ms",
+          "hint": "What share of the time is free?",
+          "why": "A quarter is free: 20 ÷ 0.25 = 80 ms. Of these, 60 ms are waiting."
+        },
+        {
+          "ask": "Requests come exactly every 12.5 ms, and each takes exactly 10 ms. The server is busy for 80% of the time. How long does a request wait before its turn?",
+          "options": ["Not at all", "40 ms on average", "2.5 ms on average"],
+          "right": 0,
+          "why": ["Each one is done 2.5 ms before the next one comes. It is chance that makes lines.", "That would be so if they came by chance. These come evenly.", "For 2.5 ms the server waits for the next request, not the other way round."]
+        },
+        {
+          "ask": "A server is free for 4% of the time. By the rule, how many times as long as the work alone does an answer take?",
+          "number": 25,
+          "hint": "Divide 1 by the free share.",
+          "why": "1 ÷ 0.04 = 25. A request of 10 ms takes 250 ms."
+        },
+        {
+          "ask": "A clerk is busy for 90% of the time, with customers who come by chance. The boss says: \"10% are wasted, so give her more to do.\" What happens to the line if as many come as she can serve at most?",
+          "options": ["The line stays as it is", "The line gets 10% longer", "The line grows further and further"],
+          "right": 2,
+          "why": ["Each rush makes it longer, and she has no time to spare to make up for it.", "It isn't in proportion. From 90% to 95% it doubles already.", "To work off a rush, she has to be able to serve more than come on average. Now she no longer is."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "At a counter each customer takes 2 minutes on average. They come by chance, and the clerk is busy for 90% of the time. How many minutes does a visit take on average, by the rule?",
+          "number": 20, "unit": "min",
+          "hint": "A tenth of the time is free.",
+          "why": "2 ÷ 0.1 = 20 minutes: 18 in line, and 2 at the counter."
+        },
+        {
+          "ask": "An answer may take 5 times as long as the work alone. Up to what percentage of the time may the server be busy, by the rule?",
+          "number": 80, "unit": "%",
+          "hint": "How large must the free share be?",
+          "why": "5 times as long means that a fifth is free, so 20%. The server may be busy for 80%."
+        },
+        {
+          "ask": "Each request is 10 ms of work, and an answer takes 40 ms on average. By the rule, for what percentage of the time is the server busy?",
+          "number": 75, "unit": "%",
+          "hint": "10 divided by the free share is 40.",
+          "why": "The free share is 10 ÷ 40 = 0.25. So it is busy for 75%."
+        },
+        {
+          "ask": "Which step makes an answer slower by more milliseconds, for the same server with requests that come by chance?",
+          "options": ["From 50% to 60% busy", "From 70% to 80% busy", "From 90% to 95% busy"],
+          "right": 2,
+          "why": ["From 2 to 2.5 times the work alone. That is little.", "From 3.3 to 5 times the work alone.", "From 10 to 20 times the work alone, though it is the smallest step."]
+        },
+        {
+          "ask": "A computer has 1000 pictures to shrink overnight, and nobody waits for a single one. May it be busy for 100% of the time?",
+          "options": ["Yes, the work is there from the start", "No, 90% is always too much", "No, a line would form"],
+          "right": 0,
+          "why": ["What counts here is when the last one is done. Free time would only make that later.", "It is too much where somebody waits for each answer, and requests come by chance.", "There is a line from the beginning, but it gets no longer, and nobody stands in it."]
+        },
+        {
+          "ask": "Two equal servers share requests evenly, and each is busy for 45% of the time. One fails, and the other gets all of them. What happens to the average time until an answer, by the rule?",
+          "options": ["It stays about the same", "It gets about 2 times as long", "It gets about 5.5 times as long"],
+          "right": 2,
+          "why": ["90% is less than 100%, but only a tenth of the time is free now.", "The load doubles. The time depends on what is free: 55% before, 10% now.", "The free share falls from 55% to 10%, and 55 ÷ 10 = 5.5."]
+        }
+      ],
+      "keep": "The free time decides how long a line is. Half as much of it, and the wait is twice as long.",
+      "sources": ["Wikipedia: M/M/1 queue, average number of customers and average response time", "Wikipedia: Kingman's formula, for other ways in which the times vary"]
+    },
+    {
+      "id": "queue-inside",
+      "title": "How many are inside?",
+      "about": "Three numbers, of which two give the third",
+      "minutes": 5,
+      "plain": "Little's law",
+      "also": ["littles law", "little law", "l = lambda w", "concurrency", "how many at the same time", "throughput and latency", "requests per second", "thread pool size"],
+      "guess": {
+        "ask": "24 people an hour come into a library, and each stays for 20 minutes on average. How many are inside, on average?",
+        "options": ["8", "20", "One can't know without counting"],
+        "right": 0,
+        "then": "In 20 minutes, a third of an hour, 8 people come. These are the ones who haven't left yet."
+      },
+      "move": {
+        "visual": "computers-queue-inside",
+        "say": "Each bar is a visitor, from coming in to going out. Pull how long they [d:stay] and how many [a:come]. The [e:line] is a moment: the [b:bars] it crosses are the people inside.",
+        "tasks": [
+          { "check": "shorter", "ask": "Still 24 come in an hour. Pull the [d:green point] until each stays for 10 minutes on average.", "done": "Half as long, and so half as many inside: about 4." },
+          { "check": "more", "ask": "Keep the 10 minutes, and pull the [a:blue point] until 48 come in an hour.", "done": "Twice as many come, and 8 are inside. That is as many as with 24 who stay for 20 minutes." },
+          { "check": "twelve", "ask": "24 come in an hour, as at the start. Get an average of 12 inside.", "done": "Each stays for half an hour, and in half an hour 12 come." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The bars make a slanted band. The more people [a:come], the steeper it is. The longer they [d:stay], the wider it is. How many are [b:inside] is its height, and that follows from the other two.",
+          "So nobody has to count. And if you know any two of the three, you get the third. 12 inside and 24 an hour: then each stays for half an hour.",
+          "It is the same in a server. If 200 requests come in a second, and each takes 0.05 seconds, 10 are being worked on at the same time."
+        ],
+        "formula": "\\b{\\text{inside}} = \\a{\\text{come per hour}} \\cdot \\d{\\text{hours}}",
+        "terms": [["Little's law", "The average number inside is the rate at which they come, times the average time inside. Also written $L = \\lambda W$"]],
+        "more": [
+          "It makes no difference how the stays vary, in which order people leave, or whether they come evenly. But the numbers are averages over a long time, in which as many leave as come. Right after the doors open, it doesn't hold yet.",
+          "Both times need the same unit. The visitors in the drawing were drawn by chance once, and picked so that this one hour comes near to the long run. John Little published a proof of the law in 1961."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A server gets 500 requests in a second. Each is inside for 0.04 seconds on average. How many are inside at the same time, on average?",
+          "number": 20,
+          "hint": "How many come during the time that one of them is inside?",
+          "why": "500 · 0.04 = 20."
+        },
+        {
+          "ask": "In a museum, 200 people come in an hour, and about 300 are inside all day. How many hours does a visitor stay on average?",
+          "number": 1.5, "unit": "h",
+          "hint": "300 = 200 · hours",
+          "why": "300 ÷ 200 = 1.5 hours. Nobody had to be asked."
+        },
+        {
+          "ask": "A program has 20 workers, and each can hold one request at a time. A request takes 0.1 seconds. How many requests a second can it do at most?",
+          "number": 200,
+          "hint": "With all workers busy, 20 are inside.",
+          "why": "20 inside, 0.1 seconds each: 20 ÷ 0.1 = 200 a second. If more come, they have to wait for a worker."
+        },
+        {
+          "ask": "In a server, the number of requests inside goes up from 10 to 30. As many come in a second as before, and as many leave. What has happened?",
+          "options": ["Each one takes three times as long", "More users have come", "Requests have been lost"],
+          "right": 0,
+          "why": ["Inside = rate · time. With the same rate, only the time can have tripled.", "Then more requests would come in a second.", "A lost request isn't inside any more."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "On average, 6 people stand in line at a bakery. 2 a minute join the line, and 2 a minute are served. How many minutes does one stand in line on average?",
+          "number": 3, "unit": "min",
+          "hint": "6 = 2 · minutes",
+          "why": "6 ÷ 2 = 3 minutes."
+        },
+        {
+          "ask": "A shop has 1000 bottles of a drink in store on average, and sells 50 a day. As many are delivered. How many days does a bottle stay in the store on average?",
+          "number": 20, "unit": "days",
+          "hint": "Bottles come, stay and leave, as people do.",
+          "why": "1000 ÷ 50 = 20 days."
+        },
+        {
+          "ask": "A help line gets 12 calls an hour, and each lasts for 5 minutes on average. How many calls are going on at the same time, on average?",
+          "number": 1,
+          "hint": "5 minutes are a twelfth of an hour.",
+          "why": "12 · 1/12 = 1. That is an average: at times there are 3 at once, and at times none."
+        },
+        {
+          "ask": "In a café people stay half as long as last year, and twice as many come in an hour. How many are inside on average?",
+          "options": ["A quarter as many as last year", "As many as last year", "Twice as many as last year"],
+          "right": 1,
+          "why": ["Twice as many come, and that makes up for the shorter stay.", "Twice the rate and half the time: the product is the same.", "That would be so if each stayed as long as before."]
+        },
+        {
+          "ask": "In one swimming pool everybody stays for exactly an hour. In another, half of the people stay for half an hour, and half for an hour and a half. The same number come in an hour. Where are more inside on average?",
+          "options": ["In the first one", "In the second one", "The same in both"],
+          "right": 2,
+          "why": ["The average stay is an hour in both, and only the average counts.", "Those who stay long are made up for by those who leave soon.", "The average stay is an hour in both, and as many come. How the stays vary makes no difference."]
+        },
+        {
+          "ask": "A cinema opens, and in the first 10 minutes 100 people come in. None leaves. Why can't one use the law for these 10 minutes?",
+          "options": ["100 people are too few", "More come than leave", "A cinema isn't a line"],
+          "right": 1,
+          "why": ["It holds for averages of any size, given a long time.", "The law needs a time in which about as many leave as come.", "It holds for all places with people who come, stay and leave."]
+        }
+      ],
+      "keep": "How many are inside = how many come in an hour · how many hours each stays. Two of them give the third.",
+      "sources": ["John D. C. Little, A Proof for the Queuing Formula: L = λW, Operations Research 9 (1961)", "Wikipedia: Little's law"]
+    },
+    {
+      "id": "queue-lines",
+      "title": "One line or several?",
+      "about": "The same customers in two shops, minute by minute",
+      "minutes": 5,
+      "plain": "Pooled queues",
+      "also": ["which line is faster", "supermarket checkout", "the other line is always faster", "single queue", "serpentine line", "m/m/c", "worker queue", "load balancing"],
+      "needs": ["queue-busy"],
+      "guess": {
+        "ask": "A shop has three counters. When is a counter free while somebody stands waiting?",
+        "options": ["With a line for each counter", "With one line for all counters", "With either kind of line"],
+        "right": 0,
+        "then": "With one line, whoever is first in it goes to a counter as soon as it is free. In separate lines, people may be stuck behind a slow customer."
+      },
+      "move": {
+        "visual": "computers-queue-lines",
+        "say": "The same customers come to both shops, at the same minute and with as much to do. [d:Green] is served, [b:yellow] waits. Pull the [e:point] through the half hour.",
+        "tasks": [
+          { "check": "free", "ask": "Pull the time until a counter above is [c:free], while somebody waits at another one.", "done": "The free counter doesn't help those in the other lines. Below, somebody would have gone there at once." },
+          { "check": "shortest", "ask": "Now each takes [e:The shortest] line. Find a free counter while somebody waits, here too.", "done": "It is rare now, but it happens: the shortest line can be behind a slow customer. Below, it never does." },
+          { "check": "end", "ask": "With [e:Any line], pull to the end, and compare how long people waited in the two shops.", "done": "Same people, same counters, same work. But above, much time was lost ([c:red]), and people waited more than twice as long." }
+        ]
+      },
+      "name": {
+        "text": [
+          "With a line for each counter, one line can be long while another counter has nothing to do. With [e:one line for all], whoever is free takes the next. No counter rests while anybody waits.",
+          "If requests are shared out among servers by chance, this matters a lot. In the long run, with servers that are busy for 80% of the time, people in separate lines wait nearly 4 times as long as in one line.",
+          "People look which line is short, and that helps nearly as much. What one line still has over it: everybody is served in turn, and nobody is stuck behind one slow customer."
+        ],
+        "terms": [["Pooling", "Several lines are made into one, and so the counters help each other out"]],
+        "more": [
+          "For three counters, each busy for 80% of the time, the average wait in the long run is 4 times the average work of a customer with lines taken by chance, and 1.1 times with one line: these are the formulas for M/M/1 and M/M/3. For the shortest line, a simulation of our own with 2 million customers gave 1.3 times.",
+          "The half hour in the drawing was drawn by chance, and picked as one that comes near to this. In the drawing nobody changes lines. One line also has a price: it takes room, and the way to the counter takes time. Where there are a hundred servers and nobody knows all lines, it already helps to compare two: \"[[servers-two-picks]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "There is one line for 3 counters. At this moment each counter begins with a customer, and each customer takes exactly 6 minutes. You are fourth in the line. In how many minutes is it your turn?",
+          "number": 12, "unit": "min",
+          "hint": "How many of the line are called after 6 minutes?",
+          "why": "After 6 minutes the first three are called, and after 12 minutes you are."
+        },
+        {
+          "ask": "A customer has a whole folder of papers to send. Why does this hurt others more where each counter has a line?",
+          "options": ["All those behind have to wait for this one customer", "The clerk works more slowly there", "The other counters have to stop as well"],
+          "right": 0,
+          "why": ["With one line, the others go to the other two counters in the meantime.", "The work is the same in both shops.", "They go on, but those who are stuck get nothing from it."]
+        },
+        {
+          "ask": "You often stand in one of three lines that are equally long and differ only by chance. In how many of 30 visits is yours the quickest of the three, on average?",
+          "number": 10,
+          "hint": "Each of the three has the same chance.",
+          "why": "30 ÷ 3 = 10. In the other 20, one beside you is quicker. That is why it seems that the other line always is."
+        },
+        {
+          "ask": "A service has 8 workers. A new request goes to a worker picked by chance, and waits there in that worker's own line. What makes the wait shorter, with the same workers?",
+          "options": ["Longer lines at each worker", "One line, from which each free worker takes the next", "Requests in the order of the alphabet"],
+          "right": 1,
+          "why": ["More room to wait doesn't make anything quicker.", "Then no worker rests while a request waits.", "The order doesn't help a request that is stuck behind a slow one."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Line A: one person, who takes 9 minutes. Line B: three people, who take 2 minutes each. Nobody has begun. How many minutes sooner is it your turn in line B?",
+          "number": 3, "unit": "min",
+          "hint": "Add up the work in each line.",
+          "why": "6 minutes in B, 9 in A. The shorter line isn't always the quicker one."
+        },
+        {
+          "ask": "There are 4 counters, and a customer takes 2 minutes on average. 12 people are ahead of you in the one line. After about how many minutes have all 12 been called?",
+          "number": 6, "unit": "min",
+          "hint": "How many customers a minute do the 4 counters do together?",
+          "why": "4 counters with 2 minutes each do 2 customers a minute: 12 ÷ 2 = 6 minutes."
+        },
+        {
+          "ask": "Two lines with a counter each. At the first, 5 people wait, and the other one is empty for 4 minutes. Each customer takes 2 minutes. How many of the 5 could have been served there in this time?",
+          "number": 2,
+          "hint": "4 minutes, 2 minutes each.",
+          "why": "4 ÷ 2 = 2. With one line these two would have gone over at once."
+        },
+        {
+          "ask": "Can somebody who came after you be called before you?",
+          "options": ["Yes, with a line for each counter", "Yes, with one line for all", "No, with neither"],
+          "right": 0,
+          "why": ["The line beside you may go on faster.", "From one line people are called in the order in which they came.", "With separate lines it happens all the time."]
+        },
+        {
+          "ask": "When are three separate lines as good as one?",
+          "options": ["When the shop is very full", "When customers pick a line by chance", "When no counter is ever free while somebody waits"],
+          "right": 2,
+          "why": ["Even then one line can run empty before the others.", "Then the lines differ the most.", "This is the only thing one line does better for the average wait."]
+        },
+        {
+          "ask": "Some shops have a line for each counter all the same. What is an advantage of that?",
+          "options": ["On average people wait less", "It needs no long way from the line to the counter", "Nobody can be stuck behind a slow customer"],
+          "right": 1,
+          "why": ["With one line they wait less, if the ways are short.", "With one long line, each counter waits a moment until the next person gets there.", "In separate lines that is exactly what happens."]
+        }
+      ],
+      "keep": "With one line for all, no counter is free while somebody waits. Where lines are picked by chance, it saves most of the wait.",
+      "sources": ["Wikipedia: M/M/c queue, Erlang's C formula and average response time", "Wikipedia: M/M/1 queue"]
+    },
+    {
+      "id": "queue-slowest",
+      "title": "The slowest one in a hundred",
+      "about": "A page is as slow as the slowest of its parts",
+      "minutes": 5,
+      "plain": "Tail latency",
+      "also": ["99th percentile", "p99", "percentile", "fan-out", "hedged requests", "why pages load slowly", "average hides", "latency", "response time"],
+      "needs": ["and-or-not"],
+      "guess": {
+        "ask": "A server is slow for 1 in 100 requests. A page needs 100 parts from such servers, all at once. What percentage of the pages are slow?",
+        "options": ["1%", "About 63%", "100%"],
+        "right": 1,
+        "then": "A page is quick only if all 100 parts are. That happens in 37 of 100 cases."
+      },
+      "move": {
+        "visual": "computers-queue-slowest",
+        "say": "Each row is a page, made of parts that are asked for at the same time. 1 part in 100 takes [c:1 second], all others 10 ms. Pull how many parts a page has.",
+        "tasks": [
+          { "check": "half", "ask": "Pull until about half of the pages are slow: 12 or 13 of 25.", "done": "Half of the pages take a [c:second], though still only 1 part in 100 is slow. In the long run that is so with 69 parts." },
+          { "check": "again", "ask": "Pull to 100 parts, and then ask for a slow part again, from another server.", "done": "No page takes a second any more. For that, only about 1 request in 100 had to be sent twice." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A page is ready when its last part is there. So one slow part is enough, and the more parts there are, the more likely it is that one of them is slow.",
+          "It is easier to count the quick pages: each part has to be quick, with a chance of 0.99. For 100 parts that is $0.99^{100} \\approx 0.37$. The other 63% are [c:slow].",
+          "So an average says too little. Many who run servers also look at the **99th percentile**: 99 of 100 answers are at least as quick as this. What is rare for one server is common for a page."
+        ],
+        "formula": "\\c{\\text{share of slow pages}} = 1 - 0.99^{\\text{parts}}",
+        "terms": [
+          ["99th percentile", "The time that 99 of 100 answers don't exceed. Also written p99"],
+          ["Hedged request", "A second request for the same thing, sent when the first one takes unusually long. The first answer counts"]
+        ],
+        "more": [
+          "The parts are slow independently of each other here, and the slow ones were drawn by chance once, with a start that comes near to the rule. With the second request, a part is slow only if both servers are, once in 10 000 times. In the drawing it doesn't happen.",
+          "The numbers 10 ms, 1 second and 63% are an example from the article by Dean and Barroso. A second request doesn't help if the question itself is slow to answer, and if all servers are overloaded it makes things worse."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A server is slow for 1 in 10 requests. A page needs 2 parts from it, and both are independent. In what percentage of the cases are both quick?",
+          "number": 81, "unit": "%",
+          "hint": "One part is quick with a chance of 0.9. Both?",
+          "why": "0.9 · 0.9 = 0.81. So 19% of the pages are slow, nearly twice as many as the requests."
+        },
+        {
+          "ask": "99 answers take 10 ms each, and one takes 1010 ms. What is the average?",
+          "number": 20, "unit": "ms",
+          "hint": "Add up all 100 times first.",
+          "why": "(990 + 1010) ÷ 100 = 20 ms. Nobody waited for 20 ms: most waited for 10, and one for a second."
+        },
+        {
+          "ask": "The 99th percentile of 5000 answers is 300 ms. About how many of them took longer than that?",
+          "number": 50,
+          "hint": "1 in 100 takes longer.",
+          "why": "5000 ÷ 100 = 50."
+        },
+        {
+          "ask": "A page needs 50 parts at once. Which number says best how quick it feels to most people?",
+          "options": ["The average time of a part", "The quickest time of a part", "The 99th percentile of a part"],
+          "right": 2,
+          "why": ["The average hides the slow ones, and with 50 parts there is often a slow one among them.", "The page has to wait for the slowest part, not for the quickest.", "With 50 parts, about 4 of 10 pages meet a part that is slower than this."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Five friends leave when the last one is ready. Each is late on 1 day in 10, independently. On what percentage of the days do they leave on time? Round to a whole number.",
+          "number": 59, "within": 0.5, "unit": "%",
+          "hint": "$0.9^5$",
+          "why": "0.9 · 0.9 · 0.9 · 0.9 · 0.9 ≈ 0.59. So 4 days in 10 begin late."
+        },
+        {
+          "ask": "Two servers are slow for 1 in 100 requests each, independently. You ask both for the same thing and take the first answer. On average, one in how many of these answers is slow?",
+          "number": 10000,
+          "hint": "Both have to be slow.",
+          "why": "100 · 100 = 10 000."
+        },
+        {
+          "ask": "A page asks for 20 parts at the same time. Each of them takes 10 ms. After how many ms are all there?",
+          "number": 10, "unit": "ms",
+          "hint": "They don't wait for each other.",
+          "why": "They all come at the same time, after 10 ms. With one slow part it would be as long as that part takes."
+        },
+        {
+          "ask": "A search asks 1000 servers at once, and each is slow for 1 in 1000 requests. What percentage of the searches are slow?",
+          "options": ["0.1%", "About 63%", "100%"],
+          "right": 1,
+          "why": ["That is the share for a single server. Here all 1000 have to be quick.", "$0.999^{1000} \\approx 0.37$ are quick, and the rest are slow.", "In about 37 of 100 searches it happens that none is slow."]
+        },
+        {
+          "ask": "Answers from a server are slow if the question is a very hard one. Does it help to ask another server of the same kind after a while?",
+          "options": ["Yes, two are always quicker", "No, it is as slow for the other one", "Yes, the average gets smaller"],
+          "right": 1,
+          "why": ["Only if slowness is an accident of one server.", "It helps against servers that are busy or stuck at this moment, not against hard questions.", "The second one has the same hard work to do."]
+        },
+        {
+          "ask": "A page is made of 30 parts. You can make all quick parts twice as quick, or get rid of the 1 in 100 that take a second. Quick ones take 10 ms. What helps the slowest quarter of the pages more?",
+          "options": ["Getting rid of the slow parts", "Making the quick parts quicker", "Both the same"],
+          "right": 0,
+          "why": ["With 30 parts, 26 of 100 pages have a slow one. They would take 10 ms, not 1 second.", "That saves 5 ms, and a page with a slow part still takes a second.", "One saves about a second, the other 5 ms."]
+        }
+      ],
+      "keep": "A page waits for its slowest part. What is rare for one part is common for a page of many.",
+      "sources": ["Jeffrey Dean and Luiz André Barroso, The Tail at Scale, Communications of the ACM 56 (2013)", "Marc Brooker, Tail Latency Might Matter More Than You Think (2021)"]
+    },
+    {
+      "id": "queue-limit",
+      "title": "When to say no",
+      "about": "Ten seconds of rush, and a limit for who may wait",
+      "minutes": 5,
+      "plain": "Load shedding",
+      "also": ["overload", "server overloaded", "503", "too many requests", "goodput", "timeout", "backpressure", "queue length", "rush hour"],
+      "needs": ["queue-busy"],
+      "guess": {
+        "ask": "More requests come than a server can do, and people give up after a second. What gives the most people an answer in time?",
+        "options": ["Let everybody wait, so that none is lost", "Tell some of them no at once", "It makes no difference, as the server works all the time"],
+        "right": 1,
+        "then": "If all wait, soon nearly everyone waits for too long. The server then works for people who have already given up."
+      },
+      "move": {
+        "visual": "computers-queue-limit",
+        "say": "For 10 seconds 150 requests a second come, and the server can do 100. People give up after [c:1 second]. Pull how many may wait. All others are told no at once.",
+        "tasks": [
+          { "check": "all", "ask": "At the start, 993 get an answer in time. Let many more wait: room for 200 or more.", "done": "Only 193 get an answer in time. The server works without a break, but mostly for people who have gone." },
+          { "check": "most", "ask": "Find a limit at which 1060 or more get an answer in time.", "done": "With a little room, the server always has the next one at hand, and hardly anybody waits for too long. The others know at once that they have to try later." }
+        ]
+      },
+      "name": {
+        "text": [
+          "During the rush, 50 more come each second than can be done. Some get no answer in time, whatever one does. One can only choose who, and what becomes of the rest.",
+          "Without a limit the line soon takes longer than people wait. The server doesn't know that they have gone, and does work that is [c:no use to anybody]. It is busy all the time, and hardly anybody is helped.",
+          "So the line gets a limit: shorter than what the server can do before people give up. Here it can do 100 a second · 1 second = 100. Those who don't fit in are told **no** at once. This is called **load shedding**."
+        ],
+        "formula": "\\text{longest line} < \\text{pace} \\cdot \\c{\\text{patience}}",
+        "terms": [
+          ["Load shedding", "Turning some requests away at once, so that the others are answered in time"],
+          ["Goodput", "How many answers a second come in time to be of use. Work for those who have gone doesn't count"]
+        ],
+        "more": [
+          "On the web, 503 is a usual number for this no, and 429 for one who asks too often. A no has to cost much less than the work itself. Whoever is told no should wait before asking again, longer each time: \"[[failing-retries]]\".",
+          "Requests and their work vary by chance here, drawn once so that exactly 1500 come. That is why a limit right at 100 is too high: in places the work takes a bit longer. Some servers also look whether anyone still waits before they begin."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A server does 50 requests a second, and people give up after 2 seconds. How many requests can it do before a new one at the end of the line gives up?",
+          "number": 100,
+          "hint": "How many does it do in 2 seconds?",
+          "why": "50 · 2 = 100. So the limit for the line should be somewhat below 100."
+        },
+        {
+          "ask": "120 requests come in a second, and 100 are done. The line is empty at first and has no limit. How many wait after 10 seconds?",
+          "number": 200,
+          "hint": "By how many does the line grow each second?",
+          "why": "It grows by 20 each second: 20 · 10 = 200. A new request then waits for 2 seconds."
+        },
+        {
+          "ask": "A server is overloaded, and its waiting room is made ten times as large. What changes?",
+          "options": ["More requests a second get done", "All wait longer, and no more get done", "The overload ends sooner"],
+          "right": 1,
+          "why": ["The server works no faster because more are waiting.", "The room only holds more. What comes out in a second stays the same.", "With more waiting requests, it takes longer until the line is empty."]
+        },
+        {
+          "ask": "Why is a no at once better than an answer after 5 seconds, if people give up after 1?",
+          "options": ["It is more polite", "Nobody works or waits in vain", "The server can do the work later"],
+          "right": 1,
+          "why": ["It may be, but that isn't what counts here.", "The person knows at once, and the server helps somebody else. A late answer costs as much work and helps nobody.", "It doesn't do it at all. The person may ask again later."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "After a rush 900 requests wait. From now on 40 come in a second, and 100 are done. After how many seconds is the line empty?",
+          "number": 15, "unit": "s",
+          "hint": "By how many does the line shrink each second?",
+          "why": "By 60 each second: 900 ÷ 60 = 15 seconds."
+        },
+        {
+          "ask": "600 requests wait, and the server does 200 a second. How many seconds does a new one wait?",
+          "number": 3, "unit": "s",
+          "hint": "All 600 come first.",
+          "why": "600 ÷ 200 = 3 seconds."
+        },
+        {
+          "ask": "30 requests come at the same moment, and then none. The server does 10 a second, and people wait for 5 seconds. After how many seconds is the last one answered?",
+          "number": 3, "unit": "s",
+          "hint": "30 requests, 10 a second.",
+          "why": "30 ÷ 10 = 3 seconds, so all are in time. For a short peak a line is the right thing."
+        },
+        {
+          "ask": "Before it begins with a request, a server now looks whether the person still waits. What does this change in an overload?",
+          "options": ["It no longer works for people who have gone", "Nobody has to wait any more", "It can do twice as many"],
+          "right": 0,
+          "why": ["Its time goes to those who still wait.", "More still come than it can do.", "It works as fast as before. Only what it works on is different."]
+        },
+        {
+          "ask": "An app is told no by an overloaded server. What should it do?",
+          "options": ["Ask again at once, until it works", "Ask again after a while, and wait longer each time", "Send the request twice"],
+          "right": 1,
+          "why": ["If all apps do this, even more requests come, and the overload stays.", "This gives the server time to catch up.", "Then the server has twice as much to do."]
+        },
+        {
+          "ask": "An overloaded server is busy for 100% of the time. Is it then of as much use as it can be?",
+          "options": ["Yes, more than 100% isn't possible", "Not surely: it may be working for people who have gone", "No, a server must never be busy for 100%"],
+          "right": 1,
+          "why": ["It can't work more, but it can work on the wrong things.", "What counts is how many answers come in time.", "In an overload it can't be otherwise. What counts is for whom it works."]
+        }
+      ],
+      "keep": "In an overload, a short line and a quick no help more people than a long line in which all are late.",
+      "sources": ["Site Reliability Engineering (Google), chapter 22, Addressing Cascading Failures, on queue management, load shedding and deadlines", "Amazon Builders' Library: Using load shedding to avoid overload"]
+    }
+  ]
+}
