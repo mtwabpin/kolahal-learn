@@ -38,6 +38,8 @@ visual('first-clock', (stage, { hand = 'short', step = 60, start = 0, goals = {}
     t = Math.round(t / step) * step;
     // Pulled the other way round, a hand can be at the right number in the wrong hour: it goes back, and an arrow shows the way.
     if (!asked && goal && !goal.once && !reached(goal) && mod(t - goal.at, round_) === 0) again();
+    // Once round begins again, when the hand went back.
+    if (goal?.once && moved && t <= goal.from) again();
   };
   const again = () => { t = from; help = true; moved = false; };
   const reached = (g) => !stage.held && (g.once ? mod(t, 60) === 0 && t >= g.from + 60 : mod(t - g.at, all) === 0);
