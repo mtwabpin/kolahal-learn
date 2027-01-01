@@ -1,0 +1,516 @@
+{
+  "id": "nix-system",
+  "title": "Nix: a whole computer",
+  "about": "Tools for one project, and a system that is described instead of set up",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "system-shell",
+      "title": "Tools for one project only",
+      "about": "Two terminals, two versions of Python, and nothing installed",
+      "minutes": 5,
+      "guess": {
+        "ask": "One project needs Python 3.12, another one 3.15, and your computer has 3.14. Can all three be used at once?",
+        "options": ["No, a computer has one Python", "Yes, each terminal can find another one first", "Only with virtual machines"],
+        "right": 1,
+        "then": "A command is looked up in a list of folders. Another list, and the same word starts another program."
+      },
+      "move": {
+        "visual": "programming-system-shell",
+        "say": "Pull a Python from the store onto the PATH of a terminal, before or behind the one that is installed.",
+        "tasks": [
+          { "check": "one", "ask": "Make Terminal 1 answer with Python 3.12.", "done": "Its folder comes first now, so its `python3` is found first." },
+          { "check": "both", "ask": "And Terminal 2 with 3.15, at the same time.", "done": "Two terminals, two versions, as each has a PATH of its own." },
+          { "check": "left", "ask": "Leave both shells.", "done": "Both answer 3.14 again. Nothing was installed, so nothing has to be removed." }
+        ]
+      },
+      "name": {
+        "text": [
+          "**PATH** is a variable with a list of folders. When you type `python3`, the shell looks through them from the front and starts the first one it finds.",
+          "`nix-shell -p python312`, or `nix shell nixpkgs#python312`, fetches the package into the store and starts a shell with its folder in front. When you leave it, its PATH is gone with it. In a file `shell.nix` or `flake.nix` a project can say itself which tools it needs."
+        ],
+        "terms": [
+          ["PATH", "The folders in which a command is looked for, in this order"],
+          ["Development shell", "A shell with the tools of one project in front"]
+        ],
+        "more": [
+          "`python312` is its name in nixpkgs. Old versions are taken out there after some years, and then one needs an older nixpkgs for them. `nix shell` is one of the commands that are still marked experimental, though very many people use them. `nix-shell` is the older one.",
+          "`nix-shell -p` sets up more than the PATH: also a compiler and variables with which libraries are found. The packages stay in the store until the garbage is collected (\"What nobody holds any more\"). And a shell like this isn't a sandbox: your files and the installed programs can still be reached."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "This is the PATH, in two lines. Both folders have a program `node`. Which one starts?",
+          "code": ["PATH=/nix/store/k5c9…-nodejs-24/bin:", "     /usr/bin"],
+          "options": ["The one from the store", "The one in /usr/bin", "The one with the higher version"],
+          "right": 0,
+          "why": ["Its folder comes first, and the first hit counts.", "This folder is looked at only if nothing was found before.", "The shell doesn't look at versions, only at the order."]
+        },
+        {
+          "ask": "In a shell with python 3.12 in front you type `git`. Only the system has git. What happens?",
+          "options": ["Command not found", "The git of the system starts"],
+          "right": 1,
+          "why": ["The folders of the system are still on the PATH, behind the one from the store.", "It isn't in the first folder, so the search goes on."]
+        },
+        {
+          "ask": "You leave the shell and type `nix-shell -p python312` once more. Why is it there quickly this time?",
+          "options": ["It was installed the first time", "The package is still in the store", "Nix has changed the PATH of the whole system"],
+          "right": 1,
+          "why": ["Outside the shell, `python3` is still the old one. Nothing was installed.", "Leaving changed only the PATH. The files stay until the garbage is collected.", "Only the shell had another PATH."]
+        },
+        {
+          "ask": "Three terminals are open. In one you start a shell with Python 3.12, in another one a shell with 3.15. 3.14 is installed. How many terminals answer `python3 --version` with 3.14?",
+          "number": 1,
+          "hint": "Does a shell change the other terminals?",
+          "why": "The third one. Each shell has its own PATH, and the one of the third terminal hasn't changed."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What happens when you type a command and press Enter?",
+          "options": ["The shell looks through the whole disk", "The shell looks through the folders in PATH, from the front", "The shell asks for the newest version"],
+          "right": 1,
+          "why": ["That would take far too long.", "The first program with this name is started.", "It knows nothing of versions."]
+        },
+        {
+          "ask": "You put a folder with another `python3` at the **end** of PATH. Which one starts?",
+          "options": ["The same one as before", "The one in the folder you added"],
+          "right": 0,
+          "why": ["It is still found first, and the search stops there.", "The search never gets that far."]
+        },
+        {
+          "ask": "How do you get rid of a tool that you used in such a shell?",
+          "options": ["Uninstall it", "Leave the shell", "Start the computer again"],
+          "right": 1,
+          "why": ["It was never installed.", "Then it isn't found any more. Its files go when the garbage is collected.", "That isn't needed. Only the shell knew of the tool."]
+        },
+        {
+          "ask": "PATH has 4 folders. The 2nd and the 4th have a program `make`. In how many folders does the shell look until it starts one?",
+          "number": 2,
+          "hint": "It stops at the first hit.",
+          "why": "Nothing in the 1st, a hit in the 2nd. The 4th is never looked at."
+        },
+        {
+          "ask": "Why is it useful to have the list of tools in a file inside the project?",
+          "options": ["Everybody who works on it gets the same tools", "The project runs faster", "The tools needn't be fetched"],
+          "right": 0,
+          "why": ["One command starts a shell with all of them, and nobody has to read how to set things up. For exactly the same versions a lock file belongs to it.", "The tools are the same as otherwise.", "Each computer fetches them once."]
+        },
+        {
+          "ask": "Can two versions of one tool lie in the store side by side?",
+          "options": ["Yes, each has a path of its own", "No, the second one replaces the first"],
+          "right": 0,
+          "why": ["The hash in the path is another one, so they never meet.", "That happens in a shared folder such as /usr/bin, where both would have the same name."]
+        }
+      ],
+      "keep": "The first hit on the PATH counts. A shell puts other tools in front, until you leave it.",
+      "sources": ["nix.dev: Ad hoc shell environments, and Declarative shell environments", "Nix Reference Manual: nix-shell, nix shell"]
+    },
+    {
+      "id": "system-generations",
+      "title": "One arrow switches the whole system",
+      "about": "Update, see a black screen, and go back",
+      "minutes": 5,
+      "guess": {
+        "ask": "After an update the screen stays black. How long does it take to get back to the system of yesterday?",
+        "options": ["Hours, everything is installed again", "As long as a restart", "It can't be done without a backup"],
+        "right": 1,
+        "then": "If the old system was never written over, it is still there. Only something has to point to it again."
+      },
+      "move": {
+        "visual": "programming-system-generations",
+        "say": "Update the computer. Each update puts a generation beside the others. Pull the [e:arrow] to the one you want.",
+        "tasks": [
+          { "check": "update", "ask": "Make an update.", "done": "Generation 43 is beside the others, and the arrow points to it. After the restart, its new Linux shows nothing." },
+          { "check": "back", "ask": "Pull the arrow back to a generation that worked.", "done": "After another restart it works. Nothing was installed: this generation was there all the time." },
+          { "check": "again", "ask": "Update once more.", "done": "The next one is 44. Number 43 isn't written over." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **profile** is a link in the file system that points to a **generation**. Each generation is a link too, to a path in the store that holds a whole system, or all of a user's programs.",
+          "An update builds the new one beside the old ones and then sets the link, as in \"Never write over what is there\". **Rolling back** sets it to an older one. A generation costs only the space for what it doesn't share with others."
+        ],
+        "terms": [
+          ["Generation", "One state of a profile, with a number that only goes up"],
+          ["Rollback", "Pointing the profile to an older generation"]
+        ],
+        "more": [
+          "On NixOS the system profile is `/nix/var/nix/profiles/system`, and its generations are in the menu when the computer starts. So one can choose an older one even if the newest doesn't start at all. `nixos-rebuild switch --rollback` does it while the system runs. Only the Linux kernel stays the same until a restart.",
+          "Going back changes programs and settings, not your files: documents, databases and logs stay as they are. Old generations hold on to their packages, until you delete them and collect the garbage."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "You are at generation 42 and have gone back there from 43. Now you change the configuration and switch. Which number does the new generation get?",
+          "number": 44,
+          "hint": "43 is still there.",
+          "why": "The number after the highest one. So nothing that is there is written over."
+        },
+        {
+          "ask": "You go back to the generation of last week. What about the letter you wrote yesterday?",
+          "options": ["It is gone", "It is there as before", "It is there as it was last week"],
+          "right": 1,
+          "why": ["Your files don't belong to the generation.", "A generation has programs and settings, not your documents.", "That would be a snapshot of the disk, as in \"Snapshots: keep the old root\"."]
+        },
+        {
+          "ask": "The new generation doesn't start at all: no screen, no keyboard. How do you get back on NixOS?",
+          "options": ["Choose an older one in the start menu", "Install the system again", "Wait until it mends itself"],
+          "right": 0,
+          "why": ["The menu of the boot loader comes before the system starts, and the older generations are in it.", "The old one is still whole. It only has to be started.", "Nothing goes back by itself here."]
+        },
+        {
+          "ask": "You delete all generations but the newest and collect the garbage. What have you given up?",
+          "options": ["Your settings", "The way back", "The newest versions of your programs"],
+          "right": 1,
+          "why": ["The newest generation has them.", "There is nothing left that the arrow could be pulled to.", "They belong to the generation that you kept."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What changes on the disk when you go back one generation?",
+          "options": ["A link points to another place", "The packages of the older one are installed again", "The newer packages are deleted"],
+          "right": 0,
+          "why": ["Everything that the older one needs is still in the store. (On NixOS, the start menu and the services that differ follow.)", "They have been there all the time.", "They stay, and one can go forward again."]
+        },
+        {
+          "ask": "Two generations have 900 packages each, and 850 of them have the same path in both. How many packages do the two hold in the store together?",
+          "number": 950,
+          "hint": "What is shared is there once.",
+          "why": "850 shared, and 50 in each of them alone: 850 + 50 + 50 = 950."
+        },
+        {
+          "ask": "In the middle of building a new generation the power goes out. What does the computer start with afterwards?",
+          "options": ["With half of the new system", "With the generation from before"],
+          "right": 1,
+          "why": ["The new one doesn't count before the link is set, and that comes at the end.", "The link still points to it, and nobody has written over it."]
+        },
+        {
+          "ask": "You have 10 generations and delete 7 of them. Hardly any space becomes free. What can be the reason?",
+          "options": ["Most packages are used by the 3 others too", "Deleted generations stay in the menu", "Generations are always tiny"],
+          "right": 0,
+          "why": ["What is still needed by one of them stays. Besides, space is free only after the garbage has been collected.", "That wouldn't take up space for packages.", "With an update of very many packages a generation can hold many gigabytes of its own."]
+        },
+        {
+          "ask": "Why does an update with generations need more free space than one that writes over the old files?",
+          "options": ["Old and new are both there", "The new files are larger"],
+          "right": 0,
+          "why": ["That is the price for the way back. Deleting old generations gives the space back.", "They are the same files in both cases."]
+        },
+        {
+          "ask": "Generations 1 to 20 are there, and the arrow points to 20. You go back to 12, then switch to a changed configuration twice, each time with something different. What number has the last one?",
+          "number": 22,
+          "hint": "The numbers go on after the highest one.",
+          "why": "21 and then 22. It doesn't matter where the arrow was."
+        }
+      ],
+      "keep": "The new system is built beside the old one, then one link is set. Going back sets it again.",
+      "sources": ["Nix Reference Manual: Profiles", "NixOS manual: Rolling Back Configuration Changes"]
+    },
+    {
+      "id": "system-one-file",
+      "title": "Say what should be, not what to do",
+      "about": "Take a line out of the file, and see what is left over",
+      "minutes": 5,
+      "guess": {
+        "ask": "A year ago you set up a web server to try it, and removed it again a day later. Is the computer as it was before?",
+        "options": ["Yes, removed is removed", "Mostly not, something is left over", "Yes, if you have restarted it"],
+        "right": 1,
+        "then": "Taking a step back undoes what one thinks of. A user or a setting often stays behind."
+      },
+      "move": {
+        "visual": "programming-system-one-file",
+        "say": "The [e:file] describes a computer. Pull a line down past the last bracket, and it is out. The left computer is changed step by step, the right one is made from the file.",
+        "tasks": [
+          { "check": "out", "ask": "Pull the nginx line out of the file.", "done": "On the right, nothing of nginx is in the system. On the left the program was removed, but its user is still there." },
+          { "check": "back", "ask": "Pull all lines into the file, but in another order than at the start.", "done": "The hash at the right is the same as at the start. The order of the lines doesn't matter." }
+        ]
+      },
+      "name": {
+        "text": [
+          "**NixOS** is a Linux whose system is one package: programs, services, settings and users come from a description, usually in `configuration.nix`. The description says **what should be**, not which steps lead there. This is called **declarative**.",
+          "From it a whole system is built, as its own path in the store. Take a line out, and the next system is built without what it brought. So the file is enough to have the same system on another computer, to compare two of them, or to read what a computer does."
+        ],
+        "terms": [
+          ["Declarative", "Describing the result. The steps are worked out"],
+          ["Imperative", "Giving the steps. The result depends on what was there before"]
+        ],
+        "more": [
+          "The left computer shows what can happen: many package managers leave changed settings, and the users that a program had, when it is removed. There are tools that describe a wanted state on other systems too, such as Ansible. What its files don't mention stays as it is.",
+          "NixOS doesn't touch the data of a service: the folders in `/var/lib`, with databases and the like, stay when the line is gone. For what is in your home folder there is a project of its own, Home Manager."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "These two files differ in the order of their lines. What about the systems made from them?",
+          "code": ["services.openssh.enable = true;", "programs.git.enable = true;", "", "programs.git.enable = true;", "services.openssh.enable = true;"],
+          "options": ["They are the same", "In the first one ssh starts before git"],
+          "right": 0,
+          "why": ["A set has no order. Both files have the same value, and so the same path comes out.", "The lines aren't steps. Nothing is carried out from top to bottom."]
+        },
+        {
+          "ask": "On a computer with NixOS you delete the line `services.nginx.enable = true;` and switch. What about nginx?",
+          "options": ["It runs on until somebody stops it", "It isn't in the new system, and is stopped", "It is deleted from the store at once"],
+          "right": 1,
+          "why": ["Switching compares the old with the new, and stops services that aren't there any more.", "What isn't in the file isn't in the system.", "Its path stays in the store, as the generation before still needs it."]
+        },
+        {
+          "ask": "Three people have changed a server by hand for five years. It breaks. What do you need to set it up again exactly?",
+          "options": ["A list of the installed programs", "All steps, in the right order, or a copy of the disk", "Only its name"],
+          "right": 1,
+          "why": ["Settings, users and changed files wouldn't be in it.", "With steps, the result depends on all that came before. With a description, the file would do, and the data.", "A name doesn't say anything about what is on it."]
+        },
+        {
+          "ask": "You try 6 services on a computer, one after another, and remove each again by hand. Each leaves one user and one file with settings behind. How many things are left over?",
+          "number": 12,
+          "hint": "Two for each service.",
+          "why": "6 × 2 = 12. Made from a description it would be none of them: user and settings belong to the system only while the line is there."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Which one is declarative?",
+          "options": ["\"Open port 22. Then start ssh.\"", "\"ssh runs, and port 22 is open.\""],
+          "right": 1,
+          "why": ["These are two steps. Carried out twice, or after something else, they may do something different.", "This is a state. How to get there isn't said."]
+        },
+        {
+          "ask": "You move to a new computer. Which part does `configuration.nix` **not** give you again?",
+          "options": ["The services and their settings", "The installed programs", "The rows in your database"],
+          "right": 2,
+          "why": ["They are in the file.", "They are in the file.", "Data is not part of the description. It needs a backup."]
+        },
+        {
+          "ask": "What does a wanted system look like to Nix?",
+          "options": ["Like a package: a path in the store, made from inputs", "Like a list of commands for the shell"],
+          "right": 0,
+          "why": ["It has a recipe and a hash, as a program has. So it can be built, copied and kept beside others.", "There is a small script at the end that switches over. The system itself is files in the store."]
+        },
+        {
+          "ask": "Somebody changes the same setting on 20 servers by hand and forgets 2. Later a file describes all 20, and it is applied to all. On how many is the setting right then?",
+          "number": 20,
+          "hint": "Does the description ask what was there before?",
+          "why": "All 20. It doesn't matter which ones had been changed by hand."
+        },
+        {
+          "ask": "You add a line and take it out again, then build. What about the path of the system?",
+          "options": ["It is the one from before", "It is another one, as you have changed the file twice"],
+          "right": 0,
+          "why": ["The same description gives the same path. It is in the store already.", "How the file came to be doesn't go into the hash, only what it says."]
+        },
+        {
+          "ask": "What is an advantage of having the whole system in one or a few text files?",
+          "options": ["The computer starts without a disk", "One can see who changed what and when, with git", "Nothing can be set wrongly any more"],
+          "right": 1,
+          "why": ["The files only describe the system. It still has to lie somewhere.", "Each change of the computer is a change of a text.", "A wrong line gives a wrong system. But it is one line, and it can be taken out."]
+        }
+      ],
+      "keep": "A description says what should be. Take a line out, and what it brought is gone.",
+      "sources": ["NixOS manual: Configuration, and Changing the Configuration", "Eelco Dolstra and Andres Löh, NixOS: A Purely Functional Linux Distribution (2008)"]
+    },
+    {
+      "id": "system-modules",
+      "title": "When two files say different things",
+      "about": "Pull each line to its shelf, and see which one counts",
+      "minutes": 6,
+      "guess": {
+        "ask": "One file calls the computer web, another one desk. Both belong to the same system. Which name does it get?",
+        "options": ["The one that is read last", "None, it is an error", "web-desk"],
+        "right": 1,
+        "then": "Nix doesn't choose. You have to say which of the two counts."
+      },
+      "move": {
+        "visual": "programming-system-modules",
+        "say": "Two files set the same option. Pull their lines to another shelf: the highest shelf with something on it counts.",
+        "tasks": [
+          { "check": "name", "ask": "Make the name of the computer web.", "done": "The line from `web.nix` lies higher, so it alone counts. The order of the files makes no difference." },
+          { "check": "joined", "ask": "Choose allowedTCPPorts, and open all three ports.", "done": "On the same shelf two lists are joined. Each file opens what it needs." },
+          { "check": "only", "ask": "Now only port 22 should be open.", "done": "On the higher shelf, this list takes the place of the other one." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Such a file is a **module**. Each sets some **options**, and NixOS puts them together. How depends on the type of the option: lists are joined, sets are merged, but for a text, a number or yes and no all values have to be equal.",
+          "`lib.mkDefault` and `lib.mkForce` change the **priority** of a value: 1000 and 50, with 100 for a plain one. The lowest number wins. So a shared file writes what usually holds with `mkDefault`, and each computer can say something else with a plain line."
+        ],
+        "terms": [
+          ["Module", "A file with options that are set, or declared, as a part of a system"],
+          ["Priority", "Says which values count. The lowest number wins"]
+        ],
+        "more": [
+          "An option's own default is lower still, at 1500. `lib.mkOverride 60` gives any other number. The rules are part of nixpkgs (`lib.evalModules`), not of the language. Home Manager uses the same ones.",
+          "In which order joined lists come out is nothing to rely on. `mkBefore` and `mkAfter` set it where it matters. The firewall sorts its ports and drops doubles. Some texts, such as shell commands at the start, have the type `lines` and are joined as well."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Three files say this about the same text option. What comes out?",
+          "code": ["lib.mkDefault \"a\"", "lib.mkDefault \"b\"", "\"c\""],
+          "options": ["An error, as a and b differ", "c", "a"],
+          "right": 1,
+          "why": ["They differ, but on a lower shelf. Nobody looks there any more.", "The plain value has priority 100, the other two 1000. The lowest number wins.", "The order of the files doesn't count."]
+        },
+        {
+          "ask": "Two files set the port list of the firewall. Which ports are open?",
+          "code": ["lib.mkDefault [ 80 443 ]", "[ 22 ]"],
+          "options": ["22, 80 and 443", "80 and 443", "Only 22"],
+          "right": 2,
+          "why": ["Lists are joined only on the same shelf.", "`mkDefault` is the lower shelf of the two.", "The plain list has the better priority, and the default falls away as a whole."]
+        },
+        {
+          "ask": "Two files both set the name to \"web\", both plain. What happens?",
+          "options": ["An error, as it is set twice", "The name is web"],
+          "right": 1,
+          "why": ["Only different values are a conflict.", "Both say the same, so there is nothing to decide."]
+        },
+        {
+          "ask": "One file opens the ports 80 and 443, a second one 22, a third one 8080, all plain. How many ports are open?",
+          "number": 4,
+          "hint": "What happens to lists on the same shelf?",
+          "why": "They are joined: 22, 80, 443 and 8080."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Two files set the same text option to different values, both with `mkForce`. What happens?",
+          "options": ["The last file wins", "An error", "Both fall away"],
+          "right": 1,
+          "why": ["The order of the files doesn't decide anything.", "Both have priority 50, so they stand side by side again, and they differ.", "Then the option would silently be something that nobody has written."]
+        },
+        {
+          "ask": "You write a module for all computers of a company. The time zone should be Berlin, if a computer doesn't say otherwise. How do you write it?",
+          "options": ["With `mkForce`", "With `mkDefault`", "As a plain value"],
+          "right": 1,
+          "why": ["Then a plain value in a computer's own file would be ignored.", "A plain value in a computer's own file has the better priority.", "Then another plain value would be a conflict."]
+        },
+        {
+          "ask": "One value has priority 100, another 1000. Which one counts?",
+          "options": ["The one with 100", "The one with 1000"],
+          "right": 0,
+          "why": ["The lower number wins, like first place in a race.", "1000 is `mkDefault`, made to give way."]
+        },
+        {
+          "ask": "One file has the ports `lib.mkForce [ 22 ]`, a second `lib.mkForce [ 443 ]`, a third `[ 80 ]`. How many ports are open?",
+          "number": 2,
+          "hint": "Which lie on the highest shelf with something on it?",
+          "why": "22 and 443 have the same priority and are joined. 80 lies lower and falls away."
+        },
+        {
+          "ask": "A module for a web server opens port 443, one for a game its own port. Why is it good that lists are joined?",
+          "options": ["Each module can say what it needs without knowing the others", "The firewall is faster with one list"],
+          "right": 0,
+          "why": ["Switch one of them off, and its port goes with it.", "How fast it is has nothing to do with it."]
+        },
+        {
+          "ask": "You write `services.opensh.enable = true;` with an s missing. What happens?",
+          "options": ["Nix says that this option does not exist", "The line is ignored", "ssh is switched on all the same"],
+          "right": 0,
+          "why": ["Options have to be declared by some module. What isn't is an error, and not silently skipped.", "That would be bad: you would think ssh was on.", "Nix doesn't guess what you meant, though the message may name similar options."]
+        }
+      ],
+      "keep": "Same shelf: lists are joined, different texts are an error. mkForce lifts a value up, mkDefault puts it down.",
+      "sources": ["NixOS manual: Modularity, and Writing NixOS Modules", "nix.dev: Module system deep dive"]
+    },
+    {
+      "id": "system-lock",
+      "title": "The newest is another one each day",
+      "about": "Pull through half a year, with and without a lock file",
+      "minutes": 5,
+      "guess": {
+        "ask": "A project takes curl from nixpkgs. You set it up in January, a friend in May, with the same files. Is it the same curl?",
+        "options": ["Yes, the files are the same", "Probably not, nixpkgs has gone on", "Only on the same kind of computer"],
+        "right": 1,
+        "then": "\"From nixpkgs\" means the newest of that day, if nobody wrote down which one."
+      },
+      "move": {
+        "visual": "programming-system-lock",
+        "say": "The laptop was set up in January. Pull the lower grip to choose when the server is set up.",
+        "tasks": [
+          { "check": "apart", "ask": "Set the server up in May.", "done": "The same project, but another curl. Each computer took what was newest on its day." },
+          { "check": "same", "ask": "Work with a lock file, and set the server up in June.", "done": "It is still the same curl. The lock file says which revision was meant." },
+          { "check": "update", "ask": "Update: pull flake.lock to the newest revision.", "done": "Both computers get the new one. The update can be seen in the file, and taken back." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **flake** is a folder with a file `flake.nix`, which names its inputs, for example nixpkgs, and what it makes from them. Beside it Nix writes **flake.lock**: for each input the exact revision, and a hash of its content.",
+          "From then on everybody gets these, until somebody runs `nix flake update`. That changes the lock file, and nothing else in the project. Under version control an update is a change like any other: with a date, and with a way back."
+        ],
+        "terms": [
+          ["Revision", "One exact state of a repository, named by its hash in git"],
+          ["Lock file", "Says which revision of each input is meant"]
+        ],
+        "more": [
+          "Flakes and the `nix` command are still marked experimental (Nix 2.36, end of 2026) and have to be switched on in Nix's settings, though very many projects use them. Without flakes one pins nixpkgs with an address that has a revision in it, and its hash.",
+          "In the drawing a month has one revision. In truth many are added every day. In the file a date and a hash change along with it. A lock holds old versions too, with their security holes, until you update."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "You run `nix flake update`, and now a test fails. What is the quickest way back?",
+          "options": ["Get the old flake.lock back from git", "Wait for the next version", "Delete flake.lock"],
+          "right": 0,
+          "why": ["It names the old revisions, and with these everything is as before.", "It may not come soon, and may not help.", "Then Nix writes a new one with the newest revisions. That is what you have now."]
+        },
+        {
+          "ask": "You share a project but leave flake.lock out of it. What do the others get?",
+          "options": ["The same versions as you", "Whatever is newest when they start", "An error, as the file is missing"],
+          "right": 1,
+          "why": ["Nobody has told them which revisions you had.", "Nix writes a lock file for them, on that day.", "It is written when it isn't there."]
+        },
+        {
+          "ask": "A project was locked two years ago and nobody has updated it. What is true?",
+          "options": ["It gets security fixes all the same", "It still gets the same inputs, holes and all", "It can't be built any more, as locks run out"],
+          "right": 1,
+          "why": ["Fixes come with newer revisions, and the lock holds on to the old ones.", "The lock does what it promises. Updating is up to you.", "A lock has no date at which it ends. The files it needs still have to be found, though."]
+        },
+        {
+          "ask": "A flake has 5 inputs, and none of them has inputs of its own. You update only nixpkgs, and it has a newer revision. How many of the 5 have another revision in flake.lock afterwards?",
+          "number": 1,
+          "hint": "What does `nix flake update nixpkgs` look at?",
+          "why": "Only nixpkgs. Without a name, `nix flake update` would look for a newer revision of all 5."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is in a lock file?",
+          "options": ["The finished programs", "The exact revision of each input, and a hash", "The password of the project"],
+          "right": 1,
+          "why": ["It is a small text file. The programs are fetched or built from what it names.", "With these anybody gets the same input, and can check it.", "Nothing in it is secret. It belongs in the repository."]
+        },
+        {
+          "ask": "`flake.nix` says: nixpkgs, the unstable branch. `flake.lock` says: revision a1c9… Which nixpkgs is used?",
+          "options": ["The newest one of the branch", "Revision a1c9…"],
+          "right": 1,
+          "why": ["The branch is asked only when the lock is written or updated.", "The first file says where to look, the second what was found there."]
+        },
+        {
+          "ask": "You haven't touched your project for a year. Today you build it, with its lock file, on a new computer of the same kind. What do you expect?",
+          "options": ["The same versions as a year ago", "The versions of today"],
+          "right": 0,
+          "why": ["The lock names the revisions of a year ago.", "They come with an update, when you ask for it."]
+        },
+        {
+          "ask": "How do you see what an update has changed?",
+          "options": ["In the change of flake.lock: old and new revision", "Not at all, it happens hidden"],
+          "right": 0,
+          "why": ["`nix flake update` also prints both. With the two revisions one can look up what lies between them.", "That is how it would be without a lock: another day, another version."]
+        },
+        {
+          "ask": "4 computers are set up from one project, each in another month, and nixpkgs has a new revision each month. How many different revisions do they have without a lock file?",
+          "number": 4,
+          "hint": "Each takes the newest one of its month.",
+          "why": "One for each month. With a lock file it would be 1."
+        },
+        {
+          "ask": "Why does the lock file hold a hash of the content, when it has the revision already?",
+          "options": ["So that what was fetched can be checked", "So that the file can be read faster"],
+          "right": 0,
+          "why": ["As in \"A download that can't surprise\": with the hash, a copy from anywhere will do.", "It doesn't become faster by being longer."]
+        }
+      ],
+      "keep": "\"The newest\" changes every day. A lock file says which one you mean, until you update it.",
+      "sources": ["Nix Reference Manual: nix flake, section Lock files, and nix flake update", "nix.dev: Flakes"]
+    }
+  ]
+}
