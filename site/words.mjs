@@ -36,26 +36,38 @@ export const bare = (text) => kit.rich(String(text)).textContent;
 
 /** An option: its words, or those for a picture. */
 const named = (o) => o?.say ?? o;
+/** A question of a page for search engines, which describes its lesson: the one at the start, or what a small child does first. */
+export const asks = (lesson) => (lesson.young ? lesson.move.tasks[0].ask : lesson.guess.ask);
 
 /** What is wrong with the texts of a lesson, or nothing: a formula the kit doesn't know, or a part that is missing. */
 export function readable(lesson) {
   try {
     words(lesson);
     for (const q of [...lesson.questions, ...(lesson.practice ?? [])]) for (const t of [q.ask, q.hint, q.before, q.unit, q.why, q.options].flat().map(named)) if (t) rich(t);
-    for (const t of [lesson.move.say ?? '', ...lesson.move.tasks.flatMap((t) => [t.ask, t.done])]) rich(t);
+    for (const t of [lesson.move.say ?? '', lesson.more ?? '', ...lesson.move.tasks.flatMap((t) => [t.ask, t.done])]) rich(t);
     return '';
   } catch (e) { return e.message; }
 }
 
 export function words(lesson) {
   const p = (t) => `<p>${rich(t)}</p>`, n = lesson.name, code = (x) => (x.code ? `<pre class="code"><code>${escape(x.code.join('\n'))}</code></pre>` : '');
-  const answer = (q) => (q.pull ? rich(q.pull.say) : q.options ? rich(named(q.options[q.right])) : `${say(q.number, 6)}${q.unit ? ` ${rich(q.unit)}` : ''}`);
+  const answer = (q) => (q.options ? rich(q.options[q.right]) : `${say(q.number, 6)}${q.unit ? ` ${rich(q.unit)}` : ''}`);
   const why = (q) => rich(Array.isArray(q.why) ? q.why[q.right] : q.why);
+  // For small children what is right is a picture, and its sentence says all.
+  if (lesson.young) {
+    return `${p(n.text[0])}
+<h2>Questions</h2>
+${lesson.questions.map((q) => `<details><summary>${rich(q.ask)}</summary>${q.options ? `<ul>${q.options.map((o) => `<li>${rich(o.say)}</li>`).join('')}</ul>` : ''}<p>${why(q)}</p></details>`).join('\n')}
+<h2>Remember</h2>
+${p(lesson.keep)}${lesson.more ? `
+<h2>For grown-ups</h2>
+${p(lesson.more)}` : ''}`;
+  }
   return `<h2>Guess</h2>
 ${p(lesson.guess.ask)}${code(lesson.guess)}
-<ul>${lesson.guess.options.map((o) => `<li>${rich(named(o))}</li>`).join('')}</ul>
+<ul>${lesson.guess.options.map((o) => `<li>${rich(o)}</li>`).join('')}</ul>
 <h2>What it is called</h2>
-<p>${rich(named(lesson.guess.options[lesson.guess.right]))}. ${rich(lesson.guess.then)}</p>
+<p>${rich(lesson.guess.options[lesson.guess.right])}. ${rich(lesson.guess.then)}</p>
 ${n.text.map(p).join('\n')}
 ${[n.formula ?? []].flat().map((f) => `<div class="formula">${formula(f)}</div>`).join('\n')}
 ${n.terms ? `<dl class="terms">${n.terms.map(([t, d]) => `<dt>${rich(t)}</dt><dd>${rich(d)}</dd>`).join('')}</dl>` : ''}

@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import { ROOT } from './data.mjs';
 
 const kit = vm.createContext({});
-vm.runInContext(`${readFileSync(join(ROOT, 'lessons/kit.js'), 'utf8')};Object.assign(globalThis, { contrast, legible })`, kit);
+vm.runInContext(`${readFileSync(join(ROOT, 'lessons/kit.js'), 'utf8')};Object.assign(globalThis, { contrast, legible, spoken, heard, aloud, host })`, kit);
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
 test('contrast is as WCAG counts it', () => {
@@ -22,4 +22,39 @@ test('a color that can be read stays as it is', () => {
   is.deepEqual([...kit.legible(rgb('#ebbcba'), rgb('#2a2837'), rgb('#e0def4'))], rgb('#ebbcba'));
   const light = rgb('#fffaf3');
   is.ok(kit.contrast(kit.legible(rgb('#ea9d34'), light, rgb('#575279')), light) >= 4.5);
+});
+test('a voice says words in place of marks and signs', () => {
+  is.equal(kit.spoken('Pull the [e:short hand] to **7**.'), 'Pull the short hand to 7.');
+  is.equal(kit.spoken('½ and 2½'), 'a half and 2 and a half');
+  is.equal(kit.spoken('¼, ¾'), 'a quarter, three quarters');
+  is.equal(kit.spoken('3 + 2 = 5'), '3 plus 2 is 5');
+  is.equal(kit.spoken('3 + ? = 5'), '3 plus what is 5');
+  is.equal(kit.spoken('7 − 2 = ?'), '7 minus 2 is what');
+  is.equal(kit.spoken('4 < 6. 6 > 4.'), '4 is less than 6. 6 is more than 4.');
+  is.equal(kit.spoken("It is 7 o'clock. What now?"), "It is 7 o'clock. What now?");
+});
+test('a picture is named when its sentence leaves the name out', () => {
+  is.equal(kit.heard("11 o'clock", 'This is 11. Here is 5.'), 'This is 11. Here is 5.');
+  is.equal(kit.heard('The moon is high', 'This is 12 at night.'), 'The moon is high. This is 12 at night.');
+  is.equal(kit.heard('A cat', 'The cat is small.'), 'The cat is small.');
+  is.equal(kit.heard(undefined, 'Look here.'), 'Look here.');
+});
+test('sentences are read only with a voice, when it is on, and after a touch', async () => {
+  const said = [], { aloud, host } = kit;
+  Object.assign(kit, { navigator: {}, setTimeout });
+  Object.assign(host, { speak: (t) => said.push(t), hush: () => said.push('-'), canSpeak: false, reading: true });
+  aloud.say('One.');
+  host.canSpeak = true;
+  aloud.say('Two.');
+  is.deepEqual(said, []);
+  aloud.touch();
+  await new Promise((r) => { setTimeout(r, 5); });
+  aloud.say('Three.');
+  host.reading = false;
+  aloud.say('Four.');
+  is.deepEqual(said, ['Two.', 'Three.']);
+  aloud.stop();
+  host.reading = true;
+  aloud.read();
+  is.deepEqual(said, ['Two.', 'Three.', '-']);
 });

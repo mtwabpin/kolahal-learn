@@ -23,7 +23,8 @@
 //   learn                     how far you are, in the log
 //   learn pendulum            lessons about something, in the log
 //
-// A lesson takes some minutes: a guess, a drawing to move, what it is called, and questions. The questions come back in
+// There are first steps for grades 1 and 2 too: pictures in place of words, no guess, and nothing that comes back. From Kolahal
+// 1.29.0 a voice reads them. Every other lesson takes some minutes: a guess, a drawing to move, what it is called, and questions. They come back in
 // Review a day later, then after 3, 7, 16, 35 and 90 days, as long as they are answered right (modules/progress.js).
 // More than one person can learn on a phone: each learner has their own place and their own review.
 //
@@ -32,7 +33,7 @@
 //
 // What is where:
 // - data/*.json: the lessons. The setup puts them in the database `data`, one row each.
-// - web/: the page of a lesson (lesson.html, with kit.js and kit.css), and a file with the drawings of each chapter.
+// - web/: the page of a lesson (lesson.html, with kit.js, kit.css, solid.js and young.js), and a file with the drawings of each chapter.
 // - the plugin's own database: learners, what each has done, and when each question comes back.
 // A lesson needs Android 11: it is a web card.
 
@@ -166,13 +167,14 @@ function subject(id) {
     if (sections[sections.length - 1]?.id !== l.chapter_id) sections.push({ id: l.chapter_id, title: l.chapter, detail: levels[l.chapter_id], items: [] });
     sections[sections.length - 1].items.push({ title: l.title, detail: `${l.about}, ${l.minutes}\u00a0min`, done: l.done ? true : 0, now: l.id === at?.id || undefined, tap: open(`lesson ${l.id}`, "Open the lesson") });
   }
-  const done = list.filter((l) => l.done).length;
+  // First steps leave no questions for later.
+  const done = list.filter((l) => l.done).length, asks = done && asked(read(list[0].id)).length;
   show({
     title: list[0].subject,
     subtitle: `${done} of ${many(list.length, "lesson")} done`,
     cards: [{ kind: "contents", sections: sections.map(({ id: _, ...s }) => s) }],
     back: { args: `subject ${id}` },
-    buttons: done ? [{ label: "Practice", icon: "quiz", args: `practice ${id}`, page: "plugin" }] : undefined,
+    buttons: asks ? [{ label: "Practice", icon: "quiz", args: `practice ${id}`, page: "plugin" }] : undefined,
   }, `${list[0].subject}: ${done} of ${many(list.length, "lesson")} done`);
 }
 
@@ -212,7 +214,7 @@ function toReview() {
 function practice(id) {
   const from = lessons("s.id = ? AND d.day IS NOT NULL", [id]);
   const list = mixed(from).slice(0, 8).flatMap((l) => mixed(asked(read(l.id))).slice(0, from.length < 4 ? 3 : 1)).slice(0, 8);
-  if (!list.length) return log("Do a lesson first");
+  if (!list.length) return log(from.length ? "These lessons have no questions for later" : "Do a lesson first");
   quiz("Practice", from[0].subject, mixed(list), "The wrong ones come back tomorrow, in Review.", `practice ${id}`);
 }
 function mixed(list) {
@@ -264,8 +266,8 @@ function summary() {
 
 if (event?.name === "widget") {
   const rows = now(), from = store.get(`last ${me.id}`), on = from && lessons("l.id = ?", [from])[0]?.subject_id;
-  // Then the next lesson of each other subject.
-  for (const s of db.query("SELECT id FROM data.subjects ORDER BY n")) if (s.id !== on) { const l = next(s.id); if (l) rows.push(lessonRow(l)); }
+  // Then the next lesson of each other subject. Who is at school isn't asked to take first steps, nor the other way round.
+  for (const s of db.query("SELECT id FROM data.subjects ORDER BY n")) if (s.id !== on && (!on || (s.id === "first") === (on === "first"))) { const l = next(s.id); if (l) rows.push(lessonRow(l)); }
   widget.show({ kind: "list", title: "Learn", items: rows, tap: open("", "Open Learn"), staleAfter: 14400 });
   return;
 }

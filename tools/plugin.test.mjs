@@ -1,8 +1,11 @@
 // The plugin's files: every lesson is in the data once, its drawing is in its chapter's bundle, and each bundle can be read as one script.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { courses } from './data.mjs';
-import { data, drawings } from './plugin.mjs';
+import { data, drawings, plugin } from './plugin.mjs';
 
 const all = courses(), files = data(all);
 
@@ -31,4 +34,14 @@ test("a chapter's drawings are one script, each under its name", () => {
 
 test('a file of data is small enough for the setup', () => {
   for (const [name, rows] of Object.entries(files)) assert.ok(JSON.stringify(rows).length < 8e6, `${name} is too large`);
+});
+
+test('every file that the plugin names is there', () => {
+  const out = mkdtempSync(join(tmpdir(), 'learn-plugin-'));
+  try {
+    const { to } = plugin(out), code = readFileSync(join(to, 'learn.js'), 'utf8'), named = (k) => [...code.matchAll(new RegExp(`^// @${k} (.*)`, 'gm'))].flatMap((m) => m[1].split(', '));
+    for (const f of named('web')) assert.ok(existsSync(join(to, 'web', f)), f);
+    for (const f of named('data')) assert.ok(existsSync(join(to, 'data', f)), f);
+    assert.ok(named('web').includes('young.js'));
+  } finally { rmSync(out, { recursive: true, force: true }); }
 });

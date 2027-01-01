@@ -13,7 +13,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join, resolve } from 'node:path';
 import { THEMES, css as colors } from '../site/colors.mjs';
 import * as pages from '../site/pages.mjs';
-import { bare, readable } from '../site/words.mjs';
+import { asks, bare, readable } from '../site/words.mjs';
 import { ROOT, courses, lessons, solid, unread } from './data.mjs';
 
 const hash = (...texts) => createHash('sha256').update(texts.join('\0')).digest('hex').slice(0, 10);
@@ -44,7 +44,7 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
   }
 
   // The program.
-  const kit = keep('kit.js', text('lessons/kit.js')), solidFile = keep('solid.js', text('lessons/solid.js'));
+  const kit = keep('kit.js', text('lessons/kit.js')), solidFile = keep('solid.js', text('lessons/solid.js')), youngFile = keep('young.js', text('lessons/young.js'));
   const css = keep('site.css', `${colors()}${text('lessons/kit.css')}\n${text('site/site.css')}`);
   const drawings = {}, drawing = (name) => (drawings[name] ??= keep(`${name}.js`, `(() => {\n${text(`lessons/${name}.js`)}\n})();\n`));
 
@@ -53,7 +53,7 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
   for (const course of all) for (const chapter of course.chapters) {
     chapter.lessons.forEach((l, i) => {
       const key = `${course.id}/${chapter.id}/${l.id}`, is3d = solid(l);
-      const files = [kit, ...(is3d ? [solidFile] : []), drawing(l.move.visual)];
+      const files = [kit, ...(l.young ? [youngFile] : []), ...(is3d ? [solidFile] : []), drawing(l.move.visual)];
       const content = JSON.stringify({ ...l, next: chapter.lessons[i + 1] ? bare(chapter.lessons[i + 1].title) : undefined, solid: is3d, files });
       const path = put(`data/${key}.json`, content);
       data[key] = { url: `${path}?v=${hash(content)}`, files };
@@ -66,13 +66,13 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
   const listed = JSON.stringify(list), worded = JSON.stringify(terms);
   put('data/lessons.json', listed);
   put('data/words.json', worded);
-  put('data/files.json', JSON.stringify({ css, kit, solid: solidFile }));
-  const js = keep('site.js', `${text('shared/progress.js')}\n${text('site/site.js')}`
+  put('data/files.json', JSON.stringify({ css, kit, solid: solidFile, young: youngFile }));
+  const js = keep('site.js', `${text('shared/progress.js')}\n${text('site/voice.js')}\n${text('site/site.js')}`
     .replace("get('LIST')", `get('data/lessons.json?v=${hash(listed)}')`).replace("get('WORDS')", `get('data/words.json?v=${hash(worded)}')`));
 
   // Pages.
   const film = existsSync(join(ROOT, 'site/film'));
-  const version = hash(css, js, kit, solidFile, listed, text('site/pages.mjs'), text('site/words.mjs'), JSON.stringify(all), url);
+  const version = hash(css, js, kit, solidFile, youngFile, listed, text('site/pages.mjs'), text('site/words.mjs'), JSON.stringify(all), url);
   const policy = `default-src 'self'; script-src 'self' 'sha256-${createHash('sha256').update(pages.FIRST).digest('base64')}'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'self'`;
   const site = { version, css, js, policy, url, themes: THEMES }, made = [];
   const page = (path, given) => {
@@ -88,7 +88,7 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
       put(`${course.id}/${chapter.id}/index.html`, pages.lead(bare(chapter.title), bare(chapter.about), chapter.id));
       chapter.lessons.forEach((lesson, i) => {
         const key = `${course.id}/${chapter.id}/${lesson.id}`, next = chapter.lessons[i + 1];
-        page(`${key}/`, { kind: 'lesson', title: bare(lesson.title), about: `${bare(lesson.about)}. ${bare(lesson.guess.ask)}`, load: [data[key].url, ...data[key].files], data: { key, url: data[key].url, ...(next ? { next: `../${next.id}/` } : {}) }, main: pages.lesson({ course, chapter, lesson, key, film }) });
+        page(`${key}/`, { kind: 'lesson', title: bare(lesson.title), about: `${bare(lesson.about)}. ${bare(asks(lesson))}`, load: [data[key].url, ...data[key].files], data: { key, url: data[key].url, ...(next ? { next: `../${next.id}/` } : {}) }, main: pages.lesson({ course, chapter, lesson, key, film }) });
       });
     }
   }
@@ -113,7 +113,7 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
     cpSync(join(ROOT, 'site/film'), join(out, 'film'), { recursive: true });
     put('film/kit.css', text('lessons/kit.css'));
   }
-  return { version, pages: made, lessons: list, left, files: { css, js, kit, solid: solidFile } };
+  return { version, pages: made, lessons: list, left, files: { css, js, kit, solid: solidFile, young: youngFile } };
 }
 
 /** The lesson on the first page: the first of these that is there. Its drawing says what it is without a word, and a finger pulls at it. */

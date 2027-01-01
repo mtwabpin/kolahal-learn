@@ -36,9 +36,8 @@ function review(states, today, most = REVIEW) {
 
 /**
  * All questions of a lesson that a review can ask, with their ids: those of the lesson and those for practice. The ones of the
- * lesson are 0, 1, 2 …, those for practice go on after them.
+ * lesson are 0, 1, 2 …, those for practice go on after them. A lesson for small children leaves none: its pictures need their drawing.
  */
-/** A lesson for small children leaves none: its pictures need their drawing. */
 const asked = (lesson) => (lesson.young ? [] : [...lesson.questions, ...lesson.practice].map((q, i) => ({ ...q, id: `${lesson.id}:${i}` })));
 
 /**

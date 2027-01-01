@@ -10,8 +10,10 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { browser, sleep } from './chrome.mjs';
 import { lessons } from './data.mjs';
+import { plugin } from './plugin.mjs';
 import { serve } from './serve.mjs';
 import { build } from './site.mjs';
 
@@ -91,7 +93,41 @@ const SEEN = `(() => {
   return [...new Set(out)];
 })()`;
 
-const first = made.lessons.find((l) => made.lessons.some((m) => m !== l && m.key.startsWith(l.key.split('/').slice(0, 2).join('/')))), second = made.lessons[made.lessons.indexOf(first) + 1];
+/** A finger on the middle of something, which counts as a touch of the person. */
+async function tap(selector) {
+  await until(`!!document.querySelector(${JSON.stringify(selector)})`);
+  const [x, y] = await b.js(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+  await b.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+  await b.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await sleep(150);
+}
+/** From the first step of a lesson for small children to its last, with a wrong answer first. */
+async function throughSmall(l) {
+  for (const t of l.move.tasks) {
+    await until('!!window.learn?.drawn');
+    await b.js(`void learn.drawn.solve[${JSON.stringify(t.check)}]()`);
+    await until(`document.querySelector('.task').classList.contains('right')`);
+    await click('.foot button:last-child');
+  }
+  await click('.foot button:last-child');
+  for (const q of l.questions) {
+    if (q.options) { await click(`.options button[data-option="${q.right ? 0 : 1}"]`); await click(`.options button[data-option="${q.right}"]`); } else { await b.js('void learn.drawn.solve.right()'); await click('.foot button:last-child'); }
+    await until(`document.querySelector('.task').classList.contains('right')`);
+    await click('.foot button:last-child');
+  }
+}
+/** A speechSynthesis with a voice on the device and one that isn't, which keeps what it reads in SAID. late: the voices come after a moment. */
+const VOICE = (late) => `(() => {
+  window.SAID = [];
+  const all = [{ name: 'Far', lang: 'en-US', localService: false, default: true }, { name: 'Near', lang: 'en-GB', localService: true }], heard = [];
+  let voices = ${late} ? [] : all;
+  const s = { speaking: false, pending: false, getVoices: () => voices, addEventListener: (_, f) => heard.push(f), cancel() { if (s.speaking) SAID.push('-'); s.speaking = false; }, speak(u) { SAID.push((u.voice.name === 'Near' ? '' : 'FAR ') + u.text); s.speaking = true; } };
+  Object.defineProperty(window, 'speechSynthesis', { value: s });
+  window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  if (${late}) setTimeout(() => { voices = all; heard.forEach((f) => f()); }, 1200);
+})()`;
+
+const schools = made.lessons.filter((l) => !data[l.key].young), first = schools.find((l) => made.lessons.some((m) => m !== l && m.key.startsWith(l.key.split('/').slice(0, 2).join('/')))), second = made.lessons[made.lessons.indexOf(first) + 1], small = made.lessons.find((l) => data[l.key].young);
 const subject = first.key.split('/')[0];
 try {
   await b.size(380, 780, 1);
@@ -229,6 +265,82 @@ try {
     is('search finds a word that is explained', (await b.js(`(async () => 1)()`), await look(term), (await words('#found')).includes(term)), `${term} of ${where}`);
     is('search says when there is nothing', !(await look('zzzz')) && /Nothing/.test(await words('#state')));
 
+    // First steps: with no voice, with one, and with one that comes late.
+    if (small) {
+      const l = data[small.key], page = `${site.url}${small.key}/`, plain = (t) => t.replace(/\[[a-f]:([^\]]+)\]/g, '$1'), inject = async (source) => (await b.send('Page.addScriptToEvaluateOnNewDocument', { source })).identifier, away = (identifier) => b.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+      await b.js(`localStorage.clear()`);
+      const none = await inject(`Object.defineProperty(window, 'speechSynthesis', { value: undefined })`);
+      await b.open(page);
+      await until('!!window.learn?.drawn');
+      is('first steps have four steps, and no button without a voice', await b.js(`document.querySelectorAll('#steps button').length === 4 && document.querySelector('.speaker').getBoundingClientRect().width === 0`));
+      await throughSmall(l);
+      await until(`document.querySelector('#steps .now') === document.querySelector('#steps').lastElementChild`);
+      is('the last step has the words for grown-ups', !l.more || (await words('.more')).includes(l.more));
+      const r = await own();
+      is('the lesson is kept, and leaves nothing for the review', r?.done[small.id] > 20000 && !Object.keys(r.states).length);
+      await b.open(`${site.url}review/`);
+      await until(`/nothing to review/.test(document.querySelector('#state').innerText)`);
+      is('the review offers none of them', !await b.js(`document.querySelectorAll('.pick button').length`));
+      await away(none);
+
+      const near = await inject(VOICE(false));
+      await b.open(page);
+      await tap('.speaker');
+      const SAID = () => b.js('SAID');
+      is('a tap on the speaker reads the sentence, with the voice on the device', (await SAID()).join() === plain(l.move.tasks[0].ask), (await SAID()).join(' | '));
+      await b.js(`void learn.drawn.solve[${JSON.stringify(l.move.tasks[0].check)}]()`);
+      await sleep(150);
+      is('the next one stops it, and is read by itself', (await SAID()).slice(1).join() === `-,${plain(l.move.tasks[0].done)}`, (await SAID()).join(' | '));
+      await b.open(page);
+      await sleep(200);
+      is('it is still on the next time, and waits for a touch', await b.js(`document.querySelector('.speaker').classList.contains('on')`) && !(await SAID()).length);
+      await tap('.task');
+      is('then it reads', (await SAID()).at(-1) === plain(l.move.tasks[0].ask), (await SAID()).join(' | '));
+      await click('.round');
+      await until(`!document.querySelector('#lesson')`);
+      is('leaving the page stops it', (await SAID()).at(-1) === '-', (await SAID()).join(' | '));
+      await b.open(page);
+      await tap('.speaker');
+      const before = (await SAID()).length;
+      await b.js(`void learn.drawn.solve[${JSON.stringify(l.move.tasks[0].check)}]()`);
+      await sleep(150);
+      is('a second tap turns it off', (await SAID()).length === before && !await b.js(`localStorage['kolahal-learn:voice']`), (await SAID()).join(' | '));
+      await away(near);
+
+      const late = await inject(VOICE(true));
+      await b.open(page);
+      await until('!!window.learn?.drawn');
+      const early = await b.js(`document.querySelector('.speaker').hidden`);
+      await until(`!document.querySelector('.speaker').hidden`);
+      is('a voice that comes late brings the button', early);
+      await away(late);
+
+      // The same lesson in the plugin, with a stand-in for what Kolahal gives a page.
+      const { to } = plugin(join(dir, 'plugin')), file = pathToFileURL(join(to, 'web/lesson.html')).href;
+      const kolahal = (more) => `window.SAID = []; window.STORE = {}; window.kolahal = { data: ${JSON.stringify({ lesson: l, file: `${small.key.split('/').slice(0, 2).join('-')}.js`, solid: false, subject: 'first', learner: 1 }).replace(/</g, '\\u003c')}, get: async (k) => STORE[k] ?? null, set: async (k, v) => { STORE[k] = v; }, run(a) { SAID.push('run ' + a); } ${more} }`;
+      const speaker = `document.querySelector('.speaker')?.getBoundingClientRect().width > 0`;
+      const old = await inject(kolahal(''));
+      await b.open(file);
+      await until('!!window.learn?.drawn');
+      is('in Kolahal 1.28.0 there is no button', !await b.js(speaker));
+      await throughSmall(l);
+      await click('.foot button:last-child');
+      is('and the lesson goes to its end', (await SAID()).at(-1) === 'run subject first' && JSON.parse(await b.js('STORE.answers')).results.length === l.questions.length);
+      await away(old);
+      const newer = await inject(kolahal(`, speak: async (t, lang) => { SAID.push(lang + ' ' + t); if (window.BUSY) throw new Error('no voice'); return true; }, hush() { SAID.push('-'); }`));
+      await b.open(file);
+      await until(speaker);
+      await tap('.speaker');
+      is('from 1.29.0 it reads, and keeps that it is on', (await SAID()).at(-1) === `en ${plain(l.move.tasks[0].ask)}` && await b.js('STORE.voice') === '1', (await SAID()).join(' | '));
+      await b.js(`BUSY = true; void learn.drawn.solve[${JSON.stringify(l.move.tasks[0].check)}]()`);
+      await sleep(150);
+      is('an error ends in silence, and the button goes', !await b.js(speaker) && await b.js('STORE.voice') === '1' && b.errors.length === 0, b.errors.join(' '));
+      await click('.foot button:last-child');
+      await away(newer);
+      await b.open(`${site.url}about/`);
+      await b.js(`localStorage.clear()`);
+    }
+
     // By keyboard.
     await b.open(site.url);
     await b.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
@@ -282,9 +394,10 @@ try {
   if (pics) {
     mkdirSync(pics, { recursive: true });
     await days(0);
+    await b.send('Page.addScriptToEvaluateOnNewDocument', { source: VOICE(false) });
     const today = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), done = made.lessons.filter((_, i) => i % 3 !== 2).slice(0, 9);
     const some = { done: Object.fromEntries(done.map((l) => [l.id, today - 2])), last: done.at(-1).id, days: [today - 2, today - 1, today], states: Object.fromEntries(done.flatMap((l, k) => Array.from({ length: 3 }, (_, i) => [`${l.id}:${i}`, { step: 1, due: today + k - 1 }]))) };
-    const PAGES = { home: '', 'home-back': '', subject: `${subject}/`, 'lesson-1': `${first.key}/`, 'lesson-2': `${first.key}/`, 'lesson-3': `${first.key}/`, 'lesson-4': `${first.key}/`, review: 'review/', 'review-later': 'review/', search: 'search/?q=ch', you: 'you/', about: 'about/', lost: '404.html' };
+    const PAGES = { home: '', 'home-back': '', subject: `${subject}/`, 'lesson-1': `${first.key}/`, 'lesson-2': `${first.key}/`, 'lesson-3': `${first.key}/`, 'lesson-4': `${first.key}/`, ...(small ? { 'small-subject': `${small.key.split('/')[0]}/`, 'small-lesson': `${small.key}/` } : {}), review: 'review/', 'review-later': 'review/', search: 'search/?q=ch', you: 'you/', about: 'about/', lost: '404.html' };
     for (const [name, path] of Object.entries(PAGES).filter(([n]) => !only || n.startsWith(only))) for (const theme of ['light', 'dark']) for (const width of [380, 1200]) {
       await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
       await b.size(width, width > 500 ? 860 : 780, 1);
@@ -297,6 +410,7 @@ try {
       }
       await b.open(`${site.url}${path}`);
       await sleep(500);
+      if (name === 'small-lesson' && theme === 'dark') await b.js(`host.reading = true; voiceChanged()`);
       const step = Number(/lesson-(\d)/.exec(name)?.[1] ?? 0);
       if (step > 1) { await click('.options button:first-child'); await click('.foot button:last-child'); }
       if (step > 2) for (let i = 2; i < step; i++) { await click('.foot button:last-child'); }

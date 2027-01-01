@@ -21,18 +21,30 @@ Object.assign(host, {
   },
   done: () => kolahal.run(data.nextId ? `lesson ${data.nextId}` : `subject ${data.subject}`),
   practiced: () => kolahal.run(data.what),
+  hush: () => kolahal.hush?.(),
 });
+/** The voice, from Kolahal 1.29.0: before it there is no button for it. Whether it is on is kept in the plugin's store. */
+async function voice() {
+  if (typeof kolahal.speak !== 'function') return;
+  let on = (await kolahal.get('voice')) === '1';
+  Object.defineProperty(host, 'reading', { get: () => on, set: (to) => { on = to; kolahal.set('voice', on ? '1' : null); } });
+  host.canSpeak = true;
+  // One that was stopped gives false. An error is no voice, or a call: then the button goes, until the page is opened again.
+  host.speak = (text) => kolahal.speak(text, 'en').catch(() => { host.canSpeak = false; voiceChanged(); });
+}
 async function show(it) {
   if (!it || JSON.stringify(it) === shown) return;
   shown = JSON.stringify(it);
   [data, answers] = [it, []];
   if (it.questions) return practice(it);
   host.later = it.later;
+  if (it.lesson.young) await Promise.all([load('young.js'), ready]);
   if (it.solid) await load('solid.js');
   await load(it.file);
   // Another one can have come meanwhile.
   if (data === it) lesson({ ...it.lesson, next: it.next });
 }
+const ready = voice().catch(() => {});
 show(kolahal.data);
 kolahal.ondata = show;
 </script>

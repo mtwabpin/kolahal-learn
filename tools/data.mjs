@@ -69,28 +69,67 @@ export function issues(all = courses()) {
       if (q.within === undefined && String(q.number).length > 8) say(where, 'a number with many digits needs within');
     } else say(where, 'needs options or a number');
   };
-  /** A lesson for small children: short sentences, pictures, and nothing for the review. */
+  /** Says which parts of [thing] a lesson for small children doesn't show. */
+  const only = (where, thing, names) => { for (const k of Object.keys(thing ?? {})) if (!names.split(' ').includes(k)) say(where, `has "${k}", which a lesson for small children doesn't have: take it out`); };
+  /** A lesson for small children ("young"), as docs/lessons.md says: short sentences, pictures, and nothing for the review. */
   const young = (at, l) => {
-    const short = (where, value) => { text(where, value, 60); const n = String(value ?? '').split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length; if (n > 9) say(where, `has ${n} words: 9 at most for a child`); };
-    const picture = (where, p) => { if (!p?.visual || !p.say) say(where, 'needs a picture: { visual, options, say }'); };
-    const choice = (where, q) => {
-      short(`${where} ask`, q.ask);
-      if (!(q.options.length >= 2 && q.options.length <= 4)) say(where, 'has 2 to 4 pictures to choose from');
-      q.options.forEach((o, i) => picture(`${where} option ${i + 1}`, o));
-      if (!q.options[q.right]) say(where, 'right must be the place of an option, from 0');
+    /** A sentence that is shown and read aloud. */
+    const short = (where, value) => {
+      text(where, value, 60);
+      if (typeof value !== 'string') return;
+      const plain = value.replace(/\[[a-f]:([^\]]+)\]/g, '$1'), count = plain.split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length, odd = /[^\p{L}\p{N}\s.,:?'’½¼¾+−=×÷<>%-]/u.exec(plain.replace(/!/g, ''));
+      if (count > 9) say(where, `has ${count} words: 9 at most, better 5`);
+      if (odd) say(where, `has "${odd[0]}", which can't be read aloud: write it as a word`);
+      if (/\d:\d/.test(plain)) say(where, 'has a time in digits: write it as one says it, "7 o\'clock" or "half past 7"');
+      if (/\b(wrong|incorrect|mistaken|bad|oops)\b/i.test(plain)) say(where, `says "${/\b(wrong|incorrect|mistaken|bad|oops)\b/i.exec(plain)[0]}": say what was tapped, and where the right one is`);
     };
-    choice(`${at} guess`, l.guess);
-    if (!existsSync(join(ROOT, 'lessons', `${l.move.visual}.js`))) say(at, `has no drawing lessons/${l.move.visual}.js`);
-    for (const [i, t] of l.move.tasks.entries()) for (const k of ['ask', 'done']) short(`${at} task ${i + 1} ${k}`, t[k]);
-    short(`${at} name`, l.name.text[0]);
-    picture(`${at} name`, l.name.picture);
-    for (const [i, q] of l.questions.entries()) {
+    const file = `lessons/${l.move?.visual}.js`, sources = [file, 'lessons/young.js'].filter((f) => existsSync(join(ROOT, f))).map((f) => readFileSync(join(ROOT, f), 'utf8'));
+    const picture = (where, p, most = 60) => {
+      if (!p || typeof p !== 'object' || !p.visual) return say(where, 'needs a picture: { "visual": …, "options": …, "say": "its name" }');
+      only(where, p, 'visual options say');
+      text(`${where} say`, p.say, most);
+      if (!sources.some((s) => s.includes(`visual('${p.visual}'`))) say(where, `asks for the drawing "${p.visual}", which isn't in ${file} or lessons/young.js`);
+    };
+    only(at, l, 'id young title about minutes move name questions keep end more sources');
+    only(`${at} move`, l.move, 'visual options tasks');
+    only(`${at} name`, l.name, 'text picture');
+    if (!existsSync(join(ROOT, file))) say(at, `has no drawing ${file}`);
+    else if (!sources[0].includes(`visual('${l.move.visual}'`)) say(at, `${file} has no visual('${l.move.visual}', …)`);
+    const tasks = l.move?.tasks ?? [], list = l.questions ?? [];
+    if (tasks.length < 1 || tasks.length > 3) say(at, `has ${tasks.length} tasks: 1 to 3`);
+    for (const [i, t] of tasks.entries()) {
+      only(`${at} task ${i + 1}`, t, 'check ask done');
+      if (!t.check) say(`${at} task ${i + 1}`, 'needs check, the name of its test in the drawing');
+      for (const k of ['ask', 'done']) short(`${at} task ${i + 1} ${k}`, t[k]);
+    }
+    if (l.name?.text?.length !== 1) say(`${at} name`, 'needs text with one sentence in it: ["…"]');
+    short(`${at} name`, l.name?.text?.[0]);
+    picture(`${at} name picture`, l.name?.picture);
+    if (list.length < 2 || list.length > 3) say(at, `has ${list.length} questions: 2 or 3`);
+    for (const [i, q] of list.entries()) {
       const where = `${at} question ${i + 1}`;
-      if (q.options) { choice(where, q); if (q.why.length !== q.options.length) say(where, 'why has a sentence for each option'); } else { short(`${where} ask`, q.ask); picture(where, q.pull); short(`${where} hint`, q.hint); }
-      for (const w of [q.why].flat()) short(`${where} why`, w);
+      short(`${where} ask`, q.ask);
+      if (q.picture) picture(`${where} picture`, q.picture);
+      if (!i && q.options?.length !== 2) say(where, 'is the first one: it has 2 pictures to choose from');
+      if (q.options) {
+        only(where, q, 'ask picture options right why');
+        if (i && q.options.length !== 2 && q.options.length !== 3) say(where, `has ${q.options.length} pictures to choose from: 2 or 3`);
+        q.options.forEach((o, k) => picture(`${where} option ${k + 1}`, o, 30));
+        if (new Set(q.options.map((o) => o?.say)).size !== q.options.length) say(where, 'has two pictures with the same name in say');
+        if (!Number.isInteger(q.right) || !q.options[q.right]) say(where, 'right must be the place of an option, from 0');
+        if (!Array.isArray(q.why) || q.why.length !== q.options.length) say(where, 'why is a list with a sentence for each picture, in the same order');
+        else q.why.forEach((w, k) => short(`${where} why ${k + 1}`, w));
+      } else if (q.pull) {
+        only(where, q, 'ask picture pull hint why');
+        picture(`${where} pull`, q.pull);
+        short(`${where} hint`, q.hint);
+        short(`${where} why`, q.why);
+      } else say(where, 'needs options with pictures, or pull with a drawing to move');
     }
     short(`${at} keep`, l.keep);
     picture(`${at} end`, l.end);
+    text(`${at} more`, l.more, 200, false);
+    if ((l.more?.match(/[.?](?=\s|$)/g) ?? []).length > 2) say(`${at} more`, 'has more than two sentences');
     if (!l.sources?.length) say(at, 'needs sources: where its facts can be looked up');
   };
   for (const course of all) {
@@ -102,6 +141,9 @@ export function issues(all = courses()) {
       text(`${c} title`, chapter.title, 40);
       text(`${c} about`, chapter.about, 90);
       text(`${c} level`, chapter.level, 30);
+      const small = chapter.lessons.filter((l) => l.young).flatMap((l) => l.questions ?? []), places = small.filter((q) => q.options).map((q) => q.right);
+      if (small.length && !small.some((q) => q.pull)) say(c, 'has no question that is answered with the hand: one in a chapter at least has pull');
+      if (places.length > 2 && new Set(places).size === 1) say(c, 'has the right picture always at the same place: change the order of some');
       for (const l of chapter.lessons) {
         const at = `${c}/${l.id}`;
         if (!ID.test(l.id)) say(at, 'has an id with other characters than a-z, 0-9 and -');
@@ -138,5 +180,5 @@ export function issues(all = courses()) {
 /** The files in lessons/ that no lesson uses. */
 export const unused = (all = courses()) => {
   const used = new Set(lessons(all).map(({ lesson }) => `${lesson.move.visual}.js`));
-  return readdirSync(join(ROOT, 'lessons')).filter((f) => f.endsWith('.js') && !['kit.js', 'solid.js'].includes(f) && !used.has(f));
+  return readdirSync(join(ROOT, 'lessons')).filter((f) => f.endsWith('.js') && !['kit.js', 'solid.js', 'young.js'].includes(f) && !used.has(f));
 };

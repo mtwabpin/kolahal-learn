@@ -39,7 +39,7 @@ export function plugin(out) {
   const all = courses(), to = join(out, 'scripts', 'learn'), files = data(all), draw = drawings(all);
   rmSync(to, { recursive: true, force: true });
   for (const folder of ['web', 'modules', 'data']) mkdirSync(join(to, folder), { recursive: true });
-  const web = ['lesson.html', 'kit.css', 'kit.js', 'solid.js'];
+  const web = ['lesson.html', 'kit.css', 'kit.js', 'solid.js', 'young.js'];
   for (const f of web) copyFileSync(join(ROOT, 'lessons', f), join(to, 'web', f));
   for (const [name, text] of Object.entries(draw)) writeFileSync(join(to, 'web', name), text);
   for (const [name, rows] of Object.entries(files)) writeFileSync(join(to, 'data', name), `[\n${rows.map((r) => JSON.stringify(r)).join(',\n')}\n]\n`);

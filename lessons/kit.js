@@ -1,4 +1,4 @@
-// The kit of every lesson: its five steps, its questions, and what a drawing is made of. docs/lessons.md says how to write one.
+// The kit of every lesson: its steps, its questions, and what a drawing is made of. docs/lessons.md says how to write one.
 //
 // A lesson is data (courses/<subject>/<chapter>.json) and one drawing (lessons/<name>.js), which calls visual(name, make).
 // The page that shows it, in Kolahal or on the website, gives the data and gets the answers: see `host` at the end.
@@ -865,28 +865,72 @@ function questions(list, box, foot, ended) {
 
 const ARROW = 'M12 20 10.6 18.6 16.2 13H4V11H16.2L10.6 5.4 12 4 20 12Z';
 const GRID = 'M4 11V4H11V11ZM4 20V13H11V20ZM13 11V4H20V11ZM13 20V13H20V20Z';
-/** A button with a sign in place of words, which are only said. */
+const SPEAKER = 'M14 20.72V18.67Q16.25 18 17.63 16.18T19 11.98 17.63 7.78 14 5.28V3.23Q17.1 3.93 19.05 6.36T21 11.98 19.05 17.59 14 20.72ZM3 15V9H7L12 4V20L7 15ZM14 16V7.95Q15.18 8.5 15.84 9.6T16.5 12 15.84 14.36 14 16ZM10 8.85 7.85 11H5V13H7.85L10 15.15Z';
+/** A button with a sign in place of words, which are only said: also for stage.buttons([[sign(path, 'Go'), act]]). */
 const sign = (path, words) => [icon(path), make('span', 'said', words)];
 
+const SPOKEN = [[/\*\*([^*]+)\*\*|`([^`]+)`|\[[a-f]:([^\]]+)\]/g, '$1$2$3'], [/(\d)\s*(?=[½¼¾])/g, '$1 and '], [/½/g, 'a half'], [/¼/g, 'a quarter'], [/¾/g, 'three quarters'],
+  [/(\d)\s*[−-]\s*(?=[\d?])|−/g, '$1 minus '], [/\+/g, ' plus '], [/=/g, ' is '], [/×/g, ' times '], [/÷/g, ' divided by '], [/</g, ' is less than '], [/>/g, ' is more than '],
+  [/%/g, ' percent'], [/°/g, ' degrees'], [/(^|\s)\?(?=\s|$)/g, '$1what'], [/\s+/g, ' '], [/ (?=[.,:;])/g, '']];
+/** A text as a voice says it: without its marks, and with words for its signs. */
+const spoken = (text) => SPOKEN.reduce((t, [sign, words]) => t.replace(sign, words), String(text)).trim();
+/** What is said when a picture was tapped: the sentence, with the picture's name before it if the sentence doesn't have that already. */
+function heard(name, sentence) {
+  const words = (t) => spoken(t).toLowerCase().match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu) ?? [], all = new Set(words(sentence));
+  return name && words(name).some((w) => !all.has(w) && !/^(an?|the|of|and|with|is|are|o['’]clock)$/.test(w)) ? `${name}. ${sentence}` : sentence;
+}
+
+/** The voice of a lesson for small children. The host speaks, this says what and when: see `host`. */
+const aloud = {
+  /** The sentence that is shown now. */
+  now: '', waits: false, touched: false,
+  say(text) { this.now = spoken(text); this.read(); },
+  /** Before the first touch of a page neither a browser nor Kolahal lets it speak: the sentence waits for that. */
+  read() {
+    const may = this.touched || navigator.userActivation?.hasBeenActive;
+    this.waits = !!(this.now && host.canSpeak && host.reading && !may);
+    if (this.now && host.canSpeak && host.reading && may) host.speak?.(this.now);
+  },
+  // A moment later: the same touch may bring the next sentence.
+  touch() { this.touched = true; if (this.waits) setTimeout(() => { if (this.waits) this.read(); }); },
+  hush() { this.waits = false; host.hush?.(); },
+  stop() { this.now = ''; this.hush(); },
+  /** The button that turns it on and off. show() brings it up to date. */
+  button() {
+    const b = button(sign(SPEAKER, 'Read aloud'), 'speaker', () => { host.reading = !host.reading; show(); if (host.reading) this.read(); else this.hush(); });
+    const show = () => { b.hidden = !host.canSpeak; b.classList.toggle('on', !!host.reading); b.setAttribute('aria-pressed', !!host.reading); };
+    show();
+    return { b, show };
+  },
+};
+/** For the host: canSpeak has changed. */
+function voiceChanged() { running?.voice?.(); }
+
 /**
- * The five steps of a lesson with "young": true, for those who don't read yet: one short sentence at a time, and everything else is a
+ * The four steps of a lesson with "young": true, for those who don't read yet: one short sentence at a time, and everything else is a
  * drawing. A picture is { visual, options, say }: a drawing by its name, and its words for a screen reader. An option is a picture, and a
  * question has options or { pull: picture }, a drawing whose checks.right() says whether the hand is where it should be.
- * hold(drawing) keeps one until the step is left.
+ * hold(drawing) keeps one until the step is left. Gives the steps in their order, as lesson() has them.
  */
-function youngPages({ data, body, at, go, hold }) {
-  const draw = (picture, box, changed = () => {}) => {
-    const stage = new Stage(box, null, () => changed()), drawn = visuals[picture.visual](stage, picture.options ?? {}) ?? {};
+function youngSteps({ data, body, at, on: forward, hold }) {
+  const draw = (picture, box, changed = () => {}, controls = null) => {
+    const stage = new Stage(box, controls, () => changed()), drawn = visuals[picture.visual](stage, picture.options ?? {}) ?? {};
     if (picture.say) stage.view.root.setAttribute('aria-label', picture.say);
     hold(stage, drawn);
     return drawn;
   };
+  /** One to move: with a place for its controls. */
+  const moved = (picture, changed) => { const box = make('div', 'stage'), controls = make('div', 'controls'); body.append(box, controls); return draw(picture, box, changed, controls); };
   const shown = (picture, className = 'stage shown') => { const box = make('div', className); if (picture) draw(picture, box); if (box.firstChild?.viewBox?.baseVal.width > 180) box.classList.add('wide'); return picture ? box : null; };
-  /** The one sentence of a step: say(words, right) changes it. */
+  /** Two sentences are on two lines, if they aren't on one. */
+  const lines = (words) => words.replace(/([.?]) /g, '$1\n').split('\n').flatMap((s) => [make('span', 'line', rich(s)), ' ']);
+  /** The one sentence of a step: say(words, right) changes it, and a voice reads it. name is that of the picture that was tapped for it. */
   const sentence = () => {
     const box = make('div', 'task');
     box.setAttribute('aria-live', 'polite');
-    return { box, say(words, right) { box.className = `task${right ? ' right' : ''}`; box.replaceChildren(...(right ? [icon(CHECK)] : []), make('p', '', rich(words))); } };
+    // A tap on it reads it again.
+    box.addEventListener('click', () => aloud.read());
+    return { box, say(words, right, name) { box.className = `task${right ? ' right' : ''}`; box.replaceChildren(...(right ? [icon(CHECK)] : []), make('p', '', ...lines(words))); aloud.say(heard(name, words)); } };
   };
   const options = (list, act) => {
     const box = make('div', 'options');
@@ -900,7 +944,7 @@ function youngPages({ data, body, at, go, hold }) {
   };
   const question = (q, next) => {
     const words = sentence();
-    const over = () => { words.say([q.why].flat()[q.right ?? 0], true); on([sign(ARROW, 'Continue'), next]); };
+    const over = () => { words.say([q.why].flat()[q.right ?? 0], true, q.options?.[q.right].say); on([sign(ARROW, 'Continue'), next]); };
     words.say(q.ask);
     body.replaceChildren(...[words.box, shown(q.picture)].filter(Boolean));
     at();
@@ -918,12 +962,10 @@ function youngPages({ data, body, at, go, hold }) {
         // What is right is shown at once, and taken with a tap.
         b.classList.add('not');
         box.querySelector(`[data-option="${q.right}"]`).classList.add('this');
-        words.say(q.why[i]);
+        words.say(q.why[i], false, q.options[i].say);
       }));
     } else {
-      const box = make('div', 'stage');
-      body.append(box);
-      const drawn = draw(q.pull, box);
+      const drawn = moved(q.pull);
       window.learn = { drawn, data }; // for the tests
       drawn.begin?.('right');
       at([sign(CHECK, 'Check'), () => { if (drawn.checks.right()) over(); else { words.say(q.hint); drawn.show?.(); } }]);
@@ -933,28 +975,19 @@ function youngPages({ data, body, at, go, hold }) {
   /** The button that leads on came up: it is in sight, also on a small phone. */
   const on = (...list) => { at(...list); requestAnimationFrame(() => document.querySelector('.young .foot')?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })); };
   return [
-    () => {
-      const words = sentence();
-      words.say(data.guess.ask);
-      body.append(...[words.box, shown(data.guess.picture), options(data.guess.options, (i, b, box) => {
-        for (const x of box.children) x.classList.toggle('picked', x === b);
-        on([sign(ARROW, 'Continue'), () => go(1)]);
-      })].filter(Boolean));
-      at();
-    },
-    () => {
-      const words = sentence(), box = make('div', 'stage'), list = data.move.tasks;
-      body.append(words.box, box);
+    { id: 'try', title: 'Try it', show() {
+      const words = sentence(), list = data.move.tasks;
+      body.append(words.box);
       let now = -1, open = false;
       const next = () => {
-        if (++now === list.length) return go(2);
+        if (++now === list.length) return forward();
         open = false;
         words.say(list[now].ask);
         drawn.begin?.(list[now].check);
         open = true;
         at([sign(ARROW, 'Skip'), next, 'tonal']);
       };
-      const drawn = draw({ visual: data.move.visual, options: data.move.options }, box, () => {
+      const drawn = moved({ visual: data.move.visual, options: data.move.options }, () => {
         if (!open || !drawn.checks[list[now].check]()) return;
         open = false;
         words.say(list[now].done, true);
@@ -962,34 +995,33 @@ function youngPages({ data, body, at, go, hold }) {
       });
       next();
       window.learn = { drawn, data }; // for the tests
-    },
-    () => {
-      const words = sentence(), box = make('div', 'stage');
+    } },
+    { id: 'name', title: 'What it is called', show() {
+      const words = sentence();
       words.say(data.name.text[0]);
-      body.append(words.box, box);
-      draw(data.name.picture, box);
-      at([sign(ARROW, 'Continue'), () => go(3)]);
-    },
-    () => {
+      body.append(words.box);
+      moved(data.name.picture);
+      at([sign(ARROW, 'Continue'), forward]);
+    } },
+    { id: 'questions', title: 'Questions', show() {
       const results = [];
       const next = () => {
-        if (results.length === data.questions.length) return go(4);
+        if (results.length === data.questions.length) return forward();
         question(data.questions[results.length], () => { results.push(true); host.answered(data.questions[results.length - 1], true, results); next(); });
       };
       next();
-    },
-    () => {
+    } },
+    { id: 'keep', title: 'Remember', show() {
       const words = sentence(), send = (then) => () => host.done(data.id, null, then);
       words.say(data.keep);
-      body.append(words.box, shown(data.end));
+      body.append(words.box, shown(data.end), ...(data.more ? [make('div', 'more', make('h2', '', 'For grown-ups'), make('p', '', rich(data.more)))] : []));
       at(...[data.next && host.contents ? [sign(GRID, 'Contents'), send('contents'), 'tonal'] : null, data.next ? [sign(ARROW, `Next: ${data.next}`), send('next')] : [sign(CHECK, 'Done'), send('contents')]].filter(Boolean));
-    },
+    } },
   ];
 }
 
 // ---- A lesson ----
 
-const STEPS = ['Guess', 'Try it', 'What it is called', 'Questions', 'Remember'];
 let running = null;
 /** The page's height changed: where the page shows from its top. The host may want to know. */
 function changedHeight(top = false) { if (top) host.top?.(); }
@@ -1002,14 +1034,10 @@ function lesson(data) {
   bars.setAttribute('role', 'group');
   bars.setAttribute('aria-label', 'Steps');
   root.replaceChildren(bars, make('p', 'kicker', ''), body, foot);
-  const kicker = root.children[1];
+  const [, kicker] = root.children, speaker = data.young ? aloud.button() : null;
+  if (speaker) { const top = make('div', 'steps'); bars.replaceWith(top); top.append(bars, speaker.b); }
+  // Where the lesson is, and how far it has been, as places in `steps`.
   let step = 0, been = 0, guessed = null, results = null, stage = null, drawn = null;
-  const buttons = STEPS.map((name, i) => {
-    const b = button('', '', () => { if (i <= been && i !== step) go(i); });
-    b.setAttribute('aria-label', `Step ${i + 1}: ${name}`);
-    bars.append(b);
-    return b;
-  });
   /** The button at the foot: [words, act]. Without one, none: something else goes on. */
   const at = (...list) => {
     foot.replaceChildren(...list.map(([words, act, className]) => button(words, className ?? '', act)));
@@ -1020,28 +1048,30 @@ function lesson(data) {
     drawn?.stop?.();
     stage = drawn = null;
     for (const one of held.splice(0)) one.stop?.();
+    if (speaker) aloud.stop();
   };
-  running = { stop: leave };
+  running = { stop: leave, voice() { speaker?.show(); if (speaker) aloud.read(); } };
 
   root.classList.toggle('young', !!data.young);
   const held = [];
-  const pages = data.young ? youngPages({ data, body, at, go, hold: (stage, drawn) => held.push(stage, drawn) }) : [
-    // 1. A question before anything is explained. What is right comes at the third step.
-    () => {
+  // The steps in their order: { id, title, show }. None knows the one after it: on() goes there. Only go(id) names one.
+  const steps = data.young ? youngSteps({ data, body, at, on, hold: (stage, drawn) => held.push(stage, drawn) }) : [
+    // A question before anything is explained. What is right comes with the name.
+    { id: 'guess', title: 'Guess', show() {
       const list = make('div', 'options');
       data.guess.options.forEach((o, i) => {
         const b = button([make('span', '', rich(o))], guessed === i ? 'picked' : '', () => {
           guessed = i;
           for (const x of list.children) x.classList.toggle('picked', x === b);
-          at(['Try it out', () => go(1)]);
+          at(['Try it out', on]);
         });
         list.append(b);
       });
       body.append(make('p', 'big', rich(data.guess.ask)), ...(data.guess.code ? [program(data.guess.code)] : []), list, make('p', 'small', 'Take a guess. You will see in a moment.'));
-      if (guessed === null) at(); else at(['Try it out', () => go(1)]);
-    },
-    // 2. The drawing, and small tasks for it.
-    () => {
+      if (guessed === null) at(); else at(['Try it out', on]);
+    } },
+    // The drawing, and small tasks for it.
+    { id: 'try', title: 'Try it', show() {
       const box = make('div', 'stage'), controls = make('div', 'controls'), task = make('div', 'task');
       const list = data.move.tasks ?? [];
       body.append(make('p', '', rich(data.move.say)), box, controls, task);
@@ -1061,18 +1091,18 @@ function lesson(data) {
         task.className = 'task right';
         task.replaceChildren(make('div', '', make('p', '', rich(list[now].done))));
         if (!last) task.append(button('Next task', 'tonal', () => { now++; next(); }));
-        else at(['Continue', () => go(2)]);
+        else at(['Continue', on]);
       };
       task.setAttribute('aria-live', 'polite');
       stage = new Stage(box, controls, () => look());
       drawn = visuals[data.move.visual](stage, data.move.options ?? {}) ?? {};
       ready = true;
       next();
-      at(['Continue', () => go(2), list.length ? 'tonal' : '']);
+      at(['Continue', on, list.length ? 'tonal' : '']);
       window.learn = { stage, drawn, data }; // for the tests
-    },
-    // 3. The words and the formula for what was just seen.
-    () => {
+    } },
+    // The words and the formula for what was just seen.
+    { id: 'name', title: 'What it is called', show() {
       const n = data.name, g = data.guess, right = guessed === g.right;
       if (guessed !== null) {
         body.append(make('p', `verdict ${right ? 'd' : 'e'}`, make('b', '', right ? 'Your guess was right. ' : 'Your guess: '),
@@ -1087,36 +1117,43 @@ function lesson(data) {
         body.append(list);
       }
       if (n.more) for (const p of n.more) body.append(make('p', '', rich(p)));
-      at(['Continue', () => go(3)]);
-    },
-    // 4. Questions.
-    () => {
+      at(['Continue', on]);
+    } },
+    { id: 'questions', title: 'Questions', show() {
       const box = make('div');
       body.append(box);
       kicker.hidden = true;
-      questions(data.questions, box, (next) => at(...(next ? [next] : [])), (r) => { results = r; go(4); });
-    },
-    // 5. What to keep.
-    () => {
+      questions(data.questions, box, (next) => at(...(next ? [next] : [])), (r) => { results = r; on(); });
+    } },
+    // What to keep.
+    { id: 'keep', title: 'Remember', show() {
       const right = results?.filter(Boolean).length ?? 0, count = data.questions.length;
       body.append(make('p', 'keep', rich(data.keep)));
       if (results) body.append(make('p', 'small', `${right} of ${count} right at the first try. ${host.later ?? ''}`));
       const send = (then) => () => host.done(data.id, results, then);
       at(...[data.next && host.contents ? ['Contents', send('contents'), 'tonal'] : null, [data.next ? `Next: ${data.next}` : 'Done', send(data.next ? 'next' : 'contents')]].filter(Boolean));
-    },
+    } },
   ];
-  function go(i) {
+  const buttons = steps.map(({ id, title }, i) => {
+    const b = button('', '', () => { if (i <= been && i !== step) go(id); });
+    b.setAttribute('aria-label', `Step ${i + 1}: ${title}`);
+    bars.append(b);
+    return b;
+  });
+  function on() { go(steps[step + 1].id); }
+  function go(id) {
+    const i = steps.findIndex((s) => s.id === id);
     leave();
     [step, been] = [i, Math.max(been, i)];
     buttons.forEach((b, k) => { b.className = k === step ? 'now' : k <= been ? 'been' : ''; b.disabled = k > been; if (k === step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     kicker.hidden = !!data.young;
-    kicker.textContent = STEPS[i];
+    kicker.textContent = steps[i].title;
     body.replaceChildren();
-    pages[i]();
+    steps[i].show();
     changedHeight(true);
   }
   running.go = go;
-  go(0);
+  go(steps[0].id);
   return running;
 }
 
@@ -1146,8 +1183,11 @@ function practice(data) {
  * - practiced(ids, results): a practice ended.
  * - answered(question, right, results): one question was answered, with all results up to here. For those who leave before the end.
  * - top(): show the page from its top. later: what is said after the results. contents: whether the end has a button for them.
+ * - canSpeak: whether there is a voice. Without one a lesson has no button for it. voiceChanged() tells the lesson that it is another now.
+ * - speak(text), hush(): reads a plain English text aloud, in place of the one before, and stops. Nothing may be sent anywhere for it.
+ * - reading: whether the person has turned the voice on. The lesson sets it, and the host may keep it.
  */
-const host = { done() {}, practiced() {}, answered() {}, contents: true, later: '' };
+const host = { done() {}, practiced() {}, answered() {}, contents: true, later: '', canSpeak: false, reading: false };
 
 /** How far [color] stands out from [card], as WCAG counts it: 1 to 21. Words need 4.5. Both are [r, g, b], 0 to 255. */
 function contrast(color, card) {
@@ -1179,6 +1219,7 @@ function readable() {
 const recolor = () => { readable(); for (const draw of themed) draw(); };
 if (typeof document !== 'undefined') {
   readable();
+  for (const type of ['pointerup', 'keydown']) document.addEventListener(type, () => aloud.touch(), true);
   new MutationObserver(recolor).observe(document.head, { childList: true, characterData: true, subtree: true });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
 }

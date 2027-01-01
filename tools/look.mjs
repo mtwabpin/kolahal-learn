@@ -7,6 +7,7 @@
 //   --light, --dark     one theme only. Without it, both
 //   --out <folder>      where the pictures go: <lesson>-<theme>.png, all steps side by side. Without it, no pictures
 //   --quick             no pictures, one width
+//   --say               what a voice reads in lessons for small children, in order: read it aloud yourself
 //
 // Exit status: 0 when every lesson is fine, 1 when one isn't.
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -31,12 +32,14 @@ const BASE = `--font:system-ui,sans-serif;--mono:monospace;--text-size:16px}html
 body{margin:0;padding:16px;overflow-wrap:break-word}h1,h2,h3{font-weight:500}img,svg,canvas{max-width:100%}button{background:var(--accent);color:var(--on-accent);border:0;border-radius:24px;font:inherit;min-height:48px;padding:0 20px}input[type=range]{width:100%;min-height:48px;margin:0}`;
 const page = (theme, data, file, is3d) => `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${pathToFileURL(join(ROOT, 'lessons'))}/">
 <style>:root{${Object.entries(THEMES[theme]).map(([k, v]) => `--${k}:${v}`).join(';')};color-scheme:${theme};${BASE}</style><link rel="stylesheet" href="kit.css"><div id="lesson"></div>
-<script src="kit.js"></script>${is3d ? '<script src="solid.js"></script>' : ''}<script src="${file}.js"></script><script>const DATA=${JSON.stringify(data).replace(/</g, '\\u003c')};lesson(DATA)</script>`;
+<script src="kit.js"></script>${data.young ? '<script src="young.js"></script>' : ''}${is3d ? '<script src="solid.js"></script>' : ''}<script src="${file}.js"></script><script>const DATA=${JSON.stringify(data).replace(/</g, '\\u003c')};
+${data.young ? `const SAID=[];Object.assign(host,{canSpeak:true,reading:${theme === 'dark'},speak:(t)=>SAID.push(t)});aloud.touched=true;` : ''}lesson(DATA)</script>`;
 
 /** What can be seen to be wrong on the page as it is now: a list of lines. */
 const LOOK = `(() => {
   const out = [], tall = document.body.getBoundingClientRect().height, wide = document.documentElement.scrollWidth;
   if (tall > 1190) out.push('is ' + Math.round(tall) + ' px tall: a card shows 1200');
+  if (/\\[object /.test(document.getElementById('lesson').innerText)) out.push('shows something that is no text: ' + /.*\\[object .*/.exec(document.getElementById('lesson').innerText)[0].slice(0, 60));
   if (wide > innerWidth + 1) out.push('is wider than the page by ' + (wide - innerWidth) + ' px');
   for (const stage of document.querySelectorAll('.stage')) {
     const s = stage.getBoundingClientRect();
@@ -51,7 +54,8 @@ const LOOK = `(() => {
   }
   for (const b of document.querySelectorAll('#lesson button')) {
     const r = b.getBoundingClientRect();
-    if (r.width && b.closest('#steps') === null && (r.height < 47 || r.width < 47)) out.push('the button "' + (b.textContent || b.ariaLabel) + '" is ' + Math.round(r.width) + ' by ' + Math.round(r.height) + ' px: 48 at least');
+    const least = b.closest('.young') ? 64 : 48;
+    if (r.width && b.closest('#steps') === null && (r.height < least - 1 || r.width < least - 1)) out.push('the button "' + (b.textContent || b.ariaLabel) + '" is ' + Math.round(r.width) + ' by ' + Math.round(r.height) + ' px: ' + least + ' at least');
     if (b.scrollWidth > b.clientWidth + 1) out.push('the words of the button "' + b.textContent + '" are cut off');
   }
   for (const f of document.querySelectorAll('.formula, .ask')) if (f.scrollWidth > f.clientWidth + 1) out.push('a formula is ' + (f.scrollWidth - f.clientWidth) + ' px wider than its card: ' + f.textContent.slice(0, 60));
@@ -96,32 +100,43 @@ try {
       writeFileSync(file, page(theme, data, lesson.move.visual, solid(lesson)));
       try {
         await b.open(pathToFileURL(file).href);
-        await look('step 1');
+        // A lesson for small children begins with the drawing.
+        const move = lesson.young ? 'step 1' : 'step 2';
+        if (!lesson.young) await look('step 1');
         if (width < 340) for (const line of await b.js(WORDS)) wrong('words', line);
-        await click('.options button:first-child');
-        await click('.foot button:last-child');
+        if (!lesson.young) {
+          await click('.options button:first-child');
+          await click('.foot button:last-child');
+        }
         await sleep(solid(lesson) ? 500 : 120);
-        await look('step 2');
+        await look(move);
         for (const [i, t] of lesson.move.tasks.entries()) {
           const can = await b.js(`[typeof learn.drawn.checks?.[${JSON.stringify(t.check)}], typeof learn.drawn.solve?.[${JSON.stringify(t.check)}]].join()`);
-          if (can !== 'function,function') { wrong('step 2', `the drawing needs checks.${t.check} and solve.${t.check}`); continue; }
-          if (await b.js(`document.querySelector('.task').classList.contains('right')`)) wrong('step 2', `task ${i + 1} is done before anything was moved`);
+          if (can !== 'function,function') { wrong(move, `the drawing needs checks.${t.check} and solve.${t.check}`); continue; }
+          if (await b.js(`document.querySelector('.task').classList.contains('right')`)) wrong(move, `task ${i + 1} is done before anything was moved`);
           await b.js(`void learn.drawn.solve[${JSON.stringify(t.check)}]()`);
           await sleep(solid(lesson) ? 200 : 60);
-          if (!await b.js(`document.querySelector('.task').classList.contains('right')`)) wrong('step 2', `task ${i + 1} isn't done after solve.${t.check}()`);
-          await look(`step 2, task ${i + 1} done`);
-          if (lesson.young) { if (i + 1 < lesson.move.tasks.length) await click('.foot button:last-child'); } else if (i + 1 < lesson.move.tasks.length && await b.js(`!!document.querySelector('.task button')`)) await click('.task button');
+          if (!await b.js(`document.querySelector('.task').classList.contains('right')`)) wrong(move, `task ${i + 1} isn't done after solve.${t.check}()`);
+          await look(`${move}, task ${i + 1} done`);
+          // The next task, as it begins: what it marks is seen only then.
+          if (lesson.young) { if (i + 1 < lesson.move.tasks.length) { await click('.foot button:last-child'); await look(`${move}, task ${i + 2}`); } } else if (i + 1 < lesson.move.tasks.length && await b.js(`!!document.querySelector('.task button')`)) await click('.task button');
         }
         await click('.foot button:last-child');
-        await look('step 3');
+        await look(lesson.young ? 'step 2' : 'step 3');
         await click('.foot button:last-child');
         for (const [i, q] of lesson.questions.entries()) {
-          if (i === 0 || i === 1) await look(`question ${i + 1}`);
+          if (i === 0 || i === 1 || lesson.young) await look(`question ${i + 1}`);
           if (lesson.young) {
             // First a wrong one, to see what a child is told then.
-            if (q.options) { await click(`.options button[data-option="${(q.right + 1) % q.options.length}"]`); if (i === 0) await look(`question ${i + 1}, a wrong one`); await click(`.options button[data-option="${q.right}"]`); } else {
+            if (q.options) {
+              for (let k = 1; k < q.options.length; k++) { await click(`.options button[data-option="${(q.right + k) % q.options.length}"]`); if (k === 1) await look(`question ${i + 1}, a wrong one`); }
+              await click(`.options button[data-option="${q.right}"]`);
+            } else {
               await click('.foot button:last-child');
+              if (await b.js(`document.querySelector('.task').classList.contains('right')`)) { wrong(`question ${i + 1}`, 'is right before anything was moved'); await click('.foot button:last-child'); continue; }
               await look(`question ${i + 1}, a wrong one`);
+              const can = await b.js('typeof learn.drawn.solve?.right');
+              if (can !== 'function') throw new Error(`question ${i + 1}: the drawing needs checks.right and solve.right`);
               await b.js(`void learn.drawn.solve.right()`);
               await click('.foot button:last-child');
             }
@@ -140,7 +155,12 @@ try {
           if (i === 0) await look(`question ${i + 1}, answered`);
           await click('.foot button:last-child');
         }
-        await look('step 5');
+        await look(lesson.young ? 'step 4' : 'step 5');
+        if (lesson.young && theme === 'dark') {
+          const said = await b.js('SAID');
+          for (const t of said) if (/[^\p{L}\p{N}\s.,:?'’-]/u.test(t)) wrong('voice', `can't say "${t}"`);
+          if (flag('--say')) console.log(`\n${lesson.title}\n  ${said.join('\n  ')}`);
+        }
         if (!lesson.young) {
         // The questions for practice, for their formulas and their height.
         await b.js(`void practice({ questions: DATA.practice })`);
@@ -155,15 +175,16 @@ try {
       } catch (e) { wrong('', e.message.split('\n').slice(0, 3).join(' ')); }
       for (const e of b.errors) wrong('error', e.split('\n').slice(0, 3).join(' '));
       if (out && pictures.length) {
-        // All steps side by side, made by the browser itself.
-        const sheet = `<!doctype html><body style="margin:0;padding:8px;background:#777;display:flex;gap:8px;align-items:flex-start;width:max-content">${pictures.map((p) => `<img style="width:${width}px" src="data:image/png;base64,${p}">`).join('')}`;
+        // All steps side by side, or in two rows or three when there are many, made by the browser itself.
+        const across = pictures.length > 12 ? Math.ceil(pictures.length / Math.ceil(pictures.length / 7)) : pictures.length, wide = (width + 8) * across + 8;
+        const sheet = `<!doctype html><body style="margin:0;padding:8px;background:#777;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;box-sizing:border-box;width:${wide}px">${pictures.map((p) => `<img style="width:${width}px" src="data:image/png;base64,${p}">`).join('')}`;
         writeFileSync(file, sheet);
-        await b.size((width + 8) * pictures.length + 8, 900, 1);
+        await b.size(wide, 900, 1);
         await b.open(pathToFileURL(file).href);
         const h = Math.ceil(await b.js('document.body.scrollHeight'));
         mkdirSync(out, { recursive: true });
         const name = join(out, `${lesson.id}-${theme}.png`);
-        writeFileSync(name, await b.picture({ x: 0, y: 0, width: (width + 8) * pictures.length + 8, height: h }));
+        writeFileSync(name, await b.picture({ x: 0, y: 0, width: wide, height: h }));
         sheets.push(name);
       }
       (await import('node:fs')).rmSync(file, { force: true });

@@ -15,6 +15,7 @@ import { browser, sleep } from './chrome.mjs';
 import { ROOT, courses, solid } from './data.mjs';
 
 const WANTED = {
+  'first/clock': 'clock-two-rounds',
   'math/algebra': 'equation-as-balance', 'math/trigonometry': 'trig-sine-wave', 'math/derivatives': 'growing-square', 'math/integrals': 'area-between',
   'physics/forces': 'friction-crate', 'biology/cells': 'cell-parts', 'programming/basics': 'loop-turtle', 'programming/copy-on-write': 'cow-tree',
   'engineering-physics/damping': 'damping-two-pendulums', 'engineering-physics/interference': 'interference-newtons-rings',
@@ -79,12 +80,13 @@ let bad = 0;
 try {
   for (const l of list) {
     writeFileSync(file, `<!doctype html><meta charset="utf-8"><base href="${pathToFileURL(join(ROOT, 'lessons'))}/"><style>${css()}</style><link rel="stylesheet" href="kit.css"><div id="lesson"></div>
-<script src="kit.js"></script><script src="${l.move.visual}.js"></script><script>lesson(${JSON.stringify(l).replace(/</g, '\\u003c')}).go(1)</script>`);
+<script src="kit.js"></script>${l.young ? '<script src="young.js"></script>' : ''}<script src="${l.move.visual}.js"></script><script>lesson(${JSON.stringify(l).replace(/</g, '\\u003c')}).go(${l.young ? 0 : 1})</script>`);
     try {
       b.errors.length = 0;
       await b.size(400, 800, 1);
       await b.open(pathToFileURL(file).href);
       await sleep(100);
+      if (l.young) await b.js(`learn.drawn.begin?.(${JSON.stringify(l.move.tasks.at(-1).check)})`);
       await b.js(`void learn.drawn.solve[${JSON.stringify(l.move.tasks.at(-1).check)}]()`);
       await sleep(150);
       const text = (await b.js(TAKE)).replace(/\bid="([^"]+)"/g, `id="p-${l.id}-$1"`).replace(/url\((?:&quot;|["'])?#([^)"'&]+)(?:&quot;|["'])?\)/g, `url(#p-${l.id}-$1)`).replace(/\b(xlink:href|href)="#/g, `$1="#p-${l.id}-`);

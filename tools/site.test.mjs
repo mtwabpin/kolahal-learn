@@ -66,7 +66,8 @@ test('each lesson has its page, its data and its words', () => {
     const html = readFileSync(join(out, key, 'index.html'), 'utf8'), data = JSON.parse(readFileSync(join(out, 'data', `${key}.json`), 'utf8'));
     is.ok(html.includes(words(written[key])), key);
     is.equal(data.solid, solid);
-    is.equal(data.files.length, solid ? 3 : 2);
+    is.equal(data.files.length, 2 + (solid ? 1 : 0) + (data.young ? 1 : 0));
+    is.equal(data.files.some((f) => /\/young\./.test(f)), !!data.young, key);
     for (const file of data.files) is.ok(existsSync(join(out, file)), `${key}: ${file}`);
   }
 });
@@ -87,4 +88,11 @@ test('texts can be read in both themes', () => {
     }
     is.ok(contrast(channels(t['on-accent']), channels(t.accent)) >= 4.5, `${name}: on-accent`);
   }
+});
+test('first steps come first, and the home page is about the school subjects', () => {
+  const html = readFileSync(join(out, 'index.html'), 'utf8');
+  is.match(html, /class="card subject of-(\w+)/);
+  is.equal(/class="card subject of-([\w-]+)/.exec(html)[1], 'first');
+  is.doesNotMatch(/<h1>([^<]*)/.exec(html)[1], /first steps/i);
+  is.match(html, /grades 1 and 2/);
 });

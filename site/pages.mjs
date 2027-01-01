@@ -73,12 +73,12 @@ const list = (names) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} an
 const items = (chapter, from, now) => `<ol class="items">${chapter.lessons.map((l, i) => `<li><a class="item" href="${from}${l.id}/" data-lesson="${l.id}"${l === now ? ' aria-current="page"' : ''}><span class="mark"><span>${i + 1}</span>${icon('done')}</span><span class="what"><span class="title">${escape(bare(l.title))}</span>${now ? '' : ` <span class="dim">${escape(bare(l.about))}</span>`}</span>${now ? '' : ` <span class="dim time">${l.minutes} min</span>`}</a></li>`).join('')}</ol>`;
 
 export function home({ courses, pictures, first }) {
-  // The subjects for engineers are one word here. The cards below name each.
-  const names = [...new Set(courses.map((c) => (c.id.startsWith('engineering') ? 'engineering' : c.title.toLowerCase())))];
+  // The subjects for engineers are one word here, and the first steps have a sentence of their own. The cards below name each.
+  const young = courses.find((c) => c.id === 'first'), names = [...new Set(courses.filter((c) => c !== young).map((c) => (c.id.startsWith('engineering') ? 'engineering' : c.title.toLowerCase())))];
   return `<div class="hello">
 <div class="intro">
 <h1>Lessons in ${list(names)}</h1>
-<p class="lead">Each takes a few minutes: you guess, move a drawing, and answer some questions. It is free, and there is no account.</p>
+<p class="lead">Each takes a few minutes: you guess, move a drawing, and answer some questions. It is free, and there is no account.${young ? ` For grades 1 and 2 there are first steps, with pictures and few words.` : ''}</p>
 </div>
 <section class="again" aria-label="Where you were"></section>
 ${first ? `<section class="try" data-key="${first.key}" data-url="${first.url}">
@@ -148,10 +148,11 @@ export const about = ({ courses }) => `<div class="page-head"><h1>About</h1></di
 <div class="card part prose">
 <h2>How a lesson works</h2>
 <p>A lesson has five steps. You guess an answer. You move a drawing until something happens. Then you read what it is called, answer a few questions, and keep one sentence.</p>
+<p>First steps, for grades 1 and 2, are shorter: a child moves a drawing, and answers by choosing a picture or by moving something. Each step is one sentence. Where the browser has a voice for it, a button with a speaker reads the sentences aloud.</p>
 <h2>How the review works</h2>
-<p>A question from a lesson comes back a day later. When your first answer is right, it comes back after 3 days, then after 7, 16, 35 and 90. After a wrong answer it starts again with the next day. A review has 10 questions at most.</p>
+<p>A question from a lesson comes back a day later. When your first answer is right, it comes back after 3 days, then after 7, 16, 35 and 90. After a wrong answer it starts again with the next day. A review has 10 questions at most. First steps don't come back.</p>
 <h2>What is kept</h2>
-<p>Your progress is stored in this browser, and nowhere else. This website has no accounts, no cookies and no tracking, and its pages load nothing from other websites. When you clear the browser's data, your progress is gone too. You can <a href="../you/">export it as a file</a> before.</p>
+<p>Your progress is stored in this browser, and nowhere else. This website has no accounts, no cookies and no tracking, and its pages load nothing from other websites. Sentences are read aloud only by a voice that the browser says is on your device, so they aren't sent anywhere. When you clear the browser's data, your progress is gone too. You can <a href="../you/">export it as a file</a> before.</p>
 <h2>Without a connection</h2>
 <p>Pages you have opened work without a connection. In the browser's menu you can add the website to your home screen.</p>
 <h2>In Kolahal</h2>

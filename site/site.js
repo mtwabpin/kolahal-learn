@@ -1,5 +1,5 @@
 // The website around the lessons: from page to page without loading again, what a person has done, the review, the search.
-// tools/site.mjs puts shared/progress.js before this in one file, and gives the names of the two lists ('LIST' and 'WORDS').
+// tools/site.mjs puts shared/progress.js and site/voice.js before this in one file, and gives the names of the two lists ('LIST' and 'WORDS').
 // The kit (lessons/kit.js) is loaded by the first page that shows a lesson.
 (() => {
 const root = document.documentElement, $ = (s, from = document) => from.querySelector(s), $$ = (s, from = document) => [...from.querySelectorAll(s)];
@@ -33,6 +33,7 @@ const mixed = (list) => { const l = [...list]; for (let i = l.length - 1; i > 0;
 //   kolahal-learn:<id>        what one has done: { done: { lesson: day }, states: { "lesson:0": { step, due } }, days: [day], last, at }
 //                             last is the lesson done last, and at the one that was begun
 //   kolahal-learn:theme       light or dark. Without it, the system's
+//   kolahal-learn:voice       there when lessons for small children are read aloud
 //   kolahal-learn:back        there when the learner has done or begun something: the first page looks at it before it is drawn
 
 const KEY = 'kolahal-learn:', memory = {};
@@ -108,6 +109,7 @@ const subjectOf = (l) => l.key.split('/')[0], chapterOf = (l) => l.key.slice(0, 
 // ---- Between the kit and the site ----
 
 let hooked = false, answered = null;
+const voice = reader(window.speechSynthesis, window.SpeechSynthesisUtterance, navigator.language, () => { if (hooked) voiceChanged(); });
 /** Each answer is kept as it is given, so that nothing is lost when a person leaves before the last button. */
 function hook() {
   hooked = true;
@@ -117,6 +119,8 @@ function hook() {
     const top = $('.sheet')?.getBoundingClientRect().top ?? 0;
     if (top < 0) scrollBy(0, top);
   };
+  Object.defineProperties(host, { canSpeak: { get: () => voice.can }, reading: { get: () => !!kept.get('voice'), set(on) { if (on) kept.set('voice', '1'); else kept.drop('voice'); } } });
+  Object.assign(host, { speak: voice.speak, hush: voice.hush });
 }
 /** What of the kit is still running ends with its page. */
 function leave() {
@@ -260,7 +264,7 @@ const PAGES = {
     state.textContent = 'Nothing is left for today.';
     const days = [...later.reduce((m, s) => m.set(s.due, [...(m.get(s.due) ?? []), s]), new Map())].slice(0, 4);
     rest.append(el('section', { class: 'card' }, el('h2', {}, 'Coming up'), el('ul', { class: 'days' }, days.map(([day, l]) => el('li', {}, el('span', {}, when(day)), el('span', { class: 'dim' }, many(l.length, 'question')))))));
-    const chapters = [...new Set(all.filter((l) => l.id in r.done).map(chapterOf))];
+    const chapters = [...new Set(all.filter((l) => l.id in r.done && l.questions).map(chapterOf))];
     rest.append(el('section', {}, el('h2', {}, 'Practice a chapter'), el('p', { class: 'dim' }, 'Some questions from the lessons you have done.'), el('div', { class: 'pick' }, chapters.map((c) => {
       const mine = all.filter((l) => chapterOf(l) === c && l.id in r.done);
       return el('button', { type: 'button', onclick: () => practiceFrom(mine) }, el('span', { class: 'what' }, el('span', {}, mine[0].chapter), el('span', { class: 'dim' }, mine[0].subject)), icon(NEXT));
@@ -425,7 +429,7 @@ function learners() {
     });
   }
 }
-const fresh = (p) => { let id; do id = Math.random().toString(36).slice(2, 8); while (!id || /^(people|theme|back)$/.test(id) || p.list.some((x) => x.id === id)); return id; };
+const fresh = (p) => { let id; do id = Math.random().toString(36).slice(2, 8); while (!id || /^(people|theme|back|voice)$/.test(id) || p.list.some((x) => x.id === id)); return id; };
 function open(box) {
   document.body.append(box);
   box.addEventListener('close', () => box.remove());
@@ -542,7 +546,8 @@ addEventListener('popstate', () => {
   if (location.pathname === path && location.hash) { path = location.pathname; return; }
   go(location.href, true);
 });
-addEventListener('pagehide', () => history.replaceState({ ...history.state, n: place, y: scrollY }, ''));
+addEventListener('pagehide', () => { voice.hush(); history.replaceState({ ...history.state, n: place, y: scrollY }, ''); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) voice.hush(); });
 // Another tab changed what is kept.
 addEventListener('storage', (e) => { if (!e.key || e.key.startsWith(KEY)) { flag(); mark().catch(() => {}); if (root.dataset.page === 'you') learners(); } });
 
