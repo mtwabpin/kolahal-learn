@@ -1,0 +1,916 @@
+{
+  "id": "many-servers",
+  "title": "Sharing the work",
+  "about": "Who gets the next request, and where each thing is kept, with more than one server",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "servers-in-turn",
+      "title": "In turn, or to the emptiest?",
+      "about": "Give nine requests to three servers",
+      "minutes": 4,
+      "plain": "Load balancing",
+      "also": [
+        "load balancer",
+        "round robin",
+        "least connections",
+        "reverse proxy",
+        "several web servers",
+        "scheduling",
+        "makespan"
+      ],
+      "needs": [
+        "stack-and-queue"
+      ],
+      "guess": {
+        "ask": "A shop has three checkouts. People are sent to them in turn: 1, 2, 3, 1, 2, 3. Is the wait the same at all three?",
+        "options": [
+          "Yes, each gets the same number of people",
+          "No, the full carts can all end up at one of them",
+          "Yes, if all cashiers are equally fast"
+        ],
+        "right": 1,
+        "then": "The number of people is the same, but not the work. Whoever stands behind three full carts waits a long time."
+      },
+      "move": {
+        "visual": "computers-servers-in-turn",
+        "say": "Nine requests come at once. Pull the first one down to a server, then the next. [b:Long ones] take 6 s, [a:short ones] 1 s.",
+        "tasks": [
+          {
+            "check": "turn",
+            "ask": "Give them out in turn: A, B, C, A, B, C, until all are given.",
+            "done": "Three requests for each. But one server has 18 s of work, and the others have 3 s."
+          },
+          {
+            "check": "least",
+            "ask": "Start again. Give each one to the server with the least to do.",
+            "done": "Nobody has more than 9 s of work now, and it was 18 s before."
+          },
+          {
+            "check": "plan",
+            "ask": "You can see what is coming. Can all be done after 8 s?",
+            "done": "One long and two short ones for each. To plan like this, one has to know what is still to come."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "What gives requests out to several servers is a **load balancer**. Its plainest rule is **in turn**. Then each server gets the same number of requests, but not the same work.",
+          "Requests differ: one reads a line, another one searches through everything. Here every third one was long, so with three servers all long ones met at the same place.",
+          "The other rule gives each request to the server with the **least to do**. It knows nothing about the future, so it doesn't always find the best plan. But it never gives more work to a server while another one has less to do."
+        ],
+        "formula": "\\d{\\text{even}} = \\frac{\\text{all work}}{\\text{servers}} = \\frac{24}{3} = 8",
+        "terms": [
+          [
+            "Load balancer",
+            "A program or a device that gives requests out to several servers"
+          ],
+          [
+            "In turn",
+            "Also called round robin: one after the other, then again from the start"
+          ]
+        ],
+        "more": [
+          "In the drawing it is known how long each request takes. A real balancer often can't know. Many choose the server with the fewest unfinished requests. But that number doesn't say how long each will take, and one of many balancers counts only its own. In some large data centers this was about as uneven as in turn.",
+          "For $m$ servers, giving each job to the one with the least work takes at most $2 - \\frac{1}{m}$ times as long as the best plan (Graham, 1966). When all requests are alike and all servers equally fast, in turn is as good, and needs no counting."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Six requests take 5, 1, 1, 5, 1 and 1 seconds. They are given to three servers in turn, all at once. After how many seconds is the last one done?",
+          "number": 10,
+          "unit": "s",
+          "hint": "Which two requests does the first server get?",
+          "why": "The first server gets requests 1 and 4: 5 + 5 = 10 s. The others are done after 2 s."
+        },
+        {
+          "ask": "Six requests take 5, 1, 1, 5, 1 and 1 seconds and come in this order, all at once. Each goes to the one of three servers that has the least to do. After how many seconds is the last one done?",
+          "number": 6,
+          "unit": "s",
+          "hint": "Where does the second long one go, when the servers have 5, 1 and 1 s?",
+          "why": "The second long one goes to a server with 1 s, which makes 6 s. The last two short ones go to the third server, which then has 3 s."
+        },
+        {
+          "ask": "When is giving requests out in turn a good rule?",
+          "options": [
+            "When all requests take about equally long",
+            "When every second request is a long one",
+            "When one of the servers is much slower"
+          ],
+          "right": 0,
+          "why": [
+            "Then the same number is also the same work, as long as the servers are equally fast.",
+            "With an even number of servers, half of them would get all the long ones.",
+            "It would get as many as the others, and its line would grow."
+          ]
+        },
+        {
+          "ask": "A load balancer sends each request to the server with the fewest unfinished ones. One server finishes its requests twice as fast as the others. What happens when there is a lot to do?",
+          "options": [
+            "It gets more requests than the others",
+            "It gets the same number as the others",
+            "It gets fewer requests, as its line is short"
+          ],
+          "right": 0,
+          "why": [
+            "It finishes sooner, so it has the fewest unfinished ones more often. Nobody has to tell the balancer that it is fast.",
+            "That would be so in turn. Here each request looks for the server with the fewest.",
+            "A short line is the reason to be chosen."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "24 requests come at once and go to 4 servers in turn. Every fourth one takes 10 s, all others 1 s. How many seconds of work does the busiest server get?",
+          "number": 60,
+          "unit": "s",
+          "hint": "How many requests does each server get?",
+          "why": "Each gets 24 ÷ 4 = 6. Every fourth request goes to the same server, so that one has 6 long ones: 60 s."
+        },
+        {
+          "ask": "6 requests take 10 s and 18 take 1 s. If the work were shared evenly among 4 servers, how many seconds would each have?",
+          "number": 19.5,
+          "unit": "s",
+          "hint": "First add up all the work.",
+          "why": "6 · 10 + 18 · 1 = 78 s, and 78 ÷ 4 = 19.5 s."
+        },
+        {
+          "ask": "Jobs of 3, 3, 2, 2 and 2 seconds come in this order. Each goes to the one of two servers that has less to do. After how many seconds is the last one done?",
+          "number": 7,
+          "unit": "s",
+          "hint": "After four jobs both servers have the same.",
+          "why": "3 and 3, then 5 and 5, and the last one makes 7 s. The best plan takes 6 s, with both long ones at one server, but for it one has to know what comes."
+        },
+        {
+          "ask": "A balancer learns only once a second how full each server is. Within that second 100 requests come. All go to the one that was the emptiest. What happens?",
+          "options": [
+            "That server becomes the fullest",
+            "All servers stay equally full",
+            "The requests wait until there is news"
+          ],
+          "right": 0,
+          "why": [
+            "The news is old after the first few requests, and all 100 act on it. So it helps if a balancer counts what it has sent out itself.",
+            "For this they would have to be spread, and they all go to one.",
+            "They are given out at once, by what was known."
+          ]
+        },
+        {
+          "ask": "One of three servers doesn't answer any more. What should the load balancer do?",
+          "options": [
+            "Leave it out until it answers again",
+            "Go on in turn, so that it stays fair",
+            "Send each request to all three"
+          ],
+          "right": 0,
+          "why": [
+            "So many balancers check every few seconds whether each server still answers. The other two have to be strong enough for all the work.",
+            "Then every third request would get no answer.",
+            "That is three times the work for the same answers."
+          ]
+        },
+        {
+          "ask": "Which of these numbers says best how busy a server is at this moment?",
+          "options": [
+            "How many requests it hasn't finished",
+            "How many requests it got since the morning",
+            "How many servers there are"
+          ],
+          "right": 0,
+          "why": [
+            "It grows when the server can't keep up, for whatever reason. Still, it doesn't say how long each of them will take.",
+            "It may have finished all of them long ago.",
+            "That says nothing about a single one."
+          ]
+        }
+      ],
+      "keep": "The same number of requests isn't the same work. Giving the next one to the server with the least to do keeps the work more even.",
+      "sources": [
+        "Site Reliability Engineering (sre.google/sre-book), chapter 20, Load Balancing in the Datacenter",
+        "R. L. Graham, Bounds for Certain Multiprocessing Anomalies, Bell System Technical Journal 45 (1966)"
+      ]
+    },
+    {
+      "id": "servers-two-picks",
+      "title": "Two picks at random",
+      "about": "Ask two servers, and the long lines are gone",
+      "minutes": 5,
+      "plain": "The power of two choices",
+      "also": [
+        "two random choices",
+        "random load balancing",
+        "supermarket model",
+        "shortest queue",
+        "balls into bins",
+        "p2c"
+      ],
+      "needs": [
+        "servers-in-turn",
+        "and-or-not"
+      ],
+      "guess": {
+        "ask": "A shop has a hundred checkouts, and you can't see how long the lines are. You may look at two, picked at random, and take the shorter line. Everybody does so. Does it help?",
+        "options": [
+          "Hardly: two of a hundred is almost nothing",
+          "A lot: the long lines all but disappear",
+          "No, it only moves the long lines elsewhere"
+        ],
+        "right": 1,
+        "then": "A long line only gets longer when somebody happens to look at two long ones. That is rare."
+      },
+      "move": {
+        "visual": "computers-servers-two-picks",
+        "say": "Each column is the line at one of 100 servers. A new request picks some at random and joins the shortest line. Pull the [e:point] to let it ask more of them.",
+        "tasks": [
+          {
+            "check": "two",
+            "ask": "Let each request ask 2 servers, and wait a moment.",
+            "done": "The towers are gone. Before, the longest lines had dozens of requests, now it is a handful."
+          },
+          {
+            "check": "all",
+            "ask": "Now let each ask all 100.",
+            "done": "Still shorter, but the large step was from one to two."
+          },
+          {
+            "check": "one",
+            "ask": "Go back to 1, and wait until the towers are there again.",
+            "done": "The towers are back, by chance alone: all servers are equally fast, and in the long run each is picked equally often."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Where there are many balancers, none of them knows how full all servers are. Picking **one** at random needs no knowledge, but by chance some get many requests close together, and long lines are slow to shrink.",
+          "With **two** picks, a request joins a long line only if both are long. If 1 server in 10 has a long line, that happens in 1 of 100 cases.",
+          "Below is the percentage of servers with at least 1, 2, 3, 4, 5 requests. With one pick, each is 0.9 times the one before. With two, both have to be that full, so the one before is **squared** first."
+        ],
+        "formula": [
+          "\\a{\\text{one pick: }} \\text{90, 81, 73, 66, 59%}",
+          "\\d{\\text{two picks: }} \\text{90, 73, 48, 21, 4%}"
+        ],
+        "terms": [
+          [
+            "0.9",
+            "How busy the servers are: 90% of the time"
+          ],
+          [
+            "Squared",
+            "Times itself: $0.9^2 = 0.81$, and 0.9 times that is 0.73"
+          ]
+        ],
+        "more": [
+          "The drawing is a simulation with random times. The percentages are for very many servers, and 100 come close.",
+          "For $k$ requests in one go: $0.9^k$ with one pick. With two, the exponent is $2^k - 1$ in place of $k$: 31 for 5 requests.",
+          "Asking all costs 100 questions for each request. And with one list that is a little old, many balancers would all choose the same server. Where all requests can wait in one place, one line for all is better still: \"[[queue-lines]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "1 in 10 servers has a long line. A request picks two at random, one pick independent of the other. With what chance, in percent, do both have a long line?",
+          "number": 1,
+          "unit": "%",
+          "hint": "Both have to happen: multiply.",
+          "why": "0.1 · 0.1 = 0.01, which is 1%. With one pick it was 10%."
+        },
+        {
+          "ask": "Each request should go to a server with a short line, and there are 1000 servers. Why doesn't it ask all of them how long their lines are?",
+          "options": [
+            "That is 1000 questions for a single request",
+            "The answer would be worse than with two",
+            "Servers can't say how long their line is"
+          ],
+          "right": 0,
+          "why": [
+            "With many requests the questions alone could keep the servers busy. Two questions bring most of the gain.",
+            "It would be a little better, but it costs far too much.",
+            "They can. Two of them are asked, after all."
+          ]
+        },
+        {
+          "ask": "Many servers are busy half of the time, and each request picks one at random. So 50% of them have at least 1 request, and for each request more the share is half as large. What percentage of the servers has at least 3?",
+          "number": 12.5,
+          "unit": "%",
+          "hint": "Go from 1 to 2 requests, then from 2 to 3.",
+          "why": "50%, 25%, 12.5%. If each request took the better of two picks, it would be less than 1%."
+        },
+        {
+          "ask": "Each request picks one server at random, and each server has the same chance. Why are there long lines all the same?",
+          "options": [
+            "By chance some get several requests close together",
+            "Some servers are picked more often in the long run",
+            "The servers get slower the longer they run"
+          ],
+          "right": 0,
+          "why": [
+            "Over a year it evens out, but a line forms in seconds. When servers are busy most of the time, it takes a long time to go away.",
+            "In the long run each gets the same share.",
+            "Long lines come up even when all servers keep the same speed."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Servers are busy 80% of the time, and each request takes the better of two picked at random. Then the share of servers with at least 2 requests is $0.8 \\cdot 0.8^2$. What is it in percent? Round to a whole number.",
+          "number": 51,
+          "within": 0.5,
+          "unit": "%",
+          "hint": "Square 0.8 first.",
+          "why": "0.8 · 0.8 = 0.64, and 0.8 · 0.64 = 0.512, about 51%. With one pick it is 64%."
+        },
+        {
+          "ask": "500 requests come in a second. Each asks two servers how full they are. How many questions is that in a second?",
+          "number": 1000,
+          "hint": "Two for each request.",
+          "why": "500 · 2 = 1000. If each asked all of 100 servers, it would be 50 000."
+        },
+        {
+          "ask": "4 of 20 servers have a long line. Two are picked at random, and the second pick may be the same one again. With what chance, in percent, are both picks long?",
+          "number": 4,
+          "unit": "%",
+          "hint": "What share of the servers has a long line?",
+          "why": "4 of 20 is 0.2, and 0.2 · 0.2 = 0.04, which is 4%."
+        },
+        {
+          "ask": "Each request looks at two servers picked at random and takes the shorter line. Now it is to look at three. What is to be expected?",
+          "options": [
+            "Lines get a little shorter",
+            "Lines get shorter by as much as from one to two",
+            "Lines get longer, as more servers are asked"
+          ],
+          "right": 0,
+          "why": [
+            "The large gain is the first comparison at all. Each further one adds less.",
+            "That step was the large one.",
+            "Asking costs a little, but the choice gets better."
+          ]
+        },
+        {
+          "ask": "Fifty balancers share one list that says how full each server is. It is a few seconds old. All take the emptiest. What would be better?",
+          "options": [
+            "Each picks two from the list at random and takes the emptier",
+            "Each takes the second emptiest on the list",
+            "Each waits for the next list"
+          ],
+          "right": 0,
+          "why": [
+            "So they don't all choose the same one, and full servers are still avoided.",
+            "Then all fifty choose the second one.",
+            "The next one is old too, as soon as it is used."
+          ]
+        },
+        {
+          "ask": "Each request picks two servers at random and takes the shorter line. When does it join a line of 8?",
+          "options": [
+            "When both picks have at least 8",
+            "When one of the picks has 8",
+            "When the average line is 8"
+          ],
+          "right": 0,
+          "why": [
+            "It takes the shorter one. So the other must be at least as long.",
+            "Then it would take the other one, if that is shorter.",
+            "The average isn't asked for. Only the two picks count."
+          ]
+        }
+      ],
+      "keep": "Look at two, and take the shorter line. That brings most of what a look at all would bring.",
+      "sources": [
+        "Michael Mitzenmacher, The Power of Two Choices in Randomized Load Balancing, IEEE Transactions on Parallel and Distributed Systems 12 (2001)",
+        "Michael Mitzenmacher, How Useful Is Old Information?, IEEE Transactions on Parallel and Distributed Systems 11 (2000)"
+      ]
+    },
+    {
+      "id": "servers-ring",
+      "title": "A ring for the keys",
+      "about": "Take a server away, and see which keys move",
+      "minutes": 5,
+      "plain": "Consistent hashing",
+      "also": [
+        "hash ring",
+        "modulo",
+        "virtual nodes",
+        "adding a server",
+        "distributed hash table",
+        "rebalancing",
+        "cache servers"
+      ],
+      "needs": [
+        "hash-table"
+      ],
+      "guess": {
+        "ask": "Sixty boxes are spread over four shelves, 15 on each. One shelf breaks. How many boxes have to be carried somewhere else?",
+        "options": [
+          "The 15 from the broken shelf",
+          "About half of them",
+          "All of them, to have order again"
+        ],
+        "right": 0,
+        "then": "More isn't needed. But with a careless rule for which box goes where, 45 of the 60 move."
+      },
+      "move": {
+        "visual": "computers-servers-ring",
+        "say": "60 keys are kept on four servers, and the color says where. Pull [e:server D] into the middle: it is gone. Keys with an edge around them had to move.",
+        "tasks": [
+          {
+            "check": "rest",
+            "ask": "The server is the remainder of a key's number ÷ 4. Take D out, so it is ÷ 3.",
+            "done": "45 of 60 keys moved, though only 15 were on D."
+          },
+          {
+            "check": "ring",
+            "ask": "Choose **Ring**: a key belongs to the next server clockwise. Take D out.",
+            "done": "Only the keys of D moved. But all of them went to A, which has about twice as many now."
+          },
+          {
+            "check": "many",
+            "ask": "Choose **10 points**: the ring again, but with ten places for each server. Take D out.",
+            "done": "Again only D's keys moved, and this time A, B and C share them."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **key** is the name under which something is kept. Every program has to find out where it is without asking around. The **remainder** of a number does that quickly, but with another number of servers most remainders change.",
+          "On a **ring** each key and each server has a place that is worked out from its name by a **hash**. A key belongs to the next server clockwise. When a server goes, only its own keys need a new place.",
+          "With one place for each server, a single neighbor gets all of them. So each server gets many places, and its keys go to many others."
+        ],
+        "formula": "\\text{keys that move} \\approx \\frac{\\text{all keys}}{\\text{servers}}",
+        "terms": [
+          [
+            "Key",
+            "The name under which something is kept"
+          ],
+          [
+            "Hash",
+            "A number worked out from a name, always the same for the same name, as in \"[[hash-table]]\""
+          ]
+        ],
+        "more": [
+          "A key that moves costs something: it has to be copied over the network. In a cache it is missing at first, and has to be made again.",
+          "A server that is added takes some keys from others. No key moves between the old ones.",
+          "The large points were placed by hand, and the names tried out until the shares were nearly equal. With so few points that would be luck. More points make the shares more even."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "1000 keys lie on a ring, shared evenly by 5 servers. One server goes. How many keys move?",
+          "number": 200,
+          "hint": "Only those of the one that is gone.",
+          "why": "1000 ÷ 5 = 200. The other 800 stay where they are."
+        },
+        {
+          "ask": "Keys 0 to 11 are on the server that is the remainder of their number ÷ 3. Then it is ÷ 2. For how many of the 12 keys does the remainder change?",
+          "number": 8,
+          "hint": "Write both remainders under the numbers 0 to 5. From 6 on it is the same again.",
+          "why": "Of 0 to 5 only 0 and 1 keep their remainder, and of 6 to 11 only 6 and 7. So 4 stay, and 8 change."
+        },
+        {
+          "ask": "On a ring each server has one place. Server B breaks. Who gets its keys?",
+          "options": [
+            "The next server clockwise",
+            "All others, in equal parts",
+            "The server with the fewest keys"
+          ],
+          "right": 0,
+          "why": [
+            "Each of these keys goes on clockwise, past the empty place, to the next one.",
+            "For this each server would need many places on the ring.",
+            "The rule doesn't look at how full a server is."
+          ]
+        },
+        {
+          "ask": "A fifth server is put on a ring with four. What happens to the keys?",
+          "options": [
+            "Some go to the new one, all others stay",
+            "All are shared out anew",
+            "Two of the old servers swap their keys"
+          ],
+          "right": 0,
+          "why": [
+            "It gets those that now meet it first on their way clockwise.",
+            "That is what happens with remainders.",
+            "Between old servers nothing changes. Each key either stays or goes to the new one."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "10 servers share 1 000 000 keys evenly on a ring. One is added, and then all 11 have about the same. About how many keys move, in thousands? Round to a whole number.",
+          "number": 91,
+          "within": 1,
+          "unit": "thousand",
+          "hint": "How many does the new one have at the end?",
+          "why": "The new one has 1 000 000 ÷ 11 ≈ 91 000, and only those have moved."
+        },
+        {
+          "ask": "4 servers have 300 keys each and one place each on the ring. One breaks. How many keys does its neighbor clockwise have then?",
+          "number": 600,
+          "hint": "It gets all keys of the one that broke.",
+          "why": "300 + 300 = 600, twice as many as the others. If it was nearly full before, it may break too."
+        },
+        {
+          "ask": "4 servers have 300 keys each and very many places each on the ring. One breaks. About how many keys does each of the others have then?",
+          "number": 400,
+          "hint": "The 300 keys are shared by three.",
+          "why": "300 ÷ 3 = 100 more for each: 400."
+        },
+        {
+          "ask": "When a server is added or taken away, some keys have to move. Why does it matter how many?",
+          "options": [
+            "Each has to be copied, which takes time and network",
+            "A key gets damaged when it is moved",
+            "The names of the keys get longer"
+          ],
+          "right": 0,
+          "why": [
+            "With very many keys the copying can take hours, while the servers should go on working.",
+            "It is copied as it is.",
+            "The name stays the same. Only its place is another one."
+          ]
+        },
+        {
+          "ask": "One server has twice as much room as the others. How does it get twice as many keys on the ring?",
+          "options": [
+            "It gets twice as many places",
+            "It gets a place nearer to the top",
+            "All keys get a second name"
+          ],
+          "right": 0,
+          "why": [
+            "Each place collects about the same number of keys.",
+            "There is no better place on a ring.",
+            "That changes nothing about the shares."
+          ]
+        },
+        {
+          "ask": "Two programs on two computers look for the same key. What do both need to find the same server?",
+          "options": [
+            "The same rule and the same list of servers",
+            "An answer from each of the servers",
+            "A list of all keys there are"
+          ],
+          "right": 0,
+          "why": [
+            "Then both work out the same place, without talking to each other.",
+            "That works, but it is slow, and the ring makes it needless.",
+            "It would be very long, and out of date at once."
+          ]
+        }
+      ],
+      "keep": "On a ring, a server that goes takes only its own keys with it. All others stay where they are.",
+      "sources": [
+        "David Karger and others, Consistent Hashing and Random Trees: Distributed Caching Protocols for Relieving Hot Spots on the World Wide Web, ACM Symposium on Theory of Computing (1997), pages 654 to 663",
+        "Giuseppe DeCandia and others, Dynamo: Amazon's Highly Available Key-value Store (2007), section 4.2"
+      ]
+    },
+    {
+      "id": "servers-cuts",
+      "title": "One name that everyone wants",
+      "about": "Cut a list from A to Z into three even parts",
+      "minutes": 5,
+      "plain": "Sharding and hot keys",
+      "also": [
+        "shard",
+        "partition",
+        "hot spot",
+        "hot partition",
+        "celebrity problem",
+        "split a database",
+        "horizontal scaling",
+        "range partitioning"
+      ],
+      "needs": [
+        "servers-ring"
+      ],
+      "guess": {
+        "ask": "Three servers keep a list of names: A to H, I to O, P to Z. One singer under K gets famous overnight, and everybody looks her up. What helps?",
+        "options": [
+          "Cut the list into more and smaller parts",
+          "Put her entry on all three servers",
+          "Sort the list in another way"
+        ],
+        "right": 1,
+        "then": "However the list is cut or sorted, her entry would be on one server, and all questions would go there."
+      },
+      "move": {
+        "visual": "computers-servers-cuts",
+        "say": "Each column is how often names with this letter are asked for. Pull the two [e:cuts]. Below is what each of the three servers has to do.",
+        "tasks": [
+          {
+            "check": "even",
+            "ask": "Cut so that all three have the same to do.",
+            "done": "8, 7 and 11 letters, and 100 requests a second for each. Equal work isn't equal length."
+          },
+          {
+            "check": "famous",
+            "ask": "Choose **K famous**. Then make the busiest server's number as small as you can.",
+            "done": "K has a server to itself, and 171 requests are still on it. Most of them are for one name, and a cut goes beside a name, never through it."
+          },
+          {
+            "check": "copies",
+            "ask": "Choose **K copied**: it is on all three now. Cut so that nobody has more than 160.",
+            "done": "The requests for K are shared now, so the cuts can even out the rest."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A list that is too much for one server is cut into parts, and each server keeps one. Such a part is called a **shard**. A good cut shares out the work, not the letters.",
+          "Names are asked for very unequally. When a single one gets more than an even share of all requests, no cut can make the work even. It is called a **hot key**.",
+          "What helps is to keep **several copies** of this one, and to share the requests among them. The price: a change has to reach all of them."
+        ],
+        "formula": "\\text{busiest} \\ge \\text{largest single key}",
+        "terms": [
+          [
+            "Shard",
+            "One of the parts into which a large collection is cut, also called a partition"
+          ],
+          [
+            "Hot key",
+            "One entry that is asked for far more than the others"
+          ]
+        ],
+        "more": [
+          "The numbers are invented. In the drawing all names with K are copied together, and each server answers a third of the requests for them.",
+          "Names can also be spread by a hash, as in \"[[servers-ring]]\". Then a rush on neighbors in the alphabet is shared by all. But one hot key is still on one server, and a question for all names from M to P has to go to every server."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The letters A to E are asked for 30, 10, 20, 25 and 15 times a second. The list is cut once, for two servers. How many requests a second has the busier one at best?",
+          "number": 60,
+          "hint": "Try the cut before C and the one before D.",
+          "why": "Before C: 40 and 60. Before D: 60 and 40. So 60 at best, though an even share would be 50."
+        },
+        {
+          "ask": "One key gets 500 requests a second, all others together 700. There are 4 servers, and each key is on one of them. How many requests a second has the busiest server at best?",
+          "number": 500,
+          "hint": "Can the 500 be shared?",
+          "why": "The hot key alone is 500, more than the even share of 1200 ÷ 4 = 300. Its server gets nothing else, and still has 500."
+        },
+        {
+          "ask": "One key gets 500 requests a second, all others together 700. Each of the 4 servers has a copy of this hot key, and the rest is spread evenly. How many requests a second does each have?",
+          "number": 300,
+          "hint": "Now everything can be shared.",
+          "why": "1200 ÷ 4 = 300."
+        },
+        {
+          "ask": "Names are spread over the servers by a hash and not by the alphabet. Does that help against one single hot key?",
+          "options": [
+            "No, it is still on one server",
+            "Yes, the hash cuts it into parts",
+            "Yes, hot keys get a server of their own"
+          ],
+          "right": 0,
+          "why": [
+            "The same name always gives the same hash, so all its requests go to the same place.",
+            "A hash says where a key goes. It doesn't divide it.",
+            "A hash knows nothing about how often a key is asked for."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A hot key gets 900 requests a second. It is copied to 3 servers, and each request goes to one of them in turn. How many requests a second for this key does each server get?",
+          "number": 300,
+          "hint": "They share them.",
+          "why": "900 ÷ 3 = 300."
+        },
+        {
+          "ask": "A counter has 4 copies. In a second there are 100 reads, shared by the copies, and 40 changes, which each copy has to take in. How many reads and changes does one copy have in a second?",
+          "number": 65,
+          "hint": "The reads are divided, the changes aren't.",
+          "why": "100 ÷ 4 + 40 = 65. With more copies each one has fewer reads, but never fewer changes."
+        },
+        {
+          "ask": "6 shards have 1800 requests a second together. The busiest has 540. By how many requests a second is that above an even share?",
+          "number": 240,
+          "hint": "What is an even share?",
+          "why": "1800 ÷ 6 = 300, and 540 − 300 = 240."
+        },
+        {
+          "ask": "A diary of all orders is cut by date, and the last server has the newest. Which server has the most to write?",
+          "options": [
+            "The one with the newest part",
+            "The one with the oldest part",
+            "All about the same"
+          ],
+          "right": 0,
+          "why": [
+            "Every new order has a new date. So all of them are written at the end, on one server.",
+            "Old orders are hardly ever written again.",
+            "They would be, if the orders were spread by a hash of their number."
+          ]
+        },
+        {
+          "ask": "A program often needs all names from M to P, in order. Which way of spreading suits it better?",
+          "options": [
+            "By the alphabet",
+            "By a hash",
+            "Both the same"
+          ],
+          "right": 0,
+          "why": [
+            "Then they lie side by side, on one server or two.",
+            "A hash scatters neighbors over all servers, so each one has to be asked.",
+            "With a hash, each server would have to be asked for its share."
+          ]
+        },
+        {
+          "ask": "One shard is too busy. Its keys are all asked for about equally often. What helps?",
+          "options": [
+            "Cut it in two, and give one part to another server",
+            "Copy one of its keys to all servers",
+            "Give the keys shorter names"
+          ],
+          "right": 0,
+          "why": [
+            "Without a single hot key, a cut divides the work.",
+            "One of many equal keys is only a small part of the work.",
+            "The number of requests stays the same."
+          ]
+        }
+      ],
+      "keep": "A cut shares out a list, but never a single entry. One that everybody wants needs copies.",
+      "sources": [
+        "Azure Architecture Center, Sharding pattern (learn.microsoft.com), on range and hash strategies and hotspots",
+        "David Karger and others, Consistent Hashing and Random Trees (1997), section 1, on hot spots and copies"
+      ]
+    },
+    {
+      "id": "servers-copies",
+      "title": "How many copies to ask",
+      "about": "Pull writing and reading together until they meet",
+      "minutes": 5,
+      "plain": "Read and write quorums",
+      "also": [
+        "quorum",
+        "replication",
+        "replicas",
+        "stale read",
+        "w + r > n",
+        "eventual consistency",
+        "consistency level",
+        "distributed database"
+      ],
+      "needs": [
+        "servers-cuts"
+      ],
+      "guess": {
+        "ask": "Five servers keep the number of free seats. A seat is sold, and two of them have the new number so far. You ask one of the five. What do you get?",
+        "options": [
+          "Always the new number",
+          "The new number or the old one",
+          "An error, until all have the new one"
+        ],
+        "right": 1,
+        "then": "Three of the five still have the old one, and it doesn't look old. Asking more of them helps."
+      },
+      "move": {
+        "visual": "computers-servers-copies",
+        "say": "A seat was sold: 12 free seats are now 11. The [b:upper bar] sets how many copies must have the new number, the [a:lower bar] how many are asked. Pull both.",
+        "tasks": [
+          {
+            "check": "meet",
+            "ask": "Pull until the question can't miss the new number.",
+            "done": "The bars meet, so a server that is asked has the new number. The newest answer counts."
+          },
+          {
+            "check": "quick",
+            "ask": "Writing should be quick: only 1 must have it. And still no question may miss it.",
+            "done": "Now every question has to ask all five. If one server is broken, no answer is sure."
+          },
+          {
+            "check": "two",
+            "ask": "Two servers may break, and both writing and asking should go on.",
+            "done": "Three for both. Three are always there when two are gone, and any three meet any other three."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Important things are kept on several servers as **copies**. If a change waited for all of them, one broken server would hold up everything. So it waits for [b:W] of the [f:N] copies, and the others get it a little later.",
+          "A reader asks [a:R] copies and takes the newest answer. If W and R are more than N together, the two groups have at least one server in common, whichever they are. So no question misses a change that is finished.",
+          "What makes one quicker makes the other slower. With more than half for both, writing and reading go on while fewer than half are broken."
+        ],
+        "formula": "\\b{W} + \\a{R} > \\f{N}",
+        "terms": [
+          [
+            "Copy",
+            "The same thing on another server, also called a replica"
+          ],
+          [
+            "Quorum",
+            "The number of servers that must take part so that it counts"
+          ]
+        ],
+        "more": [
+          "The drawing shows the worst case: those are asked that are the farthest from the new number. Which answer is the newest is told by a version number that is kept with it.",
+          "W + R > N isn't enough for everything. While a change is still under way, one question may get the new number and a later one the old. For that, and for two changes at once, more rules are needed, as in \"[[agree-log]]\". And some systems let other servers stand in for broken ones: then the two groups may miss each other."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "There are 3 copies, and a change waits for 2 of them. How many copies must be asked at least, so that the new value is never missed?",
+          "number": 2,
+          "hint": "W + R has to be more than 3.",
+          "why": "2 + 2 = 4, more than 3. With only 1, it could be the one that doesn't have it yet."
+        },
+        {
+          "ask": "Each of 5 servers has a copy, and a change waits for 4 of them. How many servers can be broken at most while changes still go through?",
+          "number": 1,
+          "hint": "How many have to be there?",
+          "why": "4 of 5 have to answer, so 1 may be missing."
+        },
+        {
+          "ask": "3 copies, a change waits for 1, and a question asks 1. What can happen?",
+          "options": [
+            "An answer may be old",
+            "Every answer is new",
+            "No change can be written"
+          ],
+          "right": 0,
+          "why": [
+            "The one that is asked may be one that hasn't got the change yet. 1 + 1 isn't more than 3. For a number of likes that may be good enough.",
+            "Only if the same server is asked by chance, or if the change has reached all.",
+            "Writing is at its quickest here."
+          ]
+        },
+        {
+          "ask": "There are 7 copies, and questions should ask only 2 of them. For how many copies must a change wait at least, so that no question misses it?",
+          "number": 6,
+          "hint": "Together it has to be more than 7.",
+          "why": "6 + 2 = 8, and that is more than 7. With 5, the two that are asked could be the two without it."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "5 copies, a change waits for 3, and 4 are asked. At least how many of those asked have the new value?",
+          "number": 2,
+          "hint": "How many of the five can be without it?",
+          "why": "2 of the 5 can be without it. So at least 4 − 2 = 2 have it, which is W + R − N."
+        },
+        {
+          "ask": "Only 1 of 3 copies has the new value. Two are asked, and there are 3 ways to pick two. In how many of them is the new value missed?",
+          "number": 1,
+          "hint": "Call them A, B and C. A has the new one.",
+          "why": "A and B, A and C, B and C: only the last pair misses it."
+        },
+        {
+          "ask": "There are 9 copies. Each change waits for a certain number of them, and each question asks the same number. What is the smallest number with which a question never misses a finished change?",
+          "number": 5,
+          "hint": "Twice the number has to be more than 9.",
+          "why": "5 + 5 = 10, more than 9. With 4 + 4 = 8 two groups could miss each other."
+        },
+        {
+          "ask": "A list of countries is read a thousand times an hour and changed once a year. There are 5 copies. What suits it?",
+          "options": [
+            "A change waits for all 5, a question asks 1",
+            "A change waits for 1, a question asks all 5",
+            "A change waits for 1, a question asks 1"
+          ],
+          "right": 0,
+          "why": [
+            "The many questions are quick, and never get an old answer. The one change can wait.",
+            "Then each of the many questions needs all five.",
+            "Quick, but an answer may be old."
+          ]
+        },
+        {
+          "ask": "Three servers each have a copy of the number of free seats. They answer 12, 11 and 12. How does the one who asks know which is right?",
+          "options": [
+            "Each has a version number, and the highest counts",
+            "The one that comes up most often counts",
+            "The smallest number counts"
+          ],
+          "right": 0,
+          "why": [
+            "The new value may be there only once among the answers. Its version says that it is newer.",
+            "Then the old 12 would win.",
+            "Free seats can also get more, when somebody cancels."
+          ]
+        },
+        {
+          "ask": "A change to something with 5 copies often waits for only 3 of them. Why not for all 5, to be on the safe side?",
+          "options": [
+            "One slow server would hold up every change",
+            "The copies would differ from each other",
+            "Reading would take longer"
+          ],
+          "right": 0,
+          "why": [
+            "With more copies it gets more likely that one of them is missing at any moment.",
+            "They would be the same sooner, not later.",
+            "Reading would be quicker, as one copy is enough to ask."
+          ]
+        }
+      ],
+      "keep": "If the copies that get a change and the copies that are asked add up to more than all, no finished change is missed.",
+      "sources": [
+        "Giuseppe DeCandia and others, Dynamo: Amazon's Highly Available Key-value Store (2007), sections 4.5 and 4.6",
+        "Martin Kleppmann, Distributed Systems, lecture notes, University of Cambridge (2021), sections 5.2 and 7.2"
+      ]
+    }
+  ]
+}
