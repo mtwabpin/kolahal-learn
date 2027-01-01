@@ -339,16 +339,16 @@
       "minutes": 6,
       "guess": {
         "ask": "One disk of a RAID 5 broke, and a new one is filled. Now a block on another disk can't be read. What happens?",
-        "options": ["Nothing, one block is too small to matter", "What was in this row is lost", "The new disk knows the block"],
+        "options": ["Nothing, one block is too small to matter", "Two blocks of this row are lost", "The new disk knows the block"],
         "right": 1,
-        "then": "Two blocks of it are missing now, and one parity finds only one."
+        "then": "The one of the broken disk and the one that can't be read: one parity finds only one. The other blocks of the row are still there."
       },
       "move": {
         "visual": "programming-raid-rebuild",
         "say": "Disk 3 broke, and a [d:new one] is in its place. Pull the [e:line] down: each row is worked out from the other disks. One block of disk 5 can't be read.",
         "tasks": [
-          { "check": "hole", "ask": "Pull the line to the bottom.", "done": "One row is lost: two blocks were missing in it." },
-          { "check": "lost", "ask": "Start again. Halfway, break disk 2 too.", "done": "The rows that weren't ready yet are lost." },
+          { "check": "hole", "ask": "Pull the line to the bottom.", "done": "One row can't be made whole: two blocks were missing in it." },
+          { "check": "lost", "ask": "Start again. Halfway, break disk 2 too.", "done": "The rows that weren't ready yet can't be made whole any more." },
           { "check": "whole", "ask": "**Two parity**: the same, but go to the bottom.", "done": "All 12 rows are back: in each row two blocks may be missing." }
         ]
       },
@@ -365,7 +365,8 @@
         ],
         "more": [
           "The second parity isn't the same XOR again. Each block is first multiplied by 1, 2, 4 and so on, in an arithmetic made for bytes. So there are two different equations for two gaps.",
-          "The unreadable block is on purpose here. Makers of hard disks promise at most one for $10^{14}$ or $10^{15}$ bits that are read, and some tests found far fewer."
+          "The unreadable block is on purpose here. Makers of hard disks promise at most one for $10^{14}$ or $10^{15}$ bits that are read, and some tests found far fewer.",
+          "ZFS knows which blocks are in use and fills the new disk only with those. So with few files it is done sooner."
         ]
       },
       "questions": [
@@ -528,7 +529,7 @@
           "why": "A row holds 16 KB of data, so 8 rows are needed. Each has 20 KB with its parity: 8 · 20 = 160 KB."
         },
         {
-          "ask": "After a power cut, a RAID 5 reads all stripes and works the parity out again. When does this come too late?",
+          "ask": "After a power cut, a RAID 5 goes through its stripes and works the parity out again. When does this come too late?",
           "options": ["When a disk breaks before it is done", "When files were opened in the meantime", "When the disks are of different makers"],
           "right": 0,
           "why": ["Then there are stripes whose parity doesn't fit, and a block of them is missing.", "Reading files doesn't disturb it.", "That doesn't matter for the parity."]

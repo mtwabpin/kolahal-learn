@@ -27,13 +27,13 @@
       "name": {
         "text": [
           "A **file system** is the part of an operating system that keeps files on a disk. To it, the disk is a long row of numbered **blocks** of the same size, often 4 KB.",
-          "A [a:file] is cut into parts that fit into blocks. The numbers of its blocks are kept in a [e:list]. On Linux and macOS the record with this list is called an **inode**.",
+          "A [a:file] is cut into parts that fit into blocks. The numbers of its blocks are kept in a [e:list]. On Linux and macOS the record that leads to this list is called an **inode**.",
           "Here each block belongs to one file only, so the last block of a file is rarely full. That is why a computer can show two numbers for a file: its size, and its size on the disk."
         ],
         "formula": "\\text{blocks} = \\frac{\\a{\\text{size of the file}}}{\\text{size of a block}} \\text{, rounded up}",
         "terms": [
           ["Block", "The smallest piece of a disk that a file system hands out"],
-          ["Inode", "The record of a file: its size, its times and the list of its blocks"]
+          ["Inode", "The record of a file: its size, its times and the way to the list of its blocks"]
         ],
         "more": [
           "Real disks have millions of blocks, and a long list fills blocks of its own. NTFS and btrfs keep very small files beside their record, without a block of their own. ZFS has blocks of different sizes, often up to 128 KB.",
@@ -236,7 +236,7 @@
       },
       "name": {
         "text": [
-          "A file system has a **map of free space**: one mark for each block, free or taken. Saving looks for gaps in it. Deleting sets marks to free.",
+          "A file system has a **map of free space**: often one mark for each block, free or taken. Saving looks for gaps in it. Deleting sets marks to free.",
           "When no gap is large enough, a file is saved in pieces. This is **fragmentation**. A hard disk loses some milliseconds at each jump to another piece, an SSD hardly any time.",
           "A piece of blocks in a row is an **extent**. Instead of 1000 numbers, the list needs only the first block and how many there are."
         ],
@@ -456,7 +456,7 @@
         ],
         "more": [
           "ext4 and XFS on Linux and NTFS on Windows overwrite in place and have a journal, as usually set up for metadata only. So after a power cut the lists are right, but an overwritten file can be a mix. In the drawing the content is in the journal too.",
-          "Databases do the same: write-ahead logging."
+          "Many databases do the same: write-ahead logging."
         ]
       },
       "questions": [
