@@ -1,0 +1,273 @@
+{
+  "id": "many-studies",
+  "title": "Several studies together",
+  "about": "How results are combined, and what gets lost",
+  "level": "First year of university",
+  "lessons": [
+    {
+      "id": "studies-balance",
+      "title": "An average with weights",
+      "about": "Why a large study counts for more",
+      "minutes": 5,
+      "plain": "Inverse-variance weighting",
+      "also": ["meta-analysis", "weighted mean", "pooled estimate", "combine studies", "pooling", "fixed effect", "weight of a study"],
+      "needs": ["averages-square"],
+      "guess": {
+        "ask": "Four studies ask the same question. Two large ones find a small effect, two small ones a large effect. How are the four results best combined?",
+        "options": ["Add them up and divide by 4", "Let each count by how precise it is", "Take the largest effect, as it is the clearest"],
+        "right": 1,
+        "then": "A small study is thrown far by chance, so its result says less. In a good average it pulls less than a large one."
+      },
+      "move": {
+        "visual": "statistics-studies-balance",
+        "say": "Four invented studies measured how many more words people remember with picture cards. Each block stands at its result, as high as its number of people. Pull the [e:support], or the top of [b:D].",
+        "tasks": [
+          { "check": "level", "ask": "At the plain average, +5, the beam tips. Leave D at 50 people, and move the support until it is level.", "done": "It balances at +3. The large study A pulls strongly, and the small ones C and D reach far out but weigh little." },
+          { "check": "plain", "ask": "Put the support back at +5. Now get the beam level by the size of D alone.", "done": "With 250 people instead of 50, D moves the average from +3 to +5. Its result is the same as before. Only its weight has changed." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Putting the results of several studies together by calculation is called a **meta-analysis**. It starts with a weighted average: each result counts as much as its weight says.",
+          "The usual weight is 1 divided by the square of the **standard error**. Four times the people halve the standard error, and so give four times the weight. That is why blocks as high as the number of people do it here.",
+          "The average has a standard error too. It is smaller than that of each single study, as all the weights add up."
+        ],
+        "formula": ["\\e{\\text{average}} = \\frac{w_1 y_1 + w_2 y_2 + …}{w_1 + w_2 + …}", "w_i = \\frac{1}{s_i^2}"],
+        "terms": [["$y_i$", "The result of study i"], ["$s_i$", "Its standard error: how far chance typically throws the result"], ["$w_i$", "Its weight"]],
+        "more": [
+          "The studies are invented. Each compares two groups of the size that is shown, and people differ equally much in all of them. Only then is the weight in proportion to their number.",
+          "Here all four are taken to measure the same true difference. What to do if they don't is in \"[[studies-differ]]\". And a large study that was badly done gets a large weight all the same: weights correct for chance, not for mistakes."
+        ]
+      },
+      "questions": [
+        { "ask": "One study with 300 people finds +2, another with 100 people finds +6. Each counts by its number of people. What is the average?", "number": 3, "hint": "(300 · 2 + 100 · 6) ÷ 400.", "why": "(600 + 600) ÷ 400 = 3. The plain average would be 4." },
+        { "ask": "Study A has a standard error of 1, study B one of 2. The weight is 1 divided by the square of the standard error. How many times the weight of B does A have?", "number": 4, "hint": "1 ÷ 1² against 1 ÷ 2².", "why": "1 against 0.25: A weighs 4 times as much." },
+        { "ask": "Why don't all studies get the same weight?", "options": ["Chance throws the results of small studies further", "Small studies are always badly done", "Large studies always find larger effects"], "right": 0, "why": ["So they say less about the true value, and count for less.", "A small study can be done very well. It is less precise all the same.", "Often it is the other way round: large effects turn up more in small studies."] },
+        { "ask": "A very large study asked its questions so that people gave the answer they thought was wanted. What does the weighting do about that?", "options": ["Nothing: it even gets the largest weight", "It gives the study a small weight", "It corrects the result"], "right": 0, "why": ["The weight knows only the standard error, and that is small with many people.", "The weight depends on the precision, and that is high here.", "No calculation with weights sees how the questions were asked."] }
+      ],
+      "practice": [
+        { "ask": "Three studies find +1 (200 people), +4 (100 people) and +10 (100 people). Each counts by its number of people. What is the average?", "number": 4, "hint": "200 · 1 + 100 · 4 + 100 · 10, divided by 400.", "why": "(200 + 400 + 1000) ÷ 400 = 4." },
+        { "ask": "A study finds +2 with a standard error of 1. Another finds +7 with a standard error of 2. The weights are 1 and 0.25. What is the weighted average?", "number": 3, "hint": "(1 · 2 + 0.25 · 7) ÷ 1.25.", "why": "(2 + 1.75) ÷ 1.25 = 3.75 ÷ 1.25 = 3." },
+        { "ask": "The weights of four studies add up to 4. The standard error of the average is 1 divided by the root of that. What is it?", "number": 0.5, "hint": "The root of 4 is 2.", "why": "1 ÷ 2 = 0.5." },
+        { "ask": "A study has a standard error of 0.5. What is its weight, 1 divided by the square of the standard error?", "number": 4, "hint": "0.5 · 0.5 = 0.25.", "why": "1 ÷ 0.25 = 4." },
+        { "ask": "A weighted average of five studies is +3. One of them is left out, and the average stays at +3. What was the result of that study?", "options": ["Exactly +3", "0", "It can't be known"], "right": 0, "why": ["Any other result pulls the average to its side, and without it the average would move.", "A result of 0 pulls the average down. Without it, it would rise.", "It can: only a study right at the average doesn't pull."] },
+        { "ask": "What does a meta-analysis do?", "options": ["It combines the results of several studies by calculation", "It repeats a study with more people", "It chooses the best one of several studies"], "right": 0, "why": ["Its first step is often a weighted average.", "That is a replication. It gives one more result to combine.", "It uses all studies that fit the question, each with its weight."] }
+      ],
+      "keep": "When studies are combined, each counts by its precision: the smaller its standard error, the larger its weight.",
+      "sources": ["Cochrane Handbook for Systematic Reviews of Interventions, section 10.3: A generic inverse-variance approach to meta-analysis"]
+    },
+    {
+      "id": "studies-forest",
+      "title": "The picture with the diamond",
+      "about": "Six studies that prove nothing alone",
+      "minutes": 5,
+      "plain": "Forest plot",
+      "also": ["forest plot", "meta-analysis diagram", "confidence interval", "vote counting", "pooled effect", "squares and lines", "how to read a forest plot"],
+      "needs": ["studies-balance", "evidence-slit"],
+      "guess": {
+        "ask": "Six studies test the same method. Not one of them finds a significant effect. What follows about the method?",
+        "options": ["It surely has no effect", "It may have one all the same", "It does harm"],
+        "right": 1,
+        "then": "Each one alone may be too small to see it. If they mostly point the same way, the six together can be clear."
+      },
+      "move": {
+        "visual": "statistics-studies-forest",
+        "say": "Each row is an invented study on the same picture cards: a square for its result, a line for its 95% interval. The [e:diamond] is the average of those above the [e:border], as wide as its interval. Pull the border down.",
+        "tasks": [
+          { "check": "clear", "ask": "Take in one study after another, until the diamond no longer touches 0 for the first time.", "done": "Three studies, each with a line that touches 0. Together: +0.4 to +4.2." },
+          { "check": "six", "ask": "Take in the first six.", "done": "All six lines touch 0, and the diamond is clear of it. It is narrower than each of the lines." },
+          { "check": "back", "ask": "Take in the [b:seventh], which is the largest. Pull its result to the left until the diamond touches 0 again.", "done": "It takes −3 or lower from a study as large as this. It takes a lot to undo what six studies have found." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This picture is a **forest plot**. Each square stands at the result of a study, and the larger it is, the more the study weighs. The line is its 95% interval. The diamond has its middle at the weighted average, and its tips are the ends of the average's interval.",
+          "The upright line at 0 means no difference. An interval that touches it doesn't rule out 0. It doesn't show that the difference is 0, either.",
+          "A result is called **significant** when its interval leaves out 0. So don't count how many studies were significant: six that are not can together be a clear result."
+        ],
+        "formula": "\\text{interval} = \\e{\\text{average}} \\pm \\frac{1.96}{\\sqrt{w_1 + w_2 + …}}",
+        "terms": [["95% interval", "Made by a method that catches the true value in 95% of cases"], ["$w_i$", "The weight of a study: 1 divided by the square of its standard error"]],
+        "more": [
+          "The studies are invented. Their intervals use 1.96 standard errors, with a known spread of 10 words between people. All are taken to measure the same true difference.",
+          "Looking again after each new study and stopping when it is clear makes false finds more frequent, as in \"[[p-value-many-tries]]\". Here it only shows how the diamond shrinks.",
+          "When ratios are compared, the line for no difference stands at 1 and not at 0."
+        ]
+      },
+      "questions": [
+        { "ask": "In a forest plot of a difference, a study's line goes from −1 to +7. What does it say?", "options": ["A difference of 0 fits the data, and so does one of +6", "There is no difference", "The difference is surely more than 0"], "right": 0, "why": ["All values inside the interval fit the data fairly well, 0 as well as +6.", "0 is only one of the values that fit. +3 in the middle fits better.", "0 and values under it are in the interval too."] },
+        { "ask": "Four equally precise studies each have a 95% interval of ±4 around their result. How wide is the interval of their average, as ± how much?", "number": 2, "hint": "Four times the data halve the standard error.", "why": "4 ÷ √4 = 2, so ±2." },
+        { "ask": "In a forest plot one square is much larger than the others. What does this mean?", "options": ["This study counts for more in the average", "This study found the largest effect", "This study was done best"], "right": 0, "why": ["The size of the square is the weight.", "How large the effect is shows in where the square stands, left or right.", "The weight tells only how precise it is. How well it was done has to be looked at separately."] },
+        { "ask": "Of ten studies, two found a significant effect and eight didn't. Someone says: \"8 to 2, so there is no effect.\" What is wrong with that?", "options": ["\"Not significant\" isn't a vote against an effect", "Ten studies are too few to count", "Two significant studies always outweigh eight others"], "right": 0, "why": ["A study that is too small misses an effect that is there. Counting throws away the size of the effects and the precision.", "With a hundred studies, counting would be as misleading.", "Two significant results alone don't settle it. You have to combine the results of all ten."] }
+      ],
+      "practice": [
+        { "ask": "A diamond has its middle at +2.4 and its left tip at +1.2. Where is its right tip?", "number": 3.6, "hint": "It is equally wide on both sides.", "why": "2.4 − 1.2 = 1.2, and 2.4 + 1.2 = 3.6." },
+        { "ask": "A study has the result +3 and a standard error of 1. Its 95% interval is ±2 standard errors, rounded. What is the lower end?", "number": 1, "hint": "3 − 2 · 1.", "why": "3 − 2 = +1. The interval doesn't touch 0." },
+        { "ask": "Nine equally precise studies each have a standard error of 3. What is the standard error of their average?", "number": 1, "hint": "Divide by the root of 9.", "why": "3 ÷ √9 = 3 ÷ 3 = 1." },
+        { "ask": "Can the diamond of a forest plot be clear of 0 although each single line touches 0?", "options": ["Yes, as the average is more precise than each study", "No, the average can't show more than its parts", "Only if one of the studies is wrong"], "right": 0, "why": ["If most of them lie on the same side, the narrower interval of all together may leave out 0.", "It can: what is uncertain in each one by chance partly cancels.", "All can be right. Each was too small to see the effect clearly."] },
+        { "ask": "A forest plot shows how many times as frequent something is in one group as in the other. Where is the line for \"no difference\"?", "options": ["At 1", "At 0", "At 100"], "right": 0, "why": ["Equally frequent means a ratio of 1.", "0 times as frequent would mean that it never happens there.", "100 times as frequent would be an enormous difference."] },
+        { "ask": "A new study, as large as all earlier ones together, finds 0. The earlier average was +4. About where is the new average, if each counts by its size?", "number": 2, "hint": "Both halves weigh the same.", "why": "(4 + 0) ÷ 2 = 2." }
+      ],
+      "keep": "Don't count which studies were significant. Combine their results: many unclear ones can make a clear average.",
+      "sources": ["Cochrane Handbook for Systematic Reviews of Interventions, sections 10.2.1 and 12.2.2.1 (vote counting)"]
+    },
+    {
+      "id": "studies-differ",
+      "title": "Studies that differ",
+      "about": "An average for all, and the next place",
+      "minutes": 7,
+      "plain": "Heterogeneity, random effects",
+      "also": ["heterogeneity", "i squared", "random effects", "prediction interval", "tau", "between-study variance", "dersimonian laird", "fixed or random"],
+      "needs": ["studies-forest"],
+      "guess": {
+        "ask": "The average of 40 studies is +4, and its 95% interval is narrow: +3 to +5. A new school wants to try the method. What can it expect there?",
+        "options": ["Something between +3 and +5, with 95%", "It depends on how much places differ", "Exactly +4, as in the average of all"],
+        "right": 1,
+        "then": "The interval says how well the average over all places is known. One place can lie far from it, if places differ."
+      },
+      "move": {
+        "visual": "statistics-studies-differ",
+        "say": "A method may help more in one place than in another: the [d:hill] shows how much. Each [a:line] is a study in one place. Pull the hill's [d:width]. Below: the [e:average], and where the truth at a [b:next place] may lie.",
+        "tasks": [
+          { "check": "none", "ask": "Pull the hill together until the true effect is the same in all places.", "done": "The studies still scatter: that is chance alone. $I^2$ is 0%, so there is no sign that the places differ." },
+          { "check": "wide", "ask": "Pull it apart until $I^2$ is over 75%.", "done": "The studies scatter more than chance can explain. The average is less certain now, and the range for the next place is far wider." },
+          { "check": "many", "ask": "Keep $I^2$ over 75%, and take 40 studies.", "done": "The [e:average] is known much better. But the range for the [b:next place] is only a little narrower. More studies don't make the places alike." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Studies always differ a little, by chance. If they differ by more than that, their true effects differ too. This is called **heterogeneity**. $I^2$ estimates how much of the scatter isn't chance.",
+          "Then there are two questions. Where is the middle of all true effects? The [e:diamond] says that. And where may the true effect at one more place lie? The [b:prediction interval] says that. It can include 0 when the diamond doesn't.",
+          "An average that allows for different true effects is called **random-effects**. Their spread $\\d{\\tau}$ counts in each weight, so small and large studies weigh more alike."
+        ],
+        "formula": ["w_i = \\frac{1}{s_i^2 + \\d{\\tau}^2}", "I^2 = \\frac{\\text{scatter} - \\text{chance}}{\\text{scatter}}"],
+        "terms": [["$\\d{\\tau}$", "Tau: how much the true effects spread, as a standard deviation"], ["$s_i$", "The standard error of study i"]],
+        "more": [
+          "The studies are invented, with one fixed draw of luck, picked so that $I^2$ is 0 when all truths are the same. In reality $I^2$ is uncertain, above all with few studies.",
+          "\"Scatter\" is Q, the weighted sum of squared distances from the average. \"Chance\" is what is expected of it by chance alone: the number of studies minus 1. If Q is smaller, $I^2$ is 0.",
+          "$\\tau$ is estimated by the method of DerSimonian and Laird, one of several."
+        ]
+      },
+      "questions": [
+        { "ask": "All studies have the same true effect. Do they then all find the same result?", "options": ["No, each is thrown a bit by chance", "Yes, otherwise someone made a mistake", "Yes, if they are all large"], "right": 0, "why": ["Each has other people in it. The scatter is then as large as the standard errors say.", "Scatter is normal. A mistake isn't needed for it.", "Large ones lie closer together, but still not at the same value."] },
+        { "ask": "The sum Q of a meta-analysis is 40. By chance alone, 10 would be expected. What is $I^2$, the share beyond chance, in percent?", "number": 75, "unit": "%", "hint": "(40 − 10) ÷ 40.", "why": "30 ÷ 40 = 0.75, so 75%." },
+        { "ask": "The average of many studies has the interval +3 to +5, the prediction interval is −2 to +10. What can you say?", "options": ["It helps on average, but at a single place it may also do nothing", "It helps at each place, by 3 to 5", "The studies contradict each other, so nothing is known"], "right": 0, "why": ["The first interval is about the middle of all places, the second about one more place.", "+3 to +5 is where the middle may lie, not each place.", "The middle is known quite well. What differs are the places."] },
+        { "ask": "The true effects differ from place to place. What happens to the prediction interval when more and more studies are added?", "options": ["It stays about as wide as the places differ", "It shrinks until it has no width", "It gets wider with each study"], "right": 0, "why": ["More studies show the spread more precisely. They don't take it away.", "That is what the interval of the average does.", "With more studies, the middle and the spread are known better, so as a rule it gets a bit narrower."] }
+      ],
+      "practice": [
+        { "ask": "In a meta-analysis, the sum Q that measures the scatter is 8. By chance alone, 9 would be expected. What is written for $I^2$, in percent?", "number": 0, "unit": "%", "hint": "It can't be less than nothing.", "why": "The studies scatter no more than chance would make them. $I^2$ is set to 0." },
+        { "ask": "In a meta-analysis, the sum Q that measures the scatter is 50. By chance alone, 20 would be expected. What is $I^2$, in percent?", "number": 60, "unit": "%", "hint": "(50 − 20) ÷ 50.", "why": "30 ÷ 50 = 0.6, so 60%." },
+        { "ask": "A study has a standard error of 1, and the true effects spread by $\\tau = 2$. What is its weight, $1 ÷ (s^2 + \\tau^2)$?", "number": 0.2, "hint": "1 + 4 = 5.", "why": "1 ÷ 5 = 0.2." },
+        { "ask": "A large study has the standard error 1, a small one 3. The true effects spread by $\\tau = 4$. How do their weights compare, with $1 ÷ (s^2 + \\tau^2)$?", "options": ["17 against 25, so the large one weighs about 1.5 times as much", "1 against 9, so the large one weighs 9 times as much", "Both weigh exactly the same"], "right": 0, "why": ["1 ÷ 17 against 1 ÷ 25. The spread of the places counts for both, and makes them more alike.", "That would be so without the spread between places.", "They are more alike than without the spread, but the large one still weighs more."] },
+        { "ask": "What does $I^2$ = 80% say?", "options": ["Most of the scatter between the studies isn't chance", "The result is right with 80%", "80% of the studies found an effect"], "right": 0, "why": ["It is an estimate of the share that comes from real differences.", "$I^2$ says nothing about how likely the average is right.", "It is about how the results scatter, not about how many found something."] },
+        { "ask": "Which question does the interval of a random-effects average answer?", "options": ["Where the middle of the true effects may lie", "Where the effect at the next place may lie", "How far the people in a study differ"], "right": 0, "why": ["It gets narrow with many studies, even if places differ a lot.", "That is the prediction interval, which is wider if the places differ.", "That is the standard deviation within a study."] }
+      ],
+      "keep": "An average can be known well while places differ widely. Ask for both: where the middle is, and what the next place can expect.",
+      "sources": ["Cochrane Handbook for Systematic Reviews of Interventions, sections 10.10.2, 10.10.4 and 10.10.4.3 (prediction intervals)"]
+    },
+    {
+      "id": "studies-drawer",
+      "title": "The studies nobody saw",
+      "about": "What a drawer full of results does to an average",
+      "minutes": 6,
+      "plain": "Publication bias, funnel plot",
+      "also": ["publication bias", "file drawer", "funnel plot", "small-study effects", "unpublished studies", "reporting bias", "registration"],
+      "needs": ["studies-balance", "p-value-small-studies"],
+      "guess": {
+        "ask": "You collect all published studies on a question and average them with great care. Nearly all found something. What can still be wrong?",
+        "options": ["Nothing, as all studies are in", "Studies that found nothing may never have been published", "An average of many studies is always too low"],
+        "right": 1,
+        "then": "What lies in a drawer isn't in the average. If mostly the studies that found nothing are missing, the average is too high."
+      },
+      "move": {
+        "visual": "statistics-studies-drawer",
+        "say": "60 invented studies, large ones at the top. The [a:blue] were published, the rest lie in the [c:drawer]. The [e:line] is the average, [d:+1] the truth. Pull the drawer, or the [b:level] that leaves out small studies.",
+        "tasks": [
+          { "check": "open", "ask": "The published studies say +2.2. Open the whole drawer.", "done": "With all 60, the average is +1, as it should be. The dots fill both sides of the funnel. Before, one side was nearly empty at the bottom." },
+          { "check": "large", "ask": "Close the drawer: in reality it mostly stays shut. Pull the level up until the average is within 0.3 of the truth.", "done": "Only the largest studies are left. They were published whatever they found, so they aren't chosen by their result." },
+          { "check": "nothing", "ask": "Now let there be no true difference. Keep the drawer shut, and pull the level back down to count all that is published.", "done": "+1.2 out of nothing. Luck threw some studies far up, and the drawer hid most of the rest." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Studies with a clear result tend to be published more often, and sooner, than those without one. This is **publication bias**. It tends to hit small studies most: many of them are seen only when chance has thrown them far.",
+          "The picture is a **funnel plot**. Without bias the dots make a funnel: at the bottom, where studies are small, they scatter widely to both sides. If a corner is missing, something may be hidden.",
+          "Collecting more published studies doesn't remove it. What helps is to register each study before it starts, and to report it however it ends."
+        ],
+        "terms": [["Funnel plot", "Each study as a dot: sideways its result, upward its precision"], ["Registration", "A public note, before the start, of what will be studied and how"]],
+        "more": [
+          "The studies are invented. In the model, the 4 largest are always published, also each one that is significantly above 0, and about one in twelve of the others. How many are missing in reality differs from field to field. The luck was picked so that all 60 together are close to the truth.",
+          "A lopsided funnel isn't proof. Small studies can differ for other reasons: other people took part, they were done less carefully, or it is chance. With fewer than about 10 studies it can hardly be judged.",
+          "The dashed lines hold 95% of the studies if all have the same truth."
+        ]
+      },
+      "questions": [
+        { "ask": "A true effect is 0. Of 40 studies, only the 2 with a significant gain are published, +5 and +7, equally large. What is the average of what is published?", "number": 6, "hint": "Only these two can be seen.", "why": "(5 + 7) ÷ 2 = 6, although the truth is 0." },
+        { "ask": "In a funnel plot the lower left corner is empty, while the lower right is full. What could be the reason?", "options": ["Small studies with low results weren't published", "Large studies with high results are missing", "All the studies were large"], "right": 0, "why": ["Small ones are at the bottom, low results on the left. It can have other reasons, too.", "Large ones are at the top, not at the bottom.", "Then there would be hardly any dots at the bottom, on the right as well."] },
+        { "ask": "Why are large studies hit less by publication bias?", "options": ["They are more often published whatever they find", "They always find something significant", "Their authors are more honest people"], "right": 0, "why": ["So they are chosen less by their result, and even a lucky one is near the truth.", "If there is no effect, a large study finds nothing either, as a rule.", "Honesty isn't the reason. Much effort and many people who know of it make it hard to leave a large study in a drawer."] },
+        { "ask": "What helps best against results that are never seen?", "options": ["Registering each study before it starts", "Averaging more published studies", "Publishing only significant results"], "right": 0, "why": ["Then everyone can see which studies were done, and ask for those whose results are missing.", "They have the same gap. It makes the wrong average look more precise.", "That is what makes the bias."] }
+      ],
+      "practice": [
+        { "ask": "Ten equally large studies find, added up, 20 points: an average of +2. Ten more in a drawer have an average of 0. What is the average of all twenty?", "number": 1, "hint": "20 points for 20 studies.", "why": "(20 + 0) ÷ 20 = 1." },
+        { "ask": "There is no true effect, and 200 studies are done. About how many of them are significantly above 0 by chance, if that happens in 2.5% of cases?", "number": 5, "hint": "2.5% of 200.", "why": "0.025 · 200 = 5. If only these are published, it looks like a clear effect." },
+        { "ask": "Where are the small studies in a funnel plot?", "options": ["At the bottom, widely spread", "At the top, close together", "All on the left side"], "right": 0, "why": ["Small studies are less precise, so chance throws them further to both sides.", "That is where the large ones are.", "Small doesn't mean low. By chance they fall to both sides."] },
+        { "ask": "A funnel plot is lopsided. Is it proven that studies were held back?", "options": ["No, small studies can differ for other reasons", "Yes, there is no other explanation", "No, a funnel plot is always lopsided"], "right": 0, "why": ["Perhaps small studies had other people in them, or were less careful. Chance can do it as well.", "There are several: other methods, other people, chance.", "Without bias it is about even on both sides, if there are enough studies."] },
+        { "ask": "Someone averages 100 published small studies, and gets a very narrow interval. What does the interval not include?", "options": ["The error from studies that are missing", "The scatter by chance", "The number of studies"], "right": 0, "why": ["It is worked out from what was published, as if nothing were missing.", "That is what it is made for.", "The more studies, the narrower it gets, so the number is in it."] },
+        { "ask": "A study is registered before it begins. Later no result appears. What is gained by the registration?", "options": ["Others can see that a result is missing", "The result of the study is now known", "The study is now significant"], "right": 0, "why": ["Without it nobody would know that there was a study.", "The entry says what was planned, not what came out.", "An entry changes nothing about the result."] }
+      ],
+      "keep": "An average can only count the studies that are seen. If those that found nothing stay in the drawer, the effect looks larger than it is.",
+      "sources": ["Cochrane Handbook for Systematic Reviews of Interventions, chapter 13, sections 13.3.4.2 to 13.3.4.5 (funnel plots)"]
+    },
+    {
+      "id": "studies-apples",
+      "title": "Apples and pears",
+      "about": "When one average fits nobody",
+      "minutes": 6,
+      "plain": "Subgroup analysis",
+      "also": ["apples and oranges", "subgroup analysis", "meta-regression", "moderator", "data dredging", "which studies to combine", "mixing studies"],
+      "needs": ["studies-differ", "p-value-many-tries"],
+      "guess": {
+        "ask": "A method helps children a lot and adults not at all. Someone averages the studies on both. What does the average say?",
+        "options": ["What everybody can expect", "A value that fits neither children nor adults", "The truth, if there are enough studies"],
+        "right": 1,
+        "then": "It lies in between, where nobody is. More studies make this number more precise, but no more useful."
+      },
+      "move": {
+        "visual": "statistics-studies-apples",
+        "say": "14 invented studies with people of different ages. The dot is the result, the upright line its 95% interval. The band is the average of all. Pull the [e:border] to divide them into [a:two] [b:groups].",
+        "tasks": [
+          { "check": "age", "ask": "The average of all is +3.1, and hardly a dot is near it. Put the border where the two averages lie furthest apart.", "done": "The young learners gain about 6 words, the adults about 0. The +3.1 was true for neither." },
+          { "check": "letter", "ask": "Now divide the same studies by the first letter of the town. Find a border with a difference of at least 3.", "done": "The bands don't even overlap, and yet a letter can't do anything. Pull the border a few letters on, and the difference is gone. If you try many borders, you often find one." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Before averaging, there is a question: do these studies belong together? If they differ for a known reason, such as the age of the people, an average for each **subgroup** says more than one for all.",
+          "But each way to divide the studies is one more try. With age, letter, year, country and size there are soon dozens, and some show a difference by chance.",
+          "So good plans say beforehand which groups will be compared, and why. What is found afterward is an idea for the next study, not a result."
+        ],
+        "terms": [["Subgroup", "A part of the studies that has something in common"]],
+        "more": [
+          "The studies are invented, and the letters were given out so that a border with a difference can be found. That isn't rare: when the 14 letters were mixed at random, in about 4 of 10 cases a border with a difference of 3 or more turned up, with at least 3 studies on each side.",
+          "Even a planned comparison of groups isn't an experiment. Nobody drew lots for which study has children in it, and it may differ in other things too, as in \"[[cause-third-thing]]\".",
+          "The bands are 95% intervals of a weighted average that takes each group to have one truth. Two averages should be compared by a test of their difference, not by asking in which group the result is significant."
+        ]
+      },
+      "questions": [
+        { "ask": "Five studies with children find +6 each, five equally large ones with adults find 0 each. What is the average of all ten?", "number": 3, "hint": "5 · 6 points for 10 studies.", "why": "30 ÷ 10 = 3, and not one of the ten studies found 3." },
+        { "ask": "A team divides its studies in 20 ways that all mean nothing. Each has a chance of 5% to show a \"significant\" difference. How many are to be expected?", "number": 1, "hint": "5% of 20.", "why": "0.05 · 20 = 1. So one find among twenty is no surprise." },
+        { "ask": "Which comparison of groups deserves the most trust?", "options": ["One named in the plan, with a reason, before the data were seen", "The one with the largest difference out of fifty", "One that was found only after the planned one failed"], "right": 0, "why": ["It was a single try, and it could have failed.", "The largest of fifty is chosen for its size, and chance makes some large.", "Looking on until something turns up makes finds by chance likely."] },
+        { "ask": "In one subgroup the effect is significant, in the other it isn't. Is it shown that the two differ?", "options": ["No, the difference between them has to be tested", "Yes, one works and the other doesn't", "Yes, if both groups are equally large"], "right": 0, "why": ["+3 ± 2 is significant and +2 ± 3 isn't, and still both can be the same.", "\"Not significant\" doesn't mean \"no effect\", as the group may be too small or too varied.", "Even then the two results can be close together, one a little over the limit and one a little under it."] }
+      ],
+      "practice": [
+        { "ask": "Two studies with beginners find +8, six equally large ones with experts find +4. What is the average of all eight?", "number": 5, "hint": "2 · 8 + 6 · 4, divided by 8.", "why": "(16 + 24) ÷ 8 = 5." },
+        { "ask": "An average of beginners (+8) and experts (+4) is +5. A new collection has the same effects, but equally many studies of each kind, all equally large. What is its average?", "number": 6, "hint": "Halfway between 8 and 4.", "why": "(8 + 4) ÷ 2 = 6. The average depends on the mix, although nothing has changed for anyone." },
+        { "ask": "When does it make sense to average studies on children and adults together?", "options": ["When age makes little difference to the effect", "Always, as more studies are better than few", "Never, as no two studies are ever alike"], "right": 0, "why": ["Then the average says about the same for both, and more precisely.", "More studies make the number more precise. It can still answer no useful question.", "Some differences always exist. What counts is whether they matter for the effect."] },
+        { "ask": "A report says: \"We looked at 30 subgroups and found that it works for left-handed people.\" What is the best next step?", "options": ["Test it in a new study planned for that", "Recommend it to left-handed people", "Look at 30 more subgroups"], "right": 0, "why": ["If it was chance, it will most likely not show again.", "One find out of 30 tries may well be chance.", "That brings more finds by chance, and makes this one no surer."] },
+        { "ask": "Studies with longer lessons found larger effects. Lots weren't drawn for which study has long lessons. What may be the reason?", "options": ["The length, or something that goes with it", "It can only be the length", "It can only be chance"], "right": 0, "why": ["Perhaps the long lessons were given to people who wanted to learn more.", "It may be the length. But the studies can differ in other things as well.", "It may be chance, but nothing says so for sure."] },
+        { "ask": "There are 3 ways to divide the studies, and all mean nothing. Each has a chance of 5% to show a \"significant\" difference, independent of the others. What is the chance that none does, in percent? Round to a whole number.", "number": 86, "within": 0.5, "unit": "%", "hint": "0.95 · 0.95 · 0.95.", "why": "0.95³ ≈ 0.857, about 86%. So in 14% of cases at least one does." }
+      ],
+      "keep": "Before you average, ask whether the studies belong together. And name the groups first: among many borders, chance often finds one.",
+      "sources": ["Cochrane Handbook for Systematic Reviews of Interventions, sections 10.11.2, 10.11.3, 10.11.5.2 and 10.11.6"]
+    }
+  ]
+}
