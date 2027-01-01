@@ -72,7 +72,7 @@ visual('programming-spiral-counter', (stage) => {
       const from = Math.round(k / BANDS * times), to = Math.min(upTo, Math.round((k + 1) / BANDS * times));
       svg.set(band, { d: to > from ? `M${all.slice(from, to + 1).map(spot).join('L')}` : '' });
     });
-    svg.set(turtle.root, { transform: `translate(${spot(all[upTo])}) rotate(${-(upTo - 1) * turn})` });
+    svg.set(turtle.root, { transform: `translate(${spot(all[upTo])}) rotate(${-upTo * turn})` });
   }
   stage.drawn(draw);
   stage.numbers(() => { const i = ran() - 1; return `i is ${i}: forward(${base} + ${i} × ${grow}), so **${length(i)}** long`; });

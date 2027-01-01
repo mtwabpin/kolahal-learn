@@ -98,7 +98,7 @@ visual('programming-screen-places', (stage) => {
   const is2 = (thing, x, y) => thing.x === x && thing.y === y;
   const put = (thing, x, y) => { Object.assign(thing, { x, y }); last = thing; };
   return {
-    checks: { swap: () => sun.y <= 70 && fish.y >= 130, middle: () => is2(fish, 150, 100), corner: () => is2(sun, 300, 0) },
+    checks: { swap: () => sun.y <= 80 && fish.y >= 120, middle: () => is2(fish, 150, 100), corner: () => is2(sun, 300, 0) },
     solve: {
       swap: () => { put(sun, 60, 50); put(fish, 200, 150); stage.update(); },
       middle: () => { put(fish, 150, 100); stage.update(); },

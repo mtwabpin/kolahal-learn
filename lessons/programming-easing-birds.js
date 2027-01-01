@@ -80,7 +80,7 @@ visual('programming-easing-birds', (stage) => {
   const run = stage.motion((s) => {
     clock += s;
     if (clock < 1 / 15) return;
-    clock = 0;
+    clock -= 1 / 15;
     if (frame >= MOST) run.rest(); else { frame++; stage.update(); }
   }, { go: false });
   stage.drawn(draw);
@@ -92,7 +92,7 @@ visual('programming-easing-birds', (stage) => {
     checks: {
       twenty: () => step === 15,
       half: () => part === 2,
-      pass: () => part === 10 && step === 15 && frame === passes(),
+      pass: () => !run.on && part === 10 && step === 15 && frame === passes(),
     },
     solve: { twenty: solve(() => { step = 15; }), half: solve(() => { part = 2; }), pass: solve(() => { [step, part] = [15, 10]; frame = passes(); }) },
     film: {
