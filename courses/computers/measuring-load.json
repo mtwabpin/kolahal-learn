@@ -1,0 +1,967 @@
+{
+  "id": "measuring-load",
+  "title": "Measuring a system",
+  "about": "Which numbers tell you how a server is doing, and which ones hide it",
+  "level": "Grades 10 and up",
+  "lessons": [
+    {
+      "id": "load-average-hides",
+      "title": "An average hides the trouble",
+      "about": "Let five of a hundred people wait, and watch the average",
+      "minutes": 4,
+      "plain": "Mean and distribution of response times",
+      "also": [
+        "average latency",
+        "mean response time",
+        "latency",
+        "outliers",
+        "why is the average misleading",
+        "slow requests",
+        "server monitoring"
+      ],
+      "needs": [
+        "stats-seesaw"
+      ],
+      "guess": {
+        "ask": "A site answers 100 people. 95 get their page in about 0.15 seconds, and 5 wait for about 1.1 seconds. What is the average?",
+        "options": [
+          "About 0.2 seconds",
+          "About 0.6 seconds",
+          "About 1 second"
+        ],
+        "right": 0,
+        "then": "The five are only a twentieth of all. They move the average a little, and it looks like a good day."
+      },
+      "move": {
+        "visual": "computers-load-average-hides",
+        "say": "Each ball is an answer from a server. The farther right, the longer somebody waited. Pull the [c:5 slow answers] and the [a:95 others] along the line. The [b:mark] is the average of all.",
+        "tasks": [
+          {
+            "check": "slow",
+            "ask": "Leave the 95 where they are. Make **all** five wait longer than a second.",
+            "done": "The [b:average] is still at 200 ms or less, and the answer in the middle hasn't moved. Neither number tells that five people waited longer than a second."
+          },
+          {
+            "check": "same",
+            "ask": "Bring the five back to 500 ms or less. Then pull the 95 until the average is about 200 ms.",
+            "done": "The average is about the same as with the long wait, but this is another day: the 95 are all a little slower, and nobody waits a second."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **average** is the sum of all times, divided by how many there are. It can give two different days the same number: one on which a few wait very long, and one on which most wait a little longer.",
+          "The **median**, the one in the middle, doesn't notice the few at all. It tells how it is for a usual request.",
+          "So look at the whole picture first: how many requests took how long. Such a picture is a **histogram**. Two hills in it often mean that two different things happen, such as answers from a copy near by and answers that had to be fetched."
+        ],
+        "formula": "\\b{\\text{average}} = \\frac{\\text{sum of all times}}{\\text{number of requests}}",
+        "terms": [
+          [
+            "Response time",
+            "How long it takes from the question to the answer"
+          ],
+          [
+            "Median",
+            "The value in the middle when all are sorted: half are smaller, half are larger"
+          ],
+          [
+            "Histogram",
+            "A picture of how many values fall into each range"
+          ]
+        ],
+        "more": [
+          "The hills have a fixed shape here and are only pushed. Real times often form one steep hill with a long tail to the right.",
+          "An average isn't useless: times the number of requests, it gives the work in all. It only doesn't say how that is shared among people."
+        ]
+      },
+      "keep": "An average can look good while some people wait very long. Look at how the times are spread, not at one number alone.",
+      "questions": [
+        {
+          "ask": "9 requests take 100 ms each, and one takes 2100 ms. What is the average?",
+          "number": 300,
+          "unit": "ms",
+          "hint": "Add up all ten times first.",
+          "why": "(9 · 100 + 2100) ÷ 10 = 3000 ÷ 10 = 300 ms. Nobody waited for 300 ms."
+        },
+        {
+          "ask": "9 requests take 100 ms each, and one takes 2100 ms. What is the median?",
+          "number": 100,
+          "unit": "ms",
+          "hint": "Sort them. Which are in the middle?",
+          "why": "The 5th and the 6th of ten are both 100 ms."
+        },
+        {
+          "ask": "The average response time of a site went up from 200 ms to 230 ms. What can you say from that?",
+          "options": [
+            "Every request takes 30 ms longer",
+            "The time in all went up, but not for whom",
+            "Hardly anybody notices anything"
+          ],
+          "right": 1,
+          "why": [
+            "That is one way it can happen. A few much slower ones give the same.",
+            "For that you have to see how the times are spread.",
+            "If 1 in 100 waits 3 seconds longer, the average goes up by 30 ms too. That one notices."
+          ]
+        },
+        {
+          "ask": "In a histogram of response times there are two hills, one at 5 ms and one at 300 ms. What is a likely reason?",
+          "options": [
+            "The clock of the server runs too slowly",
+            "Some answers come from a copy, others don't",
+            "All requests are of the same kind"
+          ],
+          "right": 1,
+          "why": [
+            "A wrong clock would push all times, not make two groups.",
+            "Two kinds of work give two usual times.",
+            "Then one hill would be expected."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A server answers 200 requests in 120 ms each on average. How many seconds of time is that in all?",
+          "number": 24,
+          "unit": "s",
+          "hint": "200 times 120 ms. How many ms are a second?",
+          "why": "200 · 120 ms = 24 000 ms = 24 s."
+        },
+        {
+          "ask": "99 requests take 50 ms, and one takes 5050 ms. What is the average?",
+          "number": 100,
+          "unit": "ms",
+          "hint": "How much more than 50 ms did the one take? Share that among all 100.",
+          "why": "The one took 5000 ms more. Shared among 100, that is 50 ms each: 50 + 50 = 100. One in a hundred has doubled the average."
+        },
+        {
+          "ask": "Which number hardly changes if the slowest 5 of 100 requests become ten times slower?",
+          "options": [
+            "The average",
+            "The median",
+            "The largest value"
+          ],
+          "right": 1,
+          "why": [
+            "All times are in it, the long ones too.",
+            "The one in the middle stays where it is.",
+            "It is among those that became slower."
+          ]
+        },
+        {
+          "ask": "Two servers have the same average response time. Is it the same to people which of them answers?",
+          "options": [
+            "Yes, the average says all that counts",
+            "Not always, the times can be spread differently",
+            "No, one of them is always the quicker one"
+          ],
+          "right": 1,
+          "why": [
+            "It doesn't say how many wait very long.",
+            "One may answer all alike, the other most people quickly and a few very late.",
+            "The averages are equal, so neither is quicker in all."
+          ]
+        },
+        {
+          "ask": "A bus is on time on 19 days and 40 minutes late on one day. By how many minutes is it late on average?",
+          "number": 2,
+          "unit": "min",
+          "hint": "Share the 40 minutes among all days.",
+          "why": "40 ÷ 20 = 2. On no day was it 2 minutes late."
+        },
+        {
+          "ask": "For which question is the average the right number?",
+          "options": [
+            "How long do the unluckiest wait?",
+            "How long does a usual request take, if a few take very long?",
+            "How much computing time do a million requests need?"
+          ],
+          "right": 2,
+          "why": [
+            "For that, look at the slow end.",
+            "The median is better here, since the few push the average up.",
+            "Average times number gives the time in all."
+          ]
+        }
+      ],
+      "sources": [
+        "Google: Site Reliability Engineering, chapter 6 (Monitoring Distributed Systems), section \"Worrying About Your Tail\""
+      ]
+    },
+    {
+      "id": "load-percentiles",
+      "title": "Percentiles, and why not to average them",
+      "about": "Sort the answers of two servers, and cut them at one place",
+      "minutes": 5,
+      "plain": "p95, p99",
+      "also": [
+        "percentile",
+        "p50",
+        "p95 latency",
+        "p99 latency",
+        "tail latency",
+        "quantile",
+        "average of percentiles",
+        "aggregate percentiles"
+      ],
+      "needs": [
+        "load-average-hides"
+      ],
+      "guess": {
+        "ask": "Server A answers 95% of its requests within 0.2 seconds, server B within 0.7 seconds. What is the shortest time within which 95% of all requests are answered?",
+        "options": [
+          "0.45 seconds, the middle of both",
+          "It depends on how many requests each has",
+          "0.7 seconds, the slower one"
+        ],
+        "right": 1,
+        "then": "If nearly all requests go to A, it is near 0.2 seconds. If most go to B, it is near 0.7."
+      },
+      "move": {
+        "visual": "computers-load-percentiles",
+        "say": "Each row has answers sorted from quick to slow: those of [a:server A], of [b:server B], and all of them together. The taller, the longer it took. Pull the [e:line].",
+        "tasks": [
+          {
+            "check": "half",
+            "ask": "Pull the line to 50%.",
+            "done": "Half of the answers are as quick as at the line, or quicker. This is the median, also called the 50th percentile."
+          },
+          {
+            "check": "high",
+            "ask": "Now to 95%. Compare the two numbers below the drawing.",
+            "done": "The average of the two servers says too little. Among the slowest of all are nearly only answers of [b:B]."
+          },
+          {
+            "check": "low",
+            "ask": "Stay at 95%. Let server A answer more and more, until the average of the two says too much.",
+            "done": "Each server alone is as quick as before, but for all together 95% means another time now. The average of the two hasn't noticed."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Sort all times from quick to slow. The **95th percentile**, p95, is the time within which 95% of them are done. 1 in 20 takes longer.",
+          "To get it for two servers, all times have to be [e:sorted together]. The average of their two percentiles is a number without a meaning, as it doesn't know which server had how many requests, nor how the times are spread between.",
+          "What can be added up are **counts**. So each server counts how many answers took up to 100 ms, up to 200 ms and so on. These counts are added, and from them the percentile of all is read, as exactly as the steps are fine."
+        ],
+        "terms": [
+          [
+            "Percentile",
+            "The value that a given share of all values doesn't exceed"
+          ],
+          [
+            "p95, p99",
+            "The 95th and the 99th percentile"
+          ],
+          [
+            "Bucket",
+            "A range of times, such as 100 to 200 ms, for which the requests are counted"
+          ]
+        ],
+        "more": [
+          "The same holds over time: the p95 of a day isn't the average of the 24 values of its hours.",
+          "The times are invented. The numbers are rounded to 10 ms. Each row fills the whole width, so that a place in it is a share and not a number of requests.",
+          "There are some slightly different rules for a percentile of few values. With many requests they give nearly the same."
+        ]
+      },
+      "keep": "A percentile says within what time a given share is done. Percentiles of several servers can't be averaged: add up counts instead.",
+      "questions": [
+        {
+          "ask": "The 95th percentile of 2000 requests is 400 ms. About how many of them took longer?",
+          "number": 100,
+          "unit": "requests",
+          "hint": "What share takes longer?",
+          "why": "5% of 2000 = 100."
+        },
+        {
+          "ask": "p50 is 80 ms and p99 is 3 s. What does that say?",
+          "options": [
+            "Half take 80 ms or less, and 1 in 100 takes 3 s or more",
+            "The server is slow for nearly all requests",
+            "The average of all requests is 80 ms"
+          ],
+          "right": 0,
+          "why": [
+            "The usual request is quick, and the slow end is far away from it.",
+            "Half of the requests are done within 80 ms.",
+            "p50 is the median. The average isn't known from these two."
+          ]
+        },
+        {
+          "ask": "Server A has 900 requests, and 9 take longer than 1 s. Server B has 100, and 11 take longer than 1 s. What percentage of all requests take longer than 1 s?",
+          "number": 2,
+          "unit": "%",
+          "hint": "Add up the counts, not the percentages.",
+          "why": "9 + 11 = 20 of 1000, so 2%. The average of 1% and 11% would be 6%."
+        },
+        {
+          "ask": "You have the p99 of each of 24 hours, and want the p99 of the day. What do you need?",
+          "options": [
+            "The average of the 24 numbers",
+            "The largest of the 24 numbers",
+            "For each hour, how many requests took how long"
+          ],
+          "right": 2,
+          "why": [
+            "A quiet hour at night would count as much as a busy one.",
+            "It is an upper limit, but the p99 of the day may be far below.",
+            "These counts can be added up, and the percentile is read from the sum."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Ten answers took 10, 20, 20, 30, 30, 40, 50, 60, 90 and 400 ms. Within how many ms were 90% of them done?",
+          "number": 90,
+          "unit": "ms",
+          "hint": "Which one is the 9th?",
+          "why": "9 of the 10 took 90 ms or less."
+        },
+        {
+          "ask": "A site has 1 million requests a day, and its p99 is 2 s. About how many requests a day take longer than 2 s?",
+          "number": 10000,
+          "unit": "requests",
+          "hint": "1 in 100 takes longer.",
+          "why": "1 000 000 ÷ 100 = 10 000."
+        },
+        {
+          "ask": "A server's p95 is smaller than its p99. What does that say about the server?",
+          "options": [
+            "It has become slower",
+            "Nothing, that is usual",
+            "It was measured wrongly"
+          ],
+          "right": 1,
+          "why": [
+            "Both are from the same time, so they say nothing about a change.",
+            "Within the time that is enough for 99%, 95% are done as well.",
+            "If the two are equal, that is possible too. But p99 is never below p95."
+          ]
+        },
+        {
+          "ask": "Buckets: 700 requests took up to 100 ms, 250 took 100 to 200 ms, and 50 took longer. Within how many ms were 95% of them done?",
+          "number": 200,
+          "unit": "ms",
+          "hint": "How many of the 1000 are in the first two buckets?",
+          "why": "700 + 250 = 950 of 1000. That is 95%."
+        },
+        {
+          "ask": "A class has a median grade of 2, another one of 4. What is the median of both classes together?",
+          "options": [
+            "3, the middle of the two medians",
+            "6, both medians added",
+            "That can't be said from these two"
+          ],
+          "right": 2,
+          "why": [
+            "It would only be so by chance.",
+            "It can't lie outside both.",
+            "It depends on the sizes of the classes and on the other grades."
+          ]
+        },
+        {
+          "ask": "Who notices a bad p99 most?",
+          "options": [
+            "Somebody who opens one page a year",
+            "Somebody who opens many pages each day",
+            "Nobody, 1 in 100 is rare"
+          ],
+          "right": 1,
+          "why": [
+            "That one most likely gets a quick one.",
+            "After a hundred requests, one is expected to be among the slow ones.",
+            "It is rare for a request, not for a person with many requests."
+          ]
+        }
+      ],
+      "sources": [
+        "Prometheus documentation: Histograms and summaries",
+        "Google: Site Reliability Engineering, chapter 6, section \"Worrying About Your Tail\""
+      ]
+    },
+    {
+      "id": "load-counters",
+      "title": "Counters and gauges",
+      "about": "Take two readings of an hour, and see what each number tells",
+      "minutes": 5,
+      "plain": "Metric types: counter and gauge",
+      "also": [
+        "counter",
+        "gauge",
+        "metrics",
+        "rate",
+        "requests per second",
+        "monitoring",
+        "prometheus",
+        "time series",
+        "counter reset"
+      ],
+      "needs": [
+        "graph-bath-flow"
+      ],
+      "guess": {
+        "ask": "You look at a server once a quarter of an hour. Between two looks there was a rush of five minutes. Which number still shows it?",
+        "options": [
+          "How many requests are inside right now",
+          "How many requests there have been since the start",
+          "Neither"
+        ],
+        "right": 1,
+        "then": "That number has grown by all that came in between. The other one is small again, as if nothing had been."
+      },
+      "move": {
+        "visual": "computers-load-counters",
+        "say": "An hour of a server. The [a:counter] adds up all requests. The [d:gauge] shows how many are inside at this moment. A program that watches sees only the two [e:readings]. Pull them.",
+        "tasks": [
+          {
+            "check": "steep",
+            "ask": "Put both readings so that the counter shows the greatest number of requests in a minute.",
+            "done": "100 a minute. The steeper the [a:counter] climbs, the more requests come. Its height itself says little."
+          },
+          {
+            "check": "around",
+            "ask": "Put one reading before the rush and one after it, both before the restart.",
+            "done": "The [d:gauge] shows 2 or 3 each time, and says nothing of the rush. The [a:counter] has it: more than the usual 20 a minute."
+          },
+          {
+            "check": "restart",
+            "ask": "Put the second reading after the restart, so that the counter shows less than at the first.",
+            "done": "A counter never goes down by itself. So it has begun again at 0, and at least as many came as it shows now."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **counter** only grows: requests, errors, bytes sent. Two readings give how many came in between, and divided by the time, the **rate**. Nothing is lost between the readings, only when exactly it came.",
+          "A **gauge** goes up and down: how many are waiting, how full the memory is, how warm it is. A reading holds for one moment. What was between two readings, it doesn't show.",
+          "After a restart a counter begins at 0. A program that reads it sees that the number has become smaller, and counts on from there."
+        ],
+        "formula": "\\text{rate} = \\frac{\\a{\\text{later } - \\text{ earlier}}}{\\text{time between}}",
+        "terms": [
+          [
+            "Counter",
+            "A number that only grows, until it starts again at 0"
+          ],
+          [
+            "Gauge",
+            "A number for this moment, which goes up and down"
+          ],
+          [
+            "Rate",
+            "How many in a second or a minute"
+          ]
+        ],
+        "more": [
+          "The numbers are invented: 20 requests a minute, 100 in the rush from minute 26 to 34, and a restart at minute 46.",
+          "What came between the last reading and the restart is lost to the counter. So readings are taken often, such as every 15 or 30 seconds.",
+          "A counter also survives a lost reading: the next one has all of it. That is one reason to count requests, rather than to report \"requests in this second\"."
+        ]
+      },
+      "keep": "A counter that only grows keeps what happened between two readings. A gauge shows only the moment at which you look.",
+      "questions": [
+        {
+          "ask": "A counter shows 12 400 requests, and 5 minutes later 13 000. How many requests a minute is that on average?",
+          "number": 120,
+          "unit": "a minute",
+          "hint": "How many came in the 5 minutes?",
+          "why": "600 in 5 minutes: 600 ÷ 5 = 120."
+        },
+        {
+          "ask": "A counter of errors shows 950, then the server restarts, and at the next reading it shows 30. How many errors came between the two readings at least?",
+          "number": 30,
+          "unit": "errors",
+          "hint": "At what number did it begin again?",
+          "why": "It began again at 0 and has counted 30 since. There may have been more shortly before the restart."
+        },
+        {
+          "ask": "Which of these is a gauge?",
+          "options": [
+            "Bytes sent since the start",
+            "Free space on a disk",
+            "Number of failed sign-ins so far"
+          ],
+          "right": 1,
+          "why": [
+            "It only grows, so it is a counter.",
+            "It goes up and down, and each reading holds for its moment.",
+            "It only grows, so it is a counter."
+          ]
+        },
+        {
+          "ask": "\"This server has had 5 million requests since its start.\" What else do you need, to know how busy it is now?",
+          "options": [
+            "A second reading a while later",
+            "The number of its processors",
+            "Nothing"
+          ],
+          "right": 0,
+          "why": [
+            "The difference, divided by the time, is the rate of now.",
+            "It would tell what the server can do, not what comes.",
+            "It may have run for a day or for five years."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "An electricity meter shows 4520 kWh on the first of a month and 4760 kWh 30 days later. How many kWh a day is that on average?",
+          "number": 8,
+          "unit": "kWh",
+          "hint": "The meter is a counter. By how much did it go up?",
+          "why": "240 kWh in 30 days: 240 ÷ 30 = 8."
+        },
+        {
+          "ask": "In a car, which one is a counter and which a gauge?",
+          "options": [
+            "The kilometers driven are a counter, the speed is a gauge",
+            "The speed is a counter, the kilometers driven are a gauge",
+            "Both are gauges"
+          ],
+          "right": 0,
+          "why": [
+            "The kilometers only grow. The speed holds for the moment.",
+            "The speed goes up and down.",
+            "The kilometers never go down when the car drives."
+          ]
+        },
+        {
+          "ask": "You read a gauge of the waiting requests once a minute, and it always shows 0. What can you say?",
+          "options": [
+            "Nobody has ever waited",
+            "At these moments nobody waited",
+            "The gauge is broken"
+          ],
+          "right": 1,
+          "why": [
+            "Between the readings a line may have come and gone.",
+            "It shows no more than these moments.",
+            "It may well be right."
+          ]
+        },
+        {
+          "ask": "A counter shows 800 at 10:00, 1400 at 10:10 and 1700 at 10:20. By how many requests a minute was the second part slower than the first?",
+          "number": 30,
+          "unit": "a minute",
+          "hint": "Work out the rate of each part.",
+          "why": "600 ÷ 10 = 60 and 300 ÷ 10 = 30. The difference is 30."
+        },
+        {
+          "ask": "A counter of requests is drawn as a curve over a day. Where on the curve did the most requests a minute come?",
+          "options": [
+            "Where it is highest",
+            "Where it is steepest",
+            "Where it is level"
+          ],
+          "right": 1,
+          "why": [
+            "It is highest at the end, whatever happened.",
+            "There it grows most in the same time.",
+            "There nothing came."
+          ]
+        },
+        {
+          "ask": "You want to see short rushes between two readings that are a minute apart. Which helps?",
+          "options": [
+            "A counter of the requests",
+            "A gauge of the requests inside",
+            "Reading the gauge exactly on the minute"
+          ],
+          "right": 0,
+          "why": [
+            "All that came is in the difference, though not in which second.",
+            "A short rush can be over before the next reading.",
+            "That changes nothing about what lies between."
+          ]
+        }
+      ],
+      "sources": [
+        "Prometheus documentation: Metric types",
+        "Prometheus documentation: Query functions, rate() and resets()"
+      ]
+    },
+    {
+      "id": "load-alarm",
+      "title": "An alarm that isn't crying wolf",
+      "about": "Set a limit so that it rings for real trouble only",
+      "minutes": 5,
+      "plain": "Alert threshold and time window",
+      "also": [
+        "alerting",
+        "false alarm",
+        "alert fatigue",
+        "threshold",
+        "moving average",
+        "on call",
+        "pager",
+        "monitoring alert",
+        "flapping"
+      ],
+      "needs": [
+        "sample-alarm-limit"
+      ],
+      "guess": {
+        "ask": "An alarm rings at each short spike in the errors, mostly for nothing. What is the worst about it?",
+        "options": [
+          "It uses electricity",
+          "Sooner or later nobody takes it seriously",
+          "It makes the server slower"
+        ],
+        "right": 1,
+        "then": "Somebody who is called ten times for nothing looks less closely the eleventh time, and that may be the real one."
+      },
+      "move": {
+        "visual": "computers-load-alarm",
+        "say": "Eight hours of a server: how many of 100 requests fail. Short spikes pass by themselves, but twice there is [d:real trouble]. An alarm rings where the [a:blue line] goes above the [e:limit]. Pull it.",
+        "tasks": [
+          {
+            "check": "found",
+            "ask": "Pull the [e:limit] down until both real troubles are found.",
+            "done": "Both are found, and each [c:cross] is a false alarm. The spikes are higher than the trouble, so minute by minute no limit tells them apart."
+          },
+          {
+            "check": "calm",
+            "ask": "Let it look at the average of more minutes, until no false alarm is left. Both troubles must still be found.",
+            "done": "Averaged over more minutes, a short spike is flat. What lasts stays high."
+          },
+          {
+            "check": "quick",
+            "ask": "Now find both within 10 minutes, still without a false alarm.",
+            "done": "A long average is calm but late, a short one quick but nervous. Limit and minutes have to fit each other."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "An alarm has two dials: how high the [e:limit] is, and how many minutes the [a:average] covers. A longer average lets short spikes pass, but it needs longer until it has noticed real trouble.",
+          "An alarm that wakes somebody should mean: people are affected, and something has to be done now. So it is best set on what users notice, such as errors and slow answers. A busy processor alone is no reason to wake anybody.",
+          "Everything else can wait in a picture or a list until the morning."
+        ],
+        "terms": [
+          [
+            "Alarm limit",
+            "The value above which an alarm rings"
+          ],
+          [
+            "Moving average",
+            "The average of the last minutes, worked out anew at each moment"
+          ],
+          [
+            "Alert fatigue",
+            "So many alarms that people stop taking them seriously"
+          ]
+        ],
+        "more": [
+          "The day is invented, and it was made so that it has spikes that are higher than the trouble. An alarm counts as over when the average has been below the limit for 10 minutes.",
+          "The Site Reliability Workbook recommends several averages at once: a short one with a high limit for a total failure, and a long one with a low limit for trouble that is small but goes on.",
+          "To wait until a value has been above the limit for an hour without a break is mostly worse, it says: a single good minute starts the clock again. And a total failure would ring after an hour, too."
+        ]
+      },
+      "keep": "An average over some minutes keeps an alarm from ringing at each short spike. The longer it is, the later it notices real trouble.",
+      "questions": [
+        {
+          "ask": "An alarm rings 20 times a month, and 19 times nothing has to be done. What is a good step?",
+          "options": [
+            "Make it louder, so that nobody misses it",
+            "Set it so that it rings when something has to be done",
+            "Turn it off, as it is mostly wrong"
+          ],
+          "right": 1,
+          "why": [
+            "Then it annoys more, and is right as seldom as before.",
+            "A call should mean work that can't wait.",
+            "Then the one real case is missed, too."
+          ]
+        },
+        {
+          "ask": "In each minute 1% of the requests fail. In one minute it is 31%. What is the average over the 10 minutes that contain this one, if the same number come in each minute?",
+          "number": 4,
+          "unit": "%",
+          "hint": "Add up the ten values.",
+          "why": "9 · 1 + 31 = 40, and 40 ÷ 10 = 4%."
+        },
+        {
+          "ask": "You make the average longer, from 5 to 60 minutes, and keep the limit. What happens?",
+          "options": [
+            "Fewer false alarms, and trouble is noticed later",
+            "More false alarms, and trouble is noticed sooner",
+            "Nothing, the limit is the same"
+          ],
+          "right": 0,
+          "why": [
+            "Short spikes are spread over an hour, and so is the beginning of real trouble.",
+            "It is the other way round.",
+            "The limit is the same, but what is compared with it isn't."
+          ]
+        },
+        {
+          "ask": "Which alarm should wake somebody at night?",
+          "options": [
+            "The processor is at 85%, and all answers are quick",
+            "A disk will be full in about three weeks",
+            "A tenth of all visitors get an error"
+          ],
+          "right": 2,
+          "why": [
+            "Nobody is affected. The server is at work.",
+            "That can wait until the morning.",
+            "People are affected now."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The usual share of errors is 0%. Then suddenly 20% of the requests fail. The alarm looks at the average of the last 10 minutes, with a limit of 5%. After how many minutes does the average reach 5%?",
+          "number": 2.5,
+          "unit": "min",
+          "hint": "After one minute the average is 2%.",
+          "why": "It goes up by 2% each minute: 5 ÷ 2 = 2.5."
+        },
+        {
+          "ask": "An alarm rang 40 times in a year. 10 times there was real trouble. What percentage of the alarms were right?",
+          "number": 25,
+          "unit": "%",
+          "hint": "10 of 40.",
+          "why": "A quarter, so 25%."
+        },
+        {
+          "ask": "A smoke alarm rings every time somebody makes toast. What often happens then?",
+          "options": [
+            "People take out the battery",
+            "Fires become rarer",
+            "The toast gets better"
+          ],
+          "right": 0,
+          "why": [
+            "Then it is silent at a real fire, too. A different place or a different kind of alarm helps.",
+            "It has nothing to do with the number of fires.",
+            "It rings after the smoke is there."
+          ]
+        },
+        {
+          "ask": "A limit is set so high that no false alarm ever rings. What is the danger?",
+          "options": [
+            "There is none, it is the best limit",
+            "Real trouble that stays below it isn't noticed",
+            "The alarm rings too early"
+          ],
+          "right": 1,
+          "why": [
+            "No false alarm doesn't mean that none is missed.",
+            "Small but lasting trouble can go on for hours.",
+            "A high limit rings later, or never."
+          ]
+        },
+        {
+          "ask": "There were 8 real troubles in a year. The alarm noticed 6 of them. What percentage did it miss?",
+          "number": 25,
+          "unit": "%",
+          "hint": "How many did it not notice?",
+          "why": "2 of 8 is a quarter."
+        },
+        {
+          "ask": "Spikes of one minute reach 10%. Real trouble reaches only 4%, but for an hour. Usually nothing fails. Which alarm tells them apart?",
+          "options": [
+            "One that rings above 7% in a single minute",
+            "One that looks at the average of a quarter of an hour",
+            "One that rings above 3% in a single minute"
+          ],
+          "right": 1,
+          "why": [
+            "It rings at the spikes and never at the trouble.",
+            "A spike is flattened to less than 1%, and the trouble stays at 4%.",
+            "It rings at both."
+          ]
+        }
+      ],
+      "sources": [
+        "Google: Site Reliability Engineering, chapter 6 (Monitoring Distributed Systems)",
+        "Google: The Site Reliability Workbook, chapter 5 (Alerting on SLOs)"
+      ]
+    },
+    {
+      "id": "load-where-time",
+      "title": "Where the time went",
+      "about": "Shorten the steps of one request, and see which ones count",
+      "minutes": 5,
+      "plain": "Tracing and the critical path",
+      "also": [
+        "distributed tracing",
+        "trace",
+        "span",
+        "waterfall",
+        "critical path",
+        "opentelemetry",
+        "bottleneck",
+        "profiling",
+        "why is my site slow"
+      ],
+      "needs": [
+        "load-average-hides"
+      ],
+      "guess": {
+        "ask": "A page asks three services at the same time. They take 120, 180 and 300 ms. You make the one with 180 ms twice as quick. By how much is the page ready sooner?",
+        "options": [
+          "90 ms",
+          "30 ms",
+          "Not at all"
+        ],
+        "right": 2,
+        "then": "The page waits for the slowest of the three, and that one still takes 300 ms."
+      },
+      "move": {
+        "visual": "computers-load-where-time",
+        "say": "One request to a shop, from left to right. Three steps run at the same time, and the page is put together when all three are done. Pull a bar at its end to make a step quicker. The [c:red ones] decide.",
+        "tasks": [
+          {
+            "check": "nothing",
+            "ask": "Make the pictures at least 120 ms quicker, and nothing else.",
+            "done": "There is less work in all, but the answer comes at the same moment as before. The page waits for the warehouse anyway."
+          },
+          {
+            "check": "other",
+            "ask": "Make the warehouse quicker until another step decides.",
+            "done": "The answer comes sooner, until the next bar is the longest of the three. From there on a quicker warehouse brings nothing more."
+          },
+          {
+            "check": "goal",
+            "ask": "Get the answer ready within 200 ms.",
+            "done": "For that, several steps had to become quicker. Each time a different step decides, the search begins again."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A percentile tells that a page is slow. A **trace** tells why: it notes for one request when each step began and when it ended, on all servers that it passes through.",
+          "Steps one after another add up. Of steps at the same time only the longest counts. The chain of steps that decides the end is the [c:critical path]. Only what is shortened on it makes the answer come sooner.",
+          "So measure first, and then begin with the longest bar on this path. After each change look again, as another one may decide now."
+        ],
+        "terms": [
+          [
+            "Trace",
+            "The record of one request with all its steps"
+          ],
+          [
+            "Span",
+            "One step in it, with its beginning and its end"
+          ],
+          [
+            "Critical path",
+            "The chain of steps that decides when everything is done"
+          ]
+        ],
+        "more": [
+          "Shortening other steps isn't useless: it takes work off the servers. It only doesn't make this answer quicker.",
+          "The times are invented. In a real trace there are often gaps between the bars: time in which the request was on its way or waited in a line.",
+          "There is another way to save time: let steps run side by side that don't need each other."
+        ]
+      },
+      "keep": "Of steps that run at the same time, only the longest decides. To be ready sooner, shorten what lies on the critical path.",
+      "questions": [
+        {
+          "ask": "A request needs 50 ms for a check. Then two steps of 200 and 80 ms run at the same time, and then one of 30 ms. After how many ms is it done?",
+          "number": 280,
+          "unit": "ms",
+          "hint": "Which of the two in the middle counts?",
+          "why": "50 + 200 + 30 = 280 ms."
+        },
+        {
+          "ask": "Two steps run at the same time, one of 300 ms and one of 250 ms. You make the first one 200 ms quicker. By how many ms are both done sooner?",
+          "number": 50,
+          "unit": "ms",
+          "hint": "Which one is the longer now?",
+          "why": "The first takes 100 ms now, and the second decides with 250. 300 − 250 = 50."
+        },
+        {
+          "ask": "A page asks a database 40 times, each time after the last answer. Each takes 5 ms. What saves most?",
+          "options": [
+            "Asking once for everything, if that takes 20 ms",
+            "Making each of them 1 ms quicker",
+            "A faster phone for the visitor"
+          ],
+          "right": 0,
+          "why": [
+            "40 · 5 = 200 ms become 20 ms.",
+            "That saves 40 · 1 = 40 ms, and leaves 160.",
+            "The time passes between the server and its database."
+          ]
+        },
+        {
+          "ask": "What does a trace show that a percentile doesn't?",
+          "options": [
+            "How many requests are slow",
+            "In which step of a request the time passed",
+            "How many people visit the site"
+          ],
+          "right": 1,
+          "why": [
+            "That is what the percentile is for.",
+            "It has beginning and end of each step.",
+            "For that there is a counter."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Tea: the water needs 4 minutes to boil, then the tea stands for 3 minutes. Meanwhile, from the beginning, bread is toasted for 2 minutes. After how many minutes is all ready?",
+          "number": 7,
+          "unit": "min",
+          "hint": "What runs beside what?",
+          "why": "4 + 3 = 7. The toast is ready long before."
+        },
+        {
+          "ask": "Three steps of 100, 150 and 200 ms run one after another. They don't need each other. How many ms are saved if they all run at the same time?",
+          "number": 250,
+          "unit": "ms",
+          "hint": "How long do they take in each case?",
+          "why": "450 ms one after another, 200 ms side by side: 450 − 200 = 250."
+        },
+        {
+          "ask": "A team made a step twice as quick, and the page is as slow as before. What is a likely reason?",
+          "options": [
+            "The step wasn't on the critical path",
+            "Quicker steps make others slower",
+            "The page is too small"
+          ],
+          "right": 0,
+          "why": [
+            "Something else that runs at the same time takes longer.",
+            "Mostly they don't. Here nothing says that another step has changed.",
+            "Its size doesn't explain why this change did nothing."
+          ]
+        },
+        {
+          "ask": "A step of 400 ms runs beside one of 250 ms. How many ms can be saved at most by making only the first one quicker?",
+          "number": 150,
+          "unit": "ms",
+          "hint": "When does the other one decide?",
+          "why": "Down to 250 ms it helps, so 400 − 250 = 150."
+        },
+        {
+          "ask": "In a trace there is a gap of 300 ms: one step has ended, and the next hasn't begun. What may have happened there?",
+          "options": [
+            "The request waited in a line",
+            "The next step ran faster than usual",
+            "The step took no time"
+          ],
+          "right": 0,
+          "why": [
+            "Waiting is time as well, though nobody works on the request.",
+            "Then its bar would be shorter. That makes no gap.",
+            "Then the next would have begun at once."
+          ]
+        },
+        {
+          "ask": "A request takes 500 ms, of which 50 ms are for one step that runs alone. This step becomes twice as quick. How many ms does the request take now?",
+          "number": 475,
+          "unit": "ms",
+          "hint": "How much does the step save?",
+          "why": "It saves 25 ms: 500 − 25 = 475. That is only 5% less."
+        }
+      ],
+      "sources": [
+        "OpenTelemetry documentation: Traces",
+        "B. H. Sigelman and others: Dapper, a Large-Scale Distributed Systems Tracing Infrastructure, Google, 2010"
+      ]
+    }
+  ]
+}
