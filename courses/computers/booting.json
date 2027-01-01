@@ -330,7 +330,7 @@
       "also": ["systemd", "init", "pid 1", "first process", "services", "daemon", "critical path", "slow startup", "dependency graph", "ordering cycle", "parallel start"],
       "needs": ["process-states"],
       "guess": {
-        "ask": "Five services take 2, 3, 4, 3 and 1 seconds to start. How long does the whole start take at least?",
+        "ask": "Five services take 2, 3, 4, 3 and 1 seconds to start. How long does the whole start take?",
         "options": ["13 s, all of them added", "4 s, the slowest one", "It depends on who waits for whom"],
         "right": 2,
         "then": "What doesn't depend on each other can start together. What does has to wait, and the longest row of such waits sets the time."
@@ -413,13 +413,13 @@
           "ask": "You want a shorter start. Which service do you make faster?",
           "options": ["The one that takes longest, in any case", "One in the longest row of waits", "The one that begins first, in any case"],
           "right": 1,
-          "why": ["It may run beside others that need longer together.", "Only this row decides when everything is ready.", "If nothing in the longest row waits for it, nothing is gained."]
+          "why": ["It may run beside others that need longer together.", "Only this row decides when everything is ready.", "If it isn't in the longest row, nothing is gained."]
         },
         {
           "ask": "Which program does a Linux kernel start first?",
           "options": ["Process number 1", "The web browser", "All services at once"],
           "right": 0,
-          "why": ["All others come from it, directly or through others.", "This is started much later, by you.", "The kernel starts one program and leaves the rest to it."]
+          "why": ["All other programs come from it, directly or through others.", "This is started much later, by you.", "The kernel starts one program and leaves the rest to it."]
         },
         {
           "ask": "To be safe, somebody lets each of 20 services wait for the one before. What is the price?",
