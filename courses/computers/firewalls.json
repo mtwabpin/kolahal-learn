@@ -1,0 +1,270 @@
+{
+  "id": "firewalls",
+  "title": "Tunnels and firewalls",
+  "about": "Who gets in, who gets out, and what a VPN hides",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "tunnel-letter",
+      "title": "A letter inside a letter",
+      "about": "Put a cover around a packet, and see whether it still fits",
+      "minutes": 4,
+      "plain": "VPN tunnel",
+      "also": ["encapsulation", "mtu", "virtual private network", "packet too big", "vpn slow", "fragmentation", "ip in ip"],
+      "needs": ["who-can-read-it"],
+      "guess": {
+        "ask": "A VPN is often called a tunnel. What happens to your packets in it?",
+        "options": ["They take a cable of their own", "Each is packed into another packet", "They are sent as radio waves"],
+        "right": 1,
+        "then": "They take the same lines as all others. But each travels inside another packet, which is addressed to the tunnel's end."
+      },
+      "move": {
+        "visual": "computers-tunnel-letter",
+        "say": "A packet is like a letter with an address on it. Many lines carry 1500 bytes at a time and no more. Pull the letter at its [e:right edge] to make it longer or shorter.",
+        "tasks": [
+          { "check": "none", "ask": "**No tunnel**: make the [a:letter] as long as can go through.", "done": "1500 bytes. A longer text is sent in several letters." },
+          { "check": "one", "ask": "Choose **One** tunnel, and make the letter as long as can go through.", "done": "1440 bytes. The [b:cover] with the address of the tunnel's end needs 60 bytes of the 1500 itself." },
+          { "check": "two", "ask": "Now one tunnel inside another: again the longest letter that can go through.", "done": "1380 bytes. Each tunnel's end takes off only its own cover and sends on what is in it." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **tunnel** takes a whole packet, with its address, locks it and sends it as the content of another packet. At the tunnel's end the cover comes off, and the inner packet goes on as if it had been sent from there.",
+          "On the way to the tunnel's end, others see only the cover: its two addresses, when it goes and how long it is. Behind the end the packet is an ordinary one again. Whoever runs that end sees where it goes, and what is in it, unless it is encrypted itself, as with https.",
+          "The cover takes up room. So a device with a tunnel has to send shorter letters. One that is too long is cut up or thrown away. If the sender doesn't get to know of that, small pages open and large ones never finish."
+        ],
+        "formula": "\\a{1440} + \\b{60} = 1500",
+        "terms": [["Tunnel", "A way for whole packets inside other packets"], ["VPN", "Virtual private network: devices joined by encrypted tunnels"], ["MTU", "Maximum transmission unit: how many bytes a line carries at a time"]],
+        "more": [
+          "The 60 bytes are those of one common method: 20 for the addresses, 8 for port and length, 16 to say which tunnel and which packet it is, and 16 for a check behind it. With the longer addresses of IPv6 it is 80.",
+          "The covers are to scale from left to right. A long piece of the letter itself is left out, at the two slanted lines."
+        ]
+      },
+      "keep": "A tunnel is a packet inside a packet. It hides the inner address up to the tunnel's end, and it takes up room.",
+      "questions": [
+        { "ask": "A line carries packets of 1400 bytes at most. A tunnel's cover has 60 bytes. How long can the inner packet be?", "number": 1340, "unit": "bytes", "hint": "Cover and inner packet share the 1400.", "why": "1400 − 60 = 1340." },
+        { "ask": "You use a VPN at home. What does your provider see of a packet to news.example?", "options": ["Its address, news.example", "A packet to the tunnel's end", "Nothing, not even that you send"], "right": 1, "why": ["It is on the inner letter, which is locked.", "And when it goes and how long it is.", "Your packets run over its lines. It carries each of them."] },
+        { "ask": "After a VPN is turned on, short pages open, and long ones stop halfway. What is a likely reason?", "options": ["Long pages are forbidden in a VPN", "The news got longer", "Full packets no longer fit with the cover"], "right": 2, "why": ["A tunnel carries any page.", "Then it would be so without the VPN too.", "Short ones still fit. The device has to send shorter packets."] },
+        { "ask": "Who can see that you visit a site, when you use a VPN?", "options": ["Nobody", "Whoever runs the tunnel's end", "Everyone in your Wi-Fi"], "right": 1, "why": ["The inner packet has to be delivered, so somebody reads its address.", "There the cover comes off. So with a VPN you trust someone else, not no one.", "They see only packets to the tunnel's end."] }
+      ],
+      "practice": [
+        { "ask": "A line carries 1500 bytes at a time. A tunnel over IPv6 needs 80 bytes for its cover. How long can the inner packet be?", "number": 1420, "unit": "bytes", "hint": "1500 − 80", "why": "1500 − 80 = 1420." },
+        { "ask": "An inner packet of 540 bytes gets a cover of 60. What percentage of the bytes on the line is cover?", "number": 10, "unit": "%", "hint": "On the line there are 600 bytes.", "why": "60 of 600 is a tenth." },
+        { "ask": "A tiny packet of 40 bytes gets a cover of 60 bytes. How many bytes go over the line for 10 such packets?", "number": 1000, "unit": "bytes", "hint": "How long is one with its cover?", "why": "10 · (40 + 60) = 1000. For small packets, the cover can be more than the content." },
+        { "ask": "You open a page with https over a VPN. Who can read the page's text?", "options": ["You and the site", "You, the VPN and the site", "Your provider and the site"], "right": 0, "why": ["The text is locked between the two ends. The VPN takes off only its own cover.", "It sees to which address the packet goes, but not what is in it.", "It sees only locked packets to the tunnel's end."] },
+        { "ask": "What happens at a tunnel's end?", "options": ["The packet is answered there", "The cover comes off, and the inner packet goes on", "The packet is deleted"], "right": 1, "why": ["The answer comes from the one to whom the inner packet goes.", "From there it travels like any other packet.", "Then nothing would arrive."] },
+        { "ask": "A letter of 1500 bytes should go through a tunnel with a cover of 60, over a line for 1500. How many bytes is it too long?", "number": 60, "unit": "bytes", "hint": "1500 + 60", "why": "1560 − 1500 = 60. It was full already without the cover." }
+      ],
+      "sources": ["RFC 2003: IP Encapsulation within IP, sections 1, 3 and 5.1", "WireGuard: Protocol, for the 32 bytes that this method adds beside the addresses and the port"]
+    },
+    {
+      "id": "firewall-order",
+      "title": "The list is read from the top",
+      "about": "Put rules in order until the right ones get in",
+      "minutes": 5,
+      "plain": "Firewall rules",
+      "also": ["packet filter", "iptables", "nftables", "allow list", "deny by default", "ssh locked out", "block an address", "open port"],
+      "needs": ["packets-and-routers"],
+      "guess": {
+        "ask": "A server has two rules, in this order: \"Block everybody\", then \"Allow me\". The first rule that fits counts. Can you get in?",
+        "options": ["Yes, my rule is more exact", "No, the first rule fits me too", "Only every second time"],
+        "right": 1,
+        "then": "You are part of everybody. The list is left at the first rule that fits, and the second isn't read at all."
+      },
+      "move": {
+        "visual": "computers-firewall-order",
+        "say": "Five packets come to your server. Each runs down the list and stops at the **first** rule that fits it. Pull a rule at its [e:lines] to another place.",
+        "tasks": [
+          { "check": "web", "ask": "Nobody gets in. Move a rule so that the reader (2) gets the web page.", "done": "Each packet stops at the first rule that fits. For this packet, what stands below isn't read." },
+          { "check": "you", "ask": "You (1) are locked out of your own server. Let yourself in, but not the stranger (3).", "done": "The rule for your address alone has to stand above those that would block you." },
+          { "check": "all", "ask": "Now 198.51.100.7 (4) should be blocked too. The reader (2) and you (1) still get in, the others don't.", "done": "All five are right. Each exception stands above the rule that it is an exception to." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **firewall** looks at each packet's addresses and at the kind of service it is for, and lets it pass or not. Its rules are a list. With most of them the first rule that fits decides, and then the list is left.",
+          "So the order is part of the rules. Narrow ones, for one address, go above wide ones, for everybody. A way through a network is chosen in another way: there the narrowest line counts wherever it stands, as in \"[[addresses-longest-match]]\".",
+          "At the end stands \"block everything\". Then a service that you forgot about is closed, and not open to all.",
+          "Before you change the rules of a server far away, make sure of a second way in, or let the old rules come back by themselves after a few minutes."
+        ],
+        "terms": [["Firewall", "A program or device that lets packets pass or stops them, by rules"], ["Default deny", "What no rule allows is blocked"]],
+        "more": [
+          "Some firewalls work the other way around: the last rule that fits counts, unless a rule says that it is final. So look up how yours reads its list.",
+          "Addresses that begin with 198.51.100 are set aside for examples, and nobody has them. \"Remote login\" is a way to type commands on a server from afar."
+        ]
+      },
+      "keep": "In most firewalls the first rule that fits decides. So the exception goes above the rule.",
+      "questions": [
+        { "ask": "The first rule that fits counts. Anna wants the web page. At which line does her packet stop?", "code": ["1 block remote login, all", "2 allow remote login, Ben", "3 allow web page, all", "4 block everything"], "number": 3, "hint": "Does line 1 fit a packet for the web page?", "why": "Lines 1 and 2 are about remote login. Line 3 fits, and she gets in." },
+        { "ask": "The first rule that fits counts. Can Ben log in from afar?", "code": ["1 block remote login, all", "2 allow remote login, Ben", "3 block everything"], "options": ["Yes, line 2 names him", "No, line 1 stops him", "Only if line 3 is taken out"], "right": 1, "why": ["Line 2 is never read for him.", "He is one of all. Lines 1 and 2 have to change places.", "He doesn't get as far as line 3."] },
+        { "ask": "Why is \"block everything\" a good last rule?", "options": ["It makes the list faster", "It blocks what was let in before", "What you forgot is closed, not open"], "right": 2, "why": ["It is read only after all others.", "What a rule above let in has left the list already.", "You notice soon that something useful is closed. That something is open you may never notice."] },
+        { "ask": "You change the rules of a server that you reach only from afar. What is wise?", "options": ["Test them first with \"allow everything\" on top", "Let the old rules return unless you confirm", "Change all at once, and quickly"], "right": 1, "why": ["Then the server is open to all, and you test nothing.", "If you lock yourself out, you only have to wait.", "One mistake, and nobody can get in to put it right."] }
+      ],
+      "practice": [
+        { "ask": "The first rule that fits counts. A packet comes from 203.0.113.9 and wants the web page. At which line does it stop?", "code": ["1 block 198.51.100.*", "2 allow web page, all", "3 block 203.0.113.9", "4 block everything"], "number": 2, "hint": "Go down line by line, and stop at the first that fits.", "why": "Line 2 fits everyone who wants the web page. Line 3 stands too low to block this address." },
+        { "ask": "A list has 4 rules. In how many different orders can they stand?", "number": 24, "hint": "4 choices for the first place, 3 for the second, and so on.", "why": "4 · 3 · 2 · 1 = 24. So it is better to think about the order than to try." },
+        { "ask": "A rule stands below \"allow everything\", and the first rule that fits counts. What does it do?", "options": ["Nothing", "It counts for strangers only", "It blocks what was let in"], "right": 0, "why": ["No packet gets that far.", "Strangers are part of everything too.", "A packet that was let in has left the list."] },
+        { "ask": "The database of a shop should be reached only by the shop's own web server. What fits best?", "options": ["Allow all, and keep the address secret", "Allow the web server, then block everybody", "Block everybody, then allow the web server"], "right": 1, "why": ["Programs try out addresses one after the other, so somebody finds it.", "The exception first, then the rule for all others.", "If the first rule that fits counts, nobody gets in, not even the web server."] },
+        { "ask": "What can a firewall not do with such rules?", "options": ["Block an address", "Close the way to a service", "Tell if a page is honest"], "right": 2, "why": ["It looks at the sender's address.", "It looks at which service a packet is for.", "It looks at addresses and services here, not at what a page says."] },
+        { "ask": "The first rule that fits counts. How many of these three get the web page: Anna, Ben, Chen?", "code": ["1 block Ben", "2 allow web page, all", "3 block Chen"], "number": 2, "hint": "Who stops at line 1, and who at line 2?", "why": "Ben stops at line 1. Anna and Chen are let in by line 2, so line 3 is never read for them." }
+      ],
+      "sources": ["Netfilter: nft manual page, on what accept and drop end, and on a chain's policy", "OpenBSD: pf.conf manual page, for a firewall where the last rule that fits counts", "RFC 5737: IPv4 Address Blocks Reserved for Documentation"]
+    },
+    {
+      "id": "firewall-asked",
+      "title": "Who started the conversation?",
+      "about": "Send packets through a wall that remembers who was asked",
+      "minutes": 4,
+      "plain": "Stateful firewall",
+      "also": ["connection tracking", "conntrack", "router firewall", "why can't others reach my computer", "udp timeout", "keepalive"],
+      "needs": ["firewall-order"],
+      "guess": {
+        "ask": "Your home router lets in no packets that nobody asked for. So how do the answers of a web page get in?",
+        "options": ["Web pages are always let in", "The router remembers whom you have asked", "The page is sent as an email"],
+        "right": 1,
+        "then": "When your packet goes out, the router writes down the two ends. What comes back from there is let in for a while."
+      },
+      "move": {
+        "visual": "computers-firewall-asked",
+        "say": "A wall stands between your home and the internet, and it keeps a [d:list]. Pull a packet to the one who should get it. The slider lets time pass.",
+        "tasks": [
+          { "check": "none", "ask": "Pull the [b:site's] packet to the phone.", "done": "It stops at the wall. The site isn't on the list, so nobody at home is waiting for it." },
+          { "check": "answer", "ask": "Pull the [a:phone's] packet to the site, and then the site's packet to the phone.", "done": "On the way out the wall put the two on its [d:list]. So the site's packet counts as an answer." },
+          { "check": "stranger", "ask": "While the site is on the list, pull the stranger's packet to the phone.", "done": "Stopped. An entry names both ends, so the gap is there only for the one who was asked." },
+          { "check": "late", "ask": "Let more than 30 seconds pass, and then pull the site's packet to the phone.", "done": "The entry has run out. To the wall, the site is now one that nobody has asked." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A wall that remembers conversations is a **stateful firewall**. The first packet from inside makes an entry with both ends. Packets that belong to an entry pass in both directions, and each one starts the time again. From outside nobody can make an entry, unless a rule allows it.",
+          "That is why devices at home can ask everywhere but can't be reached from outside. Whoever wants to run a server at home has to open a door for it with a rule.",
+          "The wall asks who began, not whether the content is good. If you ask a bad site, its answer comes in like any other."
+        ],
+        "terms": [["Stateful firewall", "A firewall that remembers open conversations and lets their answers in"], ["Entry", "A line in its list: the two ends, and how long it still counts"]],
+        "more": [
+          "The 30 seconds are what one widely used system takes for a conversation with one packet only. Once answers come it is 2 minutes there, and 5 days for a TCP connection that stays open. Programs that wait for a long time send a small packet now and then, to stay on the list.",
+          "An entry also has the port numbers on both sides, which aren't drawn. With the short addresses of IPv4, most home routers also swap your address for their own and keep a similar list for that: \"[[addresses-one-for-many]]\"."
+        ]
+      },
+      "keep": "A firewall that remembers lets in answers, but nobody who wasn't asked. It doesn't judge what the answer says.",
+      "questions": [
+        { "ask": "An entry counts for 30 s after the last packet. Packets go at second 0, 20 and 45, and then no more. Until which second does the entry count?", "number": 75, "hint": "Each packet starts the time again. None of the gaps is longer than 30 s.", "why": "45 + 30 = 75." },
+        { "ask": "A device at home asked a server in the internet. Which packets does the wall let in?", "options": ["All packets, as the wall is open now", "Those of this server, for this device", "None"], "right": 1, "why": ["The gap is only for the two ends in the entry.", "They belong to the conversation that the device began.", "Then you could never get an answer."] },
+        { "ask": "You click a link, and a harmful file is loaded. Why did the wall let it in?", "options": ["Because your device asked for it", "Because harmful files have a key", "Because the wall was turned off"], "right": 0, "why": ["To the wall it is an answer. What is in it, this kind of wall doesn't look at.", "There is no such key.", "It did what it is there for: it stops those who weren't asked."] },
+        { "ask": "A game waits for messages for an hour and sends nothing itself. Then none arrives any more. What helps?", "options": ["A faster connection", "A small packet every now and then", "A longer password"], "right": 1, "why": ["Speed doesn't keep an entry on the list.", "It keeps the entry from running out.", "The wall doesn't know about passwords."] }
+      ],
+      "practice": [
+        { "ask": "An entry counts for 120 s after the last packet. A program sends a small packet every 25 s. Does the entry run out?", "options": ["Yes, after 120 s", "No, each packet starts the time again", "Yes, after 25 s"], "right": 1, "why": ["Only if nothing came for 120 s in a row.", "The longest gap is 25 s.", "The entry counts longer than that."] },
+        { "ask": "An entry counts for 30 s after the last packet. The last one went at second 50. An answer comes at second 85. How many seconds too late is it?", "number": 5, "unit": "s", "hint": "Until which second does the entry count?", "why": "Until second 80, and 85 − 80 = 5." },
+        { "ask": "You want to show friends a web page that runs on a computer at your home. It can't be reached from outside. What is missing?", "options": ["A rule that lets requests in", "A larger screen", "A certificate for the page"], "right": 0, "why": ["The friends' packets are first ones, not answers. So they need a rule.", "Nobody gets that far.", "It is about encryption. The packets are stopped before that."] },
+        { "ask": "Who can make an entry in the list, if there are no other rules?", "options": ["Anyone who knows the address", "Only the one who was asked", "Only a device inside"], "right": 2, "why": ["Then the wall would stop nobody.", "Such a packet passes only because there is an entry already.", "Its first packet on the way out makes it."] },
+        { "ask": "3 devices at home talk to 4 servers each. How many entries does the wall have at least?", "number": 12, "hint": "One entry for each pair.", "why": "3 · 4 = 12." },
+        { "ask": "What does this kind of wall look at?", "options": ["Who began, and which two ends talk", "Whether the text has spelling mistakes", "How old the sender is"], "right": 0, "why": ["That is all its list has.", "It doesn't read texts.", "A packet doesn't say that."] }
+      ],
+      "sources": ["Linux kernel documentation: Netfilter Conntrack Sysfs variables, for the times", "OpenBSD: pf.conf manual page, on keeping state", "RFC 5382: NAT Behavioral Requirements for TCP, section 5, on how long an entry has to last"]
+    },
+    {
+      "id": "tunnel-hole",
+      "title": "A hole through two routers",
+      "about": "Let two people send at the right moment, and both get in",
+      "minutes": 4,
+      "plain": "UDP hole punching",
+      "also": ["nat traversal", "peer to peer", "direct call", "stun", "turn relay", "ice", "how do video calls connect", "p2p"],
+      "needs": ["firewall-asked", "addresses-one-for-many"],
+      "guess": {
+        "ask": "Ada and Ben are at home, each behind a router that lets in only answers. They want to talk directly. Who can begin?",
+        "options": ["Neither: both routers say no", "Only the one with the faster line", "Both at about the same time"],
+        "right": 2,
+        "then": "Each packet on its way out opens its own router for the other. If both send, both are open."
+      },
+      "move": {
+        "visual": "computers-tunnel-hole",
+        "say": "Time runs down, slower than in truth. A helper told [a:Ada] and [b:Ben] each other's address. Each router is [d:open] for the other only after a packet has gone out, and not for long. Pull the moments when the two send.",
+        "tasks": [
+          { "check": "one", "ask": "Both packets are stopped. Move one moment so that [b:Ben's] gets in, and [a:Ada's] still doesn't.", "done": "Ada's packet was lost at his router. But on its way out it opened hers, and Ben's came in there." },
+          { "check": "both", "ask": "Now let both packets get in.", "done": "Each packet was out before the other arrived. Now both routers are open, and the two can talk without the helper." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A router at home lets in only what looks like an answer, as in \"[[firewall-asked]]\". If two people behind such routers want a direct line, for a call or a game, each has to have sent something to the other first. Doing so on both sides is called **hole punching**.",
+          "For that they need each other's address as it looks from outside. A **helper** that both can reach sees these addresses and passes them on. Then both send a few times in a row. The first packets may be lost, and that does no harm.",
+          "Not every router plays along. Some give a conversation another number outside for each partner, so the one that the helper saw doesn't fit. Then a **relay** in the middle has to pass on all packets. That works as long as both can reach it, but the way is longer."
+        ],
+        "terms": [["Hole punching", "Both sides send first, so that each one's router takes the other's packets for answers"], ["Relay", "A computer that both can reach, and that passes on each packet"]],
+        "more": [
+          "The drawing is slowed down. Here a packet needs 3 seconds, in truth mostly less than a fifth of a second. The routers here stay open for 8 seconds, real ones longer: the rule for them says at least 2 minutes, though some close after half a minute.",
+          "Nobody gets in this way who wasn't asked: both sides have to want it. A relay can't read a call that is encrypted from end to end."
+        ]
+      },
+      "keep": "If both send first, each one's router takes the other's packets for answers, and the two can talk directly.",
+      "questions": [
+        { "ask": "Ada's packet leaves her router at second 10. The router then stays open to Ben for 30 s. Ben's packet needs 1 s to get there. At which second can he send at the latest?", "number": 39, "hint": "Until which second is her router open?", "why": "Until second 40. One second before that is 39." },
+        { "ask": "Ada sends first, and her packet is stopped at Ben's router. Was it of any use?", "options": ["No, it is lost", "Yes, it opened her own router for Ben", "Yes, Ben's router keeps it for later"], "right": 1, "why": ["It is lost, but it did something on the way out.", "So Ben's packet will get in there.", "What is stopped is thrown away."] },
+        { "ask": "What is the helper needed for?", "options": ["To carry the whole call", "To open the routers", "To tell each the other's address"], "right": 2, "why": ["Only a relay does that, if there is no direct way.", "It can't. Only a packet from inside opens a router.", "Each sees only its own address at home, and not how it looks from outside."] },
+        { "ask": "Why does a stranger not get in through the hole between Ada and Ben?", "options": ["The hole is too small for two", "The routers let in only the partner", "The stranger has no helper"], "right": 1, "why": ["Packets have no width.", "Each is open for one address. A stranger's packet isn't an answer.", "A helper couldn't change that. Ada would have to send to the stranger first."] }
+      ],
+      "practice": [
+        { "ask": "A packet needs 2 s between two routers, and each router opens when its own packet leaves. Ada's leaves at second 5. By which second must Ben's leave, so that hers gets in?", "number": 7, "hint": "When does Ada's packet reach Ben's router?", "why": "It gets there at second 7. His router has to be open by then." },
+        { "ask": "A direct way takes 20 ms. Over a relay it is 35 ms to the relay and 40 ms from there. How many milliseconds longer is the way over the relay?", "number": 55, "unit": "ms", "hint": "Add the two pieces first.", "why": "35 + 40 = 75, and 75 − 20 = 55 ms." },
+        { "ask": "Only one of two friends is behind a router that lets in only answers. The other can be reached by everyone. Who should send first?", "options": ["The one behind the router", "The one who can be reached", "Both must wait for a relay"], "right": 0, "why": ["That packet arrives, and what comes back is an answer.", "It would be stopped, as nobody asked for it.", "A direct way is there. It only has to begin on the right side."] },
+        { "ask": "A video call between two homes runs over a relay. What is a likely reason?", "options": ["The two have the same name", "A direct way couldn't be opened", "The video has too many colors"], "right": 1, "why": ["Names play no part in it.", "Some routers don't let it happen. Then the relay is the way that is left.", "What is in the packets makes no difference for the way."] },
+        { "ask": "Why do programs send several packets in a row to open the way?", "options": ["The first may arrive before the other router is open", "Each packet makes the hole wider", "The helper counts them"], "right": 0, "why": ["A later one gets in, so nobody needs an exact clock.", "A router is open to a partner or it isn't.", "It has nothing more to do at that point."] },
+        { "ask": "Two phones have a direct way through both routers. Then nobody says anything for a long time, and no packets go. What happens?", "options": ["The way stays open for good", "The entries in the routers run out", "The helper takes over"], "right": 1, "why": ["Each entry counts only for a while after the last packet.", "So programs send a small packet every few seconds, even when nobody speaks.", "It doesn't know how the two are doing."] }
+      ],
+      "sources": ["RFC 5128: State of Peer-to-Peer Communication across NATs, sections 3.1, 3.3 and 5", "RFC 4787: NAT Behavioral Requirements for Unicast UDP, sections 4.1 and 4.3", "RFC 8445: Interactive Connectivity Establishment (ICE), section 2"]
+    },
+    {
+      "id": "tunnel-beside",
+      "title": "Through the tunnel, or beside it",
+      "about": "Sort what you send, and see who reads along",
+      "minutes": 4,
+      "plain": "Split tunneling",
+      "also": ["dns leak", "what does a vpn hide", "is a vpn anonymous", "vpn privacy", "vpn printer not working", "full tunnel", "public wifi"],
+      "needs": ["tunnel-letter", "name-to-address"],
+      "guess": {
+        "ask": "You turn on a VPN. Who can still see which sites you visit?",
+        "options": ["Nobody any more", "Whoever runs the tunnel's end", "Still only your provider"],
+        "right": 1,
+        "then": "Your packets come out at the tunnel's end and go on from there. What your provider saw before can now be seen there."
+      },
+      "move": {
+        "visual": "computers-tunnel-beside",
+        "say": "A device asks for **news**, for the **names** of sites and for the **office**, and prints on the **printer** next door. Pull each into the [b:tunnel] or beside it. On the right you see who can read where it goes.",
+        "tasks": [
+          { "check": "news", "ask": "Pull the **news** into the tunnel.", "done": "The tunnel's end now reads where the news comes from, and the news no longer sees your address." },
+          { "check": "nothing", "ask": "Sort them so that the provider reads nothing, and the printer still prints.", "done": "The questions for names have to go through too. If they aren't encrypted, they tell the provider which site you look for." },
+          { "check": "split", "ask": "Now only what would not work beside the tunnel should go through it.", "done": "Only the office. That is common for work: all else takes the ordinary way, and is as visible as without a tunnel." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A device decides for each address whether it goes through the tunnel, by its table: \"[[addresses-longest-match]]\". If everything but your own network goes through, much is hidden on the way. If only a part does, that is **split tunneling**.",
+          "The questions for names are often forgotten. If they go to the provider's helper beside the tunnel, it learns which sites you look for. That is a **DNS leak**.",
+          "**What a VPN hides:** from your Wi-Fi and your provider, where your packets go. From a site, your address. **What it doesn't hide:** whoever runs the tunnel's end can see what your provider saw before. And a site knows you all the same by your login or its cookies."
+        ],
+        "terms": [["Split tunneling", "Only some addresses go through the tunnel, the others beside it"], ["DNS leak", "Questions for names go beside a tunnel that they were meant to go through"]],
+        "more": [
+          "\"Reads\" here means the address and mostly the name of the site. The text of a page with https is read by neither. Questions for names can be encrypted as well, and then only the helper that answers them reads them.",
+          "The provider always sees that you use a tunnel, when and how much. Many offices let all packets of their devices go through the tunnel, to check them."
+        ]
+      },
+      "keep": "A tunnel doesn't make you invisible. It moves what can be seen from your provider to the tunnel's end.",
+      "questions": [
+        { "ask": "You use a VPN and log in to a shop with your name. What does the shop know?", "options": ["Nothing, you use a VPN", "Who you are, but not your own address", "Your address, but not who you are"], "right": 1, "why": ["You told it who you are.", "It sees the address of the tunnel's end. Your login says the rest.", "The address is what it doesn't see."] },
+        { "ask": "All web pages go through your VPN, but the questions for names go unencrypted to your provider's helper. What can the provider see?", "options": ["Which sites you look up", "What you read there", "Nothing"], "right": 0, "why": ["The helper has to know the name to answer. This is called a DNS leak.", "The pages go through the tunnel.", "It answers each of the questions."] },
+        { "ask": "With a VPN turned on, your printer at home can't be found any more. What is a likely reason?", "options": ["Its packets go into the tunnel too", "The printer is out of ink", "Printers don't work with encryption"], "right": 0, "why": ["At the tunnel's end nobody knows your printer. Your own network has to stay beside the tunnel.", "Then it would be found, and say so.", "They do. It is only about the way."] },
+        { "ask": "A device sends 500 MB a day. 20% of it is for the office and goes through a tunnel, the rest beside it. How many megabytes does your provider carry outside the tunnel?", "number": 400, "unit": "MB", "hint": "80% goes beside it.", "why": "500 · 0.8 = 400. Of these it can see where they go, and of the other 100 only that they go into the tunnel." }
+      ],
+      "practice": [
+        { "ask": "You turn on a VPN for everything, in a café. Whom do you trust now in place of the café and its provider?", "options": ["Nobody", "Whoever runs the tunnel's end", "The other guests"], "right": 1, "why": ["Somebody has to unpack your packets and send them on.", "They see where your packets go, as the café's provider did before.", "They see only locked packets."] },
+        { "ask": "For your work you use a tunnel that takes only the office's addresses. You read the news. Who can see that?", "options": ["The office", "Your provider", "Nobody"], "right": 1, "why": ["The packets to the news don't go there.", "They go beside the tunnel, as if there were none.", "What goes beside a tunnel isn't hidden by it."] },
+        { "ask": "Does a VPN protect you from a false page that asks for your password?", "options": ["Yes, it is encrypted", "No, it only changes the way there", "Only at night"], "right": 1, "why": ["Then the password travels safely, but to the wrong one.", "You would type it in all the same. Look at the name of the site.", "The time has nothing to do with it."] },
+        { "ask": "What can your provider see if everything goes through a VPN?", "options": ["When and how much you send", "The names of the sites", "Your messages"], "right": 0, "why": ["And to which tunnel's end. The packets run over its lines.", "They are in the tunnel, if the questions for names are too.", "They are in the tunnel, and mostly encrypted once more."] },
+        { "ask": "A device talks to 12 addresses: 3 in its own network, 4 in the office and 5 in the internet. Everything but its own network goes through the tunnel. How many of the 12 go through it?", "number": 9, "hint": "Which ones stay beside it?", "why": "4 + 5 = 9." },
+        { "ask": "Why do some let only the office's addresses go through the tunnel?", "options": ["So that all else doesn't take the way over the office", "So that the provider sees nothing", "Because a tunnel has room for one address"], "right": 0, "why": ["It saves the office's line, and a film doesn't have to make the detour.", "It sees more then, namely all else.", "A tunnel can carry packets to any number of addresses."] }
+      ],
+      "sources": ["RFC 9076: DNS Privacy Considerations, sections 5.1 and 6.1", "RFC 2003: IP Encapsulation within IP, section 3, on the addresses outside and inside", "RFC 4632: Classless Inter-domain Routing, section 5.1, on how a table decides"]
+    }
+  ]
+}
