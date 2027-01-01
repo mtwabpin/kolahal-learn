@@ -1,0 +1,789 @@
+{
+  "id": "signals",
+  "title": "From the world to bits and back",
+  "about": "How often to measure, how finely, and how the bits travel",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "signals-aliasing",
+      "title": "The wheel that turns backward",
+      "about": "Sampling, and what it takes for something else",
+      "minutes": 5,
+      "guess": {
+        "ask": "In a film, the wheel of a fast car turns slowly backward. Why?",
+        "options": [
+          "The film runs backward",
+          "It turns nearly once for each picture",
+          "The eye is too slow"
+        ],
+        "right": 1,
+        "then": "Nearly once around looks the same as a little way back."
+      },
+      "move": {
+        "visual": "engineering-signals-sampling",
+        "say": "A film takes 24 pictures a second. Pull the [a:mark] to where the next picture catches it. You can go around more than once.",
+        "tasks": [
+          {
+            "check": "fast",
+            "ask": "Find the fastest wheel that the film still shows right.",
+            "done": "11, in whole turns a second. At 12 it is half a turn each time, and both ways look alike."
+          },
+          {
+            "check": "back",
+            "ask": "Make it turn backward in the film, once a second.",
+            "done": "23 turns a second. The dots fit the fast [a:wave] and the slow [c:one]."
+          },
+          {
+            "check": "still",
+            "ask": "Now make it stand still.",
+            "done": "24: each picture catches the mark at the same place."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "To measure a signal at regular times is called **sampling**. $f_s$ is the **sampling rate**, and $f$ the frequency of the signal.",
+          "From the samples alone, the frequencies $f$, $f - f_s$, $f + f_s$ and so on can't be told apart. What appears is the one nearest to 0. If it isn't the real one, it is called an **alias**.",
+          "The **sampling theorem**: a signal can be rebuilt exactly if all its frequencies are below half of the sampling rate. This limit is the **Nyquist frequency**."
+        ],
+        "formula": [
+          "f < \\frac{f_s}{2}",
+          "\\c{f_\\text{seen}} = |\\a{f} - k \\cdot f_s|, \\quad k \\text{ nearest to } \\frac{\\a{f}}{f_s}"
+        ],
+        "more": [
+          "After the samples are taken it is too late to remove an alias. So a low-pass filter (see \"Circuits: alternating current\") takes out the high frequencies before. Music on a CD is sampled 44 100 times a second, as we hear up to about 20 000 Hz.",
+          "A real wheel has several spokes that look alike. With 5 of them, a fifth of a turn is enough to seem still."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A tone of 5 kHz should be sampled. The sampling rate must be higher than how many kHz?",
+          "number": 10,
+          "unit": "kHz",
+          "hint": "Twice the frequency.",
+          "why": "2 · 5 kHz = 10 kHz."
+        },
+        {
+          "ask": "A tone of 900 Hz is sampled 1000 times a second. Which frequency appears in the samples, in Hz?",
+          "number": 100,
+          "unit": "Hz",
+          "hint": "How far is 900 from the nearest multiple of 1000?",
+          "why": "|900 − 1000| = 100 Hz."
+        },
+        {
+          "ask": "A recording has an alias in it. Can a filter remove it afterward?",
+          "options": [
+            "Yes, a filter that takes out high frequencies",
+            "No, it looks the same as a real tone of that frequency",
+            "Yes, if the samples are read faster"
+          ],
+          "right": 1,
+          "why": [
+            "The alias is a low frequency now.",
+            "The samples of both are the same numbers. The filter has to come before the sampling.",
+            "That changes the pitch of everything."
+          ]
+        },
+        {
+          "ask": "A wheel with 4 spokes that look alike makes a quarter of a turn from picture to picture. What does the film show?",
+          "options": [
+            "A wheel that turns backward",
+            "A wheel that turns at its real speed",
+            "A wheel that stands still"
+          ],
+          "right": 2,
+          "why": [
+            "For that it would have to be a little less than a quarter.",
+            "The pictures are all the same.",
+            "Each spoke is where its neighbor was before."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A phone samples speech 16 000 times a second. Up to which frequency can it be rebuilt, in kHz?",
+          "number": 8,
+          "unit": "kHz",
+          "hint": "Half of the sampling rate.",
+          "why": "16 ÷ 2 = 8 kHz."
+        },
+        {
+          "ask": "A tone of 30 kHz reaches a recorder that samples at 44.1 kHz, without a filter. Which frequency is heard, in kHz?",
+          "number": 14.1,
+          "unit": "kHz",
+          "hint": "|30 − 44.1|",
+          "why": "|30 − 44.1| = 14.1 kHz. So a tone that nobody could hear becomes one that can be heard."
+        },
+        {
+          "ask": "A tone of 2300 Hz is sampled 1000 times a second. Which frequency appears, in Hz?",
+          "number": 300,
+          "unit": "Hz",
+          "hint": "The nearest multiple of 1000 is 2000.",
+          "why": "|2300 − 2 · 1000| = 300 Hz."
+        },
+        {
+          "ask": "A wheel with one mark is filmed with 30 pictures a second. It makes 28 turns a second. How many turns a second does the film show? Backward is negative.",
+          "number": -2,
+          "hint": "28 − 30",
+          "why": "28 − 30 = −2: two turns a second, backward."
+        },
+        {
+          "ask": "A stroboscope flashes 50 times a second, and a fan with one marked blade seems to stand. What is the slowest speed it can have, other than standing, in turns per minute?",
+          "number": 3000,
+          "unit": "per minute",
+          "hint": "One whole turn from flash to flash.",
+          "why": "50 turns a second · 60 = 3000 per minute. 6000 would look the same."
+        },
+        {
+          "ask": "The mains hum at 50 Hz disturbs a measurement that is taken exactly once every 20 ms. What does it look like in the data?",
+          "options": [
+            "A constant offset",
+            "A wave of 50 Hz",
+            "Random noise"
+          ],
+          "right": 0,
+          "why": [
+            "Each measurement meets the same point of the wave. 50 Hz appears as 0 Hz.",
+            "For that it would take more than 100 measurements a second.",
+            "The hum is regular, and so is the measuring."
+          ]
+        }
+      ],
+      "keep": "Measure more than twice in each period, or a fast signal looks like a slow one.",
+      "sources": [
+        "C. E. Shannon, Communication in the presence of noise (1949)",
+        "A. V. Oppenheim, A. S. Willsky, Signals and Systems, chapter on sampling"
+      ]
+    },
+    {
+      "id": "signals-steps",
+      "title": "How fine are the steps?",
+      "about": "Bits, resolution, and why noise can help",
+      "minutes": 5,
+      "guess": {
+        "ask": "Can a wave be measured that is smaller than one step of the device?",
+        "options": [
+          "No, never",
+          "Yes, with a little noise",
+          "Yes, if it is measured faster"
+        ],
+        "right": 1,
+        "then": "Noise lifts the readings over the edge, sometimes. Their average shows the wave."
+      },
+      "move": {
+        "visual": "engineering-signals-steps",
+        "say": "The [a:wave] is a voltage, and the [b:stairs] are what is read. Change the bits, and pull the wave at its crest.",
+        "tasks": [
+          {
+            "check": "bits",
+            "ask": "Find the fewest bits with an [c:error] of at most 0.05 V.",
+            "done": "32 steps of 0.1 V. The error is half a step at most."
+          },
+          {
+            "check": "lost",
+            "ask": "Set 3 bits. Shrink the wave until nothing of it is read.",
+            "done": "At most half a step high, it is rounded to 0."
+          },
+          {
+            "check": "noise",
+            "ask": "Add noise, and take averages.",
+            "done": "Each dot is one reading. At a crest more of them get over the edge, so the average follows the wave."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Rounding to steps is **quantization**. With $n$ bits there are $2^n$ steps, and one step is the **resolution** $q$.",
+          "The [c:error] is $\\frac{q}{2}$ at most. Spread evenly over a step, its effective value is $\\frac{q}{\\sqrt{12}}$. It acts like noise that was added.",
+          "How far a full wave stands above this noise is the **signal-to-noise ratio** (SNR). Each bit adds about 6 dB, a factor of 2 in voltage."
+        ],
+        "formula": [
+          "\\b{q} = \\frac{V_\\text{range}}{2^n}",
+          "|\\c{\\text{error}}| \\le \\frac{\\b{q}}{2}",
+          "\\text{SNR} \\approx 6.02 \\cdot n + 1.76 \\text{ dB}"
+        ],
+        "terms": [
+          [
+            "Dither",
+            "Noise that is added on purpose, so that small signals aren't lost in rounding"
+          ]
+        ],
+        "more": [
+          "The range here is 3.2 V, from −1.6 V to +1.6 V. One step is 0 itself, so there is one fewer above it than below: with 1 or 2 bits the crest is cut off, and the error is larger there. The average of $N$ readings with independent noise has $\\frac{1}{\\sqrt{N}}$ of its spread. So 4 times as many readings give one more bit.",
+          "The SNR formula is for a sine that fills the whole range."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A converter with 10 bits has a range of 0 to 5.12 V. How large is one step, in mV?",
+          "number": 5,
+          "unit": "mV",
+          "hint": "$2^{10} = 1024$",
+          "why": "$\\frac{5120 \\text{ mV}}{1024} = 5$ mV."
+        },
+        {
+          "ask": "A thermometer covers 0 to 100 °C and should have steps of at most 0.1 °C. How many bits does it need at least?",
+          "number": 10,
+          "unit": "bits",
+          "hint": "That is 1000 steps.",
+          "why": "$2^9 = 512$ is too few, and $2^{10} = 1024$ is enough."
+        },
+        {
+          "ask": "A quiet voice uses only a sixteenth of a recorder's range. What happens to its quality?",
+          "options": [
+            "It is as if 4 bits were missing",
+            "Nothing, the steps get smaller with it",
+            "It is lost completely"
+          ],
+          "right": 0,
+          "why": [
+            "$16 = 2^4$. The steps stay as large as they are, so fewer of them fall to the voice.",
+            "The steps belong to the device, not to the signal.",
+            "With 16 bits there are still 12 bits for it."
+          ]
+        },
+        {
+          "ask": "What does the average of 100 readings give, if all of them are exactly the same number?",
+          "options": [
+            "A value 10 times as exact",
+            "A value 100 times as exact",
+            "No better value than one reading"
+          ],
+          "right": 2,
+          "why": [
+            "That holds only if the noise of each is independent.",
+            "Not even with noise: the gain goes with the square root.",
+            "Without noise they all make the same rounding error."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many steps does a converter with 12 bits have?",
+          "number": 4096,
+          "hint": "$2^{12}$",
+          "why": "$2^{12} = 4096$."
+        },
+        {
+          "ask": "A converter with 8 bits has a range of 2.56 V. What is its largest rounding error, in mV?",
+          "number": 5,
+          "unit": "mV",
+          "hint": "Half a step.",
+          "why": "A step is $\\frac{2560}{256} = 10$ mV, and half of it 5 mV."
+        },
+        {
+          "ask": "What is the SNR of a perfect converter with 16 bits, in dB? Round to a whole number.",
+          "number": 98,
+          "within": 0.5,
+          "unit": "dB",
+          "hint": "6.02 · 16 + 1.76",
+          "why": "96.32 + 1.76 = 98.08, about 98 dB. That is the CD."
+        },
+        {
+          "ask": "The noise of one reading is 8 mV. What is the noise of the average of 64 readings, in mV?",
+          "number": 1,
+          "unit": "mV",
+          "hint": "Divide by $\\sqrt{64}$.",
+          "why": "8 ÷ 8 = 1 mV."
+        },
+        {
+          "ask": "Music in stereo has 44 100 samples a second and 16 bits for each of the 2 channels. How many megabits a second is that? Round to hundredths.",
+          "number": 1.41,
+          "within": 0.005,
+          "unit": "Mbit/s",
+          "hint": "44 100 · 16 · 2",
+          "why": "44 100 · 16 · 2 = 1 411 200 bits, about 1.41 Mbit in each second."
+        },
+        {
+          "ask": "A scale shows steps of 1 g. What is known if it shows 20 g?",
+          "options": [
+            "The weight is exactly 20 g",
+            "The weight is between 19.5 g and 20.5 g",
+            "The weight is between 10 g and 30 g"
+          ],
+          "right": 1,
+          "why": [
+            "It can't show anything between its steps.",
+            "It rounds to the nearest step, if it is otherwise exact.",
+            "The error is half a step, not half the value."
+          ]
+        }
+      ],
+      "keep": "Each bit halves the steps. What is smaller than a step is lost, unless there is noise to average.",
+      "sources": [
+        "W. R. Bennett, Spectra of quantized signals (1948)",
+        "P. Horowitz, W. Hill, The Art of Electronics, chapter on digital meets analog"
+      ]
+    },
+    {
+      "id": "signals-converter",
+      "title": "Weighing a voltage",
+      "about": "A ladder of resistors, and 4 questions for 16 values",
+      "minutes": 5,
+      "guess": {
+        "ask": "A converter finds out which of 4096 steps a voltage is on. How many comparisons does it need?",
+        "options": [
+          "4096",
+          "2048",
+          "12"
+        ],
+        "right": 2,
+        "then": "Each comparison halves what is left, and 4096 halved 12 times is 1."
+      },
+      "move": {
+        "visual": "engineering-signals-dac",
+        "say": "Each switch leads a rung to [b:3.2 V] or to 0. The ladder makes the [d:voltage] at the right. Tap the switches.",
+        "tasks": [
+          {
+            "check": "half",
+            "ask": "Turn on the 8 alone.",
+            "done": "1.6 V, half of 3.2 V. Each smaller bit adds half as much."
+          },
+          {
+            "check": "close",
+            "ask": "Get as near to [a:2.3 V] as you can, but not over it.",
+            "done": "1011 makes 2.2 V. Less than one step is missing."
+          },
+          {
+            "check": "steps",
+            "ask": "Choose 1.3 V, and try bit after bit.",
+            "done": "The largest bit first. What is too much is dropped again. 4 tries, and the code is there."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **digital-to-analog converter** (DAC) makes a voltage from bits. The **R-2R ladder** needs only two values of resistors. Seen from any node, what lies to its left is 2R, so each node halves what comes from the one before.",
+          "An **analog-to-digital converter** (ADC) goes the other way. By **successive approximation** it builds its own voltage with a DAC and compares it with the [a:input], as with weights on a scale: large ones first.",
+          "So $n$ bits take $n$ comparisons."
+        ],
+        "formula": [
+          "\\d{V_\\text{out}} = V_\\text{ref} \\cdot \\frac{\\text{code}}{2^n}",
+          "1011_2 = 8 + 2 + 1 = 11",
+          "3.2 \\text{ V} \\cdot \\frac{11}{16} = 2.2 \\text{ V}"
+        ],
+        "terms": [
+          [
+            "Reference $V_\\text{ref}$",
+            "The voltage that everything is measured against. An error in it goes into each result"
+          ]
+        ],
+        "more": [
+          "This result is rounded down, so the error is up to one whole step. The input must not change during the tries, so a small capacitor holds it (sample and hold). A **flash** converter asks all questions at once, and needs 255 comparators for 8 bits."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A DAC with 8 bits has a reference of 2.56 V. What voltage does the code 100 give, in V?",
+          "number": 1,
+          "unit": "V",
+          "hint": "$V_\\text{ref} \\cdot \\frac{\\text{code}}{256}$",
+          "why": "$2.56 \\cdot \\frac{100}{256} = 1$ V."
+        },
+        {
+          "ask": "Why does the converter begin with the largest bit?",
+          "options": [
+            "It is the quickest to switch",
+            "All smaller bits together are less than it",
+            "To save power"
+          ],
+          "right": 1,
+          "why": [
+            "All switches are alike.",
+            "So if it fits it has to stay, and no later try can change that.",
+            "It saves tries: each one halves what is left."
+          ]
+        },
+        {
+          "ask": "A converter with 4 bits and a reference of 3.2 V measures 2.7 V, and isn't allowed to go over it. What code does it find, in decimal?",
+          "number": 13,
+          "hint": "A step is 0.2 V.",
+          "why": "13 · 0.2 = 2.6 V fits, and 14 · 0.2 = 2.8 V is too much."
+        },
+        {
+          "ask": "What is the gain of R-2R over one resistor for each bit, with R, 2R, 4R, 8R and so on?",
+          "options": [
+            "It needs fewer resistors",
+            "It needs no reference voltage",
+            "It needs only two values"
+          ],
+          "right": 2,
+          "why": [
+            "It needs about twice as many.",
+            "Both measure against one.",
+            "For any number of bits. For 12 bits the other way needs values up to 2048 times R, all very exact."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many comparisons does a successive converter with 10 bits need?",
+          "number": 10,
+          "hint": "One for each bit.",
+          "why": "10: each one settles a bit."
+        },
+        {
+          "ask": "A comparison takes 0.5 µs. How many measurements a second can a converter with 10 bits make, in thousands?",
+          "number": 200,
+          "unit": "thousand",
+          "hint": "One measurement takes 10 comparisons.",
+          "why": "10 · 0.5 µs = 5 µs, and $\\frac{1}{5 \\text{ µs}} = 200\\,000$ a second."
+        },
+        {
+          "ask": "In an R-2R ladder with 3 bits and a reference of 4 V only the smallest bit is on. What is the voltage, in V?",
+          "number": 0.5,
+          "unit": "V",
+          "hint": "$\\frac{1}{2^3}$ of the reference.",
+          "why": "$4 \\cdot \\frac{1}{8} = 0.5$ V."
+        },
+        {
+          "ask": "Two resistors of 2R each, side by side, are followed by one of R in a row with them. How large is the whole, as a multiple of R?",
+          "number": 2,
+          "unit": "R",
+          "hint": "Two equal ones side by side have half.",
+          "why": "2R beside 2R is R, and R + R = 2R. This repeats at each node of the ladder."
+        },
+        {
+          "ask": "A converter with 4 bits tries 8, 4, 2 and 1. It keeps, drops, keeps and drops. What is the code, in decimal?",
+          "number": 10,
+          "hint": "Add what was kept.",
+          "why": "8 + 2 = 10."
+        },
+        {
+          "ask": "The reference of a converter is 1% too high, and nobody knows. What do its readings show?",
+          "options": [
+            "Values about 1% too low",
+            "Values about 1% too high",
+            "The right values, since it only compares"
+          ],
+          "right": 0,
+          "why": [
+            "It measures with steps that are larger than it thinks, so fewer fit.",
+            "With larger steps fewer of them fit into the same voltage.",
+            "It compares with its reference, so the error goes straight into the result."
+          ]
+        }
+      ],
+      "keep": "Try the largest bit first and keep what isn't too much: n tries find one of 2ⁿ steps.",
+      "sources": [
+        "P. Horowitz, W. Hill, The Art of Electronics, chapter on digital meets analog",
+        "W. Kester (editor), The Data Conversion Handbook, Analog Devices, chapter on data converter architectures"
+      ]
+    },
+    {
+      "id": "signals-bridge",
+      "title": "A change of a thousandth",
+      "about": "Weighing with a strip of metal in a bridge",
+      "minutes": 5,
+      "guess": {
+        "ask": "A kitchen scale bends a small piece of metal by a fraction of a millimeter. How does it notice?",
+        "options": [
+          "A strip on it resists a little more",
+          "A lens looks at it",
+          "It hears the metal creak"
+        ],
+        "right": 0,
+        "then": "A strip that is stretched gets longer and thinner, and so resists more."
+      },
+      "move": {
+        "visual": "engineering-signals-bridge",
+        "say": "Pull the [e:end of the beam] down. The [c:strips] on it are resistors of the bridge below. The [d:meter] compares its two sides.",
+        "tasks": [
+          {
+            "check": "one",
+            "ask": "Pull with 8 N.",
+            "done": "The strip resists 0.16% more, and the [d:meter] shows 2 mV."
+          },
+          {
+            "check": "warm",
+            "ask": "Take the load off, and warm the beam.",
+            "done": "About half a millivolt, without any load. One strip can't tell warmth from weight."
+          },
+          {
+            "check": "four",
+            "ask": "Still warm: take 4 gauges, and pull with 8 N.",
+            "done": "8 mV, 4 times as much. Warmth changes all four alike, so it cancels out."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **strain gauge** is a thin strip whose resistance follows its stretch. The **strain** $\\varepsilon$ is the change of length divided by the length. The gauge factor $k$ is about 2 for metals.",
+          "In a **Wheatstone bridge** two voltage dividers stand side by side. Between their middles the voltage is 0 as long as both divide alike. So the meter shows only the difference, and not the large voltage that is there anyway.",
+          "Strips that are [c:stretched] and [a:pressed] are placed so that their effects add up, and the effect of warmth drops out."
+        ],
+        "formula": [
+          "\\frac{\\Delta R}{R} = k \\cdot \\varepsilon",
+          "\\text{balance: } \\frac{R_1}{R_2} = \\frac{R_3}{R_4}",
+          "\\d{V} \\approx \\frac{N}{4} \\cdot V_\\text{supply} \\cdot k \\cdot \\varepsilon"
+        ],
+        "terms": [
+          [
+            "$N$",
+            "How many of the four resistors are gauges: 1, 2 or 4"
+          ]
+        ],
+        "more": [
+          "The bending of the beam and the sizes of the resistors are drawn much larger than they are. Here 1 N stretches the surface by a tenth of a thousandth. Warmth counts only as the growth of the steel (11 millionths for each degree). Real gauges are chosen to make up for most of that."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A gauge has k = 2. The beam is stretched by 0.0005 of its length. By how many percent does the resistance change?",
+          "number": 0.1,
+          "unit": "%",
+          "hint": "$k \\cdot \\varepsilon$",
+          "why": "2 · 0.0005 = 0.001 = 0.1%."
+        },
+        {
+          "ask": "Both dividers of a bridge are fed with 5 V. The supply falls to 4.9 V. What does the meter of a balanced bridge show?",
+          "options": [
+            "0.1 V less than before",
+            "Still 0",
+            "Half of the change, 0.05 V"
+          ],
+          "right": 1,
+          "why": [
+            "It measures only the difference between the two sides.",
+            "Both middles fall by the same amount.",
+            "Each middle falls by that, and so the difference stays."
+          ]
+        },
+        {
+          "ask": "R₁ = 100 Ω is above R₂ = 200 Ω on the left. On the right R₃ = 150 Ω is above R₄. How large is R₄ if the meter shows 0, in Ω?",
+          "number": 300,
+          "unit": "Ω",
+          "hint": "$\\frac{R_1}{R_2} = \\frac{R_3}{R_4}$",
+          "why": "Each lower one is twice the upper one: 2 · 150 = 300 Ω."
+        },
+        {
+          "ask": "Why isn't the change of one gauge measured directly with an ohmmeter?",
+          "options": [
+            "An ohmmeter would stretch the gauge",
+            "Resistance can't be measured in metals",
+            "0.1 Ω more at 100 Ω is hard to see, and a change from 0 isn't"
+          ],
+          "right": 2,
+          "why": [
+            "Its small current doesn't pull at anything.",
+            "It can. The change is what is small here.",
+            "The bridge takes the large part away, and the rest can be amplified."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A bridge with one gauge has 10 V, k = 2 and a strain of 0.0004. What is its voltage, in mV?",
+          "number": 2,
+          "unit": "mV",
+          "hint": "$\\frac{1}{4} \\cdot V \\cdot k \\cdot \\varepsilon$",
+          "why": "0.25 · 10 V · 2 · 0.0004 = 0.002 V = 2 mV."
+        },
+        {
+          "ask": "The same with four gauges: 10 V, k = 2, a strain of 0.0004. How many mV?",
+          "number": 8,
+          "unit": "mV",
+          "hint": "All four add up.",
+          "why": "10 V · 2 · 0.0004 = 8 mV."
+        },
+        {
+          "ask": "A gauge of 350 Ω with k = 2 is stretched by 0.001 of its length. By how many ohms does it change?",
+          "number": 0.7,
+          "unit": "Ω",
+          "hint": "$\\Delta R = R \\cdot k \\cdot \\varepsilon$",
+          "why": "350 · 2 · 0.001 = 0.7 Ω."
+        },
+        {
+          "ask": "A scale gives 10 mV at 5 kg. An amplifier should make 2.5 V from that. What gain does it need?",
+          "number": 250,
+          "unit": "times",
+          "hint": "2.5 V ÷ 0.010 V",
+          "why": "2500 mV ÷ 10 mV = 250."
+        },
+        {
+          "ask": "A scale for 5 kg is read by a converter with 12 bits that uses the whole range. How many grams is one step? Round to tenths.",
+          "number": 1.2,
+          "within": 0.05,
+          "unit": "g",
+          "hint": "5000 g ÷ 4096",
+          "why": "5000 ÷ 4096 ≈ 1.22 g."
+        },
+        {
+          "ask": "In a bridge, one gauge on top of a beam and one below it are to work together. Where do they belong?",
+          "options": [
+            "One above the other, in the same divider",
+            "Diagonally opposite each other",
+            "Outside the bridge, in the supply wire"
+          ],
+          "right": 0,
+          "why": [
+            "One grows and the other shrinks, so the middle moves twice as far.",
+            "Then the two changes, one up and one down, cancel out.",
+            "There they would act on both sides alike."
+          ]
+        }
+      ],
+      "keep": "A bridge shows only the difference of two sides, so a change of a thousandth can be seen.",
+      "sources": [
+        "P. Horowitz, W. Hill, The Art of Electronics",
+        "J. Fraden, Handbook of Modern Sensors, chapters on interface circuits and on force and strain"
+      ]
+    },
+    {
+      "id": "signals-bus",
+      "title": "Many chips on one wire",
+      "about": "How I²C calls one and hears its answer",
+      "minutes": 5,
+      "guess": {
+        "ask": "Ten sensors hang on the same two wires. How does one know that it is meant?",
+        "options": [
+          "Each message begins with an address",
+          "Each listens at its own time of day",
+          "Each has its own voltage"
+        ],
+        "right": 0,
+        "then": "All of them listen, and only the one with that address answers."
+      },
+      "move": {
+        "visual": "engineering-signals-bus",
+        "say": "The resistor pulls the data line up to 1. Each chip can only pull it down to 0. Pull the [e:time] through the message.",
+        "tasks": [
+          {
+            "check": "answer",
+            "ask": "Go to clock 9. Who holds the line down?",
+            "done": "The [d:sensor]. It heard its address, and says that it is there: **ACK**."
+          },
+          {
+            "check": "value",
+            "ask": "Read on until all 8 bits of the data are in.",
+            "done": "00011001 is 25, so it is 25 °C. Now the [d:sensor] talks."
+          },
+          {
+            "check": "nobody",
+            "ask": "Call address 49. Look at clock 9.",
+            "done": "Nobody pulls, and the line stays at 1. No such chip is there."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "**I²C** (\"I squared C\") is a **bus**: many chips share a clock line (SCL) and a data line (SDA). A chip can only connect the line to 0 V or let go of it (**open drain**). So two that talk at once never make a short circuit: a 0 wins.",
+          "The [a:controller] gives the clock. It sends a start, 7 bits of address, one bit for reading (1) or writing (0), and lets go. The chip with this address answers with a 0. Each byte is 8 bits and such an **ACK**.",
+          "The data change only while the clock is 0. A change while it is 1 means start or stop."
+        ],
+        "formula": [
+          "1001000_2 = 48_{16} = 72",
+          "\\text{line} = 1 \\text{ only if nobody pulls}"
+        ],
+        "terms": [
+          [
+            "48, 3C",
+            "Addresses in base 16, as data sheets give them. A group of 4 bits is one digit"
+          ]
+        ],
+        "more": [
+          "After the last byte that it wants, the controller leaves the line at 1 (clock 18 here), and the sensor stops. The usual clock is 100 or 400 kHz. If two controllers begin at once, each compares the line with what it sends. The one that lets go and still reads 0 has lost, and stops (**arbitration**).",
+          "With **UART** two devices have no clock line at all. Both must agree on the speed, and the receiver counts from the first edge of each byte."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Two chips on the line act at once. One pulls it down, the other lets go. What is on the line?",
+          "options": [
+            "1",
+            "0",
+            "Half of the voltage"
+          ],
+          "right": 1,
+          "why": [
+            "For that both would have to let go.",
+            "The resistor is far weaker than a switch to 0 V.",
+            "The one that lets go does nothing, so nobody works against the 0."
+          ]
+        },
+        {
+          "ask": "How many addresses can be made with 7 bits?",
+          "number": 128,
+          "hint": "$2^7$",
+          "why": "$2^7 = 128$. Some are kept for special uses, so a few less can be given to chips."
+        },
+        {
+          "ask": "Each byte takes 9 clocks with its answer. How many clocks do the address and 2 bytes of data take, without start and stop?",
+          "number": 27,
+          "unit": "clocks",
+          "hint": "The address with its read bit is a byte too.",
+          "why": "3 · 9 = 27."
+        },
+        {
+          "ask": "The controller calls a chip and finds the line at 1 at clock 9. What is the likely reason?",
+          "options": [
+            "The chip is missing, or has another address",
+            "The chip is there and says yes",
+            "The chip sends a large number"
+          ],
+          "right": 0,
+          "why": [
+            "The resistor alone holds the line then.",
+            "Yes is a 0: it has to pull the line down.",
+            "Data come only after the answer."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The clock runs at 100 kHz. How long do 27 clocks take, in µs?",
+          "number": 270,
+          "unit": "µs",
+          "hint": "One clock takes 10 µs.",
+          "why": "27 · 10 µs = 270 µs."
+        },
+        {
+          "ask": "A sensor sends the bits 00010110, the largest first. Which number is it, in decimal?",
+          "number": 22,
+          "hint": "16 + 4 + 2",
+          "why": "16 + 4 + 2 = 22."
+        },
+        {
+          "ask": "The pull-up resistor has 3.3 kΩ and the supply 3.3 V. What current flows when a chip pulls the line to 0, in mA?",
+          "number": 1,
+          "unit": "mA",
+          "hint": "Ohm's law.",
+          "why": "$\\frac{3.3 \\text{ V}}{3.3 \\text{ kΩ}} = 1$ mA."
+        },
+        {
+          "ask": "The wires have a capacitance of 100 pF, and the resistor has 2 kΩ. What is the time constant R · C of a rising edge, in µs?",
+          "number": 0.2,
+          "unit": "µs",
+          "hint": "$2000 \\cdot 100 \\cdot 10^{-12}$",
+          "why": "$2 \\cdot 10^3 \\cdot 10^{-10} = 2 \\cdot 10^{-7}$ s = 0.2 µs. That is why long wires make the bus slow."
+        },
+        {
+          "ask": "UART sends each byte with one start bit and one stop bit. How many bytes a second go over a line with 9600 bits a second?",
+          "number": 960,
+          "unit": "bytes",
+          "hint": "10 bits for each byte.",
+          "why": "9600 ÷ 10 = 960."
+        },
+        {
+          "ask": "Two sensors of the same kind have the same fixed address. What happens if both are on one bus?",
+          "options": [
+            "The nearer one answers",
+            "The bus gives one of them another address",
+            "Both answer at once, and their data mix"
+          ],
+          "right": 2,
+          "why": [
+            "Both hear the address and do the same.",
+            "There is nothing on the bus that hands out addresses.",
+            "Where one sends 0 and the other 1, the line is 0. Many chips have a pin that changes a bit of the address."
+          ]
+        }
+      ],
+      "keep": "One wire serves many: each message starts with an address, and a chip answers by pulling the line down.",
+      "sources": [
+        "NXP Semiconductors, UM10204, I²C-bus specification and user manual",
+        "P. Horowitz, W. Hill, The Art of Electronics"
+      ]
+    }
+  ]
+}
