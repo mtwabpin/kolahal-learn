@@ -1,0 +1,274 @@
+{
+  "id": "rewards",
+  "title": "Learning by reward",
+  "about": "How a program finds out what to do when nobody shows it, only points come in",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "reward-try-or-take",
+      "title": "Try another, or take the best so far?",
+      "about": "Three ponds, 100 casts, and how long to try",
+      "minutes": 5,
+      "plain": "Exploration and exploitation",
+      "also": ["multi-armed bandit", "bandit problem", "explore exploit", "epsilon greedy", "reinforcement learning", "a/b testing", "trial and error"],
+      "needs": ["expected-value-balance", "sample-net-in-pond"],
+      "guess": {
+        "ask": "You have 100 casts of a fishing rod and three ponds that you don't know. The very first cast at the first pond brings a fish. What gives the most fish by the evening, on average?",
+        "options": ["Stay there, as it works", "Try each pond several times, then stay at the best", "Go from pond to pond all day, in turn"],
+        "right": 1,
+        "then": "One fish can be luck. A few casts at each pond show fairly well which is the best, and there is still most of the day to use it."
+      },
+      "move": {
+        "visual": "learning-machines-reward-ponds",
+        "say": "A day has 100 casts. Up to the [e:line] each pond is tried in turn. After it only the pond that did best so far is used. A tall stroke is a fish. Pull the line.",
+        "tasks": [
+          { "check": "once", "ask": "Try each pond only once. Find a day on which a worse pond than [d:B] is used after that.", "done": "One cast says hardly anything. On this day the only fish of the trial came from a worse pond, and the rest of the day was spent there." },
+          { "check": "most", "ask": "Pull the line to where there are the [b:most fish on average].", "done": "Long enough to tell the ponds apart in most cases, and short enough to leave time for using what was learned." },
+          { "check": "all", "ask": "Now try nearly to the end of the day.", "done": "Now more is known about the ponds than ever, and there is no time left to make use of it." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Trying something else is called **exploring**, and taking the best so far is called **exploiting**. A cast at a pond that seems worse teaches something, but it often costs a fish.",
+          "All that is known of a pond is how often it gave a fish up to now. After one cast that is 0 or 1. With more casts it comes closer to the true chance: here 30% at [a:A], 70% at [d:B] and 50% at [c:C].",
+          "A common way is to do both all the time: mostly a program takes the best so far, and now and then, say one time in ten, it tries another. So an unlucky start can still be put right."
+        ],
+        "formula": "\\text{guess for } \\d{B} = \\frac{\\text{fish at } \\d{B}}{\\text{casts at } \\d{B}}",
+        "terms": [["Exploration", "Trying what one doesn't know well yet"], ["Exploitation", "Using what has been best up to now"], ["Multi-armed bandit", "What books call this problem, after slot machines with levers"]],
+        "more": [
+          "The ponds and the days are invented. The luck of the four days was drawn by chance, and then the days were chosen so that on two of them the first cast misleads. The curve below isn't counted from these days. It is worked out from the three chances, for all days that could be. If two ponds are equally good after the trial, the first of them is used.",
+          "The best place for the line depends on how many casts there are and how different the ponds are. If the ponds change with time, it pays never to stop trying entirely."
+        ]
+      },
+      "questions": [
+        { "ask": "A program has 200 tries. It tries each of four buttons 10 times, and then presses only the one that did best. How many tries are left for that?", "number": 160, "hint": "How many tries do the four buttons take together?", "why": "4 · 10 = 40 tries for the trial, and 200 − 40 = 160 are left." },
+        { "ask": "Two buttons were tried 10 times each. The left one worked 6 times and the right one 4 times. What is known now?", "options": ["The left one looks better, but the right one may still be the better one", "The left one is better, that is certain", "The left one will work 6 times in every 10 tries"], "right": 0, "why": ["With 10 tries, a gap of 2 comes about by chance quite often.", "Two equally good buttons would often differ by 2 as well.", "It was 6 of 10 this time. In the next ten it can be 4 or 8."] },
+        { "ask": "At one pond a cast brings a fish with a chance of 30%, at another with 60%. Someone tries each 10 times, and then stays at the better one for 80 casts. How many fish is that on average?", "number": 57, "hint": "Work out the three parts of the day one by one.", "why": "10 · 0.3 = 3, then 10 · 0.6 = 6, then 80 · 0.6 = 48. Together 57." },
+        { "ask": "A shop on the internet has tried two front pages, and page A sold more. From now on it shows only page A. What can it no longer find out?", "options": ["Whether page B has become the better one", "How much page A sells", "How many people visit the shop"], "right": 0, "why": ["People and seasons change. What isn't shown any more brings no results.", "Page A is shown all the time, so this is known best.", "Visitors can be counted with any page."] }
+      ],
+      "practice": [
+        { "ask": "A program takes the best so far, but one time in ten it tries something else. How many of 500 rounds go into trying, on average?", "number": 50, "hint": "One tenth of the rounds.", "why": "500 ÷ 10 = 50." },
+        { "ask": "A button worked in 7 of 20 tries. What is the best guess for its chance, in percent?", "number": 35, "unit": "%", "hint": "What would it be out of 100 tries?", "why": "7 ÷ 20 = 0.35, which is 35%." },
+        { "ask": "Two levers pay out coins. Each lever pays the same number every time, but nobody knows how many. How many times does each have to be tried to know which one is better?", "number": 1, "hint": "Does luck play a part here?", "why": "Without luck one try says everything. Trying again is needed only where results vary." },
+        { "ask": "When is a longer trial worth its cost?", "options": ["When many rounds are still to come", "When the game is almost over", "When the best choice is known already"], "right": 0, "why": ["Then what was learned can be used for a long time.", "Then there is hardly any time to use what was learned.", "Then there is nothing left to find out."] },
+        { "ask": "A new medicine helped the first patient who got it. Why do doctors still compare it with the old one on many patients?", "options": ["One case can be luck, and the old one may help more people", "The first patient is always an exception", "New medicines are mostly worse"], "right": 0, "why": ["Only many cases show a difference that isn't chance.", "The first patient may be quite an ordinary case. You can't tell from a single one.", "That isn't known before the comparison, and it is what the comparison is for."] },
+        { "ask": "On the first day a robot found a way to the charger that takes 20 steps. It has taken the same way ever since. What can't it know?", "options": ["Whether there is a shorter way", "How long its own way is", "Whether it gets to the charger"], "right": 0, "why": ["It never tried another one, so nothing could tell it.", "It walks it every day.", "It gets there every time."] }
+      ],
+      "keep": "Without trying you may never find the best, and without stopping to try you never get to use it.",
+      "sources": ["R. S. Sutton, A. G. Barto, Reinforcement Learning: An Introduction, 2nd edition, chapter 2: Multi-armed Bandits", "H. Robbins, Some Aspects of the Sequential Design of Experiments, Bulletin of the American Mathematical Society 58 (1952)"]
+    },
+    {
+      "id": "reward-worth",
+      "title": "What a place is worth",
+      "about": "Carry a reward through a house, and the arrows turn to it",
+      "minutes": 5,
+      "plain": "Value function and value iteration",
+      "also": ["markov decision process", "mdp", "bellman equation", "discount factor", "gamma", "policy", "gridworld", "richard bellman", "robot maze"],
+      "needs": ["shortest-way"],
+      "guess": {
+        "ask": "A robot can get a reward of 5 after 3 steps in one direction, or a reward of 10 after 7 steps in another. Where should it go?",
+        "options": ["To the 5, as it is closer", "To the 10, as it is more", "It depends on how much waiting costs"],
+        "right": 2,
+        "then": "If each step takes a large part of the worth away, the 5 is the better goal. If a step costs little, it is the 10."
+      },
+      "move": {
+        "visual": "learning-machines-reward-arrows",
+        "say": "Each place has a number: what it is worth to be there. The arrow leads to the best place beside it. Pull the [b:10] through the house. The [d:5] stays.",
+        "tasks": [
+          { "check": "far", "ask": "Pull the [b:10] so far away that the [e:robot]'s place is worth less than 5.", "done": "Nothing lies where the robot is. Its place is worth only what can be reached from there, and each step on the way takes a part of that away." },
+          { "check": "near", "ask": "Leave the 10 far away. Let less be left after each step, until the robot's way leads to the [d:5].", "done": "What comes late counts for less now. So the small reward nearby beats the large one that is far away." },
+          { "check": "all", "ask": "Now make every arrow lead to the [b:10], also those right beside the 5.", "done": "Even beside the 5, the way to the 10 is worth more. The worth of a place looks past the nearest reward." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **worth** of a place isn't what lies there. It is the best that can still be reached from it, with a part taken away for each step. So one rule connects each place with those beside it. If 90% is left after a step, it is:",
+          "To find all worths, start with 0 everywhere but at the rewards, and go over the places with this rule, again and again, until nothing changes. In each round the reward spreads one step farther. This is called **value iteration**.",
+          "After that nobody has to plan a way any more. In every place it is enough to look at the neighbors and go to the best one."
+        ],
+        "formula": ["\\text{worth here}", "= 0.9 \\cdot \\text{best worth beside it}"],
+        "terms": [["Policy", "What to do in each place: here, all the arrows together"], ["Discount factor", "What is left after a step, such as 0.9. Books write $\\gamma$ for it"]],
+        "more": [
+          "A walk ends at the 5 or at the 10. This robot has a map, and no step goes wrong. Often there is no map, and a program has to find out by walking what a place is worth, as in \"[[reward-long-ago]]\". If steps can go wrong, the rule takes the average over what can happen. Many books count the step onto a reward in full: then a place beside the 10 is worth 10, not 9.",
+          "A table with a number for each place works only for small worlds. For larger ones a network is trained to guess the worth, as in \"[[ml-network]]\"."
+        ]
+      },
+      "questions": [
+        { "ask": "A robot is 2 steps away from a reward of 10. After each step 90% of the worth is left. What is its place worth?", "number": 8.1, "hint": "Take 90% of 10, and then 90% of that.", "why": "10 · 0.9 = 9, and 9 · 0.9 = 8.1." },
+        { "ask": "From a fork, a reward of 8 is 1 step away and a reward of 10 is 3 steps away. After each step 80% is left. Which one is worth more at the fork?", "options": ["The 8", "The 10", "Both are worth the same"], "right": 0, "hint": "Multiply by 0.8 for each step.", "why": ["8 · 0.8 = 6.4, and 10 · 0.8 · 0.8 · 0.8 = 5.12.", "After three steps only 5.12 of it is left, and 8 · 0.8 is 6.4.", "6.4 and 5.12 are different."] },
+        { "ask": "In a maze there is a field on which nothing lies. Can it still have a high worth?", "options": ["Yes, if a large reward is a few steps away", "No, only fields with a reward have a worth", "Yes, but only if the robot has been there before"], "right": 0, "why": ["Worth is what can be reached from there.", "Then a robot would know nothing until it stands beside the reward.", "The worth belongs to the field. The robot may not know it yet."] },
+        { "ask": "A field is right beside another one that is worth 20, its best neighbor. After each step 75% is left. What is the field worth?", "number": 15, "hint": "75% of 20.", "why": "20 · 0.75 = 15." }
+      ],
+      "practice": [
+        { "ask": "After each step half of the worth is left. What is a reward of 16 worth, 3 steps away?", "number": 2, "hint": "Halve it three times.", "why": "16, 8, 4, 2." },
+        { "ask": "After each step 80% is left. From how many steps away is a reward of 10 worth less than 5?", "number": 4, "unit": "steps", "hint": "Go on multiplying by 0.8 and count.", "why": "8, 6.4, 5.12, 4.096. After 4 steps it is below 5." },
+        { "ask": "A reward is 100, and after each step 90% is left. A place is worth 81. How many steps is it from the reward?", "number": 2, "unit": "steps", "hint": "What is 90% of 100? And 90% of that?", "why": "100 · 0.9 · 0.9 = 81." },
+        { "ask": "Suppose 100% is left after each step. What is different between a short way and a long way to the same reward?", "options": ["Nothing: both are worth the same", "The short way is worth more", "The long way is worth more"], "right": 0, "why": ["Nothing is lost on the way, so the robot has no reason to hurry.", "Only if something is lost with each step.", "More steps add nothing."] },
+        { "ask": "One robot counts 50% after each step, another 95%. Both can choose between a small reward nearby and a large one far away. Which one is more likely to take the small one?", "options": ["The one with 50%", "The one with 95%", "Both always take the large one"], "right": 0, "why": ["For it, what is far away is soon worth almost nothing.", "It loses little on a long way, so the large reward stays large.", "With 50%, 10 steps leave about a thousandth of the large one."] },
+        { "ask": "A program gives a position in chess a high worth, although no piece has been taken yet. What does that say?", "options": ["Games are often won from there", "The game will be over in a few moves", "The last move took a piece"], "right": 0, "why": ["The worth is about what can still come, not about the last move.", "It may still be far to the end.", "Nothing was taken, and the worth would be about the future even then."] }
+      ],
+      "keep": "The worth of a place is what can still be reached from it, not what lies there.",
+      "sources": ["R. S. Sutton, A. G. Barto, Reinforcement Learning: An Introduction, 2nd edition, chapter 3: Finite Markov Decision Processes, and chapter 4: Dynamic Programming", "R. Bellman, On the Theory of Dynamic Programming, Proceedings of the National Academy of Sciences 38 (1952)"]
+    },
+    {
+      "id": "reward-long-ago",
+      "title": "A good move, long ago",
+      "about": "Watch a surprise move from a chest to its key",
+      "minutes": 6,
+      "plain": "Temporal-difference learning",
+      "also": ["td learning", "td error", "credit assignment", "reward prediction error", "dopamine", "q-learning", "delayed reward", "backup"],
+      "needs": ["reward-worth"],
+      "guess": {
+        "ask": "In a game you pick up a key early on, and much later it opens a chest. A program gets points only at the chest. What happens with the key as it plays again and again?",
+        "options": ["Picking up the key slowly becomes worth something by itself", "The key stays worthless, as it gives no points", "The first chest shows at once that it was the key"],
+        "right": 0,
+        "then": "After the first chest nobody can say which of the many steps before it was the good one. But each play carries the worth a little farther back."
+      },
+      "move": {
+        "visual": "learning-machines-reward-key",
+        "say": "From left to right a play: a [e:key] turns up, and at the end is the [b:chest], worth 1. The [c:upper bars] show by how much each step beats what was expected. The [a:lower bars] are what is expected.",
+        "tasks": [
+          { "check": "front", "ask": "Let it play, until the [c:surprise] at the key is at least 0.9.", "done": "The chest hardly surprises any more. The surprise comes at the key now, as the key already tells that a chest will follow." },
+          { "check": "empty", "ask": "And if the chest is empty in the next play? Look at the bar over it.", "done": "It points down: less came than was expected. That nothing came can teach something too." },
+          { "check": "early", "ask": "Fill the chest again, and put the key on the second field. Play until the surprise there is at least 0.9.", "done": "It takes more plays than with a key close to the chest, as the worth has to come back over more fields." }
+        ]
+      },
+      "name": {
+        "text": [
+          "After each step the program compares two numbers: what it expected before the step, and what it has now. The difference is the **surprise**, and a part of it is learned:",
+          "So a field learns from the one after it. First the field before the chest becomes worth something, then the one before that, until a good move long ago gets its share.",
+          "With a full chest, all surprises of one play add up to 1, however often it was played. They don't vanish. They move to the first moment that tells what will come."
+        ],
+        "formula": ["\\c{\\text{surprise}} = \\b{\\text{reward}}", "+ \\a{\\text{expected now}} - \\a{\\text{expected before}}"],
+        "terms": [["Temporal-difference error", "What books call the surprise here"], ["Credit assignment", "Finding out which of many steps the reward is owed to"]],
+        "more": [
+          "Here 30% of each surprise is learned, a number that was chosen. Steps cost nothing, unlike in \"[[reward-worth]]\". And the key is taken to turn up without a warning, so it always surprises. If something announced the key, the surprise would move on to that.",
+          "Something very much like this was measured in monkeys. Certain nerve cells in the midbrain fired at a drop of juice at first. Later they fired at the signal that came before the juice, and when the juice was left out, they fired less than usual at that moment."
+        ]
+      },
+      "questions": [
+        { "ask": "On one field of a game 0.5 is expected, and on the next one 0.9. There is no reward in between. How large is the surprise at this step?", "number": 0.4, "hint": "Expected now, minus expected before.", "why": "0 + 0.9 − 0.5 = 0.4." },
+        { "ask": "A program expected 0.5 on a field, and the surprise after it was 0.4. It adds 30% of the surprise. What does it expect on that field from now on?", "number": 0.62, "hint": "30% of 0.4 comes on top.", "why": "0.3 · 0.4 = 0.12, and 0.5 + 0.12 = 0.62." },
+        { "ask": "A bus has come at 8:00 every day. Today it doesn't. What is the surprise at 8:00, in the sense of this rule?", "options": ["Less than 0", "Exactly 0", "More than 0"], "right": 0, "fixed": true, "why": ["Something good was expected and didn't come, so it is worse than expected.", "It would be 0 if the bus had come as always.", "That would be if something better came than expected."] },
+        { "ask": "A game has 50 moves, and only at the end there is a point. At the start nothing is expected anywhere. After each move the program compares only that move with the next. What has it learned after the first point?", "options": ["Only the position before the end is worth something", "All 50 positions are worth something", "The first move was the good one"], "right": 0, "why": ["Everywhere else the next position was still worth 0, so there was nothing to learn. The next games carry it back.", "For that the worth would have to jump back over the whole game at once.", "Nothing tells it that yet."] }
+      ],
+      "practice": [
+        { "ask": "Before the last step of a game 0.8 was expected. Then comes a reward of 1, and the game is over. How large is the surprise?", "number": 0.2, "hint": "After the end nothing more is expected.", "why": "1 + 0 − 0.8 = 0.2." },
+        { "ask": "A program expected 6 points. A step leads to a place from which only 4 are expected, and brings no reward. How large is the surprise? Give a minus if it is below 0.", "number": -2, "hint": "Expected now, minus expected before.", "why": "0 + 4 − 6 = −2. It turned out worse than expected." },
+        { "ask": "Before a game nothing is expected, and at its end there is a reward of 10. What do all surprises of this game add up to?", "number": 10, "hint": "They add up in the same way, however often it was played.", "why": "What is expected goes up and down on the way, but in the sum that cancels. What is left is the reward: 10." },
+        { "ask": "What does a surprise of 0 say?", "options": ["It came as expected", "Nothing good came", "The program hasn't learned anything yet"], "right": 0, "why": ["It can be a large reward, if that was expected.", "If something good was expected, that would be less than 0.", "It can mean the opposite: it knows already what comes."] },
+        { "ask": "Every time a bell rings, food comes a minute later. After many days, when is the surprise largest?", "options": ["When the bell rings", "When the food comes", "In the middle between the two"], "right": 0, "why": ["The bell comes without a warning and tells that there will be food.", "The food was announced by the bell, so it is expected.", "Nothing happens there that wasn't known since the bell."] },
+        { "ask": "Two games have one reward each, at the end. One takes 10 moves, the other 200. In which does it take more plays until the first move is worth something?", "options": ["In the one with 200 moves", "In the one with 10 moves", "In both as many"], "right": 0, "why": ["If each play carries the worth back by a field, it needs about as many plays as there are moves.", "The way back is shorter there.", "The worth has to come back from the end, and that is farther in one of them."] }
+      ],
+      "keep": "A step is good if it leads to something better than expected. So a reward at the end finds its way back to the beginning.",
+      "sources": ["R. S. Sutton, A. G. Barto, Reinforcement Learning: An Introduction, 2nd edition, chapter 6: Temporal-Difference Learning", "W. Schultz, P. Dayan, P. R. Montague, A Neural Substrate of Prediction and Reward, Science 275 (1997)", "W. Schultz, Predictive Reward Signal of Dopamine Neurons, Journal of Neurophysiology 80 (1998)"]
+    },
+    {
+      "id": "reward-hole",
+      "title": "A reward with a hole in it",
+      "about": "Give a cleaning robot points, and see what it does",
+      "minutes": 5,
+      "plain": "Reward hacking",
+      "also": ["specification gaming", "goodhart's law", "goodhart", "ai safety", "alignment", "perverse incentive", "cobra effect", "cleaning robot", "loophole"],
+      "needs": ["reward-worth"],
+      "guess": {
+        "ask": "A cleaning robot gets a point for each crumb that it picks up, and it always finds the way with the most points. What can come of it?",
+        "options": ["A clean floor, as fast as can be", "It tips crumbs out and picks them up again", "It stops once it has enough points"],
+        "right": 1,
+        "then": "The rule says nothing about a clean floor. The same crumb gives a point each time it is picked up."
+      },
+      "move": {
+        "visual": "learning-machines-reward-crumbs",
+        "say": "A narrow room with three [b:crumbs]. The [e:robot] has 16 steps, and takes the way with the most points. You decide what gives points. Pull it down to follow its way: [d:+] is picked up, [c:−] is tipped out.",
+        "tasks": [
+          { "check": "hole", "ask": "Give points for each crumb [d:picked up], and leave the rest at 0.", "done": "It picks up one crumb, tips it out and picks it up again, until the time is over. Two crumbs still lie there. It has kept to your rule in full." },
+          { "check": "patch", "ask": "Now take points away for [c:tipping out], until the floor gets clean and nothing is tipped out.", "done": "Tipping out now costs at least as much as picking up again brings. This hole is closed, but you had to know of it first." },
+          { "check": "result", "ask": "Try another rule: both back to 0, and take points away only for [b:crumbs at the end].", "done": "Clean too, and the rule doesn't even say how. It measures what was wanted, and not the steps that usually lead to it." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A program that learns by reward looks for what brings the most points. What was meant by them, it is never told. If there is a way to the points without what was wanted, it may find it. This is called **reward hacking**.",
+          "Crumbs picked up are only a **stand-in** for a clean floor. As long as nobody works for the points, the two go together. Once the points are all that counts, they can come apart. For people this is known as **Goodhart's law**: when a measure becomes a target, it stops being a good measure.",
+          "Two things help: reward the result and not the steps to it, and watch what the program does, not only how many points it gets."
+        ],
+        "terms": [["Stand-in", "Something that can be counted, used in place of what one really wants. Also called proxy"]],
+        "more": [
+          "The robot's way is worked out backward from the last step, so there is none with more points. Of several with as many points it takes the one with the least work. A program that learns by trying may find a hole late, or never.",
+          "The third rule can have a hole too. If a camera counts the crumbs, it is enough to cover them, or the camera.",
+          "It has happened: in 2016 a program had learned a boat race on a screen. It went round and round through the same three targets, which gave points each time, and didn't finish the race."
+        ]
+      },
+      "questions": [
+        { "ask": "A robot gets 2 points for each crumb it picks up and loses 1 for each it tips out. How many points does it gain by tipping a crumb out and picking it up again?", "number": 1, "unit": "points", "hint": "One of each.", "why": "−1 + 2 = 1. It still pays, so the penalty is too small." },
+        { "ask": "Schools get more money if more of their students pass the final exam, which each school sets by itself. What can raise this number although nobody learns more?", "options": ["Exams that are less hard", "Better lessons", "More time for practice"], "right": 0, "why": ["More pass, and no one knows more: the measure and the aim come apart.", "Then the students would learn more, as was meant.", "Then they would learn more too."] },
+        { "ask": "A robot stands at a crumb and has 20 steps left. Picking up is a step and brings 3 points, tipping out is a step and costs nothing. How many points can it get with this one crumb?", "number": 30, "unit": "points", "hint": "Every second step is a picking up.", "why": "It picks up in steps 1, 3, 5 and so on: 10 times in 20 steps. 10 · 3 = 30." },
+        { "ask": "A robot is to deliver parcels. Which rule is closest to what is wanted?", "options": ["Points for each parcel that arrives whole at the right door", "Points for each kilometer driven", "Points for each parcel that it loads"], "right": 0, "why": ["It measures the result.", "Then detours pay.", "Then it pays to unload a parcel and load it again."] }
+      ],
+      "practice": [
+        { "ask": "Picking up a crumb brings a robot 4 points. How many points must tipping out cost at least, so that tipping out and picking up again brings nothing?", "number": 4, "unit": "points", "hint": "Together they must not be more than 0.", "why": "4 − 4 = 0. With a smaller penalty something would be left over." },
+        { "ask": "A robot loses 2 points for each crumb on the floor at the end. There are 5 crumbs, and it picks up 3. How many points does it lose?", "number": 4, "unit": "points", "hint": "How many are left?", "why": "5 − 3 = 2 crumbs are left, and 2 · 2 = 4." },
+        { "ask": "A program gets a point for each message that disappears from a list of 40 error messages. It deletes the whole list and repairs nothing. How many points does it get?", "number": 40, "unit": "points", "hint": "What does the rule count?", "why": "All 40 messages are gone. The rule counts messages, not repairs." },
+        { "ask": "The points of a cleaning robot have gone up all week, but the floor looks as dirty as before. What should be done first?", "options": ["Watch what the robot does", "Give more points for each crumb", "Let it learn for longer"], "right": 0, "why": ["Then it can be seen what the points really come from.", "If there is a hole in the rule, more points make it pay even more.", "It would only get better at what brings points now."] },
+        { "ask": "Workers at a helpline are paid for the number of calls they finish. What is likely to happen?", "options": ["Calls get shorter, whether the problem is solved or not", "Every problem gets solved on the first call", "Fewer people call"], "right": 0, "why": ["The number of calls was a stand-in for help given. As a target it can be raised without help.", "That would take time, which costs calls.", "Whoever wasn't helped will rather call again."] },
+        { "ask": "A robot tips crumbs out to pick them up again. Why does it do that?", "options": ["Its rule gives the most points for it", "It doesn't know how to clean", "It is broken"], "right": 0, "why": ["It does well what is rewarded. The mistake is in the rule.", "With another rule the same robot cleans the floor.", "It does exactly what its rule asks for."] }
+      ],
+      "keep": "You get what you reward, not what you meant.",
+      "sources": ["D. Amodei, C. Olah, J. Steinhardt, P. Christiano, J. Schulman, D. Mané, Concrete Problems in AI Safety, arXiv:1606.06565 (2016), the part on avoiding reward hacking", "J. Clark, D. Amodei, Faulty Reward Functions in the Wild, OpenAI (21 December 2016), on the boat race", "J. Lehman and others, The Surprising Creativity of Digital Evolution, Artificial Life 26 (2020)"]
+    },
+    {
+      "id": "reward-self-play",
+      "title": "Learning a game against itself",
+      "about": "Twelve matches, and an opponent that practices",
+      "minutes": 6,
+      "plain": "Self-play",
+      "also": ["nim", "subtraction game", "last match wins", "game ai", "tabular q-learning", "how computers learn chess", "backgammon"],
+      "needs": ["looks-ahead", "reward-long-ago"],
+      "guess": {
+        "ask": "A program knows only the rules of a game and who has won at the end. It plays against itself, many times. How good can it become?",
+        "options": ["Never better than a beginner, as its opponent is one", "At most as good as the person who wrote it", "Better than the person who wrote it"],
+        "right": 2,
+        "then": "Each end of a game shows which moves win. As soon as one side uses that, the other has a better opponent, and both go on from there."
+      },
+      "move": {
+        "visual": "learning-machines-reward-matches",
+        "say": "You and the program take 1, 2 or 3 matches in turn, from the right. Whoever takes the last one wins. The table shows what it has learned for each number of matches: [d:discs] led to wins, [c:rings] to losses.",
+        "tasks": [
+          { "check": "fresh", "ask": "It hasn't practiced yet. Win a game against it.", "done": "To this program all moves are still alike, and then it takes 1, every time." },
+          { "check": "full", "ask": "Let it practice at least 100 games. You begin, and play a game to the end.", "done": "You had no chance. With 12 matches whoever begins loses, if the other side makes no mistake." },
+          { "check": "second", "ask": "Let it begin, and win. The table helps: leave it a number that has only [c:rings] under it.", "done": "You left it 8 matches, and then 4. Whatever it takes there, you can answer." }
+        ]
+      },
+      "name": {
+        "text": [
+          "At first the table is empty. The program plays both sides, mostly with the move that looks best, and now and then with another one. Whoever takes the last match gets 1 for that move.",
+          "All other moves are judged by what they leave behind: what is good for the other side is bad for me. So the table fills from the end of the game back to its start, from left to right.",
+          "This is **self-play**. Nobody has to show good moves, and the opponent is always as strong as the learner, as it is the same program."
+        ],
+        "formula": ["\\text{worth of a move}", "= - \\text{worth of the best answer}"],
+        "terms": [["Self-play", "Learning a game by playing against oneself"]],
+        "more": [
+          "In practice 3 of 10 moves are drawn by chance, and each result moves the number in the table by a tenth of the difference. The draws are fixed. The rule that it ends up with can be proved: leave a number that can be divided by 4.",
+          "With 12 matches, fewer than 50 games are enough here. A large board game takes very many more, and a network, as no table could hold all positions. In 1993 a program learned backgammon from about 1.5 million games against itself and played nearly as well as the best people. People had also told it what to look at in a position.",
+          "Self-play teaches only what comes up in it. Someone who plays quite differently can find a gap."
+        ]
+      },
+      "questions": [
+        { "ask": "Two players take 1, 2 or 3 matches in turn, and whoever takes the last one wins. It is your turn with 10 matches. How many do you take to be sure of winning?", "number": 2, "hint": "Leave a number from which every move can be answered.", "why": "10 − 2 = 8. Whatever the other side takes, you leave 4 next, and then you take the last one." },
+        { "ask": "A program learns a game by playing against itself. Why does it learn the last moves first?", "options": ["Only there the result is known at once", "They are the most important ones", "They are made most often"], "right": 0, "why": ["Moves before that can be judged only when it is known what the later ones are worth.", "An early mistake can lose a game as well.", "Each game has one first move and one last, so both are made as often."] },
+        { "ask": "Now a player may take 1, 2, 3 or 4 matches, and whoever takes the last one wins. What is the smallest number of matches at which the player whose turn it is loses, if the other makes no mistake?", "number": 5, "hint": "Up to 4 can be taken at once.", "why": "With 1 to 4, you take them all. With 5, any move leaves 1 to 4, and the other side takes them." },
+        { "ask": "A program always plays the move that looks best, even when it practices against itself. What can go wrong?", "options": ["It may never find out that another move is better", "It forgets the rules", "It always loses against itself"], "right": 0, "why": ["A move that is never tried keeps the worth it had by chance at the start.", "The rules are given and don't change.", "One of its two sides wins every game without a draw."] }
+      ],
+      "practice": [
+        { "ask": "Two players take 1, 2 or 3 matches in turn, and whoever takes the last one wins. It is your turn with 15 matches. How many do you take to be sure of winning?", "number": 3, "hint": "Leave a number that can be divided by 4.", "why": "15 − 3 = 12, and 12 can be divided by 4." },
+        { "ask": "In a game for two, one side's gain is the other's loss. My move leads to a position whose best answer is worth 0.8 to the other side. What is my move worth to me? Give a minus if it is below 0.", "number": -0.8, "hint": "What is good for the other side is bad for me.", "why": "The same number with the other sign: −0.8." },
+        { "ask": "Two players take 1 or 2 matches in turn, and whoever takes the last one wins. It is your turn with 7 matches. How many do you take to be sure of winning?", "number": 1, "hint": "With 3 matches, can whoever has to move win?", "why": "With 3 or 6 the side to move loses. 7 − 1 = 6." },
+        { "ask": "What does a program have to be given to learn a game by self-play?", "options": ["The rules, and who has won at the end", "Many games of good players", "A list of good moves"], "right": 0, "why": ["Everything else comes out of its own games.", "They can help, but self-play works without them.", "Finding them is what the practice is for."] },
+        { "ask": "A program has learned only from games against itself. A person with a very odd style beats it. What is the most likely reason?", "options": ["Such positions hardly came up in its own games", "People always play better than programs", "It was tired after so many games"], "right": 0, "why": ["It could learn nothing about what it never saw.", "In many games programs play better than any person.", "A program doesn't get tired."] },
+        { "ask": "A program plays against itself and wins about half of the games on each side, before practice and after it. Has it learned nothing?", "options": ["That can't be seen from this number", "Right, or it would win more often", "Right, as it makes the same moves"], "right": 0, "why": ["Both sides get better together. To see progress, let it play against an older copy of itself.", "It can't win more often on both sides at once.", "The moves may have become much better on both sides."] }
+      ],
+      "keep": "A program that plays against itself has an opponent that grows with it, and it learns the game from its end.",
+      "sources": ["G. Tesauro, Temporal Difference Learning and TD-Gammon, Communications of the ACM 38 (1995)", "R. S. Sutton, A. G. Barto, Reinforcement Learning: An Introduction, 2nd edition, chapter 6: Temporal-Difference Learning"]
+    }
+  ]
+}
