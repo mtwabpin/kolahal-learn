@@ -1,0 +1,839 @@
+{
+  "id": "stability",
+  "title": "Will it swing up?",
+  "about": "Poles, Bode and Nyquist: four ways to see how close a loop is to swinging up",
+  "level": "Second year of engineering",
+  "lessons": [
+    {
+      "id": "stability-stick",
+      "title": "A broom and a pencil",
+      "about": "Why a long stick is easier to balance on a hand",
+      "minutes": 5,
+      "plain": "Unstable pole",
+      "also": ["inverted pendulum", "balancing a stick", "unstable system", "right half-plane", "instability", "segway", "rocket landing", "stable equilibrium", "exponential growth"],
+      "needs": ["laplace-poles-move"],
+      "guess": {
+        "ask": "Which is easier to balance upright on a fingertip?",
+        "options": [
+          "A pencil, because it is light",
+          "A broom, because it falls more slowly",
+          "Both are equally hard"
+        ],
+        "right": 1,
+        "then": "The longer a stick, the more slowly it starts to tip. So there is more time to move the hand under it."
+      },
+      "move": {
+        "visual": "engineering-stability-stick",
+        "say": "A stick stands on a hand. The faint ones show it after each tenth of a second. Pull its [a:end], also to make it longer. On the right are its poles.",
+        "tasks": [
+          {
+            "check": "upright",
+            "ask": "Set the stick exactly upright.",
+            "done": "Nothing moves. But the [c:×] on the right is still there: even the smallest tilt would grow."
+          },
+          {
+            "check": "slow",
+            "ask": "Tilt it by up to 30°, and make it so long that it takes 0.2 s or more for each doubling of the tilt.",
+            "done": "It takes more than 1.2 m. The longer the stick, the closer the [c:×] is to the middle, and the slower the fall."
+          },
+          {
+            "check": "hangs",
+            "ask": "Pull the end down until the stick hangs.",
+            "done": "Both poles are on the upright axis now. It swings, and doesn't tip over."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The farther a stick leans, the faster it tips. Near upright its tilt soon grows like $e^{pt}$: that is a **pole** at $+p$, on the right side of the plane. It then doubles again and again, each time in $\\frac{\\ln 2}{p}$. Only the first doubling, from rest, takes about twice as long.",
+          "A long stick has a smaller $p$. With 20 cm a tilt doubles in 0.08 s, with 1.3 m in 0.2 s. A hand that reacts only after about 0.2 s can keep up with the long one, hardly with the short one.",
+          "The second pole, at $-p$, dies away by itself. It doesn't help: **one pole on the right is enough** to make a system unstable. That the stick can stand exactly upright doesn't make it stable."
+        ],
+        "formula": [
+          "\\frac{d^2\\theta}{dt^2} = \\frac{3g}{2l} \\, \\theta",
+          "p = \\pm \\sqrt{\\frac{3g}{2l}}"
+        ],
+        "terms": [
+          [
+            "$\\theta$",
+            "The tilt from upright"
+          ],
+          [
+            "$l$",
+            "The length of an even stick that turns around its lower end"
+          ]
+        ],
+        "more": [
+          "The equation holds for small tilts. The faint sticks are calculated with $\\sin \\theta$, without friction, for a hand that keeps still. Let go at rest, the tilt goes like $\\frac{1}{2} (e^{pt} + e^{-pt})$, so its first doubling takes 1.9 times as long as the later ones. For the hanging stick the sign turns: $\\pm i \\sqrt{\\frac{3g}{2l}}$. A hand that moves under the stick is feedback, and can bring the poles to the left."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A stick has a pole at +3.5 per second. Once the tilt grows like $e^{pt}$, how long does each doubling take, in seconds? Take $\\ln 2 = 0.7$.",
+          "number": 0.2,
+          "unit": "s",
+          "hint": "$\\frac{\\ln 2}{p}$",
+          "why": "0.7 ÷ 3.5 = 0.2 s."
+        },
+        {
+          "ask": "An upright stick has a pole at +6 per second. Where is the pole on the right for a stick that is 4 times as long?",
+          "number": 3,
+          "unit": "per s",
+          "hint": "The pole goes with one divided by the square root of the length.",
+          "why": "√4 = 2, so 6 ÷ 2 = 3 per second."
+        },
+        {
+          "ask": "A system has two poles: −5 and +0.1 per second. What does it do after a small push?",
+          "options": [
+            "It grows slowly, without end",
+            "It settles, as −5 is much stronger",
+            "It swings"
+          ],
+          "right": 0,
+          "why": [
+            "$e^{-5t}$ is soon gone, and $e^{0.1t}$ is left. It grows, if slowly.",
+            "The pole at −5 only takes care of its own part. The part with $e^{0.1t}$ isn't touched by it.",
+            "Both poles are real numbers. A swing needs a pair with an imaginary part."
+          ]
+        },
+        {
+          "ask": "A ball lies exactly on top of a round hill and doesn't move. Is this state stable?",
+          "options": [
+            "No: the smallest push is enough, and it rolls away",
+            "Yes, because it stays there",
+            "Yes, if the ball is heavy enough"
+          ],
+          "right": 0,
+          "why": [
+            "Stable means that it comes back after a small push.",
+            "It is in balance. But balance only says that nothing pushes now, not what follows a small push.",
+            "The weight changes nothing: a heavy ball rolls away in the same way."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "An even stick of 0.15 m stands on its end. How large is its pole $p = \\sqrt{\\frac{3g}{2l}}$, per second? Take g = 10 m/s².",
+          "number": 10,
+          "unit": "per s",
+          "hint": "$3 \\cdot 10 \\div 0.3$",
+          "why": "$\\sqrt{30 \\div 0.3} = \\sqrt{100} = 10$ per second."
+        },
+        {
+          "ask": "An even rod of 2.4 m hangs from its end. With which angular frequency $\\sqrt{\\frac{3g}{2l}}$ does it swing, per second? Take g = 10 m/s².",
+          "number": 2.5,
+          "unit": "per s",
+          "hint": "$30 \\div 4.8 = 6.25$",
+          "why": "$\\sqrt{6.25} = 2.5$ per second."
+        },
+        {
+          "ask": "A tilt of 0.5° doubles every 0.2 s. How many degrees is it after 1 s?",
+          "number": 16,
+          "unit": "°",
+          "hint": "It doubles 5 times.",
+          "why": "0.5 · 2 · 2 · 2 · 2 · 2 = 16°."
+        },
+        {
+          "ask": "Which of these sets of poles belongs to an unstable system?",
+          "options": [
+            "−3 and +0.5 ± 2i",
+            "−1 ± 4i and −3",
+            "−0.1 and −20"
+          ],
+          "right": 0,
+          "why": [
+            "The pair has the real part +0.5: its swings grow.",
+            "All real parts are negative.",
+            "Both are negative. The one at −0.1 dies away slowly, but it does."
+          ]
+        },
+        {
+          "ask": "A steel rod and a wooden rod, equally long and even, both stand upright. Which one starts to tip more slowly?",
+          "options": [
+            "Both tip in the same way",
+            "The steel rod",
+            "The wooden rod"
+          ],
+          "right": 0,
+          "why": [
+            "Only g and the length are in $p = \\sqrt{\\frac{3g}{2l}}$. The mass cancels, as in free fall.",
+            "It is pulled more strongly, but it is also harder to get moving, by the same factor.",
+            "It is easier to get moving, but it is also pulled less, by the same factor."
+          ]
+        },
+        {
+          "ask": "A rocket stands on the thrust of its engines. Its pole is at +1 per second. What does the control have to do?",
+          "options": [
+            "Turn the engines again and again, before the tilt has grown much",
+            "Start it exactly upright, then nothing more is needed",
+            "Give more thrust"
+          ],
+          "right": 0,
+          "why": [
+            "Feedback has to work all the time, and quickly compared with the time in which a tilt doubles, here 0.7 s.",
+            "Any breath of wind tilts it a little, and the tilt grows.",
+            "Thrust along the axis doesn't turn it back upright."
+          ]
+        }
+      ],
+      "keep": "One pole on the right is enough: the smallest disturbance grows. How far to the right it is says how quickly.",
+      "sources": [
+        "Wikipedia: Inverted pendulum (equation of motion, the longer the slower)",
+        "B. A. Kovacs, J. Milton, T. Insperger, Virtual stick balancing, Royal Society Open Science 6 (2019), 191006 (reaction times of 0.23 to 0.27 s, and why a short stick is harder)",
+        "K. J. Åström, R. M. Murray, Feedback Systems, 2nd edition, chapter 5: Dynamic Behavior"
+      ]
+    },
+    {
+      "id": "stability-rails",
+      "title": "Poles on rails",
+      "about": "Turn up the gain and see where the poles go",
+      "minutes": 6,
+      "plain": "Root locus",
+      "also": ["root locus plot", "characteristic equation", "routh-hurwitz", "routh criterion", "dominant poles", "closed-loop poles", "breakaway point", "evans", "gain of a loop"],
+      "needs": ["laplace-poles-move", "feedback-offset"],
+      "guess": {
+        "ask": "A loop with three lags, one after another, answers slowly but calmly. Its gain is turned up more and more. What happens?",
+        "options": [
+          "It gets faster, and at last the swings grow",
+          "It gets faster, and stays calm in any case",
+          "It gets slower and slower"
+        ],
+        "right": 0,
+        "then": "Each lag makes the correction come later. With three of them, or with a delay, a strong correction comes at the wrong time."
+      },
+      "move": {
+        "visual": "engineering-stability-rails",
+        "say": "The × are the poles of a loop. Pull the ringed one along its rail: this turns up the gain K. Below is the [a:answer] when the wanted value jumps to 1.",
+        "tasks": [
+          {
+            "check": "meet",
+            "ask": "Pull it to where two poles meet.",
+            "done": "At K ≈ 0.4. Up to here the answer doesn't pass the wanted value. From here on it starts to swing."
+          },
+          {
+            "check": "over",
+            "ask": "Pull on, until the answer goes about 15% past the wanted value.",
+            "done": "At K ≈ 1. The poles have an imaginary part now: the answer is faster, and swings a little."
+          },
+          {
+            "check": "never",
+            "ask": "Pull until the swings never die away.",
+            "done": "From K = 6 on. At 6 the poles are on the upright axis, beyond it the swings grow."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Without feedback this loop has its poles at 0, −1 and −2, the small dots. With feedback they are where $1 + L(s) = 0$. For each gain these are three other places, and together they make the **root locus**.",
+          "The pole farthest to the right decides, because its part lasts longest. First it moves left, and the loop gets faster. Where two meet they leave the level axis, and a swing begins. To the right of the upright axis it grows.",
+          "The limit can be found without the poles. By the **Routh-Hurwitz criterion**, $s^3 + as^2 + bs + c$ with positive numbers has all poles on the left exactly if $ab > c$. Here $3 \\cdot 2 > K$, so $K < 6$."
+        ],
+        "formula": [
+          "1 + \\frac{K}{s (s + 1) (s + 2)} = 0",
+          "s^3 + 3s^2 + 2s + K = 0"
+        ],
+        "terms": [
+          [
+            "$L(s)$",
+            "Everything in the loop, one after another, without the minus of the comparison"
+          ]
+        ],
+        "more": [
+          "Such a loop is a motor that turns an antenna: the angle is the sum of its speed, and two lags of 1 s and 0.5 s come before it. The rails meet at $s \\approx -0.42$ with $K \\approx 0.38$, and cross the upright axis at $\\pm i\\sqrt{2}$. K moves in steps of 0.05 here. Rails begin at the poles of the open loop, and end at its zeros or go on without end."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The poles of a loop solve $s^3 + 4s^2 + 5s + K = 0$. Up to which K is it stable?",
+          "number": 20,
+          "hint": "$ab > c$",
+          "why": "$4 \\cdot 5 = 20$, so it is stable for $0 < K < 20$."
+        },
+        {
+          "ask": "A loop has poles at −0.5 ± 2i and at −10. Which decides how long it takes to settle?",
+          "options": [
+            "The pair at −0.5 ± 2i",
+            "The pole at −10",
+            "All three equally"
+          ],
+          "right": 0,
+          "why": [
+            "Its part falls with $e^{-0.5t}$, which takes 20 times as long.",
+            "$e^{-10t}$ is gone after half a second.",
+            "The farther to the left, the sooner a part is gone. So they don't count equally."
+          ]
+        },
+        {
+          "ask": "The slowest pole of a loop is at −0.1, on the level axis. A little more gain moves it to −0.2, still on the level axis. What changes?",
+          "options": [
+            "It settles about twice as fast",
+            "It begins to swing",
+            "It settles half as fast"
+          ],
+          "right": 0,
+          "why": [
+            "$e^{-0.2t}$ falls twice as fast as $e^{-0.1t}$. There is still no imaginary part.",
+            "A swing needs poles off the level axis.",
+            "Farther to the left means sooner gone."
+          ]
+        },
+        {
+          "ask": "Where do the rails of a root locus begin, at gain 0?",
+          "options": [
+            "At the poles of the open loop",
+            "All at the point 0",
+            "At the zeros of the open loop"
+          ],
+          "right": 0,
+          "why": [
+            "Without gain there is no feedback, so each pole is where it was.",
+            "Only if the open loop has all of its poles there.",
+            "There they end, when the gain gets endless."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The poles of a loop solve $s^3 + 6s^2 + 3s + K = 0$. Up to which K is it stable?",
+          "number": 18,
+          "hint": "$ab > c$",
+          "why": "$6 \\cdot 3 = 18$."
+        },
+        {
+          "ask": "The poles of a loop solve $s^2 + 2s + K = 0$. At which K do its two poles meet?",
+          "number": 1,
+          "hint": "Both are the same when $(s + 1)^2$ stands there.",
+          "why": "$s = -1 \\pm \\sqrt{1 - K}$, and the root is zero at $K = 1$."
+        },
+        {
+          "ask": "The poles of a loop solve $s^2 + 2s + K = 0$. With $K = 10$, how large is the imaginary part of the upper one?",
+          "number": 3,
+          "hint": "$s = -1 \\pm \\sqrt{1 - K}$",
+          "why": "$\\sqrt{1 - 10} = \\sqrt{-9} = 3i$, so the poles are at $-1 \\pm 3i$."
+        },
+        {
+          "ask": "The slowest poles of a loop have the real part −0.2 per second. How long does it take until their part has fallen to 5%, in seconds? Take $\\ln 20 = 3$.",
+          "number": 15,
+          "unit": "s",
+          "hint": "$e^{-0.2t} = 0.05$",
+          "why": "0.2 · t = 3, so t = 15 s."
+        },
+        {
+          "ask": "The poles of a loop solve $s^2 + 2s + K = 0$. Can a large K make it unstable?",
+          "options": [
+            "No, the real part stays at −1",
+            "Yes, from K = 1 on",
+            "Yes, from K = 2 on"
+          ],
+          "right": 0,
+          "why": [
+            "It swings faster and faster, but the swings die away. In a real machine a small lag or delay that was left out would set a limit.",
+            "At K = 1 the poles meet and it begins to swing. The swings die away.",
+            "For two poles there is no such limit: $s = -1 \\pm i\\sqrt{K - 1}$ has the real part −1."
+          ]
+        },
+        {
+          "ask": "With more gain, a pair of poles of a loop moves straight up, away from the level axis, without getting closer to the upright axis. What changes?",
+          "options": [
+            "The swings get faster, and die away as before",
+            "The swings die away more slowly",
+            "The swings grow"
+          ],
+          "right": 0,
+          "why": [
+            "The imaginary part says how fast it swings, the real part how it dies away.",
+            "For that the real part would have to get closer to zero.",
+            "For that the poles would have to be on the right side."
+          ]
+        }
+      ],
+      "keep": "More gain moves the poles along fixed rails: first to faster answers, in many loops then to swings, and at last over the edge.",
+      "sources": [
+        "K. Iqbal, Introduction to Control Systems (LibreTexts), section 4.1: Stability of the Closed-Loop System (the same loop, 0 < K < 6)",
+        "Wikipedia: Root locus analysis",
+        "Wikipedia: Routh–Hurwitz stability criterion"
+      ]
+    },
+    {
+      "id": "stability-strips",
+      "title": "A wave goes around the loop",
+      "about": "Size and turn of a wave, on two strips",
+      "minutes": 7,
+      "plain": "Bode plot",
+      "also": ["bode diagram", "frequency response", "phase shift", "decibel", "magnitude and phase", "self-oscillation", "audio feedback", "hendrik bode", "barkhausen criterion", "open-loop gain"],
+      "needs": ["alternating-filter", "stability-rails"],
+      "guess": {
+        "ask": "A microphone stands close to its loudspeaker, and a loud whistle starts. Why does the tone go on by itself?",
+        "options": [
+          "The tone comes back in step and at least as large as it was",
+          "The loudspeaker stores the tone and gives it back later",
+          "The microphone makes a tone of its own"
+        ],
+        "right": 0,
+        "then": "It runs around the loop from the loudspeaker through the air and the amplifier, and each round feeds the next."
+      },
+      "move": {
+        "visual": "engineering-stability-strips",
+        "say": "The [a:blue wave] is sent around a loop, the [e:other one] is what the comparison makes of it. Pull the [b:point] to another frequency.",
+        "tasks": [
+          {
+            "check": "step",
+            "ask": "Find the frequency at which the wave comes back in step with the one that was sent.",
+            "done": "At ω ≈ 1.41. The loop turns the wave by −180°, and the minus of the comparison is another half turn."
+          },
+          {
+            "check": "same",
+            "ask": "Stay there, and make it come back as large as it was sent.",
+            "done": "With K = 6 the wave keeps itself going, without a push from outside."
+          },
+          {
+            "check": "large",
+            "ask": "Set K to 1, and find where the wave comes back as large as it was sent.",
+            "done": "At ω ≈ 0.45. But there it is turned by only about −127°: it is 53° short of −180°, so the waves don't match."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A sine that is sent around a loop comes back with the same frequency, but larger or smaller, and turned. The **Bode plot** shows both for each frequency: the [b:size] on one strip, the [c:turn] on the other.",
+          "The comparison takes the returned wave away from the wanted value. This minus is half a turn. So at −180° the wave meets itself in step. If it is also as large as before, it goes on forever: this is the **limit of stability**.",
+          "Frequency and size have logarithmic scales. So more gain only lifts the upper strip, and leaves the lower one as it is. For parts in a row, heights and turns are added."
+        ],
+        "formula": [
+          "L(i\\omega) = \\frac{K}{i\\omega \\, (i\\omega + 1) (i\\omega + 2)}",
+          "\\b{|L| = 1} \\quad \\text{and} \\quad \\c{\\angle L = -180\\degree}"
+        ],
+        "terms": [
+          [
+            "Decibel",
+            "Another scale for the size: ×10 is 20 dB, ×1 is 0 dB, ×0.1 is −20 dB"
+          ]
+        ],
+        "more": [
+          "A wave that comes late has a negative angle: this is the usual sign. The strips show the loop without the minus. The waves are drawn over two periods, whatever their frequency. This is the same loop as in \"[[stability-rails]]\", and has the same limit. That a loop is stable if it makes the wave smaller at −180° holds for loops like this one, and the whole rule is in \"[[stability-turns]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The size of a loop at some frequency is ×100. How many decibels is that?",
+          "number": 40,
+          "unit": "dB",
+          "hint": "×10 is 20 dB, and heights are added.",
+          "why": "$20 \\cdot \\log_{10} 100 = 20 \\cdot 2 = 40$ dB."
+        },
+        {
+          "ask": "A wave goes through a motor that turns it by −80°, and then through a sensor that turns it by −60°. By how many degrees is it turned in all? Mind the sign.",
+          "number": -140,
+          "unit": "°",
+          "hint": "Turns in a row are added.",
+          "why": "−80° − 60° = −140°."
+        },
+        {
+          "ask": "The gain of a loop is doubled. What happens to the two strips of its Bode plot?",
+          "options": [
+            "The size moves up, the turn stays",
+            "Both move up",
+            "The size stays, the turn moves down"
+          ],
+          "right": 0,
+          "why": [
+            "A factor 2 is the same step up at each frequency, 6 dB. It doesn't make the wave later.",
+            "A gain makes the wave larger, but turns it at no frequency.",
+            "It is the other way around: a delay would do this."
+          ]
+        },
+        {
+          "ask": "In a calm loop, the wave that is turned by −180° comes back with a quarter of its size. By which factor can the gain grow until the loop reaches its limit?",
+          "number": 4,
+          "hint": "The size has to become ×1.",
+          "why": "$0.25 \\cdot 4 = 1$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A loop is $\\frac{K}{(s + 1)^3}$. At ω = √3, each of the three parts turns the wave by −60° and halves it. At which K is the limit of stability?",
+          "number": 8,
+          "hint": "Three turns of −60° are −180°. How large is the wave then?",
+          "why": "The size is $K \\cdot \\frac{1}{2} \\cdot \\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{K}{8}$, and it has to be 1. So $K = 8$."
+        },
+        {
+          "ask": "A filter makes a wave smaller by 20 dB. Which factor is that? One decimal.",
+          "number": 0.1,
+          "hint": "20 dB is a factor of 10.",
+          "why": "−20 dB is ×0.1: a tenth."
+        },
+        {
+          "ask": "A delay of 0.5 s turns a wave with ω = 2 per second by $-\\omega L$ in radians. How many degrees is that? Take 57° for one radian, and mind the sign.",
+          "number": -57,
+          "unit": "°",
+          "hint": "$2 \\cdot 0.5 = 1$",
+          "why": "2 · 0.5 = 1 radian, so −57°."
+        },
+        {
+          "ask": "One part of a loop has a size of ×5 at some frequency, the next one ×0.1. What size do they have together? One decimal.",
+          "number": 0.5,
+          "hint": "Sizes in a row are multiplied.",
+          "why": "5 · 0.1 = 0.5."
+        },
+        {
+          "ask": "A wave comes back to the start of its loop in step, but half as large. Nothing pushes from outside. What happens to it?",
+          "options": [
+            "It dies away",
+            "It goes on forever",
+            "It grows"
+          ],
+          "right": 0,
+          "why": [
+            "With each round half of it is left: a half, a quarter, an eighth.",
+            "For that it would have to come back as large as it was.",
+            "For that it would have to come back larger."
+          ]
+        },
+        {
+          "ask": "Why are the sizes in a Bode plot drawn on a logarithmic scale?",
+          "options": [
+            "So that the parts of a loop can be added up by height",
+            "So that large and small frequencies look the same",
+            "Because sizes can be negative"
+          ],
+          "right": 0,
+          "why": [
+            "To multiply numbers is to add their logarithms.",
+            "This is about the scale for the size. The one for the frequency is logarithmic too, so that a wide range fits on it.",
+            "A size isn't negative, and a logarithm of a negative number would not be a real number."
+          ]
+        }
+      ],
+      "keep": "If a wave comes back turned by −180° and as large as it was, the minus in the loop makes it meet itself, and it keeps going.",
+      "sources": [
+        "K. Iqbal, Introduction to Control Systems (LibreTexts), section 6.1: Frequency Response Plots. Its loop has a 2 on top, so its limit K = 3 is the 6 here. It prints ω = 3.32 for the crossing at −180°, where √2 ≈ 1.41 is right",
+        "Wikipedia: Bode plot"
+      ]
+    },
+    {
+      "id": "stability-margins",
+      "title": "How far from the edge",
+      "about": "How much more gain or delay a loop can take",
+      "minutes": 6,
+      "plain": "Gain margin and phase margin",
+      "also": ["stability margin", "delay margin", "robustness", "phase reserve", "crossover frequency", "robust control", "gain reserve", "tolerance", "gm and pm"],
+      "needs": ["stability-strips"],
+      "guess": {
+        "ask": "A loop can take 6 times its gain, or 2 s more delay, before it swings up. Is it certain to take 3 times the gain and 1 s more delay at once?",
+        "options": [
+          "Yes: that is only half of each",
+          "No",
+          "Yes, as gain and delay have nothing to do with each other"
+        ],
+        "right": 1,
+        "then": "Each number holds only if the other thing is as planned. With more gain the loop gets faster, and a fast loop can take less delay."
+      },
+      "move": {
+        "visual": "engineering-stability-map",
+        "say": "The dot marks the plan. Pull the [e:real machine] away from it: to the right it has more delay, upward more gain. In the [d:green area] its swings die away.",
+        "tasks": [
+          {
+            "check": "gain",
+            "ask": "Without more delay, at the left edge: raise the gain until the swings don't die away.",
+            "done": "At ×6 or more. This factor is the gain margin of the plan."
+          },
+          {
+            "check": "delay",
+            "ask": "Bring the gain back to ×1. Find a delay that is too much by itself.",
+            "done": "From about 2.1 s on. The phase margin of the plan is 53°, and a delay uses it up."
+          },
+          {
+            "check": "both",
+            "ask": "Now leave the green area with a gain of ×3 at most and 1 s more delay at most.",
+            "done": "Neither of the two would do it alone. Together they are too much."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "No machine is exactly as planned. The **gain margin** is the factor by which the gain may grow until the loop is at its limit. Here it is 6, or 15.6 dB.",
+          "The **phase margin** is taken at the frequency $\\omega_c$ at which a wave comes back as large as it was sent. It says how many degrees the turn there is short of −180°. Here it is 53°, at $\\omega_c \\approx 0.45$ per second.",
+          "A delay turns a wave by $\\omega \\cdot L$. So the phase margin in radians, divided by $\\omega_c$, is the delay that a loop can take: $0.93 \\div 0.45 \\approx 2.1$ s. With three times the gain, 0.4 s are too much already: a margin holds only along its own arrow."
+        ],
+        "formula": [
+          "g_m = \\frac{1}{|L(i\\omega_{180})|}",
+          "\\varphi_m = 180\\degree + \\angle L(i\\omega_c)"
+        ],
+        "terms": [
+          [
+            "$\\omega_{180}$",
+            "The frequency at which the loop turns a wave by −180°"
+          ],
+          [
+            "$\\omega_c$",
+            "The frequency at which the size of the loop is 1: the crossover"
+          ]
+        ],
+        "more": [
+          "The plan is $L = \\frac{1}{s (s + 1) (s + 2)}$, the loop from \"[[stability-strips]]\" with $K = 1$. Each point of the map is calculated with the real delay. The scale for the gain is logarithmic. Amplifiers are often built with a phase margin of 45° to 60°. Some loops also swing up when the gain gets too small: then there is a second limit below."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "At the frequency where a loop turns a wave by −180°, its size is ×0.2. How large is the gain margin, as a factor?",
+          "number": 5,
+          "hint": "$g_m = \\frac{1}{0.2}$",
+          "why": "1 ÷ 0.2 = 5."
+        },
+        {
+          "ask": "At the frequency where a loop has the size 1, it turns a wave by −135°. How large is the phase margin, in degrees?",
+          "number": 45,
+          "unit": "°",
+          "hint": "$180\\degree + \\angle L$",
+          "why": "180° − 135° = 45°."
+        },
+        {
+          "ask": "A loop has a phase margin of 1.0 radian at a crossover of 4 per second. How much more delay can it take, in seconds? Two decimals.",
+          "number": 0.25,
+          "unit": "s",
+          "hint": "The margin in radians, divided by the frequency.",
+          "why": "1.0 ÷ 4 = 0.25 s."
+        },
+        {
+          "ask": "A loop has a gain margin of 10 and a phase margin of 5°. What can be said about it?",
+          "options": [
+            "It is at risk: a short delay brings it to its limit",
+            "It is safe: 10 is a large margin for a loop",
+            "It is unstable already"
+          ],
+          "right": 0,
+          "why": [
+            "Both margins have to be large enough. 5° are soon used up by a delay or a lag that nobody thought of.",
+            "The gain margin says nothing about more delay.",
+            "Both margins are still there. But it will swing for a long time after each push."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A loop has a gain margin of 10, as a factor. How many decibels is that?",
+          "number": 20,
+          "unit": "dB",
+          "hint": "$20 \\cdot \\log_{10}$ of the factor.",
+          "why": "$20 \\cdot \\log_{10} 10 = 20$ dB."
+        },
+        {
+          "ask": "A loop has a gain margin of 6. Somebody doubles its gain. How large is the margin now?",
+          "number": 3,
+          "hint": "A part of it is used up.",
+          "why": "6 ÷ 2 = 3."
+        },
+        {
+          "ask": "At its crossover a loop turns a wave by −120°. A longer cable adds a delay that turns it by another −40° there. What phase margin is left, in degrees?",
+          "number": 20,
+          "unit": "°",
+          "hint": "First the turn in all.",
+          "why": "−120° − 40° = −160°, and 180° − 160° = 20°."
+        },
+        {
+          "ask": "A loop has a phase margin of 60° at a crossover of 3 per second. How much more delay can it take, in seconds? Take 1.05 for 60° in radians, and give two decimals.",
+          "number": 0.35,
+          "unit": "s",
+          "hint": "Divide radians by radians per second.",
+          "why": "1.05 ÷ 3 = 0.35 s."
+        },
+        {
+          "ask": "A loop that is calm by plan has a gain margin of 4. The gain of its motor may be off by 50% up or down, and nothing else changes. More gain is its only limit. Does it swing up?",
+          "options": [
+            "No, ×1.5 is far from ×4",
+            "Yes, as 50% is more than 4%",
+            "Yes, as soon as the gain is above ×1"
+          ],
+          "right": 0,
+          "why": [
+            "At worst, 1.5 of the 4 are used.",
+            "The margin is a factor of 4, which is 300% more, and not 4%.",
+            "The limit is at ×4 and not at ×1."
+          ]
+        },
+        {
+          "ask": "A loop is made faster with more gain: its crossover goes from 1 to 5 per second. The phase margin stays at 50°. What happens to the delay that it can take?",
+          "options": [
+            "It gets 5 times shorter",
+            "It stays the same",
+            "It gets 5 times longer"
+          ],
+          "right": 0,
+          "why": [
+            "The same angle is used up 5 times as fast by a delay when the frequency is 5 times as high.",
+            "The angle stays, but the delay is the angle divided by the frequency.",
+            "Dividing by a larger frequency gives a smaller number."
+          ]
+        }
+      ],
+      "keep": "A margin says how much one thing may change while all else stays. If two things change at once, the edge is much closer.",
+      "sources": [
+        "K. Iqbal, Introduction to Control Systems (LibreTexts), section 4.1: Stability of the Closed-Loop System (the same loop with K = 1: 15.6 dB, a factor of 6)",
+        "K. Iqbal, Introduction to Control Systems (LibreTexts), section 6.2: Measures of Performance. Its example is printed with a 2 on top, but its 15.6 dB and 53.4° belong to the loop with a 1, as here",
+        "Wikipedia: Phase margin",
+        "Wikipedia: Bode plot (gain margin and phase margin)"
+      ]
+    },
+    {
+      "id": "stability-turns",
+      "title": "Once around −1",
+      "about": "Count the turns of an arrow, and know the poles",
+      "minutes": 7,
+      "plain": "Nyquist stability criterion",
+      "also": ["nyquist plot", "nyquist criterion", "nyquist diagram", "encirclement", "polar plot", "harry nyquist", "argument principle", "winding number", "critical point"],
+      "needs": ["stability-strips", "complex-water-mirror"],
+      "guess": {
+        "ask": "A loop has a pole on the wrong side by itself, like a stick on a hand. What does feedback with too little gain do?",
+        "options": [
+          "It stays unstable",
+          "It becomes stable, as little gain is always safe",
+          "It begins to swing evenly"
+        ],
+        "right": 0,
+        "then": "Something that falls needs a strong enough correction. So here too little gain is the danger, and not too much."
+      },
+      "move": {
+        "visual": "engineering-stability-turns",
+        "say": "The [a:curve] shows how large a wave comes back, and in which direction, for each frequency. Pull the point along it. The [b:arc] counts how far the arrow from −1 turns.",
+        "tasks": [
+          {
+            "check": "none",
+            "ask": "Pull the point along the whole curve, to its end at 0.",
+            "done": "The arrow turned away and came back. 0° in all, so the curve doesn't go around −1: this loop is stable."
+          },
+          {
+            "check": "two",
+            "ask": "Raise K above 4, and go along the whole curve again.",
+            "done": "360° clockwise, and as much again for the dashed half: two turns. So two poles are on the wrong side."
+          },
+          {
+            "check": "one",
+            "ask": "Choose $\\frac{K}{s-1}$. Find a gain with which the curve goes around −1, and follow it to its end.",
+            "done": "180° against the clock, with the dashed half one turn. It makes up for the one pole that was on the wrong side: stable."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The curve is $L(i\\omega)$, from frequency 0 to endless. The dashed half belongs to the negative frequencies. At the value **−1** a wave comes back, after the minus of the comparison, exactly as it was sent.",
+          "The arrow from −1 to the curve is $1 + L$. **Nyquist's criterion** counts its turns over both halves. $P$ is how many poles the open loop has on the wrong side, $N$ how many turns the arrow makes clockwise. Then the closed loop has $Z$ poles there. It is stable if $Z = 0$.",
+          "The first loop has $P = 0$, so the curve must not go around −1. The second has $P = 1$, and needs one turn **against** the clock: $N = -1$."
+        ],
+        "formula": [
+          "Z = N + P"
+        ],
+        "terms": [
+          [
+            "Clockwise is +",
+            "The sign that is used here. Some books count the turns against the clock instead, and write Z = P − N"
+          ]
+        ],
+        "more": [
+          "For $\\frac{K}{(s + 1)^4}$ and ω = 1, each of the four parts turns by −45° and divides by $\\sqrt{2}$. So the curve meets the level axis at $-\\frac{K}{4}$, and reaches −1 at $K = 4$. For $\\frac{K}{s - 1}$ the closed loop has its pole at $1 - K$. If the curve goes through −1, the loop is at its limit. A loop with a pole at 0 needs a large arc in addition."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "An open loop has no pole on the wrong side. Its curve, with both halves, goes around −1 twice clockwise. How many poles does the closed loop have on the wrong side?",
+          "number": 2,
+          "hint": "$Z = N + P$",
+          "why": "2 + 0 = 2: it swings up."
+        },
+        {
+          "ask": "An open loop has one pole on the wrong side. Its curve doesn't go around −1. Is the closed loop stable?",
+          "options": [
+            "No, it has one pole on the wrong side",
+            "Yes, as there is no turn around −1",
+            "That can't be said without the gain"
+          ],
+          "right": 0,
+          "why": [
+            "$Z = N + P = 0 + 1 = 1$.",
+            "This rule holds only if the open loop is stable by itself.",
+            "The gain is in the curve already. Turns and P are enough."
+          ]
+        },
+        {
+          "ask": "The curve of a calm loop crosses the level axis at −0.4, and nowhere else to the left of 0. By which factor can the gain grow until the curve goes through −1?",
+          "number": 2.5,
+          "hint": "The whole curve grows in proportion to the gain.",
+          "why": "1 ÷ 0.4 = 2.5. This is the gain margin."
+        },
+        {
+          "ask": "The open loop is stable by itself. Its curve passes very close to −1, but doesn't go around it. How does the closed loop behave?",
+          "options": [
+            "It is stable, but swings long after a push",
+            "It is unstable, as −1 is so near",
+            "It is stable and very calm"
+          ],
+          "right": 0,
+          "why": [
+            "$1 + L$ is almost zero at that frequency, so the loop answers to it very strongly.",
+            "No turn and no pole on the wrong side: it is stable, if only by a little.",
+            "Calm are loops whose curve stays far from −1."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A loop is $\\frac{K}{s - 3}$, with one pole on the wrong side. With feedback its pole is at $3 - K$. Above which gain is it stable?",
+          "number": 3,
+          "hint": "$3 - K < 0$",
+          "why": "K has to be greater than 3."
+        },
+        {
+          "ask": "An open loop has two poles on the wrong side. How many turns around −1 does its curve need for a stable closed loop? Clockwise is positive, against the clock is negative.",
+          "number": -2,
+          "hint": "$0 = N + P$",
+          "why": "N = −2: two turns against the clock."
+        },
+        {
+          "ask": "The curve of $\\frac{K}{(s + 1)^3}$ crosses the level axis at $-\\frac{K}{8}$. Where does it cross for K = 6? Mind the sign, two decimals.",
+          "number": -0.75,
+          "hint": "6 ÷ 8",
+          "why": "−6 ÷ 8 = −0.75. It is to the right of −1, so the loop is stable."
+        },
+        {
+          "ask": "An open loop has one pole on the wrong side, and its curve makes one turn clockwise around −1. How many poles does the closed loop have on the wrong side?",
+          "number": 2,
+          "hint": "$Z = N + P$",
+          "why": "1 + 1 = 2. The feedback has made it worse."
+        },
+        {
+          "ask": "What is special about the point −1?",
+          "options": [
+            "There the wave comes back, after the minus, as it was sent",
+            "There the loop has no gain, so nothing comes back",
+            "There the curve of each loop ends"
+          ],
+          "right": 0,
+          "why": [
+            "$-1 \\cdot (-1) = 1$: same size, same direction. So it keeps itself going.",
+            "No gain is the point 0.",
+            "Many curves end at 0, where the frequency is endless. None has to touch −1."
+          ]
+        },
+        {
+          "ask": "The gain of the stable loop $\\frac{2}{s - 1}$ is turned down to 0.5. What happens?",
+          "options": [
+            "It becomes unstable",
+            "It stays stable, as less gain is safer",
+            "It swings evenly"
+          ],
+          "right": 0,
+          "why": [
+            "Its pole goes from $1 - 2 = -1$ to $1 - 0.5 = +0.5$. The curve no longer goes around −1.",
+            "This holds for many loops, but not for one that falls over by itself.",
+            "It has one real pole. Without a pair of poles it doesn't swing."
+          ]
+        }
+      ],
+      "keep": "Count the turns of the open loop's curve around −1, and add its poles on the wrong side. The closed loop is stable if that makes 0.",
+      "sources": [
+        "Wikipedia: Nyquist stability criterion (Z, N and P, clockwise positive)",
+        "K. Iqbal, Introduction to Control Systems (LibreTexts), section 6.1: Frequency Response Plots",
+        "K. J. Åström, R. M. Murray, Feedback Systems, 2nd edition, chapter 10: Frequency Domain Analysis, section on the Nyquist criterion"
+      ]
+    }
+  ]
+}
