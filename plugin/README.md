@@ -6,6 +6,7 @@ with a finger, what it is, and one sentence to remember. Questions are an offer 
 For grades 1 and 2 there are first steps: shorter lessons with pictures and one sentence at a time. From Kolahal 1.29.0 a voice can read them aloud.
 
 - `gui learn` opens the subjects, `gui learn physics` one of them, `gui learn review` the questions for today.
+- `gui learn paths` opens the paths: lessons from different chapters that belong together, in order.
 - The switch **Questions** on the first page turns them off: no questions after a lesson, no practice and no review.
 - More than one person can learn on one phone: **Learners** on the first page.
 - The widget shows where you were, and how many questions wait for today.

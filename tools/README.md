@@ -19,6 +19,7 @@ Node 22 or later, no packages. `tools/run.sh <tool> …` runs one with a limit o
 ## What is in out/
 
 - `data/lessons.json`: a list of all lessons, `{ key, id, title, plain, about, minutes, solid, subject, chapter, questions, data, picture }`.
+- `data/paths.json`: the paths, `{ id, title, about, lessons }`, with the places of their lessons in that list.
 - `data/<subject>/<chapter>/<lesson>.json`: a lesson as it is in `courses/`, with the links in its texts as `[[subject/chapter/lesson|words]]`, and with `next` (the title of the next one), `solid`, and `files`: the
   scripts it needs, the kit first, then `young.js` for a lesson with `young`, then `solid.js` when it needs it, then its drawing. Paths are from the top of the site.
 - `data/find.json` and `data/texts.json`: what the search needs beside that list, loaded with `app/search.js` by the search page only. The first has for each lesson `[also, [[term, meaning], …]]`,

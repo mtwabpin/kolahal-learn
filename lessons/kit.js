@@ -1105,8 +1105,9 @@ const sources = (data) => (data.sources?.length ? make('div', 'sources', make('h
  * Shows the lesson [data] in #lesson. host is told about it: see there. First the drawing, then what it is, then what to remember: there
  * the lesson is done. Its questions are an offer after that. Without questions (host.questions) there is no offer, and where a page may be
  * as tall as it likes (host.whole) the lesson is one page, to look things up in.
+ * [start] is the step to begin with, for one who comes back to it: what running.at() gave. Without it, the first.
  */
-function lesson(data) {
+function lesson(data, start) {
   running?.stop();
   const root = document.getElementById('lesson'), bars = make('div'), body = make('div', 'words'), foot = make('div', 'foot');
   const whole = !host.questions && host.whole && !data.young;
@@ -1202,7 +1203,8 @@ function lesson(data) {
     changedHeight(true);
   }
   running.go = go;
-  go(steps[0].id);
+  running.at = () => (steps[step].offer ? 'keep' : steps[step].id);
+  go(steps.some((s) => s.id === start && !s.offer) ? start : steps[0].id);
   return running;
 }
 

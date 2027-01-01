@@ -100,7 +100,7 @@ test('first steps come first, and the home page is about the school subjects', (
   is.match(html, /grades 1 and 2/);
 });
 test('the first page has every subject once, under whom it is for', () => {
-  const html = readFileSync(join(out, 'index.html'), 'utf8'), shown = [...html.matchAll(/class="card subject of-([\w-]+)"/g)].map((m) => m[1]), there = new Set(made.lessons.map((l) => l.key.split('/')[0]));
+  const html = readFileSync(join(out, 'index.html'), 'utf8'), shown = [...html.matchAll(/class="card subject of-[\w-]+" href="(?!paths)([\w-]+)\/"/g)].map((m) => m[1]), there = new Set(made.lessons.map((l) => l.key.split('/')[0]));
   is.deepEqual([...shown].sort(), [...there].sort());
   const headings = [...html.matchAll(/<h2 id="for-(\w+)">/g)].map((m) => m[1]), wanted = FOR.map(([id]) => id).filter((id) => courses().some((c) => there.has(c.id) && (c.for ?? 'everyone') === id));
   is.deepEqual(headings, wanted);
@@ -158,8 +158,8 @@ test('the switch for questions is near the top of You, and what belongs to them 
   is.match(you, /Off: lessons are pages to read and try, and nothing asks you anything/);
   is.match(css, /\.no-questions \.asks \{ display: none/);
   for (const { f, html } of pages.filter(({ html }) => html.includes('class="nav"'))) is.match(html, /<a class="asks"[^>]*data-for="review"/, f);
-  // The list of chapters on About may have the words: one is called "A fair test".
-  for (const f of ['index.html', 'about/index.html']) is.doesNotMatch(read(f).replace(/<script>.*?<\/script>/g, '').replace(/<h2>The lessons<\/h2>\s*<ul>.*?<\/ul>/s, ''), /\b(guess|test)\b/i, f);
+  // The list of chapters on About and the paths on the first page may have the words: one is called "A fair test".
+  for (const f of ['index.html', 'about/index.html']) is.doesNotMatch(read(f).replace(/<script>.*?<\/script>/g, '').replace(/<h2>The lessons<\/h2>\s*<ul>.*?<\/ul>/s, '').replace(/<h2 id="paths">.*?<\/section>/s, ''), /\b(guess|test)\b/i, f);
 });
 test('links in texts lead to lessons, without JavaScript too', () => {
   const linked = pages.filter(({ html }) => html.includes('class="way"'));

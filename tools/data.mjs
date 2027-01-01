@@ -248,6 +248,34 @@ function circles(known) {
   for (const id of known.keys()) visit(id, []);
   return found;
 }
+/** A way through lessons of any subjects, as it is written in paths/<id>.json: { id, title, about, for, lessons: [ids] }. One that can't be read is an error. */
+export const writtenPaths = () => (existsSync(join(ROOT, 'paths')) ? readdirSync(join(ROOT, 'paths')).filter((f) => f.endsWith('.json')).sort().map((f) => {
+  try { return { file: f.slice(0, -5), ...read(`paths/${f}`) }; } catch (e) { throw new Error(`paths/${f}: ${e.message}`, { cause: e }); }
+}) : []);
+/** The paths with their lessons in place of the ids, in the order of whom they are for. A lesson that isn't in [all] is left out, and a path with fewer than two then. */
+export function paths(all = courses(), written = writtenPaths()) {
+  const known = new Map(lessons(all).map((l) => [l.lesson.id, l]));
+  return FOR.flatMap(([id]) => written.filter((p) => (p.for ?? 'everyone') === id)).map((p) => ({ ...p, lessons: p.lessons.map((id) => known.get(id)).filter(Boolean) })).filter((p) => p.lessons.length > 1);
+}
+/** What is wrong with the paths: a list of lines. */
+export function pathIssues(all = courses(), written = writtenPaths()) {
+  const out = [], known = new Map(lessons(all).map((l) => [l.lesson.id, l])), ids = new Set(), say = (p, what) => out.push(`paths/${p.file ?? p.id}: ${what}`);
+  for (const p of written) {
+    const list = Array.isArray(p.lessons) ? p.lessons : [];
+    if (!ID.test(p.id ?? '') || (p.file && p.file !== p.id)) say(p, 'the id has only a-z, 0-9 and -, and is the name of the file');
+    if (ids.has(p.id)) say(p, 'has the id of another path');
+    ids.add(p.id);
+    for (const [k, most] of [['title', 40], ['about', 90]]) if (typeof p[k] !== 'string' || !p[k].trim() || p[k].length > most) say(p, `${k}: a text of 1 to ${most} characters`);
+    if (!FOR.some(([id]) => id === p.for)) say(p, `for: is ${FOR.map(([id]) => id).join(', ')}`);
+    if (list.length < 8 || list.length > 25) say(p, `has ${list.length} lessons: 8 to 25`);
+    if (new Set(list).size !== list.length) say(p, `has ${list.find((id, i) => list.indexOf(id) !== i)} twice`);
+    for (const id of list) if (!known.has(id)) say(p, `names "${id}", and there is no such lesson`);
+    if (new Set(list.map((id) => known.get(id)?.chapter).filter(Boolean)).size < 2) say(p, 'has lessons of one chapter only');
+    list.forEach((id, i) => { for (const n of known.get(id)?.lesson.needs ?? []) if (list.indexOf(n) > i) say(p, `has ${id} before ${n}, which it needs`); });
+  }
+  return out;
+}
+
 /** Whom a subject is for, in the order of the first page: course.json's "for", and the name there. A subject without it is for everyone. */
 export const FOR = [['children', 'Grades 1 to 5'], ['school', 'School'], ['everyone', 'For everyone'], ['university', 'University']];
 

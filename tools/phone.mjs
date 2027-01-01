@@ -7,12 +7,12 @@ import { ROOT, courses } from './data.mjs';
 import { data } from './plugin.mjs';
 
 const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite');
-const files = data(courses()), code = readFileSync(join(ROOT, 'plugin/learn.js'), 'utf8');
+const all = courses(), code = readFileSync(join(ROOT, 'plugin/learn.js'), 'utf8');
 const modules = Object.fromEntries(['progress', 'find'].map((name) => { const module = { exports: {} }; new Function('module', readFileSync(join(ROOT, `shared/${name}.js`), 'utf8'))(module); return [name, module.exports]; }));
 
-/** A phone with the plugin: run(line) gives what it showed, as { page, widget, log }. */
-export function phone() {
-  const sql = new DatabaseSync(':memory:'), kept = new Map();
+/** A phone with the plugin: run(line) gives what it showed, as { page, widget, log }. [written] are paths in place of those that are there. */
+export function phone(written) {
+  const files = data(all, written), sql = new DatabaseSync(':memory:'), kept = new Map();
   sql.exec("ATTACH ':memory:' AS data");
   const db = {
     exec: (text, values = []) => { sql.prepare(text).run(...values); },

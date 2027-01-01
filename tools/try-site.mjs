@@ -15,6 +15,7 @@ import { browser, sleep } from './chrome.mjs';
 import { lessons } from './data.mjs';
 import { plugin } from './plugin.mjs';
 import { serve } from './serve.mjs';
+import { bare } from '../site/words.mjs';
 import { build } from './site.mjs';
 
 const args = process.argv.slice(2), after = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : null), pics = after('--out') && resolve(after('--out')), only = after('--only');
@@ -322,8 +323,41 @@ try {
     is('a link in a text leads to its lesson without loading again', await same() && (await b.js('location.pathname')).endsWith(`/${aim}/`));
     await b.js('history.back()');
     await heading(from.title);
-    is('and Back leads back', await same());
+    await until(`running?.at?.() === 'name'`);
+    is('and Back leads back, to the step that had it', await same() && await b.js(`document.querySelector('#steps .now').getAttribute('aria-label')`).then((t) => t.startsWith('Step 2')));
+
+    // A path: from the list to its first lesson, along it with Next, the first page, and its end.
+    const way = made.paths.find((p) => p.lessons.length > 2 && p.lessons.every((l) => !l.lesson.young)), at = (i) => way.lessons.at(i), title = (i) => bare(at(i).lesson.title);
+    await b.js('localStorage.clear()');
+    await b.open(`${site.url}paths/`);
+    await b.js('window.here = 1');
+    await click(`a[href$="paths/${way.id}/"]`);
+    await heading(way.title);
+    is('a path has its lessons, and the first is where to begin', await same() && await b.js(`document.querySelectorAll('.way-of .item').length`) === way.lessons.length && await until(`document.querySelector('.is-next')?.dataset.lesson === ${JSON.stringify(at(0).lesson.id)}`));
+    await click('.way-of .item');
+    await heading(title(0));
     await until('!!window.learn?.drawn');
+    is('a lesson of a path has the path beside it, and leads back to it', await b.js(`document.querySelectorAll('#along .item').length`) === way.lessons.length && (await words('#along h2')) === way.title && await b.js(`['.round', '#along h2 a'].every((s) => document.querySelector(s).href.endsWith('/paths/${way.id}/')) && document.querySelector('#along h2 a').getBoundingClientRect().height >= 44`));
+    await b.js('running.go("keep")');
+    await until(`document.querySelector('.foot button:last-child')?.textContent === ${JSON.stringify(`Next: ${title(1)}`)}`);
+    await click('.foot button:last-child');
+    await heading(title(1));
+    is('Next goes along the path', await same() && (await b.js('location.pathname + location.search')).endsWith(`${at(1).key}/?path=${way.id}`));
+    await b.open(site.url);
+    await until(`!!document.querySelector('.go .title')`);
+    is('the first page goes on along the path', await b.js(`document.querySelector('.go').href`).then((h) => h.endsWith(`${at(1).key}/?path=${way.id}`)) && (await words('.go')).includes(way.title), await words('.go'));
+    await b.open(`${site.url}${at(-1).key}/?path=${way.id}`);
+    await until('!!window.learn?.drawn');
+    await b.js('running.go("keep")');
+    await click('.foot button:last-child');
+    await heading(way.title);
+    is('the end of a path leads to it, with what is done', await until(`/2 of/.test(document.querySelector('[data-count-path]').innerText)`));
+    await b.open(`${site.url}${at(0).key}/?path=nowhere`);
+    await until('!!window.learn?.drawn');
+    is('a path that is not there changes nothing', (await words('#along h2')) === 'In this chapter');
+    await b.open(`${site.url}search/?q=${encodeURIComponent(way.title)}`);
+    is('a path is found by its title', await until(`document.querySelector('.found a')?.href.endsWith('/paths/${way.id}/')`) && /path/.test(await words('#state')));
+    await b.js('localStorage.clear()');
 
     // First steps: with no voice, with one, and with one that comes late.
     if (small) {
@@ -425,7 +459,7 @@ try {
       await until('!!window.learn?.drawn');
       await b.js('running.go("name")');
       await tap('#lesson a.way');
-      is('a link in a text opens its lesson in the plugin, which knows the way back', (await SAID()).join() === `run lesson ${aim.split('/').at(-1)} from ${from.id}` && await b.js('location.href') === file, `${(await SAID()).join(' | ')} at ${await b.js('location.href')}`);
+      is('a link in a text opens its lesson in the plugin, which knows the way back', (await SAID()).join() === `run lesson ${aim.split('/').at(-1)} from ${from.id} step name` && await b.js('location.href') === file, `${(await SAID()).join(' | ')} at ${await b.js('location.href')}`);
       await away(linking);
 
       // Questions off in the plugin: the control in a lesson, and then every lesson.
@@ -563,14 +597,16 @@ try {
     const some = { done: Object.fromEntries(done.map((l) => [l.id, today - 2])), last: done.at(-1).id, days: [today - 2, today - 1, today], states: Object.fromEntries(done.flatMap((l, k) => Array.from({ length: 3 }, (_, i) => [`${l.id}:${i}`, { step: 1, due: today + k - 1 }]))) };
     const linking = made.lessons.find((l) => !data[l.key].young && /\[\[/.test(JSON.stringify(data[l.key].name.text)));
     const around = made.lessons.find((l) => data[l.key].needs?.length && made.lessons.filter((x) => data[x.key].needs?.includes(l.id)).length > 2);
-    const PAGES = { words: 'words/', around: `${around.key}/`, 'around-end': `${around.key}/`, 'search-text': 'search/?q=javascript', 'search-some': 'search/?q=golden%20pendulum', home: '', 'home-back': '', subject: `${subject}/`, groups: 'math/', link: `${linking.key}/`, 'lesson-1': `${first.key}/`, 'lesson-2': `${first.key}/`, 'lesson-3': `${first.key}/`, 'lesson-4': `${first.key}/`, ...(small ? { 'small-subject': `${small.key.split('/')[0]}/`, 'small-lesson': `${small.key}/`, 'small-end': `${small.key}/` } : {}), 'off-home': '', 'off-lesson': `${first.key}/`, 'off-you': 'you/', 'off-review': 'review/', review: 'review/', 'review-later': 'review/', search: 'search/?q=ch', you: 'you/', about: 'about/', lost: '404.html' };
+    const long = made.paths.filter((p) => p.lessons.length > 9).at(-1) ?? made.paths[0], midway = long.lessons[Math.floor(long.lessons.length / 2)];
+    const PAGES = { paths: 'paths/', 'path-page': `paths/${long.id}/`, 'path-lesson': `${midway.key}/?path=${long.id}`, 'path-beside': `${midway.key}/?path=${long.id}`, 'path-search': `search/?q=${encodeURIComponent(long.title.split(' ').at(-1))}`, 'home-path': '', 'home-paths': '', words: 'words/', around: `${around.key}/`, 'around-end': `${around.key}/`, 'search-text': 'search/?q=javascript', 'search-some': 'search/?q=golden%20pendulum', home: '', 'home-back': '', subject: `${subject}/`, groups: 'math/', link: `${linking.key}/`, 'lesson-1': `${first.key}/`, 'lesson-2': `${first.key}/`, 'lesson-3': `${first.key}/`, 'lesson-4': `${first.key}/`, ...(small ? { 'small-subject': `${small.key.split('/')[0]}/`, 'small-lesson': `${small.key}/`, 'small-end': `${small.key}/` } : {}), 'off-home': '', 'off-lesson': `${first.key}/`, 'off-you': 'you/', 'off-review': 'review/', review: 'review/', 'review-later': 'review/', search: 'search/?q=ch', you: 'you/', about: 'about/', lost: '404.html' };
     for (const [name, path] of Object.entries(PAGES).filter(([n]) => !only || n.startsWith(only))) for (const theme of ['light', 'dark']) for (const width of [360, 1200]) {
       await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
       await b.size(width, width > 500 ? 860 : 780, 1);
       await b.open(`${site.url}about/`);
       await b.js(`localStorage.clear()`);
-      if (/back|subject|groups|review|you|search|lesson|off|end|link|around/.test(name)) {
+      if (/back|subject|groups|review|you|search|lesson|off|end|link|around|path/.test(name)) {
         const s = structuredClone(some);
+        if (/path/.test(name)) Object.assign(s, { last: long.lessons[2].lesson.id, path: long.id, done: { ...s.done, ...Object.fromEntries(long.lessons.slice(0, 3).map((l) => [l.lesson.id, today])) } });
         if (name === 'review-later') for (const x of Object.values(s.states)) x.due = Math.max(x.due, today + 1);
         if (/^off/.test(name)) await b.js(`localStorage['kolahal-learn:questions'] = 'off'`);
         await b.js(`localStorage['kolahal-learn:a'] = ${JSON.stringify(JSON.stringify(s))}; localStorage['kolahal-learn:back'] = '1'; localStorage['kolahal-learn:people'] = '{"now":"a","list":[{"id":"a","name":"Ada"},{"id":"b","name":"Ben"}]}'`);
@@ -582,6 +618,8 @@ try {
       const step = Number(/^lesson-(\d)/.exec(name)?.[1] ?? 0);
       if (name === 'link') await b.js('running.go("name")');
       if (name === 'around') await b.js(`document.querySelector('.beside').scrollIntoView()`);
+      if (name === 'home-paths') await b.js(`document.querySelector('#paths').scrollIntoView({ behavior: 'instant' })`);
+      if (name === 'path-beside') await b.js(`document.querySelector('#along').scrollIntoView()`);
       if (name === 'around-end') await b.js(`(document.querySelector('.foot-note').scrollIntoView({ block: 'end' }), scrollTo(0, 1e6))`);
       if (name === 'small-end') await b.js('running.go("keep")');
       for (let i = 1; i < Math.min(step, 3); i++) await click('.foot button:last-child');
@@ -589,7 +627,7 @@ try {
       await sleep(step ? 300 : 100);
       for (const line of await b.js(SEEN)) is(`${name} ${theme} ${width}: ${line}`, false);
       const tall = Math.min(3000, await b.js('document.documentElement.scrollHeight'));
-      if (width < 500 && !/home$|subject|groups/.test(name)) writeFileSync(join(pics, `${name}-${theme}-${width}.png`), await b.picture());
+      if (name === 'home-paths' || width < 500 && !/home|subject|groups|^paths|path-page/.test(name)) writeFileSync(join(pics, `${name}-${theme}-${width}.png`), await b.picture());
       else writeFileSync(join(pics, `${name}-${theme}-${width}.png`), await b.picture({ x: 0, y: 0, width, height: Math.min(tall, width < 500 ? 1700 : 1100) }));
     }
   }

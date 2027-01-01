@@ -15,13 +15,13 @@ import { THEMES, css as colors } from '../site/colors.mjs';
 import * as pages from '../site/pages.mjs';
 import { bare, readable } from '../site/words.mjs';
 import { index, wholeTexts } from './find.mjs';
-import { ROOT, courses, lessons, solid, unlinked, unread } from './data.mjs';
+import { ROOT, courses, lessons, paths, solid, unlinked, unread, writtenPaths } from './data.mjs';
 
 const hash = (...texts) => createHash('sha256').update(texts.join('\0')).digest('hex').slice(0, 10);
 const text = (path) => readFileSync(join(ROOT, path), 'utf8');
 
-/** Makes the site in [out] and gives what it has: { version, pages, lessons, left }. */
-export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
+/** Makes the site in [out] and gives what it has: { version, pages, lessons, paths, left }. [written] are paths in place of those in paths/. */
+export function build({ out = join(ROOT, 'out'), url = '', written = writtenPaths() } = {}) {
   rmSync(out, { recursive: true, force: true });
   const put = (path, content) => { mkdirSync(dirname(join(out, path)), { recursive: true }); writeFileSync(join(out, path), content); return path; };
   /** A file with its hash in its name. */
@@ -46,6 +46,14 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
     course.picture = pictures[wanted];
   }
 
+  // The paths, each with a picture of one of its chapters: one that no other card has.
+  const ways = paths(all, written), shown = new Set(all.map((c) => c.picture));
+  for (const p of ways) {
+    const from = p.lessons.find((l) => l.chapter.picture && !shown.has(pictures[l.chapter.picture]));
+    p.tone = (from ?? p.lessons[0]).course.id;
+    if (from) shown.add(p.picture = pictures[from.chapter.picture]);
+  }
+
   // The program.
   const kit = keep('kit.js', text('lessons/kit.js')), solidFile = keep('solid.js', text('lessons/solid.js')), youngFile = keep('young.js', text('lessons/young.js'));
   const css = keep('site.css', `${colors()}${text('lessons/kit.css')}\n${text('site/site.css')}`);
@@ -66,19 +74,21 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
     });
     if (chapter.picture) put(`pictures/${chapter.picture}.svg`, pictures[chapter.picture]);
   }
+  const place = new Map(list.map((l, i) => [l.key, i])), pathed = JSON.stringify(ways.map((p) => ({ id: p.id, title: p.title, about: p.about, lessons: p.lessons.map((l) => place.get(l.key)) })));
   const listed = JSON.stringify(list), every = lessons(all), named = JSON.stringify(index(every)), whole = JSON.stringify(wholeTexts(every));
   put('data/lessons.json', listed);
+  put('data/paths.json', pathed);
   put('data/find.json', named);
   put('data/texts.json', whole);
   put('data/files.json', JSON.stringify({ css, kit, solid: solidFile, young: youngFile }));
-  const search = keep('search.js', `(() => {\n${text('shared/find.js')}\n${text('site/search.js')}\nglobalThis.finder = finder;\n})();\n`);
+  const search = keep('search.js', `(() => {\n${text('shared/find.js')}\n${text('site/search.js')}\nObject.assign(globalThis, { finder, titled });\n})();\n`);
   const js = keep('site.js', `${text('shared/progress.js')}\n${text('site/voice.js')}\n${text('site/site.js')}`
     .replace("get('LIST')", `get('data/lessons.json?v=${hash(listed)}')`)
-    .replace("get('NAMES')", `get('data/find.json?v=${hash(named)}')`).replace("get('TEXTS')", `get('data/texts.json?v=${hash(whole)}')`).replace("script('SEARCH')", `script('${search}')`));
+    .replace("get('PATHS')", `get('data/paths.json?v=${hash(pathed)}')`).replace("get('NAMES')", `get('data/find.json?v=${hash(named)}')`).replace("get('TEXTS')", `get('data/texts.json?v=${hash(whole)}')`).replace("script('SEARCH')", `script('${search}')`));
 
   // Pages.
   const film = existsSync(join(ROOT, 'site/film'));
-  const version = hash(css, js, search, kit, solidFile, youngFile, listed, text('site/pages.mjs'), text('site/words.mjs'), JSON.stringify(all), url);
+  const version = hash(css, js, search, kit, solidFile, youngFile, listed, pathed, text('site/pages.mjs'), text('site/words.mjs'), JSON.stringify(all), url);
   const policy = `default-src 'self'; script-src 'self' 'sha256-${createHash('sha256').update(pages.FIRST).digest('base64')}'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'self'`;
   const site = { version, css, js, policy, url, themes: THEMES }, made = [];
   const page = (path, given) => {
@@ -87,7 +97,7 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
     made.push(path);
   };
   const key = TRY.find((k) => data[k]) ?? list.find((l) => !l.solid && !lessons(all).find((x) => x.key === l.key).lesson.young)?.key, first = key && { key, url: data[key].url, lesson: lessons(all).find((x) => x.key === key).lesson };
-  page('', { kind: 'home', title: pages.NAME, about: `${pages.ABOUT}. Each has a drawing to move. Free, without an account.`, main: pages.home({ courses: all, pictures, first }) });
+  page('', { kind: 'home', title: pages.NAME, about: `${pages.ABOUT}. Each has a drawing to move. Free, without an account.`, main: pages.home({ courses: all, pictures, first, paths: ways }) });
   const of = new Map(every.map((l) => [l.lesson.id, l])), onward = new Map();
   for (const l of every) for (const id of l.lesson.needs ?? []) onward.set(id, [...(onward.get(id) ?? []), l]);
   for (const course of all) {
@@ -100,6 +110,8 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
       });
     }
   }
+  if (ways.length) page('paths/', { kind: 'paths', title: 'Paths', about: 'Lessons from different chapters that belong together, in order.', main: pages.paths({ paths: ways }) });
+  for (const p of ways) page(`paths/${p.id}/`, { kind: 'path', title: `${p.title} · Path`, about: `${p.about.replace(/\.$/, '')}. ${p.lessons.length} lessons in order.`, data: { path: p.id }, main: pages.path({ path: p }) });
   page('review/', { kind: 'review', title: 'Review', about: 'The questions of your lessons come back here, after a day and then after more and more days.', main: pages.review() });
   page('search/', { kind: 'search', title: 'Search', about: 'Find a lesson by its title, or by a word it explains.', main: pages.search() });
   page('words/', { kind: 'words', title: 'All words', about: 'Every word that the lessons explain, by letter, with its meaning and its lesson.', main: pages.allWords({ terms }) });
@@ -114,7 +126,7 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
   cpSync(join(ROOT, 'site/icons'), join(out, 'icons'), { recursive: true });
   put('manifest.webmanifest', JSON.stringify({ name: pages.NAME, short_name: 'Learn', description: 'Short lessons with drawings that you move', id: './', start_url: './', scope: './', display: 'standalone', background_color: THEMES.dark.page, theme_color: THEMES.dark.page,
     icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }, ...[192, 512].flatMap((s) => ['any', 'maskable'].map((purpose) => ({ src: `icons/${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose })))] }));
-  const shell = ['', 'review/', 'search/', 'you/', 'about/', css, js, kit, `data/lessons.json?v=${hash(listed)}`, 'icon.svg', 'icons/180.png', 'icons/192.png', 'manifest.webmanifest', ...(first ? [first.url, ...data[first.key].files.slice(1)] : [])];
+  const shell = ['', 'review/', 'search/', 'you/', 'about/', css, js, kit, `data/lessons.json?v=${hash(listed)}`, ...(ways.length ? ['paths/'] : []), `data/paths.json?v=${hash(pathed)}`, 'icon.svg', 'icons/180.png', 'icons/192.png', 'manifest.webmanifest', ...(first ? [first.url, ...data[first.key].files.slice(1)] : [])];
   put('sw.js', text('site/sw.js').replace("'VERSION'", `'${version}'`).replace("['FILES']", JSON.stringify(shell)));
   put('.nojekyll', '');
   // A page of its own, for making videos: its files as they are.
@@ -122,7 +134,7 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
     cpSync(join(ROOT, 'site/film'), join(out, 'film'), { recursive: true });
     put('film/kit.css', text('lessons/kit.css'));
   }
-  return { version, pages: made, lessons: list, left, files: { css, js, kit, solid: solidFile, young: youngFile } };
+  return { version, pages: made, lessons: list, paths: ways, left, files: { css, js, kit, solid: solidFile, young: youngFile } };
 }
 
 /** Of the lessons that build on one, those that are shown: 4 at most, first the ones of its chapter, then of its subject. */

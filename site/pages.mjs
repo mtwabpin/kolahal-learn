@@ -32,7 +32,7 @@ const NAV = [['home', '', 'Lessons', 'lessons'], ['review', 'review/', 'Review',
 /** A whole page. [page] is { kind, up, title, about, path, main, load }. [site] is { version, css, js, policy, url }. */
 export function whole(page, site) {
   const { kind, up, path } = page, title = page.title === NAME ? NAME : `${page.title} · ${NAME}`;
-  const at = (kind === 'subject' || kind === 'lesson') ? 'home' : kind === 'words' ? 'search' : kind;
+  const at = /^(subject|lesson|paths?)$/.test(kind) ? 'home' : kind === 'words' ? 'search' : kind;
   return `<!doctype html>
 <html lang="en" data-version="${site.version}" data-base="${up || './'}" data-page="${kind}">
 <head>
@@ -71,13 +71,21 @@ const picture = (svg) => `<div class="picture stage" aria-hidden="true">${svg ??
 
 /** The line under a lesson's title: the name books use, where the title doesn't say it, then what it is about. */
 const under = (l, short) => [l.plain && `<span class="plain-name">${escape(l.plain)}</span>`, short ? '' : escape(bare(l.about))].filter(Boolean).join(' · ');
-/** Lessons to choose from. [from] is the way from this page to the chapter's folder. */
-const items = (chapter, from, now) => `<ol class="items">${chapter.lessons.map((l, i) => `<li><a class="item" href="${from}${l.id}/" data-lesson="${l.id}"${l === now ? ' aria-current="page"' : ''}><span class="mark"><span>${i + 1}</span>${icon('done')}</span><span class="what"><span class="title">${escape(bare(l.title))}</span>${under(l, now) && ` <span class="dim">${under(l, now)}</span>`}</span>${now ? '' : ` <span class="dim time">${l.minutes} min</span>`}</a></li>`).join('')}</ol>`;
+/** Lessons to choose from. [from] is the way from this page to the chapter's folder. to(i) is a link of its own for each. */
+const items = (chapter, from, now, to = (i) => `${from}${chapter.lessons[i].id}/`) => `<ol class="items">${chapter.lessons.map((l, i) => `<li><a class="item" href="${to(i)}" data-lesson="${l.id}"${l === now ? ' aria-current="page"' : ''}><span class="mark"><span>${i + 1}</span>${icon('done')}</span><span class="what"><span class="title">${escape(bare(l.title))}</span>${under(l, now) && ` <span class="dim">${under(l, now)}</span>`}</span>${now ? '' : ` <span class="dim time">${l.minutes} min</span>`}</a></li>`).join('')}</ol>`;
 
 /** What is here, in one sentence: the heading of the first page. */
 export const ABOUT = 'Lessons in math, science, computers and engineering, and on how things around us work';
 
-export function home({ courses, pictures, first }) {
+/** A card of a path. [up] is the way to the top of the site. */
+const pathCard = (p, up) => `<a class="card subject of-${p.tone}" href="${up}paths/${p.id}/">${p.picture ? picture(p.picture) : ''}<span class="what"><span class="title">${escape(p.title)}</span> <span class="dim">${escape(p.about.replace(/\.$/, ''))}</span> <span class="dim count" data-count-path="${p.id}">${plural(p.lessons.length, 'lesson')}</span></span></a>`;
+/** The paths on the first page: the first one for each kind of person, then others for everyone, 4 or 5 together. */
+function some(paths) {
+  const kinds = new Set(), first = paths.filter((p) => !kinds.has(p.for) && kinds.add(p.for)), rest = paths.filter((p) => !first.includes(p)), more = [...rest.filter((p) => p.for === 'everyone'), ...rest].slice(0, Math.max(1, 4 - first.length));
+  return paths.filter((p) => first.includes(p) || more.includes(p));
+}
+
+export function home({ courses, pictures, first, paths = [] }) {
   // The cards name each subject. Here it is what all of them are about.
   const young = courses.find((c) => c.id === 'first'), parts = FOR.map(([id, name]) => ({ id, name, courses: courses.filter((c) => (c.for ?? 'everyone') === id) })).filter((p) => p.courses.length);
   return `<div class="hello">
@@ -96,9 +104,30 @@ ${first ? `<section class="try" data-key="${first.key}" data-url="${first.url}">
 <div class="all">
 ${parts.map((p) => `<section aria-labelledby="for-${p.id}"><h2 id="for-${p.id}">${p.name}</h2>
 <div class="subjects">${p.courses.map((c) => `<a class="card subject of-${c.id}" href="${c.id}/">${picture(c.picture)}<span class="what"><span class="title">${escape(c.title)}</span> <span class="dim">${escape(c.about)}</span> <span class="dim count" data-count="${c.id}/">${plural(c.chapters.reduce((n, x) => n + x.lessons.length, 0), 'lesson')}</span></span></a>`).join('\n')}</div></section>`).join('\n')}
+${paths.length ? `<section aria-labelledby="paths"><h2 id="paths">Paths</h2>
+<p class="dim">Lessons from different chapters that belong together, in order.</p>
+<div class="subjects">${some(paths).map((p) => pathCard(p, '')).join('\n')}</div>
+${paths.length > some(paths).length ? `<p class="all-paths"><a class="button tonal" href="paths/">All ${paths.length} paths</a></p>` : ''}</section>` : ''}
 </div>
 </div>`;
 }
+
+/** All paths, under whom they are for. */
+export function paths({ paths }) {
+  const parts = FOR.map(([id, name]) => ({ id, name, paths: paths.filter((p) => (p.for ?? 'everyone') === id) })).filter((p) => p.paths.length);
+  return `<div class="page-head"><h1>Paths</h1>
+<p class="lead">Lessons from different chapters that belong together, in order.</p></div>
+${parts.map((p) => `<section class="for" aria-labelledby="for-${p.id}"><h2 id="for-${p.id}">${p.name}</h2>
+<div class="subjects">${p.paths.map((x) => pathCard(x, '../')).join('\n')}</div></section>`).join('\n')}`;
+}
+/** A path: its lessons in their order. Each is opened with ?path=, and then the next one along the path follows. */
+export const path = ({ path: p }) => `<div class="page-head of-${p.tone}">
+<h1>${escape(p.title)}</h1>
+<p class="lead">${escape(p.about.replace(/\.$/, ''))}. <span data-count-path="${p.id}">${plural(p.lessons.length, 'lesson')}</span></p></div>
+<div class="card way-of">
+${items({ lessons: p.lessons.map((l) => l.lesson) }, '', undefined, (i) => `../../${p.lessons[i].key}/?path=${p.id}`)}
+</div>
+<p><a class="quiet" href="../">All paths</a></p>`;
 
 export function subject({ course, pictures }) {
   const groups = groupsOf(course), named = groups.length > 1, h = named ? 'h3' : 'h2';
@@ -134,7 +163,7 @@ export function lesson({ course, chapter, lesson: l, key, film, before = [], fro
 <div id="words">${words(l)}</div>
 </div>
 <div class="beside">
-${others('before', 'Before this', before, chapter)}${others('from-here', 'From here', from, chapter)}<nav aria-labelledby="in-chapter"><h2 id="in-chapter">In this chapter</h2>
+${others('before', 'Before this', before, chapter)}${others('from-here', 'From here', from, chapter)}<nav id="along" aria-labelledby="in-chapter"><h2 id="in-chapter">In this chapter</h2>
 ${items(chapter, '../', l)}</nav>
 <div class="foot-note">
 <p><button type="button" class="quiet" id="asking" hidden></button></p>
@@ -192,7 +221,7 @@ export const about = ({ courses }) => `<div class="page-head"><h1>About</h1></di
 <section class="asks"><h2>How the review works</h2>
 <p>A question you have answered in a lesson comes back a day later. When your first answer is right, it comes back after 3 days, then after 7, 16, 35 and 90. After a wrong answer it starts again with the next day. A review has 10 questions at most. First steps don't come back.</p></section>
 <h2>What is kept</h2>
-<p>Your progress is stored in this browser, and nowhere else. This website has no accounts, no cookies and no tracking, and its pages load nothing from other websites. Sentences are read aloud only by a voice that the browser says is on your device, so they aren't sent anywhere. When you clear the browser's data, your progress is gone too. You can <a href="../you/">export it as a file</a> before.</p>
+<p>Your progress, with the lesson and the path you were on, is stored in this browser, and nowhere else. This website has no accounts, no cookies and no tracking, and its pages load nothing from other websites. Sentences are read aloud only by a voice that the browser says is on your device, so they aren't sent anywhere. When you clear the browser's data, your progress is gone too. You can <a href="../you/">export it as a file</a> before.</p>
 <h2>Without a connection</h2>
 <p>Pages you have opened work without a connection. In the browser's menu you can add the website to your home screen.</p>
 <h2>In Kolahal</h2>

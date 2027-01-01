@@ -31,8 +31,8 @@ const mixed = (list) => { const l = [...list]; for (let i = l.length - 1; i > 0;
 //
 // In localStorage, or only until the page is closed where that isn't there:
 //   kolahal-learn:people      { now: "<id>", list: [{ id, name }] }, the learners of this device
-//   kolahal-learn:<id>        what one has done: { done: { lesson: day }, states: { "lesson:0": { step, due } }, days: [day], last, at }
-//                             last is the lesson done last, and at the one that was begun
+//   kolahal-learn:<id>        what one has done: { done: { lesson: day }, states: { "lesson:0": { step, due } }, days: [day], last, at, path }
+//                             last is the lesson done last, at the one that was begun, and path the path that it was opened from
 //   kolahal-learn:theme       light or dark. Without it, the system's
 //   kolahal-learn:questions   "off" when nothing is asked: no questions at the end of a lesson, no review. Without it, on
 //   kolahal-learn:voice       there when lessons for small children are read aloud
@@ -70,7 +70,7 @@ function asking(to) {
   if (to !== undefined) {
     reading = false;
     if (to) kept.drop('questions'); else kept.set('questions', 'off');
-    if (/[?&]read\b/.test(location.search)) history.replaceState(history.state, '', location.pathname);
+    if (/[?&]read\b/.test(location.search)) { const q = new URLSearchParams(location.search); q.delete('read'); history.replaceState(history.state, '', `${location.pathname}${q.size ? `?${q}` : ''}`); }
   }
   const on = !reading && kept.get('questions') !== 'off';
   root.classList.toggle('no-questions', !on);
@@ -85,7 +85,7 @@ function clean(given) {
   for (const [id, n] of own(given.done)) if (/^[a-z0-9-]{1,80}$/.test(id) && day(n)) r.done[id] = n;
   for (const [id, s] of own(given.states)) if (/^[a-z0-9-]{1,80}:\d{1,3}$/.test(id) && day(s?.due) && Number.isInteger(s.step) && s.step >= 0 && s.step < DAYS.length) r.states[id] = { step: s.step, due: s.due };
   if (Array.isArray(given.days)) r.days = [...new Set(given.days.filter(day))];
-  for (const k of ['last', 'at']) if (/^[a-z0-9-]{1,80}$/.test(given[k])) r[k] = given[k];
+  for (const k of ['last', 'at', 'path']) if (/^[a-z0-9-]{1,80}$/.test(given[k])) r[k] = given[k];
   return r;
 }
 /** Two records of one person as one: everything that is done in either, and for a question the answer that was given last. */
@@ -93,6 +93,8 @@ function joined(a, b) {
   const answered = (s) => s.due - DAYS[s.step], r = { ...a, done: { ...b.done, ...a.done }, states: { ...a.states }, days: [...new Set([...a.days, ...b.days])] };
   for (const [id, n] of Object.entries(b.done)) if (n < r.done[id]) r.done[id] = n;
   for (const [id, s] of Object.entries(b.states)) if (!r.states[id] || answered(s) > answered(r.states[id])) r.states[id] = s;
+  // The path belongs to where one is.
+  if (!r.last && !r.at) r.path = b.path;
   r.last ??= b.last;
   r.at ??= b.at;
   return r;
@@ -122,6 +124,8 @@ async function scripts(list) {
 }
 /** Every lesson, in order: data/lessons.json. */
 const lessons = () => get('LIST');
+/** Every path with its lessons: [{ id, title, about, lessons }]. */
+const paths = async () => { const [all, list] = await Promise.all([lessons(), get('PATHS')]); return list.map((p) => ({ ...p, lessons: p.lessons.map((i) => all[i]) })); };
 const subjectOf = (l) => l.key.split('/')[0], chapterOf = (l) => l.key.slice(0, l.key.lastIndexOf('/'));
 
 // ---- Between the kit and the site ----
@@ -155,7 +159,9 @@ let live = null;
 async function mark() {
   const page = main, all = await lessons(), r = record();
   if (page !== main) return;
-  const next = nextOf(all, r)?.id;
+  const ways = main.dataset.path || $('[data-count-path]', main) ? await paths() : [], on = ways.find((p) => p.id === main.dataset.path);
+  if (page !== main) return;
+  const next = (on ? nextAlong(on, r) : nextOf(all, r))?.id;
   for (const a of $$('[data-lesson]', main)) {
     const id = a.dataset.lesson, done = id in r.done;
     a.classList.toggle('is-done', done);
@@ -163,8 +169,8 @@ async function mark() {
     $('.said', a)?.remove();
     if (done) $('.what', a).append(el('span', { class: 'said' }, ', done'));
   }
-  for (const e of $$('[data-count]', main)) {
-    const mine = all.filter((l) => l.key.startsWith(e.dataset.count)), done = mine.filter((l) => l.id in r.done).length;
+  for (const e of $$('[data-count], [data-count-path]', main)) {
+    const mine = e.dataset.countPath ? ways.find((p) => p.id === e.dataset.countPath).lessons : all.filter((l) => l.key.startsWith(e.dataset.count)), done = mine.filter((l) => l.id in r.done).length;
     e.textContent = done === 0 ? many(mine.length, 'lesson') : done === mine.length ? `${mine.length === 1 ? '1 lesson' : `All ${mine.length} lessons`} done` : `${done} of ${mine.length} lessons done`;
   }
   const due = asking() ? dueOf(all, r).length : 0, pill = $('.nav [data-for=review] .pill');
@@ -178,6 +184,11 @@ function nextOf(all, r) {
   if (begun && open(begun)) return begun;
   const last = all.findIndex((l) => l.id === r.last), from = [...all.slice(last + 1), ...all.slice(0, last + 1)].filter(open);
   return (last >= 0 && from.find((l) => subjectOf(l) === subjectOf(all[last]))) || from[0] || null;
+}
+/** The lesson to go on with on a path: the one that was begun, else the one after the last, else the first that isn't done. null when all are. */
+function nextAlong({ lessons: list }, r) {
+  const open = (l) => !(l.id in r.done);
+  return list.find((l) => l.id === r.at && open(l)) ?? list.slice(list.findIndex((l) => l.id === r.last) + 1).find(open) ?? list.find(open) ?? null;
 }
 /** The state of each question that was asked and is still there. */
 function statesOf(all, r) {
@@ -197,15 +208,15 @@ const PAGES = {
   async home() {
     const page = main;
     if (!began(record())) tryOut($('.try', main)).catch(() => {});
-    const all = await lessons(), r = record(), box = $('.again', main);
+    const all = await lessons(), r = record(), box = $('.again', main), way = r.path && (await paths()).find((p) => p.id === r.path), along = way && nextAlong(way, r);
     if (page !== main || !began(r)) return;
-    const next = nextOf(all, r), due = asking() ? dueOf(all, r).length : 0, row = streak(r.days, today());
+    const next = along || nextOf(all, r), due = asking() ? dueOf(all, r).length : 0, row = streak(r.days, today());
     box.replaceChildren();
     if (next) {
       const picture = el('div', { class: 'picture stage', 'aria-hidden': 'true' });
       if (next.picture) image(next.picture, picture);
-      box.append(el('a', { class: `card go main of-${subjectOf(next)}`, href: at(`${next.key}/`) }, picture,
-        el('span', { class: 'what' }, el('span', { class: 'dim' }, `Continue: ${next.chapter}`), el('span', { class: 'title' }, next.title)), icon(NEXT)));
+      box.append(el('a', { class: `card go main of-${subjectOf(next)}`, href: at(`${next.key}/${along ? `?path=${way.id}` : ''}`) }, picture,
+        el('span', { class: 'what' }, el('span', { class: 'dim' }, `Continue: ${along ? way.title : next.chapter}`), el('span', { class: 'title' }, next.title)), icon(NEXT)));
     } else box.append(el('p', { class: 'card part' }, 'You have done every lesson that is here.'));
     if (due) {
       box.append(el('a', { class: 'card go', href: at('review/') }, el('span', { class: 'round-icon' }, icon(...AGAIN)),
@@ -226,10 +237,19 @@ const PAGES = {
   },
 
   async lesson() {
-    const page = main, { key, url, next } = main.dataset, up = key.split('/'), id = up[2];
-    let data;
+    const page = main, { key, url } = main.dataset, up = key.split('/'), id = up[2], asked = new URLSearchParams(location.search).get('path');
+    let data, next = main.dataset.next && new URL(main.dataset.next, location.href).href, way = null;
+    if (asked) {
+      way = (await paths().catch(() => [])).find((p) => p.id === asked && p.lessons.some((l) => l.id === id)) ?? null;
+      if (page !== main) return;
+    }
+    if (way) {
+      const after = walk(way, id);
+      next = after && at(`${after.key}/?path=${way.id}`);
+    }
     try {
       data = await get(url);
+      if (way) data = { ...data, next: way.lessons[way.lessons.findIndex((l) => l.id === id) + 1]?.title };
       await scripts(data.files);
     } catch {
       // Without its files a lesson can still be read.
@@ -238,11 +258,13 @@ const PAGES = {
     }
     if (page !== main) return;
     let saved = false;
+    const on = (r) => { if (way) r.path = way.id; else delete r.path; };
     host.finished = () => {
       change((r) => {
         r.done[id] ??= today();
         r.last = id;
         if (r.at === id) delete r.at;
+        on(r);
         been(r);
       });
       mark();
@@ -254,15 +276,16 @@ const PAGES = {
       mark();
     };
     host.later = Object.keys(record().states).some((q) => q.startsWith(`${id}:`)) ? 'They come back in Review.' : 'They come back tomorrow, in Review.';
-    host.done = (_, results, then) => go(then === 'next' && next ? new URL(next, location.href).href : at(`${up[0]}/#${up[1]}`));
-    $('#lesson').addEventListener('click', () => { if (!(id in record().done)) change((r) => { r.at = id; }); }, { once: true });
+    host.done = (_, results, then) => go(then === 'next' && next ? next : at(way ? `paths/${way.id}/` : `${up[0]}/#${up[1]}`));
+    $('#lesson').addEventListener('click', () => { if (!(id in record().done)) change((r) => { r.at = id; on(r); }); }, { once: true });
     // The way to the switch that is on every lesson. It shows this one again, as it is then.
     const b = $('#asking', main);
     asks();
     b.addEventListener('click', () => { asking(!asking()); saved = false; asks(); mark(); lesson(data); scrollTo(0, 0); });
-    lesson(data);
+    // Back from a link in its text: to the step that had it.
+    lesson(data, history.state?.step);
     // The next one is there before it is asked for.
-    if (next) idle(async () => { const to = new URL(next, location.href).href, doc = await fetched(to); const m = $('#main', doc); const d = await get(m.dataset.url); await scripts(d.files); });
+    if (next) idle(async () => { const doc = await fetched(next); const m = $('#main', doc); const d = await get(m.dataset.url); await scripts(d.files); });
   },
 
   async review() {
@@ -345,6 +368,23 @@ const PAGES = {
     file.addEventListener('change', async () => { const f = file.files[0]; file.value = ''; if (f) told(take(await f.text())); });
   },
 };
+/** A lesson that was opened from a path: its page has the path's lessons in place of the chapter's, and its way back leads there. Gives the one after it. */
+function walk(way, id) {
+  const back = at(`paths/${way.id}/`), up = $('.round', main), box = $('#along', main);
+  up.href = back;
+  up.setAttribute('aria-label', `Back to the path: ${way.title}`);
+  const tick = () => el('span', { class: 'mark' }, el('span', {}), icon('M6 12.5l4 4 8-8.5')), rows = way.lessons.map((l, i) => {
+    const a = el('a', { class: 'item', href: at(`${l.key}/?path=${way.id}`), 'data-lesson': l.id, 'aria-current': l.id === id ? 'page' : null }, tick(), el('span', { class: 'what' }, el('span', { class: 'title' }, l.title), ...(l.plain ? [' ', el('span', { class: 'dim' }, l.plain)] : [])));
+    $('.mark span', a).textContent = i + 1;
+    return el('li', {}, a);
+  });
+  box.replaceChildren(el('h2', { id: 'in-chapter' }, el('a', { href: back }, way.title)), el('ol', { class: 'items' }, rows));
+  // Beside the lesson the list has a height of its own: to where one is in it.
+  const side = $('.beside', main), now = $('[aria-current]', box);
+  if (side.scrollHeight > side.clientHeight + 1) side.scrollTop += now.getBoundingClientRect().top - side.getBoundingClientRect().top - side.clientHeight / 2;
+  mark();
+  return way.lessons[way.lessons.findIndex((l) => l.id === id) + 1];
+}
 /** What the page has for turning questions on and off, as it is now. */
 function asks() {
   const on = asking(), b = $('#asking', main);
@@ -425,29 +465,32 @@ async function tryOut(box) {
 
 const plain = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 let searched = null;
-/** What the search needs, loaded once: { all, look, whole }. whole() is done when the texts of the lessons are in it too. */
+/** What the search needs, loaded once: { all, ways, look, whole }. whole() is done when the texts of the lessons are in it too. */
 function searching() {
-  searched ??= Promise.all([lessons(), get('NAMES'), script('SEARCH')]).then(([all, names]) => {
+  searched ??= Promise.all([lessons(), get('NAMES'), paths(), script('SEARCH')]).then(([all, names, ways]) => {
     const one = finder(all.map((l, i) => ({ ...l, also: names[i][0], terms: names[i][1] }))), texts = get('TEXTS').then((t) => { one.read(t); setTimeout(one.warm, 200); return true; });
-    return { all, names, look: one.look, whole: () => texts };
+    return { all, names, ways, look: one.look, whole: () => texts };
   });
   searched.catch(() => { searched = null; });
   return searched;
 }
-function found(text, { all, names, look }) {
+function found(text, { all, names, ways, look }) {
   const state = $('#state', main), box = $('#found', main), { hits, part, typed, marks } = look(text);
   box.replaceChildren();
   if (!typed.length) { state.textContent = 'Titles of lessons, and the words they explain.'; return; }
-  state.textContent = part ? 'No lesson has all of these words. These have some.' : hits.length ? many(hits.length, 'lesson') : 'Nothing found.';
-  if (!hits.length) return;
+  // Paths stand above the lessons when their title has the words.
+  const { above, below } = titled(ways, text), led = above.length + below.length;
+  state.textContent = part ? 'No lesson has all of these words. These have some.' : [led && many(led, 'path'), hits.length && many(hits.length, 'lesson')].filter(Boolean).join(' and ') || 'Nothing found.';
+  if (!hits.length && !led) return;
   const r = record(), dim = (...inside) => el('span', { class: 'dim' }, ...inside);
-  box.append(el('ul', { class: 'card found' }, hits.slice(0, 40).map(({ i, field, at: n, text: inside }) => {
+  const path = (i) => el('li', {}, el('a', { class: 'item', href: at(`paths/${ways[i].id}/`) }, el('span', { class: 'what' }, el('span', { class: 'title' }, lit(ways[i].title, marks)), dim(lit(ways[i].about.replace(/\.$/, ''), marks)), dim(`Path, ${many(ways[i].lessons.length, 'lesson')}`)), icon(NEXT)));
+  box.append(el('ul', { class: 'card found' }, above.slice(0, 5).map(path), hits.slice(0, 40).map(({ i, field, at: n, text: inside }) => {
     const l = all[i], word = field === 'term' && !inside ? names[i][1][n] : null, where = `${l.subject}, ${l.chapter}`;
     // Why it is here, where its title doesn't say it: the word with its meaning, the name books use, or that it is in the text.
     const why = word ? [word[1]] : [l.plain ? [lit(l.plain, marks), ' · '] : [], lit(l.about, marks)].flat(2);
     return el('li', {}, el('a', { class: `item${l.id in r.done ? ' is-done' : ''}`, href: at(`${l.key}/`) },
       el('span', { class: 'what' }, el('span', { class: 'title' }, lit(word ? word[0] : l.title, marks)), dim(why), dim(word ? `${where}: ${l.title}` : inside ? `${where}, in its text` : where)), icon(NEXT)));
-  })));
+  }), below.slice(0, 5).map(path)));
 }
 /** The text with the words marked that begin like one of [parts]. */
 function lit(text, parts) {
@@ -558,7 +601,7 @@ async function go(url, back = false) {
   if (mine !== going) return;
   if (!back) {
     places.set(place, scrollY);
-    history.replaceState({ n: place, y: scrollY }, '');
+    history.replaceState({ n: place, y: scrollY, step: hooked && root.dataset.page === 'lesson' ? running?.at?.() : undefined }, '');
     history.pushState({ n: ++place }, '', url);
   }
   leave();

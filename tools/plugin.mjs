@@ -4,7 +4,7 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ROOT, courses, groupsOf, issues, lessons, solid } from './data.mjs';
+import { FOR, ROOT, courses, groupsOf, issues, lessons, pathIssues, paths, solid, writtenPaths } from './data.mjs';
 import { clean, vocabulary } from './find.mjs';
 
 /** What a search looks through beside the title: the words a lesson explains, as the website has them, so that both find in the same order. A line for each. */
@@ -12,12 +12,13 @@ const words = (lesson) => [...new Set((lesson.name.terms ?? []).map(([t]) => cle
 
 /**
  * The plugin's data files: { 'chapters.json': […], 'words.json': […], 'math.json': […] … }, each a list of rows. Kolahal takes 20 at most, so there can be
- * 18 subjects: a chapter's row has its subject's name and icon too.
+ * 18 subjects: a chapter's row has its subject's name and icon too, and the first one has all paths, as JSON.
  */
-export function data(all = courses()) {
+export function data(all = courses(), written = writtenPaths()) {
+  const names = new Map(FOR), ways = JSON.stringify(paths(all, written).map((p) => ({ id: p.id, title: p.title, about: p.about, part: names.get(p.for ?? 'everyone'), lessons: p.lessons.map((l) => l.lesson.id) })));
   const every = lessons(all), number = new Map(every.map(({ key }, i) => [key, i])), files = {
     'chapters.json': all.flatMap((s, k) => s.chapters.map((c, n) => ({ id: `${s.id}/${c.id}`, subject: s.id, n, title: c.title, level: c.level, part: groupsOf(s).length > 1 ? c.group ?? '' : '',
-      place: k, name: s.title, about: s.about, icon: s.icon }))),
+      place: k, name: s.title, about: s.about, icon: s.icon, paths: k || n ? '' : ways }))),
     'words.json': vocabulary(every),
   };
   for (const s of all) {
@@ -61,7 +62,7 @@ export function plugin(out) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const at = process.argv.indexOf('--out'), out = at > 0 ? process.argv[at + 1] : join(ROOT, 'out-plugin');
-  const wrong = issues();
+  const wrong = [...issues(), ...pathIssues()];
   if (wrong.length && process.argv.includes('--strict')) { console.error(wrong.join('\n')); process.exit(1); }
   const made = plugin(out);
   console.log(`${made.lessons} lessons, ${made.web} web files in ${made.to}${wrong.length ? `; ${wrong.length} things to put right, see tools/check.mjs` : ''}`);

@@ -1,5 +1,5 @@
 <!-- The page of every lesson and review in Kolahal: a web card of the plugin (plugin/learn.js). It gets what to show as its data:
-     { lesson, file, solid, next, nextId, subject, later, learner }, or { questions, end, what, learner, at } for a review. -->
+     { lesson, file, solid, next, nextId, subject, later, learner, path, step }, or { questions, end, what, learner, at } for a review. -->
 <link rel="stylesheet" href="kit.css">
 <div id="lesson"></div>
 <script src="kit.js"></script>
@@ -9,9 +9,10 @@ const load = (file) => loaded[file] ??= new Promise((good, bad) => {
   const s = Object.assign(document.createElement('script'), { src: file, onload: good, onerror: bad });
   document.head.append(s);
 });
+const onPath = () => (data.path ? ` path ${data.path}` : '');
 let data = null, shown = '', answers = [];
 /** What was done is kept at once: the plugin reads it in its next run, also when a person leaves with Back. A lesson without results is done, and nothing of it comes back. */
-const keep = () => kolahal.set('answers', JSON.stringify({ learner: data.learner, at: Date.now(), lesson: data.lesson?.id, results: answers }));
+const keep = () => kolahal.set('answers', JSON.stringify({ learner: data.learner, at: Date.now(), lesson: data.lesson?.id, path: data.path, results: answers }));
 Object.assign(host, {
   contents: false, // Back leads there
   finished: async () => {
@@ -26,11 +27,12 @@ Object.assign(host, {
     // The answers of a lesson count once its last question is answered, those of a review from the first one.
     if (!data.lesson || results.length === data.lesson.questions.length) keep();
   },
-  done: () => kolahal.run(data.nextId ? `lesson ${data.nextId}` : `subject ${data.subject}`),
+  // Along the path, where there is one, and at its end to it.
+  done: () => kolahal.run(data.nextId ? `lesson ${data.nextId}${onPath()}` : data.path ? `path ${data.path}` : `subject ${data.subject}`),
   practiced: () => kolahal.run(data.what),
   hush: () => kolahal.hush?.(),
-  // The lesson it leads to knows this one, for the way back.
-  link: (key) => ({ act: () => kolahal.run(`lesson ${key.split('/').at(-1)}${data.lesson ? ` from ${data.lesson.id}` : ''}`) }),
+  // The lesson it leads to knows this one and its step, for the way back.
+  link: (key) => ({ act: () => kolahal.run(`lesson ${key.split('/').at(-1)}${data.lesson ? ` from ${data.lesson.id} step ${running?.at?.() ?? 'try'}${onPath()}` : ''}`) }),
   noQuestions: () => { host.questions = false; kolahal.set('questions', 'off'); },
   switch: 'Questions are off. The switch is on the first page of Learn.',
 });
@@ -59,7 +61,7 @@ async function show(it) {
   if (it.solid) await load('solid.js');
   await load(it.file);
   // Another one can have come meanwhile.
-  if (data === it) lesson({ ...it.lesson, next: it.next });
+  if (data === it) lesson({ ...it.lesson, next: it.next }, it.step);
 }
 const ready = voice().catch(() => {});
 show(kolahal.data);

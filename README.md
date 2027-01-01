@@ -22,6 +22,7 @@ No accounts, no ads and nothing sent anywhere: what someone has learned stays on
 | | |
 |---|---|
 | `courses/<subject>/<chapter>.json` | the words of the lessons: tasks, explanations, questions |
+| `paths/<id>.json` | ways through lessons of different chapters, in order |
 | `lessons/<name>.js` | the drawings, one for each lesson, `kit.js`, which draws everything else of a lesson, and `young.js`, which the drawings for small children share |
 | `shared/progress.js` | when a question comes back, for the website and the plugin |
 | `site/` | the website's pages, and `site/film/` the film mode |

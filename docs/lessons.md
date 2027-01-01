@@ -82,6 +82,22 @@ lesson doesn't have them. A chapter that is named and has no file yet is left ou
 `"for"` in the same file says whom the subject is for, and so where it stands on the first page: `children`, `school` or `university`. Without it, it is for everyone.
 A plugin has 20 files of data at most, so there can be 18 subjects.
 
+## Paths
+
+A path leads through lessons of different chapters and subjects, in order: `paths/<id>.json`.
+
+```json
+{ "id": "will-this-beam-hold", "title": "Will this beam hold?", "about": "How to find the forces in a structure, and whether the steel can take them.",
+  "for": "university", "lessons": ["adding-forces", "lever", "…"] }
+```
+
+- `id` is the name of the file. `title` has 40 characters at most, `about` is one sentence of 90 at most.
+- `for` is `children`, `school`, `everyone` or `university`.
+- `lessons` has 8 to 25 ids, each once, from two chapters or more. What a lesson `needs` stands before it, if it is in the path.
+
+The website and the plugin list the paths, and search finds them by their title and sentence. A lesson opened from a path has the path's lessons beside it in place of its chapter's, and
+Next goes along the path. `node tools/check.mjs` says what is wrong with one. A lesson that isn't there yet is left out of the path until it is, and a path with fewer than two lessons isn't shown.
+
 ## The JSON
 
 ```json
