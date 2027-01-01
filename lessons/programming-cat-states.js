@@ -142,7 +142,7 @@ visual('programming-cat-states', (stage) => {
     if (caught) return 'Caught. The cat lets it go, back to its hole';
     return `The cat **${state}** | ${say(far(mouse, cat), 0)} away${has ? ' | with the cheese' : ''}`;
   });
-  stage.buttons([['Wait', () => { if (stage.calm) pass(200); else { wait = 200; run.go(); } }], ['Start again', () => { run.rest(); wait = 0; state = 'sleeps'; mouse = [...HOLE]; cat = [...BASKET]; has = caught = chased = false; }]]);
+  stage.buttons([['Wait', () => { if (stage.calm) pass(200); else { wait = 200; run.go(); } }], ['Start again', () => { run.rest(); wait = 0; state = 'sleeps'; mouse = [...HOLE]; cat = [...BASKET]; has = won = caught = chased = false; }]]);
   const walk = (...way) => () => { run.rest(); wait = 0; barred = false; for (const p of way) { if (typeof p === 'number') pass(p); else lead(...p); } stage.update(); };
   const TRICK = [[190, 90], [28, 90], [300, 104], [28, 90]];
   return {

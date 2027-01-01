@@ -64,7 +64,7 @@ visual('programming-jump-gravity', (stage) => {
   }
   /** For the film: a finger pulls a number of the code to [goal]. */
   const pull = (film, { at: [x, y], step = 1, px = 8, get }, goal) => film.move([x, y], [x + (goal - get()) / step * px, y], 1);
-  const V = { label: 'Speed at the jump', color: 'e', min: SLOWEST, max: FASTEST, px: 9, get: () => speed, set: (v) => { speed = v; last = null; } };
+  const V = { label: 'Speed at the jump', color: 'e', min: SLOWEST, max: FASTEST, step: 1, px: 9, get: () => speed, set: (v) => { speed = v; last = null; } };
   const G = { label: 'Gravity', color: 'c', min: 1, max: 4, px: 18, get: () => gravity, set: (v) => { gravity = v; last = null; } };
   line(232, 'speed = ', V);
   line(268, 'height = height + speed');
@@ -79,10 +79,12 @@ visual('programming-jump-gravity', (stage) => {
     if (!stage.held) pulled = null;
     for (const write of written) write();
     const path = jump?.path ?? heights(speed, gravity), at = jump?.at ?? 0;
-    const X = (k) => PADS[pad] + k * AHEAD, Y = (k) => WATER - path[k];
+    // From the last pad a jump would go out of the picture, so there the dots of the one before stay until a number is changed.
+    const from = !jump && pad === PADS.length - 1 && last?.to === pad ? last.from : pad;
+    const X = (k) => PADS[from] + k * AHEAD, Y = (k) => WATER - path[k];
     dots.clear();
     for (let k = 1; k < path.length; k++) dots.add('circle', { cx: X(k), cy: Y(k), r: k === path.length - 1 ? 5 : 3, class: `${k === path.length - 1 ? 'b' : 'f'} solid plain` });
-    svg.set(frog.root, { transform: `translate(${X(at)} ${Y(at)})` });
+    svg.set(frog.root, { transform: `translate(${PADS[pad] + at * AHEAD} ${Y(at)})` });
     const down = at > 0 && at < path.length;
     svg.set(legs, { d: down ? 'M-10 -7L-20 0L-26 7M8 -4L15 4' : 'M-8 -6L-17 -10L-14 0H-20M8 -5L12 0' });
     for (const s of [halo, grip]) { svg.show(s, !jump); svg.set(s, { cx: tip()[0], cy: tip()[1] }); }

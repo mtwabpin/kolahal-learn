@@ -8,7 +8,9 @@ visual('programming-boxes-touch', (stage) => {
   const sides = (x, y, half) => ({ left: x - half, right: x + half, top: y - half, bottom: y + half });
   /** The four questions about boxes a and b: all four are True when they lie on each other somewhere. */
   const questions4 = (a, b) => [a.left < b.right, a.right > b.left, a.top < b.bottom, a.bottom > b.top];
-  const near = () => THINGS.reduce((a, b) => (Math.hypot(b.x - bee[0], b.y - bee[1]) < Math.hypot(a.x - bee[0], a.y - bee[1]) ? b : a));
+  /** The thing closest to the bee, by the larger of the two distances across and down: so one that it touches always comes first. */
+  const away = (thing) => Math.max(Math.abs(thing.x - bee[0]), Math.abs(thing.y - bee[1]));
+  const near = () => THINGS.reduce((a, b) => (away(b) < away(a) ? b : a));
   const asks = (thing = near()) => questions4(sides(...bee, BEE), sides(thing.x, thing.y, thing.half));
   function fly(x, y) {
     if (barred) return;

@@ -1,9 +1,9 @@
 // The loop of a game: ask where the finger is, move everything, draw it. The three lines can be switched off, so that it is seen what each one does.
 visual('programming-game-loop', (stage) => {
-  const W = 360, H = 226, BASKET = 160, FLOOR = 184, FALL = 2, REACH = 30, TREES = [90, 270, 150, 310, 60, 210, 120, 250];
+  const W = 360, H = 226, BASKET = 160, FLOOR = 184, FALL = 2, REACH = 30, TREES = [90, 270, 130, 310, 60, 235, 120, 250]; // none over the middle, where the basket is at first: it catches nothing by itself
   const LINES = ['basket = finger()', 'drop(apples)', 'draw()'], SAID = ['Ask where the finger is', 'Let the apples fall', 'Draw the picture'];
   const on = [true, true, true];
-  let finger = 180, basket = 180, apples = [{ x: 100, y: 112 }, { x: 240, y: 62 }, { x: 170, y: 12 }], next = 0;
+  let finger = 180, basket = 180, apples = [{ x: 100, y: 112 }, { x: 240, y: 62 }, { x: 130, y: 12 }], next = 0;
   let caught = 0, ran = 0, since = 0, speed = 15, clock = 0; // ran: lines so far, three for each frame. since: frames since a line was switched
 
   const picture = () => ({ basket, caught, apples: apples.map((a) => ({ ...a })) });
@@ -97,8 +97,8 @@ visual('programming-game-loop', (stage) => {
   return {
     checks: {
       three: () => caught >= 3,
-      steer: () => !on[0] && on[1] && on[2] && since >= 20 && Math.abs(finger - basket) > 40,
-      frozen: () => on[0] && on[1] && !on[2] && since >= 30,
+      steer: () => !on[0] && on[1] && on[2] && since >= 8 && Math.abs(finger - basket) > 40,
+      frozen: () => on[0] && on[1] && !on[2] && since >= 10,
     },
     solve: {
       three: () => { only(-1); for (let i = 0; i < 600 && caught < 3; i++) frames(1, () => { finger = limit(apples.reduce((a, b) => (b.y > a.y ? b : a)).x, 30, W - 30); }); stage.update(); },
@@ -106,7 +106,7 @@ visual('programming-game-loop', (stage) => {
       frozen: () => { only(2); frames(30); stage.update(); },
     },
     film: {
-      three: async (film) => { await film.move([finger, 206], [100, 206], 0.6); await film.press('Play', 0.9); await film.move([100, 206], [240, 206], 0.7); await film.wait(0.5); await film.move([240, 206], [170, 206], 0.7); await film.wait(0.9); },
+      three: async (film) => { await film.move([finger, 206], [100, 206], 0.6); await film.press('Play', 0.9); await film.move([100, 206], [240, 206], 0.7); await film.wait(0.5); await film.move([240, 206], [130, 206], 0.7); await film.wait(0.9); },
       steer: async (film) => { await film.press(SAID[0], 0.1); await film.move([finger, 206], [finger > 180 ? 70 : 290, 206], 1.2); await film.wait(1); if (!run.on) await film.press('Play', 2); },
       frozen: async (film) => { if (!on[0]) await film.press(SAID[0], 0.6); await film.press(SAID[2], 2.2); if (!run.on) await film.press('Play', 2); },
     },

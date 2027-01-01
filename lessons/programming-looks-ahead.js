@@ -14,7 +14,7 @@ visual('programming-looks-ahead', (stage) => {
   const known = new Map();
   /**
    * What a board is worth for X when [who] is next and [left] more moves are looked at: above 0 X wins, below 0 O wins, the sooner the
-   * farther from 0. sure is false where the look ended before the game did. count is how many boards were looked at.
+   * farther from 0. sure is false where the look ended before the game did. count is how many moves were tried, this one too.
    */
   function look(board, who, left) {
     const key = board + who + left;
@@ -85,8 +85,8 @@ visual('programming-looks-ahead', (stage) => {
     if (won) return won === 'X' ? '**You have won**' : 'The program has won. Take a move back, or start again';
     if (over(board)) return '**A draw**: nobody has won';
     if (!moves.length || (depth && !looked)) return 'You are X. Tap a square';
-    if (blocked && depth > 1) return 'It took the square where you would have won';
-    return depth ? `It looked at ${looked.toLocaleString('en-US').replace(',', ' ')} boards` : 'It took the first free square';
+    if (blocked && depth > 1) return 'It took the square you need to win';
+    return depth ? `It tried ${looked.toLocaleString('en-US').replace(',', ' ')} moves in its memory` : 'It took the first free square';
   });
   const name = make('p', 'small', 'How many moves the program looks ahead');
   stage.controls.append(name);
@@ -100,7 +100,7 @@ visual('programming-looks-ahead', (stage) => {
   const tap = (film, at) => film.tap(X(at), Y(at));
   return {
     checks: {
-      win: () => winner(boardOf(moves)) === 'X',
+      win: () => depth === 0 && winner(boardOf(moves)) === 'X',
       block: () => depth >= 2 && blocked,
       draw: () => depth === 9 && over(boardOf(moves)) && winner(boardOf(moves)) !== 'O',
     },
