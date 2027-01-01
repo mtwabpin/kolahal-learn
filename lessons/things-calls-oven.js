@@ -62,7 +62,7 @@ visual('things-calls-oven', (stage) => {
     svg.set(noise, { d: n }); svg.set(good, { d: g }); svg.set(bad, { d: b });
     svg.set(move.root, { transform: `translate(0 ${round(Y(0) - Y(slide), 1)})` });
     for (const e of [halo, grip]) svg.set(e, { cx: X(c), cy: TOP - 16 });
-    svg.set(ends[0], {}, five ? '5,160 MHz' : '2,400 MHz'); svg.set(ends[1], {}, five ? '5,260 MHz' : '2,500 MHz');
+    svg.set(ends[0], {}, five ? '5160 MHz' : '2400 MHz'); svg.set(ends[1], {}, five ? '5260 MHz' : '2500 MHz');
     svg.set(room, { class: on ? 'b area' : 'f', style: on ? 'fill-opacity:.55' : '' });
     svg.set(leak, { d: on ? 'M142 44Q150 62 142 80M150 36Q162 62 150 88M159 28Q174 62 159 96' : '' });
     svg.set(cup.root, { transform: `translate(58 80)` });
