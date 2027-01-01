@@ -1,6 +1,6 @@
-// Areas by moving pieces: a parallelogram, a triangle and a trapezium are cut, and the cut pieces turn them into rectangles.
+// Areas by moving pieces: a parallelogram, a triangle and a trapezoid are cut, and the cut pieces turn them into rectangles.
 visual('math-cut-to-rectangle', (stage) => {
-  const U = 22, X = 26, FOOT = 250, NAMES = ['Parallelogram', 'Triangle', 'Trapezium'];
+  const U = 22, X = 26, FOOT = 250, NAMES = ['Parallelogram', 'Triangle', 'Trapezoid'];
   let kind = 0, moved = 0; // how far the pieces are, 0 to 1
   const lean = [3, 3, 2]; // how far to the right the upper side starts, in squares
   // Lengths in squares: the lower side, the upper side, the height, and how far the upper side can be pushed.
