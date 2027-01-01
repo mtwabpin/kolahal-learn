@@ -1,0 +1,547 @@
+{
+  "id": "compilers",
+  "title": "How a compiler works",
+  "about": "One line of code, from letters to instructions for a processor",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "compiler-words",
+      "title": "From letters to words",
+      "about": "Pull a reader along a line of code",
+      "minutes": 4,
+      "guess": {
+        "ask": "To a computer, `t = 15` is a row of characters: letters, digits, signs and spaces. What does a compiler do with them first?",
+        "options": ["It works out the result", "It joins the characters into words", "It turns each character into an instruction"],
+        "right": 1,
+        "then": "1 and 5 mean little alone. Together they are the number 15."
+      },
+      "move": {
+        "visual": "programming-compiler-words",
+        "say": "This line turns h hours and 15 seconds into seconds. Pull the [c:reader] along it. At the top is one loose [e:space].",
+        "tasks": [
+          { "check": "fifteen", "ask": "Pull the reader until 15 is a finished word.", "done": "Only what comes behind it says that the number is over." },
+          { "check": "all", "ask": "Read to the end of the line.", "done": "12 characters have become 9 words: [a:names], [b:numbers] and [d:signs]." },
+          { "check": "torn", "ask": "Push the space to where it makes one word more.", "done": "It tears a number in two. Between words it changes nothing." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **compiler** is a program that turns the text of a program into something a processor can run. It works in steps, and this chapter follows one line through all of them.",
+          "The first step is the **tokenizer**. It goes from character to character and takes more as long as they fit the word it has. Such a word is called a **token**.",
+          "A tokenizer knows nothing about sense. Whether the words stand in a good order is a question for the next step."
+        ],
+        "formula": "\\text{12 characters} \\to \\text{9 tokens}",
+        "terms": [
+          ["Token", "A word of a program: a name, a number, a sign, and what kind it is"],
+          ["Tokenizer", "The part that makes tokens out of characters. Also called a lexer or scanner"]
+        ],
+        "more": [
+          "Real languages have more kinds: texts in quotes, words with a meaning of their own such as `if`, and signs of two parts such as `==`. After a = the tokenizer has to look whether another one follows. Notes for people are thrown away like spaces.",
+          "What a word may look like is mostly written as a pattern, as in the chapter \"Searching in text\". In Python the spaces at the start of a line count: the tokenizer makes tokens of their own from them."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A name may have digits after its first letter. How many tokens are in this line?",
+          "code": ["a1=b+20"],
+          "number": 5,
+          "hint": "a1 is one name.",
+          "why": "a1, =, b, + and 20: five tokens."
+        },
+        {
+          "ask": "One person writes `total=12`, another one `total = 12`. What is the difference for the steps after the tokenizer?",
+          "options": ["None, they get the same tokens", "The second one has two tokens more", "The first one is a single long name"],
+          "right": 0,
+          "why": ["Both give a name, a sign and a number.", "Spaces between words are thrown away. They don't become tokens here.", "The = can't be a part of a name, so the name ends before it."]
+        },
+        {
+          "ask": "The tokenizer has read `x = 4`, and the next character is a 2. What does it do?",
+          "options": ["It ends the number 4 and begins a number 2", "It goes on with the same number, which is 42 so far", "It reports a mistake"],
+          "right": 1,
+          "why": ["A word goes on as long as the next character fits it.", "A digit fits a number. The number ends when something else comes.", "Two digits side by side are a longer number."]
+        },
+        {
+          "ask": "What does a tokenizer that knows numbers and signs make of this?",
+          "code": ["3 5 + *"],
+          "options": ["Four tokens, without a complaint", "A message that a number is missing", "Two tokens: 35 and +*"],
+          "right": 0,
+          "why": ["Each of them is a good word. That they make no sense together is found by the next step.", "For this it would have to know what + needs. It only makes words.", "The space ends the 3, and + and * are signs of their own."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many tokens are in this line?",
+          "code": ["area=w*h/2"],
+          "number": 7,
+          "hint": "Count names, numbers and signs.",
+          "why": "area, =, w, *, h, / and 2."
+        },
+        {
+          "ask": "Each bracket is a token too. How many tokens are in this line?",
+          "code": ["price = 3 * (n + 1)"],
+          "number": 9,
+          "hint": "The spaces don't count, the two brackets do.",
+          "why": "price, =, 3, *, (, n, +, 1 and )."
+        },
+        {
+          "ask": "`if` is a word with a meaning of its own. What does a tokenizer make of the name `iffy`?",
+          "options": ["The word `if` and the name `fy`", "One name, `iffy`", "A mistake, as names can't begin with if"],
+          "right": 1,
+          "why": ["It doesn't stop at the first word that fits. It reads on as long as letters come.", "The longest word counts. Only when the word is over does it look whether it is `if`.", "Such names are allowed, as the whole word is another one."]
+        },
+        {
+          "ask": "How many tokens are in this line?",
+          "code": ["7 0 + 1"],
+          "number": 4,
+          "hint": "What does the space between 7 and 0 do?",
+          "why": "7, 0, + and 1. The space ends the first number, so this isn't 70."
+        },
+        {
+          "ask": "A text in quotes is one token. How many tokens are in this line?",
+          "code": ["say = \"a + b\""],
+          "number": 3,
+          "hint": "What is inside the quotes stays together.",
+          "why": "say, = and the text. The + is a part of the text here."
+        },
+        {
+          "ask": "Spaces between words are thrown away. Why does the tokenizer of Python still count those at the start of a line?",
+          "options": ["They say which lines belong to an `if` or a loop", "Lines with spaces run later", "They make the program easier to keep on a disk"],
+          "right": 0,
+          "why": ["Other languages use brackets for this. In Python the distance from the edge says it, so it is turned into tokens.", "The order of the lines has nothing to do with it.", "Each space takes up a byte, so they make the file larger."]
+        }
+      ],
+      "keep": "A compiler first joins characters into words. A word goes on as long as the next character fits.",
+      "sources": ["Robert Nystrom, Crafting Interpreters, chapter Scanning", "The Python Language Reference, chapter Lexical analysis"]
+    },
+    {
+      "id": "compiler-tree",
+      "title": "From words to a tree",
+      "about": "Pull brackets, and the tree takes another shape",
+      "minutes": 5,
+      "guess": {
+        "ask": "How does a compiler know that 15 + 60 * 60 doesn't begin with 15 + 60?",
+        "options": ["It tries all orders", "It makes a tree, and × comes to lie below +", "It moves the 15 to the end of the line"],
+        "right": 1,
+        "then": "A row of words has no order of work. In a tree, what lies deeper is done first."
+      },
+      "move": {
+        "visual": "programming-compiler-tree",
+        "say": "The 9 words of the last lesson, and under each its place in the tree. A sign takes what its two branches give it, here for h = 2. Pull the [e:brackets].",
+        "tasks": [
+          { "check": "plus", "ask": "Bracket 15 + 60, so that the [b:+] is done first.", "done": "The + is at the bottom now, and the result is another one." },
+          { "check": "spare", "ask": "Find brackets inside the line that change nothing.", "done": "The same tree: × lies below + without them too." },
+          { "check": "other", "ask": "Make another tree that still gives 7215.", "done": "60 × 60 × 2 gives the same number in another order." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The step that makes the tree is called the **parser**. Its rules say what a thing is made of: a sum is made of products, and a product is made of numbers, names or brackets.",
+          "That is where **precedence** comes from: which sign is done first without brackets. The parts of a sum are whole products, so each × lies below the +. Among several + or several ×, the left one comes first.",
+          "Brackets aren't in the tree. Its shape says the same."
+        ],
+        "formula": ["\\text{sum} = \\text{product} + \\text{product}", "\\text{product} = \\text{one} \\times \\text{one}"],
+        "terms": [
+          ["Syntax tree", "A program as a tree: each sign has its parts below it"],
+          ["Parser", "The part that makes the tree from the tokens, and says where the order of the words is wrong"]
+        ],
+        "more": [
+          "A sum can have any number of parts, also a single one. The rule for brackets has a sum inside again, so the parser calls itself: see \"Recursion\" in the chapter \"Algorithms\".",
+          "With 6 0 in place of 60, the parser finds two numbers side by side, and Python says \"invalid syntax\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Which sign is at the top of the tree for `2 + 3 * 4`?",
+          "options": ["+", "*", "None, both are equally high"],
+          "right": 0,
+          "why": ["What is done last is at the top, and this is the sum.", "The product is a part of the sum, so it lies below.", "They would be if the order didn't matter. Here 2 + 3 first would give 20."]
+        },
+        {
+          "ask": "Signs of the same rank are worked out from the left. What does the tree of this line give?",
+          "code": ["20 - 8 - 5"],
+          "number": 7,
+          "hint": "The left − lies deeper in the tree.",
+          "why": "20 − 8 = 12, and 12 − 5 = 7. The other tree, 20 − (8 − 5), would give 17."
+        },
+        {
+          "ask": "In a tree, × is at the top. Its left branch is a + with 2 and 3 below it, its right branch is 4. Which line is this?",
+          "options": ["(2 + 3) * 4", "2 + 3 * 4", "2 * 3 + 4"],
+          "right": 0,
+          "why": ["The + lies deeper, so it comes first. Without brackets × would be below.", "Here the + would be at the top.", "Here × has the numbers 2 and 3 below it."]
+        },
+        {
+          "ask": "Where are the brackets of `(2 + 3) * 4` in the tree?",
+          "options": ["At the top", "Around the +, as two small leaves", "Nowhere, the shape says the same"],
+          "right": 2,
+          "why": ["At the top is the sign that is worked out last.", "A leaf is a number or a name, something with a value. A bracket has none.", "That the + lies below × is all the brackets had to say."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does this line give?",
+          "code": ["2 * 3 + 4 * 5"],
+          "number": 26,
+          "hint": "The + is at the top, with a product on each side.",
+          "why": "6 + 20 = 26."
+        },
+        {
+          "ask": "Signs of the same rank are worked out from the left. What does this line give?",
+          "code": ["100 / 10 / 2"],
+          "number": 5,
+          "hint": "Which of the two divisions lies deeper?",
+          "why": "100 ÷ 10 = 10, and 10 ÷ 2 = 5. With 10 / 2 first it would be 20."
+        },
+        {
+          "ask": "The tree of `1 + 2 + 3 + 4` is made from the left. How many + signs are on the way from the top down to the number 1?",
+          "number": 3,
+          "hint": "1 + 2 is done first, so it is at the very bottom.",
+          "why": "((1 + 2) + 3) + 4: the 1 lies below all three signs."
+        },
+        {
+          "ask": "In which line can the brackets be left out, and the tree stays the same?",
+          "options": ["(a * b) + c", "a * (b + c)", "a - (b - c)"],
+          "right": 0,
+          "why": ["× comes before + in any case.", "Without them, a * b would come first.", "Without them, a − b would come first, as the left one lies deeper."]
+        },
+        {
+          "ask": "Why can't a parser make a tree from this line?",
+          "code": ["t = 15 + * 60"],
+          "options": ["* isn't a word it knows", "* needs something on its left that has a value", "The result would be too large"],
+          "right": 1,
+          "why": ["The tokenizer knows it. Each word by itself is fine.", "On its left is a +, which is no number, no name and no bracket.", "A parser works nothing out."]
+        },
+        {
+          "ask": "h is 10. By how much does `(2 + 3) * h` give more than `2 + 3 * h`?",
+          "number": 18,
+          "hint": "Work out both.",
+          "why": "5 · 10 = 50, and 2 + 30 = 32. 50 − 32 = 18."
+        }
+      ],
+      "keep": "A parser turns words into a tree. What lies deeper is done first.",
+      "sources": ["Robert Nystrom, Crafting Interpreters, chapters Representing Code and Parsing Expressions", "The Python Language Reference, chapter Expressions: Operator precedence"]
+    },
+    {
+      "id": "compiler-types",
+      "title": "What fits together",
+      "about": "Put a text where a number should be",
+      "minutes": 4,
+      "guess": {
+        "ask": "h should be a number, but it is the text `\"2\"`. What does a compiler for Java say to 60 * h?",
+        "options": ["Nothing, it sees that 2 is meant", "It stops before the program has ever run", "Nothing, but the program crashes later"],
+        "right": 1,
+        "then": "It needn't run anything. A number and a text are enough to see it."
+      },
+      "move": {
+        "visual": "programming-compiler-types",
+        "say": "The tree of our line, drawn as blocks inside blocks. What a block gives is written in its corner. Pull a piece into the gap of h.",
+        "tasks": [
+          { "check": "text", "ask": "Put the [b:text \"2\"] into the gap.", "done": "The mistake shows at the *. Its cause is in line 1." },
+          { "check": "decimal", "ask": "Put 2.5 into it.", "done": "Whole times decimal is [d:decimal], and so t is too." },
+          { "check": "turned", "ask": "Make a number of the text \"2\".", "done": "`int( )` takes a text and gives a [a:whole number]." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each value has a **type**: whole number, decimal number, text and so on. The compiler works out the type of each part of the tree, from the leaves up, without knowing the values.",
+          "Where two types don't fit, it stops. A good message says three things: **where** it is, **what** was needed there, and **what** came instead. This is what the compiler of Java says about our line, with h as a text:"
+        ],
+        "code": ["error: bad operand types for", "       binary operator '*'", "  first type:  int", "  second type: String"],
+        "terms": [
+          ["Type", "What kind of value something is, and so what can be done with it"],
+          ["Type check", "The step that looks whether all parts fit, mostly before the program runs"]
+        ],
+        "more": [
+          "Languages have different rules. Java joins 15 + \"2\" to the text 152, but has no * for texts. Python has one: 3 * \"ab\" is \"ababab\". So there our line makes a text of 3600 digits, then fails at the +. For `int(\"2\")`, Java has `Integer.parseInt(\"2\")`.",
+          "Python looks at types only when it comes to the line while it runs. Java, Kotlin and Rust do it before."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The compiler marks the * in line 2. Where is the mistake most likely repaired?",
+          "code": ["1  h = \"2\"", "2  t = 15 + 3600 * h"],
+          "options": ["In line 2: * becomes +", "In line 1, where h gets a text", "Behind line 2"],
+          "right": 1,
+          "why": ["Then it would mean something else, and the text would still be there.", "A message shows where it no longer fits. The cause can be earlier.", "The line itself can't be made, so nothing behind it helps."]
+        },
+        {
+          "ask": "h is a decimal number. Which type does `15 + 3600 * h` have?",
+          "options": ["Whole number, as most parts are whole", "Decimal number", "It depends on whether h is 2.0 or 2.5"],
+          "right": 1,
+          "why": ["The parts don't vote. One decimal part is enough.", "Whole times decimal is decimal, and whole plus decimal too.", "The type is worked out without the value. 2.0 is a decimal number too."]
+        },
+        {
+          "ask": "Which message helps the most?",
+          "options": ["Error 2041 in the program", "Line 7: + needs two numbers, and name is a text", "Something went wrong, please check your types"],
+          "right": 1,
+          "why": ["A number has to be looked up, and the place is missing.", "It has the place, what was needed and what came instead.", "It is true, and it says neither where nor what."]
+        },
+        {
+          "ask": "One mistake in line 1 is carried through the whole program. A good compiler doesn't complain again about what is made from a bad part. How many messages come?",
+          "code": ["1  a = \"3\" * 5", "2  b = a + 1", "3  c = b * 2", "4  d = c + 4"],
+          "number": 1,
+          "hint": "In this language * needs two numbers. What is known about a then?",
+          "why": "Only line 1 gets a message. Nothing can be said about a, b, c and d, so nothing is reported for them."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does this give in Python?",
+          "code": ["3 * \"ab\""],
+          "options": ["\"ababab\"", "\"3ab\"", "An error, as in Java"],
+          "right": 0,
+          "why": ["In Python, a whole number times a text repeats the text.", "Nothing turns the 3 into a text here.", "Java has no * for texts. Python does."]
+        },
+        {
+          "ask": "What does this line give?",
+          "code": ["int(\"12\") + 3"],
+          "number": 15,
+          "hint": "What is the type of the left part after int?",
+          "why": "`int` makes the number 12 from the text, and 12 + 3 = 15."
+        },
+        {
+          "ask": "What does this give in Python?",
+          "code": ["\"12\" + \"3\""],
+          "options": ["15", "\"123\"", "An error"],
+          "right": 1,
+          "why": ["Both are texts, even if they look like numbers.", "With two texts, + puts one behind the other.", "Text and number would be an error. Two texts fit."]
+        },
+        {
+          "ask": "In `int(\"two\")`, all types fit: a text goes in, a whole number comes out. When does the mistake show?",
+          "options": ["When the types are checked", "When the line runs", "Never, the result is 2"],
+          "right": 1,
+          "why": ["The check sees a text, and not which one.", "Only then is the text looked at, and it has no digits. A type check doesn't find everything.", "`int` reads digits. It doesn't know number words."]
+        },
+        {
+          "ask": "A Python program multiplies two texts in a function that is called only on 29 February. When does the message come?",
+          "options": ["At the start of the program", "On 29 February", "While it is being typed in"],
+          "right": 1,
+          "why": ["At the start, Python looks at the order of the words, not at types.", "Python finds it when the line runs. This is why such a line needs a test.", "An editor with a checker of its own can warn. Python itself doesn't."]
+        },
+        {
+          "ask": "How many characters long is the text that Python makes here?",
+          "code": ["4 * \"abc\""],
+          "number": 12,
+          "hint": "The text is written four times.",
+          "why": "4 · 3 = 12: abcabcabcabc."
+        }
+      ],
+      "keep": "A compiler checks whether types fit before anything runs. The cause of a message may lie earlier.",
+      "sources": ["Robert Nystrom, Crafting Interpreters, chapter Evaluating Expressions", "The Java Language Specification, chapter Expressions: Multiplicative Operators"]
+    },
+    {
+      "id": "compiler-folding",
+      "title": "Work done before the start",
+      "about": "Take away what a program needn't do",
+      "minutes": 5,
+      "guess": {
+        "ask": "A compiled program works out `60 * 60 * h` a million times. What would `3600 * h` save?",
+        "options": ["A million multiplications", "Nothing, the compiler does it anyway", "It depends on h"],
+        "right": 1,
+        "then": "60 × 60 is always the same, so it is worked out once, before the start."
+      },
+      "move": {
+        "visual": "programming-compiler-folding",
+        "say": "The types fit. Here is our line in small steps, one for each sign of the tree, and two old lines: m and s. Tap a line to work it out. Pull a line off to the right by its [e:point].",
+        "tasks": [
+          { "check": "dead", "ask": "Two lines are of no use. Pull both off.", "done": "Nobody used s. Without s, nobody uses m either." },
+          { "check": "fold", "ask": "Tap the line with two numbers. Then pull it off.", "done": "3600 has moved to where a was used." },
+          { "check": "known", "ask": "Now h is always 2. Tap until print shows a number.", "done": "All was known before the start. The lines above aren't needed any more." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This step is the **optimizer**. It may change everything about a program except what can be seen from outside.",
+          "**Constant folding** works out what has only known numbers. **Dead code** is what nobody uses: it is taken away. Each of them makes new work for the other, so a compiler goes through the steps several times.",
+          "The compiler GCC turns our line, for h = 2, into a single instruction that says 7215."
+        ],
+        "formula": "15 + \\a{60 \\cdot 60} \\cdot h = 15 + \\a{3600} \\cdot h",
+        "terms": [
+          ["Constant folding", "Working out known values while compiling, not while running"],
+          ["Dead code", "Steps whose result is never used"]
+        ],
+        "more": [
+          "Asking somebody for h has to stay, even if nobody uses h: a person would notice. The same is true for writing a file.",
+          "With h * 60 * 60 the tree is (h * 60) * 60, and no × has two numbers. Python leaves that as it is. GCC folds it too, as it knows that the order doesn't matter for whole numbers. For decimal numbers it can matter, so there compilers are careful."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A compiler folds the right side of this line. Which number does it put there?",
+          "code": ["day = 60 * 60 * 24"],
+          "number": 86400,
+          "hint": "3600 · 24, or 3600 · 20 + 3600 · 4.",
+          "why": "3600 · 24 = 72 000 + 14 400 = 86 400."
+        },
+        {
+          "ask": "Which line is dead code?",
+          "code": ["a = int(input())", "b = a * 2", "c = a + 1", "print(b)"],
+          "options": ["b = a * 2", "c = a + 1", "print(b)"],
+          "right": 1,
+          "why": ["b is shown in the last line.", "Nobody uses c.", "It is what can be seen from outside."]
+        },
+        {
+          "ask": "A program asks \"Continue? Press Enter\" with `x = input()`, and never uses x. May a compiler take the line away?",
+          "options": ["Yes, x is never used", "No, the waiting can be seen from outside", "Yes, but only if the line is at the end"],
+          "right": 1,
+          "why": ["The value isn't needed, but the line does more than give a value.", "Without it the program would rush on. That is another program.", "The place doesn't matter. What counts is what somebody notices."]
+        },
+        {
+          "ask": "A loop runs 1000 times, and in it stands `60 * 60 * h`. After folding, how often is 60 · 60 worked out while the program runs?",
+          "number": 0,
+          "hint": "When is it worked out, and by whom?",
+          "why": "Not once. The compiler did it before, and in the program stands 3600 * h."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Which number is left on the right side after folding?",
+          "code": ["t = 4 + 2 * 8"],
+          "number": 20,
+          "hint": "The tree still counts: × first.",
+          "why": "2 · 8 = 16, and 4 + 16 = 20."
+        },
+        {
+          "ask": "Everything here is known before the start. Only one line is left at the end. Which number does it show?",
+          "code": ["a = 2", "b = a * 10", "c = b + 1", "d = a + 7", "print(c)"],
+          "number": 21,
+          "hint": "Put the 2 into each place where a stands.",
+          "why": "b = 20 and c = 21. Nobody uses d, so what is left is print(21)."
+        },
+        {
+          "ask": "How many of these lines can be taken away?",
+          "code": ["h = int(input())", "p = h * 2", "q = p + 1", "r = q * 3", "print(h)"],
+          "number": 3,
+          "hint": "Begin with r. Who uses it?",
+          "why": "r is used by nobody. Without r, q isn't used, and without q, p isn't. The input and the output stay."
+        },
+        {
+          "ask": "Python folds 60 * 60 in `60 * 60 * h`, but not in `h * 60 * 60`. Why?",
+          "options": ["In the second tree, no * has two known numbers", "h must not stand at the start", "The second line gives another result"],
+          "right": 0,
+          "why": ["It is (h * 60) * 60: h is a part of both products.", "It may stand anywhere. Only the folding is missed.", "For whole numbers the result is the same. The way to it differs."]
+        },
+        {
+          "ask": "In a program stands `if 1 > 2:` with ten lines below it. What can a compiler do?",
+          "options": ["Fold 1 > 2 to \"false\", and take the ten lines away", "Keep them, as they could be needed some day", "Report an error"],
+          "right": 0,
+          "why": ["The condition is known before the start, so these lines never run.", "1 is never larger than 2, however often the program runs.", "The line has correct words and types. Some compilers give a warning."]
+        },
+        {
+          "ask": "Many compilers have a quick setting that optimizes little, and a slow one that optimizes a lot. When is the slow one worth it?",
+          "options": ["For a version that many people will run often", "For each small try while writing", "For a program that runs only once"],
+          "right": 0,
+          "why": ["The compiler works once, and each run gets shorter.", "There the waiting for the compiler is what takes long.", "The time saved in one run is mostly less than what the compiler takes."]
+        }
+      ],
+      "keep": "What is known is worked out before the start, and what nobody uses is left out.",
+      "sources": ["Alfred Aho, Monica Lam, Ravi Sethi, Jeffrey Ullman, Compilers: Principles, Techniques, and Tools, chapter Machine-Independent Optimizations", "GCC documentation: Options That Control Optimization"]
+    },
+    {
+      "id": "compiler-registers",
+      "title": "Instructions for few registers",
+      "about": "Pull a line down, and a register becomes free",
+      "minutes": 5,
+      "guess": {
+        "ask": "A processor has few registers. What does a compiler do when all are taken?",
+        "options": ["It reports an error", "It puts a value into the memory for a while", "It makes a register more"],
+        "right": 1,
+        "then": "It always works, but it costs time. A good order avoids it."
+      },
+      "move": {
+        "visual": "programming-compiler-registers",
+        "say": "Our line as instructions, not yet folded. `r1 = 15` **loads** 15 into the **register** r1, a place in the processor. A bar shows how long it is taken. Pull the [b:line that loads 15] up and down.",
+        "tasks": [
+          { "check": "few", "ask": "Leave 15 in the first line. Choose **2 registers**.", "done": "15 has to go to the [c:memory] and back: two more lines." },
+          { "check": "late", "ask": "Pull 15 down until the [c:extra lines] are gone.", "done": "Loaded late, it takes up a register for a short time only." },
+          { "check": "folded", "ask": "Choose **60 × 60 folded**. Find the shortest list for 2.", "done": "6 lines. Folding and a good order together save 4 of 10." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The last step writes the **instructions**. A processor works with what is in its registers, so each value gets one, from the line that makes it to the last that uses it.",
+          "What matters is how many values are **alive at the same time**. The order of the lines changes this, not the result.",
+          "An **interpreter** makes no such list. It goes through the program itself, each time anew. A **just-in-time compiler** (JIT) starts like this. While the program runs, it compiles the parts that run often."
+        ],
+        "formula": "\\text{registers} = \\text{most alive at once}",
+        "terms": [
+          ["Spilling", "Putting a value from a register into the memory for a while"],
+          ["Interpreter", "Runs a program without making instructions for the processor"]
+        ],
+        "more": [
+          "Real instructions can contain a number: on a PC, GCC makes three out of our line, multiply by 3600, add 15, go back. It would also load 15 anew, not store it. Most phones have 31 registers for whole numbers (64-bit ARM).",
+          "Python first makes **bytecode**, instructions for a machine that exists only as a program, and interprets that. Browsers compile while a program runs. Android does too, and some parts of an app before."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "a, b and c are each loaded into a register before use. How many registers does this line need in the best order?",
+          "code": ["t = a + b * c"],
+          "number": 2,
+          "hint": "Begin with the product. What is still alive after it?",
+          "why": "Load b and c, multiply: one register is taken by the product, and the other one is free for a. So 2 are enough."
+        },
+        {
+          "ask": "Why does a compiler try not to put values into the memory?",
+          "options": ["A value could get lost there", "It takes more instructions, and memory is slower", "The memory is full of other programs"],
+          "right": 1,
+          "why": ["It stays there safely until it is brought back.", "A register answers at once. The memory takes longer, and two instructions are added.", "There is far more room in the memory than in the registers."]
+        },
+        {
+          "ask": "A loop runs a million times. Which of these goes through the words or the tree of its line again each time?",
+          "options": ["A plain interpreter", "A program that was compiled before", "Both of them, a loop is a loop"],
+          "right": 0,
+          "why": ["It has to look at each part again to know what to do. This is why it is slower.", "It has only the finished instructions. The tree is long gone.", "For a compiled program the line was looked at once, before the start."]
+        },
+        {
+          "ask": "A game in a browser is slow in the first second and then gets quicker, with no change in the picture. What is a likely reason?",
+          "options": ["The processor warms up and runs faster", "The parts that run often have been compiled meanwhile", "The game leaves lines out"],
+          "right": 1,
+          "why": ["A warm processor tends to get slower, not faster.", "A JIT compiler waits to see what runs often, and then replaces it by instructions.", "Then it would do something else. A compiler must not do that."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Each of a, b, c and d is loaded into a register before use. How many registers does this line need in the best order?",
+          "code": ["t = (a + b) * (c + d)"],
+          "number": 3,
+          "hint": "The first sum has to be kept while the second one is made.",
+          "why": "The first sum takes 1 register. For the second one, c and d need 2 more. 1 + 2 = 3, whichever sum comes first."
+        },
+        {
+          "ask": "Worked out from the left, with each value loaded only when it is needed: how many registers does this line take?",
+          "code": ["t = a + b + c + d"],
+          "number": 2,
+          "hint": "How many values are alive after a + b?",
+          "why": "One register has the sum so far, and the other one the next value. The list can be as long as you like."
+        },
+        {
+          "ask": "In a loop that runs 5000 times, a value is put into the memory once and brought back once in each round. How many instructions does this add in all?",
+          "number": 10000,
+          "hint": "There and back are two.",
+          "why": "2 · 5000 = 10 000."
+        },
+        {
+          "ask": "A program can be compiled in 12 s and then takes 1 s for each run. An interpreter needs no compiling, but 4 s for each run. After how many runs have both taken the same time?",
+          "number": 4,
+          "unit": "runs",
+          "hint": "Each run of the compiled program saves 3 s.",
+          "why": "12 ÷ 3 = 4. Check: 12 + 4 · 1 = 16, and 4 · 4 = 16."
+        },
+        {
+          "ask": "A program was compiled for the processor of a phone. Why doesn't it start on most PCs, even with the same system?",
+          "options": ["Their processors have other instructions", "PCs have too few registers", "The screen has another size"],
+          "right": 0,
+          "why": ["The list is written in the language of one kind of processor. For another one, the last step has to be done again.", "Even with enough registers, the instructions themselves would mean nothing there.", "This changes how it looks, not whether it starts."]
+        },
+        {
+          "ask": "Java and Python make bytecode first. What is that?",
+          "options": ["Instructions for a machine that exists only as a program", "The program with its spaces taken out", "The instructions of the processor, in reverse"],
+          "right": 0,
+          "why": ["An interpreter or a JIT compiler does the rest on each kind of computer. So the same bytecode runs on all of them.", "Spaces are gone after the first step. Bytecode is made from the tree.", "It isn't for any real processor. This is its advantage."]
+        }
+      ],
+      "keep": "A value takes up a register from where it is made to where it is last used.",
+      "sources": ["Alfred Aho, Monica Lam, Ravi Sethi, Jeffrey Ullman, Compilers: Principles, Techniques, and Tools, chapter Code Generation", "Robert Nystrom, Crafting Interpreters, chapters A Map of the Territory and Chunks of Bytecode"]
+    }
+  ]
+}
