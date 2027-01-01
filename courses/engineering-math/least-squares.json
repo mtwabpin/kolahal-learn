@@ -1,0 +1,872 @@
+{
+  "id": "least-squares",
+  "title": "Projection and least squares",
+  "about": "The nearest point, a right angle, and the best line through data",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "least-nearest",
+      "title": "The shadow is the nearest point",
+      "about": "Pull a point along a line until a circle only touches it",
+      "minutes": 5,
+      "plain": "Projection onto a line",
+      "also": [
+        "orthogonal projection",
+        "project a vector",
+        "closest point on a line",
+        "perpendicular distance",
+        "vector projection",
+        "shortest distance",
+        "linear algebra"
+      ],
+      "needs": [
+        "dot-product-shadow"
+      ],
+      "guess": {
+        "ask": "A long, straight road rises gently. A kite hangs in the air above it. Which point of the road is nearest to the kite?",
+        "options": [
+          "The one straight below the kite",
+          "The one where the way to the kite is square to the road",
+          "The one at the lower end of the road"
+        ],
+        "right": 1,
+        "then": "Straight below is only nearest if the road is level. On a slope, the shortest way meets the road at a right angle."
+      },
+      "move": {
+        "visual": "engineering-math-least-nearest",
+        "say": "Pull [e:p] along the line of [a:a]. The circle around [b:b] goes through p, and the [d:piece of the line] inside it is nearer to b than p is.",
+        "tasks": [
+          {
+            "check": "below",
+            "ask": "Pull [e:p] straight below [b:b].",
+            "done": "The distance is 2.5. But a piece of the line is still inside the circle, so this isn't the nearest point."
+          },
+          {
+            "check": "best",
+            "ask": "Pull it until the circle only touches the line.",
+            "done": "Nothing of the line is nearer now. The [c:error e] stands square on it, and is about 2.24 long. Point c, on the other side, has the same nearest point."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The nearest point $\\e{\\vec{p}}$ is the **projection** of $\\b{\\vec{b}}$ onto the line: its shadow, if light falls square onto the line. What is left over is the error $\\c{\\vec{e}} = \\b{\\vec{b}} - \\e{\\vec{p}}$.",
+          "The right angle gives the number $x$. Square means $\\a{\\vec{a}} \\cdot \\c{\\vec{e}} = 0$, so $\\a{\\vec{a}} \\cdot \\b{\\vec{b}} - x \\, \\a{\\vec{a}} \\cdot \\a{\\vec{a}} = 0$.",
+          "Why nothing is nearer: any other point of the line makes a right triangle with p and b. Its way to b is the longest side, so it is longer than e."
+        ],
+        "formula": [
+          "\\e{\\vec{p}} = x \\, \\a{\\vec{a}}, \\quad x = \\frac{\\a{\\vec{a}} \\cdot \\b{\\vec{b}}}{\\a{\\vec{a}} \\cdot \\a{\\vec{a}}}",
+          "x = \\frac{2 \\cdot 3 + 1 \\cdot 4}{2 \\cdot 2 + 1 \\cdot 1} = \\frac{10}{5} = 2"
+        ],
+        "more": [
+          "The formula holds with any number of coordinates, as long as a isn't the zero arrow. It needs the usual length, by Pythagoras: for another way to measure distance, another point can be nearest."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "$\\vec{a} = (1, 1)$ and $\\vec{b} = (2, 6)$. Which multiple of $\\vec{a}$ is nearest to $\\vec{b}$?",
+          "number": 4,
+          "unit": "$\\cdot \\, \\vec{a}$",
+          "hint": "$\\vec{a} \\cdot \\vec{b}$ divided by $\\vec{a} \\cdot \\vec{a}$.",
+          "why": "$\\frac{2 + 6}{1 + 1} = 4$. The nearest point is (4, 4), and $(-2, 2)$ is square to $(1, 1)$."
+        },
+        {
+          "ask": "$\\vec{p}$ is the projection of $\\vec{b}$ onto the line of $\\vec{a}$. What is $\\vec{a} \\cdot (\\vec{b} - \\vec{p})$?",
+          "number": 0,
+          "hint": "At what angle do the two meet?",
+          "why": "The error is square to the line, so the dot product is 0."
+        },
+        {
+          "ask": "The arrow $\\vec{a}$ is made twice as long, in the same direction. What happens to the nearest point on its line?",
+          "options": [
+            "It stays",
+            "It moves twice as far out",
+            "It moves to half the distance"
+          ],
+          "right": 0,
+          "why": [
+            "The line is the same. Only the number $x$ is halved.",
+            "$x$ gets half as large, so $x\\vec{a}$ is the same.",
+            "$x$ is halved, but it multiplies an arrow twice as long."
+          ]
+        },
+        {
+          "ask": "The projection of $\\vec{b}$ onto a line through $(0, 0)$ is $(0, 0)$, and $\\vec{b}$ isn't 0. What follows?",
+          "options": [
+            "$\\vec{b}$ is square to the line",
+            "$\\vec{b}$ lies on the line",
+            "The line has no nearest point"
+          ],
+          "right": 0,
+          "why": [
+            "Then $\\vec{a} \\cdot \\vec{b} = 0$.",
+            "Then the projection would be $\\vec{b}$ itself.",
+            "Every line has one. Here it is the start."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$\\vec{a} = (1, 2, 2)$ and $\\vec{b} = (4, 1, 6)$. What is $x$ in the projection $x\\vec{a}$ of $\\vec{b}$?",
+          "number": 2,
+          "before": "$x =$",
+          "hint": "4 + 2 + 12 above, 1 + 4 + 4 below.",
+          "why": "18 ÷ 9 = 2. The projection is (2, 4, 4)."
+        },
+        {
+          "ask": "$\\vec{a} = (3, 4)$ and $\\vec{b} = (5, 5)$. What is $x$ in the projection $x\\vec{a}$ of $\\vec{b}$?",
+          "number": 1.4,
+          "before": "$x =$",
+          "hint": "15 + 20 above, 9 + 16 below.",
+          "why": "35 ÷ 25 = 1.4."
+        },
+        {
+          "ask": "How far is the point (5, 3) from the $x$ axis?",
+          "number": 3,
+          "hint": "The nearest point of the axis is (5, 0).",
+          "why": "The error is (0, 3), square to the axis."
+        },
+        {
+          "ask": "$\\vec{b}$ is made twice as long. What happens to its projection onto a fixed line?",
+          "options": [
+            "It gets twice as long",
+            "It stays",
+            "It gets four times as long"
+          ],
+          "right": 0,
+          "why": [
+            "$\\vec{a} \\cdot \\vec{b}$ is doubled, and $\\vec{a} \\cdot \\vec{a}$ stays.",
+            "The shadow of a longer arrow in the same direction is longer.",
+            "$\\vec{b}$ is in the formula only once."
+          ]
+        },
+        {
+          "ask": "When is the distance from a point to a line 0?",
+          "options": [
+            "When the point lies on the line",
+            "When the point is square above the start",
+            "Never"
+          ],
+          "right": 0,
+          "why": [
+            "Then the point is its own projection.",
+            "Then the nearest point is the start, and the distance isn't 0 unless the point is there too.",
+            "A point on the line has the distance 0."
+          ]
+        },
+        {
+          "ask": "$\\vec{p}$ is the projection of $\\vec{b}$ onto a line through the start. $\\vec{b}$ is 5 long and $\\vec{p}$ is 4 long. How long is the error?",
+          "number": 3,
+          "hint": "$\\vec{p}$, the error and $\\vec{b}$ make a right triangle.",
+          "why": "$\\sqrt{5^2 - 4^2} = \\sqrt{9} = 3$."
+        }
+      ],
+      "keep": "The nearest point of a line is where the way to it stands square on the line.",
+      "sources": [
+        "D. Margalit, J. Rabinoff, Interactive Linear Algebra (Georgia Institute of Technology), section 6.3: Orthogonal Projection",
+        "G. Strang, Linear Algebra 18.06, MIT OpenCourseWare, lecture 15: Projections onto subspaces"
+      ]
+    },
+    {
+      "id": "least-right-angle",
+      "title": "A right angle that gives the equation",
+      "about": "Pull a point until the error is square to both arrows",
+      "minutes": 6,
+      "plain": "Normal equations",
+      "also": [
+        "least squares",
+        "a transpose a",
+        "projection onto a plane",
+        "projection matrix",
+        "overdetermined system",
+        "orthogonal complement",
+        "best approximate solution"
+      ],
+      "needs": [
+        "least-nearest",
+        "spaces-reach"
+      ],
+      "guess": {
+        "ask": "A lamp hangs above a large table. A cord leads from it to the nearest point of the table top. At what angle does the cord meet a line drawn on the table through this point?",
+        "options": [
+          "At a right angle, whichever way the line runs",
+          "At a right angle only for one certain line",
+          "That can't be said"
+        ],
+        "right": 0,
+        "then": "The shortest way to a plane is square to every line in it. It is enough to check two that run in different directions."
+      },
+      "move": {
+        "visual": "engineering-math-least-square-on",
+        "say": "The point b floats over the sheet that [a:a₁] and [b:a₂] span. Pull [e:p] over the sheet. The [c:error e] leads from p to b.",
+        "tasks": [
+          {
+            "check": "one",
+            "ask": "Pull [e:p] until [c:e] is square to [a:a₁].",
+            "done": "There is a whole [a:dashed line] of such places. On it $5\\a{x_1} + \\b{x_2} = 7$."
+          },
+          {
+            "check": "two",
+            "ask": "Now find a place where [c:e] is square to [b:a₂].",
+            "done": "Here too there is a line of them, the [b:other dashed one]. On it $\\a{x_1} + 2\\b{x_2} = 5$."
+          },
+          {
+            "check": "both",
+            "ask": "Pull [e:p] to where both angles are right.",
+            "done": "The two lines cross at $\\a{x_1} = 1$, $\\b{x_2} = 2$. Here e is 3 long, and nowhere on the sheet is it shorter."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "$A\\vec{x} = \\vec{b}$ has no solution here: $\\vec{b}$ isn't in the sheet that the columns of $A$ span. The best one can do is to get as near as possible, to the projection $\\e{\\vec{p}} = A\\hat{x}$.",
+          "There the error is square to each column. That is one equation for each unknown. In $A^T$ the columns of $A$ are written as rows, so all of them fit in one line: $A^T \\c{\\vec{e}} = \\vec{0}$.",
+          "With $\\c{\\vec{e}} = \\vec{b} - A\\hat{x}$ these are the **normal equations**. \"Normal\" means square here, not usual."
+        ],
+        "formula": [
+          "A^T A \\, \\hat{x} = A^T \\vec{b}",
+          "\\matrix{5 & 1 \\\\ 1 & 2} \\matrix{\\a{x_1} \\\\ \\b{x_2}} = \\matrix{7 \\\\ 5}",
+          "\\a{\\vec{a}_1} = \\matrix{2 \\\\ 1 \\\\ 0}, \\; \\b{\\vec{a}_2} = \\matrix{0 \\\\ 1 \\\\ 1}, \\; \\vec{b} = \\matrix{3 \\\\ 1 \\\\ 4}"
+        ],
+        "terms": [
+          [
+            "$\\hat{x}$",
+            "Read \"x hat\": the numbers that bring $A\\vec{x}$ nearest to $\\vec{b}$"
+          ]
+        ],
+        "more": [
+          "There is exactly one answer if the columns are linearly independent. The sheet is drawn as the floor, though in the coordinates of space it is tilted."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The columns of $A$ are $(1, 2, 2)$ and $(1, 0, 1)$. What is the number in the top right of $A^T A$?",
+          "number": 3,
+          "hint": "The dot product of the first column with the second.",
+          "why": "1 · 1 + 2 · 0 + 2 · 1 = 3."
+        },
+        {
+          "ask": "$\\vec{p}$ is the point nearest to $(4, 5, 6)$ in the plane of $(1, 0, 0)$ and $(0, 1, 0)$. How long is the error?",
+          "number": 6,
+          "hint": "Which coordinate can't be reached in this plane?",
+          "why": "$\\vec{p} = (4, 5, 0)$, and the error is $(0, 0, 6)$."
+        },
+        {
+          "ask": "$A$ has 100 rows and 3 columns. What size is $A^T A$?",
+          "options": [
+            "3 by 3",
+            "100 by 100",
+            "3 by 100"
+          ],
+          "right": 0,
+          "why": [
+            "One row and one column for each unknown, however many rows $A$ has.",
+            "That is the size of $A A^T$.",
+            "That is the size of $A^T$."
+          ]
+        },
+        {
+          "ask": "$\\hat{x}$ solves the normal equations. To what is the error $\\vec{b} - A\\hat{x}$ square in any case?",
+          "options": [
+            "To each column of $A$",
+            "To each row of $A$",
+            "To $\\vec{b}$"
+          ],
+          "right": 0,
+          "why": [
+            "That is what $A^T \\vec{e} = \\vec{0}$ says.",
+            "A row of $A$ has as many numbers as there are unknowns. In general that isn't even as many as the error has.",
+            "The error is a part of $\\vec{b}$. They are square to each other only if the error is 0."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The normal equations are $2x_1 + x_2 = 4$ and $x_1 + 3x_2 = 7$. What is $x_2$?",
+          "number": 2,
+          "before": "$x_2 =$",
+          "hint": "Twice the second equation less the first.",
+          "why": "$5x_2 = 10$, so $x_2 = 2$, and $x_1 = 1$."
+        },
+        {
+          "ask": "For which $k$ is $(1, -2, k)$ square to both $(2, 1, 0)$ and $(0, 1, 1)$?",
+          "number": 2,
+          "before": "$k =$",
+          "hint": "The first dot product is 0 already.",
+          "why": "−2 · 1 + k · 1 = 0, so $k = 2$."
+        },
+        {
+          "ask": "The columns of $A$ are square to each other: $A^T A = \\matrix{4 & 0 \\\\ 0 & 9}$, and $A^T \\vec{b} = (8, 27)$. What is the second number of $\\hat{x}$?",
+          "number": 3,
+          "hint": "Each equation has only one unknown.",
+          "why": "$9x_2 = 27$."
+        },
+        {
+          "ask": "The error $\\vec{b} - A\\hat{x}$ is $\\vec{0}$. What follows?",
+          "options": [
+            "$A\\vec{x} = \\vec{b}$ has a solution",
+            "$\\vec{b}$ is $\\vec{0}$",
+            "The columns of $A$ are dependent"
+          ],
+          "right": 0,
+          "why": [
+            "$\\vec{b}$ is in the span of the columns, and is its own projection.",
+            "Any $\\vec{b}$ in the span of the columns gives no error.",
+            "This says nothing about the columns among themselves."
+          ]
+        },
+        {
+          "ask": "Ten measurements, two unknowns. Why is there mostly no exact solution?",
+          "options": [
+            "$\\vec{b}$ has 10 numbers, and two columns span only a plane",
+            "Two unknowns are too many",
+            "Ten equations can't be solved by hand"
+          ],
+          "right": 0,
+          "why": [
+            "Measured values scatter, so they mostly lie beside the plane.",
+            "Two are few here: there are ten equations to meet.",
+            "How one calculates makes no difference to whether there is a solution."
+          ]
+        },
+        {
+          "ask": "An error is square to $(1, 0, 1)$ and to $(0, 1, 1)$. Is it square to $(1, 1, 2)$ as well?",
+          "options": [
+            "Yes",
+            "No",
+            "That depends on its length"
+          ],
+          "right": 0,
+          "fixed": true,
+          "why": [
+            "(1, 1, 2) is the sum of the two, so the dot product is 0 + 0.",
+            "The dot product with a sum is the sum of the dot products: 0 + 0.",
+            "A dot product of 0 stays 0, whatever the length."
+          ]
+        }
+      ],
+      "keep": "The best answer is where the error is square to every column. That gives one equation for each unknown.",
+      "sources": [
+        "D. Margalit, J. Rabinoff, Interactive Linear Algebra (Georgia Institute of Technology), section 6.3: Orthogonal Projection, and section 6.5: The Method of Least Squares",
+        "G. Strang, Linear Algebra 18.06, MIT OpenCourseWare, lecture 15: Projections onto subspaces"
+      ]
+    },
+    {
+      "id": "least-line",
+      "title": "A line through too many points",
+      "about": "Pull data points, and see one point in space move with them",
+      "minutes": 6,
+      "plain": "Least squares line",
+      "also": [
+        "linear regression",
+        "fit a line",
+        "best fit line",
+        "curve fitting",
+        "sum of squared errors",
+        "gauss",
+        "design matrix",
+        "ols"
+      ],
+      "needs": [
+        "least-right-angle",
+        "stats-best-line"
+      ],
+      "guess": {
+        "ask": "The best line through some points is found with a right angle. Where is this right angle?",
+        "options": [
+          "Between the line and the way from each point to it",
+          "Between the line and the vertical axis",
+          "In another space, with one direction for each point"
+        ],
+        "right": 2,
+        "then": "In the plot, the distances are measured straight up and down. All heights together are one point in a space with as many directions as there are points, and there the error is square."
+      },
+      "move": {
+        "visual": "engineering-math-least-line",
+        "say": "Pull the [b:three points] up and down. On the right, their three heights are one point [b:b], and [d:p] is its shadow. The [d:sheet] holds all heights that lie on a line.",
+        "tasks": [
+          {
+            "check": "on",
+            "ask": "Pull a point until the sum of squares is 0.",
+            "done": "The three points lie on one line. On the right, b lies in the sheet and is its own shadow."
+          },
+          {
+            "check": "other",
+            "ask": "Pull the middle point to the height 5. Then move the outer two until the line is $y = 1 + 2x$.",
+            "done": "The heights are 0, 5 and 4, and their shadow is (1, 3, 5). The heights 2, 1 and 6 have the same shadow, from the other side of the sheet."
+          },
+          {
+            "check": "level",
+            "ask": "Make the [d:line] level, though the points aren't all at one height.",
+            "done": "The line runs at the mean of the three heights."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A line $c + m x$ through three points would need three equations for two unknowns. Their columns are $\\a{(1, 1, 1)}$ for $c$ and $\\a{(0, 1, 2)}$, the places $x$, for $m$.",
+          "So the [d:sheet] is all that lines can do, and the best line is the one whose heights $\\d{\\vec{p}}$ are nearest to $\\b{\\vec{b}}$. The square of this distance is the sum of the squared [c:sticks]: both problems are the same.",
+          "For the heights 2, 1 and 6 the normal equations give $c = 1$ and $m = 2$."
+        ],
+        "formula": [
+          "\\matrix{1 & 0 \\\\ 1 & 1 \\\\ 1 & 2} \\matrix{c \\\\ m} \\approx \\b{\\matrix{2 \\\\ 1 \\\\ 6}}",
+          "\\matrix{3 & 3 \\\\ 3 & 5} \\matrix{c \\\\ m} = \\matrix{9 \\\\ 13}",
+          "\\c{\\vec{e}} = (1, -2, 1), \\quad \\c{1 + 4 + 1 = 6}"
+        ],
+        "more": [
+          "With ten points, b has ten coordinates. Nobody can picture that, and the calculation stays the same.",
+          "A parabola $c + mx + qx^2$ is found in the same way, with a third column for $x^2$: what counts is that the unknowns are only multiplied and added. What a fitted line says about data is in \"[[regression-slope-groups]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The points are (0, 1), (1, 2) and (2, 6). The best line has the slope 2.5 and goes through the mean of all points. What is its height at $x = 1$?",
+          "number": 3,
+          "hint": "The mean of the places is 1. What is the mean of the heights?",
+          "why": "(1 + 2 + 6) ÷ 3 = 3. The line is $0.5 + 2.5x$."
+        },
+        {
+          "ask": "A line is fitted to 10 points. How many coordinates does the vector b of the heights have?",
+          "number": 10,
+          "hint": "One for each measured height.",
+          "why": "Each point gives one equation, so one row of the matrix and one number in b."
+        },
+        {
+          "ask": "What does a least squares line make as small as possible?",
+          "options": [
+            "The sum of the squared upright distances",
+            "The sum of the squared distances square to the line",
+            "The number of points beside the line"
+          ],
+          "right": 0,
+          "why": [
+            "These are the differences between measured and calculated heights, the coordinates of the error.",
+            "That is another method, for when both values have errors.",
+            "The best line may go through none of the points."
+          ]
+        },
+        {
+          "ask": "The best line goes through two points with different $x$. How large is the sum of squares?",
+          "options": [
+            "0",
+            "More than 0",
+            "That depends on the slope"
+          ],
+          "right": 0,
+          "why": [
+            "A line can meet two points exactly: two equations, two unknowns.",
+            "Only from three points on can something be left over.",
+            "A steep line meets both as well."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The points are (0, 0), (1, 3) and (2, 0). The best line is level, at the height 1. What is the sum of squares?",
+          "number": 6,
+          "hint": "The distances are 1, 2 and 1.",
+          "why": "1 + 4 + 1 = 6."
+        },
+        {
+          "ask": "A level line $y = c$ is fitted to the heights 4, 5 and 9. What is $c$?",
+          "number": 6,
+          "before": "$c =$",
+          "hint": "There is a single column, (1, 1, 1).",
+          "why": "$\\frac{4 + 5 + 9}{3} = 6$: the projection onto (1, 1, 1) gives the mean."
+        },
+        {
+          "ask": "The places are −1, 0 and 1, the heights 1, 2 and 6. Since the places add up to 0, the slope is $\\frac{\\sum xy}{\\sum x^2}$. What is it?",
+          "number": 2.5,
+          "hint": "Above: −1 · 1 + 0 · 2 + 1 · 6.",
+          "why": "5 ÷ 2 = 2.5."
+        },
+        {
+          "ask": "Can the parabola $y = c + mx + qx^2$ be fitted with the normal equations?",
+          "options": [
+            "Yes, with a third column for $x^2$",
+            "No, because it isn't straight",
+            "Only if all points lie on it"
+          ],
+          "right": 0,
+          "why": [
+            "The unknowns $c$, $m$ and $q$ are only multiplied by known numbers and added.",
+            "The curve is bent, but the equations for the unknowns are linear.",
+            "Then nothing would be left over, and no method for a best fit would be needed."
+          ]
+        },
+        {
+          "ask": "A line $c + mx$ is fitted by least squares. Why do the errors above and below it add up to 0?",
+          "options": [
+            "The error is square to the column (1, 1, …, 1)",
+            "As many points lie above the line as below",
+            "The line goes through the first and the last point"
+          ],
+          "right": 0,
+          "why": [
+            "The dot product with this column is the sum of all errors, and it is 0.",
+            "The numbers of points can differ: one far above can balance two a little below.",
+            "The best line needn't go through any of the points."
+          ]
+        },
+        {
+          "ask": "The places are 0, 1 and 2, the heights 1, 1 and 5. The slope of the best line is half the difference between the last and the first height. What is it?",
+          "number": 2,
+          "hint": "5 − 1, halved.",
+          "why": "4 ÷ 2 = 2. The middle point shifts the line up or down, and doesn't tilt it here."
+        }
+      ],
+      "keep": "Fitting a line is a projection: the measured heights are one point in space, and the line gives its shadow.",
+      "sources": [
+        "D. Margalit, J. Rabinoff, Interactive Linear Algebra (Georgia Institute of Technology), section 6.5: The Method of Least Squares",
+        "G. Strang, Linear Algebra 18.06, MIT OpenCourseWare, lecture 16: Projection matrices and least squares"
+      ]
+    },
+    {
+      "id": "least-upright",
+      "title": "Making arrows stand square",
+      "about": "Push a crooked box straight, and its volume stays",
+      "minutes": 6,
+      "plain": "Gram-Schmidt process",
+      "also": [
+        "orthogonalization",
+        "orthonormal basis",
+        "qr decomposition",
+        "qr factorization",
+        "orthogonal basis",
+        "graham schmidt",
+        "orthogonal matrix"
+      ],
+      "needs": [
+        "least-nearest",
+        "spaces-other-grid"
+      ],
+      "guess": {
+        "ask": "A stack of cards stands crooked. You push it straight. What happens to its volume?",
+        "options": [
+          "It gets larger",
+          "It stays the same",
+          "It gets smaller"
+        ],
+        "right": 1,
+        "then": "Each card only slides over the one below. The base and the height stay, so the volume does too."
+      },
+      "move": {
+        "visual": "engineering-math-least-upright",
+        "say": "Three arrows make a crooked box. [b:b] can slide along [a:a], and [c:c] along the floor of the box. The small circles show where they stand straight.",
+        "tasks": [
+          {
+            "check": "first",
+            "ask": "Slide [b:b] until it stands square to [a:a].",
+            "done": "[b:b] is (2, 1, −2) now. At the beginning it was (4, 5, 2), and $2\\a{a}$ was taken off: its shadow on [a:a]."
+          },
+          {
+            "check": "second",
+            "ask": "Slide [c:c] until it is square to both.",
+            "done": "All three dot products are 0. Here the box is even a cube with the side 3. Its volume has been 27 all along."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "To make $\\b{\\vec{b}}$ square to $\\a{\\vec{a}}$, take off its shadow on $\\a{\\vec{a}}$. To make $\\c{\\vec{c}}$ square to both, take off its shadow on $\\a{\\vec{a}}$ and its shadow on the new $\\b{\\vec{b}'}$. This is the **Gram-Schmidt process**.",
+          "The new arrows span the same as the old ones: each step takes off only multiples of arrows that are there already.",
+          "What it is good for: on a square grid each coordinate can be calculated alone, by one projection. And $A^T A$ has zeros everywhere but on its diagonal, so the normal equations fall apart into single ones."
+        ],
+        "formula": [
+          "\\b{\\vec{b}'} = \\b{\\vec{b}} - \\frac{\\a{\\vec{a}} \\cdot \\b{\\vec{b}}}{\\a{\\vec{a}} \\cdot \\a{\\vec{a}}} \\, \\a{\\vec{a}}",
+          "\\b{\\matrix{4 \\\\ 5 \\\\ 2}} - \\frac{18}{9} \\a{\\matrix{1 \\\\ 2 \\\\ 2}} = \\b{\\matrix{2 \\\\ 1 \\\\ -2}}",
+          "\\c{\\matrix{5 \\\\ 1 \\\\ 1}} - \\frac{9}{9} \\a{\\matrix{1 \\\\ 2 \\\\ 2}} - \\frac{9}{9} \\b{\\matrix{2 \\\\ 1 \\\\ -2}} = \\c{\\matrix{2 \\\\ -2 \\\\ 1}}"
+        ],
+        "more": [
+          "In general the result is a box with right angles, not a cube. If each arrow is then divided by its length, they are **orthonormal**. Written as matrices this is the factorization $A = QR$. Computers find $Q$ and $R$ in other ways, which rounding errors harm less."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "$\\vec{a} = (1, 1)$ and $\\vec{b} = (3, 1)$. The shadow of $\\vec{b}$ on $\\vec{a}$ is taken off. What is the first coordinate of what is left?",
+          "number": 1,
+          "hint": "$\\vec{a} \\cdot \\vec{b} = 4$ and $\\vec{a} \\cdot \\vec{a} = 2$.",
+          "why": "$(3, 1) - 2 \\cdot (1, 1) = (1, -1)$, and this is square to $(1, 1)$."
+        },
+        {
+          "ask": "$\\vec{b}$ was made square to $\\vec{a}$ and is called $\\vec{b}'$ now. Which shadows are taken off $\\vec{c}$ next?",
+          "options": [
+            "Those on $\\vec{a}$ and on $\\vec{b}'$",
+            "Those on $\\vec{a}$ and on the old $\\vec{b}$",
+            "Only the one on $\\vec{b}'$"
+          ],
+          "right": 0,
+          "why": [
+            "$\\vec{a}$ and $\\vec{b}'$ are square to each other, so the two shadows don't disturb each other.",
+            "The old $\\vec{b}$ has a part along $\\vec{a}$, which would be taken off a second time.",
+            "Then $\\vec{c}$ could still have a part along $\\vec{a}$."
+          ]
+        },
+        {
+          "ask": "A crooked box is pushed straight, as a stack of cards. Its edges are at right angles then, and 2, 3 and 4 long. What was the volume of the crooked box?",
+          "number": 24,
+          "hint": "The volume stays when layers slide.",
+          "why": "2 · 3 · 4 = 24, before and after."
+        },
+        {
+          "ask": "$\\vec{b}$ is a multiple of $\\vec{a}$. What is left of it when its shadow on $\\vec{a}$ is taken off?",
+          "options": [
+            "The zero arrow",
+            "$\\vec{b}$ itself",
+            "An arrow square to $\\vec{a}$, as long as $\\vec{b}$"
+          ],
+          "right": 0,
+          "why": [
+            "$\\vec{b}$ is its own shadow then. The process shows in this way that the arrows are dependent.",
+            "That is so when $\\vec{b}$ is square to $\\vec{a}$.",
+            "All of $\\vec{b}$ lies along $\\vec{a}$, so there is no part square to it."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many times $\\vec{a} = (1, 2, 2)$ has to be taken off $\\vec{b} = (3, 0, 3)$, so that the rest is square to $\\vec{a}$?",
+          "number": 1,
+          "hint": "3 + 0 + 6 above, 1 + 4 + 4 below.",
+          "why": "9 ÷ 9 = 1. The rest is (2, −2, 1)."
+        },
+        {
+          "ask": "$(1, 1)$ and $(1, -1)$ are square to each other. How many times $(1, 1)$ is in $(8, 2)$, if the rest is a multiple of $(1, -1)$?",
+          "number": 5,
+          "hint": "One projection is enough: 8 + 2 above, 1 + 1 below.",
+          "why": "10 ÷ 2 = 5. And (8 − 2) ÷ 2 = 3 of the other: 5 · (1, 1) + 3 · (1, −1) = (8, 2)."
+        },
+        {
+          "ask": "$\\vec{q} = (0.6, 0.8)$ has the length 1. How long is the shadow of $(5, 5)$ on it?",
+          "number": 7,
+          "hint": "With length 1 the dot product is enough.",
+          "why": "0.6 · 5 + 0.8 · 5 = 3 + 4 = 7."
+        },
+        {
+          "ask": "The columns of $Q$ are square to each other, and each has the length 1. What is $Q^T Q$?",
+          "options": [
+            "The matrix with 1 on the diagonal and 0 elsewhere",
+            "The matrix with 1 everywhere",
+            "$Q$ itself"
+          ],
+          "right": 0,
+          "why": [
+            "Each column times itself gives 1, and times another one 0.",
+            "The numbers beside the diagonal are dot products of different columns, and these are 0.",
+            "$Q^T Q$ holds the dot products of the columns, not the columns."
+          ]
+        },
+        {
+          "ask": "The Gram-Schmidt process is used on two arrows that span a plane. What do the new arrows span?",
+          "options": [
+            "The same plane",
+            "A plane square to it",
+            "The whole space"
+          ],
+          "right": 0,
+          "why": [
+            "Only multiples of arrows in the plane are taken off.",
+            "The new arrows are square to each other, not to the plane.",
+            "Two arrows can't span more than a plane."
+          ]
+        },
+        {
+          "ask": "Why are columns that are square to each other useful for least squares?",
+          "options": [
+            "Each unknown can be calculated alone",
+            "The error is always 0 then",
+            "Fewer measurements are needed"
+          ],
+          "right": 0,
+          "why": [
+            "$A^T A$ has only zeros beside its diagonal, so each equation has one unknown.",
+            "The error depends on how far b is from the span, and the span stays the same.",
+            "How the columns stand doesn't change how many unknowns there are."
+          ]
+        }
+      ],
+      "keep": "Take off an arrow's shadows on arrows that are already square to each other, and what is left stands square to them all.",
+      "sources": [
+        "D. Margalit, J. Rabinoff, Interactive Linear Algebra (Georgia Institute of Technology), section 6.4: Orthogonal Sets",
+        "G. Strang, Linear Algebra 18.06, MIT OpenCourseWare, lecture 17: Orthogonal matrices and Gram-Schmidt"
+      ]
+    },
+    {
+      "id": "least-alike",
+      "title": "When two columns say the same",
+      "about": "Walk along a valley where quite other amounts fit as well",
+      "minutes": 6,
+      "plain": "Collinearity",
+      "also": [
+        "multicollinearity",
+        "ill-conditioned",
+        "condition number",
+        "unstable coefficients",
+        "correlated predictors",
+        "near singular matrix",
+        "ridge regression"
+      ],
+      "needs": [
+        "least-right-angle",
+        "spaces-one-too-many"
+      ],
+      "guess": {
+        "ask": "Two thermometers hang side by side and show almost the same. From both, a formula with a factor for each calculates the hours of sun. The formula fits well. What do the two factors say?",
+        "options": [
+          "Which of the two thermometers counts more",
+          "Little: quite other factors could fit as well",
+          "That both count the same"
+        ],
+        "right": 1,
+        "then": "What one factor loses, the other can make up for. So only what both do together is known well."
+      },
+      "move": {
+        "visual": "engineering-math-least-valley",
+        "say": "An amount of a [a:first column] plus an amount of a [b:second] should give the measured values. Pull the [e:point] to change both amounts. The greener the place, the better the fit.",
+        "tasks": [
+          {
+            "check": "far",
+            "ask": "Pull the point more than one step away. Keep the sum of squares at 1 or less.",
+            "done": "Other amounts, and still no value is missed by more than 1."
+          },
+          {
+            "check": "jump",
+            "ask": "Raise the third measured value from 5 to 6. Pull the point to the new [d:best place].",
+            "done": "One value changed by 1, and the best amounts went from (1, 1) to (0, 2)."
+          },
+          {
+            "check": "line",
+            "ask": "Choose \"The same\". Find amounts that miss nothing, one of them below 0.",
+            "done": "Each place on the [d:green line] misses nothing. These data can't tell which one it was."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "If two columns are nearly multiples of each other, the map is a long valley. The fit can be good, but each amount alone is uncertain: this is **collinearity**.",
+          "It shows in $A^T A$. Its determinant is small for its entries with the \"Similar\" columns: 9 · 14 − 11 · 11 = 5. For the columns called \"Different\" it is 81, and the same change of a value by 1 moves the amounts only from (1, 1) to about (1.22, 0.78).",
+          "If the columns are the same, each pair with $x_1 + x_2 = 2$ fits. The determinant is 0 then, and the normal equations have endlessly many solutions."
+        ],
+        "formula": [
+          "A = \\matrix{1 & 1 \\\\ 2 & 2 \\\\ 2 & 3}, \\quad A^T A = \\matrix{9 & 11 \\\\ 11 & 14}",
+          "\\a{x_1} + \\b{x_2} \\text{: known well}",
+          "\\a{x_1} - \\b{x_2} \\text{: known badly}"
+        ],
+        "more": [
+          "The rings on the map are where the sum of squares is 1, 4 and 16 above its least value. That the sum is known well and the difference badly holds for columns of about the same size. The numbers are made up, and small enough to follow by hand.",
+          "What helps: measure where the two columns differ, leave one of them out, or ask for small amounts as well, which is called regularization. For values like those measured before, the formula can be used all the same."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The columns are $(1, 2, 2)$ and $(2, 4, 4)$. What is the determinant of $A^T A$?",
+          "number": 0,
+          "hint": "The second column is twice the first.",
+          "why": "9 · 36 − 18 · 18 = 0. With dependent columns it is always 0."
+        },
+        {
+          "ask": "Both columns of $A$ are the same, and the amounts 1 and 1 fit exactly. The first amount is set to 5. What must the second be, so that it still fits?",
+          "number": -3,
+          "hint": "Only the sum of the two counts.",
+          "why": "5 + (−3) = 2, the same sum as 1 + 1."
+        },
+        {
+          "ask": "A formula for the price of a flat uses its area in square meters and also its area in square feet. What goes wrong?",
+          "options": [
+            "The two factors aren't determined",
+            "The prices it gives are all wrong",
+            "Nothing, more columns are always better"
+          ],
+          "right": 0,
+          "why": [
+            "One column is a multiple of the other, so endlessly many pairs of factors give the same prices.",
+            "The prices can fit as well as with one of the two. The factors are what can't be told.",
+            "The second area says nothing that the first doesn't say."
+          ]
+        },
+        {
+          "ask": "Two columns are almost the same. What is still known well?",
+          "options": [
+            "What both give together",
+            "Which of them has the larger factor",
+            "Each factor alone"
+          ],
+          "right": 0,
+          "why": [
+            "Along the valley the calculated values hardly change.",
+            "A small change of the data can turn that around.",
+            "What one loses, the other makes up for."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The second column is 3 times the first. The amounts $(4, 0)$ fit best. $(1, x_2)$ fits as well. What is $x_2$?",
+          "number": 1,
+          "before": "$x_2 =$",
+          "hint": "One of the second column does as much as three of the first.",
+          "why": "1 + 3 · 1 = 4."
+        },
+        {
+          "ask": "What is the determinant of $\\matrix{9 & 11 \\\\ 11 & 14}$? It belongs to two columns that are almost the same.",
+          "number": 5,
+          "hint": "9 · 14 = 126.",
+          "why": "126 − 121 = 5. That is small beside 126."
+        },
+        {
+          "ask": "The columns of $A$ are $(1, 1)$ and $(1, 2)$. What is the determinant of $A^T A$?",
+          "number": 1,
+          "hint": "$A^T A = \\matrix{2 & 3 \\\\ 3 & 5}$.",
+          "why": "2 · 5 − 3 · 3 = 1."
+        },
+        {
+          "ask": "A table has a column of ones, a column with 1 for summer and 0 for the rest of the year, and a column with 0 for summer and 1 for the rest. What is wrong?",
+          "options": [
+            "The last two columns add up to the first",
+            "Columns mustn't contain zeros",
+            "Nothing, all three are needed"
+          ],
+          "right": 0,
+          "why": [
+            "The three are dependent, so the factors aren't determined. Leave one out.",
+            "Zeros are fine in a column.",
+            "One of them can be left out, and the other two still reach the same."
+          ]
+        },
+        {
+          "ask": "Two columns are almost the same, and the factors of the fit are uncertain. What helps most to know each factor?",
+          "options": [
+            "Measure cases where the two columns differ",
+            "Calculate with more digits",
+            "Measure the same cases once more, a single time"
+          ],
+          "right": 0,
+          "why": [
+            "Only there can one see which of the two makes the difference.",
+            "The digits are not the trouble: scatter in the measured values moves the factors.",
+            "One more round of the same cases tells little about where the two columns differ."
+          ]
+        },
+        {
+          "ask": "A fit with two nearly equal columns gives the factors 8 and −6. What is a careful reading?",
+          "options": [
+            "Together they act like about 2",
+            "The second one surely has an opposite effect",
+            "The fit must be wrong"
+          ],
+          "right": 0,
+          "why": [
+            "With nearly equal columns it is the sum of the factors that is known well.",
+            "The minus can come from a little scatter in the data.",
+            "The fit can be good. The two large factors make up for each other."
+          ]
+        }
+      ],
+      "keep": "If two columns say nearly the same, the fit can be good, but how much each of them does is hardly known.",
+      "sources": [
+        "G. Strang, Linear Algebra 18.06, MIT OpenCourseWare, lecture 16: Projection matrices and least squares",
+        "Penn State, STAT 501 Regression Methods, lesson 12: Multicollinearity and Other Regression Pitfalls"
+      ]
+    }
+  ]
+}
