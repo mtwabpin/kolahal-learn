@@ -1,0 +1,311 @@
+{
+  "id": "moving-machines",
+  "title": "Dynamics for machines",
+  "about": "Cranks, rolling wheels, planetary gears, balance, and a speed that holds itself",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "moving-crank-piston",
+      "title": "Crank and piston",
+      "about": "Turn a crank and find where the piston is fastest",
+      "minutes": 6,
+      "guess": {
+        "ask": "A crank turns evenly and moves a piston to and fro. After a quarter turn from the far end, where is the piston?",
+        "options": [
+          "Exactly halfway",
+          "More than halfway",
+          "Less than halfway"
+        ],
+        "right": 1,
+        "then": "The crank alone would bring it halfway. The slanted rod pulls it in a little more."
+      },
+      "move": {
+        "visual": "engineering-moving-crank-piston",
+        "say": "Turn the crank by the [e:point]. The curves are for a whole turn at 3000 turns a minute. Above zero, the piston moves or is pushed toward the crank.",
+        "tasks": [
+          { "check": "quarter", "ask": "Turn the crank to 90°.", "done": "At 90° the piston has gone 59 mm of 100: more than half." },
+          { "check": "fastest", "ask": "Find where the piston is fastest.", "done": "At 73°, before the quarter turn, and at 287° on the way back. Crank and rod are nearly at a right angle there." },
+          { "check": "long", "ask": "Make the rod as long as it goes, and look again.", "done": "At 79°, and at 281° on the way back. The longer the rod, the closer it comes to a plain sine." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The far end is called **top dead center**: the piston stands still there and turns back. From there it has gone the way $s$ when the crank has turned by $\\theta$. The crank has the radius $r$ and the rod the length $l$.",
+          "The derivative of $s$ is the [a:speed], with the angular speed $\\omega$ of the crank. Once more, and you have the [c:acceleration]. It is largest at the top, where the speed is zero."
+        ],
+        "formula": [
+          "s = r + l - r \\cos \\theta - \\sqrt{l^2 - r^2 \\sin^2 \\theta}",
+          "\\a{v} \\approx r \\omega \\left( \\sin \\theta + \\frac{r}{2l} \\sin 2\\theta \\right)",
+          "\\c{a}_\\text{top} = r \\omega^2 \\left( 1 + \\frac{r}{l} \\right)"
+        ],
+        "terms": [
+          ["Stroke", "The whole way of the piston, $2r$"]
+        ],
+        "more": [
+          "Here $r$ is 50 mm. The second line leaves out what is small when $l$ is 3 or more times $r$. At 3000 turns a minute the acceleration at the top is about 6.6 km/s², or 670 times $g$. That force shakes an engine. Engines with several cylinders are built so that much of it cancels."
+        ]
+      },
+      "questions": [
+        { "ask": "The crank of an engine has a radius of 45 mm. How long is the stroke of its piston?", "number": 90, "unit": "mm", "hint": "From one dead center to the other.", "why": "2 · 45 mm = 90 mm. The rod's length doesn't matter for it." },
+        { "ask": "A crank has a radius of 50 mm, and its rod is 130 mm long. How far has the piston gone from the top when the crank has turned by 90°?", "number": 60, "unit": "mm", "hint": "$s = r + l - \\sqrt{l^2 - r^2}$", "why": "$\\sqrt{130^2 - 50^2} = 120$, and 180 mm − 120 mm = 60 mm." },
+        { "ask": "Where is the force that speeds the piston up or slows it down largest?", "options": ["At the top, where the piston turns back", "Where the piston is fastest", "Halfway between the two ends"], "right": 0, "why": ["The acceleration is largest there, and the force goes with it.", "At its greatest speed the piston is neither sped up nor slowed down.", "Near the middle it is fast, and the acceleration is small."] },
+        { "ask": "A piston has a stroke of 0.10 m, and the crank makes 50 turns each second. What is its average speed?", "number": 10, "unit": "m/s", "hint": "In each turn it goes the stroke twice.", "why": "2 · 0.10 m · 50 per second = 10 m/s." }
+      ],
+      "practice": [
+        { "ask": "A crank has a radius of 70 mm and a rod of 250 mm. How far is the piston from the top when the crank stands at 90°?", "number": 80, "unit": "mm", "hint": "$s = r + l - \\sqrt{l^2 - r^2}$", "why": "$\\sqrt{62\\,500 - 4900} = 240$, and 320 mm − 240 mm = 80 mm." },
+        { "ask": "An engine has a stroke of 80 mm and turns 6000 times a minute. What is the average speed of its pistons?", "number": 16, "unit": "m/s", "hint": "6000 a minute are 100 each second.", "why": "2 · 0.080 m · 100 per second = 16 m/s." },
+        { "ask": "With $\\theta = 90\\degree$ the piston is as fast as the crank pin. The crank has a radius of 40 mm and turns with 300 per second. How fast is the piston?", "number": 12, "unit": "m/s", "hint": "$v = r \\omega$", "why": "0.040 m · 300 per second = 12 m/s." },
+        { "ask": "A crank has r = 0.050 m and turns with 100 per second. The rod is 0.20 m long. How large is the acceleration of the piston at the top? $a = r \\omega^2 \\left( 1 + \\frac{r}{l} \\right)$", "number": 625, "unit": "m/s²", "hint": "$r \\omega^2 = 500$ m/s²", "why": "500 m/s² · 1.25 = 625 m/s²." },
+        { "ask": "An engine runs twice as fast. What happens to the largest acceleration of its pistons?", "options": ["It is 4 times as large", "It is twice as large", "It stays the same"], "right": 0, "why": ["It goes with $\\omega^2$. That is what limits how fast an engine may turn.", "The speed doubles. The acceleration goes with the square.", "The pistons have to turn back in half of the time, from twice the speed."] },
+        { "ask": "Why does a piston press sideways on the wall of its cylinder?", "options": ["Because the rod pulls and pushes at an angle", "Because of its weight only", "Because the gas presses it sideways"], "right": 0, "why": ["The part of the rod's force across the cylinder has to be held by the wall. A longer rod makes it smaller.", "It does so in an upright cylinder too.", "The gas presses on its end, along the cylinder."] }
+      ],
+      "keep": "A crank turns a circle into a to and fro. The rod's angle makes it uneven.",
+      "sources": [
+        "R. L. Norton, Design of Machinery, chapters on position analysis and on engine dynamics",
+        "R. C. Hibbeler, Engineering Mechanics: Dynamics, chapter on planar kinematics of a rigid body"
+      ]
+    },
+    {
+      "id": "moving-instant-center",
+      "title": "The point that stands still",
+      "about": "Search a rolling wheel for its slowest point",
+      "minutes": 5,
+      "guess": {
+        "ask": "A train goes at 30 m/s. Is there a part of its wheels that moves backward at this moment?",
+        "options": [
+          "No, the whole train moves forward",
+          "Yes, the rear half of each wheel",
+          "Yes, a part below the top of the rail"
+        ],
+        "right": 2,
+        "then": "A wheel turns around the point where it touches the rail. What is below that point goes backward."
+      },
+      "move": {
+        "visual": "engineering-moving-instant-center",
+        "say": "Move the [a:point] over the wheel. The arrow is its velocity while the train goes to the right at 30 m/s. The dashed line leads to the contact with the rail.",
+        "tasks": [
+          { "check": "twice", "ask": "Find the fastest point of the tread, the bright circle.", "done": "The top, at 60 m/s: twice as fast as the train." },
+          { "check": "still", "ask": "Find the point that stands still.", "done": "Where the wheel touches the rail. All other points turn around it, for this moment." },
+          { "check": "back", "ask": "Find a point that moves backward.", "done": "On the flange, below the contact. It moves against the train." }
+        ]
+      },
+      "name": {
+        "text": [
+          "At each moment, a flat motion is a turning around one point, the **instant center**. There the velocity is zero. All other [a:velocities] are at a right angle to the line from it and grow with the distance $d$.",
+          "To find it, take two points whose directions you know. Draw the lines at a right angle to their velocities. They meet in the instant center."
+        ],
+        "formula": [
+          "\\a{v} = \\omega \\cdot \\e{d}",
+          "\\text{rolling: } \\omega = \\frac{\\a{v}_\\text{axle}}{R}"
+        ],
+        "terms": [
+          ["$\\omega$", "Angular speed in radians per second, the same for all points"]
+        ],
+        "more": [
+          "The instant center moves on: in the next moment another point of the wheel touches the rail. The velocity of the point there is zero, but its acceleration isn't, so the rule holds for velocities and not for accelerations. The flange is drawn larger than it is: real ones reach about 3 cm below the top of the rail. Followed over time, a point of the rim draws the cycloid of \"A point with two rules\"."
+        ]
+      },
+      "questions": [
+        { "ask": "A car drives at 20 m/s. How fast is the top of its tires over the ground?", "number": 40, "unit": "m/s", "hint": "The top is twice as far from the contact as the axle.", "why": "2 · 20 m/s = 40 m/s." },
+        { "ask": "A ladder slides down a wall: its top moves down, its foot moves away. Where is its instant center?", "options": ["Level with the top and right above the foot", "In the corner between wall and floor", "In the middle of the ladder"], "right": 0, "why": ["The line at a right angle to the top's velocity is level, that of the foot is upright. They meet there.", "From there the velocities would not be at right angles to the lines.", "The middle of the ladder moves too."] },
+        { "ask": "A wheel of radius 0.30 m rolls at 6.0 m/s. How fast is the front point of its rim, level with the axle? Round to one decimal.", "number": 8.5, "within": 0.05, "unit": "m/s", "hint": "Its distance from the contact is $\\sqrt{2} \\cdot 0.30$ m.", "why": "$\\omega = 20$ per second, and $20 \\cdot 0.424 = 8.5$ m/s, pointing down and forward." },
+        { "ask": "A car brakes so hard that its wheels are locked and slide. Where is the instant center of a wheel?", "options": ["There is none: all points have the same velocity", "At the contact with the road", "At the axle"], "right": 0, "why": ["The wheel doesn't turn. One can say that the center is infinitely far away.", "That is so only when it rolls. Now this point slides over the road.", "The axle moves with the car."] }
+      ],
+      "practice": [
+        { "ask": "A wheel of radius 0.30 m rolls at 15 m/s. How large is its angular speed?", "number": 50, "unit": "per second", "hint": "$\\omega = v \\div R$", "why": "15 m/s ÷ 0.30 m = 50 per second." },
+        { "ask": "A ladder leans at a wall: its foot is 3.0 m from the wall, its top 4.0 m high. The foot slides away at 1.0 m/s. How fast does the top slide down?", "number": 0.75, "unit": "m/s", "hint": "The instant center is 4.0 m above the foot and 3.0 m beside the top.", "why": "$\\omega = 1.0 \\div 4.0 = 0.25$ per second, and $0.25 \\cdot 3.0 = 0.75$ m/s." },
+        { "ask": "A train goes at 46 m/s on wheels with a radius of 46 cm. The flange reaches 3.0 cm below the rail's top. How fast does its lowest point move backward?", "number": 3, "unit": "m/s", "hint": "$\\omega = 46 \\div 0.46$", "why": "$\\omega = 100$ per second, and $100 \\cdot 0.030 = 3.0$ m/s." },
+        { "ask": "The rod of an engine has its instant center 0.80 m from the crank pin and 0.60 m from the piston. The pin moves at 6.0 m/s. How fast is the piston?", "number": 4.5, "unit": "m/s", "hint": "Both turn with the same angular speed around this point.", "why": "$\\omega = 6.0 \\div 0.80 = 7.5$ per second, and $7.5 \\cdot 0.60 = 4.5$ m/s." },
+        { "ask": "A tracked vehicle drives forward. How fast does the part of the track on the ground move?", "options": ["Not at all", "As fast as the vehicle", "Twice as fast as the vehicle"], "right": 0, "why": ["It lies on the ground like a road that is laid out. The upper part goes forward at twice the speed.", "Then it would slide over the ground.", "That is the upper part of the track."] },
+        { "ask": "Two points of a plate have velocities that are parallel, equally long and point the same way. How does the plate move?", "options": ["It slides without turning", "It turns around the middle between them", "It stands still"], "right": 0, "why": ["The lines at right angles to them never meet, or are the same line. Equal velocities mean no turning.", "Then the two velocities would point in opposite directions.", "Its points have a velocity, so it moves."] }
+      ],
+      "keep": "A rolling wheel turns, for each moment, around the point where it touches the ground.",
+      "sources": [
+        "R. C. Hibbeler, Engineering Mechanics: Dynamics, chapter on planar kinematics of a rigid body, on the instantaneous center of zero velocity",
+        "J. L. Meriam, L. G. Kraige, Engineering Mechanics: Dynamics, chapter on plane kinematics of rigid bodies"
+      ]
+    },
+    {
+      "id": "moving-planets",
+      "title": "Gears with planets",
+      "about": "Hold one of three, and get another gear",
+      "minutes": 6,
+      "guess": {
+        "ask": "Sun, carrier and ring: a planetary gear has three parts that can turn. How do you get another ratio from it?",
+        "options": [
+          "Put in other gears",
+          "Hold another of the three parts",
+          "It has only one ratio"
+        ],
+        "right": 1,
+        "then": "The same teeth give a slow gear, a fast one and a reverse, depending on what is held."
+      },
+      "move": {
+        "visual": "engineering-moving-planets",
+        "say": "Go around with the [b:point]. The [b:sun] has 20 teeth, each planet 20 and the [d:ring] 60. The [a:carrier] is the cross that joins the planets.",
+        "tasks": [
+          { "check": "slow", "ask": "The ring is held. Turn the sun twice.", "done": "The carrier made half a turn, the same way round: 4 to 1." },
+          { "check": "back", "ask": "Hold the carrier, and turn the sun once.", "done": "The ring goes backward, by a third of a turn: a reverse gear." },
+          { "check": "fast", "ask": "Hold the sun, and turn the carrier once.", "done": "The ring makes 1⅓ turns. Now the gear is a fast one." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Sit on the [a:carrier] and look. From there the planets only turn in place, and [b:sun] and [d:ring] are a plain gear train. Gears that mesh pass the same number of teeth, as in \"Gears: far or strong\", and the planets turn the direction around.",
+          "So take the carrier's turns away from both. That is the first line, with $n$ for turns and $z$ for teeth. Set the held one to zero, and you have the ratio."
+        ],
+        "formula": [
+          "\\frac{\\d{n_R} - \\a{n_C}}{\\b{n_S} - \\a{n_C}} = -\\frac{\\b{z_S}}{\\d{z_R}}",
+          "\\text{ring held: } \\frac{\\b{n_S}}{\\a{n_C}} = 1 + \\frac{\\d{z_R}}{\\b{z_S}}"
+        ],
+        "terms": [
+          ["Teeth", "To fit in: $z_R = z_S + 2 z_P$"],
+          ["Torque", "What is lost in turns is won in torque, apart from friction"]
+        ],
+        "more": [
+          "The first line is called Willis' equation. The part that is held has to bear a torque too. Automatic gearboxes hold and join the parts with brakes and clutches. In the usual three-speed hub of a bicycle the sun always stands still, and a clutch changes what the chain drives. Each planet carries only a share of the load, so such gears are small for what they carry."
+        ]
+      },
+      "questions": [
+        { "ask": "A planetary gear has a sun with 24 teeth and a ring with 72, which is held. How many times does the sun turn for one turn of the carrier?", "number": 4, "unit": "times", "hint": "$1 + \\frac{z_R}{z_S}$", "why": "1 + 72 ÷ 24 = 4." },
+        { "ask": "The sun has 24 teeth and the ring 72. How many teeth does each planet have?", "number": 24, "unit": "teeth", "hint": "Across the ring lie the sun and two planets.", "why": "(72 − 24) ÷ 2 = 24." },
+        { "ask": "You want the output to turn against the input. Which part do you hold?", "options": ["The carrier", "The ring", "The sun"], "right": 0, "why": ["Then the planets only turn in place and turn the direction around.", "Sun and carrier turn the same way then.", "Carrier and ring turn the same way then."] },
+        { "ask": "What happens if sun and ring are joined, so that both turn equally fast?", "options": ["All of it turns as one piece", "The carrier stands still", "The teeth lock, and nothing turns"], "right": 0, "why": ["The first line gives $n_C = n_S = n_R$. It is the direct gear, 1 to 1.", "For that, sun and ring would have to turn in opposite directions.", "They don't move against each other at all, so nothing blocks."] }
+      ],
+      "practice": [
+        { "ask": "A sun with 30 teeth turns 3000 times a minute. The ring has 90 teeth and is held. How often does the carrier turn in a minute?", "number": 750, "unit": "times", "hint": "$1 + \\frac{90}{30} = 4$", "why": "3000 ÷ 4 = 750." },
+        { "ask": "The same gear, 4 to 1, gets 10 N·m at the sun. How large is the torque at the carrier, if friction is left out?", "number": 40, "unit": "N·m", "hint": "The power, torque times angular speed, stays the same.", "why": "A quarter of the speed, four times the torque: 40 N·m. The ring's holder bears the other 30 N·m." },
+        { "ask": "A sun has 30 teeth, and each planet 18. How many teeth does the ring have?", "number": 66, "unit": "teeth", "hint": "$z_R = z_S + 2 z_P$", "why": "30 + 2 · 18 = 66." },
+        { "ask": "The carrier is held. The sun has 24 teeth and the ring 96. The sun turns 1200 times a minute. How often does the ring turn? Give a minus if it goes the other way.", "number": -300, "unit": "a minute", "hint": "$\\frac{n_R}{n_S} = -\\frac{z_S}{z_R}$", "why": "−1200 · 24 ÷ 96 = −300 a minute." },
+        { "ask": "Why does a planetary gear usually have three or more planets?", "options": ["They share the load between them", "Each planet makes the gear ratio larger", "With one planet the ring would turn backward"], "right": 0, "why": ["More teeth are in contact at the same time, and the forces on the axles in the middle cancel.", "The number of planets isn't in the ratio at all.", "The direction is the same with one planet or with five."] },
+        { "ask": "The teeth of the planets are counted wrong, but those of sun and ring are right. What about the ratio you work out?", "options": ["It is right anyway", "It is too large", "It is too small"], "right": 0, "why": ["Each planet passes on as many teeth as it gets. Its own number cancels.", "Only the teeth of sun and ring are in the formula.", "Only the teeth of sun and ring are in the formula."] }
+      ],
+      "keep": "In a planetary gear, which part you hold decides the ratio and the direction.",
+      "sources": [
+        "R. L. Norton, Design of Machinery, chapter on gear trains",
+        "R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, chapter on gears, on planetary gear trains"
+      ]
+    },
+    {
+      "id": "moving-balance",
+      "title": "Balancing a wheel",
+      "about": "Quiet two bearings with one weight",
+      "minutes": 7,
+      "guess": {
+        "ask": "A wide wheel is balanced: it rests in any position. Can it still shake when it turns?",
+        "options": [
+          "No, balanced is balanced",
+          "Yes, it can",
+          "Yes, every wheel shakes"
+        ],
+        "right": 1,
+        "then": "Two weights can balance at rest, and still pull at different ends of the axle when it turns."
+      },
+      "move": {
+        "visual": "engineering-moving-balance",
+        "say": "The drum has a [c:heavy spot]. Put the [a:weight] around it on the left, and along the axle on the right. The [d:green] forces are what the bearings have to hold.",
+        "tasks": [
+          { "check": "still", "ask": "On the left, put the weight where the pulls cancel.", "done": "Balanced at rest. But in motion one bearing pulls up, the other down." },
+          { "check": "faster", "ask": "Turn twice as fast, at 100 per second.", "done": "Four times the force. It grows with the square of the speed." },
+          { "check": "quiet", "ask": "On the right, move the weight until both are quiet.", "done": "In one plane with the heavy spot, nothing is left: balanced in motion too." }
+        ]
+      },
+      "name": {
+        "text": [
+          "To keep a mass $m$ on a circle takes the force $m r \\omega^2$, and the bearings have to give it. **Static balance**: the sum of all $m \\vec{r}$ is zero, so the center of mass is on the axle.",
+          "**Dynamic balance**: their moments along the axle, with the places $z$, add up to zero as well. If they don't, a pair of forces is left that turns with the drum and shakes it."
+        ],
+        "formula": [
+          "F = m r \\omega^2",
+          "\\text{static: } \\sum m \\vec{r} = 0",
+          "\\text{dynamic: } \\sum m \\vec{r} \\, z = 0 \\text{ too}"
+        ],
+        "terms": [
+          ["Two planes", "Any wobble of a stiff wheel can be cured with two weights, one in each of two planes"]
+        ],
+        "more": [
+          "That is why a car's wheel gets weights on the inner and the outer side of its rim. Real wheels have no single heavy spot. A machine measures the forces at both bearings and works out the two weights. The drum counts as stiff and its own weight is left out. Its turning is drawn far slower than it is."
+        ]
+      },
+      "questions": [
+        { "ask": "A stone of 20 g sticks in a tire, 0.30 m from the axle. The wheel turns with 100 per second. What force does it pull with?", "number": 60, "unit": "N", "hint": "$F = m r \\omega^2$", "why": "$0.020 \\cdot 0.30 \\cdot 100^2 = 60$ N. At rest it weighs 0.2 N." },
+        { "ask": "A wheel has 30 g too much at a radius of 0.20 m. A weight is fixed opposite to it, at 0.15 m. How heavy must it be for static balance?", "number": 40, "unit": "g", "hint": "$m r$ has to be the same on both sides.", "why": "30 g · 0.20 m ÷ 0.15 m = 40 g." },
+        { "ask": "Why is static balance enough for the thin wheel of a bicycle?", "options": ["All of its mass lies nearly in one plane", "It is lighter than a car's wheel", "It has spokes"], "right": 0, "why": ["Without a distance along the axle there is no moment that could make it wobble.", "A light wheel can wobble too, if it is wide.", "Spokes don't change the balance."] },
+        { "ask": "A wheel is out of balance and shakes a little at 50 km/h. How strong are the forces at 100 km/h?", "options": ["4 times as strong", "Twice as strong", "As strong as before"], "right": 0, "why": ["They go with the square of the speed.", "The speed comes in squared.", "The mass is the same, but it has to be held on its circle at twice the speed."] }
+      ],
+      "practice": [
+        { "ask": "A rotor turns 3000 times a minute, so with 314 per second. It has 1.0 g too much at a radius of 0.10 m. How large is the force? Round to one decimal.", "number": 9.9, "within": 0.06, "unit": "N", "hint": "$F = m r \\omega^2$, with 0.0010 kg.", "why": "$0.0010 \\cdot 0.10 \\cdot 314^2 = 9.9$ N, a thousand times its weight." },
+        { "ask": "Two equal pulls of 50 N point in opposite directions, 0.30 m apart along an axle. The bearings are 0.60 m apart. How large is the force on each bearing?", "number": 25, "unit": "N", "hint": "The two pairs have the same moment: $50 \\cdot 0.30 = B \\cdot 0.60$.", "why": "15 N·m ÷ 0.60 m = 25 N." },
+        { "ask": "A disk has 30 g too much in one place and 40 g too much a quarter turn farther, at the same radius. One weight at this radius is to balance both. How heavy is it?", "number": 50, "unit": "g", "hint": "Add the two as arrows at a right angle.", "why": "$\\sqrt{30^2 + 40^2} = 50$ g, opposite to their sum." },
+        { "ask": "A fan that is out of balance pulls at its bearing with 5.0 N. How many newtons is it when the fan turns three times as fast?", "number": 45, "unit": "N", "hint": "The force goes with $\\omega^2$.", "why": "9 · 5.0 N = 45 N." },
+        { "ask": "The laundry in a washing machine lies on one side of the drum. Why does the machine turn slowly again before it spins?", "options": ["To spread the laundry out", "To let the motor cool down", "To weigh the laundry"], "right": 0, "why": ["The forces have to stay small: spinning at ten times the speed would make the forces a hundred times as large.", "It has nothing to do with the heat.", "Some machines weigh it, but at the start, and not for this."] },
+        { "ask": "A wheel is balanced in motion. Is it also balanced at rest?", "options": ["Yes, always", "No, never", "Only if it is narrow"], "right": 0, "why": ["Dynamic balance asks for both: the sum of the pulls is zero, and that of their moments too.", "If the center of mass were off the axle, the wheel would shake when it turns.", "The width matters for the other direction: from balanced at rest to balanced in motion."] }
+      ],
+      "keep": "Balanced at rest isn't balanced in motion: the weights also have to match along the axle.",
+      "sources": [
+        "R. L. Norton, Design of Machinery, chapter on balancing",
+        "J. L. Meriam, L. G. Kraige, Engineering Mechanics: Dynamics, chapter on three-dimensional dynamics of rigid bodies"
+      ]
+    },
+    {
+      "id": "moving-governor",
+      "title": "A speed that holds itself",
+      "about": "Take the load off an engine, with and without balls",
+      "minutes": 7,
+      "guess": {
+        "ask": "A steam engine drives ten looms, and seven are switched off. How can it keep its speed by itself?",
+        "options": [
+          "It can't",
+          "Its own speed can close the valve",
+          "It always does"
+        ],
+        "right": 1,
+        "then": "Two balls turn with it. When it gets faster they swing out and close the valve."
+      },
+      "move": {
+        "visual": "engineering-moving-governor",
+        "say": "The curve is the [e:speed]. The [a:load] is what the engine has to drive. The balls swing out when it turns faster. With the governor on, they move the [d:valve].",
+        "tasks": [
+          { "check": "away", "ask": "With the governor off, take the load down to 20%.", "done": "The valve stays as it was: the engine gets faster and faster." },
+          { "check": "holds", "ask": "Switch the governor on.", "done": "It closes the valve to 20%. The speed settles above 300." },
+          { "check": "hunts", "ask": "Let it act as strongly as it can.", "done": "It always closes too far and opens too far. The speed never settles." }
+        ]
+      },
+      "name": {
+        "text": [
+          "What comes out, the [e:speed], acts back on what goes in, the [d:valve]. This is **feedback**, and it is negative: it works against each change. A thermostat and a cruise control do the same.",
+          "Here the valve opens in proportion to how far the speed $n$ is off. So a little difference has to stay, the **droop**. A larger gain $k$ makes it smaller. But balls and engine take time to follow. With too much gain they react too late and too much. That is **hunting**."
+        ],
+        "formula": [
+          "\\d{\\text{valve}} = \\frac{1}{2} - k \\cdot (\\e{n} - 300)",
+          "h = \\frac{g}{\\omega^2}"
+        ],
+        "terms": [
+          ["Second line", "How far the balls hang below their pivot when they turn with $\\omega$: the faster, the higher they get"]
+        ],
+        "more": [
+          "The engine in the drawing is a simple model with made-up numbers. James Watt used such governors on steam engines from 1788 on, and they were known from mills before. James Clerk Maxwell worked out in 1868 when they hunt. A controller that also adds up the error over time, with an integral, has no droop."
+        ]
+      },
+      "questions": [
+        { "ask": "An engine with a governor like this one gets a heavier load. What does its speed do in the end?", "options": ["It settles a little lower than before", "It settles exactly where it was", "It falls until the engine stops"], "right": 0, "why": ["The valve has to be open farther, and in proportion it is so only at a lower speed.", "Then the valve would be open as far as before, which isn't enough now.", "The governor opens the valve as the speed falls."] },
+        { "ask": "A governor opens the valve by 1% for each 0.50 turns a minute that are missing. The load rises by 20%. By how many turns a minute does the speed fall?", "number": 10, "unit": "a minute", "hint": "The valve has to open by 20%.", "why": "20 · 0.50 = 10 turns a minute." },
+        { "ask": "The speed of an engine with a governor swings up and down without an end. What helps?", "options": ["A smaller gain, or more damping", "A larger gain", "A valve that moves later"], "right": 0, "why": ["It reacts too strongly for how late it reacts.", "That makes the swings larger.", "The delay is what causes the swings, so more of it makes them worse."] },
+        { "ask": "Which of these works with feedback?", "options": ["A refrigerator that cools when it gets too warm inside", "A toaster that stops after two minutes", "A street lamp that is on from 8 p.m. to 6 a.m."], "right": 0, "why": ["What comes out, the temperature, decides what goes in.", "It doesn't look at the bread. It only counts time.", "It doesn't look at how dark it is. It only knows the time."] }
+      ],
+      "practice": [
+        { "ask": "The balls of a governor turn with 10 per second. How many centimeters do they hang below their pivot? $h = \\frac{g}{\\omega^2}$ with g = 9.81 m/s². Round to one decimal.", "number": 9.8, "within": 0.05, "unit": "cm", "hint": "$9.81 \\div 100$ is in meters.", "why": "0.098 m = 9.8 cm." },
+        { "ask": "The balls of a governor hang 20 cm below their pivot. How many centimeters is it when they turn twice as fast?", "number": 5, "unit": "cm", "hint": "$h$ goes with $\\frac{1}{\\omega^2}$.", "why": "20 cm ÷ 4 = 5 cm." },
+        { "ask": "An engine turns 312 times a minute without a load and 300 times with its full load. How large is its droop in percent of the speed at full load?", "number": 4, "unit": "%", "hint": "The difference, divided by the speed at full load.", "why": "12 ÷ 300 = 0.04 = 4%." },
+        { "ask": "A motor gives 20 N·m more than its load takes. All that turns has a moment of inertia of 4.0 kg·m². By how much does its angular speed grow each second?", "number": 5, "unit": "per second", "hint": "$\\tau = I \\cdot \\alpha$", "why": "$20 \\div 4.0 = 5.0$ per second, in each second." },
+        { "ask": "What does a heavy flywheel do for an engine with a governor?", "options": ["It makes the speed change more slowly", "It makes the engine stronger", "It takes the place of the governor"], "right": 0, "why": ["It gives the governor time to react. The droop stays the same.", "It stores energy and gives it back, but makes none.", "If the load stays smaller, the speed still runs away, only more slowly."] },
+        { "ask": "A cruise control holds 100 km/h on a level road and only 97 km/h on a long hill. What is it missing?", "options": ["A part that adds up the error over time", "A stronger engine", "A faster speedometer"], "right": 0, "why": ["As long as an error is left, its sum grows and opens the throttle farther, until no error is left.", "The engine isn't at its limit: the controller could ask for more.", "The speed on the hill is steady, so there is enough time to measure it."] }
+      ],
+      "keep": "Feedback acts against each change. Too much of it, too late, makes things swing.",
+      "sources": [
+        "J. C. Maxwell, On Governors, Proceedings of the Royal Society, 1868",
+        "K. J. Åström, R. M. Murray, Feedback Systems, chapter 1: Introduction"
+      ]
+    }
+  ]
+}
