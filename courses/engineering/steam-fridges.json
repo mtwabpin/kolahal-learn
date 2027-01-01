@@ -1,0 +1,985 @@
+{
+  "id": "steam-fridges",
+  "title": "Steam, fridges and heat pumps",
+  "about": "Steam tables as a picture, the steam plant as a loop, and the same loop run backward",
+  "level": "Engineering, years 1 and 2",
+  "lessons": [
+    {
+      "id": "steam-under-dome",
+      "title": "Under the dome: part water, part steam",
+      "about": "Carry water through its diagram and watch the cylinder",
+      "minutes": 5,
+      "plain": "Saturation dome and steam quality",
+      "also": [
+        "steam quality",
+        "dryness fraction",
+        "saturated steam",
+        "vapor dome",
+        "wet steam",
+        "two-phase region",
+        "critical point of water",
+        "saturated liquid",
+        "x in steam tables"
+      ],
+      "needs": [
+        "pv-work-area",
+        "heat-melting-boiling"
+      ],
+      "guess": {
+        "ask": "A closed tank at 100 °C holds water and steam. Half of the mass is steam. How much of the tank does the liquid fill?",
+        "options": [
+          "Less than a hundredth",
+          "About a tenth",
+          "Half"
+        ],
+        "right": 0,
+        "then": "It fills about 0.06% of the tank. Steam at 100 °C takes some 1600 times the room of its water, so nearly all the room is steam."
+      },
+      "move": {
+        "visual": "engineering-steam-dome",
+        "say": "One kilogram of water. Carry the [e:point]: it sets pressure and volume, and the piston below goes with it. Under the dome, [a:liquid] and [c:steam] are together.",
+        "tasks": [
+          {
+            "check": "half",
+            "ask": "Under the dome, make half of the mass steam.",
+            "done": "The dashed line ends at the liquid on the left and at the steam on the right. Both are in the cylinder now, at the same pressure and temperature."
+          },
+          {
+            "check": "room",
+            "ask": "Now let the liquid fill about half of the room.",
+            "done": "The two share the room, yet the liquid is heavier: it is denser than the steam above it."
+          },
+          {
+            "check": "around",
+            "ask": "Go from the liquid, left of the dome, to the steam on its right without entering the dome.",
+            "done": "The water never boiled. Above the dome it gets thinner bit by bit, and there is no moment when liquid turns to steam."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Under the dome, pressure and temperature go together: at 1 bar water boils at about 100 °C, at 100 bar at 311 °C. So these two don't say how much is steam yet. A third number does, the **quality** $x$: the share of the mass that is steam.",
+          "On the left edge all is [a:liquid] that is about to boil ($v_f$). On the right edge all is [c:steam] that is about to condense ($v_g$). In between, $x$ says how far along the dashed line the point is.",
+          "The edges meet at the **critical point**, 374 °C and 221 bar. Above it, liquid and steam can't be told apart."
+        ],
+        "formula": [
+          "x = \\frac{\\c{m_{\\text{steam}}}}{m}",
+          "v = \\a{v_f} + x \\cdot (\\c{v_g} - \\a{v_f})"
+        ],
+        "terms": [
+          [
+            "$v$",
+            "Specific volume: the room that 1 kg takes, in m³"
+          ],
+          [
+            "f and g",
+            "The usual marks for saturated liquid and saturated steam"
+          ],
+          [
+            "Saturated",
+            "At the edge of the dome: liquid that is about to boil, or steam that is about to condense"
+          ]
+        ],
+        "more": [
+          "Both scales go in steps of ten, and so does the length of the cylinder. On such a scale the middle of the dashed line is not $x = 0.5$. The scale makes the steam look smaller than it is: at 1 bar it takes about 1600 times the room of its water.",
+          "Edges of the dome: equations of IAPWS. The point can go from 0 to 800 °C."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A boiler holds 8 kg of water and steam under the dome, with a quality of x = 0.25. How many kilograms are steam?",
+          "number": 2,
+          "unit": "kg",
+          "hint": "The quality is the share of the mass that is steam.",
+          "why": "0.25 · 8 kg = 2 kg. The other 6 kg is liquid."
+        },
+        {
+          "ask": "In a pipe the pressure is 10 bar, counted from vacuum, and the temperature 180 °C, which is where water boils at 10 bar. Is there liquid or steam in the pipe?",
+          "options": [
+            "These two numbers can't tell",
+            "Only steam",
+            "Only liquid"
+          ],
+          "right": 0,
+          "why": [
+            "Under the whole width of the dome, and on both its edges, pressure and temperature are the same. The volume or the quality is missing.",
+            "It could be, and it could also be all liquid or a mixture.",
+            "It could be, and it could also be all steam or a mixture."
+          ]
+        },
+        {
+          "ask": "At 5 bar, saturated liquid takes 0.001 m³ for 1 kg, saturated steam 0.375 m³. What volume does 1 kg with x = 0.5 take? Round to two decimals.",
+          "number": 0.19,
+          "within": 0.003,
+          "unit": "m³",
+          "hint": "Add half of the way from the liquid's volume to the steam's.",
+          "why": "0.001 + 0.5 · (0.375 − 0.001) = 0.188, so about 0.19 m³."
+        },
+        {
+          "ask": "Water at 300 bar is heated from 20 °C to 600 °C at this pressure. When does it boil?",
+          "options": [
+            "At 100 °C",
+            "Never",
+            "At 374 °C"
+          ],
+          "right": 1,
+          "why": [
+            "That is for about 1 bar.",
+            "300 bar is above the critical pressure of 221 bar, so the way goes over the dome.",
+            "That is the critical temperature. At 300 bar the water passes it without boiling."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A tank holds 12 kg of liquid water and 4 kg of steam, both at the same temperature. What is the quality x?",
+          "number": 0.25,
+          "hint": "Divide by the whole mass, not by that of the liquid.",
+          "why": "4 kg of 16 kg: x = 0.25."
+        },
+        {
+          "ask": "At 2 bar, saturated steam takes 0.886 m³ for 1 kg. A mixture of water and steam at 2 bar takes 0.443 m³ for 1 kg. What is its quality x, if you leave out the small volume of the liquid?",
+          "number": 0.5,
+          "within": 0.005,
+          "hint": "Divide the volume by that of the saturated steam.",
+          "why": "0.443 ÷ 0.886 = 0.5. With the liquid counted it is 0.4994."
+        },
+        {
+          "ask": "Water boils at 200 °C in a closed boiler with x = 0.1. The boiler holds 50 kg in all. How many kilograms of liquid are in it?",
+          "number": 45,
+          "unit": "kg",
+          "hint": "x is the share of the steam.",
+          "why": "90% is liquid: 0.9 · 50 kg = 45 kg."
+        },
+        {
+          "ask": "What does a quality of x = 1 mean?",
+          "options": [
+            "All is steam, about to condense",
+            "The steam is as hot as it can get",
+            "Half is liquid and half is steam"
+          ],
+          "right": 0,
+          "why": [
+            "This is the right edge of the dome.",
+            "Steam can be heated on from there. Then it is called superheated, and x isn't used.",
+            "That is x = 0.5."
+          ]
+        },
+        {
+          "ask": "Water and steam are together in a closed, rigid tank, with x = 0.3. The tank is heated. What happens to the pressure?",
+          "options": [
+            "It stays the same as long as there is liquid",
+            "It falls as liquid turns to steam",
+            "It rises with the temperature"
+          ],
+          "right": 2,
+          "why": [
+            "This is so only where the volume can grow, as under a free piston.",
+            "More steam in the same room, and hotter: the pressure goes up.",
+            "Under the dome each temperature has its own pressure, and the temperature rises here."
+          ]
+        },
+        {
+          "ask": "Steam tables list values for \"f\" and \"g\". What do these two stand for?",
+          "options": [
+            "Frozen water and gas",
+            "Saturated liquid and saturated steam",
+            "Force and gravity"
+          ],
+          "right": 1,
+          "why": [
+            "The f is for the liquid, not for ice.",
+            "They are the left and the right edge of the dome.",
+            "They are marks at a volume, an enthalpy or an entropy, and no quantities."
+          ]
+        }
+      ],
+      "keep": "Under the dome, pressure and temperature don't say how much is steam. The quality x does: the share of the mass.",
+      "sources": [
+        "IAPWS, Revised Supplementary Release on Saturation Properties of Ordinary Water Substance, SR1-86(1992): the equations behind the drawing",
+        "MIT, 16.Unified, Thermodynamics, lecture notes, section 8.1: Behavior of Two-Phase Systems"
+      ]
+    },
+    {
+      "id": "steam-plateau",
+      "title": "Heat put in, and no warmer",
+      "about": "Set the pressure and see how much heat boiling takes",
+      "minutes": 5,
+      "plain": "Enthalpy of vaporization",
+      "also": [
+        "latent heat",
+        "heat of vaporization",
+        "superheated steam",
+        "supercritical water",
+        "supercritical boiler",
+        "h-t diagram",
+        "sensible heat",
+        "boiling under pressure"
+      ],
+      "needs": [
+        "steam-under-dome",
+        "heat-melting-boiling"
+      ],
+      "guess": {
+        "ask": "Water boils in a pot at 1 bar, and in a boiler at 100 bar. Where does it take more heat to turn 1 kg of boiling water into steam?",
+        "options": [
+          "In the pot at 1 bar",
+          "In the boiler at 100 bar",
+          "It is the same"
+        ],
+        "right": 0,
+        "then": "At 1 bar it takes 2258 kJ, at 100 bar 1317 kJ. The water of 100 bar needs more heat before it boils, and less for boiling."
+      },
+      "move": {
+        "visual": "engineering-steam-plateau",
+        "say": "One kilogram of water, heated from 0 °C. Pull the [e:point] to put heat in. The [d:rail] at the right sets the pressure.",
+        "tasks": [
+          {
+            "check": "boiled",
+            "ask": "At 1 bar, put in heat until the last of the liquid is steam, and stop there.",
+            "done": "Still about 100 °C. Warming the water took 418 kJ, and boiling it 2258 kJ, more than five times as much."
+          },
+          {
+            "check": "half",
+            "ask": "Raise the pressure until boiling needs half as much heat as at 1 bar, or less.",
+            "done": "The water boils hotter, so more of the heat is for warming it. The flat piece has become short."
+          },
+          {
+            "check": "gone",
+            "ask": "Raise it further, until the line has no flat piece left.",
+            "done": "Above 221 bar there is no boiling. The temperature rises all the way, slowest where the dome was."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Heat that goes in at constant pressure raises the **enthalpy** $h$. In the drawing $h$ is counted from liquid water at 0 °C, as steam tables do.",
+          "It goes into three things: [a:warming the liquid] to where it boils, [b:boiling it], and [c:heating the steam] further. Only the first and the last change the temperature. What boiling takes is the **enthalpy of vaporization** $h_{fg}$.",
+          "With more pressure the liquid gets hotter before it boils and the steam is denser, so the two are more alike. At the critical point the difference is gone, and $h_{fg}$ is 0."
+        ],
+        "formula": [
+          "q = h_2 - h_1",
+          "\\b{h_{fg}} = h_g - h_f",
+          "h = h_f + x \\cdot \\b{h_{fg}}"
+        ],
+        "terms": [
+          [
+            "Superheated",
+            "Steam that is hotter than where it boils at its pressure"
+          ],
+          [
+            "$h$",
+            "Enthalpy of 1 kg: its internal energy and the work to make room for it, $u + p \\cdot v$, in kJ"
+          ]
+        ],
+        "more": [
+          "The curves are calculated with equations of IAPWS at ten pressures, with points each 100 kJ. Strictly, tables set the internal energy of liquid water to 0 at 0.01 °C. At 300 bar, water at 0 °C has 30 kJ already, which hardly shows here.",
+          "Some power plants work above 221 bar. Their boiler needs no drum in which steam and water part."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "At 10 bar, boiling water has an enthalpy of 763 kJ for 1 kg, and the steam from it 2777 kJ. How much heat does it take to boil 1 kg?",
+          "number": 2014,
+          "within": 1,
+          "unit": "kJ",
+          "hint": "Take the difference of the two.",
+          "why": "2777 − 763 = 2014 kJ."
+        },
+        {
+          "ask": "With the same values (763 kJ for the liquid, 2014 kJ more for the steam), what is the enthalpy of 1 kg with a quality of x = 0.5?",
+          "number": 1770,
+          "within": 1,
+          "unit": "kJ",
+          "hint": "Start with the liquid and add half of what boiling takes.",
+          "why": "763 + 0.5 · 2014 = 1770 kJ."
+        },
+        {
+          "ask": "A kilogram of steam at 100 °C and a kilogram of water at 100 °C both cool down to 40 °C. Which gives off more heat?",
+          "options": [
+            "The water",
+            "Both the same, as both start at 100 °C",
+            "The steam"
+          ],
+          "right": 2,
+          "why": [
+            "The water gives off only about 250 kJ.",
+            "The temperature is the same, and the enthalpy isn't.",
+            "It first gives off about 2258 kJ as it condenses, and then the same as the water."
+          ]
+        },
+        {
+          "ask": "A boiler goes from 50 bar to 150 bar. What happens to the heat that boiling 1 kg takes?",
+          "options": [
+            "It gets less",
+            "It stays the same",
+            "It gets more"
+          ],
+          "right": 0,
+          "why": [
+            "The flat piece gets shorter toward the critical point. Warming the water to where it boils takes more in return.",
+            "It would only if the dome had the same width everywhere.",
+            "The water has to get hotter, but that is before it boils."
+          ],
+          "fixed": true
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Boiling 1 kg of water at about 1 bar takes 2258 kJ. A kettle gives 2 kW to water that boils already. How many seconds does it take to boil away 1 kg? Round to the nearest 10.",
+          "number": 1130,
+          "within": 5,
+          "unit": "s",
+          "hint": "1 kW is 1 kJ in each second.",
+          "why": "2258 kJ ÷ 2 kJ/s = 1129 s, nearly 19 minutes."
+        },
+        {
+          "ask": "Steam goes into a heater with 2700 kJ for 1 kg and leaves as water with 500 kJ. How much heat do 3 kg of steam give?",
+          "number": 6600,
+          "unit": "kJ",
+          "hint": "First for 1 kg.",
+          "why": "3 · (2700 − 500) = 6600 kJ."
+        },
+        {
+          "ask": "At 20 bar the liquid has 909 kJ for 1 kg when it boils, and boiling takes 1890 kJ. 1 kg of water starts at 0 kJ and takes in 1854 kJ. What is its quality then?",
+          "number": 0.5,
+          "within": 0.01,
+          "hint": "How much is left for boiling after the water is hot?",
+          "why": "1854 − 909 = 945 kJ went into boiling, and 945 ÷ 1890 = 0.5."
+        },
+        {
+          "ask": "Where is the heat that goes in while water boils at a steady pressure?",
+          "options": [
+            "In parting the molecules, and in making room for the steam",
+            "In a higher temperature of the steam",
+            "It is lost through the walls"
+          ],
+          "right": 0,
+          "why": [
+            "The enthalpy counts both: internal energy, and the work against the pressure.",
+            "The steam leaves as hot as the water is.",
+            "It is in the steam, and comes back when the steam condenses."
+          ]
+        },
+        {
+          "ask": "What is superheated steam?",
+          "options": [
+            "Steam above 374 °C",
+            "Steam with very small drops in it",
+            "Steam hotter than where water boils at its pressure"
+          ],
+          "right": 2,
+          "why": [
+            "Steam at 150 °C and 1 bar is superheated too.",
+            "Steam with drops is wet, under the dome.",
+            "It lies to the right of the dome, and it has to cool before it condenses."
+          ]
+        },
+        {
+          "ask": "Water at 250 bar is heated steadily. What does its temperature do?",
+          "options": [
+            "It stands still while the water boils",
+            "It rises all the time, slowly in the middle",
+            "It rises to 374 °C and stays there"
+          ],
+          "right": 1,
+          "why": [
+            "This is so below 221 bar.",
+            "Above 221 bar there is no boiling, and so no flat piece.",
+            "374 °C is only the top of the dome. Heat raises the temperature further."
+          ]
+        }
+      ],
+      "keep": "While water boils at a steady pressure, heat goes in and the temperature stays. The higher the pressure, the less heat boiling takes.",
+      "sources": [
+        "IAPWS, Revised Supplementary Release on Saturation Properties of Ordinary Water Substance, SR1-86(1992): the equations behind the drawing",
+        "IAPWS, Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam, R7-97(2012)"
+      ]
+    },
+    {
+      "id": "steam-plant-loop",
+      "title": "Once around the steam plant",
+      "about": "Pull the loop taller, and keep the turbine dry",
+      "minutes": 6,
+      "plain": "Rankine cycle",
+      "also": [
+        "rankine",
+        "steam power plant cycle",
+        "t-s diagram",
+        "temperature entropy diagram",
+        "superheat",
+        "condenser pressure",
+        "turbine efficiency",
+        "moisture at turbine exit",
+        "reheat"
+      ],
+      "needs": [
+        "steam-plateau",
+        "pv-best-loop",
+        "steam-condenser"
+      ],
+      "guess": {
+        "ask": "A steam plant burns the same fuel as before, but its condenser is cooled to 35 °C and no longer to 60 °C. What happens to its work?",
+        "options": [
+          "It gives more work",
+          "It gives less, as more heat is thrown away",
+          "Nothing, as the boiler is the same"
+        ],
+        "right": 0,
+        "then": "The bottom of the loop comes down. More of the heat can become work, and less is thrown away."
+      },
+      "move": {
+        "visual": "engineering-steam-plant",
+        "say": "Steam goes clockwise around this loop. [c:Red] is the boiler, gray the turbine, [a:blue] the condenser. Pull the three points up and down.",
+        "tasks": [
+          {
+            "check": "cool",
+            "ask": "Pull the [a:bottom] of the loop down until the steam condenses at 40 °C or less.",
+            "done": "The loop got taller at the bottom: less heat is given away, and more becomes [d:work]."
+          },
+          {
+            "check": "high",
+            "ask": "Raise the [c:pressure in the boiler] to 60 bar or more, and turn at least 37 of 100 kJ into work.",
+            "done": "The water boils hotter now. But higher pressure also moves the turbine's line to the left, deeper under the dome: its steam ends wetter."
+          },
+          {
+            "check": "dry",
+            "ask": "Drops wear the blades. Turn 38 of 100 kJ or more into work, with at most 12% water at the turbine's end.",
+            "done": "Hotter steam starts further to the right, so it ends drier. That also raises the temperature at which heat comes in."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The axis upward is the temperature from absolute zero, the one to the right is **entropy** $s$. Heat that flows in without losses is the area below the path. So all below the [c:red line] is heat taken in, and all below the [a:blue line] is given away. The [d:loop] between them is the work.",
+          "A pump raises the pressure of the water. The boiler warms it, boils it and superheats the steam. In an ideal turbine the entropy stays: the line goes straight down. The condenser turns the steam into water again.",
+          "To get a larger share, take heat in hotter and give it away colder. That is the rule from \"[[pv-best-loop]]\"."
+        ],
+        "formula": [
+          "\\frac{\\d{w}}{\\c{q_{\\text{in}}}} = 1 - \\frac{\\a{q_{\\text{out}}}}{\\c{q_{\\text{in}}}}",
+          "\\d{w} = (h_3 - h_4) - v \\cdot \\Delta p"
+        ],
+        "terms": [
+          [
+            "$h_3$, $h_4$",
+            "Enthalpy before and after the turbine"
+          ],
+          [
+            "$v \\cdot \\Delta p$",
+            "The work of the pump. It is small, since water takes little room"
+          ],
+          [
+            "Entropy",
+            "Here: what stays the same when nothing is lost and no heat flows. In kJ/K for 1 kg"
+          ]
+        ],
+        "more": [
+          "Everything is without losses. In a real turbine friction adds entropy: less work, and slightly drier steam at the end. Courses name limits from 10 to 20% water. The mark at 12% is chosen.",
+          "Left out: many plants send the steam back to the boiler halfway through the turbine (**reheat**)."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A steam plant takes in 3200 kJ of heat for each kilogram of steam and gives 2000 kJ away in the condenser. How much work does it do for each kilogram?",
+          "number": 1200,
+          "unit": "kJ",
+          "hint": "What goes in has to come out as heat or as work.",
+          "why": "3200 − 2000 = 1200 kJ."
+        },
+        {
+          "ask": "The same plant takes in 3200 kJ and does 1200 kJ of work. What percentage of the heat becomes work?",
+          "number": 37.5,
+          "within": 0.5,
+          "unit": "%",
+          "hint": "Divide the work by the heat taken in.",
+          "why": "1200 ÷ 3200 = 0.375, so 37.5%."
+        },
+        {
+          "ask": "The pressure in a boiler is raised, and the temperature of its steam stays at 500 °C. What happens at the end of the turbine?",
+          "options": [
+            "The steam is drier",
+            "Nothing changes there",
+            "The steam is wetter"
+          ],
+          "right": 2,
+          "why": [
+            "This comes from hotter steam.",
+            "The line down starts at a different place, so it ends at a different one.",
+            "At the same temperature, steam at a higher pressure has less entropy. Its line goes down further to the left."
+          ]
+        },
+        {
+          "ask": "Why does the pump of a steam plant need so little of the turbine's work?",
+          "options": [
+            "It works at a low temperature",
+            "It pushes liquid, which takes little room",
+            "It is a smaller machine"
+          ],
+          "right": 1,
+          "why": [
+            "What counts is the volume. Cold steam would need far more work.",
+            "Work is volume times pressure, and 1 kg of water takes thousands of times less room than the steam at the turbine's end.",
+            "It is small because there is little to do."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Steam enters a turbine with an enthalpy of 3400 kJ for 1 kg and leaves with 2300 kJ. 50 kg flow through in each second. What is the power in MW?",
+          "number": 55,
+          "unit": "MW",
+          "hint": "First find the work of 1 kg. 1000 kJ in a second is 1 MW.",
+          "why": "1100 kJ · 50 kg/s = 55 000 kJ/s = 55 MW."
+        },
+        {
+          "ask": "Water of 0.001 m³ for 1 kg is pumped from almost 0 to 100 bar, which is 10 000 kPa. How much work does 1 kg take? (1 kPa · 1 m³ = 1 kJ)",
+          "number": 10,
+          "unit": "kJ",
+          "hint": "Multiply volume and pressure.",
+          "why": "0.001 m³ · 10 000 kPa = 10 kJ. The turbine gives about a hundred times as much."
+        },
+        {
+          "ask": "Steam leaves a turbine with a quality of x = 0.88. How many kilograms of water are in 50 kg of it?",
+          "number": 6,
+          "unit": "kg",
+          "hint": "The rest of the share is water.",
+          "why": "12% of 50 kg is 6 kg."
+        },
+        {
+          "ask": "What is the area inside the loop of a steam plant, in the diagram of entropy and temperature?",
+          "options": [
+            "The work of one round, for 1 kg",
+            "The heat that the boiler gives",
+            "The heat that the condenser takes"
+          ],
+          "right": 0,
+          "why": [
+            "Heat in minus heat out is the work. This holds for a loop without losses.",
+            "That is the whole area below the upper line, down to absolute zero.",
+            "That is the area below the loop."
+          ]
+        },
+        {
+          "ask": "In which part of an ideal steam plant does the entropy of the steam stay the same?",
+          "options": [
+            "In the boiler",
+            "In the condenser",
+            "In the turbine"
+          ],
+          "right": 2,
+          "why": [
+            "Heat comes in there, and the entropy rises.",
+            "Heat leaves there, and the entropy falls.",
+            "There no heat flows, and nothing is lost in an ideal one."
+          ]
+        },
+        {
+          "ask": "Only one thing is changed in an ideal steam plant. Which change makes the steam at the turbine's end drier?",
+          "options": [
+            "Cooling the condenser more",
+            "Heating the steam more before the turbine",
+            "Raising the pressure in the boiler"
+          ],
+          "right": 1,
+          "why": [
+            "It brings more work, but the line goes deeper under the dome.",
+            "Its line goes down further to the right, closer to the dry edge.",
+            "It moves the line to the left, to wetter steam."
+          ]
+        }
+      ],
+      "keep": "A steam plant gives more work when heat comes in hotter and leaves colder. Hotter steam also keeps the turbine dry.",
+      "sources": [
+        "MIT, 16.Unified, Thermodynamics, lecture notes, sections 8.5 and 8.6: Rankine Power Cycles",
+        "University of Waterloo, ME 354 lecture notes, Rankine Cycle: superheat, reheat, and how dry the steam should stay",
+        "IAPWS, Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam, R7-97(2012): the values in the drawing"
+      ]
+    },
+    {
+      "id": "steam-fridge-round",
+      "title": "The same circle backward",
+      "about": "Take ammonia once around a cold store, and add up the energy",
+      "minutes": 6,
+      "plain": "Vapor-compression refrigeration",
+      "also": [
+        "refrigeration cycle",
+        "fridge cycle",
+        "log p-h diagram",
+        "pressure enthalpy diagram",
+        "expansion valve",
+        "throttling",
+        "flash gas",
+        "evaporator",
+        "condenser",
+        "ammonia",
+        "r717",
+        "freezer"
+      ],
+      "needs": [
+        "steam-under-dome",
+        "warm-heat-pump",
+        "pv-round-trip"
+      ],
+      "guess": {
+        "ask": "In a fridge, liquid at 35 °C goes through a narrow valve and comes out at −20 °C. Where did its heat go?",
+        "options": [
+          "Into the part of it that boiled",
+          "Into the air around the valve",
+          "Into the compressor"
+        ],
+        "right": 0,
+        "then": "At the low pressure it is too hot to stay liquid. A part boils at once, and the rest pays for it and gets cold. No heat leaves through the valve."
+      },
+      "move": {
+        "visual": "engineering-steam-cold-room",
+        "say": "One kilogram of ammonia in the pipes of a cold store. Pull the [e:point] around to the right. Further right means more energy in it, further up means more pressure.",
+        "tasks": [
+          {
+            "check": "dry",
+            "ask": "Pull it through the [a:cold pipes], until the last drop has boiled.",
+            "done": "It took up more than 1000 kJ from the cold room and didn't get warmer. The heat went into boiling."
+          },
+          {
+            "check": "hot",
+            "ask": "Go on to the place where it is hottest.",
+            "done": "It is the end of the compressor. Its work went into the vapor, which is now far hotter than the air outside, and so can give heat to it."
+          },
+          {
+            "check": "round",
+            "ask": "Go on through the [c:warm pipes] and down through the valve.",
+            "done": "What was given off is what came from the cold, plus the work. In the valve the energy stayed the same: a part boiled, and that cooled the rest."
+          },
+          {
+            "check": "less",
+            "ask": "Set where it boils, so that the compressor needs less than 200 kJ.",
+            "done": "The compressor has less pressure to add when the cold isn't so cold."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is the steam plant's loop, run the other way. In the [a:cold pipes] the pressure is low, so the liquid boils in the cold and takes heat up. The [b:compressor] squeezes the vapor. In the [c:warm pipes] the pressure is high, so it becomes liquid at a temperature above that of the air outside.",
+          "In place of a turbine there is only a **valve**. There, no heat and no work go in or out, so the enthalpy $h$, the energy from left to right, stays the same. But at the low pressure the liquid is too hot to stay liquid: a part boils at once, and takes the heat for it from the rest.",
+          "The **coefficient of performance** says how good a fridge is: how much heat it takes from the cold for each kJ of work."
+        ],
+        "formula": [
+          "\\c{q_{\\text{out}}} = \\a{q_{\\text{cold}}} + \\b{w}",
+          "\\text{COP} = \\frac{\\a{q_{\\text{cold}}}}{\\b{w}} = \\frac{h_1 - h_4}{h_2 - h_1}"
+        ],
+        "terms": [
+          [
+            "1, 2, 3, 4",
+            "Before the compressor, after it, before the valve, after it"
+          ],
+          [
+            "Refrigerant",
+            "The fluid that goes around"
+          ]
+        ],
+        "more": [
+          "The values are calculated with an equation of state for ammonia, with points each 5 °C. The compressor has no losses and takes in vapor without drops. Real ones need more work.",
+          "Ammonia is used in industry. It is toxic, and home fridges with a compressor use other fluids."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A refrigerant takes up 1080 kJ for each kilogram in the cold pipes, and the compressor adds 270 kJ of work. How much heat do the warm pipes give off for each kilogram?",
+          "number": 1350,
+          "unit": "kJ",
+          "hint": "All that goes in has to come out there.",
+          "why": "1080 + 270 = 1350 kJ."
+        },
+        {
+          "ask": "The same machine: 1080 kJ from the cold, 270 kJ of work. What is its coefficient of performance for cooling?",
+          "number": 4,
+          "hint": "Divide the heat from the cold by the work.",
+          "why": "1080 ÷ 270 = 4."
+        },
+        {
+          "ask": "What stays the same while the refrigerant goes through the valve?",
+          "options": [
+            "Its temperature",
+            "Its pressure",
+            "Its enthalpy"
+          ],
+          "right": 2,
+          "why": [
+            "It falls sharply, as a part of the liquid boils.",
+            "It falls: that is what the valve is for.",
+            "No heat and no work go in or out there."
+          ]
+        },
+        {
+          "ask": "A fridge stands in a closed, insulated kitchen with its door open. What happens to the kitchen in the long run?",
+          "options": [
+            "It gets colder",
+            "It gets warmer",
+            "Its temperature stays the same"
+          ],
+          "right": 1,
+          "why": [
+            "The cold in front is made up for by more heat at the back.",
+            "The warm pipes give off the heat taken in at the front, and the work of the compressor besides.",
+            "It would only if the compressor needed no work."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A cold store has to get rid of 20 kW of heat. Its machine has a coefficient of performance of 4. How much power does the compressor need?",
+          "number": 5,
+          "unit": "kW",
+          "hint": "Each kW of work takes away 4 kW of heat.",
+          "why": "20 kW ÷ 4 = 5 kW."
+        },
+        {
+          "ask": "Ammonia enters the cold pipes with 366 kJ for 1 kg and leaves them with 1446 kJ. How much ammonia has to flow in each second to take up 108 kW?",
+          "number": 0.1,
+          "unit": "kg",
+          "hint": "First find what 1 kg takes up.",
+          "why": "1446 − 366 = 1080 kJ for 1 kg. So 108 kJ in each second needs 0.1 kg."
+        },
+        {
+          "ask": "Liquid with an enthalpy of 340 kJ for 1 kg goes through a valve. At the low pressure, liquid has 140 kJ and boiling takes 1000 kJ. What percentage of it boils?",
+          "number": 20,
+          "unit": "%",
+          "hint": "The enthalpy stays 340 kJ. How much is more than that of the liquid?",
+          "why": "(340 − 140) ÷ 1000 = 0.2, so 20%."
+        },
+        {
+          "ask": "Why must the pressure in the warm pipes of a fridge be high?",
+          "options": [
+            "So that the vapor condenses above the room's temperature",
+            "So that the fluid flows through them faster",
+            "So that the pipes get colder"
+          ],
+          "right": 0,
+          "why": [
+            "Only then does heat flow out into the room.",
+            "The flow isn't what the heat depends on here.",
+            "They have to be warmer than the room to give heat off."
+          ]
+        },
+        {
+          "ask": "A freezer at −20 °C and a fridge at 5 °C stand in the same kitchen. Which one needs more work for each kJ of heat that it takes out?",
+          "options": [
+            "The fridge",
+            "Both the same",
+            "The freezer"
+          ],
+          "right": 2,
+          "why": [
+            "Its way up is shorter.",
+            "The room is the same, and the cold side isn't.",
+            "Its fluid boils at a lower pressure, and the compressor has to lift it further."
+          ]
+        },
+        {
+          "ask": "What would a fridge gain from a small turbine in place of the valve?",
+          "options": [
+            "Nothing, as no energy flows in the valve",
+            "Some work back, and a little more cold",
+            "A higher pressure in the cold pipes"
+          ],
+          "right": 1,
+          "why": [
+            "The pressure could do work, and the valve lets that go unused.",
+            "The fluid would do work and come out with less enthalpy. In small machines it is hardly worth the cost.",
+            "The pressure after it would be the same."
+          ]
+        }
+      ],
+      "keep": "A fridge lets a liquid boil at low pressure in the cold and condense at high pressure in the warm. It gives off the heat and the work.",
+      "sources": [
+        "The free Python library iapws, module ammonia, with the equation of state of Baehr and Tillner-Roth (1994): the values in the drawing",
+        "Wikipedia, \"Vapor-compression refrigeration\": the cycle, the valve, and the use of ammonia"
+      ]
+    },
+    {
+      "id": "steam-warm-floor",
+      "title": "Why a heat pump likes a warm floor",
+      "about": "Make the warm surface larger and count the electricity",
+      "minutes": 5,
+      "plain": "Heat pump and supply temperature",
+      "also": [
+        "cop of a heat pump",
+        "underfloor heating",
+        "floor heating",
+        "flow temperature",
+        "supply temperature",
+        "radiators and heat pump",
+        "heat pump in winter",
+        "seasonal performance"
+      ],
+      "needs": [
+        "steam-fridge-round",
+        "warm-heat-pump",
+        "pv-best-loop"
+      ],
+      "guess": {
+        "ask": "Two equal houses lose the same heat. One has small radiators with water at 55 °C, the other a heated floor with water at 30 °C. Whose heat pump needs more electricity?",
+        "options": [
+          "That of the house with the small radiators",
+          "That of the house with the warm floor",
+          "Both need the same, as the heat is the same"
+        ],
+        "right": 0,
+        "then": "Its heat pump has to lift the heat 25 °C further. The heat is the same, and the work isn't."
+      },
+      "move": {
+        "visual": "engineering-steam-warm-floor",
+        "say": "A heat pump keeps this house at 20 °C. Pull the [e:point] to make its warm surface larger, and the [a:thermometer] to change the weather.",
+        "tasks": [
+          {
+            "check": "four",
+            "ask": "It is 0 °C outside. Make the surface so large that 1 kWh of electricity gives about 4 kWh of heat.",
+            "done": "The house gets the same heat from cooler water, and the heat pump needs less [b:electricity] for it."
+          },
+          {
+            "check": "frost",
+            "ask": "Let it be −10 °C or colder outside, and keep the electricity at 1.5 kW or less.",
+            "done": "In the frost the house needs more heat, and each bit of it takes more work. A large surface helps most now."
+          },
+          {
+            "check": "mild",
+            "ask": "Go back to a surface of 10 m². In what weather does 1 kWh still give 4 kWh of heat?",
+            "done": "In mild weather even a small surface is enough, since the house needs little heat and the air outside is warm."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A room gets heat from a surface that is warmer than the air. Twice the surface needs only half of that difference for the same heat. So a whole floor can be barely warm, where a small radiator has to be hot.",
+          "A heat pump lifts heat from the cold outside to the warm water. The less it has to lift, the less [b:work] it needs. The best that is possible follows from the two temperatures in kelvin. It is Carnot's limit, as in \"[[pv-best-loop]]\".",
+          "Mild weather helps twice: less lift, and less heat needed."
+        ],
+        "formula": [
+          "\\c{Q} = h \\cdot A \\cdot (\\c{T_{\\text{water}}} - T_{\\text{room}})",
+          "\\frac{\\c{Q}}{\\b{W}} \\le \\frac{\\c{T_{\\text{hot}}}}{\\c{T_{\\text{hot}}} - \\a{T_{\\text{cold}}}}"
+        ],
+        "terms": [
+          [
+            "$h \\cdot A$",
+            "How much heat the surface gives for each degree: here 10 W for each m²"
+          ],
+          [
+            "$\\frac{Q}{W}$",
+            "The coefficient of performance for heating: heat for each bit of electricity"
+          ]
+        ],
+        "more": [
+          "A model with chosen values: the house loses 150 W for each degree between inside and outside. The machine reaches half of Carnot's limit, between temperatures 5 °C beyond the water and the air outside. Real ones differ, and they also lose by frost on the outside coil.",
+          "The surface is counted as being as warm as its water. In a real floor the water is a few degrees warmer than the tiles, and more under a carpet."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A house needs 6 kW of heat. Its heat pump gives 4 kWh of heat for each kWh of electricity. How much electric power does it take?",
+          "number": 1.5,
+          "unit": "kW",
+          "hint": "Divide the heat by 4.",
+          "why": "6 ÷ 4 = 1.5 kW. The other 4.5 kW comes from outside."
+        },
+        {
+          "ask": "A surface of 50 m² gives 10 W for each m² and each degree above the room. The room is at 20 °C and needs 5000 W. How warm must the surface be?",
+          "number": 30,
+          "unit": "°C",
+          "hint": "First find how many degrees above the room it must be.",
+          "why": "5000 ÷ (50 · 10) = 10 degrees above 20 °C: 30 °C."
+        },
+        {
+          "ask": "Outside it gets 10 °C colder. Why does a heat pump need more electricity for the house now?",
+          "options": [
+            "Only because the house needs more heat",
+            "There is no heat left in the cold air",
+            "The house needs more heat, and the lift is larger"
+          ],
+          "right": 2,
+          "why": [
+            "The machine also gives less heat for each kWh.",
+            "Air at −10 °C still has plenty. It only has to be lifted further.",
+            "Both grow with the cold outside, so the electricity grows faster than the heat."
+          ]
+        },
+        {
+          "ask": "A heat pump works between 270 K and 300 K. How many kWh of heat could the best possible one give for 1 kWh of electricity?",
+          "number": 10,
+          "unit": "kWh",
+          "hint": "Divide the hot temperature by the difference.",
+          "why": "300 ÷ (300 − 270) = 10. Real ones reach a part of this."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A room gets enough heat from a radiator of 5 m² that is 30 °C warmer than the air. How much warmer would 30 m² have to be for the same heat?",
+          "number": 5,
+          "unit": "°C",
+          "hint": "The surface is 6 times as large.",
+          "why": "30 ÷ 6 = 5 °C."
+        },
+        {
+          "ask": "A heat pump takes 3 kW of electricity and brings 9 kW from the air outside. How many kW of heat does the house get?",
+          "number": 12,
+          "unit": "kW",
+          "hint": "The electricity ends up as heat in the house too.",
+          "why": "3 + 9 = 12 kW, so 4 kWh of heat for each kWh."
+        },
+        {
+          "ask": "The hot side of a heat pump is at 320 K, the cold side at 280 K. It reaches half of what is possible at best. How many kWh of heat does it give for 1 kWh of electricity?",
+          "number": 4,
+          "unit": "kWh",
+          "hint": "First find the best possible: 320 divided by the difference.",
+          "why": "320 ÷ 40 = 8, and half of it is 4."
+        },
+        {
+          "ask": "An electric heater gives 1 kWh of heat for 1 kWh. How can a heat pump give 4 kWh?",
+          "options": [
+            "It carries heat in from outside",
+            "It makes energy out of cold air",
+            "It wastes less electricity than the heater"
+          ],
+          "right": 0,
+          "why": [
+            "3 of the 4 kWh come from the air or the ground outside.",
+            "It makes no energy. It moves heat that is there already.",
+            "The heater wastes none inside the room: all of it becomes heat."
+          ]
+        },
+        {
+          "ask": "Which change helps a heat pump most in the same house and weather?",
+          "options": [
+            "Water at 50 °C in place of 30 °C",
+            "Warmer water that flows for a shorter time",
+            "Water at 30 °C in place of 50 °C"
+          ],
+          "right": 2,
+          "why": [
+            "This makes the lift larger.",
+            "The heat is the same, and it is lifted higher.",
+            "The lift gets smaller by 20 °C."
+          ]
+        },
+        {
+          "ask": "Why is the ground often a better source for a heat pump in winter than the air?",
+          "options": [
+            "It has a higher pressure",
+            "It is warmer than the air in the frost",
+            "It holds electricity"
+          ],
+          "right": 1,
+          "why": [
+            "The pressure of the ground doesn't matter. Only its temperature does.",
+            "So the lift is smaller when the most heat is needed.",
+            "It gives heat, and the electricity comes from the socket."
+          ]
+        }
+      ],
+      "keep": "The smaller the step from the cold outside to the warm water, the less electricity a heat pump needs. A large surface allows cooler water.",
+      "sources": [
+        "Wikipedia, \"Coefficient of performance\": the limits for heating, and low temperatures with floor heating",
+        "OpenStax, University Physics Volume 2, section 4.5: The Carnot Cycle",
+        "Wikipedia, \"Underfloor heating\": water temperatures and heat pumps"
+      ]
+    }
+  ]
+}
