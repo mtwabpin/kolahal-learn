@@ -9,6 +9,9 @@
       "title": "First the recipe, then the thing",
       "about": "Pull an expression down in two steps",
       "minutes": 5,
+      "plain": "Derivation",
+      "also": [".drv", "nix-build", "mkderivation", "instantiate", "realise", "evaluation and build", "nix build", "$out"],
+      "needs": ["nix-functions", "store-hash"],
       "guess": {
         "ask": "A Nix expression describes a package. Nix works out its value. Is the package built now?",
         "options": ["Yes, that is what the value is", "No, there is only a recipe for it", "Only if it is small"],
@@ -112,6 +115,9 @@
       "title": "A room with nothing else in it",
       "about": "Pull up a wall, and see what the build forgot to ask for",
       "minutes": 5,
+      "plain": "Sandboxed build",
+      "also": ["build isolation", "hermetic build", "impure", "no network in build", "missing dependency", "reproducible", "works on my machine", "buildinputs"],
+      "needs": ["build-recipe"],
       "guess": {
         "ask": "A program builds on your computer. On another one the same build stops. Why, most likely?",
         "options": ["The other computer is too slow", "It used something that happened to be on yours", "Programs are made for one computer only"],
@@ -137,7 +143,7 @@
           ["Impurity", "Something from outside that changes a build without being named as an input"]
         ],
         "more": [
-          "This is how it is on Linux, where the sandbox is on by default. On macOS it is off by default. Also without it a package from nixpkgs gets a `PATH` with its inputs only, unlike the build \"by hand\" in the drawing. The next lesson shows a kind of build that has the network.",
+          "This is how it is on Linux, where the sandbox is on by default. On macOS it is off by default. Also without it a package from nixpkgs gets a `PATH` with its inputs only, unlike the build \"by hand\" in the drawing. \"[[build-fetch]]\" shows a kind of build that has the network.",
           "`nativeBuildInputs` is a name from nixpkgs, for tools that run during the build. A C compiler is there without being named. And two builds in a sandbox can still differ in some bits: by the clock, the number of processor cores, or chance."
         ]
       },
@@ -213,6 +219,9 @@
       "title": "A download that can't surprise",
       "about": "Check a file against the hash you know already",
       "minutes": 5,
+      "plain": "Fixed-output derivation",
+      "also": ["fetchurl", "fetchfromgithub", "hash mismatch", "lib.fakehash", "sha256", "got and specified", "source download"],
+      "needs": ["build-sandbox", "file-fingerprint"],
       "guess": {
         "ask": "Builds in the sandbox have no network. How can Nix still fetch source code, and safely?",
         "options": ["From addresses that never change", "The recipe says which hash it must have", "It asks the user about each file"],
@@ -230,7 +239,7 @@
       },
       "name": {
         "text": [
-          "This is a **fixed-output derivation**: a recipe in which the hash of the **result** is given. \"The fingerprint of a file\" shows what such a hash is. In the sandbox, such a build may use the network, and an ordinary one may not.",
+          "This is a **fixed-output derivation**: a recipe in which the hash of the **result** is given. \"[[file-fingerprint]]\" shows what such a hash is. In the sandbox, such a build may use the network, and an ordinary one may not.",
           "That is safe, because the way doesn't matter. Whether the file comes from its first address, from a copy elsewhere or from a cache: with the right hash it is the right file. With a wrong one the build stops with **hash mismatch**."
         ],
         "terms": [
@@ -315,6 +324,9 @@
       "title": "Has somebody built it already?",
       "about": "Ask a cache for a path before you build it",
       "minutes": 5,
+      "plain": "Binary cache",
+      "also": ["cache.nixos.org", "substituter", "cachix", "trusted public keys", "compile from source", "prebuilt packages", "narinfo"],
+      "needs": ["store-hash", "safe-signature"],
       "guess": {
         "ask": "Nix has a recipe for each package. Yet a large browser is there in a minute or two. How?",
         "options": ["Small parts are compiled very fast", "It is fetched, as its path is known already", "It is an older version that comes with Nix"],
@@ -333,7 +345,7 @@
       "name": {
         "text": [
           "A **binary cache** is a server with finished store paths. Nix works out the path, asks for its hash, and copies the result if it is there. This is called **substituting**. What isn't there is built here, from the same recipe.",
-          "A path comes from the inputs (\"A hash of all that goes in\"), so nobody can see from it whether the content is right. For this there is a **signature**: the cache signs with its secret key, and Nix checks it with the public key in its list. Without a trusted key Nix leaves the offer aside, with a warning, and goes on looking."
+          "A path comes from the inputs (\"[[store-hash]]\"), so nobody can see from it whether the content is right. For this there is a **signature**: the cache signs with its secret key, and Nix checks it with the public key in its list. Without a trusted key Nix leaves the offer aside, with a warning, and goes on looking."
         ],
         "terms": [
           ["Binary cache", "A server that hands out store paths that are built already"],
@@ -341,7 +353,7 @@
         ],
         "more": [
           "Nix asks the caches in its list by itself, one after another. By default only cache.nixos.org is there, with its key. Not every user may add a cache or a key: who does so lets others put programs on the computer.",
-          "Files with a fixed hash (\"A download that can't surprise\") need no signature, as they can be checked themselves. What you have built with your own patch you can put into a cache for others."
+          "Files with a fixed hash (\"[[build-fetch]]\") need no signature, as they can be checked themselves. What you have built with your own patch you can put into a cache for others."
         ]
       },
       "questions": [
@@ -417,6 +429,9 @@
       "title": "Change it without copying the recipe",
       "about": "A change in the right place, a sheet over all packages",
       "minutes": 6,
+      "plain": "Overrides and overlays",
+      "also": ["overrideattrs", "patch a package", "final prev", "self super", "change a package version", "nixpkgs.overlays"],
+      "needs": ["build-recipe", "nix-sets", "nix-functions"],
       "guess": {
         "ask": "The recipe of curl is in nixpkgs, where you can't write. How do you best get curl with one more patch?",
         "options": ["Copy the recipe and change the copy", "Say only what should be different", "Change the files of curl in the store"],
@@ -435,7 +450,7 @@
       "name": {
         "text": [
           "**override** calls the package's function again with other [a:arguments]. **overrideAttrs** changes the attributes of the [e:recipe]: patches, version, flags. Both give a new package, and the old one stays.",
-          "An **overlay** is a function `final: prev: { … }` that puts changed packages into the set itself. `prev` is the set before this overlay, `final` the one in the end, with all overlays. So everything that uses curl gets the changed one, and is built again, as in \"A change goes up\"."
+          "An **overlay** is a function `final: prev: { … }` that puts changed packages into the set itself. `prev` is the set before this overlay, `final` the one in the end, with all overlays. So everything that uses curl gets the changed one, and is built again, as in \"[[store-ripple]]\"."
         ],
         "terms": [
           ["`override`", "Changes the arguments of the function"],

@@ -9,6 +9,9 @@
       "title": "Six disks, three ways",
       "about": "Break disks and see when the whole pool goes",
       "minutes": 6,
+      "plain": "ZFS pool layout",
+      "also": ["zpool", "vdev", "raidz", "raidz1", "raidz2", "mirror vdevs", "how many disks can fail", "nas with six drives", "raid 10"],
+      "needs": ["raid-mirror", "raid-rebuild"],
       "guess": {
         "ask": "Six disks are joined to three mirrors of two. How many disks can break before files are lost?",
         "options": ["Always three", "One to three, it depends", "Only one, in any case"],
@@ -116,6 +119,9 @@
       "title": "Deleted, twice as well",
       "about": "Choose what can go wrong, and see what is left",
       "minutes": 6,
+      "plain": "RAID is not a backup",
+      "also": ["accidentally deleted", "ransomware", "mirror or backup", "house fire", "stolen laptop", "do i need a backup"],
+      "needs": ["raid-mirror", "cow-snapshots"],
       "guess": {
         "ask": "Your letters are on two disks that always hold the same. You delete one by mistake. Can the second disk help?",
         "options": ["Yes, it still has the letter", "No, it is deleted there too", "Yes, until the next start"],
@@ -135,7 +141,7 @@
       "name": {
         "text": [
           "Each protection is for another kind of trouble. A **mirror** is for a broken disk: you work on without a break.",
-          "A [b:snapshot] is for mistakes: it keeps an older state, on the same disks. It was the subject of \"Snapshots: keep the old root\".",
+          "A [b:snapshot] is for mistakes: it keeps an older state, on the same disks. It was the subject of \"[[cow-snapshots]]\".",
           "A [d:backup] is a copy of its own in another place, with older states too. It is the only one of the three that helps against fire and theft. RAID is **no backup**."
         ],
         "terms": [
@@ -223,6 +229,9 @@
       "title": "Three, two, one",
       "about": "Find places for two copies, then try a fire",
       "minutes": 5,
+      "plain": "3-2-1 backup rule",
+      "also": ["offsite backup", "how to back up photos", "cloud backup", "external drive", "how many copies", "fire and theft"],
+      "needs": ["backup-deleted"],
       "guess": {
         "ask": "Your photos are on your laptop, on a second disk in it, and on a USB disk in the drawer. What is missing?",
         "options": ["Nothing, three copies are enough", "A copy in another place", "A faster disk"],
@@ -326,6 +335,9 @@
       "title": "Which pieces for Thursday?",
       "about": "Pull to a day, and damage a piece on the way",
       "minutes": 6,
+      "plain": "Incremental backup",
+      "also": ["full backup", "differential backup", "backup schedule", "restore chain", "broken backup", "restic", "borg"],
+      "needs": ["backup-deleted"],
       "guess": {
         "ask": "On Sunday everything was saved, and on each day after that only what had changed since the day before. What do you need to get Thursday back?",
         "options": ["Only Thursday's piece", "Sunday's and Thursday's", "All from Sunday to Thursday"],
@@ -354,7 +366,7 @@
         ],
         "more": [
           "The drawing takes 10 GB of other files for each day. If the same file changes every day, a differential backup has it only once and grows more slowly.",
-          "Many newer programs cut files into blocks and store each block once. Then every state can be read by itself, and any one can be deleted. But a block that many states share is there once, and if it is damaged, all of them are hit. \"Sending only what changed\" works this way too."
+          "Many newer programs cut files into blocks and store each block once. Then every state can be read by itself, and any one can be deleted. But a block that many states share is there once, and if it is damaged, all of them are hit. \"[[cow-send]]\" works this way too."
         ]
       },
       "questions": [
@@ -434,6 +446,9 @@
       "title": "A backup nobody has read",
       "about": "How much is lost, and how long the way back is",
       "minutes": 6,
+      "plain": "Recovery point and recovery time",
+      "also": ["rpo", "rto", "test a backup", "restore test", "disaster recovery", "how old is my backup", "downtime"],
+      "needs": ["backup-321", "backup-chain"],
       "guess": {
         "ask": "A program says each night: backup done. After a year the disk breaks. What do you know about the backup?",
         "options": ["That all files are in it", "That the program ran, not what can be read", "That it is a year old"],

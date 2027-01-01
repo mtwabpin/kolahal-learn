@@ -9,6 +9,9 @@
       "title": "Never write over what is there",
       "about": "Write beside it, then pull one arrow over",
       "minutes": 5,
+      "plain": "Copy-on-write",
+      "also": ["cow", "btrfs", "zfs", "atomic update", "shadow paging", "never overwrite"],
+      "needs": ["power-cut"],
       "guess": {
         "ask": "A file says 19 and should say 20. Two blocks have to change. Can it be saved so that there is no moment at which it says 29?",
         "options": ["No, one block is always written first", "Yes, by writing the new blocks somewhere else first", "Only if the disk is fast enough"],
@@ -33,7 +36,7 @@
         "terms": [["Copy on write", "Changes go to free blocks, then a pointer is switched. Short: CoW"]],
         "more": [
           "ZFS works this way for content and lists, and so does btrfs as usually set up. APFS, on iPhones and Macs, does it for its lists, maps and folders.",
-          "In real systems the pointer is higher up: the next lesson shows where. All other blocks have to be on the disk before it is written. A program that saves in many steps can still be cut off between two switches."
+          "In real systems the pointer is higher up: \"[[cow-tree]]\" shows where. All other blocks have to be on the disk before it is written. A program that saves in many steps can still be cut off between two switches."
         ]
       },
       "questions": [
@@ -108,6 +111,9 @@
       "title": "Up to the root",
       "about": "Change a leaf of a tree of blocks",
       "minutes": 6,
+      "plain": "Copy-on-write tree",
+      "also": ["btrfs", "zfs", "b-tree", "persistent data structure", "structural sharing", "path copying", "immutable"],
+      "needs": ["cow-switch"],
       "guess": {
         "ask": "A disk has a million blocks in use. One of them changes, and no old block may be written over. How many blocks have to be written?",
         "options": ["Only this one", "A handful", "All of them"],
@@ -212,6 +218,9 @@
       "title": "A copy that copies nothing",
       "about": "Two files that share their blocks until one changes",
       "minutes": 5,
+      "plain": "Reflink",
+      "also": ["clone a file", "cp --reflink", "deduplication", "shared extents", "btrfs", "apfs clone", "instant copy"],
+      "needs": ["cow-switch", "file-names"],
       "guess": {
         "ask": "On some computers a copy of a film of 4 GB is there at once, and the disk isn't any fuller. Yet you can change the copy, and the film stays as it is. How?",
         "options": ["The copy is made later, when nobody looks", "Both files use the same blocks until one of them changes", "The copy is only a second name for the film"],
@@ -319,6 +328,8 @@
       "title": "Snapshots: keep the old root",
       "about": "Hold on to yesterday, and let go of it again",
       "minutes": 6,
+      "also": ["btrfs snapshot", "zfs snapshot", "time machine", "previous versions", "restore yesterday's files", "why is space not freed"],
+      "needs": ["cow-tree"],
       "guess": {
         "ask": "The disk is full. You delete a film of 4 GB, but there is no more room than before. What can be the reason?",
         "options": ["The disk needs some hours to clear it", "An older state of the disk is kept, and the film is in it", "Films can't be deleted in full"],
@@ -419,6 +430,9 @@
       "title": "Sending only what changed",
       "about": "Carry the changes to a second disk",
       "minutes": 5,
+      "plain": "Incremental send and receive",
+      "also": ["zfs send", "btrfs send", "incremental backup", "replication", "delta", "offsite copy"],
+      "needs": ["cow-snapshots"],
       "guess": {
         "ask": "A disk of 1 TB keeps snapshots, and each night it is copied to a second one. During the day only 2 GB changed. How much of the first disk has to be read to find them?",
         "options": ["All of it, to compare", "Only about what changed", "Nothing, the second disk knows it"],
@@ -520,6 +534,9 @@
       "title": "A block that went bad",
       "about": "Damage a block, and see who notices",
       "minutes": 5,
+      "plain": "Bit rot",
+      "also": ["data corruption", "silent corruption", "self-healing", "scrub", "zfs", "btrfs", "crc", "bad sector", "damaged photo"],
+      "needs": ["cow-tree", "file-fingerprint"],
       "guess": {
         "ask": "On an old disk one digit in a file has changed by itself. You open the file. What does a file system without checksums do?",
         "options": ["It warns you", "It shows the wrong digit as if it were right", "It puts the right digit back"],

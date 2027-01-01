@@ -9,6 +9,8 @@
       "title": "Two versions side by side",
       "about": "One shared folder, or a path for each package",
       "minutes": 5,
+      "plain": "The Nix store",
+      "also": ["/nix/store", "dependency hell", "dll hell", "several versions of a library", "conflicting packages", "install two versions", "package manager"],
       "guess": {
         "ask": "You update a program, and a library with it. Why can another program stop working?",
         "options": ["It was changed by the update too", "Its library was written over", "Two programs can't share a library"],
@@ -57,7 +59,7 @@
           "ask": "Two store paths end in `-zlib-1.3`, but their hashes differ. What does that mean?",
           "options": ["One of them is broken and has to go", "Something that went into them differs", "It is the same folder twice"],
           "right": 1,
-          "why": ["Both can be fine.", "They have the same name and version, but may be made with different compilers, for example. The next lesson shows what counts.", "Two paths are two folders."]
+          "why": ["Both can be fine.", "They have the same name and version, but may be made with different compilers, for example. \"[[store-hash]]\" shows what counts.", "Two paths are two folders."]
         },
         {
           "ask": "What is the price of giving each package a path of its own?",
@@ -112,6 +114,9 @@
       "title": "A hash of all that goes in",
       "about": "Change one input, and change it back",
       "minutes": 5,
+      "plain": "Input-addressed store path",
+      "also": ["store path hash", "sha256", "reproducible builds", "eelco dolstra", "derivation hash", "strange letters in /nix/store"],
+      "needs": ["store-side-by-side", "file-fingerprint"],
       "guess": {
         "ask": "`hello` 2.12 is built again with a newer compiler, from the same source. Is its path in the store the same?",
         "options": ["Yes, name and version are the same", "No, the compiler counts too", "Only if the finished files are the same"],
@@ -213,6 +218,9 @@
       "title": "All that belongs to it",
       "about": "Take a program to another computer, whole",
       "minutes": 5,
+      "plain": "Closure",
+      "also": ["runtime dependencies", "nix copy", "transitive dependencies", "nix-store -qr", "closure size", "glibc", "deploy to another machine"],
+      "needs": ["store-side-by-side"],
       "guess": {
         "ask": "You copy `git` to a computer with nothing else on it. `git` uses `curl`. What has to come along, so that it runs?",
         "options": ["Nothing, the folder is complete", "Only `curl`", "`curl`, and what `curl` needs, and so on"],
@@ -314,6 +322,9 @@
       "title": "A change goes up",
       "about": "What is built again, and what is not",
       "minutes": 5,
+      "plain": "Dependency graph rebuild",
+      "also": ["mass rebuild", "why does nix rebuild everything", "reverse dependencies", "staging", "glibc update", "recompile"],
+      "needs": ["store-hash", "store-closure"],
       "guess": {
         "ask": "`openssl` gets a fix. `git` uses `curl`, and `curl` uses `openssl`. Does `git` get a new path?",
         "options": ["No, `git` is the same", "Yes, what it stands on is another one", "Only if `git` is started again"],
@@ -413,6 +424,9 @@
       "title": "What nobody holds any more",
       "about": "Pull out a root, and see what comes loose",
       "minutes": 5,
+      "plain": "Garbage collection",
+      "also": ["nix-collect-garbage", "gc roots", "free disk space", "delete old generations", "/nix/store too large", "nix store gc", "result symlink"],
+      "needs": ["store-closure"],
       "guess": {
         "ask": "Old and new packages lie side by side, and the store grows. How does Nix know what may be deleted?",
         "options": ["What hasn't been used for 30 days", "What can't be reached from what is wanted", "All but the newest version"],

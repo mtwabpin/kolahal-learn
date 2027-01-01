@@ -9,6 +9,9 @@
       "title": "All of it, or none of it",
       "about": "Tear a log in two, and see which transfers count",
       "minutes": 5,
+      "plain": "Transaction",
+      "also": ["commit", "rollback", "acid", "atomicity", "write-ahead log", "wal", "bank transfer", "begin transaction", "crash recovery"],
+      "needs": ["db-where", "write-journal"],
       "guess": {
         "ask": "A bank's database takes 30 euros from Ana. Before it gives them to Ben, the power goes out. What should be there afterwards?",
         "options": [
@@ -55,7 +58,7 @@
           "COMMIT;"
         ],
         "more": [
-          "We tried it with SQLite: after the first UPDATE the program itself read 70 for Ana. Then it was killed, and at the next start Ana had 100 again. It is the idea of \"A diary before the work\", for many users at once.",
+          "We tried it with SQLite: after the first UPDATE the program itself read 70 for Ana. Then it was killed, and at the next start Ana had 100 again. It is the idea of \"[[write-journal]]\", for many users at once.",
           "PostgreSQL carries out all lines at a restart, and readers then ignore values without a COMMIT. SQLite has one writer at a time, so nothing is mixed there."
         ]
       },
@@ -177,6 +180,9 @@
       "title": "Reading while somebody writes",
       "about": "A report that runs while money moves",
       "minutes": 6,
+      "plain": "Multiversion concurrency control",
+      "also": ["mvcc", "vacuum", "snapshot isolation", "isolation level", "postgres", "dead tuples", "readers don't block writers", "consistent read"],
+      "needs": ["inside-log"],
       "guess": {
         "ask": "A report adds up all accounts of a bank for an hour. Meanwhile money is moved. Can the sum be right?",
         "options": [
@@ -342,6 +348,9 @@
       "title": "A tree that grows at the top",
       "about": "Put numbers into pages until they split",
       "minutes": 5,
+      "plain": "B-tree",
+      "also": ["b+ tree", "page split", "balanced tree", "index structure", "rudolf bayer", "node split", "tree depth", "fanout"],
+      "needs": ["db-index"],
       "guess": {
         "ask": "A sorted list fills thousands of pages on a disk. A new number belongs in the middle. How many pages have to be written?",
         "options": [
@@ -375,7 +384,7 @@
       },
       "name": {
         "text": [
-          "This is a **B-tree**, the tree behind the index in \"Why an index is fast\". A [a:page] is a piece of fixed size that is read and written as a whole. The [e:pages above] only show the way.",
+          "This is a **B-tree**, the tree behind the index in \"[[db-index]]\". A [a:page] is a piece of fixed size that is read and written as a whole. The [e:pages above] only show the way.",
           "A full page is **split**: half of its numbers go to a new page, and the page above gets one more entry. If that one is full, the same happens there.",
           "So the tree grows **at the top**, and each number is equally many pages away from the root. With 100 entries on each page, 3 levels are enough for a million:"
         ],
@@ -503,6 +512,9 @@
       "title": "A diary that is sorted later",
       "about": "Write new files only, and merge them",
       "minutes": 6,
+      "plain": "Log-structured merge-tree",
+      "also": ["lsm tree", "sstable", "compaction", "memtable", "tombstone", "rocksdb", "leveldb", "cassandra", "write amplification"],
+      "needs": ["inside-log", "merge-sort"],
       "guess": {
         "ask": "Some databases never change a file that is written. So how does somebody delete an entry?",
         "options": [
@@ -638,7 +650,7 @@
           ],
           "right": 0,
           "why": [
-            "Only the next entry of each is needed. \"Faster sorting\" merges sorted lists in the same way.",
+            "Only the next entry of each is needed. \"[[merge-sort]]\" merges sorted lists in the same way.",
             "Then the result wouldn't be sorted.",
             "Both have to be. Otherwise the next key of a file might not be its smallest."
           ]
@@ -676,6 +688,9 @@
       "title": "A copy on another computer",
       "about": "How far behind it is, and what a failure costs",
       "minutes": 5,
+      "plain": "Database replication",
+      "also": ["replica server", "standby", "failover", "synchronous replication", "asynchronous", "replication lag", "primary and secondary", "high availability", "leader follower"],
+      "needs": ["inside-log"],
       "guess": {
         "ask": "A database sends every change to a copy in another city. The main computer burns down. Is anything missing in the copy?",
         "options": [
