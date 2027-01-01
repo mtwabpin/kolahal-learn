@@ -1,0 +1,960 @@
+{
+  "id": "turning-space",
+  "title": "Turning in space",
+  "about": "How programs turn things, cameras and phones, and where that goes wrong",
+  "level": "Grades 11 and up, programmers",
+  "lessons": [
+    {
+      "id": "turning-two-orders",
+      "title": "The same two turns in another order",
+      "about": "Turn two books, and see when the order counts",
+      "minutes": 5,
+      "plain": "Rotations in 3D don't commute",
+      "also": [
+        "commutative rotation",
+        "rotation order",
+        "order of rotations",
+        "non-commutative",
+        "3d rotation",
+        "rotate x then y",
+        "rotation matrix 3d"
+      ],
+      "needs": [
+        "matrix-order-of-moves"
+      ],
+      "guess": {
+        "ask": "A book gets a quarter turn about an upright line, then one about a level line. A second book gets the same turns in the other order. How do they lie at the end?",
+        "options": [
+          "Alike, since the turns are the same",
+          "Differently",
+          "Alike, but one is upside down"
+        ],
+        "right": 1,
+        "then": "The second turn acts on what the first one has made. So after quarter turns like these, the books lie differently."
+      },
+      "move": {
+        "visual": "programming-turning-order",
+        "say": "Two books get the same two turns: about an [a:upright] line and about a [c:level] one, each in its own order (1, 2). Pull the [e:point] to make both turns larger or smaller.",
+        "tasks": [
+          {
+            "check": "quarter",
+            "ask": "Make each turn 90°, and look at both turns.",
+            "done": "The same turns, and the books lie differently. One single turn of 120° leads from one book to the other."
+          },
+          {
+            "check": "same",
+            "ask": "Make the turns larger, until the order doesn't count any more.",
+            "done": "After two half turns both books lie the same way. At 170° they are still about 28° apart, at 180° not at all."
+          },
+          {
+            "check": "small",
+            "ask": "Now make the turns small, 10° each.",
+            "done": "The books are less than 2° apart. For small turns the order hardly counts."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "On a flat sheet, 20° and then 50° about one point is the same as 50° and then 20°. In space you can rely on that only for turns about the same line. About different lines, **the order counts** as a rule.",
+          "A program keeps a turn as a **rotation matrix**, and one turn after another is a product. It is read from the right, as in \"[[matrix-order-of-moves]]\": [c:C] · [a:A] means first [a:A], then [c:C]. So the left book is [c:C] · [a:A], and the right one [a:A] · [c:C].",
+          "The gap between the two orders shrinks faster than the turns do: turns half as large leave about a quarter of the gap. So a game that turns things a little in each picture sees small gaps, but they add up."
+        ],
+        "formula": [
+          "\\c{C} \\cdot \\a{A} \\ne \\a{A} \\cdot \\c{C}"
+        ],
+        "terms": [
+          [
+            "Rotation matrix",
+            "Nine numbers in three rows that say where each point goes in a turn about a line through (0, 0, 0)"
+          ]
+        ],
+        "more": [
+          "Both lines stay fixed in the room here. If the lines turn along with the book, as the axes of an airplane do, the same result comes from the opposite order. So a program has to say which of the two it means.",
+          "The two lines are at right angles. Two half turns about such lines are one half turn about the third line at right angles to both, in either order. For turns of g about two such lines, the gap is the turn whose half has the cosine |1 − 2 · sin⁴(g/2)|."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A phone lies flat, its top edge away from you. Turn it a quarter clockwise on the table, so that the top points to the right. Then lift the edge that is now far from you until the phone stands up. Which edge is up?",
+          "options": [
+            "The top edge",
+            "The left edge",
+            "The right edge"
+          ],
+          "right": 1,
+          "why": [
+            "It points to the right after the first turn, and it still does at the end.",
+            "After the first turn the left edge is the far one. So it is the one that is lifted.",
+            "It is near you after the first turn, so it stays on the table."
+          ]
+        },
+        {
+          "ask": "Two turns of 10° each about lines at right angles are done in both orders. The results are 1.74° apart. About how far apart are they with turns of 5° each? Round to one decimal place.",
+          "number": 0.4,
+          "within": 0.05,
+          "unit": "°",
+          "hint": "Half the turns leave about a quarter of the gap.",
+          "why": "1.74° ÷ 4 ≈ 0.4°."
+        },
+        {
+          "ask": "A box is turned 30° about an upright line, then 50° about the same line. What happens if you swap the two turns?",
+          "options": [
+            "The box ends the same way: turned by 80°",
+            "The box ends 20° away from before",
+            "The box ends tipped over"
+          ],
+          "right": 0,
+          "why": [
+            "About one and the same line, angles are added, and a sum has no order.",
+            "20° is the difference of the two angles. But they are added in both orders.",
+            "A turn about an upright line never tips a box."
+          ]
+        },
+        {
+          "ask": "Something was turned by A and then by B. How do you bring it back?",
+          "options": [
+            "First take back A, then B",
+            "First take back B, then A",
+            "Do A and then B again"
+          ],
+          "right": 1,
+          "why": [
+            "That works only if the order of A and B doesn't matter.",
+            "The last turn is taken back first, as with socks and shoes.",
+            "That turns it further."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In how many different orders can three different turns A, B and C be done, each once?",
+          "number": 6,
+          "hint": "Three choices for the first one. How many are left for the second?",
+          "why": "3 · 2 · 1 = 6. A program has to fix one of them."
+        },
+        {
+          "ask": "A camera turns 35° about an upright line and then 25° about the same line. What single angle is that?",
+          "number": 60,
+          "unit": "°",
+          "hint": "The line is the same, so the angles are added.",
+          "why": "35° + 25° = 60°, in either order."
+        },
+        {
+          "ask": "Two turns of 20° about lines at right angles end 6.9° apart when the order is swapped. About how far apart do two turns of 10° end? Round to one decimal place.",
+          "number": 1.7,
+          "within": 0.1,
+          "unit": "°",
+          "hint": "Half the turns, a quarter of the gap.",
+          "why": "6.9° ÷ 4 ≈ 1.7°."
+        },
+        {
+          "ask": "In a program, turns are matrices, and a point stands on the right: $C \\cdot A \\cdot p$. Which turn acts on the point first?",
+          "options": [
+            "C",
+            "A",
+            "Both at once"
+          ],
+          "right": 1,
+          "why": [
+            "C acts on what A has made of the point.",
+            "A stands next to the point, so it comes first. A product is read from the right.",
+            "One product is worked out after the other, and swapping them can change the result."
+          ]
+        },
+        {
+          "ask": "Two half turns are done about two lines at right angles. What happens if you swap them?",
+          "options": [
+            "Nothing changes at the end",
+            "The thing ends a half turn away",
+            "The thing ends a quarter turn away"
+          ],
+          "right": 0,
+          "why": [
+            "Both orders give one half turn about the third line at right angles.",
+            "Both orders end the same way, so no turn is needed from one end to the other.",
+            "That happens with other angles. With half turns both orders agree."
+          ]
+        },
+        {
+          "ask": "A game turns a spaceship by tiny angles, 60 times a second, and swaps the order of two of them by mistake. Why is that hard to see in one picture?",
+          "options": [
+            "Tiny turns always cancel each other",
+            "For tiny turns the gap is far smaller than the turns",
+            "The order never matters in space"
+          ],
+          "right": 1,
+          "why": [
+            "They add up to a large turn after a while.",
+            "The gap shrinks with the square of the turns. Over many pictures it can still add up.",
+            "It does matter for larger turns about different lines."
+          ]
+        }
+      ],
+      "keep": "Turns in space about different lines have an order: swap them, and the thing as a rule ends up another way.",
+      "sources": [
+        "Wikipedia: Rotation matrix",
+        "Wikipedia: Quaternions and spatial rotation"
+      ]
+    },
+    {
+      "id": "turning-lost-axis",
+      "title": "When an axis gets lost",
+      "about": "Point a paper plane straight up in three rings",
+      "minutes": 5,
+      "plain": "Gimbal lock",
+      "also": [
+        "gimbal",
+        "euler angles",
+        "yaw pitch roll",
+        "heading",
+        "cardan suspension",
+        "singularity",
+        "apollo gimbal"
+      ],
+      "needs": [
+        "turning-two-orders"
+      ],
+      "guess": {
+        "ask": "A camera on a stand can turn about an upright line and tip up and down, even to straight up. A bird flies right over it. What is hard?",
+        "options": [
+          "The camera can't point straight up",
+          "The bird is too far away up there",
+          "Near the top, the stand must swing very fast"
+        ],
+        "right": 2,
+        "then": "Close to straight up, a small step of the bird to the side takes a large turn about the upright line."
+      },
+      "move": {
+        "visual": "programming-turning-rings",
+        "say": "A paper plane hangs in three rings, each turning inside the next: [a:outer], [c:middle], [d:inner]. Pull the plane's nose by the point on the middle ring.",
+        "tasks": [
+          {
+            "check": "up",
+            "ask": "Pull the nose straight up, to 90°.",
+            "done": "The middle ring lies in the outer one now. The outer and the inner ring both turn the plane about the same upright line."
+          },
+          {
+            "check": "undo",
+            "ask": "Leave the nose up. Turn the outer ring to 60° or more, to either side. Then use the inner ring to bring the plane back to the dashed outline.",
+            "done": "The inner ring took back exactly what the outer one did. Two rings, but one and the same turn."
+          },
+          {
+            "check": "down",
+            "ask": "Now pull the nose straight down.",
+            "done": "The same happens here. Again two of the three rings turn about one line."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "How a thing lies can be told with three angles: [a:heading], [c:nose] up or down, and [d:roll] about its own length. They are called **Euler angles**. Each ring here is one of them.",
+          "With the nose straight up or down, heading and roll turn about the same line. Only two different turns are left, and the plane can't lean to the side by a ring of its own. This is **gimbal lock**. Nothing is stuck: one direction is missing.",
+          "The trouble begins earlier. With the nose at 80°, a step of 5° to the side takes almost 30° at the outer ring. So programs for spacecraft, robots and games often keep a turn as [[turning-four-numbers|four numbers]] instead."
+        ],
+        "terms": [
+          [
+            "Gimbal",
+            "A ring that can turn in another one"
+          ],
+          [
+            "Roll",
+            "A turn about the line from tail to nose"
+          ]
+        ],
+        "more": [
+          "Spacecraft had real rings like these, around a part that keeps its direction. In the Apollo lunar module, the computer warned at 70° of the middle ring. A fourth ring avoids the lock, and modern craft often have sensors fixed to the body and work the turn out.",
+          "Other orders of the three angles have their lock at another place, but each choice of three angles has one. For small steps with the nose at angle p, the outer ring turns about 1 ÷ cos p times as far as the nose goes to the side."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A plane's nose points straight up. Its heading is changed by 20°. Which other change does exactly the same?",
+          "options": [
+            "Lowering the nose by 20°",
+            "A roll of 20°",
+            "None, each angle does something of its own"
+          ],
+          "right": 1,
+          "why": [
+            "That takes the nose away from straight up, and changing the heading doesn't.",
+            "With the nose straight up, heading and roll both turn about the upright line.",
+            "That holds while the nose isn't straight up or down."
+          ]
+        },
+        {
+          "ask": "The nose of a plane in three rings points straight up, and heading and roll turn the same way round. The heading is changed by +50°. By how many degrees must the roll change, so that the plane lies as before?",
+          "number": -50,
+          "unit": "°",
+          "hint": "Together the two turns have to make 0.",
+          "why": "+50° − 50° = 0°. Only the sum counts there."
+        },
+        {
+          "ask": "With the nose at angle p, a small step to the side takes 1 ÷ cos p times as much turning at the outer ring. What is this factor at p = 60°, where cos p = 0.5?",
+          "number": 2,
+          "hint": "1 ÷ 0.5.",
+          "why": "1 ÷ 0.5 = 2. At 80° it is already almost 6."
+        },
+        {
+          "ask": "What is lost in gimbal lock?",
+          "options": [
+            "The rings jam and can't be moved",
+            "One direction: two rings turn about the same line",
+            "The center of the rings"
+          ],
+          "right": 1,
+          "why": [
+            "All rings still turn. That is why the name misleads.",
+            "Three rings, but only two different turns are left.",
+            "It stays where it is, whatever the rings do."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many different directions of turning are left to three rings when two of them turn about the same line?",
+          "number": 2,
+          "hint": "Two rings count as one.",
+          "why": "3 − 1 = 2."
+        },
+        {
+          "ask": "A plane's nose points straight up, and heading and roll turn the same way round. The heading changes by 30° and the roll by 20°. By how many degrees has the plane turned about the upright line?",
+          "number": 50,
+          "unit": "°",
+          "hint": "Both turn about the same line.",
+          "why": "30° + 20° = 50°."
+        },
+        {
+          "ask": "A camera on a stand points up at 60°. To follow a small step to the side it has to turn 1 ÷ cos 60° times as far about the upright line. The step is 3°. About how far does it turn? cos 60° = 0.5.",
+          "number": 6,
+          "unit": "°",
+          "within": 0.1,
+          "hint": "Divide 3° by 0.5.",
+          "why": "3° ÷ 0.5 = 6°."
+        },
+        {
+          "ask": "A game lets the player look up to 89°, but not to 90°. What does that avoid?",
+          "options": [
+            "That heading and roll become the same turn",
+            "That the sky has to be drawn",
+            "That the player looks at the ground"
+          ],
+          "right": 0,
+          "why": [
+            "At exactly 90° the heading can't be told from the roll any more.",
+            "At 89° the sky is seen as well.",
+            "The ground is down. This is about looking up."
+          ]
+        },
+        {
+          "ask": "What helps against gimbal lock in a set of real rings?",
+          "options": [
+            "Heavier rings of steel",
+            "A fourth ring around them",
+            "Oil in the bearings"
+          ],
+          "right": 1,
+          "why": [
+            "Their weight doesn't change about which lines they turn.",
+            "It is kept away from the line of the others. Then there are still three different turns when two lines fall together.",
+            "The rings turn freely already. What is missing is a direction."
+          ]
+        },
+        {
+          "ask": "A telescope can turn about an upright line and tip up and down. A star passes almost exactly overhead. What does the telescope do at that time?",
+          "options": [
+            "It stands still",
+            "It swings quickly about the upright line",
+            "It tips down to the horizon"
+          ],
+          "right": 1,
+          "why": [
+            "The star goes on, so the telescope has to follow.",
+            "Near straight up, a small way of the star is a large turn about the upright line.",
+            "Overhead is as far from the horizon as it can be."
+          ]
+        }
+      ],
+      "keep": "With the nose straight up or down, two of three angles turn about the same line, and one direction is lost.",
+      "sources": [
+        "Wikipedia: Gimbal lock",
+        "Wikipedia: Euler angles"
+      ]
+    },
+    {
+      "id": "turning-four-numbers",
+      "title": "A turn as four numbers",
+      "about": "One axis, one angle, and a strip that is always full",
+      "minutes": 5,
+      "plain": "Unit quaternions",
+      "also": [
+        "quaternion",
+        "axis angle",
+        "hamilton",
+        "rodrigues",
+        "rotation quaternion",
+        "w x y z",
+        "euler's rotation theorem"
+      ],
+      "needs": [
+        "turning-lost-axis",
+        "complex-twin-triangles"
+      ],
+      "guess": {
+        "ask": "A cube is turned about three different axes, one after another, all through its center. Can one single turn bring it from the start to the same end?",
+        "options": [
+          "Only if the axes are at right angles",
+          "Only with luck",
+          "Yes, always"
+        ],
+        "right": 2,
+        "then": "Turns about lines through one point always add up to one turn about some line through it. Euler showed that in the 18th century."
+      },
+      "move": {
+        "visual": "programming-turning-four",
+        "say": "The [e:axis] goes through the middle of the cube. Pull its tip over the ball, and turn the cube with the slider. Watch the four numbers.",
+        "tasks": [
+          {
+            "check": "quarter",
+            "ask": "Put the axis on [a:z], and turn by 90°.",
+            "done": "Only w and z are left, both about 0.71. Their squares are one half each, so they share the strip."
+          },
+          {
+            "check": "equal",
+            "ask": "Find the axis and the angle that make all four numbers equal.",
+            "done": "The axis goes through a corner of the cube, and the turn is 120°. All four are 0.5, and each side has moved on to the next place."
+          },
+          {
+            "check": "full",
+            "ask": "Turn by 360°.",
+            "done": "The cube lies as at 0°. But w is −1 now, not 1. Four numbers and their opposites mean the same turn."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "However a thing is turned about a fixed point, **one axis and one angle** lead there. An arrow $\\hat{n}$ of length 1 shows the axis, and $\\theta$ is the angle.",
+          "A **unit quaternion** packs both into four numbers. [e:w] is the cosine of half the angle. [c:x], [d:y] and [a:z] are the arrow, times the sine of half the angle. Their squares always add up to 1.",
+          "These four have no place where an axis [[turning-lost-axis|gets lost]]. One turn after another is a product of two quaternions, with a rule of its own. It is read from the right too, and the order counts again."
+        ],
+        "formula": [
+          "\\e{w} = \\cos \\frac{\\theta}{2}",
+          "(\\c{x},\\ \\d{y},\\ \\a{z}) = \\sin \\frac{\\theta}{2} \\cdot \\hat{n}",
+          "\\e{w}^2 + \\c{x}^2 + \\d{y}^2 + \\a{z}^2 = 1"
+        ],
+        "terms": [
+          [
+            "Unit quaternion",
+            "Four numbers whose squares add up to 1, and which stand for a turn in space"
+          ],
+          [
+            "$\\theta$ (theta)",
+            "The angle of the turn"
+          ]
+        ],
+        "more": [
+          "Why half the angle? To turn a point p, a program works out q · p · q*, where q* is q with x, y and z made negative. So q acts twice, and each time adds half of the turn.",
+          "Calculating rounds a little each time, so the squares drift away from 1. Then all four are divided by the root of their sum. In this drawing, the sides of the cube that face each other have one color, and one of the two has a dot."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A thing is turned by 120°. What is w, the cosine of half the angle? cos 60° = 0.5, cos 120° = −0.5.",
+          "number": 0.5,
+          "hint": "First halve the angle.",
+          "why": "Half of 120° is 60°, and cos 60° = 0.5."
+        },
+        {
+          "ask": "A unit quaternion has w = 0. What turn is it? (cos 90° = 0)",
+          "options": [
+            "No turn at all",
+            "A quarter turn",
+            "A half turn"
+          ],
+          "right": 2,
+          "why": [
+            "For no turn, w is 1 or −1.",
+            "Half of 90° is 45°, and cos 45° is about 0.71.",
+            "Half of the angle is 90°, so the angle is 180°."
+          ]
+        },
+        {
+          "ask": "In a unit quaternion, w = 0.5, x = 0.5 and y = 0.5. z isn't negative. What is z?",
+          "number": 0.5,
+          "hint": "The four squares add up to 1.",
+          "why": "0.25 + 0.25 + 0.25 = 0.75. So z² = 0.25 and z = 0.5."
+        },
+        {
+          "ask": "Two programs describe how a robot hand lies. One says (0.5, 0.5, 0.5, 0.5), the other (−0.5, −0.5, −0.5, −0.5). What is true?",
+          "options": [
+            "The hand lies the same way",
+            "One hand is the mirror image of the other",
+            "The second hand is turned the other way"
+          ],
+          "right": 0,
+          "why": [
+            "All four signs changed together mean the same turn.",
+            "A turn never makes a mirror image.",
+            "For that, only x, y and z change their signs, and w stays."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is w for a thing that isn't turned at all, with the angle 0°? cos 0° = 1.",
+          "number": 1,
+          "hint": "Half of 0° is 0°.",
+          "why": "cos 0° = 1, and x, y and z are 0."
+        },
+        {
+          "ask": "A quaternion has w = 0.5, and cos 60° = 0.5. What is the angle of the turn, between 0° and 180°?",
+          "number": 120,
+          "unit": "°",
+          "hint": "60° is half of it.",
+          "why": "2 · 60° = 120°."
+        },
+        {
+          "ask": "A thing is turned about the x axis. w² is 0.75. What is x²?",
+          "number": 0.25,
+          "hint": "y and z are 0, and all four squares add up to 1.",
+          "why": "1 − 0.75 = 0.25."
+        },
+        {
+          "ask": "A thing is turned by 90° about the x axis. Which of the four numbers are 0?",
+          "options": [
+            "w and x",
+            "y and z",
+            "Only z"
+          ],
+          "right": 1,
+          "why": [
+            "w is the cosine of 45°, and x is the sine of 45°. Neither is 0.",
+            "The axis has no part along y or z.",
+            "The axis has no part along y either."
+          ]
+        },
+        {
+          "ask": "After thousands of products, the squares of a quaternion add up to 1.003. What does a program do?",
+          "options": [
+            "It starts again from zero",
+            "It sets w to 1 and keeps the rest",
+            "It divides all four by one number"
+          ],
+          "right": 2,
+          "why": [
+            "Then the turn would be lost.",
+            "That would change the angle of the turn.",
+            "The number is the root of the sum of the squares. The ratios stay, and with them axis and angle."
+          ]
+        },
+        {
+          "ask": "How many turns about lines through one point are needed to get from any way of lying to any other?",
+          "options": [
+            "One",
+            "Two",
+            "Three"
+          ],
+          "right": 0,
+          "why": [
+            "One axis and one angle are enough. Finding them is the work.",
+            "Two turns can always be replaced by a single one.",
+            "Three fixed axes are one way to do it, but a single turn about the right axis is enough."
+          ]
+        }
+      ],
+      "keep": "However a thing is turned about a point, one axis and one angle lead there. Four numbers hold both.",
+      "sources": [
+        "Wikipedia: Quaternions and spatial rotation",
+        "Wikipedia: Euler's rotation theorem",
+        "Android Developers: Motion sensors (rotation vector)"
+      ]
+    },
+    {
+      "id": "turning-halfway",
+      "title": "Halfway between two turns",
+      "about": "Lead a paper plane from one pose to another",
+      "minutes": 5,
+      "plain": "Slerp",
+      "also": [
+        "spherical linear interpolation",
+        "quaternion interpolation",
+        "interpolate rotations",
+        "lerp",
+        "nlerp",
+        "keyframe rotation",
+        "camera path",
+        "shoemake"
+      ],
+      "needs": [
+        "turning-four-numbers"
+      ],
+      "guess": {
+        "ask": "A camera's heading is 350°, almost north, and it should swing to 10°. A program takes the mean of the two numbers for halfway. Where does the camera look then?",
+        "options": [
+          "North",
+          "South",
+          "East"
+        ],
+        "right": 1,
+        "then": "(350 + 10) ÷ 2 = 180, and that is south. The short way is 20° over north, but the numbers don't show it."
+      },
+      "move": {
+        "visual": "programming-turning-halfway",
+        "say": "A paper plane turns from the [b:start] to the [d:goal]. The [a:line] on the ball is the way of its nose. Pull the goal.",
+        "tasks": [
+          {
+            "check": "over",
+            "ask": "Pull the goal over the top, until the nose angle of the goal says 45° or close to it.",
+            "done": "The goal leans to the other side. In three angles, heading and roll have jumped from 0° to 180°, though the goal went on smoothly."
+          },
+          {
+            "check": "mixed",
+            "ask": "Mix the three angles, and go 50% of the way with the slider.",
+            "done": "The plane swings out to the side and lies on its edge, far from the short way over the top."
+          },
+          {
+            "check": "single",
+            "ask": "Now go the same way in one turn, and stop at 50%.",
+            "done": "The nose points nearly or exactly straight up. That is halfway on the shortest way."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A program often needs the poses between two others, for a camera or a robot arm. Taking each of the three angles in equal steps can make a wide, rolling detour.",
+          "But from one pose to another there is always **one turn** about one axis. Going along it in equal steps is the shortest way, at an even speed. With [[turning-four-numbers|four numbers]] this is called **slerp**.",
+          "$\\Omega$ is the angle between the two lists of four numbers, and it is half of the turn. Since $q$ and $-q$ are the same pose, a program first changes the signs of one if $\\cos \\Omega$ is below 0. Otherwise it goes the long way round."
+        ],
+        "formula": [
+          "q(t) = \\frac{\\sin((1-t)\\,\\Omega)}{\\sin \\Omega}\\,\\b{q_0}",
+          "\\quad + \\frac{\\sin(t\\,\\Omega)}{\\sin \\Omega}\\,\\d{q_1}"
+        ],
+        "terms": [
+          [
+            "$t$",
+            "How far along the way, from 0 to 1"
+          ],
+          [
+            "$\\Omega$ (omega)",
+            "The angle between the two quaternions"
+          ],
+          [
+            "Slerp",
+            "Spherical linear interpolation"
+          ]
+        ],
+        "more": [
+          "For exactly halfway, it is enough to add the four numbers of both poses and divide by the length. For small turns that is nearly the same as slerp for every t.",
+          "Heading and roll could also be −180° here, which is the same pose. Mixed with one of them at −180°, the detour to nose 45° is about 138° in place of 333°. For more than two poses, see \"[[motion-keys]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A camera turns from heading 350° to heading 10° by the short way. By how many degrees does it turn?",
+          "number": 20,
+          "unit": "°",
+          "hint": "How far is it from 350° to 360°, and from there on to 10°?",
+          "why": "10° to 360°, and 10° more: 20°."
+        },
+        {
+          "ask": "With slerp, a robot hand turns by 80° in 2 seconds, in one even turn. By how many degrees has it turned after 0.5 seconds?",
+          "number": 20,
+          "unit": "°",
+          "hint": "0.5 s is a quarter of 2 s.",
+          "why": "A quarter of 80° is 20°. The speed is even."
+        },
+        {
+          "ask": "The cosine of the angle between two quaternions comes out below 0. What does a program do before slerp?",
+          "options": [
+            "It swaps the two poses",
+            "It changes all four signs of one of them",
+            "It sets the cosine to 0"
+          ],
+          "right": 1,
+          "why": [
+            "The angle between them stays the same when they are swapped.",
+            "That is the same pose, and now the way to it is the short one.",
+            "Then the way would end at another pose."
+          ]
+        },
+        {
+          "ask": "Two poses differ by less than 180° in each of heading, nose and roll. When does mixing these three angles give the same way as one single turn?",
+          "options": [
+            "When only one of the angles changes",
+            "When all three change by the same amount",
+            "Never"
+          ],
+          "right": 0,
+          "why": [
+            "Then the change is one turn about one axis anyway.",
+            "The three turns are about different lines, so equal angles don't make them one turn.",
+            "There are such cases, for example a pure change of heading."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A program takes the mean of the headings 350° and 10°. What number comes out?",
+          "number": 180,
+          "unit": "°",
+          "hint": "Add them and divide by 2.",
+          "why": "360 ÷ 2 = 180. That is south, and the right middle is north."
+        },
+        {
+          "ask": "A nose is tipped up by 120° from the level, over the top. In heading, nose and roll, the nose angle is at most 90°. What is it here?",
+          "number": 60,
+          "unit": "°",
+          "hint": "How far is it from 120° down to the level on the other side?",
+          "why": "180° − 120° = 60°, and heading and roll say 180°."
+        },
+        {
+          "ask": "The angle between two unit quaternions is 30°. By how many degrees is a thing turned from one pose to the other?",
+          "number": 60,
+          "unit": "°",
+          "hint": "The angle between the four numbers is half the turn.",
+          "why": "2 · 30° = 60°."
+        },
+        {
+          "ask": "What does slerp keep even, when t grows in equal steps?",
+          "options": [
+            "The speed of the turn",
+            "The three angles",
+            "The height of the nose"
+          ],
+          "right": 0,
+          "why": [
+            "Equal steps in t are equal angles about one fixed axis.",
+            "Heading, nose and roll can change unevenly on the way.",
+            "On an arc, the height changes quickly at some places and slowly at others."
+          ]
+        },
+        {
+          "ask": "A thing should turn by 20°, but in a program it turns by 340° the other way. What was most likely forgotten?",
+          "options": [
+            "To draw more pictures a second",
+            "To round the numbers",
+            "To change the signs of one quaternion"
+          ],
+          "right": 2,
+          "why": [
+            "That makes the motion smoother, but not shorter.",
+            "Rounding changes the way only a little.",
+            "q and −q are one pose. From one of them the way is short, from the other it is long."
+          ]
+        },
+        {
+          "ask": "For a pose exactly halfway between two that aren't far apart, what is enough with quaternions?",
+          "options": [
+            "The mean of the heading angles",
+            "Adding both and dividing by the length",
+            "Taking the larger of the two"
+          ],
+          "right": 1,
+          "why": [
+            "Heading is only one of three angles, and its mean can be south in place of north.",
+            "The sum lies exactly in the middle of the arc, and dividing makes it 1 long again.",
+            "That is one of the two ends."
+          ]
+        }
+      ],
+      "keep": "The shortest way from one pose to another is one turn about one axis. Mixing three angles can make a wide detour.",
+      "sources": [
+        "Wikipedia: Slerp",
+        "Ken Shoemake: Animating Rotation with Quaternion Curves, SIGGRAPH 1985"
+      ]
+    },
+    {
+      "id": "turning-phone-held",
+      "title": "Which way is the phone held?",
+      "about": "Mix a sensor that shakes with one that drifts",
+      "minutes": 5,
+      "plain": "Sensor fusion, complementary filter",
+      "also": [
+        "gyroscope",
+        "accelerometer",
+        "imu",
+        "gyro drift",
+        "kalman filter",
+        "attitude estimation",
+        "tilt angle",
+        "drone balance"
+      ],
+      "needs": [
+        "phone-which-way-up"
+      ],
+      "guess": {
+        "ask": "A gyroscope measures how fast a phone turns. A program adds that up to know how the phone is held. What goes wrong after some minutes?",
+        "options": [
+          "Small errors add up, and the angle drifts away",
+          "The gyroscope gets tired and measures less",
+          "Nothing, if the phone lies still"
+        ],
+        "right": 0,
+        "then": "Even at rest a gyroscope says a little more or less than 0. Added up for minutes, that becomes many degrees."
+      },
+      "move": {
+        "visual": "programming-turning-held",
+        "say": "For 20 seconds a phone is tilted to and fro. [d:Green] is how it is held, [a:blue] what it works out. Pull the [e:point] through the time, and choose how long the gyroscope is believed.",
+        "tasks": [
+          {
+            "check": "drift",
+            "ask": "Believe the gyroscope always. Then pull the point to the end of the time.",
+            "done": "Every bend is there, and nothing trembles. But by now the blue phone is almost 30° off, and it gets worse."
+          },
+          {
+            "check": "best",
+            "ask": "Find the setting that is off by the least.",
+            "done": "At 1 s, quick turns come from the gyroscope, and the weight slowly pulls the angle back to the truth."
+          },
+          {
+            "check": "slow",
+            "ask": "Believe the gyroscope for 5 s.",
+            "done": "The line is calm, but it stays several degrees too high. The weight corrects too slowly."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **weight** sensor, from \"[[phone-which-way-up]]\", feels where down is. On average that is right, but each shake of the hand disturbs it. The **gyroscope** feels how fast the phone turns. Added up, this gives smooth angles, which slowly drift away.",
+          "One is good for long times, the other for short ones. So each step takes the last [a:angle], adds the turn $\\omega \\cdot \\Delta t$ that the gyroscope has felt, and then goes a small part of the way toward what the weight says.",
+          "The number k is close to 1. It decides for how many seconds the gyroscope is believed: with 50 steps a second, k = 0.98 is about 1 second."
+        ],
+        "formula": [
+          "\\a{\\text{angle}} = k \\cdot (\\a{\\text{last}} + \\omega \\cdot \\Delta t)",
+          "\\quad + (1 - k) \\cdot \\text{weight}"
+        ],
+        "terms": [
+          [
+            "$\\omega$ (omega)",
+            "How fast the phone turns, in degrees per second"
+          ],
+          [
+            "$\\Delta t$",
+            "The time of one step, here 0.02 s"
+          ],
+          [
+            "Sensor fusion",
+            "Working out one value from several sensors"
+          ]
+        ],
+        "more": [
+          "The motion and both faults are invented: a drift of 1.5° each second, and a strong shaking. This is the complementary filter. A Kalman filter also keeps working out how far to believe each sensor.",
+          "Gravity doesn't say which way the phone is turned about the upright line. For that a phone needs a compass, or the heading slowly drifts."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A gyroscope says 1.5° per second though the phone lies still. By how many degrees is the added-up angle off after 20 seconds?",
+          "number": 30,
+          "unit": "°",
+          "hint": "1.5° for each second.",
+          "why": "1.5 · 20 = 30°."
+        },
+        {
+          "ask": "The last angle plus the turn is 50°, the weight says 40°, and k = 0.9. What is the new angle: 0.9 · 50° + 0.1 · 40°?",
+          "number": 49,
+          "unit": "°",
+          "hint": "0.9 · 50 is 45.",
+          "why": "45° + 4° = 49°. The weight has pulled it down by a tenth of the gap."
+        },
+        {
+          "ask": "A phone lies flat on a table and is turned like the hand of a clock. What does the weight sensor notice?",
+          "options": [
+            "The whole turn",
+            "Hardly anything",
+            "Half of the turn"
+          ],
+          "right": 1,
+          "why": [
+            "Down stays the same side of the phone, so the sensor has nothing to go by.",
+            "Gravity points through the back of the phone all along. Only a gyroscope or a compass shows this turn.",
+            "It can't feel a part of it either, since down doesn't change for the phone."
+          ]
+        },
+        {
+          "ask": "The angle that a drone works out trembles strongly, but doesn't drift. What should its program change?",
+          "options": [
+            "Believe the gyroscope for longer",
+            "Believe the weight sensor more",
+            "Leave out the gyroscope"
+          ],
+          "right": 0,
+          "why": [
+            "The trembling comes from the weight sensor. Believed less, it still holds the average.",
+            "Then it trembles more.",
+            "Then only the trembling sensor is left."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A gyroscope drifts by 0.1° per second. By how many degrees is the added-up angle off after 1 minute?",
+          "number": 6,
+          "unit": "°",
+          "hint": "A minute has 60 seconds.",
+          "why": "0.1 · 60 = 6°."
+        },
+        {
+          "ask": "A filter believes the gyroscope for T seconds and makes a step each 0.02 s. k = T ÷ (T + 0.02). What is k for T = 0.98?",
+          "number": 0.98,
+          "hint": "0.98 + 0.02 = 1.",
+          "why": "0.98 ÷ 1 = 0.98."
+        },
+        {
+          "ask": "A phone's program holds an angle of 30° after adding the turn. The weight says 20°, and k = 0.98. What is the new angle? 0.98 · 30 = 29.4.",
+          "number": 29.8,
+          "unit": "°",
+          "hint": "Add 0.02 · 20.",
+          "why": "29.4° + 0.4° = 29.8°."
+        },
+        {
+          "ask": "Someone runs with a phone in the hand. Which sensor is disturbed most when it should say where down is?",
+          "options": [
+            "The gyroscope",
+            "The weight sensor",
+            "The compass"
+          ],
+          "right": 1,
+          "why": [
+            "It feels turning, and doesn't say by itself where down is.",
+            "It can't tell the jolts of running from gravity.",
+            "It looks for north, not for down."
+          ]
+        },
+        {
+          "ask": "Why is one sensor not enough for a smooth and lasting tilt angle?",
+          "options": [
+            "One sensor uses too much power",
+            "One trembles, and the other drifts",
+            "Each of them works only in the dark"
+          ],
+          "right": 1,
+          "why": [
+            "Power matters, but it isn't why the angle goes wrong.",
+            "Each has the fault that the other one doesn't have.",
+            "Neither of them needs light or darkness."
+          ]
+        },
+        {
+          "ask": "In a game on a phone, up and down stay right for an hour, but \"straight ahead\" slowly wanders off. What is missing?",
+          "options": [
+            "A sensor for gravity",
+            "A faster screen",
+            "A compass"
+          ],
+          "right": 2,
+          "why": [
+            "That one is there: up and down stay right.",
+            "A faster screen shows the same wandering more smoothly.",
+            "Gravity can't correct a turn about the upright line."
+          ]
+        }
+      ],
+      "keep": "A gyroscope is right for a short time and the weight for a long one. Together they say how a phone is tilted.",
+      "sources": [
+        "Android Developers: Motion sensors (gyroscope, gravity)",
+        "Wikipedia: Kalman filter",
+        "Applied EE: Complementary filters"
+      ]
+    }
+  ]
+}
