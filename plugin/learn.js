@@ -125,7 +125,7 @@ const inARow = () => streak(db.query("SELECT day FROM days WHERE learner = ?", [
 /** Opens [p], or writes [text] where no page opens. */
 const show = (p, text) => page.show({ title: "Learn", staleAfter: WEEK, ...p }) || log(text);
 const open = (args, label) => ({ args, page: "plugin", label });
-const lessonRow = (l, title = l.title) => ({ icon: l.icon, title, detail: `${l.subject}, ${l.chapter}`, trailing: `${l.minutes} min`, tap: open(`lesson ${l.id}`, "Open the lesson") });
+const lessonRow = (l, title = l.title) => ({ icon: l.icon, title, detail: `${l.subject}, ${l.chapter}`, trailing: `${l.minutes}\u00a0min`, tap: open(`lesson ${l.id}`, "Open the lesson") });
 
 /** What there is to do now: the lesson after the last one, and the review. */
 function now() {
@@ -164,7 +164,7 @@ function subject(id) {
   const last = store.get(`last ${me.id}`), at = next(id, last), sections = [];
   for (const l of list) {
     if (sections[sections.length - 1]?.id !== l.chapter_id) sections.push({ id: l.chapter_id, title: l.chapter, detail: levels[l.chapter_id], items: [] });
-    sections[sections.length - 1].items.push({ title: l.title, detail: `${l.about}, ${l.minutes} min`, done: l.done ? true : 0, now: l.id === at?.id || undefined, tap: open(`lesson ${l.id}`, "Open the lesson") });
+    sections[sections.length - 1].items.push({ title: l.title, detail: `${l.about}, ${l.minutes}\u00a0min`, done: l.done ? true : 0, now: l.id === at?.id || undefined, tap: open(`lesson ${l.id}`, "Open the lesson") });
   }
   const done = list.filter((l) => l.done).length;
   show({
