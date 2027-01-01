@@ -89,6 +89,8 @@ visual('physics-lever', (stage, options) => {
   A task must not be reached at the start, nor by the first small move. `solve` reaches it, for the tests.
 - Change your own variables, then call `stage.update()`. The controls call it by themselves. Everything is drawn from the variables in one function, given to `stage.drawn(draw)`.
 - Keep the numbers (the physics, the counting) in functions of their own, apart from the drawing.
+- A step is at most 1190 px tall on a phone 328 px wide, drawing and texts together: `look.mjs` says when it is more. That is about three short
+  paragraphs and two or three formulas in step 3.
 - The drawing is about 360 units wide and at most 330 tall. It is shown 300 to 450 px wide, so texts (13 units, `strong` 15) stay
   readable, and so few are needed: a letter or a value by the thing it belongs to. Texts never lie on each other or go outside.
 - It looks complete before it is touched, and also when nothing moves (`stage.calm`: the phone's animations are off).
@@ -124,6 +126,8 @@ inside an SVG that style has no effect, and the page scrolls away under the fing
 The film (a lesson as a short upright video) uses the same: it moves the controls and handles from where they are to where `solve` puts them,
 with a finger to be seen. So `solve` sets the same variables as the controls do, and a drawing that is only tapped or dragged by its own code
 can give `film: { even: async (film) => … }` beside `checks` and `solve`: see site/film.
+There `await film.set(1, x, y)` moves the second control or handle to its values, one after another (a slider has one), `await film.wait(0.5)` holds
+still for that many seconds, and site/film/frame.js says what else there is.
 
 ## Looking at it
 
