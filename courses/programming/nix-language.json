@@ -1,0 +1,553 @@
+{
+  "id": "nix-language",
+  "title": "Nix: the language",
+  "about": "A small language in which everything is a value, and each name is given once",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "nix-values",
+      "title": "Everything has a value",
+      "about": "Names that are given once, in any order",
+      "minutes": 5,
+      "guess": {
+        "ask": "The line of `area` uses names that only come after it. What is the value in Nix?",
+        "code": ["let", "  area = wide * high;", "  high = wide + 2;", "  wide = 4;", "in area"],
+        "options": ["An error: `wide` isn't known yet", "24", "0"],
+        "right": 1,
+        "then": "The lines aren't steps. They say what each name is, so their order doesn't matter."
+      },
+      "move": {
+        "visual": "programming-nix-values",
+        "say": "Pull [a:wide] or [b:edge] along its line to change the number in the text. Pull a line by the two bars at its left to put it elsewhere.",
+        "tasks": [
+          { "check": "order", "ask": "`area` uses `wide` and `high`. Pull its line above both.", "done": "The value is the same as before. Each name finds what it needs, wherever that stands." },
+          { "check": "value", "ask": "Pull the numbers until the value of it all is 49.", "done": "`wide` is 6, and all that uses it changed too. `edge` doesn't use it." },
+          { "check": "twice", "ask": "What if a name is given twice? Call the third one `wide` too.", "done": "An error. A name is given once and never changes." }
+        ]
+      },
+      "name": {
+        "text": [
+          "**Nix** is two things: a program that builds and installs packages, and the language that describes them, which is what this chapter is about.",
+          "What you write in it is an **expression**: something that has a value. `2 + 3` is one, and so is `if 2 < 3 then 10 else 20`.",
+          "`let … in …` is one too. Between `let` and `in` stand names and what they are, and its value is what comes after `in`.",
+          "A name isn't a box that gets new content later. `wide = 4;` says what `wide` is, for good. You change the text, and all is worked out anew."
+        ],
+        "terms": [
+          ["Expression", "A piece of a program that has a value, such as `2 + 3`"],
+          ["Evaluate", "Work out the value of an expression"],
+          ["nixpkgs", "A large collection of packages for Nix"],
+          ["NixOS", "A Linux system built with both. Nix also runs on other Linux systems and macOS"]
+        ],
+        "more": [
+          "An inner `let` can use a name again: `let x = 1; in let x = 2; in x` is 2. The second `x` hides the first, and doesn't change it.",
+          "Write spaces around `/`. Without them, `6/2` is a path to a file, and not 3. A division of whole numbers leaves out the rest: `7 / 2` is 3."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What is the value?",
+          "code": ["let", "  c = b + 1;", "  b = a + 1;", "  a = 10;", "in c"],
+          "number": 12,
+          "hint": "Begin with the name that needs no other.",
+          "why": "a is 10, so b is 11, and c is 12."
+        },
+        {
+          "ask": "What does Nix say to this?",
+          "code": ["let", "  n = 3;", "  n = n + 1;", "in n"],
+          "options": ["4", "3", "An error"],
+          "right": 2,
+          "why": ["It would be 4 in a language that runs line by line. Here the lines aren't steps.", "Neither of the two lines wins.", "`n` is already defined. To have both values, give them two names."]
+        },
+        {
+          "ask": "A `let` can stand anywhere a value can. What is the value?",
+          "code": ["1 + (let x = 5; in x * 2)"],
+          "number": 11,
+          "hint": "Work out what is in the brackets first.",
+          "why": "What is in the brackets has the value 10, and 1 + 10 = 11."
+        },
+        {
+          "ask": "`total` uses `price` and `count`, and `count` uses `people`. You change the number of `people` in the text. Which names may have another value?",
+          "options": ["`people`, `count` and `total`", "`people` and `count`", "All four"],
+          "right": 0,
+          "why": ["`total` doesn't name `people`, but it uses `count`, which does.", "`total` uses `count`, so it changes as well.", "`price` uses none of them, so it stays."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the value?",
+          "code": ["let", "  a = 2;", "  b = a + 3;", "  c = a * b;", "in c - a"],
+          "number": 8,
+          "hint": "b is 5.",
+          "why": "b = 5 and c = 10. Then 10 − 2 = 8."
+        },
+        {
+          "ask": "What is the value?",
+          "code": ["let x = 7; in", "let y = x + 1; in", "x * y"],
+          "number": 56,
+          "hint": "The second `let` can use the name of the first.",
+          "why": "x is 7, y is 8, and 7 · 8 = 56."
+        },
+        {
+          "ask": "What is the value?",
+          "code": ["let", "  n = 20;", "  small = n < 10;", "in if small then n else n / 4"],
+          "number": 5,
+          "hint": "Is 20 less than 10?",
+          "why": "`small` is false, so the part after `else` counts: 20 / 4 = 5."
+        },
+        {
+          "ask": "What is wrong here?",
+          "code": ["let", "  a = 1;", "  b = a + c;", "in b"],
+          "options": ["`a` must come after `b`", "`c` isn't given anywhere", "`b` may not use `a`"],
+          "right": 1,
+          "why": ["The order doesn't matter.", "Nix says: undefined variable 'c'.", "A name can use any other one of the same `let`."]
+        },
+        {
+          "ask": "What does Nix say to this?",
+          "code": ["let", "  a = b;", "  b = a;", "in a"],
+          "options": ["Both are 0", "An error: each needs the other", "The name of the other one"],
+          "right": 1,
+          "why": ["Nothing says that they are 0, and Nix doesn't make up values.", "It says: infinite recursion encountered. The order is free, but there must be a place to begin.", "`b` without quotes stands for the value of `b`, not for its name."]
+        },
+        {
+          "ask": "In many languages `if` is a command. In Nix it has a value. Which line is therefore right?",
+          "options": ["`size = if big then 10 else 2;`", "`if big then size = 10;`", "`if big then 10;`"],
+          "right": 0,
+          "why": ["The whole `if` is either 10 or 2, and `size` is that value.", "This would be a step that does something. Nix has no steps.", "An `if` without `else` would have no value when `big` is false. So `else` is always needed."]
+        }
+      ],
+      "keep": "In Nix nothing runs step by step. Each name is given once, and the order of the lines is free.",
+      "sources": ["Nix Reference Manual, chapter Nix Language, sections on let-expressions and operators (nix.dev/manual/nix)", "nix.dev, Nix language basics"]
+    },
+    {
+      "id": "nix-sets",
+      "title": "Sets, and laying one over another",
+      "about": "What `//` keeps, and what it covers",
+      "minutes": 6,
+      "guess": {
+        "ask": "`mine` changes one setting of the log and is laid over `base` with `//`. What is in `log` then?",
+        "code": ["base = { log = {", "  level = \"info\";", "  color = true; }; };", "mine = { log = {", "  level = \"debug\"; }; };", "", "base // mine"],
+        "options": ["The new level, and the color from before", "Only the new level", "The old level and the color"],
+        "right": 1,
+        "then": "`//` looks only at the names at the top. The whole `log` comes from the right, and the color is gone."
+      },
+      "move": {
+        "visual": "programming-nix-sets",
+        "say": "Two sheets with settings. Pull the sheet [b:mine] over [a:base], as `base // mine` does it. Below is what you find then.",
+        "tasks": [
+          { "check": "lost", "ask": "In `mine` is only the new level. Pull `mine` over `base`.", "done": "The level is the new one, but the color is missing. The upper `log` covers the whole lower one." },
+          { "check": "kept", "ask": "Keep the color: choose `base.log //`, and lay that over `base`.", "done": "Here the two logs were joined with `//` first. So `mine` brings a complete `log` with it." }
+        ]
+      },
+      "name": {
+        "text": [
+          "An **attribute set** holds values by their names: `{ port = 80; user = \"ada\"; }`. Each name with its value is an **attribute**. A value can be a set again, and a dot leads into it: `base.log.level`.",
+          "`a // b` is a new set with the attributes of both. Where both have a name, the one from the [b:right] counts. It looks only at the top level: a set inside is replaced and not mixed.",
+          "`inherit port;` in a set is short for `port = port;`. It takes a name from outside into the set."
+        ],
+        "formula": ["\\{\\a{a = 1}; b = 2\\} \\text{ // } \\{\\b{a = 5}\\}", "= \\{\\b{a = 5}; b = 2\\}"],
+        "terms": [["Attribute set", "Values, each with a name. Other languages say object, dictionary or map"]],
+        "more": [
+          "`a.b.c = 1;` in a set is short for `a = { b = { c = 1; }; };`.",
+          "Neither `base` nor `mine` changes. `//` makes a new set, as sets never change. To mix at all levels, nixpkgs (the large collection of packages for Nix) has a function: `lib.recursiveUpdate`."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What is the value?",
+          "code": ["({ a = 1; b = 2; }", "  // { b = 3; c = 4; }).b"],
+          "number": 3,
+          "hint": "Both sets have a `b`.",
+          "why": "The set on the right wins, and there `b` is 3."
+        },
+        {
+          "ask": "How many attributes does the result have at its top level?",
+          "code": ["{ a = 1; b = 2; c = 3; }", "  // { c = 9; d = 4; }"],
+          "number": 4,
+          "hint": "A name can be in a set only once.",
+          "why": "a, b, c and d. `c` is in both, and it is there once, with the value 9."
+        },
+        {
+          "ask": "What is the result?",
+          "code": ["{ x = { p = 1; q = 2; }; }", "  // { x = { q = 7; }; }"],
+          "options": ["`{ x = { p = 1; q = 7; }; }`", "`{ x = { q = 7; }; }`", "`{ x = { p = 1; q = 2; }; }`"],
+          "right": 1,
+          "why": ["This is what one expects, and the most common mistake with `//`. It doesn't look into `x`.", "At the top both have `x`. So the right `x` is taken as a whole.", "The right side wins, not the left one."]
+        },
+        {
+          "ask": "`defaults` has settings that count if nobody says otherwise, and `own` has those of a user. Which one is right?",
+          "options": ["`defaults // own`", "`own // defaults`", "Both give the same"],
+          "right": 0,
+          "why": ["The user's settings are on the right, so they win.", "Then the defaults would win, and the user couldn't change any of them.", "Where both have a name, it matters which one is on the right."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the value?",
+          "code": ["let s = {", "  a = { b = { c = 5; d = 6; }; };", "}; in s.a.b.d"],
+          "number": 6,
+          "hint": "Each dot goes one set further in.",
+          "why": "In `s` is `a`, in it `b`, and there `d` is 6."
+        },
+        {
+          "ask": "What is the value?",
+          "code": ["({ a = 1; } // { a = 2; }", "  // { a = 3; }).a"],
+          "number": 3,
+          "hint": "Which one is furthest to the right?",
+          "why": "Each set covers those to its left, so the last one wins."
+        },
+        {
+          "ask": "What is the value?",
+          "code": ["let", "  s = { a = 1; };", "  t = s // { a = 2; };", "in s.a"],
+          "number": 1,
+          "hint": "The question is about `s`, not about `t`.",
+          "why": "`//` makes a new set, which is `t` here. `s` stays what it is."
+        },
+        {
+          "ask": "Which set is the same as this one?",
+          "code": ["let port = 80; in {", "  inherit port;", "  name = \"web\";", "}"],
+          "options": ["`{ port = 80; name = \"web\"; }`", "`{ inherit = 80; name = \"web\"; }`", "`{ name = \"web\"; }`"],
+          "right": 0,
+          "why": ["`inherit port;` stands for `port = port;`.", "`inherit` is a word of the language, not a name in the set.", "`inherit` does put `port` into the set."]
+        },
+        {
+          "ask": "Which set is the same as this one?",
+          "code": ["{ web.port = 80; web.name = \"a\"; }"],
+          "options": ["`{ web = { port = 80; name = \"a\"; }; }`", "`{ web = { name = \"a\"; }; }`", "`{ port = 80; name = \"a\"; }`"],
+          "right": 0,
+          "why": ["Two names with dots that begin alike go into the same inner set.", "That would happen with `//` between two sets. Inside one set, both are kept.", "The dot says that they are inside `web`."]
+        },
+        {
+          "ask": "In `base`, `log` has 5 settings. `mine` is `{ log = { level = \"debug\"; }; }`. How many settings does `(base // mine).log` have?",
+          "number": 1,
+          "hint": "Where does the whole `log` come from?",
+          "why": "From `mine`, and there is only `level` in it. With `log = base.log // { level = \"debug\"; };` all five would be there."
+        }
+      ],
+      "keep": "a // b: the right side wins, and only at the top. A set inside is replaced as a whole.",
+      "sources": ["Nix Reference Manual, chapter Nix Language, Operators: Update, and Syntax: Attribute sets, Inheriting attributes (nix.dev/manual/nix)", "nix.dev, Best practices: Updating nested attribute sets"]
+    },
+    {
+      "id": "nix-functions",
+      "title": "Functions take one thing",
+      "about": "One argument each, and why this is enough",
+      "minutes": 6,
+      "guess": {
+        "ask": "In Nix a function has exactly one argument. How can `x: y: x - y` work out 9 − 2?",
+        "options": ["It can't: two numbers need a list", "The first gives a function for the second", "Both are put in at once"],
+        "right": 1,
+        "then": "What comes out of `x: …` is `y: …`, which is a function too."
+      },
+      "move": {
+        "visual": "programming-nix-functions",
+        "say": "Pull a [a:number] into the open ring of the function. Later, choose \"A set\" and pull its entries up.",
+        "tasks": [
+          { "check": "seven", "ask": "Make 7 come out.", "done": "After the 9 there was still a function. The second number gave the value." },
+          { "check": "fallback", "ask": "Choose \"A set\". Put in one entry, so that a value comes out.", "done": "`price` is needed. `count ? 1` has a value to fall back on." },
+          { "check": "more", "ask": "Put in all three entries, and make the function accept them.", "done": "Without `...` a name it doesn't know is an error." }
+        ]
+      },
+      "name": {
+        "text": [
+          "`x: x + 1` is a function: before the colon its argument, after it the value. To **call** it, write the argument behind it: `f 3`, without brackets.",
+          "For more than one value there are two ways. Functions in a row, `x: y: x - y`, called with `f 9 2`. Or **one set** with names: `{ price, count ? 1 }: price * count`, called with `f { price = 5; }`.",
+          "Packages in nixpkgs are made the second way. The file of a package is a function: in goes a set with what it needs, and out comes the package."
+        ],
+        "terms": [
+          ["Default", "The value behind `?`. It counts when the name is left out"],
+          ["nixpkgs", "The large collection of packages for Nix, all written in this language"]
+        ],
+        "more": [
+          "The head of a package's file looks like `{ lib, stdenv, fetchurl, zlib }:`. You don't call it yourself: `callPackage` in nixpkgs looks at the names and hands in the packages with these names.",
+          "For a function, Nix shows only `<LAMBDA>` or `«lambda …»`. \"y: 9 - y\" in the drawing says what that function does."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What is the value?",
+          "code": ["let f = x: y: x * 10 + y;", "in f 4 7"],
+          "number": 47,
+          "hint": "4 goes to the first argument, 7 to the second.",
+          "why": "4 · 10 + 7 = 47."
+        },
+        {
+          "ask": "What is the value?",
+          "code": ["let f = { a, b ? 10 }: a * b;", "in f { a = 2; }"],
+          "number": 20,
+          "hint": "`b` isn't in the set. What is behind its question mark?",
+          "why": "`b` falls back on 10, and 2 · 10 = 20."
+        },
+        {
+          "ask": "With `f = x: y: x + y`, what is `f 3`?",
+          "options": ["An error, as the second number is missing", "3", "A function that adds 3"],
+          "right": 2,
+          "why": ["`f` takes one argument, and it got one.", "Nothing stands in for a missing `y`.", "It is `y: 3 + y`. You can give it a name and use it many times."]
+        },
+        {
+          "ask": "A package's file begins with `{ stdenv, zlib, docs ? false }:`. What does that say?",
+          "options": ["A function: it needs `stdenv` and `zlib`, and `docs` may be left out", "A set with three values: `stdenv`, `zlib` and `docs`", "A list of what is downloaded: `stdenv` and `zlib`"],
+          "right": 0,
+          "why": ["Whoever calls it decides which `zlib` it gets. That is how one package is made with different versions.", "The colon makes it a function. A set would have `=` and `;`.", "It only names what it has to be given."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the value?",
+          "code": ["let f = x: x * x;", "in f 3 + 1"],
+          "number": 10,
+          "hint": "The call comes first, then the +.",
+          "why": "`f 3` is 9, and 9 + 1 = 10. For 16 it would be `f (3 + 1)`."
+        },
+        {
+          "ask": "What is the value?",
+          "code": ["let", "  f = x: y: x - y;", "  g = f 20;", "in g 5 + g 8"],
+          "number": 27,
+          "hint": "`g` is `y: 20 - y`.",
+          "why": "15 + 12 = 27. `g` already knows the 20, and is used twice."
+        },
+        {
+          "ask": "What is the value?",
+          "code": ["({ a, b ? a * 2 }: a + b)", "  { a = 3; }"],
+          "number": 9,
+          "hint": "The default of `b` uses `a`.",
+          "why": "`b` falls back on 3 · 2 = 6, and 3 + 6 = 9."
+        },
+        {
+          "ask": "What does Nix say to this?",
+          "code": ["let f = { a, b }: a + b;", "in f { a = 1; b = 2; c = 3; }"],
+          "options": ["3", "6", "An error about `c`"],
+          "right": 2,
+          "why": ["It would be 3 if the head were `{ a, b, ... }`.", "The function never uses `c`.", "`c` is an unexpected argument. The function says which names it takes, and `...` isn't among them."]
+        },
+        {
+          "ask": "What does Nix say to this?",
+          "code": ["let f = { a, b ? 10 }: a * b;", "in f { b = 2; }"],
+          "options": ["20", "An error: `a` is missing", "0"],
+          "right": 1,
+          "why": ["The 10 is for `b`, and only when `b` is left out.", "`a` has no default, so it has to be in the set.", "A missing name isn't taken as 0."]
+        },
+        {
+          "ask": "`map f list` calls `f` for each value of a list. What is `map (x: x * 2) [ 1 2 3 ]`?",
+          "options": ["`[ 2 4 6 ]`", "`12`", "`[ 1 2 3 2 ]`"],
+          "right": 0,
+          "why": ["The function has no name here. It is a value, and can be handed over like a number.", "That would be the sum. `map` gives a list.", "`map` doesn't add to the list."]
+        }
+      ],
+      "keep": "A Nix function takes one argument. That can be a set, and a package is such a function.",
+      "sources": ["Nix Reference Manual, chapter Nix Language, Syntax: Functions (nix.dev/manual/nix)", "nix.dev, Package parameters and overrides with callPackage"]
+    },
+    {
+      "id": "nix-lazy",
+      "title": "Only what is asked for",
+      "about": "A broken part that does no harm",
+      "minutes": 5,
+      "guess": {
+        "ask": "`throw` is an error on purpose. What does Nix say to this?",
+        "code": ["let", "  a = 1;", "  b = throw \"oops\";", "in a"],
+        "options": ["error: oops", "1", "1, and a warning about b"],
+        "right": 1,
+        "then": "Nobody asks for b, so it is never worked out. Nix doesn't get to the error."
+      },
+      "move": {
+        "visual": "programming-nix-lazy",
+        "say": "A set with nine attributes. Pull the [e:hook] onto the one you want. Each one asks for what its arrows point to.",
+        "tasks": [
+          { "check": "git", "ask": "Ask for `git`.", "done": "It asked `curl`, and that asked `zlib` and `ssl`. 4 of 9 are [d:worked out], and nobody looked at the others." },
+          { "check": "game", "ask": "Find one that fails, though its own line has no mistake in it.", "done": "`game` needs `driver`, and that is broken. It was broken before too, but nobody had asked." },
+          { "check": "names", "ask": "Which attributes are there? Ask only for the names.", "done": "Nine names, and not one value was worked out. `driver` does no harm here." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Nix is **lazy**: a value is worked out when somebody needs it, and not before. Then it is kept, so `zlib` is worked out once, even if two ask for it.",
+          "That is why **nixpkgs**, with more than 100 000 packages, can be one single set. To get `git`, Nix works out `git` and what it needs. Packages that don't work on your computer can be in it too.",
+          "An error shows up only when somebody asks for the broken part."
+        ],
+        "terms": [["Lazy evaluation", "Values are worked out when they are needed. The opposite is called eager or strict evaluation"]],
+        "more": [
+          "To keep the boxes small, each package here is only a number. A real one is a set with a name, a version and much more, and each of these is lazy again.",
+          "So that one attribute can use another, as `git` does with `curl`, such a set begins with `rec {`. Nixpkgs solves this with functions.",
+          "`builtins.attrNames` gives the names of a set. `//` has to know the names on both sides too, but not the values. `==` is different: it looks at the values, until it finds a difference."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Nix is asked for `y`. How many of the four names are worked out?",
+          "code": ["let", "  x = y * 2;", "  y = z + 1;", "  z = 3;", "  w = x + 100;", "in y"],
+          "number": 2,
+          "hint": "Which names does `y` need? Who needs `y` doesn't matter.",
+          "why": "`y` needs `z`. `x` needs `y`, but nobody asks for `x`, and the same is true for `w`."
+        },
+        {
+          "ask": "What is the value?",
+          "code": ["builtins.length [", "  (throw \"no\") 2 3", "]"],
+          "options": ["An error", "2", "3"],
+          "right": 2,
+          "why": ["For the length, nobody has to know what the first value is.", "The broken one is a place in the list too.", "The list has three places. What is in them isn't looked at."]
+        },
+        {
+          "ask": "In a large set one attribute has a mistake like `throw \"old\"`. Who sees the error?",
+          "options": ["Everybody who uses any part of the set", "Who asks for it, or for what needs it", "Nobody"],
+          "right": 1,
+          "why": ["For the others that part is never worked out.", "The error comes up where the value is needed.", "Whoever needs the value gets the error."]
+        },
+        {
+          "ask": "What is the value?",
+          "code": ["let s = {", "  a = 1;", "  b = throw \"no\";", "}; in (s // { b = 2; }).b"],
+          "number": 2,
+          "hint": "Which `b` is asked for?",
+          "why": "The `b` on the right covers the broken one, and that is then never asked for."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the value?",
+          "code": ["if 2 < 3 then 5", "else throw \"no\""],
+          "number": 5,
+          "hint": "Which of the two parts is needed?",
+          "why": "2 < 3 is true, so the part after `else` is never worked out."
+        },
+        {
+          "ask": "What is the value?",
+          "code": ["(x: 7) (throw \"no\")"],
+          "options": ["7", "An error", "A function"],
+          "right": 0,
+          "why": ["The function gets its argument, but never uses it. So nobody asks what it is.", "The argument is only worked out when the function needs it.", "The function was called, so its value comes out."]
+        },
+        {
+          "ask": "`app` needs `lib` and `tls`, and `tls` needs `lib`. How many times is `lib` worked out when somebody asks for `app`?",
+          "number": 1,
+          "hint": "What happens with a value after it was worked out?",
+          "why": "It is kept. The second one who asks gets the value that is there already."
+        },
+        {
+          "ask": "A set has 1000 attributes. `a` needs `b` and `c`, `b` needs `d`, and `c` and `d` need nothing. Somebody asks for `a`. How many attributes are worked out?",
+          "number": 4,
+          "hint": "Follow what each one needs, and count `a` too.",
+          "why": "a, b, c and d. The other 996 stay as they are."
+        },
+        {
+          "ask": "You write a new package with a mistake in it into your set of packages. Asking for another one still works. What follows from that?",
+          "options": ["The new package is fine", "Nothing: nobody asked for the new one", "The mistake has no effect at all"],
+          "right": 1,
+          "why": ["It was never worked out, so nobody knows.", "To find the mistake, somebody has to ask for it. That is the other side of being lazy.", "It has one as soon as somebody asks for the new package."]
+        },
+        {
+          "ask": "What is the value?",
+          "code": ["let", "  s = { a = s.b + 1; b = 4; };", "in s.a"],
+          "options": ["An error, as `s` uses itself", "5", "1"],
+          "right": 1,
+          "why": ["`s` uses itself, but `a` doesn't need `a`. It needs `b`, and that is 4.", "Only `s.b` is asked for, and it is there. Nixpkgs uses this: its packages find each other in the finished set.", "`s.b` is 4, not 0."]
+        }
+      ],
+      "keep": "Nix works out only what somebody asks for. So 100 000 packages fit in one set.",
+      "sources": ["Nix Reference Manual, chapter Nix Language, Evaluation: Laziness (nix.dev/manual/nix)", "Eelco Dolstra, The Purely Functional Software Deployment Model, Utrecht 2006, chapter The Nix Expression Language"]
+    },
+    {
+      "id": "nix-strings",
+      "title": "A package in a text",
+      "about": "How a text knows what it needs",
+      "minutes": 5,
+      "guess": {
+        "ask": "In `\"${x}\"`, the value of x is put into the text. What comes out if x is a whole package?",
+        "options": ["An error, as a package is no text", "The path where the package is stored", "All files of the package, one after another"],
+        "right": 1,
+        "then": "In a text, a package turns into its path in the store. With it, the text needs that package."
+      },
+      "move": {
+        "visual": "programming-nix-strings",
+        "say": "Behind the window in the text is a tape. Pull it by the [e:knob], and look at what comes out. `port` is the number 80.",
+        "tasks": [
+          { "check": "number", "ask": "A number doesn't fit into a text. Get the 80 into it.", "done": "`toString` makes the text \"80\" from the number 80. Nix doesn't do that by itself." },
+          { "check": "pack", "ask": "Put the package `hello` into the window.", "done": "The text has the path of the package. And Nix remembers that this text [a:needs hello]." },
+          { "check": "version", "ask": "Now only the version of `hello`, without needing the package.", "done": "`hello.version` is a text like any other. No path is in it, so nothing else is needed." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A text in quotes is called a **string**. With `${ … }` the value of an expression is put into it. It has to be a string, a path or a package. A number goes through `toString` first.",
+          "For a [a:package], its **path in the store** is put in. So `\"${hello}/bin/hello\"` is the full path of the program.",
+          "Such a string carries a note with it: the packages whose paths are in it. Whatever is made with the string then depends on them, and nobody has to write a list."
+        ],
+        "terms": [
+          ["Interpolation", "Putting the value of an expression into a string with `${ … }`"],
+          ["Dependency", "Something else that a package needs"]
+        ],
+        "more": [
+          "Strings of several lines stand between two single quotes: `'' … ''`. `${ … }` works in them too. Scripts are written like this. A file, as in `${./logo.png}`, is copied into the store, and its path there is put in.",
+          "Evaluating only says what the path is. Nothing is built by it. The note is called string context in the manual. The short path in the drawing is made up: the part before the name has 32 characters. What it means is the next chapter."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What is the value?",
+          "code": ["let v = \"2.12\";", "in \"hello-${v}\""],
+          "options": ["`\"hello-2.12\"`", "`\"hello-${v}\"`", "`\"hello-v\"`"],
+          "right": 0,
+          "why": ["The value of `v` takes the place of `${v}`.", "That is the text before it was worked out.", "It is the value of `v` that is put in, not its name."]
+        },
+        {
+          "ask": "`port` is the number 8080. Which one gives the text \"port 8080\"?",
+          "options": ["`\"port ${port}\"`", "`\"port ${toString port}\"`", "`\"port toString port\"`"],
+          "right": 1,
+          "why": ["Nix doesn't turn a number into a text by itself. This is an error.", "First the number becomes a string, then it is put in.", "Without `${ … }` these are only letters."]
+        },
+        {
+          "ask": "A start script has the line `\"${git}/bin/git fetch\"`, with the package `git`. What does a package with this script need?",
+          "options": ["`git`, because its path is in the text", "Nothing, as it is only text", "`git`, but only if it is also in a list"],
+          "right": 0,
+          "why": ["The string carries the note, and the package with the script gets the dependency.", "To us it is only text. Nix remembers where the path came from.", "No list is needed for it."]
+        },
+        {
+          "ask": "How many characters does this text have?",
+          "code": ["let n = \"web\";", "in \"${n}-${n}\""],
+          "number": 7,
+          "hint": "Write down what comes out.",
+          "why": "web-web: 3 + 1 + 3 = 7."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is `\"1\" + \"2\"`?",
+          "options": ["`3`", "`\"12\"`", "An error"],
+          "right": 1,
+          "why": ["Both are strings, as the quotes say. They aren't added as numbers.", "`+` puts two strings together.", "Two strings can be put together. An error would be `\"1\" + 2`."]
+        },
+        {
+          "ask": "What is the value?",
+          "code": ["\"n: ${toString (2 * 21)}\""],
+          "options": ["`\"n: 42\"`", "`\"n: 2 * 21\"`", "An error"],
+          "right": 0,
+          "why": ["Between the braces can be any expression. It is worked out first.", "The expression is worked out, and its value is put in.", "`toString` makes a string of the number, so it fits."]
+        },
+        {
+          "ask": "A script says only `git fetch`, without a path. What does Nix know from this text?",
+          "options": ["That the script needs `git`", "Nothing: no package was put into it", "Which version of `git` is meant"],
+          "right": 1,
+          "why": ["\"git\" is only three letters here. Nix doesn't guess what they mean.", "So the script uses whatever `git` is found on the computer, or none.", "No version is in it."]
+        },
+        {
+          "ask": "What is the value?",
+          "code": ["let a = 3; b = 4;", "in \"${toString a}${toString b}\""],
+          "options": ["`\"7\"`", "`\"34\"`", "`\"12\"`"],
+          "right": 1,
+          "why": ["Nothing is added here. Both are strings already.", "First \"3\", then \"4\", with nothing between them.", "Nothing is multiplied here either."]
+        },
+        {
+          "ask": "`hello.version` is \"2.12\". What does a file with the text `\"made with hello ${hello.version}\"` need?",
+          "options": ["The package `hello`", "Nothing", "Every version of `hello`"],
+          "right": 1,
+          "why": ["The package itself isn't in the text, only its version.", "The version is a string without a path in it.", "Only four characters were put in."]
+        },
+        {
+          "ask": "What is the value?",
+          "code": ["let big = false;", "in \"a${if big then \"bcd\" else \"b\"}\""],
+          "options": ["`\"ab\"`", "`\"abcd\"`", "`\"a\"`"],
+          "right": 0,
+          "why": ["`if` has a value, so it can stand between the braces. Here it is \"b\".", "`big` is false.", "`else` gives \"b\", which is put in."]
+        }
+      ],
+      "keep": "A package in a text becomes its path, and the text remembers that it needs the package.",
+      "sources": ["Nix Reference Manual, chapter Nix Language, String interpolation, and String context (nix.dev/manual/nix)", "nix.dev, Nix language basics"]
+    }
+  ]
+}
