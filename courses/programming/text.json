@@ -1,0 +1,508 @@
+{
+  "id": "text",
+  "title": "Searching in text",
+  "about": "Finding words, patterns, near misses and the right page",
+  "level": "Grades 8 to 12",
+  "lessons": [
+    {
+      "id": "word-jumps",
+      "title": "Finding a word in a text",
+      "about": "Jump ahead without missing it",
+      "minutes": 5,
+      "guess": {
+        "ask": "A text has 1000 letters. A program makes sure that a certain word with 10 letters isn't in it. How many letters must it look at, if it is lucky?",
+        "options": ["All 1000", "About 500", "About 100"],
+        "right": 2,
+        "then": "It looks at every tenth letter. If none of them is in the word, the word can't lie across any of them."
+      },
+      "move": {
+        "visual": "programming-word-jumps",
+        "say": "The text is covered. Pull the [e:word] to the right and let go. Where it stops, letters are uncovered and compared, from the end of the word to its front.",
+        "tasks": [
+          { "check": "find", "ask": "Find GATE in the text.", "done": "Found. The bars below show where you stopped. Each stop uncovered one letter or a few." },
+          { "check": "few", "ask": "Press **Next search**. Find HARBOR with at most 7 stops. What does the letter over the R tell you?", "done": "A letter that isn't in HARBOR lets you jump by all six. One place after another, it would have taken 19 stops." },
+          { "check": "past", "ask": "Press **Next search**. Now jump too far on purpose, past the word.", "done": "The word lay where you didn't look. If a letter you see is in the word, only a short jump is safe: until the two lie over each other." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The rule: look at the letter of the text over the **last** letter of the word. If it isn't in the word, jump by the whole length. If it is, move the word until that letter lies under it.",
+          "So each letter has a jump that can be worked out before the search begins. For HARBOR: O 1, B 2, R 3, A 4, H 5, and 6 for all others. Long words are mostly found faster than short ones, because the jumps are longer."
+        ],
+        "formula": "\\text{jump} = \\text{letters after it in the word}",
+        "terms": [
+          ["Pattern", "What is searched for, here a word"],
+          ["Jump", "How far the word may move on without missing anything"]
+        ],
+        "more": ["Robert Boyer and J Moore published this idea in 1977. The short form shown here is by Nigel Horspool. If a letter is in the word twice, the one nearer to the end counts, and the last place itself is left out. That is why R in HARBOR has the jump 3. Many programs that search in text work in such a way."]
+      },
+      "questions": [
+        {
+          "ask": "You search for GATE. Over the E of your word, the text has an M. By how many letters may you jump?",
+          "number": 4,
+          "hint": "Is there an M in GATE?",
+          "why": "No M in GATE, so the word can't lie over it anywhere. It jumps by all its 4 letters."
+        },
+        {
+          "ask": "You search for GATE. Over the E of your word, the text has an A. By how many letters may you jump?",
+          "number": 2,
+          "hint": "Move the word until its own A lies under the A of the text.",
+          "why": "From the A to the end of GATE it is 2 letters."
+        },
+        {
+          "ask": "Why not always jump by the whole length of the word?",
+          "options": ["The letter you see may belong to the word", "More letters would have to be compared", "The text might have spaces in it"],
+          "right": 0,
+          "why": ["Then the word may lie close by, and a long jump would go past it.", "There would be fewer, but words would be missed.", "A space is a sign like any other. If it isn't in the word, the jump is long."]
+        },
+        {
+          "ask": "A text has 600 letters, and the word has 6. If every jump is as long as it can be, about how many stops is that?",
+          "number": 100,
+          "hint": "Each jump goes 6 letters on.",
+          "why": "600 ÷ 6 = 100."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "You search for STONE. Over the E of your word, the text has an S. By how many letters may you jump?",
+          "number": 4,
+          "hint": "How far is it from the S to the end of the word?",
+          "why": "S, T, O, N, E: from the S to the E it is 4 letters."
+        },
+        {
+          "ask": "You search for LEVEL. Over its last L, the text has an E. LEVEL has two E. By how many letters may you jump?",
+          "number": 1,
+          "hint": "The shorter jump is the safe one.",
+          "why": "The second E is 1 letter before the end. A jump of 3, for the first E, could go past the word."
+        },
+        {
+          "ask": "A text has 24 letters, and a word has 4. At how many places can the word begin?",
+          "number": 21,
+          "hint": "The last place is where it ends with the text.",
+          "why": "24 − 4 = 20 steps after the first place, so 21 places."
+        },
+        {
+          "ask": "Which word is likely found with the fewest stops in a long text?",
+          "options": ["ELEPHANT", "CAT", "OX"],
+          "right": 0,
+          "why": ["It allows jumps of up to 8 letters.", "Its jumps are at most 3 letters.", "Its jumps are at most 2 letters."]
+        },
+        {
+          "ask": "You search for BAAA in a text that is all A. Over the last A of your word there is always an A. How long is each jump?",
+          "number": 1,
+          "hint": "Where is the nearest other A before the end of the word?",
+          "why": "It is right before the last one. So nothing is skipped: some texts don't let the rule save anything."
+        },
+        {
+          "ask": "You search for RIVER. Over its last letter the text has a V. By how many letters may you jump?",
+          "number": 2,
+          "hint": "How far is it from the V to the end?",
+          "why": "R, I, V, E, R: from the V to the end it is 2 letters."
+        }
+      ],
+      "keep": "Compare from the end of the word. A letter that isn't in the word lets you jump by its whole length.",
+      "sources": ["Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 5.3: Substring Search", "R. Nigel Horspool, Practical Fast Searching in Strings, Software: Practice and Experience, 1980"]
+    },
+    {
+      "id": "text-patterns",
+      "title": "Patterns instead of words",
+      "about": "A small machine that reads letters",
+      "minutes": 6,
+      "guess": {
+        "ask": "A form asks for a postal code with five digits. There are 100 000 of them. How does a program check that what you typed can be one?",
+        "options": ["It looks through a list of all 100 000", "It checks the pattern: a digit, five times, and nothing else", "It adds the digits up"],
+        "right": 1,
+        "then": "A short pattern describes all of them at once. Whether that postal code really exists is another question."
+      },
+      "move": {
+        "visual": "programming-pattern-machine",
+        "say": "Type a word. Each letter moves the point along an arrow that has this letter. The word fits the pattern if the point is at the [d:end] after the last letter.",
+        "tasks": [
+          { "check": "long", "ask": "The pattern is `ho*t`. Type a word of 6 letters that fits.", "done": "hoooot. The arrow for o leads back to the same circle, so you can take it as often as you like." },
+          { "check": "short", "ask": "Now the shortest word that fits `ho*t`.", "done": "ht. Nobody has to take the round arrow. The star means: any number of times, also never." },
+          { "check": "point", "ask": "Choose `h.t`. Type a word that fits here, but not `ho*t`.", "done": "The dot in a pattern stands for any one letter, whichever it is." },
+          { "check": "again", "ask": "Choose `(ho)+`. Type a word of 6 letters that fits.", "done": "hohoho. The brackets keep h and o together, and the plus means: once or more." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Such a pattern is a **regular expression**, often called regex. Editors, search tools and nearly all programming languages know them. A letter stands for itself, and a few signs have a meaning of their own.",
+          "The circles and arrows are a **state machine**. A program can make one from the pattern. It then reads a text letter by letter, once, and only needs to remember which circle it is in."
+        ],
+        "code": ["import re", "re.fullmatch(\"ho*t\", \"hoot\") # fits", "re.fullmatch(\"ho*t\", \"hat\")  # None"],
+        "terms": [
+          ["`*`", "What is before it, any number of times, also never"],
+          ["`+`", "What is before it, once or more"],
+          ["`?`", "What is before it, once or never"],
+          ["`.`", "Any one sign"]
+        ],
+        "more": ["`[0-9]` is one digit, and `[a-z]` one small letter. A real dot is written `\\.` in a pattern. In file names a star means something else: `*.jpg` is any name that ends in .jpg. That is called a wildcard."]
+      },
+      "questions": [
+        {
+          "ask": "Which word does **not** fit the pattern `colou?r`?",
+          "options": ["colouur", "color", "colour"],
+          "right": 0,
+          "why": ["The question mark allows one u at most.", "It fits: the u may be missing.", "It fits: the u may be there once."]
+        },
+        {
+          "ask": "Only the 26 small letters are used. How many different words fit `h.t`?",
+          "number": 26,
+          "hint": "What can stand at the place of the dot?",
+          "why": "h and t are fixed, and for the dot there are 26 letters."
+        },
+        {
+          "ask": "How many letters does the shortest word have that fits `ab+c*`?",
+          "number": 2,
+          "hint": "What may be missing, and what may not?",
+          "why": "ab. The a and one b have to be there, and c may be missing."
+        },
+        {
+          "ask": "In a file search, `*` stands for any text, also none. Which file is found with `cat*.jpg`?",
+          "options": ["cats.jpg", "mycat.jpg", "cat.png"],
+          "right": 0,
+          "why": ["It begins with cat and ends in .jpg, and the star takes the s.", "Nothing is allowed before cat.", "It has to end in .jpg."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A word fits `(ha)+` and has 8 letters. How often does ha come in it?",
+          "number": 4,
+          "hint": "Each ha has 2 letters.",
+          "why": "8 ÷ 2 = 4: hahahaha."
+        },
+        {
+          "ask": "How many different words fit `ho?t`?",
+          "number": 2,
+          "hint": "The o is there, or it isn't.",
+          "why": "ht and hot."
+        },
+        {
+          "ask": "`[0-9]` is one digit. A program checks times with the pattern `[0-9][0-9]:[0-9][0-9]`. Someone types 25:70. What happens?",
+          "options": ["It fits, though there is no such time", "It doesn't fit, because 25 is too large", "It doesn't fit, because 70 is too large"],
+          "right": 0,
+          "why": ["The pattern only asks for digits at four places. The program has to check the values as well.", "The pattern looks at single digits, not at numbers.", "The pattern looks at single digits, not at numbers."]
+        },
+        {
+          "ask": "Someone searches for the number 1.5 with the pattern `1.5`. Which text is found too, by mistake?",
+          "options": ["1x5", "15", "1..5"],
+          "right": 0,
+          "why": ["The dot stands for any one sign, so the x fits.", "There has to be one sign between 1 and 5.", "There may be only one sign between 1 and 5."]
+        },
+        {
+          "ask": "Which word fits `a*b`?",
+          "options": ["b", "a", "ba"],
+          "right": 0,
+          "why": ["The star allows no a at all.", "The b has to be there.", "After the b nothing may follow."]
+        },
+        {
+          "ask": "How many different words of two signs fit `[a-z][0-9]`, with one of 26 letters and one of 10 digits?",
+          "number": 260,
+          "hint": "Each letter can go with each digit.",
+          "why": "26 · 10 = 260."
+        }
+      ],
+      "keep": "A pattern describes many words at once. A machine with a few circles and arrows can check each of them, letter by letter.",
+      "sources": ["Python documentation, Regular Expression HOWTO", "Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 5.4: Regular Expressions"]
+    },
+    {
+      "id": "edit-distance",
+      "title": "How far apart are two words?",
+      "about": "Find the path with the fewest changes",
+      "minutes": 6,
+      "guess": {
+        "ask": "You type \"freind\". How can a program find out which word you meant?",
+        "options": ["It has a list of all mistakes people make", "It looks for words that are only a few changes away", "It compares only the first letter"],
+        "right": 1,
+        "then": "From \"freind\" to \"friend\" it is a small step. For that, the program needs a way to count the steps."
+      },
+      "move": {
+        "visual": "programming-word-to-word",
+        "say": "Pull the [e:point] to the bottom right corner. Down takes a letter out of the [a:first word], right puts one in, slanted replaces one: 1 change each. A dashed green line is free, because the letters are the same.",
+        "tasks": [
+          { "check": "straight", "ask": "Turn SPORT into PORTS with slanted steps only.", "done": "Five letters replaced, because none was in its place. That is 5 changes." },
+          { "check": "two", "ask": "Press **Start again**, and find a path with only 2 changes.", "done": "Take the S out, keep P, O, R and T, and put an S in at the end." },
+          { "check": "flower", "ask": "Choose FLOWER → TOWER and **Show numbers**. Each says how few changes lead there. Reach the corner with the fewest.", "done": "2 changes. The number in the corner told it before you went, and no path can do it with fewer." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The fewest changes from one word to another are their **edit distance**. A change puts a letter in, takes one out, or replaces one.",
+          "The number at a crossing is the edit distance of the two beginnings that meet there. In the drawing FLO and TO meet at a 2: F out, and T for L.",
+          "There are very many paths, but nobody has to try them all. The last step to a crossing comes from above, from the left or slanted. Add what that step costs to the number it comes from, and keep the smallest of the three. So a program fills in the numbers row by row. To solve a large problem from small ones that are kept is called **dynamic programming**."
+        ],
+        "formula": ["\\text{from above or left: } \\c{+1}", "\\text{slanted: } \\d{+0} \\text{ if equal, else } \\c{+1}"],
+        "terms": [
+          ["Edit distance", "The fewest changes of single letters between two texts"]
+        ],
+        "more": ["It is also called Levenshtein distance, after Vladimir Levenshtein, who described it in 1965. Two swapped letters, as in \"freind\", count as 2 changes here. Spelling programs often count that as one. In biology, pieces of DNA are compared in a similar way."]
+      },
+      "questions": [
+        {
+          "ask": "What is the edit distance between BOOK and BACK?",
+          "number": 2,
+          "hint": "Which letters stay?",
+          "why": "B and K stay. The two O are replaced, by A and C."
+        },
+        {
+          "ask": "At a crossing, the number above is 3, the one to the left is 2, and the slanted one before it is 2. The two letters are different. Which number comes here?",
+          "number": 3,
+          "hint": "Add 1 to each of the three, and take the smallest.",
+          "why": "3 + 1 = 4, 2 + 1 = 3 and 2 + 1 = 3. The smallest is 3."
+        },
+        {
+          "ask": "You type \"tabel\". By edit distance alone, which word is nearer?",
+          "options": ["label", "table", "Both are as near"],
+          "right": 0,
+          "why": ["Only the t is replaced: 1 change. You probably meant table, so programs look at more than this number.", "An e has to be taken out and put in at the end: 2 changes.", "One is 1 change away, the other 2."]
+        },
+        {
+          "ask": "What is the edit distance between RAIN and TRAIN?",
+          "number": 1,
+          "hint": "One of the two words is hidden in the other.",
+          "why": "One T is put in at the front. All other letters stay, though they move on by one place."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the edit distance between KITTEN and SITTING?",
+          "number": 3,
+          "hint": "ITT is in both words.",
+          "why": "K becomes S, E becomes I, and a G is put in at the end."
+        },
+        {
+          "ask": "At a crossing, the number above is 2, the one to the left is 4, and the slanted one before it is 3. The two letters are the same. Which number comes here?",
+          "number": 3,
+          "hint": "With the same letters, the slanted step is free. The others cost 1.",
+          "why": "2 + 1 = 3, 4 + 1 = 5 and 3 + 0 = 3. The smallest is 3."
+        },
+        {
+          "ask": "How many changes does it take to make TREE from an empty word?",
+          "number": 4,
+          "hint": "Nothing is there that could be kept.",
+          "why": "Four letters are put in, one by one."
+        },
+        {
+          "ask": "Which word is nearest to STONE by edit distance?",
+          "options": ["STONES", "PHONE", "STORM"],
+          "right": 0,
+          "why": ["One S is put in: 1 change.", "S and T are replaced: 2 changes.", "N and E are replaced: 2 changes."]
+        },
+        {
+          "ask": "Two pieces of DNA are GATTACA and GATACA. What is their edit distance?",
+          "number": 1,
+          "hint": "One is a letter shorter.",
+          "why": "One T is taken out, and the rest is the same."
+        },
+        {
+          "ask": "A word has 5 letters and another has 3. No letter is in both. What is their edit distance?",
+          "number": 5,
+          "hint": "Three letters can be replaced. What about the other two?",
+          "why": "3 are replaced and 2 taken out: 5 changes."
+        }
+      ],
+      "keep": "How alike two words are can be counted: the fewest letters to put in, take out or replace.",
+      "sources": ["Thomas H. Cormen and others, Introduction to Algorithms, chapter on dynamic programming", "Dan Jurafsky, James H. Martin, Speech and Language Processing, section on minimum edit distance"]
+    },
+    {
+      "id": "letter-tree",
+      "title": "Words that begin like this",
+      "about": "Follow a tree of letters",
+      "minutes": 5,
+      "guess": {
+        "ask": "You type \"ca\", and a phone that knows 100 000 words suggests some at once. Which words does it have to look at?",
+        "options": ["Every word it knows", "Only the words that begin with ca", "Half of all words"],
+        "right": 1,
+        "then": "The words can be kept so that all with the same beginning hang together. Two steps lead there."
+      },
+      "move": {
+        "visual": "programming-letter-tree",
+        "say": "Pull the [e:point] down the tree. The letters on its way are the beginning, and all [a:words below it] light up. A second ring marks the end of a word.",
+        "tasks": [
+          { "check": "ca", "ask": "Stop where all words that begin with **ca** hang below the point.", "done": "car, card, care, cart and cat. Two steps down, and none of the words that begin with d was looked at." },
+          { "check": "both", "ask": "Stop at a circle that is the end of one word and the beginning of others.", "done": "Without the second ring, the tree couldn't say that a word ends here. The way goes on below." },
+          { "check": "add", "ask": "Three words can be added: dots, cow, bee. Add only the one that needs the fewest new circles.", "done": "dots needs one new circle, since d, o and t are there. cow would need two, and bee three." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Such a tree is a **trie**, said like \"try\". Each circle stands for a beginning, and words that begin alike share their first circles. The suggestions while you type can come from such a tree.",
+          "To look up a word takes as many steps as it has letters, whether the tree holds a hundred words or a million."
+        ],
+        "formula": "\\text{steps} \\le \\text{letters of the word}",
+        "terms": [
+          ["Trie", "A tree with a letter at each step. The name comes from retrieval, which means getting back"],
+          ["Prefix", "The beginning of a word. ca is a prefix of cat"]
+        ],
+        "more": ["A circle needs more memory than a letter in a list, because it has to know what is below it. So long ways without a branch are often joined to one step. Which suggestion comes first is decided by other things, for example how often you use a word."]
+      },
+      "questions": [
+        {
+          "ask": "A tree of letters holds in, ink and inn. How many circles does it have, not counting the top?",
+          "number": 4,
+          "hint": "Which letters do the words share?",
+          "why": "i, n, and below that k and another n."
+        },
+        {
+          "ask": "A tree holds sad and sat. Now sand is added. How many new circles does it need?",
+          "number": 2,
+          "hint": "How far down does sand go along circles that are there?",
+          "why": "s and a are there. n and d are new: the d of sad hangs right below the a, so it isn't on the way."
+        },
+        {
+          "ask": "The tree holds card. How can it tell whether car is in it as well?",
+          "options": ["By a mark at the circle for r", "car is always in it, if card is", "By the number of circles"],
+          "right": 0,
+          "why": ["The way c, a, r is there because of card. Only the mark says that a word ends here.", "The tree for card alone has the way c, a, r too, but car wasn't put in.", "With car in it, there are as many circles as without."]
+        },
+        {
+          "ask": "A tree grows from 1000 words to 1 000 000. What happens to the number of steps for looking up \"house\"?",
+          "options": ["It stays the same", "It gets 1000 times as large", "It doubles"],
+          "right": 0,
+          "fixed": true,
+          "why": ["Five letters are five steps, however many other words there are.", "That would be so in a list without order.", "With binary search in a sorted list it would about double: from 10 looks to 20."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A tree of letters holds tea, ten and to. How many circles does it have, not counting the top?",
+          "number": 5,
+          "hint": "All three share the t, and two of them share te.",
+          "why": "t, e, a, n and o."
+        },
+        {
+          "ask": "How many steps down does it take to find \"tree\" in a tree of letters with a million words?",
+          "number": 4,
+          "hint": "One step for each letter.",
+          "why": "t, r, e, e: four steps. The million doesn't matter."
+        },
+        {
+          "ask": "Which three words need the fewest circles in a tree of letters?",
+          "options": ["sun, sung, sunk", "sun, moon, star", "bun, sun, run"],
+          "right": 0,
+          "why": ["s, u, n, g, k: only 5, because they begin alike.", "sun and star share only the s. That makes 10 circles.", "They end alike, but the tree shares only beginnings. That makes 9."]
+        },
+        {
+          "ask": "Words are made of 26 letters. How many circles can hang right below one circle at most?",
+          "number": 26,
+          "hint": "One for each letter that can come next.",
+          "why": "Each letter needs only one circle there, and there are 26."
+        },
+        {
+          "ask": "A tree holds car and card. Now card is taken out. How many circles can go?",
+          "number": 1,
+          "hint": "Which circles does car still need?",
+          "why": "Only the d. c, a and r are still needed for car."
+        },
+        {
+          "ask": "A tree is made of digits from 0 to 9, for codes of 3 digits. How many circles can be on the third level at most?",
+          "number": 1000,
+          "hint": "Each level can have ten times as many as the one above.",
+          "why": "10 on the first, 100 on the second, 1000 on the third."
+        }
+      ],
+      "keep": "In a tree of letters, words that begin alike share their way. Finding one takes a step for each letter.",
+      "sources": ["Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 5.2: Tries"]
+    },
+    {
+      "id": "rare-words",
+      "title": "Which page is about this?",
+      "about": "Count words, but not all alike",
+      "minutes": 6,
+      "guess": {
+        "ask": "You search for \"the blue whale\". Which of the three words helps most to find the right page?",
+        "options": ["the", "blue", "whale"],
+        "right": 2,
+        "then": "\"the\" is on every page, and blue on many. Only a few pages have the word whale."
+      },
+      "move": {
+        "visual": "programming-which-page",
+        "say": "Eight pages get points: how often a word is on them, times what it counts. Pull the points above to say what [a:the], [b:blue] and [c:whale] count.",
+        "tasks": [
+          { "check": "whales", "ask": "All words count 1, and the bus page is first. Get the page **Blue whales** to the top.", "done": "More for [c:whale] or less for the others, and the order changes. No word on any page has changed." },
+          { "check": "alone", "ask": "Blue whales should stay first, but two of the three words should count 0.", "done": "[c:whale] alone is enough, because only one page has it. The word [a:the] is on all eight, and [b:blue] on four." },
+          { "check": "trick", "ask": "Choose **By how rare it is**. Get the bus page to the top by writing \"whale\" on it, again and again.", "done": "Nothing about whales, and yet first. With a second page that has whale, the word also counts less: 2, no longer 3." }
+        ]
+      },
+      "name": {
+        "text": [
+          "What a word counts can be worked out: the fewer pages have it, the more. Start with the number of all pages, and halve it until you get to the number of pages with the word. How often you halved is what the word counts. For 1 page of 8 that is 3 times: 8, 4, 2, 1. Mathematicians write it with a **logarithm**.",
+          "How often a word is on the page, times how rare it is, is called **tf-idf**. Search programs have built on it for decades. It knows nothing about meaning, it only counts."
+        ],
+        "formula": ["\\text{weight} = \\log_2 \\frac{\\text{all pages}}{\\text{pages with the word}}", "\\c{\\text{whale}} = \\log_2 \\frac{8}{1} = 3"],
+        "terms": [
+          ["tf", "Term frequency: how often the word is on this page"],
+          ["idf", "Inverse document frequency: large if few pages have the word, 0 if all have it"]
+        ],
+        "more": ["The pages here have 200 words each. If pages differ in length, the counts are divided by it. Because counting can be tricked, search engines let many repeats count little more than a few. They also look at other things, such as which pages link to a page. Karen Spärck Jones described the weight for rare words in 1972."]
+      },
+      "questions": [
+        {
+          "ask": "A word is on 2 of 16 pages. How often must 16 be halved to get to 2? That is its weight.",
+          "number": 3,
+          "hint": "16, 8, …",
+          "why": "16, 8, 4, 2: three times. In symbols, $\\log_2 \\frac{16}{2} = 3$."
+        },
+        {
+          "ask": "A word is on every one of 500 pages. What is its weight?",
+          "number": 0,
+          "hint": "How often do you have to halve 500 to get to 500?",
+          "why": "Not once. A word that is everywhere doesn't tell the pages apart."
+        },
+        {
+          "ask": "On a page, \"comet\" comes 4 times and has the weight 3. \"sky\" comes 6 times and has the weight 1. How many points does the page get for a search for both?",
+          "number": 18,
+          "hint": "For each word: how often, times its weight.",
+          "why": "4 · 3 + 6 · 1 = 12 + 6 = 18."
+        },
+        {
+          "ask": "Page A has 10 000 words and \"volcano\" 5 times. Page B has 100 words and \"volcano\" 4 times. Which one is more likely about volcanoes?",
+          "options": ["Page B", "Page A", "Both alike"],
+          "right": 0,
+          "why": ["On B it is every 25th word, on A only every 2000th.", "5 is more than 4, but among 10 000 words it is next to nothing.", "The length of the pages makes a large difference."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A word is on 4 of 32 pages. Its weight is how often 32 must be halved to get to 4. What is it?",
+          "number": 3,
+          "hint": "32, 16, …",
+          "why": "32, 16, 8, 4: three times."
+        },
+        {
+          "ask": "A word is on only 1 of 1024 pages. Its weight is how often 1024 must be halved to get to 1. What is it?",
+          "number": 10,
+          "hint": "1024 is a power of 2.",
+          "why": "$1024 = 2^{10}$, so it is halved ten times."
+        },
+        {
+          "ask": "You search a website that has nothing but cooking recipes. Which word helps least?",
+          "options": ["recipe", "saffron", "pumpkin"],
+          "right": 0,
+          "why": ["It is on nearly every page there, so its weight is almost 0.", "Few recipes have it, so it counts much.", "Only some of the recipes have it."]
+        },
+        {
+          "ask": "Page A has \"comet\" 2 times, with the weight 5. Page B has \"sky\" 3 times, with the weight 2. They have no other word of the search. How many points more does page A get?",
+          "number": 4,
+          "hint": "Work out both pages first.",
+          "why": "2 · 5 = 10 and 3 · 2 = 6, and 10 − 6 = 4."
+        },
+        {
+          "ask": "A page has 200 words, and 5 of them are \"whale\". How many percent is that?",
+          "number": 2.5,
+          "unit": "%",
+          "hint": "How many would it be among 100 words?",
+          "why": "5 of 200 is as much as 2.5 of 100."
+        },
+        {
+          "ask": "Someone writes \"cheap phones\" 300 times at the foot of a page about gardens. What does a good search engine do?",
+          "options": ["It lets repeats count less and less, and looks at other signs", "It puts the page first for cheap phones", "It counts only the first word of each page"],
+          "right": 0,
+          "why": ["So the 300th time adds almost nothing. Such a page may even be put further down.", "With plain counting that would happen, and searching would soon be useless.", "Then it would know next to nothing about any page."]
+        }
+      ],
+      "keep": "A word that few pages have says much about a page. A word that is on all of them says nothing.",
+      "sources": ["Christopher D. Manning, Prabhakar Raghavan, Hinrich Schütze, Introduction to Information Retrieval, chapter 6", "Karen Spärck Jones, A Statistical Interpretation of Term Specificity and Its Application in Retrieval, Journal of Documentation, 1972"]
+    }
+  ]
+}
