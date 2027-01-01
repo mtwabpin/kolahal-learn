@@ -1,0 +1,516 @@
+{
+  "id": "shader-shapes",
+  "title": "Shaders: shapes and patterns",
+  "about": "Circles, rings, drops, tiles and clouds, all from a distance and a little chance",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "shape-distance",
+      "title": "A distance with a sign",
+      "about": "Below 0 is inside, above 0 is outside",
+      "minutes": 4,
+      "guess": {
+        "ask": "`d` is the distance to the middle of a circle, minus its radius. What is d exactly on the edge?",
+        "options": ["0", "1", "The radius"],
+        "right": 0,
+        "then": "On the edge, the distance to the middle is the radius. Take the radius away, and 0 is left."
+      },
+      "move": {
+        "visual": "programming-shape-distance",
+        "say": "Each line joins places with the same d, one line for every 20. The arrow goes from the [b:point] to the nearest place on the edge. Pull the point.",
+        "tasks": [
+          { "check": "deep", "ask": "Find the place with the smallest d.", "done": "In the middle. Nowhere else is as deep inside." },
+          { "check": "edge", "ask": "Put the point on the edge.", "done": "Here d is 0. A little further in it is below 0." },
+          { "check": "grow", "ask": "Leave it there. Pull the number in the code until d is −30.", "done": "The edge has moved outward, and the point is 30 inside now." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This number is called a **signed distance**. Its size says how far it is to the edge. Its sign says on which side: below 0 is inside, above 0 is outside.",
+          "One number for each pixel holds the whole shape. Take away more, and the shape grows on all sides. In the next lessons the same d becomes an outline, a ring and a glow."
+        ],
+        "formula": "d = \\left|\\vec{p} - \\vec{c}\\right| - \\c{r}",
+        "terms": [
+          ["`length(p - c)`", "How far p is from the middle c"],
+          ["SDF", "Signed distance function: a place goes in, and the distance to the edge comes out"]
+        ],
+        "more": ["A pixel at (210, 140), with c at (180, 100) and a radius of 60: p − c is (30, 40), its length is √(900 + 1600) = 50, and d = 50 − 60 = −10. It is inside, 10 from the edge. Rectangles, stars and letters have such functions too, only longer ones."]
+      },
+      "questions": [
+        {
+          "ask": "The middle is at (100, 100). What is d for the pixel at (160, 180)?",
+          "code": ["float d = length(p - c) - 30.0;"],
+          "number": 70,
+          "hint": "60 across and 80 down. How long is that?",
+          "why": "√(3600 + 6400) = 100, and 100 − 30 = 70. It is outside."
+        },
+        {
+          "ask": "A pixel has d = −12. What do you know about it?",
+          "options": ["It is 12 left of the shape", "It is inside, 12 from the nearest edge", "It is 12 from the middle"],
+          "right": 1,
+          "why": ["The sign says inside or outside, not left or right.", "Below 0 is inside, and 12 is how far it is to the edge.", "d is measured to the edge, not to the middle."]
+        },
+        {
+          "ask": "Every d of a shape gets 5 smaller. What happens to the shape?",
+          "code": ["d = d - 5.0;"],
+          "options": ["It moves 5 to the left", "It gets smaller by 5 on all sides", "It gets larger by 5 on all sides"],
+          "right": 2,
+          "why": ["No place has changed, only the distances.", "Pixels that had d = 3 have −2 now. Are they inside or outside?", "Pixels that were up to 5 outside are inside now."]
+        },
+        {
+          "ask": "Two pixels have the same d, and it is above 0. The shape is a circle. Where are they?",
+          "options": ["On the same larger circle around it", "Side by side", "On the edge of the shape"],
+          "right": 0,
+          "why": ["All places at the same distance from a circle are on a circle around the same middle.", "They can be on opposite sides of it.", "There d is 0."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A circle has its middle at (50, 50) and a radius of 20. What is d at (50, 95)?",
+          "number": 25,
+          "hint": "The distance to the middle is straight down.",
+          "why": "95 − 50 = 45, and 45 − 20 = 25."
+        },
+        {
+          "ask": "A circle has its middle at (0, 0) and a radius of 100. What is d at (36, 48)?",
+          "number": -40,
+          "hint": "36 and 48 are 12 times 3 and 12 times 4.",
+          "why": "The length is 12 × 5 = 60, and 60 − 100 = −40. It is inside."
+        },
+        {
+          "ask": "A pixel has d = 15 with this code. Which number has to be there instead of 40.0, so that it lies on the edge?",
+          "code": ["float d = length(p - c) - 40.0;"],
+          "number": 55,
+          "hint": "How far is the pixel from the middle?",
+          "why": "It is 40 + 15 = 55 from the middle. With 55.0, d is 0."
+        },
+        {
+          "ask": "What is the smallest d that a circle with a radius of 25 has?",
+          "number": -25,
+          "hint": "Where is it deepest inside?",
+          "why": "In its middle the length is 0, so d = 0 − 25 = −25."
+        },
+        {
+          "ask": "Why does a shader use a signed distance, and not only \"inside\" or \"outside\"?",
+          "options": ["It takes less memory", "It also says how near the edge is, for outlines and glows", "Yes and no don't exist in a shader"],
+          "right": 1,
+          "why": ["A yes or no would be smaller, if anything.", "With a yes or no, a pixel near the edge looks like one far away.", "They do: `bool`, and every `if` uses it."]
+        },
+        {
+          "ask": "A game shows a shield around a ball. A spark is at d = 8 from the ball's edge and flies straight at the middle, 2 in each picture. After how many pictures is it at the edge?",
+          "number": 4,
+          "hint": "At the edge, d is 0.",
+          "why": "8 ÷ 2 = 4."
+        }
+      ],
+      "keep": "One number holds a shape: how far to the edge, and on which side.",
+      "sources": ["Inigo Quilez, article on 2D distance functions (iquilezles.org)", "The Book of Shaders: Shapes (distance fields)"]
+    },
+    {
+      "id": "shape-edges",
+      "title": "Edge, ring and glow",
+      "about": "Three looks from one distance",
+      "minutes": 4,
+      "guess": {
+        "ask": "`d` is the signed distance to a disc. Only one thing is changed: the minus sign is dropped with `abs(d)`. Which pixels have a small value now?",
+        "options": ["All inside the disc", "Those near its edge, on both sides", "Only the one in the middle"],
+        "right": 1,
+        "then": "Near the edge d is near 0. Without the sign, inside and outside count the same. That makes a ring."
+      },
+      "move": {
+        "visual": "programming-shape-edges",
+        "say": "The curve says how bright it is along the dashed line: b is 1 for full light, and 0 for none. Choose, and pull the numbers.",
+        "tasks": [
+          { "check": "ring", "ask": "Make a ring that is 20 wide.", "done": "The ring goes 10 to each side of the old edge, so the number is 10." },
+          { "check": "glow", "ask": "Let the ring glow instead of ending at an edge.", "done": "`exp(-d)` gets smaller and smaller, and never quite reaches 0." },
+          { "check": "far", "ask": "Let it glow three times as far: 45 instead of 15.", "done": "At 45 from the edge there is still 37% of the light." }
+        ]
+      },
+      "name": {
+        "text": [
+          "First a line for the **shape**: `abs(d) - 10.0` turns every shape into its outline, 20 wide. It is a distance again, so all that works with a distance goes on working.",
+          "Then a line for the **look**. `smoothstep` gives an edge, as soft as you like. `exp(-d / g)` gives a glow: each time d grows by g, 37% of the light is left."
+        ],
+        "code": ["d = abs(d) - 10.0;", "float b = exp(-d / 45.0);", "b = min(b, 1.0);"],
+        "terms": [
+          ["`abs(d)`", "d without its sign"],
+          ["`exp(-x)`", "1 at x = 0, about 0.37 at 1, about 0.14 at 2"],
+          ["`min(b, 1.0)`", "Inside the ring d is below 0, and b would be above 1"]
+        ],
+        "more": ["A pixel with d = 24, a ring with half a width of 10 and a glow of 20: 24 − 10 = 14, and exp(−14 ÷ 20) ≈ 0.50. So it is half lit. A real glow fades a little differently, but this one looks right and costs little."]
+      },
+      "questions": [
+        {
+          "ask": "What is d after this line, for a pixel that had d = −7?",
+          "code": ["d = abs(d) - 4.0;"],
+          "number": 3,
+          "hint": "abs drops the sign: 7.",
+          "why": "7 − 4 = 3. It is inside the disc, but outside the ring."
+        },
+        {
+          "ask": "A ring is made with `abs(d) - 6.0`. How wide is it?",
+          "number": 12,
+          "hint": "How far does it go inward from the old edge, and how far outward?",
+          "why": "6 to the inside and 6 to the outside."
+        },
+        {
+          "ask": "The same line is used twice. What does a disc become?",
+          "code": ["d = abs(d) - 10.0;", "d = abs(d) - 2.0;"],
+          "options": ["Two thin rings", "One very wide ring", "A disc again"],
+          "right": 0,
+          "why": ["The ring has two edges, one inside and one outside. Each of them becomes a thin ring.", "The second line draws the outline of the ring. Where does the ring have its edges?", "abs never gives the sign back."]
+        },
+        {
+          "ask": "With `exp(-d / 20.0)`, at d = 20 there is 37% of the light. How much is there at d = 40?",
+          "options": ["None", "About 14%", "About 18%"],
+          "right": 1,
+          "why": ["exp never reaches 0.", "37% of 37%: 0.37 × 0.37 ≈ 0.14.", "It isn't halved. Each further 20 leaves 37% of what was there."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A disc has a radius of 50. From it a ring is made with `abs(d) - 5.0`. How far from the middle is the ring's outer edge?",
+          "number": 55,
+          "hint": "The old edge is at 50.",
+          "why": "50 + 5 = 55. The inner edge is at 45."
+        },
+        {
+          "ask": "What is b for a pixel with d = 30?",
+          "code": ["float e = smoothstep(0.0, 60.0, d);", "float b = 1.0 - e;"],
+          "number": 0.5,
+          "hint": "30 is halfway from 0 to 60.",
+          "why": "In the middle smoothstep gives 0.5, and 1 − 0.5 = 0.5."
+        },
+        {
+          "ask": "A glow is `exp(-d / 10.0)`. At which d is 37% of the light left?",
+          "number": 10,
+          "hint": "exp(−1) is about 0.37.",
+          "why": "d ÷ 10 is 1 at d = 10."
+        },
+        {
+          "ask": "An outline should be 8 pixels wide. Which number belongs here?",
+          "code": ["d = abs(d) - ?;"],
+          "number": 4,
+          "hint": "It goes to both sides of the edge.",
+          "why": "4 inward and 4 outward are 8."
+        },
+        {
+          "ask": "A glow is used without `b = min(b, 1.0);`. What can go wrong?",
+          "options": ["Far away it gets darker than black", "The glow has a hard edge", "Inside the shape b gets far above 1"],
+          "right": 2,
+          "why": ["exp is never below 0.", "It fades as before.", "There d is below 0, so exp(−d / g) is above 1, and colors that are mixed with it go wrong."]
+        },
+        {
+          "ask": "Why does `abs(d) - 10.0` also make an outline of a star?",
+          "options": ["It works with any signed distance, whatever the shape is", "A star is made of circles", "It only works if the star is round"],
+          "right": 0,
+          "why": ["It asks only how far the edge is. The shape is all in d.", "It doesn't have to be. Only d is used.", "Nothing in the line knows of a circle."]
+        }
+      ],
+      "keep": "abs makes an outline of any shape, and exp lets it glow.",
+      "sources": ["Inigo Quilez, article on 2D distance functions, on making shapes annular (iquilezles.org)", "Khronos, OpenGL ES Shading Language Specification: Common Functions, Exponential Functions"]
+    },
+    {
+      "id": "shape-join",
+      "title": "Two drops that melt together",
+      "about": "Join shapes with min, max and a soft min",
+      "minutes": 5,
+      "guess": {
+        "ask": "A pixel is at a distance of 5 from drop a, and 30 from drop b. How far is it to the nearest of the two?",
+        "options": ["5", "35", "17.5"],
+        "right": 0,
+        "then": "The nearest thing counts: the smaller number. So `min(a, b)` is the distance to both shapes together."
+      },
+      "move": {
+        "visual": "programming-shape-join",
+        "say": "Each pixel knows its distance [b:a] to one drop and [c:b] to the other. One line makes a single d of them. Pull the drops, and choose the line.",
+        "tasks": [
+          { "check": "lens", "ask": "Show only the part that is in both drops.", "done": "`max` is below 0 only where both are below 0." },
+          { "check": "moon", "ask": "Cut one drop out of the other, so that a moon is left.", "done": "`-b` turns drop b inside out: inside a, but outside b." },
+          { "check": "melt", "ask": "Pull the drops apart, and melt them together by a bridge.", "done": "Where both are near, h is above 0 and makes d smaller. There the shape grows." }
+        ]
+      },
+      "name": {
+        "text": [
+          "**min** joins two shapes. **max** keeps what they have in common. **max(a, −b)** cuts b out of a. Each takes two distances and gives one back, so a third shape can follow.",
+          "The **smooth minimum** is like min, as long as one drop is much nearer. Where the two distances differ by less than [e:k], it takes something away from d. So the corner between them fills up."
+        ],
+        "code": ["float h = max(k - abs(a - b), 0.0);", "float d = min(a, b) - h*h / (4.0*k);"],
+        "terms": [
+          ["h", "How much closer than k the two distances are to each other, or 0"],
+          ["k", "How early the shapes begin to melt together"]
+        ],
+        "more": ["A pixel with a = 12, b = 12 and k = 80: h = 80 − 0 = 80, and d = 12 − 6400 ÷ 320 = 12 − 20 = −8. It is outside both drops, and inside the bridge. After max, a cut or melting, d isn't always the exact distance any more, but near the edge it is close enough."]
+      },
+      "questions": [
+        {
+          "ask": "A pixel has a = −4 and b = 10. What is `max(a, -b)`, and is the pixel in the shape?",
+          "options": ["−10, it is inside", "−4, it is inside", "10, it is outside"],
+          "right": 1,
+          "why": ["−10 is smaller than −4. max takes the larger one.", "max(−4, −10) = −4. It is in a, and not in b, so it stays.", "b gets a minus first: −10."]
+        },
+        {
+          "ask": "Two drops, smooth minimum. A pixel has a = 10, b = 10. What is d?",
+          "code": ["// k is 40.0", "float h = max(k - abs(a - b), 0.0);", "float d = min(a, b) - h*h / (4.0*k);"],
+          "number": 0,
+          "hint": "a − b is 0, so h is k.",
+          "why": "h = 40, and 40 × 40 ÷ 160 = 10. So d = 10 − 10 = 0: the pixel is exactly on the edge of the bridge."
+        },
+        {
+          "ask": "A pixel has a = 5, b = 90, and k is 40. What does the smooth minimum give?",
+          "number": 5,
+          "hint": "What is k − |a − b|? And then max with 0?",
+          "why": "40 − 85 is below 0, so h = 0, and only min(5, 90) = 5 is left. Far from b, drop a stays as it was."
+        },
+        {
+          "ask": "A face should have a round head, and two holes for the eyes. The distances are head, left and right. Which line is right?",
+          "options": ["`max(head, min(left, right))`", "`min(head, min(left, right))`", "`max(head, -min(left, right))`"],
+          "right": 2,
+          "why": ["That keeps only what is in the head and in an eye: two dots.", "That joins all three. The eyes disappear in the head.", "min joins the eyes to one shape, and the minus with max cuts it out."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A pixel has a = 7 and b = −3. What is `min(a, b)`?",
+          "number": -3,
+          "hint": "Which is smaller?",
+          "why": "−3 is smaller than 7. The pixel is inside b, so it is inside both together."
+        },
+        {
+          "ask": "A pixel has a = −6 and b = −2. What is `max(a, -b)`?",
+          "number": 2,
+          "hint": "−b is 2.",
+          "why": "max(−6, 2) = 2. It is above 0: this part of a has been cut out."
+        },
+        {
+          "ask": "Smooth minimum with k = 20. A pixel has a = 15 and b = 25. What is h?",
+          "code": ["float h = max(k - abs(a - b), 0.0);"],
+          "number": 10,
+          "hint": "How far apart are 15 and 25?",
+          "why": "20 − 10 = 10."
+        },
+        {
+          "ask": "Go on with h = 10, k = 20, a = 15, b = 25. What is d?",
+          "code": ["float d = min(a, b) - h*h / (4.0*k);"],
+          "number": 13.75,
+          "within": 0.01,
+          "hint": "h × h = 100, and 4 × k = 80.",
+          "why": "100 ÷ 80 = 1.25, and 15 − 1.25 = 13.75."
+        },
+        {
+          "ask": "What does a larger k do?",
+          "options": ["The drops begin to melt together further apart", "The drops move toward each other", "The edge gets blurred"],
+          "right": 0,
+          "why": ["Then h is above 0 for more pixels, and the bridge is thicker.", "The middles stay where they are.", "The edge is as sharp as before. Only its shape is another one."]
+        },
+        {
+          "ask": "You want a half disc: only the part above a line. `disc` is its distance, `line` is below 0 above the line. Which one?",
+          "options": ["`min(disc, line)`", "`max(disc, line)`", "`max(disc, -line)`"],
+          "right": 1,
+          "why": ["That joins the disc with everything above the line.", "Below 0 only where both are: in the disc, and above the line.", "That is the lower half."]
+        }
+      ],
+      "keep": "min joins shapes, max keeps what they share, and a smooth min melts them together.",
+      "sources": ["Inigo Quilez, articles on the smooth minimum and on 2D distance functions (iquilezles.org)", "John C. Hart, Sphere tracing (1996), on distances of combined shapes"]
+    },
+    {
+      "id": "shape-repeat",
+      "title": "One tile becomes many",
+      "about": "Repeat with fract, and no loop",
+      "minutes": 5,
+      "guess": {
+        "ask": "A shader fills a floor with 1000 tiles instead of 10. How much longer does it take?",
+        "options": ["About as long as before", "100 times as long", "10 times as long"],
+        "right": 0,
+        "then": "No tile is drawn. Each pixel works out where in its own tile it is, with the same two lines."
+      },
+      "move": {
+        "visual": "programming-shape-repeat",
+        "say": "`id` says in which tile the point is, `q` where in the tile, from 0 to 1. Pull the point, and the size of the tiles.",
+        "tasks": [
+          { "check": "four", "ask": "The floor is 360 wide. Get exactly 4 tiles from left to right.", "done": "360 ÷ 90 = 4. One number, and no loop." },
+          { "check": "middle", "ask": "Put the point in the middle of tile (3, 1).", "done": "In the middle of every tile, q is (0.5, 0.5)." },
+          { "check": "large", "ask": "Give each tile a number. Put the point on the largest dot.", "done": "Its number is near 1. It comes only from id." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Divide the place by the size of a tile. What is before the point is the number of the tile: **floor**. What is after the point is the place in it: **fract**. Every tile sees the same q from 0 to 1, so every tile gets the same picture.",
+          "A **hash** scrambles id into a number that looks like chance. It isn't: the same tile always gets the same one, in every pixel and every picture."
+        ],
+        "code": ["float2 id = floor(p / tile);", "float2 q  = fract(p / tile);", "float n = hash(id);"],
+        "terms": [
+          ["`floor(3.7)`", "3, the whole number below"],
+          ["`hash(id)`", "A function of your own. It makes a number from 0 to 1 of id"]
+        ],
+        "more": ["The pixel at (200, 130) with tiles of 60: p ÷ 60 ≈ (3.33, 2.17), so id is (3, 2) and q ≈ (0.33, 0.17). One well-known hash is `fract(sin(id.x * 12.99 + id.y * 78.23) * 43758.5)`. A sine isn't worked out equally exactly on all chips, and the large number makes that visible: the pattern can be another one on another phone."]
+      },
+      "questions": [
+        {
+          "ask": "Tiles are 50 wide. In which column is the pixel with p.x = 230? The first one is 0.",
+          "number": 4,
+          "hint": "230 ÷ 50 = 4.6.",
+          "why": "floor(4.6) = 4. It is the fifth column, since counting starts at 0."
+        },
+        {
+          "ask": "Tiles are 50 wide. What is `q.x` of the pixel with p.x = 230?",
+          "number": 0.6,
+          "hint": "What is after the point in 230 ÷ 50?",
+          "why": "230 ÷ 50 = 4.6, and fract keeps 0.6."
+        },
+        {
+          "ask": "Each pixel takes its random number from `hash(q)` instead of `hash(id)`. What do you see?",
+          "options": ["Dots of different sizes", "Dots that are all alike", "Each dot broken up into specks"],
+          "right": 2,
+          "why": ["For that, all pixels of a tile need the same number.", "The number is different at each place in the tile.", "q is different for each pixel of a tile, so each pixel gets a number of its own."]
+        },
+        {
+          "ask": "A dot with a radius of 0.3 is moved from the middle of each tile to q = (0.9, 0.5). What happens at the right edge of the tiles?",
+          "options": ["The dots are cut off", "The dots reach into the next tile", "The dots get smaller"],
+          "right": 0,
+          "why": ["Beyond the edge the next tile begins. Its pixels have a q near 0 there and know nothing of this dot.", "They would have to. But the pixels of the next tile ask only for their own dot.", "They keep their size, but a part is missing."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Tiles are 40 wide and high. In which row is the pixel at p = (10, 130)? The first one is 0.",
+          "number": 3,
+          "hint": "The row goes with y.",
+          "why": "130 ÷ 40 = 3.25, and floor gives 3."
+        },
+        {
+          "ask": "What is `q.y` of the pixel at p = (10, 130) with tiles of 40?",
+          "number": 0.25,
+          "hint": "What is after the point in 130 ÷ 40?",
+          "why": "130 ÷ 40 = 3.25, so q.y = 0.25."
+        },
+        {
+          "ask": "A screen is 1080 wide. 12 tiles should fit side by side. How large is a tile?",
+          "number": 90,
+          "hint": "Divide the width by the number of tiles.",
+          "why": "1080 ÷ 12 = 90."
+        },
+        {
+          "ask": "Tiles are 80 wide. At which p.x is the middle of tile number 2? The first one is 0.",
+          "number": 200,
+          "hint": "Two whole tiles come before it, and then half a tile.",
+          "why": "2.5 × 80 = 200."
+        },
+        {
+          "ask": "How does a shader make a chessboard from id?",
+          "options": ["Dark where id.x + id.y is odd", "Dark where id.x is odd", "Dark where q.x + q.y is above 1"],
+          "right": 0,
+          "why": ["One step across or down changes odd to even, so neighbors always differ.", "Those are stripes from top to bottom.", "That cuts each tile along its diagonal."]
+        },
+        {
+          "ask": "A hash looks like chance. Why isn't real chance used, new in each picture?",
+          "options": ["Chance would make the tiles overlap", "The pixels of one tile wouldn't agree", "A hash is more random"],
+          "right": 1,
+          "why": ["The tiles come from floor, and not from the number.", "All pixels of a tile have to get the same number, and in each picture again. Else the floor would flicker.", "It is less random: the same id always gives the same number."]
+        }
+      ],
+      "keep": "floor says which tile, fract says where in it. Every pixel finds its own tile.",
+      "sources": ["The Book of Shaders: Patterns, and Random", "Jarzynski and Olano, Hash Functions for GPU Rendering, Journal of Computer Graphics Techniques (2020)"]
+    },
+    {
+      "id": "shape-noise",
+      "title": "From random squares to clouds",
+      "about": "Add up layers, each finer and weaker",
+      "minutes": 5,
+      "guess": {
+        "ask": "A cloud has large lumps, and smaller ones on them. How does a shader make one?",
+        "options": ["It loads a photo of a cloud", "It adds up finer and finer patterns", "It makes each pixel random"],
+        "right": 1,
+        "then": "Each pattern is twice as fine as the one before, and weaker. Random pixels alone look like an old television without a signal."
+      },
+      "move": {
+        "visual": "programming-shape-noise",
+        "say": "On the left are the layers, with their weights. On the right is their sum. Tap a layer to add all layers up to it, or pull the numbers.",
+        "tasks": [
+          { "check": "smooth", "ask": "Let the squares flow into each other.", "done": "Each corner has a random number. In between, `mix` goes from one to the next." },
+          { "check": "cloud", "ask": "Add finer layers until it looks like a cloud.", "done": "The first layer gives the large lumps, the others the frayed edges." },
+          { "check": "rough", "ask": "Make it rougher: let the fine layers count for more.", "done": "Near 1, a fine layer is nearly as strong as the coarse one before it." }
+        ]
+      },
+      "name": {
+        "text": [
+          "**Noise** is chance that is smooth: near places have similar values. It puts a random number at each corner of a grid, and mixes the four corners in between.",
+          "One layer is too even. So several are added: each has twice the **frequency**, which makes it twice as fine, and a smaller **amplitude**, its weight. The layers are called octaves, as in music, where an octave is twice the frequency too."
+        ],
+        "code": ["float sum = 0.0;", "float amp = 0.5, freq = 1.0;", "for (int i = 0; i < 5; i++) {", "    sum += amp * noise(p * freq);", "    freq *= 2.0;", "    amp *= 0.5;", "}"],
+        "terms": [
+          ["Octave", "One of the layers"],
+          ["fBm", "What this sum is called in books: fractional Brownian motion"]
+        ],
+        "more": ["One pixel with three layers that give 0.8, 0.4 and 0.6 there: 0.5 × 0.8 + 0.25 × 0.4 + 0.125 × 0.6 = 0.4 + 0.1 + 0.075 = 0.575. The drawing divides by the sum of the weights, so that it stays as bright with more layers. A limit in a loop of AGSL has to be a fixed number."]
+      },
+      "questions": [
+        {
+          "ask": "The first layer has a weight of 0.5, and each one after it half of the last. What is the weight of the third?",
+          "number": 0.125,
+          "hint": "0.5, then half of that, then half again.",
+          "why": "0.5, 0.25, 0.125."
+        },
+        {
+          "ask": "The first layer has lumps 80 pixels wide. How wide are those of the fourth?",
+          "number": 10,
+          "hint": "Each layer is twice as fine.",
+          "why": "80, 40, 20, 10."
+        },
+        {
+          "ask": "What makes noise different from a random number for each pixel?",
+          "options": ["It is different in each picture", "It has only two values", "Places next to each other have similar values"],
+          "right": 2,
+          "why": ["It is the same in every picture, unless the time goes into it.", "It has all values from 0 to 1.", "It goes softly from one corner of the grid to the next."]
+        },
+        {
+          "ask": "Somebody uses 12 octaves. The last ones have lumps much smaller than a pixel. What do they add?",
+          "options": ["More work, and nothing useful to see", "Sharper edges", "Larger lumps"],
+          "right": 0,
+          "why": ["A pixel can't show what is finer than itself. At most it flickers. And each layer costs as much as the first.", "Finer than a pixel can't be seen.", "Large lumps come from the first layers."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Two layers give 0.6 and 0.2 at a pixel. Their weights are 0.5 and 0.25. What is the sum?",
+          "number": 0.35,
+          "hint": "Multiply each by its weight, then add.",
+          "why": "0.5 × 0.6 = 0.3, 0.25 × 0.2 = 0.05. Together 0.35."
+        },
+        {
+          "ask": "What is the sum of the weights of four layers, 0.5, 0.25, 0.125 and so on?",
+          "number": 0.9375,
+          "within": 0.001,
+          "hint": "The fourth is 0.0625.",
+          "why": "0.5 + 0.25 + 0.125 + 0.0625 = 0.9375. With more layers it gets nearer and nearer to 1."
+        },
+        {
+          "ask": "For one layer, noise works out the random numbers of 4 corners. How many is that for a cloud of 5 layers, in each pixel?",
+          "number": 20,
+          "hint": "4 for each layer.",
+          "why": "5 × 4 = 20. That is why clouds are among the more costly things in a shader."
+        },
+        {
+          "ask": "Halfway between two corners with the numbers 0.2 and 0.8, on the edge of the grid: what is the noise there?",
+          "number": 0.5,
+          "hint": "mix, half of each.",
+          "why": "0.5 × 0.2 + 0.5 × 0.8 = 0.5."
+        },
+        {
+          "ask": "Each layer should have 0.9 of the weight of the last, instead of 0.5. What does the cloud become?",
+          "options": ["Smoother", "Rough, like stone", "Darker everywhere"],
+          "right": 1,
+          "why": ["For that the fine layers would have to be weaker.", "The fine layers are nearly as strong as the coarse ones.", "The weights change how rough it is. The sum is divided by all weights."]
+        },
+        {
+          "ask": "How do the clouds begin to drift?",
+          "options": ["Use another hash in each picture", "Add the time to `amp`", "Add the time to the place before it goes into noise"],
+          "right": 2,
+          "why": ["Then each picture would show other clouds.", "Then they would get stronger and stronger.", "noise(p + time) reads the same pattern a little further on, so it seems to move."]
+        }
+      ],
+      "keep": "Smooth chance, added up in finer and weaker layers, looks like clouds, stone or water.",
+      "sources": ["The Book of Shaders: Noise, and Fractional Brownian motion", "Kolahal's shaders with clouds, mist and hills are made with such layers. Its guide to shaders says what a shader for a phone may cost"]
+    }
+  ]
+}
