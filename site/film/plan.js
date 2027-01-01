@@ -4,7 +4,7 @@
 /** The picture, and what the apps for short videos put over it at each side: nothing important goes there. */
 export const SIZE = [1080, 1920];
 export const SAFE = { top: 220, bottom: 420, left: 60, right: 140 };
-export const SUBJECTS = ['first', 'math', 'physics', 'chemistry', 'biology', 'programming', 'engineering-math', 'engineering-physics', 'engineering'];
+export const SUBJECTS = ['first', 'primary', 'math', 'physics', 'chemistry', 'biology', 'programming', 'engineering-math', 'engineering-physics', 'engineering'];
 /** How long a film may be before it is played faster, and how much faster at most. */
 const LONG = 45, HURRY = 0.86;
 
