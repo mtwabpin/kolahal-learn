@@ -1,0 +1,274 @@
+{
+  "id": "chance-chains",
+  "title": "Chains of chance",
+  "about": "Going from state to state by chance, and what comes of it in the long run",
+  "level": "First year of university",
+  "lessons": [
+    {
+      "id": "chain-today",
+      "title": "Only today counts",
+      "about": "Two bars that make a whole calendar of weather",
+      "minutes": 6,
+      "plain": "Markov chain",
+      "also": ["transition matrix", "markov property", "memoryless", "state diagram", "transition probability", "stochastic process", "spells of rain", "andrei markov"],
+      "needs": ["conditional-chance", "and-or-not"],
+      "guess": {
+        "ask": "After a rainy day it rains again with a chance of 80%. After a sunny day it rains with a chance of 20%. How many days are rainy in the long run?",
+        "options": ["About half of them", "About 80 of 100", "About 20 of 100"],
+        "right": 0,
+        "then": "Sun and rain are treated alike here: each goes on with 80%. So neither gets more days. They come in long spells, though, and not mixed evenly."
+      },
+      "move": {
+        "visual": "statistics-chain-today",
+        "say": "Invented weather, in which tomorrow depends on today alone. The upper bar holds after a day of [b:sun], the lower one after a day of [a:rain]. Pull the points, and see the calendar below change.",
+        "tasks": [
+          { "check": "spells", "ask": "After sun: rain at most 20%. After rain: rain at least 80%.", "done": "The weather comes in spells. Each day, rain ends with a chance of 20% or less, so a spell of rain lasts 5 days or more on average." },
+          { "check": "turns", "ask": "Now the other way round: after sun rain with at least 80%, after rain with at most 20%.", "done": "Sun and rain take turns, and two rainy days in a row are rare. Still it isn't a fixed rhythm: now and then chance breaks it." },
+          { "check": "forget", "ask": "Make both bars alike.", "done": "Now it makes no difference what today was like. Each day is drawn on its own, as with a coin, fair or not." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **Markov chain** goes from state to state by chance. Where it goes next depends on where it is now, and on nothing before that. The two bars are all there is to know about it. As a table they are called its **transition matrix**: a row for each state today, here sun and then rain. Each row adds up to 1.",
+          "The rows decide how the days are mixed. A large chance to stay makes long spells, a small one makes the states take turns. Only if all rows are alike do the days not depend on each other.",
+          "Andrei Markov did this in 1913 with 20 000 letters of a novel in verse. After a vowel, 13 of 100 letters were vowels, and after a consonant 66 of 100."
+        ],
+        "formula": "\\matrix{\\b{0.7} & \\a{0.3} \\\\ \\b{0.4} & \\a{0.6}}",
+        "terms": [["State", "What the chain can be in, such as sun or rain"], ["Transition matrix", "The chances to get from each state to each other one in a single step"]],
+        "more": [
+          "The numbers in the formula are those at the start. The day before the calendar begins is a sunny one. Each day has a fixed number drawn by chance, which is compared with the bar, so the calendar changes only where the bars make it.",
+          "Real weather remembers more than a day, and changes with the season. If two days count, \"yesterday and today\" can be taken as one state, and it is a Markov chain again."
+        ]
+      },
+      "questions": [
+        { "ask": "After sun it rains with 30%, after rain with 60%. Today is sunny. What is the chance of rain on the day after tomorrow, in percent?", "number": 39, "unit": "%", "hint": "There are two ways: tomorrow rain, or tomorrow sun. Work out both and add.", "why": "Rain, then rain: 0.3 · 0.6 = 0.18. Sun, then rain: 0.7 · 0.3 = 0.21. Together 0.39." },
+        { "ask": "In a Markov chain of weather, it rains after a rainy day with 60%. It has rained for 5 days now. What is the chance of rain tomorrow, in percent?", "number": 60, "unit": "%", "hint": "What does the chain know of the days before today?", "why": "Only today counts, and today it rains. How long the spell has lasted makes no difference." },
+        { "ask": "Each day a spell of rain ends with a chance of 25%. How many days does a spell last on average?", "number": 4, "unit": "days", "hint": "Of 100 rainy days, how many are the last of their spell?", "why": "One rainy day in four is the last of its spell, so there are 4 rainy days for each spell: 1 ÷ 0.25 = 4." },
+        { "ask": "Two places have rain on half of their days. In one it comes in long spells, in the other rain and sun often take turns. What differs between their chains?", "options": ["The chance to stay in the same state", "The share of rainy days in the long run", "The number of states"], "right": 0, "why": ["It is large in the first place and small in the second. The share alone doesn't tell how days are mixed.", "It is half in both places.", "Both have two: sun and rain."] }
+      ],
+      "practice": [
+        { "ask": "A chain has the states A, B and C. From A it goes to B with 0.35 and to C with 0.25. What is the chance that it stays in A?", "number": 0.4, "hint": "A row of the table adds up to 1.", "why": "1 − 0.35 − 0.25 = 0.4." },
+        { "ask": "It rains today. After rain it rains with 80%, after sun with 10%. What is the chance of rain on the day after tomorrow, in percent?", "number": 66, "unit": "%", "hint": "Tomorrow is rainy or sunny. Work out both ways.", "why": "0.8 · 0.8 = 0.64, and 0.2 · 0.1 = 0.02. Together 0.66." },
+        { "ask": "It rains today. After rain, sun and rain are equally likely. What is the chance that the next three days are all rainy, in percent?", "number": 12.5, "unit": "%", "hint": "Three steps, each from rain to rain.", "why": "0.5 · 0.5 · 0.5 = 0.125." },
+        { "ask": "Which of these is a Markov chain?", "options": ["The square of a token that moves by throws of a die", "The last card drawn from a deck, when none is put back", "The weather of a day, if the last three days decide the next"], "right": 0, "why": ["The next square depends on the one now and on the die. How the token came there makes no difference.", "What can come next depends on all cards that are gone, not only on the last one.", "Today alone isn't enough then. It takes three days together as one state to make it a chain."] },
+        { "ask": "After a vowel, 13 of 100 letters were vowels, and after a consonant 66 of 100. What does this say about the text?", "options": ["Vowels and consonants tend to take turns", "Most letters are vowels", "Each letter is independent of the one before"], "right": 0, "why": ["After each kind the other one is the more likely one.", "About 43 of 100 letters were vowels. The 66 only holds after a consonant.", "Then both numbers would be the same."] },
+        { "ask": "In a game a player scores with 50%, whether the last try was a hit or not. What does a long list of tries look like?", "options": ["Short and long runs, by chance alone", "Hits and misses in turns", "Runs that get longer and longer"], "right": 0, "why": ["With equal rows nothing depends on the try before. Even so, runs of 4 or 5 come up now and then.", "For that, a miss would have to be more likely after a hit.", "Nothing in the chain changes with time."] }
+      ],
+      "keep": "In a Markov chain the next step depends only on where one is now, not on how one came there.",
+      "sources": ["C. M. Grinstead and J. L. Snell, Introduction to Probability, sections 11.1 and 11.5", "D. A. Levin and Y. Peres, Markov Chains and Mixing Times, 2nd edition, chapter 1"]
+    },
+    {
+      "id": "chain-doors",
+      "title": "Where the crowd settles",
+      "about": "A plan of six rooms, and visitors who never stop",
+      "minutes": 6,
+      "plain": "Stationary distribution",
+      "also": ["steady state", "equilibrium distribution", "limiting distribution", "long-run behavior", "random walk on a graph", "ergodic", "detailed balance", "irreducible", "mixing time"],
+      "needs": ["chain-today"],
+      "guess": {
+        "ask": "In a museum every visitor goes on again and again, through any door of the room they are in. Which room has the most people after a long time?",
+        "options": ["The one with the most doors", "The one where most of them started", "All rooms have the same number"],
+        "right": 0,
+        "then": "People come into a room through its doors, so many doors bring many people. They leave through them too, but for each person inside, a room with many doors is left no sooner."
+      },
+      "move": {
+        "visual": "statistics-chain-doors",
+        "say": "280 visitors. Each minute half of those in a room stay, and the others leave, as many by each door. Who does what is chance. Tap a room to call everyone there, or a door to close or open it.",
+        "tasks": [
+          { "check": "one", "ask": "Tap a room, so that everyone is in it. Then let 40 minutes pass.", "done": "About 40 visitors are in each room with two doors, and about 60 in each with three. The [c:red one] goes on moving." },
+          { "check": "other", "ask": "Call everyone to another room, and let 40 minutes pass again.", "done": "The same numbers as before. Where everyone started is forgotten." },
+          { "check": "even", "ask": "All rooms shall get the same number of visitors. Close one door for that, and let 40 minutes pass.", "done": "Now each room has two doors, and so a sixth of the visitors: about 47." },
+          { "check": "split", "ask": "Close doors until one can't get to every room. Call everyone to one room, and let 40 minutes pass.", "done": "Some rooms stay empty, as no way leads to them. Now it does matter where everyone started." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The visitors never come to rest. What settles is the **numbers**: with all doors open, 10 people go through each door every minute, and 10 come the other way. Shares that stay as they are in this way are called the **stationary distribution**.",
+          "In this museum they can be seen in the plan: a room has as many people as its share of all [d:doors]. How one got there and how large the room is make no difference.",
+          "A chain forgets its start if each state can be reached from each other one, and if it isn't caught in a fixed beat. Here the half that stays takes care of that."
+        ],
+        "formula": "\\frac{\\a{\\text{people here}}}{\\a{280}} = \\frac{\\d{\\text{doors here}}}{\\d{14}}",
+        "terms": [["Stationary distribution", "Shares of the states that one more step doesn't change"], ["14", "The doors of all rooms, added up. Each of the 7 doors belongs to two rooms"]],
+        "more": [
+          "So that the numbers don't jump about, exactly half leave here, and they share out evenly. For a single visitor it is chance: stay with ½, or take any door of the room. If everybody left every minute, those from one room would all be in rooms of one kind, then all in the others, like the two colors of a chessboard.",
+          "For other chains the shares are worked out from the transition matrix, as in \"[[eigen-powers]]\". One can also build a chain so that it settles at shares one wants: \"[[evidence-walk]]\"."
+        ]
+      },
+      "questions": [
+        { "ask": "Four rooms have 1, 2, 3 and 2 doors to each other. 80 people go on and on, through any door by chance. How many are in the room with 3 doors in the long run?", "number": 30, "hint": "Add up the doors of all rooms first.", "why": "1 + 2 + 3 + 2 = 8. The room has 3 of 8, and 80 · 3 ÷ 8 = 30." },
+        { "ask": "Each week 10% of the healthy fall ill, and 40% of the ill get well. What percentage is ill once the numbers have settled?", "number": 20, "unit": "%", "hint": "As many fall ill as get well. Try 80 healthy people and see.", "why": "Of 100 people, 80 healthy give 8 new ill ones, and 40% of 20 ill are 8 who get well. The shares stay." },
+        { "ask": "In a museum, half of the people in each room go on every minute. The number in one room has stayed at 40 for an hour. What is true of these 40?", "options": ["They are mostly other people than an hour ago", "They are the same 40 people", "Nobody goes in or out any more"], "right": 0, "why": ["People come and go all the time. Only as many come as go.", "With half of them leaving each minute, hardly anyone is still there.", "Then the number would stay too, but in this museum everyone goes on."] },
+        { "ask": "When does it matter for the long run where a chain of chance started?", "options": ["If it falls into parts with no way between them", "If it has more than three states", "If the chances in its rows differ"], "right": 0, "why": ["Then it stays in the part where it began.", "The number of states may change how long it takes to settle, not whether the start is forgotten.", "That is the usual case, and such chains forget their start as well."] }
+      ],
+      "practice": [
+        { "ask": "Two towns have 1000 people together. Each year 5% move from North to South, and 15% from South to North. How many live in South in the long run?", "number": 250, "hint": "As many move one way as the other. How many times as large must North be?", "why": "North has to be three times as large: 750 and 250. 5% of 750 is 37.5, and so is 15% of 250." },
+        { "ask": "Five rooms in a ring each have a door to both neighbors. 100 people go on and on, through any door by chance. How many are in each room in the long run?", "number": 20, "hint": "How do the rooms differ?", "why": "All have two doors, so all have the same share: 100 ÷ 5 = 20." },
+        { "ask": "A hall has doors to four small rooms, which have no other door. Each minute, people stay with ½ or take any door. What percentage is in the hall in the end?", "number": 50, "unit": "%", "hint": "The hall has 4 doors, each small room 1.", "why": "4 of 8: half of them. Everyone who leaves a small room comes through the hall." },
+        { "ask": "In the left room are 100 people, in the right one nobody. Every minute all go to the other room. What happens in the long run?", "options": ["It goes back and forth and never settles", "50 are in each room", "All stay in the right room"], "right": 0, "why": ["100 and 0, then 0 and 100, and so on. With 50 and 50 it would stay, but it never gets there.", "These shares would stay as they are. But from 100 and 0 nothing leads there, as all move at once.", "They all go back in the next minute."] },
+        { "ask": "A game counts on which of 40 squares the token is after each throw, for a very long time. What can the shares be used for?", "options": ["To see which squares are visited most", "To know where the token is next", "To see who wins"], "right": 0, "why": ["That is what shares in the long run say: how much of the time is spent in each state.", "The next square depends on the one now. The shares hold for a long time, not for one step.", "They say nothing about one game."] },
+        { "ask": "A door that could be used both ways can now be used in one direction only. Does the number of doors still tell how many people a room has?", "options": ["No, as not as many come back through it", "Yes, as the number of doors is the same", "Yes, but with half of that door"], "right": 0, "why": ["The rule works because through each door as many go as come. With a one-way door this balance is gone.", "What counts is how people come in and get out, and that has changed.", "There is no such rule. The shares have to be worked out from all ways together."] }
+      ],
+      "keep": "In the long run it is the shares that settle, not the people, and usually the start is forgotten.",
+      "sources": ["D. A. Levin and Y. Peres, Markov Chains and Mixing Times, 2nd edition, sections 1.4 and 1.5", "C. M. Grinstead and J. L. Snell, Introduction to Probability, section 11.3: Ergodic Markov Chains"]
+    },
+    {
+      "id": "chain-pages",
+      "title": "Which page matters most?",
+      "about": "Draw links, and see who gains by them",
+      "minutes": 6,
+      "plain": "PageRank",
+      "also": ["page rank", "google", "search ranking", "link analysis", "random surfer", "damping factor", "eigenvector centrality", "network centrality", "influence in a network", "backlinks"],
+      "needs": ["chain-doors"],
+      "guess": {
+        "ask": "Three pages that hardly anyone visits link to page F. One page that everyone visits links to page E, and to no other. Who gets more visitors by these links?",
+        "options": ["E, with a single link", "F, as three links are more than one", "Both the same number"],
+        "right": 0,
+        "then": "A link can only send on people who are there. From three empty pages hardly anybody comes, from a full one everybody does who clicks."
+      },
+      "move": {
+        "visual": "statistics-chain-pages",
+        "say": "Somebody clicks on links by chance, all the time. The larger a page, the more of the time is spent there. Pull from one page to another to draw a link, or to take it away.",
+        "tasks": [
+          { "check": "off", "ask": "[c:E] has one link, from A. [e:F] has three. Pull from A to E to take that link away.", "done": "Most of what E had came by this one link. Now only those come who go to any page by chance, and as A has no link left, that is the next step from A too." },
+          { "check": "moved", "ask": "Now draw a link from A to F, as the only one from A.", "done": "F is the largest page now. A passes everything on, so one link from A brings more than the three others." },
+          { "check": "shared", "ask": "Let A link to all five other pages.", "done": "Each of them gets a fifth of what A passes on. A link is worth less, the more of them a page has, and F isn't the largest any more." }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a chain as in \"[[chain-doors]]\", but its doors open one way only. So it isn't enough to count them: a page gets much if pages that have much link to it, and to few others. **PageRank** is the share of time in the long run.",
+          "It looks like a circle: to know one page, one has to know the others. But one can begin with equal shares and pass them on, again and again, until nothing changes.",
+          "In each step the person starts again at any page with a chance of 15%. Without this, two pages that link only to each other would keep everyone who gets there."
+        ],
+        "formula": "x_i = \\frac{0.15}{6} + 0.85 \\cdot \\left( \\frac{x_j}{l_j} + \\frac{x_k}{l_k} + … \\right)",
+        "terms": [["$x_i$", "The share of page i, one of 6 pages"], ["$x_j$, $x_k$", "The shares of the pages that link to it"], ["$l_j$, $l_k$", "How many links each of these has"]],
+        "more": [
+          "From a page without links the next step goes to any page, which the formula leaves out. 0.85, the chance to go on by a link, is called the damping factor. It is the value that the authors, Sergey Brin and Lawrence Page, usually took in 1998.",
+          "Links say nothing about what a page is about, so a search needs more than this: see \"[[rare-words]]\". Similar calculations are used for other networks, such as journals that cite each other, or species that feed on each other."
+        ]
+      },
+      "questions": [
+        { "ask": "Everyone follows links, nobody starts anew. A page has a share of 40% and links to 4 pages. How much does it pass on to each of them, in percent?", "number": 10, "unit": "%", "hint": "It passes on all it has, in equal parts.", "why": "40 ÷ 4 = 10." },
+        { "ask": "Everyone follows links, nobody starts anew. Only two pages link to X: one with a share of 30% and 3 links, one with 20% and 1 link. What is the share of X, in percent?", "number": 30, "unit": "%", "hint": "Work out what each of the two passes on to X.", "why": "30 ÷ 3 = 10 from the first and 20 from the second: 30%. The smaller page brings more, as it has a single link." },
+        { "ask": "A large page links to you. Now it adds links to 50 other pages. What happens to what this link brings you?", "options": ["It goes down", "It goes up", "It stays the same"], "right": 0, "fixed": true, "why": ["What the page passes on is shared with 50 others now.", "The links go to others, and yours carries less than before.", "Your link is still there, but it brings fewer clicks."] },
+        { "ask": "Two pages link only to each other. From every other page one can get to them by links. What happens in the long run if nobody ever starts anew?", "options": ["Everyone ends up on these two", "These two have no visitors", "All pages get equal shares"], "right": 0, "why": ["People can get in and never out again. Starting anew brings them out.", "It is the other way round: people come in by the link and don't leave.", "The others lose their visitors to these two, a few with each step, and never get them back."] }
+      ],
+      "practice": [
+        { "ask": "Everyone follows links, nobody starts anew. A page with a share of 24% links to 6 pages. What does one link bring, in percent?", "number": 4, "unit": "%", "hint": "Divide the share by the number of links.", "why": "24 ÷ 6 = 4." },
+        { "ask": "With 85% people go on by a link. A page has a share of 40% and 2 links. How much does each link bring, in percent?", "number": 17, "unit": "%", "hint": "First the part of 40% that goes on by a link.", "why": "0.85 · 40 = 34, and half of it is 17." },
+        { "ask": "There are 10 pages, and each has links. Nobody links to page X. With 15% people start anew at any of the 10 pages. What is the share of X, in percent?", "number": 1.5, "unit": "%", "hint": "Only starting anew brings anyone to X.", "why": "15% shared among 10 pages: 1.5%. This is the smallest share a page can have here." },
+        { "ask": "Five pages link in a ring, each to the next. What is the share of each page, in percent?", "number": 20, "unit": "%", "hint": "Is there any difference between them?", "why": "All are in the same position, so each has a fifth." },
+        { "ask": "Articles cite earlier articles. By the same calculation, when does an article come out on top?", "options": ["If important articles with few references cite it", "If it cites many articles itself", "If it is the longest one"], "right": 0, "why": ["Much comes in, and it isn't shared with many others.", "These references pass its weight on to others. They bring it nothing.", "The calculation only knows who cites whom."] },
+        { "ask": "Page X gets its only link from page Y. Now Y loses most of its visitors. What happens to X?", "options": ["X loses visitors too", "Nothing, as X still has its link", "X takes over the visitors of Y"], "right": 0, "why": ["A link only passes on what is there. Changes go on along the links.", "The link is there, but fewer people come to it.", "They don't come to Y any more, so Y can't send them on."] }
+      ],
+      "keep": "It isn't how many point to you that counts, but who does, and to how many others they point.",
+      "sources": ["S. Brin and L. Page, The Anatomy of a Large-Scale Hypertextual Web Search Engine, Computer Networks and ISDN Systems 30 (1998)", "L. Page, S. Brin, R. Motwani, T. Winograd, The PageRank Citation Ranking: Bringing Order to the Web, technical report, Stanford InfoLab, 1999"]
+    },
+    {
+      "id": "chain-beetle",
+      "title": "A beetle on a twig",
+      "about": "Left or right by chance, until one end is reached",
+      "minutes": 6,
+      "plain": "Random walk, gambler's ruin",
+      "also": ["drunkard's walk", "drunkards walk", "random walk", "two barriers", "hitting probability", "first passage", "genetic drift", "fixation", "coin game until broke"],
+      "needs": ["chain-today", "diffusion"],
+      "guess": {
+        "ask": "A beetle in the middle of a twig of 20 cm goes 1 cm left or right with each step, by chance. How many steps does it take on average to reach an end?",
+        "options": ["10", "20", "100"],
+        "right": 2,
+        "then": "It is 10 steps to each end, but most steps are taken back by later ones. On average it takes 10 · 10 = 100 steps."
+      },
+      "move": {
+        "visual": "statistics-chain-beetle",
+        "say": "With each step the beetle goes 1 cm left or right, until it falls into the [a:water] or is at the [d:leaf]. Below are 30 of its walks, from the top down. Pull the [e:beetle] along the twig.",
+        "tasks": [
+          { "check": "three", "ask": "With 50% of the steps to the right, find the place from which it reaches the [d:leaf] in 3 of 4 walks.", "done": "15 of the 20 cm lie between it and the water, and that is its chance: 15 of 20. The green line is straight." },
+          { "check": "long", "ask": "Find the place from which a walk lasts longest on average.", "done": "From the middle, 10 · 10 = 100 steps on average, though each end is only 10 steps away." },
+          { "check": "wind", "ask": "Leave it in the middle. Now wind comes up: let 45% of the steps or fewer go to the right.", "done": "The wind turns only a few steps in a hundred, and the leaf is reached in 12% of the walks at most, not in half of them." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Why is the line straight? The next step leads to one of the two neighbors, each with ½. So the [d:chance] at each place is the average of the chances at its two neighbors, and only a straight line has this everywhere. From $k$ steps off the water, on a twig of $N$ steps, it is $k$ out of $N$.",
+          "The walk takes $k \\cdot (N - k)$ steps on average. A twig twice as long takes four times as long.",
+          "Two people who play for a coin again and again, until one has none, are the same walk. It is called **gambler's ruin**: in a fair game, who begins with fewer coins is more likely to lose them all."
+        ],
+        "formula": ["\\d{P(\\text{leaf})} = \\frac{k}{N}", "\\b{\\text{steps on average}} = k \\cdot (N - k)"],
+        "terms": [["Random walk", "A chain in which each step goes to a neighbor, by chance"], ["$k$, $N$", "The steps to the water, and those from one end to the other"]],
+        "more": [
+          "Both formulas hold for steps to either side with ½. If a share $p$ goes to the right, and $q = (1 - p) \\div p$, the chance is $(1 - q^k) \\div (1 - q^N)$. The drawing works it out so.",
+          "The 30 walks are shown for 200 steps. A few take longer: the average is made of many short walks and some very long ones. Each step has a number drawn by chance that stays the same when you move the beetle."
+        ]
+      },
+      "questions": [
+        { "ask": "A beetle on a twig of 16 cm takes steps of 1 cm, left or right by chance. It is 4 cm from one end. What is its chance to get to the other first, in percent?", "number": 25, "unit": "%", "hint": "At the near end the chance is 0, at the other end 100%. In between it grows evenly.", "why": "4 of 16 cm: a quarter." },
+        { "ask": "A beetle is 4 steps from one end of a twig and 12 steps from the other. How many steps does its walk take on average, if each goes either way with ½?", "number": 48, "unit": "steps", "hint": "Multiply the two distances.", "why": "4 · 12 = 48. It is likely to fall off at the near end, but sometimes it takes very long." },
+        { "ask": "Anu has 30 coins and Ben has 10. They toss a fair coin for one of them, again and again, until one has all 40. How likely is it that Anu gets them, in percent?", "number": 75, "unit": "%", "hint": "Think of a twig with 40 steps.", "why": "She starts 30 steps from nothing and 10 from everything: 30 of 40. The game is fair all the same: she risks 30 to win 10." },
+        { "ask": "A walk by chance starts in the middle of its way. The way is made three times as long. How many times as many steps does it take on average?", "number": 9, "hint": "Both distances are three times as long, and they are multiplied.", "why": "3 · 3 = 9. Things that spread by chance get slowly over long distances." }
+      ],
+      "practice": [
+        { "ask": "Two people have 3 and 7 coins and toss for one at a time, until one has all. How many tosses does it take on average?", "number": 21, "hint": "Multiply the two distances to the ends.", "why": "3 · 7 = 21." },
+        { "ask": "In a population, 5 of 50 copies of a gene have a harmless change. Chance alone decides what is passed on. How likely is it that one day all have it, in percent?", "number": 10, "unit": "%", "hint": "In a fair walk between two ends, the chance is the share of the way.", "why": "5 of 50: 10%. In the other 90% of cases it is lost." },
+        { "ask": "In a fair walk, the chance to get to the leaf is 30% at one place and 50% two places further on. What is it at the place between them, in percent?", "number": 40, "unit": "%", "hint": "From there, the next step leads to one of the two, each with ½.", "why": "The average of 30 and 50 is 40." },
+        { "ask": "In a casino a player wins a round with 49%. Player and casino go on until one of them has nothing. Why is the casino nearly sure to win?", "options": ["It has far more coins, and a small advantage in each round", "It is allowed to stop when it likes", "The player gets tired"], "right": 0, "why": ["Both work in the same direction. Even at 50% the one with fewer coins would be more likely to lose all.", "Here both go on to the end.", "The walk has no memory and no mood. The chances alone decide."] },
+        { "ask": "Can a fair walk between two ends go on forever?", "options": ["The chance of that is 0", "Yes, in about half of the cases", "Yes, if it starts in the middle"], "right": 0, "why": ["From every place a row of steps in the same direction leads to an end. Sooner or later such a row comes.", "The longer it takes, the fewer walks are left, and the share goes down to 0.", "From the middle it takes longest on average, but it does come to an end."] },
+        { "ask": "Wind lets only 45% of a beetle's steps go to the right. Does this lower its chance to reach the right end more from the middle of a twig of 6 cm, or of 20 cm?", "options": ["On the long twig", "On the short twig", "Equally on both"], "right": 0, "why": ["On a long way a small push adds up over many steps. Luck carries a beetle over 3 cm more often than over 10.", "There, few steps are needed, and luck can still beat the wind: about 35% get there, and about 12% on the long one.", "The push in each step is the same, but the long way takes more steps."] }
+      ],
+      "keep": "In a fair walk the chance to reach an end is the share of the way behind you. A small push in each step decides long walks.",
+      "sources": ["C. M. Grinstead and J. L. Snell, Introduction to Probability, section 12.2: Gambler's Ruin", "D. A. Levin and Y. Peres, Markov Chains and Mixing Times, 2nd edition, section 2.1: Gambler's Ruin"]
+    },
+    {
+      "id": "chain-snakes",
+      "title": "Snakes, ladders and an end",
+      "about": "How many throws until a state that can't be left",
+      "minutes": 6,
+      "plain": "Absorbing Markov chain",
+      "also": ["snakes and ladders", "chutes and ladders", "moksha patam", "absorbing state", "expected number of steps", "expected time", "first step analysis", "board game", "how long does a game last"],
+      "needs": ["chain-today", "expected-value-balance"],
+      "guess": {
+        "ask": "On a board without snakes and ladders you stand on square 1, and go on by throws of one die. On which of these squares are you most likely to land at some time?",
+        "options": ["Square 7", "Square 2", "Square 4"],
+        "right": 0,
+        "then": "To square 2 leads only a throw of 1. To square 7, six steps ahead, lead a 6, but also 1 and 5, 2 and 4, 3 and 3, and many longer ways."
+      },
+      "move": {
+        "visual": "statistics-chain-snakes",
+        "say": "A token goes from 1 to the end with one die. The head of the [c:snake] sends it down, the foot of the [d:ladder] up. Each square says how many throws are still to come on average. Pull the ends.",
+        "tasks": [
+          { "check": "tail", "ask": "Pull the tail of the [c:snake], the small end, down to square 1.", "done": "The farther down the tail, the larger the numbers on all squares before the head. Those past it don't change." },
+          { "check": "long", "ask": "Now find a place for the head where a game takes 8.5 throws or more on average.", "done": "A snake costs most if it takes most of the way back: head near the end, tail near the start. Still few games last longer than 20 throws." },
+          { "check": "help", "ask": "Leave the snake. Find a place for the [d:ladder] that brings it down to 6.5 throws or less.", "done": "Squares 6 and 7 are best for its foot: on the first way through, 31 and 36 of 100 games land there, more than on any other square before the end." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The last square is an **absorbing state**: who is there stays there. If such a state can be reached from every other one, the chain gets there sooner or later with a chance of 1, wherever the snake is. The bars show it: after a while, each throw ends about the same share of the games that are left.",
+          "How long it takes is worked out for all squares at once. From each square it is one throw, and then the average of what the six squares ahead say. So a change at one place goes on to all squares before it.",
+          "The same calculation says how long a machine runs until it fails, or a patient stays in hospital, if the next day depends only on the state today."
+        ],
+        "formula": "e_s = 1 + \\frac{e_{s+1} + e_{s+2} + … + e_{s+6}}{6}",
+        "terms": [["$e_s$", "The throws still to come from square s, on average"], ["Absorbing state", "A state that can't be left"]],
+        "more": [
+          "Here a throw that goes past the last square ends the game too. Many people play that it has to be exact, which takes longer. At the head of the snake and at the foot of the ladder nobody stays, so no number stands there: the one at its other end counts.",
+          "Besides the end, the head and the foot, 21 squares have an unknown number, and there is an equation for each. The drawing solves them by putting in the last result again and again until nothing changes. The game comes from India."
+        ]
+      },
+      "questions": [
+        { "ask": "A game ends in each round with a chance of ¼, whatever happened before. How many rounds does it last on average?", "number": 4, "hint": "Let x be the average. After one round, three quarters of the games are where they were.", "why": "x = 1 + ¾ · x, so ¼ · x = 1 and x = 4." },
+        { "ask": "From A you always go to B. From B you get to the end with ½, and back to A with ½. How many steps is it from A to the end on average?", "number": 4, "unit": "steps", "hint": "Call the numbers a and b. Then a = 1 + b. What is b?", "why": "b = 1 + ½ · a, so a = 2 + ½ · a, and a = 4. From B it is 3." },
+        { "ask": "On a board with a snake, 2% of the games still go on after 20 throws. What happens to this share later?", "options": ["It gets closer and closer to 0", "It stays at 2%", "It goes up again because of the snake"], "right": 0, "why": ["From each square there is a way to the end, so each round of throws ends a part of what is left.", "These games have no reason to go on forever. In each of them the end can still be reached.", "The snake makes single games longer, but nobody comes back from the end."] },
+        { "ask": "The head of a snake is moved from square 15 to square 14. On which squares can the average number of throws change?", "options": ["On those from which 14 or 15 can still be reached", "On square 14 and square 15 only", "On those after square 15"], "right": 0, "why": ["Each square looks at the six ahead of it, and these look further. So it goes back to the start.", "Square 13 has both of them ahead, and is changed by it. Square 12 has 13 ahead, and so on.", "From there one only goes on toward the end, if no other snake leads back."] }
+      ],
+      "practice": [
+        { "ask": "How many times do you have to toss a fair coin, on average, until heads comes up?", "number": 2, "unit": "times", "hint": "Call it x. After one toss, half of the cases are at the start again.", "why": "x = 1 + ½ · x, so x = 2." },
+        { "ask": "With a 1 you go on to a square from which any throw ends the game. Any other throw ends it at once. How many throws on average? Round to two decimals.", "number": 1.17, "within": 0.006, "hint": "One throw in any case, and with ⅙ one more.", "why": "1 + ⅙ ≈ 1.17." },
+        { "ask": "Each week 20% of those who are still in a club leave it, and nobody joins. There are 1000. How many are left after two weeks?", "number": 640, "hint": "80% stay, and then 80% of these.", "why": "1000 · 0.8 = 800, and 800 · 0.8 = 640. The number lost gets smaller, the share stays." },
+        { "ask": "Which of these is an absorbing state?", "options": ["A gene variant that is lost from a population", "Rain in a chain of weather", "A room with one door in a museum"], "right": 0, "why": ["What is gone isn't passed on any more, unless it comes up anew. So the chain stays there.", "After rain, sun can come again.", "One can leave by the same door."] },
+        { "ask": "On a board without snakes and ladders you go on from square 1 by throws of one die. What is the chance to land on square 3 at some time, in whole percent?", "number": 19, "within": 0.5, "unit": "%", "hint": "Either a 2 at once, or a 1 and another 1.", "why": "⅙ + ⅙ · ⅙ = 7/36 ≈ 19%." },
+        { "ask": "The average number of throws to the end is 3 on three of the six squares ahead of you, and 5 on the other three. What is it where you are?", "number": 5, "hint": "One throw, and then the average of the six.", "why": "The average of 3 and 5 is 4, and the throw itself makes it 5." }
+      ],
+      "keep": "If an end can be reached from everywhere, it is reached. How long it takes: one step, and the average of what comes after.",
+      "sources": ["C. M. Grinstead and J. L. Snell, Introduction to Probability, section 11.2: Absorbing Markov Chains", "S. C. Althoen, L. King and K. Schilling, How Long Is a Game of Snakes and Ladders?, The Mathematical Gazette 77 (1993)"]
+    }
+  ]
+}
