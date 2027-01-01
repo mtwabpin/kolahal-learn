@@ -1,0 +1,547 @@
+{
+  "id": "raid",
+  "title": "Disks that fail",
+  "about": "Several disks that work as one, and what is left when one of them breaks",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "raid-mirror",
+      "title": "Everything twice",
+      "about": "Pull a disk out of a running computer",
+      "minutes": 5,
+      "guess": {
+        "ask": "A disk breaks while you look at a photo that was on it. The photo stays whole. How?",
+        "options": ["The broken disk can still be read for some days", "A second disk holds the same", "The photo is worked out from its name"],
+        "right": 1,
+        "then": "Everything is written to both disks. If one breaks, the other one has it all."
+      },
+      "move": {
+        "visual": "programming-raid-mirror",
+        "say": "Two disks hold the same picture. Pull one out by its [e:point], as if it were broken.",
+        "tasks": [
+          { "check": "one", "ask": "Pull one disk out.", "done": "The picture is still whole. But now there is only one copy of it." },
+          { "check": "swapped", "ask": "Put in a new disk. When it is full, pull the other old one.", "done": "Both old disks are gone, and the picture is still there." },
+          { "check": "lost", "ask": "Again, but pull the other out before the new one is full.", "done": "Too early: the new disk has only a part." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Two disks that always hold the same are a **mirror**. Each block is written to both, and any one of them is enough to read.",
+          "Several disks that work together as one are called **RAID**. The kinds have numbers, and a mirror is RAID 1. It costs half of the room.",
+          "After a disk is replaced, the new one is filled from the other. Until that is done, nothing else may break."
+        ],
+        "formula": "\\text{room} = \\text{one disk}",
+        "terms": [
+          ["RAID", "Several disks that work as one. Short for redundant array of independent disks"],
+          ["Mirror", "Disks that hold the same"],
+          ["Degraded", "A disk is missing, but everything can still be read"]
+        ],
+        "more": [
+          "A mirror can have three disks or more, and then all but one may fail. In ZFS it is called mirror. In btrfs, raid1 means two copies of each block on two different disks, however many disks there are.",
+          "In the drawing the new disk is full after two seconds. With a real disk it takes hours."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A mirror is made of two disks with 4 TB each. How many TB of files fit on it?",
+          "number": 4,
+          "unit": "TB",
+          "hint": "Each file is on both disks.",
+          "why": "Both disks hold the same 4 TB. The second one adds safety, not room."
+        },
+        {
+          "ask": "One disk of a mirror broke a week ago, and everything still works. Why should it be replaced soon?",
+          "options": ["There is only one copy left", "The files get smaller", "The other disk forgets half of its files"],
+          "right": 0,
+          "why": ["If the second disk breaks too, all is lost. Until then nothing looks wrong, so people wait too long.", "Files don't change because a disk is missing.", "It holds all of them, and goes on doing so."]
+        },
+        {
+          "ask": "A mirror has three disks. How many of them can break at the same time without a file being lost?",
+          "number": 2,
+          "hint": "How many disks are enough to read everything?",
+          "why": "Each disk holds everything, so one is enough. The other 2 may break."
+        },
+        {
+          "ask": "You save a new photo on a mirror. What happens?",
+          "options": ["It is written to both disks", "It is written to one disk, and copied at night", "It is written to the disk that has more room"],
+          "right": 0,
+          "why": ["So at any time either of them is enough.", "Then a disk that breaks in the evening would take the day's photos with it. A copy at night is a backup, not a mirror.", "Then it would be there only once."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A disk of 8 TB in a mirror is replaced, and all of it is copied at 200 MB per second. 1 TB is 1 000 000 MB. How many seconds does it take?",
+          "number": 40000,
+          "unit": "s",
+          "hint": "First find out how many MB there are.",
+          "why": "8 000 000 ÷ 200 = 40 000 s. That is about 11 hours, in which the other disk is alone."
+        },
+        {
+          "ask": "You have 6 disks of 3 TB and make 3 mirrors of two disks each. How many TB of files fit in all?",
+          "number": 9,
+          "unit": "TB",
+          "hint": "How much does each pair hold?",
+          "why": "Each pair holds 3 TB, and there are 3 pairs: 3 · 3 = 9 TB."
+        },
+        {
+          "ask": "A mirror has a disk of 4 TB and one of 6 TB. How many TB can be kept twice?",
+          "number": 4,
+          "unit": "TB",
+          "hint": "The second copy of each file has to fit too.",
+          "why": "The smaller disk is full after 4 TB. What lies on the other 2 TB would have no second copy."
+        },
+        {
+          "ask": "What does \"degraded\" mean for a mirror?",
+          "options": ["It works, but a disk is missing", "Its files are damaged", "It has become slower with age"],
+          "right": 0,
+          "why": ["All can be read, but the next failure could be the last.", "They are whole. Only the second copy is missing.", "It is about a missing disk, not about age."]
+        },
+        {
+          "ask": "Two computers write 50 GB each. One has a single disk, the other a mirror of two. How many GB more are written to the disks of the second one?",
+          "number": 50,
+          "unit": "GB",
+          "hint": "How often does the mirror write each block?",
+          "why": "The mirror writes 2 · 50 = 100 GB, and 100 − 50 = 50 GB."
+        },
+        {
+          "ask": "The new disk of a mirror is filled to a half. Then the old disk breaks. What can be read?",
+          "options": ["All of it", "At most the half that was copied", "All of it, but slower"],
+          "right": 1,
+          "why": ["The other half was only on the disk that broke.", "And even this is of little use, as files and lists may be missing a part.", "What isn't on any disk can't be read at any speed."]
+        }
+      ],
+      "keep": "A mirror keeps everything on two disks. If one breaks, the other is the only copy.",
+      "sources": ["Patterson, Gibson and Katz, A Case for Redundant Arrays of Inexpensive Disks (RAID), 1988", "OpenZFS manual pages: zpoolconcepts(7)", "btrfs documentation (btrfs.readthedocs.io), mkfs.btrfs(8), Profiles"]
+    },
+    {
+      "id": "raid-stripe",
+      "title": "Faster, and easier to lose",
+      "about": "Deal a file out over more and more disks",
+      "minutes": 6,
+      "guess": {
+        "ask": "In a year, 10 of 100 disks fail. A file is spread over 4 disks, a part on each. In how many of 100 such computers is it lost?",
+        "options": ["Still about 10", "About 3", "About 34"],
+        "right": 2,
+        "then": "A missing part is enough to spoil the file. So any one of the 4 disks can do it."
+      },
+      "move": {
+        "visual": "programming-raid-stripe",
+        "say": "Pull at the [e:point] to add disks. Below are 100 computers built like this one, and the [c:red ones] lose the file in a year.",
+        "tasks": [
+          { "check": "fast", "ask": "Pull until the file is written in 2 seconds.", "done": "4 disks write at once. But now 34 of 100 computers lose the file, not 10." },
+          { "check": "holes", "ask": "Tap a disk to break it.", "done": "There are gaps all through the file. What is left isn't a file any more." },
+          { "check": "safe", "ask": "Choose **Mirrored** with 2 disks.", "done": "Now both have to break: 1 in 100. But writing takes 8 seconds again." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Dealing the parts out over the disks is called **striping**, or RAID 0. All disks work at once, and all of their room can be used.",
+          "The file survives only if **every** disk does. With one disk the chance of that is 0.9 here, with four it is 0.9 · 0.9 · 0.9 · 0.9 ≈ 0.66. In the other 34% of cases the file is lost.",
+          "In a **mirror** it is the other way round: the file is lost only if every disk fails."
+        ],
+        "formula": ["\\text{striped: } \\c{\\text{lost}} = 1 - (1 - p)^n", "\\text{mirrored: } \\c{\\text{lost}} = p^n"],
+        "terms": [
+          ["Striping", "The parts of a file are dealt out over several disks"],
+          ["$p$ and $n$", "The chance that one disk fails, and how many there are"]
+        ],
+        "more": [
+          "10 in 100 is an example with round numbers. Most disks do better: a company with over 300 000 of them saw 1 to 2 in 100 fail in 2025.",
+          "The formulas hold if disks fail independently and nobody replaces a broken one. Disks of the same age in one case often have the same trouble, so for a mirror the real chance is higher.",
+          "RAID 10 puts both together: files are striped over several mirrors."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A disk fails in a year with a chance of 20%. A file is striped over 2 such disks. With what chance, in percent, is it lost? The disks fail independently.",
+          "number": 36,
+          "unit": "%",
+          "hint": "First the chance that both survive: 0.8 · 0.8.",
+          "why": "Both survive with 0.8 · 0.8 = 0.64. So the file is lost with 1 − 0.64 = 0.36, which is 36%."
+        },
+        {
+          "ask": "The same disks, 20% each, now as a mirror of 2. Nobody replaces a broken one. With what chance, in percent, is the file lost in a year?",
+          "number": 4,
+          "unit": "%",
+          "hint": "Both have to fail.",
+          "why": "0.2 · 0.2 = 0.04, which is 4%. Striped over the same two disks it was 36%."
+        },
+        {
+          "ask": "What is striping without any second copy good for?",
+          "options": ["A work disk whose content can be made again", "The only copy of the family photos", "Keeping files for 20 years"],
+          "right": 0,
+          "why": ["It is fast and has much room. When it breaks, nothing is lost that can't be made again.", "With each disk it gets more likely that they are lost.", "In so long a time one of the disks will most likely fail."]
+        },
+        {
+          "ask": "One disk writes 150 MB per second. At best, how many MB per second do 4 disks write when a large file is striped over them?",
+          "number": 600,
+          "unit": "MB/s",
+          "hint": "All four write at the same time.",
+          "why": "4 · 150 = 600 MB/s, if nothing else holds them up."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A file has the parts 1 to 12 and is striped over 3 disks: 1 to the first, 2 to the second, 3 to the third, 4 to the first again. On which disk is part 11?",
+          "number": 2,
+          "hint": "Which parts does each disk get?",
+          "why": "Disk 1 has 1, 4, 7, 10, disk 2 has 2, 5, 8, 11, and disk 3 has 3, 6, 9, 12."
+        },
+        {
+          "ask": "Each of 3 disks survives the year with a chance of 0.9, independently. A file is striped over all three. With what chance, in percent, is it lost? Round to a whole number.",
+          "number": 27,
+          "within": 0.5,
+          "unit": "%",
+          "hint": "0.9 · 0.9 · 0.9 is the chance that it survives.",
+          "why": "0.9 · 0.9 · 0.9 = 0.729. So it is lost with 1 − 0.729 = 0.271, about 27%."
+        },
+        {
+          "ask": "4 disks are two mirrors of 2, and files are striped over both mirrors. Each disk fails in a year with 10%, independently, and isn't replaced. With what chance, in percent, is a file lost that lies on both? Round to a whole number.",
+          "number": 2,
+          "within": 0.1,
+          "unit": "%",
+          "hint": "First find the chance that one mirror fails.",
+          "why": "One mirror fails with 0.1 · 0.1 = 0.01. Both survive with 0.99 · 0.99 ≈ 0.98. So about 2% remain, and not 34% as with 4 disks in RAID 0."
+        },
+        {
+          "ask": "A large film is striped over 4 disks, and one breaks. Why can't you watch three quarters of it?",
+          "options": ["Every small piece of it has gaps", "The last quarter of the film is missing", "The other disks stop too"],
+          "right": 0,
+          "why": ["The parts are dealt out in turn, so there is a hole every few blocks, from beginning to end.", "Then the first three quarters would be fine. But the parts lie on the disks in turn.", "They work. They only have too little."]
+        },
+        {
+          "ask": "Which sentence is right for disks that fail independently?",
+          "options": ["Each further disk makes a stripe less safe and a mirror safer", "Each further disk makes both safer", "The number of disks doesn't matter, only how good they are"],
+          "right": 0,
+          "why": ["A stripe needs all of them, a mirror only one.", "A stripe has one more disk that may not fail.", "How good they are counts, but so does the number: 0.9, 0.81, 0.73 and so on."]
+        },
+        {
+          "ask": "5 disks of 2 TB are striped, without copies. How many TB of files fit on them?",
+          "number": 10,
+          "unit": "TB",
+          "hint": "No block is there twice.",
+          "why": "5 · 2 = 10 TB. Nothing is set aside for a failure, and so nothing helps when there is one."
+        }
+      ],
+      "keep": "Striping makes disks faster together, but then each one of them can take everything down.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapter Redundant Arrays of Inexpensive Disks (RAIDs)", "Backblaze, Drive Stats for 2025 (backblaze.com)"]
+    },
+    {
+      "id": "raid-parity",
+      "title": "One disk that stands in for any other",
+      "about": "Work out the bits of a disk that is gone",
+      "minutes": 6,
+      "guess": {
+        "ask": "Three disks hold different files. With a fourth, any one may break. What is on it?",
+        "options": ["A copy of all three", "One bit for each row, worked out from the three", "The most important files of each"],
+        "right": 1,
+        "then": "It says whether a row has an even number of ones. That gives back a missing bit."
+      },
+      "move": {
+        "visual": "programming-raid-parity",
+        "say": "Each row has an even number of ones: the [b:parity] bit sees to that. Tap a bit of disk 1, 2 or 3 to change it.",
+        "tasks": [
+          { "check": "flip", "ask": "Change one bit.", "done": "The parity bit changed too, so the row is even again." },
+          { "check": "back", "ask": "Pull a disk out. Then fill its gaps so that each row is even.", "done": "These are the bits that were on it." },
+          { "check": "second", "ask": "Pull out a second disk.", "done": "Two gaps in each row. Two ways fit, and nobody can tell which is right." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The [b:parity] bit makes the number of ones in a row even. When **one** place is empty, the others say what was there, and it doesn't matter which one it is.",
+          "Computers work it out with **XOR**, written $\\oplus$: equal bits give 0, different bits give 1. The missing bit is the XOR of all that are left.",
+          "So one disk of room is enough to protect many. With parity spread over all disks, this is **RAID 5**. In ZFS it is called raidz1."
+        ],
+        "formula": ["\\b{P} = A \\oplus B \\oplus C", "B = A \\oplus C \\oplus \\b{P}"],
+        "terms": [
+          ["Parity", "Whether a number is even or odd"],
+          ["XOR, $\\oplus$", "Exclusive or: 1 if the two bits differ, else 0"]
+        ],
+        "more": [
+          "In the lesson \"One extra bit notices an error\" the check bit couldn't say which bit was wrong. Here the computer knows: it is the disk that doesn't answer.",
+          "The drawing has all parity on one disk. That is RAID 4. Then each change anywhere would have to write to this one disk, so RAID 5 lets each row have its parity on another disk.",
+          "raidz1 isn't laid out like RAID 5: see the lesson \"Between two writes\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Three disks have the bits 1, 1 and 1 in a row. Which parity bit makes the number of ones even?",
+          "number": 1,
+          "hint": "How many ones are there so far?",
+          "why": "3 ones are odd. With one more there are 4."
+        },
+        {
+          "ask": "Disk 2 is gone. In one row, disk 1 says 0, disk 3 says 1, and the parity is 0. Which bit was on disk 2?",
+          "number": 1,
+          "hint": "The row has to have an even number of ones.",
+          "why": "There is a single 1 so far, so the missing bit has to be a 1."
+        },
+        {
+          "ask": "5 disks of 4 TB are used as RAID 5. How many TB of files fit on them?",
+          "number": 16,
+          "unit": "TB",
+          "hint": "The room of one disk goes to the parity.",
+          "why": "(5 − 1) · 4 = 16 TB. Mirrors would leave only half of the room."
+        },
+        {
+          "ask": "The disk with the parity of a row breaks. What is lost?",
+          "options": ["No file, only the protection", "The files of all disks", "One file in four"],
+          "right": 0,
+          "why": ["The data is on the other disks. The parity can be worked out again for a new one.", "The data of the other disks is still there.", "The parity holds no part of a file."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Three disks have the bits 1010, 0110 and 0001. What is the parity? Type the four bits.",
+          "number": 1101,
+          "hint": "Go place by place, and count the ones.",
+          "why": "First place: 1, 0, 0 gives 1. Second: 0, 1, 0 gives 1. Third: 1, 1, 0 gives 0. Fourth: 0, 0, 1 gives 1."
+        },
+        {
+          "ask": "Disk 1 has 0011, the parity is 1010, and there was one more disk that is gone. What was on it? Type the four bits.",
+          "number": 1001,
+          "hint": "Where the two bits are equal it is 0, else 1.",
+          "why": "0011 and 1010 differ in the first and the last place, so it is 1001."
+        },
+        {
+          "ask": "8 disks of 3 TB each are used as RAID 5. How many TB of files fit on them?",
+          "number": 21,
+          "unit": "TB",
+          "hint": "How many disks' worth is left without the parity?",
+          "why": "(8 − 1) · 3 = 21 TB."
+        },
+        {
+          "ask": "A bit changes from 0 to 1 on one of 10 disks with parity. What happens to the parity bit of this row?",
+          "options": ["It changes", "It stays as it is", "That depends on the other 9 disks"],
+          "right": 0,
+          "why": ["One bit more or less makes an even number odd, so the parity has to turn round as well.", "Then the number of ones would be odd.", "Whatever they say, one change turns even into odd. So the others don't even have to be read."]
+        },
+        {
+          "ask": "Why does RAID 5 need at least 3 disks to be of more use than a mirror?",
+          "options": ["With 2 disks, the parity of one bit is the bit itself", "With 2 disks there is no room for files", "With 2 disks XOR can't be worked out"],
+          "right": 0,
+          "why": ["So the second disk would hold the same as the first. That is a mirror.", "One disk's worth would be left, as with a mirror.", "It can: the XOR of a single bit is this bit."]
+        },
+        {
+          "ask": "6 disks, each with 100 GB of files or parity, make a RAID 5. One is replaced. How many GB have to be read from the others to fill the new one?",
+          "number": 500,
+          "unit": "GB",
+          "hint": "For each bit of the new disk, all others are asked.",
+          "why": "5 · 100 = 500 GB. A mirror would read only 100 GB."
+        }
+      ],
+      "keep": "One parity bit in a row finds any one bit that is missing, but not two.",
+      "sources": ["Patterson, Gibson and Katz, A Case for Redundant Arrays of Inexpensive Disks (RAID), 1988", "Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapter Redundant Arrays of Inexpensive Disks (RAIDs)", "OpenZFS manual pages: zpoolconcepts(7)"]
+    },
+    {
+      "id": "raid-rebuild",
+      "title": "The dangerous hours",
+      "about": "Fill a new disk while something else goes wrong",
+      "minutes": 6,
+      "guess": {
+        "ask": "One disk of a RAID 5 broke, and a new one is filled. Now a block on another disk can't be read. What happens?",
+        "options": ["Nothing, one block is too small to matter", "What was in this row is lost", "The new disk knows the block"],
+        "right": 1,
+        "then": "Two blocks of it are missing now, and one parity finds only one."
+      },
+      "move": {
+        "visual": "programming-raid-rebuild",
+        "say": "Disk 3 broke, and a [d:new one] is in its place. Pull the [e:line] down: each row is worked out from the other disks. One block of disk 5 can't be read.",
+        "tasks": [
+          { "check": "hole", "ask": "Pull the line to the bottom.", "done": "One row is lost: two blocks were missing in it." },
+          { "check": "lost", "ask": "Start again. Halfway, break disk 2 too.", "done": "The rows that weren't ready yet are lost." },
+          { "check": "whole", "ask": "**Two parity**: the same, but go to the bottom.", "done": "All 12 rows are back: in each row two blocks may be missing." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Filling the new disk is the **rebuild**. All other disks have to be read from end to end, and with large disks that takes many hours. In this time RAID 5 has nothing left to spare.",
+          "**RAID 6** has a second [b:parity block] in each row, worked out with another formula. So any two blocks of a row may be missing. In ZFS this is raidz2.",
+          "A bad block that nobody has read yet is found too late. So a **scrub** reads everything once in a while, and mends what is bad as long as all disks are there."
+        ],
+        "formula": "\\text{missing} \\le \\b{\\text{parity blocks}}",
+        "terms": [
+          ["Rebuild", "A new disk is filled from the others. ZFS says resilver"],
+          ["Scrub", "All data is read and checked, and mended where it is bad"]
+        ],
+        "more": [
+          "The second parity isn't the same XOR again. Each block is first multiplied by 1, 2, 4 and so on, in an arithmetic made for bytes. So there are two different equations for two gaps.",
+          "The unreadable block is on purpose here. Makers of hard disks promise at most one for $10^{14}$ or $10^{15}$ bits that are read, and some tests found far fewer."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A new disk of 18 TB is filled at 250 MB per second. 1 TB is 1 000 000 MB. How many hours does it take?",
+          "number": 20,
+          "unit": "h",
+          "hint": "First the seconds. An hour has 3600.",
+          "why": "18 000 000 ÷ 250 = 72 000 s, and 72 000 ÷ 3600 = 20 hours. While the computer is in use it takes longer."
+        },
+        {
+          "ask": "8 disks of 6 TB are used as RAID 6. How many TB of files fit on them?",
+          "number": 36,
+          "unit": "TB",
+          "hint": "The room of two disks goes to parity.",
+          "why": "(8 − 2) · 6 = 36 TB."
+        },
+        {
+          "ask": "Why is a scrub worth it while all disks are healthy?",
+          "options": ["A bad block can still be mended then", "It makes the disks faster", "It makes room for new files"],
+          "right": 0,
+          "why": ["With all disks there, a single bad block is the only one missing in its row. During a rebuild it would be the second.", "It even costs some speed while it runs.", "It deletes nothing."]
+        },
+        {
+          "ask": "RAID 6 with 10 disks: one is broken and being rebuilt. In one row, a block on another disk can't be read. Is this row lost?",
+          "options": ["Yes", "No"],
+          "right": 1,
+          "fixed": true,
+          "why": ["Count what is missing in the row: 2 blocks. RAID 6 can spare 2.", "2 blocks are missing, and there are 2 parity blocks for it."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A maker promises at most one unreadable block for each $10^{15}$ bits. For a rebuild, 5 disks of 10 TB are read to the end. 1 TB is $8 \\cdot 10^{12}$ bits. How many unreadable blocks are to be expected at most, on average?",
+          "number": 0.4,
+          "within": 0.001,
+          "hint": "How many bits are 50 TB?",
+          "why": "50 TB are 400 · 10¹² = 0.4 · 10¹⁵ bits. So at most 0.4 on average. That is a limit of the maker, and not what every disk does."
+        },
+        {
+          "ask": "A disk of 12 TB is rebuilt at 200 MB per second. 1 TB is 1 000 000 MB. How many hours does it take? Round to a whole number.",
+          "number": 17,
+          "within": 0.5,
+          "unit": "h",
+          "hint": "12 000 000 ÷ 200 gives seconds.",
+          "why": "60 000 s ÷ 3600 ≈ 16.7 hours."
+        },
+        {
+          "ask": "In a RAID 5, two disks break on the same day, the second one before a new disk was put in. What is left?",
+          "options": ["Nothing that can be used", "All, but slowly", "The files that were opened last"],
+          "right": 0,
+          "why": ["Each large file has parts on both disks, and one parity finds only one of them. Now a backup is needed.", "With two blocks missing in a row, nothing can be worked out.", "How new a file is doesn't matter."]
+        },
+        {
+          "ask": "6 disks of 4 TB each. How many TB more fit on them as RAID 5 than as RAID 6?",
+          "number": 4,
+          "unit": "TB",
+          "hint": "One disk's worth of parity, or two.",
+          "why": "RAID 5: 5 · 4 = 20 TB. RAID 6: 4 · 4 = 16 TB. The second parity costs 4 TB."
+        },
+        {
+          "ask": "Why does a rebuild put more risk on the old disks of a RAID 5 than an ordinary day?",
+          "options": ["All of them are read from end to end, without a break", "They are written over", "They are switched off and on for each row"],
+          "right": 0,
+          "why": ["So bad blocks come to light that nobody had read for years, in the very hours when there is nothing to spare.", "They are only read. What is written goes to the new disk.", "They run all the time."]
+        },
+        {
+          "ask": "During a rebuild, one parity, 1000 rows are to be worked out. 3 rows have an unreadable block on an old disk. How many rows are restored?",
+          "number": 997,
+          "hint": "In which rows are two blocks missing?",
+          "why": "1000 − 3 = 997. In those 3 rows two blocks are missing."
+        }
+      ],
+      "keep": "While a new disk is filled, one more failure can be too many. A second parity is for these hours.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapters Redundant Arrays of Inexpensive Disks (RAIDs), and Data Integrity and Protection", "H. Peter Anvin, The mathematics of RAID-6", "OpenZFS manual pages: zpoolconcepts(7), zpool-scrub(8)"]
+    },
+    {
+      "id": "raid-hole",
+      "title": "Between two writes",
+      "about": "A power cut that damages a photo nobody touched",
+      "minutes": 7,
+      "guess": {
+        "ask": "You save a note, and the power goes out. Can this damage a photo that was there for months?",
+        "options": ["No, only the note was being written", "Yes, if both share their parity", "Only if the photo was open"],
+        "right": 1,
+        "then": "The parity no longer fits. Nobody sees it until a disk breaks and the photo has to be worked out."
+      },
+      "move": {
+        "visual": "programming-raid-hole",
+        "say": "The note changes from 1001 to 0101. Pull the [e:point] to do the writes one by one, then cut the power and let disk 4 break.",
+        "tasks": [
+          { "check": "hole", "ask": "Write the note, then cut the power. Then break disk 4.", "done": "The parity still belongs to the old note. So the photo comes out wrong: 1010 instead of 0110." },
+          { "check": "apart", "ask": "**Own stripes**: cut the power after the note here too.", "done": "The new note went to a free place. All that was there before still fits." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A row over all disks is a **stripe**: data and the parity that belongs to it. Changing a block takes two writes, and a power cut can come between them. This gap is called the **write hole**.",
+          "[a:The photo] shares its stripe with [d:the note]. When its disk breaks, it is worked out from the new note and the old [b:parity], and the result is wrong.",
+          "ZFS never writes into a stripe that is in use. Each block it saves gets a stripe of its own in a free place, as wide as it needs. The list is switched only when all of it is there."
+        ],
+        "formula": "\\d{\\text{new}}, \\b{\\text{old parity}} \\to \\c{\\text{wrong}}",
+        "terms": [["Write hole", "Data is new and parity still old, or the other way round"]],
+        "more": [
+          "RAID 5 in Linux works the parity out again after a power cut. The hole hurts if a disk is missing before that is done. It can keep a log against this.",
+          "btrfs has copy on write, but its raid5 and raid6 can write into a stripe that holds older data. Its documentation in January 2027: not for production, only for evaluation or testing.",
+          "The parity of a single block is the block itself. So small blocks take as much room in raidz1 as in a mirror."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A stripe has the bits A = 1, B = 0 and the parity 1. A is changed to 0, and the power goes out before the parity is written. Later the disk with B breaks. What is worked out for B?",
+          "number": 1,
+          "hint": "Take the new A and the old parity.",
+          "why": "0 and 1 differ, so 1 comes out. But B was 0, and nobody had written to it."
+        },
+        {
+          "ask": "Why does nobody notice the write hole at first?",
+          "options": ["All blocks of data can still be read as they are", "The parity is always checked when a file is opened", "The files in the stripe are deleted"],
+          "right": 0,
+          "why": ["Parity is needed only when a disk is missing. Until then a wrong one does no harm.", "Ordinary reading doesn't look at the parity. A check of everything does.", "They are all there."]
+        },
+        {
+          "ask": "In raidz1 on 5 disks, a block needs 3 places for data. How many places does its stripe take with parity?",
+          "number": 4,
+          "hint": "One parity for each row.",
+          "why": "3 + 1 = 4, on 4 different disks. A smaller block gets a narrower stripe."
+        },
+        {
+          "ask": "How does copy on write with stripes of their own avoid the write hole?",
+          "options": ["The old data and its parity stay until the new ones are complete", "Data and parity are written in the same instant", "It does without parity"],
+          "right": 0,
+          "why": ["Whenever the power goes out, the list leads to a stripe that fits.", "Two disks never finish in the very same instant. The order has to take care of it.", "raidz has parity, and it is what saves the data when a disk breaks."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Three blocks are 1100, 1010 and the parity 0110. The first one is changed to 0100. What has the new parity to be? Type the four bits.",
+          "number": 1110,
+          "hint": "XOR of 0100 and 1010.",
+          "why": "0100 and 1010 differ in the first three places: 1110."
+        },
+        {
+          "ask": "A block was 1100 and is 0100 now. The parity of the three disks is still the old one, 1001. The third disk is broken. What is worked out for it? Type the four bits.",
+          "number": 1101,
+          "hint": "XOR of the new block and the parity.",
+          "why": "0100 and 1001 differ in all places but the third: 1101. On the broken disk was $1100 \\oplus 1001 = 0101$, so this is wrong."
+        },
+        {
+          "ask": "One block in a RAID 5 of 10 disks is changed. At least how many blocks have to be written?",
+          "number": 2,
+          "hint": "What else has to change so that the row is even again?",
+          "why": "The block and the parity of its stripe. The other 8 stay."
+        },
+        {
+          "ask": "raidz1 on 5 disks: a block of 128 KB is saved in rows of 4 parts of data and 1 of parity. Each part has 4 KB. How many KB are written in all?",
+          "number": 160,
+          "unit": "KB",
+          "hint": "How many rows are needed, and how much is one row with parity?",
+          "why": "A row holds 16 KB of data, so 8 rows are needed. Each has 20 KB with its parity: 8 · 20 = 160 KB."
+        },
+        {
+          "ask": "After a power cut, a RAID 5 reads all stripes and works the parity out again. When does this come too late?",
+          "options": ["When a disk breaks before it is done", "When files were opened in the meantime", "When the disks are of different makers"],
+          "right": 0,
+          "why": ["Then there are stripes whose parity doesn't fit, and a block of them is missing.", "Reading files doesn't disturb it.", "That doesn't matter for the parity."]
+        },
+        {
+          "ask": "Someone wants one disk of parity with btrfs for the only copy of their photos. What does btrfs itself say about its raid5, at the start of 2027?",
+          "options": ["Not for production, only for evaluation or testing", "Safe since it has copy on write", "Only for disks up to 2 TB"],
+          "right": 0,
+          "why": ["So its documentation puts it. With btrfs, raid1 is the tried way to have a second copy.", "It has copy on write, but the stripes of its raid5 can still be caught half written.", "It is about power cuts and not about size."]
+        }
+      ],
+      "keep": "Data and parity are two writes. If the power goes out between them, a file that nobody touched can come out wrong later.",
+      "sources": ["OpenZFS documentation (openzfs.github.io), RAIDZ, and zpoolconcepts(7)", "Linux kernel documentation (docs.kernel.org), Partial Parity Log, and RAID arrays", "btrfs documentation (btrfs.readthedocs.io), btrfs(5), RAID56 status and recommended practices, read in January 2027"]
+    }
+  ]
+}
