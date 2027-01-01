@@ -1,0 +1,370 @@
+{
+  "id": "complex-functions",
+  "title": "Functions of a complex number",
+  "about": "Maps that bend the plane, and integrals that only ask what is inside",
+  "level": "Second year of engineering",
+  "lessons": [
+    {
+      "id": "complex-bent-grid",
+      "title": "A map that bends the grid",
+      "about": "See what z², eᶻ and 1/z do to a plane",
+      "minutes": 5,
+      "plain": "Complex functions as mappings",
+      "also": ["complex function", "conformal map", "w = z^2", "complex exponential", "inversion", "z-plane and w-plane", "image of a line", "domain coloring"],
+      "needs": ["complex-twin-triangles", "complex-shell-of-powers"],
+      "guess": {
+        "ask": "A paper fan is open to a half circle. You could stretch it so that each angle at its center becomes twice as large. What would it cover then?",
+        "options": ["A half circle", "A full circle", "Two full circles"],
+        "right": 1,
+        "then": "Twice 180° is 360°. This is what squaring does to complex numbers: half of the plane already covers all of it."
+      },
+      "move": {
+        "visual": "engineering-math-complex-grid",
+        "say": "A complex function takes each point of one plane to a point of another. Carry [e:z] on the left, and see where [e:w] goes. The [a:level] and the [b:upright] line go along.",
+        "tasks": [
+          { "check": "minus", "ask": "Keep $w = z^2$. Carry z until w is at −4.", "done": "Except for 0, the square of a number on the upright axis is negative. Here the length 2 became 4, and the angle doubled to half a turn." },
+          { "check": "other", "ask": "There is a second place that goes to −4. Find it.", "done": "2i and −2i both go to −4. Each w except 0 comes from two places, opposite to each other." },
+          { "check": "turn", "ask": "Choose $w = e^z$. Carry z until w is at −1.", "done": "z is at πi or −πi. Going up turns w around 0, and going to the right makes it longer." },
+          { "check": "near", "ask": "Choose $w = \\frac{1}{z}$, and bring z close to 0, nearer than 0.65.", "done": "The closer z is to 0, the further out w is. On the right, the straight lines that miss 0 have become circles through 0." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A curve over an axis isn't enough here: $z$ has two numbers and $w$ has two. So we draw two planes, and look at what becomes of a grid.",
+          "$z^2$ squares the length and doubles the angle. Once around 0 with $z$ is **twice** around with $w$.",
+          "$e^z$ makes the length $e^x$ and the angle $y$. Level lines become rays from 0, upright ones circles. After $2\\pi i$ everything repeats.",
+          "$\\frac{1}{z}$ turns the length $r$ into $\\frac{1}{r}$ and the angle φ into −φ. Lines that don't go through 0 become circles through 0."
+        ],
+        "formula": ["z = r e^{i\\phi}: \\; z^2 = r^2 e^{2i\\phi}, \\; \\frac{1}{z} = \\frac{1}{r} e^{-i\\phi}", "e^{x + iy} = e^x (\\cos y + i \\sin y)"],
+        "more": [
+          "The two planes have different scales, and each function its own, so that the image fits. What lies outside isn't drawn.",
+          "0 itself has no image under $\\frac{1}{z}$, so z stops a little before it. A line through 0 becomes a line through 0."
+        ]
+      },
+      "questions": [
+        { "ask": "What is $z^2$ for $z = 3i$?", "number": -9, "hint": "$i^2 = -1$.", "why": "$9 \\cdot i^2 = -9$. The length 3 becomes 9, and the angle 90° becomes 180°." },
+        { "ask": "$z$ has the length 2 and the angle 30°. What is the angle of $z^2$ in degrees?", "number": 60, "unit": "°", "hint": "To multiply, add the angles.", "why": "30° + 30° = 60°. The length is 2 · 2 = 4." },
+        {
+          "ask": "How many complex numbers $z$ have $z^2 = 9i$?",
+          "options": ["None", "One", "Two"],
+          "right": 2,
+          "why": ["No real number does, but in the plane there are some: halve the angle, and take the root of the length.", "If $z$ is one, then $-z$ is another.", "Both have the length 3. Their angles are 45° and 225°."]
+        },
+        {
+          "ask": "$z$ goes straight up in the complex plane. What does $e^z$ do?",
+          "options": ["It goes around 0 on a circle", "It goes straight away from 0", "It goes straight up too"],
+          "right": 0,
+          "why": ["The length $e^x$ stays, and the angle $y$ grows.", "That is what it does when $z$ goes to the right.", "Only $y$ grows, and in $e^z$ that is the angle, not the height."]
+        }
+      ],
+      "practice": [
+        { "ask": "$z$ has the length 5. What is the length of $z^2$?", "number": 25, "hint": "Lengths are multiplied.", "why": "5 · 5 = 25, whatever the angle is." },
+        { "ask": "$z$ has the length 0.25. What is the length of $\\frac{1}{z}$?", "number": 4, "hint": "The length $r$ becomes $\\frac{1}{r}$.", "why": "$\\frac{1}{0.25} = 4$. What is close to 0 goes far out." },
+        { "ask": "What is the real part of $(2 + i)^2$?", "number": 3, "hint": "$(2 + i)^2 = 4 + 4i + i^2$.", "why": "4 − 1 = 3, and the imaginary part is 4." },
+        { "ask": "$z$ goes once around 0. How many times does $z^3$ go around 0?", "number": 3, "hint": "What happens to the angle?", "why": "The angle is tripled, so one turn becomes three." },
+        {
+          "ask": "How many complex numbers $z$ have $e^z = 1$?",
+          "options": ["Only $z = 0$", "Two", "Infinitely many"],
+          "right": 2,
+          "why": ["Among the real numbers, yes. But $2\\pi i$ is a full turn and gives 1 as well.", "$2\\pi i$ and $-2\\pi i$ do, and so do $4\\pi i$ and all the others.", "Each whole multiple of $2\\pi i$ is a number of full turns."]
+        },
+        {
+          "ask": "What does $w = \\frac{1}{z}$ do with the circle of radius 2 around 0?",
+          "options": ["It becomes a circle of radius 0.5 around 0", "It becomes a straight line", "It stays as it is"],
+          "right": 0,
+          "why": ["Each length 2 becomes $\\frac{1}{2}$, and all angles still come up.", "A circle does that only if it goes through 0.", "Of the circles around 0, only the one of radius 1 stays in its place."]
+        }
+      ],
+      "keep": "A complex function is a map from one plane to another: z² doubles angles at 0, and eᶻ turns going up into going around.",
+      "sources": ["Jeremy Orloff, Complex Variables with Applications (LibreTexts), sections 1.7 and 1.8: The Exponential Function, Complex Functions as Mappings", "Matthias Beck, Gerald Marchesi, Dennis Pixton and Lucas Sabalka, A First Course in Complex Analysis, sections 3.1 and 3.4: Möbius Transformations, Exponential and Trigonometric Functions"]
+    },
+    {
+      "id": "complex-small-squares",
+      "title": "Small squares stay squares",
+      "about": "What a complex derivative does to a tiny square",
+      "minutes": 5,
+      "plain": "Cauchy-Riemann equations",
+      "also": ["conformal map", "holomorphic", "analytic function", "complex derivative", "complex differentiable", "angle preserving", "jacobian of a complex function"],
+      "needs": ["complex-bent-grid", "complex-twin-triangles"],
+      "guess": {
+        "ask": "On Mercator's map of the world, Greenland looks far too large. Two streets in Greenland cross at a right angle. How do they cross on this map?",
+        "options": ["At a right angle", "At some slanted angle", "That depends on where in Greenland"],
+        "right": 0,
+        "then": "[[flat-mercator|This map]] stretches each small place equally in all directions. Sizes are wrong, but angles are right. Complex functions with a derivative do the same, where it isn't 0."
+      },
+      "move": {
+        "visual": "engineering-math-complex-square",
+        "say": "On the left is a square, on the right its image under $z^2$, always enlarged to the same size. Make the square smaller and carry it around.",
+        "tasks": [
+          { "check": "small", "ask": "Make the image a square to within 5%.", "done": "The smaller the square, the less its image is bent. What is left of $z^2$ is a turn and a stretch." },
+          { "check": "quarter", "ask": "Keep the square small, and carry it to a place where the image is turned by 90°.", "done": "It is above 0. There $2z$ has the angle 90°, and its length is the stretch." },
+          { "check": "place", "ask": "Choose $\\frac{x^3}{3} + iy$, with a side of 0.2 or less. Find a place where the image is a square.", "done": "At $x = 1$ or $x = -1$ both sides are stretched equally. Anywhere else it is a rectangle, or almost flat, however small it is." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A complex function has a **derivative** at $z$ if a tiny step $h$ moves the image by about $f'(z) \\cdot h$, with **one** number for steps in all directions. To multiply by a number is to turn and to stretch. So if it isn't 0, tiny squares become almost exact squares.",
+          "A small step to the right and one up each have their own images. With $f = u + iv$, the second has to be the first one turned by 90°, counterclockwise. These are the **Cauchy-Riemann equations**.",
+          "A function with a derivative everywhere in a region is called **holomorphic** or **analytic** there. Where $f'(z)$ isn't 0, it keeps all angles: it is **conformal**."
+        ],
+        "formula": ["f(z + h) \\approx f(z) + f'(z) \\cdot h", "\\frac{\\partial u}{\\partial x} = \\frac{\\partial v}{\\partial y}, \\quad \\frac{\\partial u}{\\partial y} = -\\frac{\\partial v}{\\partial x}"],
+        "more": [
+          "For $z^2$ the derivative is $2z$, as with real numbers. At $z = 0$ it is 0, and there angles are doubled instead of kept.",
+          "For $\\frac{x^3}{3} + iy$ the equations say $x^2 = 1$. They hold on two lines only, not in a region, so this function isn't holomorphic anywhere.",
+          "\"Off by\" is how far the corners of the image are from those of the exact square, as a part of half its diagonal."
+        ]
+      },
+      "questions": [
+        { "ask": "By what factor does $z^2$ stretch a tiny square at $z = 3i$?", "number": 6, "hint": "The derivative is $2z$. What is its length?", "why": "$|2 \\cdot 3i| = 6$. It is also turned by 90°, the angle of $6i$." },
+        { "ask": "$f = u + iv$ has a complex derivative, and $u = x^2 - y^2$. What is $\\frac{\\partial v}{\\partial y}$ at $x = 2$, $y = 1$?", "number": 4, "hint": "It is equal to $\\frac{\\partial u}{\\partial x}$.", "why": "$\\frac{\\partial u}{\\partial x} = 2x = 4$. Here $v = 2xy$, and the function is $z^2$." },
+        {
+          "ask": "$f(z) = \\bar{z}$ reflects the plane across the real axis. Squares stay squares. Does it have a complex derivative?",
+          "options": ["Yes, as squares stay squares", "No, it mirrors instead of turning", "Yes, its derivative is 1"],
+          "right": 1,
+          "why": ["A mirror image isn't a turn and a stretch. Squares are needed, but not enough.", "$u = x$ and $v = -y$ give 1 and −1, so the first equation fails at each place.", "A step to the right stays as it is, which fits 1. But a step up becomes a step down, which fits −1."]
+        },
+        {
+          "ask": "Two curves cross at an angle of 40° at $z = 1$. At what angle do their images under $z^2$ cross?",
+          "options": ["20°", "40°", "80°"],
+          "right": 1,
+          "why": ["Nothing halves the angle here.", "The derivative at 1 is 2 and not 0, so angles are kept.", "Angles are doubled at 0 only. At $z = 1$ both curves are turned by the same angle."]
+        }
+      ],
+      "practice": [
+        { "ask": "The derivative of $z^3$ is $3z^2$. By what factor does $z^3$ stretch a tiny square at $z = 2$?", "number": 12, "hint": "Put in $z = 2$.", "why": "3 · 4 = 12." },
+        { "ask": "The derivative of $e^z$ is $e^z$. By how many degrees is a tiny square turned at $z = \\pi i$?", "number": 180, "unit": "°", "hint": "$e^{\\pi i} = -1$.", "why": "To multiply by −1 is half a turn. The stretch is 1." },
+        { "ask": "$f = 2x + i \\cdot k y$ has a complex derivative. What is the real number $k$?", "number": 2, "before": "$k =$", "hint": "$\\frac{\\partial u}{\\partial x} = \\frac{\\partial v}{\\partial y}$.", "why": "Both sides of a square have to be stretched by 2. Then $f = 2z$." },
+        { "ask": "Two rays from 0 form an angle of 45°. What angle do their images under $z^2$ form at 0, in degrees?", "number": 90, "unit": "°", "hint": "The derivative $2z$ is 0 there.", "why": "At 0 the function isn't conformal: it doubles angles." },
+        {
+          "ask": "$f(z) = |z|^2$ has real values only. Where does it have a complex derivative?",
+          "options": ["Everywhere", "At 0 only", "Nowhere"],
+          "right": 1,
+          "why": ["$u = x^2 + y^2$ and $v = 0$ give $2x = 0$ and $2y = 0$. That holds at one point.", "The equations hold at 0 only, and there the derivative is 0.", "At 0, $\\frac{|h|^2}{h}$ goes to 0 for steps from all directions."]
+        },
+        {
+          "ask": "What does a complex derivative $f'(z) = 2i$ do to a tiny square at $z$?",
+          "options": ["It doubles its sides and turns it by 90°", "It doubles its sides and mirrors it", "It makes it a rectangle of 1 by 2"],
+          "right": 0,
+          "why": ["$2i$ has the length 2 and the angle 90°.", "To multiply by a number never mirrors.", "All directions are stretched equally."]
+        }
+      ],
+      "keep": "Where a complex function has a derivative that isn't 0, it turns and stretches tiny squares, so they stay almost exact squares.",
+      "sources": ["Jeremy Orloff, Complex Variables with Applications (LibreTexts), section 2.6: Cauchy-Riemann Equations", "Jeremy Orloff, Complex Variables with Applications (LibreTexts), section 11.3: Analytic functions are Conformal", "Matthias Beck, Gerald Marchesi, Dennis Pixton and Lucas Sabalka, A First Course in Complex Analysis, sections 2.2 and 2.3: Differentiability and Holomorphicity, The Cauchy-Riemann Equations", "John P. Snyder, Map Projections: A Working Manual, U.S. Geological Survey Professional Paper 1395, from page 38 (Mercator Projection)"]
+    },
+    {
+      "id": "complex-path-hole",
+      "title": "A path that passes a hole",
+      "about": "Bend a path: its integral stays, unless it passes a hole",
+      "minutes": 5,
+      "plain": "Cauchy's theorem",
+      "also": ["contour integral", "path independence", "cauchy integral theorem", "cauchy-goursat", "deformation of contours", "complex line integral", "integral of 1/z", "2 pi i"],
+      "needs": ["complex-small-squares", "many-line-integral"],
+      "guess": {
+        "ask": "Two paths lead from a hut to a summit. On each you add up all meters up and take away all meters down. What do you get?",
+        "options": ["The same on both", "More on the longer one", "More on the steeper one"],
+        "right": 0,
+        "then": "Only the two ends count. Many complex integrals are like this, as long as there is no hole between the paths."
+      },
+      "move": {
+        "visual": "engineering-math-complex-path",
+        "say": "The [a:path] leads from −1.5 to 1.5. On the right, the [b:integral] of $\\frac{1}{z}$ along it adds up to its [d:end]. Bend the path at its grip.",
+        "tasks": [
+          { "check": "far", "ask": "Pull the grip up, to a height of 1.4 or more.", "done": "The yellow curve looks different, but its end is where it was. The integral is still −πi, about −3.14i." },
+          { "check": "over", "ask": "Pull the path over the [c:hole] at 0, to the other side.", "done": "The end has jumped from −πi to πi, by 2πi. At 0, $\\frac{1}{z}$ has no value." },
+          { "check": "two", "ask": "Choose $\\frac{\\bar{z}}{2}$, and bend the path until the integral is 2i.", "done": "Now the end moves when you pull the path up or down. This function has no complex derivative, and its integral depends on the path." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The integral along a path adds up $f(z) \\, dz$: the value of the function times each tiny step, multiplied as complex numbers.",
+          "**Cauchy's theorem**: if $f$ has a complex derivative everywhere on and between two paths with the same ends, both give the same integral. Or: around a closed loop without a hole inside, it is 0.",
+          "A **hole** is a place where $f$ has no derivative, as $\\frac{1}{z}$ at 0. Along the path below it and back along the one above, you go once around 0, counterclockwise. That gives $\\pi i - (-\\pi i) = 2\\pi i$."
+        ],
+        "formula": ["\\oint f(z) \\, dz = 0 \\; \\text{(no hole inside)}", "\\oint \\frac{dz}{z} = 2\\pi i \\; \\text{(once around 0)}"],
+        "terms": [["$\\oint$", "The integral around a closed loop, counterclockwise if nothing else is said"]],
+        "more": [
+          "Along a step, $\\frac{dz}{z}$ adds the change of $\\ln |z|$, and $i$ times the change of the angle. Both ends are 1.5 away from 0, so only the angle is left: half a turn.",
+          "For $\\frac{\\bar{z}}{2}$, the integral counterclockwise around a loop is $i$ times the area inside. The small dots mark the same places of the path on both sides. The [[flux-around-hole|magnetic field around a wire]] has such a hole too."
+        ]
+      },
+      "questions": [
+        { "ask": "What is $\\oint z^2 \\, dz$ once around the circle of radius 3 around 0?", "number": 0, "hint": "Where does $z^2$ have no derivative?", "why": "It has one everywhere, so there is no hole. By Cauchy's theorem the integral is 0." },
+        { "ask": "A loop goes twice around 0, counterclockwise. $\\oint \\frac{dz}{z}$ is which multiple of $\\pi i$?", "number": 4, "unit": "· πi", "hint": "Once around gives $2\\pi i$.", "why": "Each turn adds $2\\pi i$, so it is $4\\pi i$." },
+        {
+          "ask": "Two paths lead from −1 to 1, both through the upper half of the plane, one low and one high. How do their integrals of $\\frac{1}{z}$ compare?",
+          "options": ["They are equal", "The longer path gives more", "They differ by $2\\pi i$"],
+          "right": 0,
+          "why": ["The hole at 0 doesn't lie between them.", "The values further out are smaller, and both effects cancel.", "That would be so if 0 were between them."]
+        },
+        {
+          "ask": "$f$ has a complex derivative everywhere except at 2. Which loop is certain to give the integral 0?",
+          "options": ["The circle of radius 1 around 0", "The circle of radius 3 around 0", "The circle of radius 1 around 2"],
+          "right": 0,
+          "why": ["The 2 lies outside, so there is no hole in the loop.", "The 2 lies inside. The integral may be 0, but it isn't certain.", "The 2 is its center, so the integral can be something else."]
+        }
+      ],
+      "practice": [
+        { "ask": "What is $\\int z \\, dz$ along any path from 0 to 4?", "number": 8, "hint": "Take the straight path along the real line.", "why": "$\\frac{4^2}{2} = 8$. As $z$ has a derivative everywhere, each path gives the same." },
+        { "ask": "A loop goes once around an area of 5, counterclockwise. $\\oint \\frac{\\bar{z}}{2} \\, dz$ is $i$ times the area inside. Which number stands before $i$?", "number": 5, "unit": "i", "hint": "It is the area.", "why": "The integral is $5i$. As $\\bar{z}$ has no complex derivative, the loop doesn't have to give 0." },
+        { "ask": "What is $\\oint \\frac{dz}{z - 5}$ once around the circle of radius 2 around 0?", "number": 0, "hint": "Where is the hole?", "why": "The hole is at 5, outside of the circle. Inside, the function has a derivative everywhere." },
+        { "ask": "$\\oint \\frac{3}{z} \\, dz$, once around 0, counterclockwise, is a number times $i$. Which one? Round to two decimals.", "number": 18.85, "within": 0.011, "unit": "i", "hint": "Three times the integral of $\\frac{1}{z}$.", "why": "$3 \\cdot 2\\pi = 6\\pi \\approx 18.85$." },
+        {
+          "ask": "You know the integral of $f$ around a closed loop. Now you go around the same loop in the other direction. What happens to the integral?",
+          "options": ["It changes its sign", "It stays the same", "It becomes 0"],
+          "right": 0,
+          "why": ["Each step $dz$ points the other way, so each part changes its sign.", "Only if it was 0.", "Only if it was 0 before."]
+        },
+        {
+          "ask": "The integral of $f$ around one loop is 0. Does $f$ have a complex derivative everywhere inside?",
+          "options": ["Yes, by Cauchy's theorem", "That doesn't follow", "No"],
+          "right": 1,
+          "why": ["The theorem goes the other way: no hole gives 0.", "$\\frac{1}{z^2}$ gives 0 around its hole at 0 too.", "It may have: for $z^2$ each loop gives 0."]
+        }
+      ],
+      "keep": "If a function has a complex derivative everywhere on and between two paths with the same ends, they give the same integral.",
+      "sources": ["Jeremy Orloff, Complex Variables with Applications (LibreTexts), sections 4.2, 4.4 and 4.6: Complex Line Integrals, Path Independence, Cauchy's Theorem", "Matthias Beck, Gerald Marchesi, Dennis Pixton and Lucas Sabalka, A First Course in Complex Analysis, section 4.3: Cauchy's Theorem"]
+    },
+    {
+      "id": "complex-residue-wheel",
+      "title": "What is left after one turn",
+      "about": "Go around a hole, and only 1/z leaves something",
+      "minutes": 5,
+      "plain": "Residue theorem",
+      "also": ["residue", "pole", "laurent series", "cauchy residue theorem", "simple pole", "integral of z^n around a circle", "contour integration"],
+      "needs": ["complex-path-hole", "laplace-partial-fractions"],
+      "guess": {
+        "ask": "You take a step, turn left by 15°, take another equally long step, and so on, 24 steps in all. Where are you then?",
+        "options": ["Back where you began", "24 steps away", "About half of that away"],
+        "right": 0,
+        "then": "24 · 15° = 360°: the steps point in all directions equally and cancel. Around a hole, the pieces of most powers of $z$ do the same."
+      },
+      "move": {
+        "visual": "engineering-math-complex-wheel",
+        "say": "Pull the [a:grip] around 0. Each [b:arrow] is what one piece of the way adds to the integral. On the right the same arrows are joined end to end.",
+        "tasks": [
+          { "check": "plain", "ask": "Keep $f(z) = z$, and go once all the way around.", "done": "The arrows turn as you go, and the chain closes. The integral is 0. This function has no hole." },
+          { "check": "square", "ask": "Choose $\\frac{1}{z^2}$, and go around.", "done": "This one has a hole at 0. Still the arrows turn once around, and the chain closes." },
+          { "check": "mix", "ask": "Take the sum of three parts, and go around.", "done": "The chain doesn't close: $\\pi i$ is left. Alone, two of the three parts come back to 0. So it comes from $\\frac{1}{2z}$." },
+          { "check": "one", "ask": "Now take $\\frac{1}{z}$ alone, and go around.", "done": "All arrows point the same way. The chain is straight, and its length is the way around: 2π. So the integral is 2πi, and half of it for $\\frac{1}{2z}$." }
+        ]
+      },
+      "name": {
+        "text": [
+          "On the circle, $z$ turns and so does each step $dz$. Together $z^n \\, dz$ turns $n + 1$ times in one round. So it cancels for each whole number $n$, except for $n = -1$, where it doesn't turn at all.",
+          "Close to a **pole** $a$, a function is a sum of powers of $z - a$. The number before $\\frac{1}{z - a}$ is the only one that counts for an integral around it. It is called the **residue**: what is left.",
+          "**Residue theorem**: once around a loop, counterclockwise, the integral is $2\\pi i$ times the sum of the residues inside."
+        ],
+        "formula": ["\\oint z^n \\, dz = \\cases{2\\pi i & \\text{if } n = -1 \\\\ 0 & \\text{otherwise}}", "\\oint f(z) \\, dz = 2\\pi i \\cdot \\sum \\text{residues inside}"],
+        "terms": [["Pole", "A place where a function grows without end, as $\\frac{1}{z^n}$ does at 0"]],
+        "more": [
+          "If $\\frac{1}{z - a}$ comes up only once, as a factor, cover it and put $z = a$ into the rest. That is the residue, as with [[laplace-partial-fractions|partial fractions]].",
+          "The arrows are the exact integrals over 24 equal pieces, and on the left they are drawn twice as long. Another radius gives the same whole sum."
+        ]
+      },
+      "questions": [
+        { "ask": "What is the residue of $\\frac{4}{z^2} + \\frac{3}{z} + 5$ at 0?", "number": 3, "hint": "Only one of the three parts counts.", "why": "It is the number before $\\frac{1}{z}$. The other parts cancel on the way around." },
+        { "ask": "A loop goes around two poles, once and counterclockwise. Their residues are 2 and −2. What is the integral?", "number": 0, "hint": "Add the residues first.", "why": "$2\\pi i \\cdot (2 - 2) = 0$." },
+        {
+          "ask": "Around 0, the integral of $\\frac{1}{z^2}$ is 0. What is the reason?",
+          "options": ["$\\frac{1}{z^2}$ has no pole at 0", "Its pieces turn as you go around, and cancel", "It is too small on the circle"],
+          "right": 1,
+          "why": ["It has one, and it even grows faster there than $\\frac{1}{z}$.", "The value turns back twice, the step turns forward once. Together they turn once, and add up to 0.", "On the circle of radius 1, it has the size 1 everywhere, as $\\frac{1}{z}$ does."]
+        },
+        { "ask": "What is the residue of $\\frac{1}{(z - 1)(z - 3)}$ at $z = 3$? Give it as a decimal number.", "number": 0.5, "hint": "Cover the factor $z - 3$, and put 3 into the rest.", "why": "$\\frac{1}{3 - 1} = 0.5$." }
+      ],
+      "practice": [
+        { "ask": "A loop goes around both poles of $\\frac{1}{(z - 1)(z - 3)}$, at 1 and 3. What is the sum of the two residues?", "number": 0, "hint": "At 1, cover $z - 1$ and put 1 into the rest.", "why": "At 1 it is $\\frac{1}{1 - 3} = -0.5$, and at 3 it is 0.5. Together 0." },
+        { "ask": "What is the residue of $\\frac{\\cos z}{z}$ at 0?", "number": 1, "hint": "Cover $z$, and put 0 into the rest.", "why": "$\\cos 0 = 1$." },
+        { "ask": "$e^z = 1 + z + \\frac{z^2}{2} + \\ldots$ What is the residue of $\\frac{e^z}{z^2}$ at 0?", "number": 1, "hint": "Divide each part by $z^2$. Which one becomes a number times $\\frac{1}{z}$?", "why": "$\\frac{z}{z^2} = \\frac{1}{z}$, and the number before it is 1." },
+        { "ask": "$f$ has one pole, with the residue 1. A loop goes around it twice, **clockwise**. Its integral is $2\\pi i$ times which number?", "number": -2, "hint": "Counterclockwise counts as plus.", "why": "Each turn clockwise counts −1, so two of them count −2." },
+        {
+          "ask": "$\\oint f(z) \\, dz = 6\\pi i$ around a loop with one pole inside, once and counterclockwise. What is the residue?",
+          "options": ["3", "6", "$3i$"],
+          "right": 0,
+          "why": ["$2\\pi i \\cdot 3 = 6\\pi i$.", "That would give $12\\pi i$.", "That would give $2\\pi i \\cdot 3i = -6\\pi$."]
+        },
+        {
+          "ask": "A loop goes once around a pole. You make it twice as large, and no other pole gets inside. What happens to the integral of the function around it?",
+          "options": ["It doubles", "It stays the same", "It is halved"],
+          "right": 1,
+          "why": ["The way is longer, but the values on it change too.", "Between the two loops the function has a derivative everywhere, so both give the same.", "The values of $\\frac{1}{z}$ are halved, but the way is twice as long."]
+        }
+      ],
+      "keep": "Around a closed loop, the integral is 2πi times the sum of the residues inside, if it goes once around, counterclockwise.",
+      "sources": ["Jeremy Orloff, Complex Variables with Applications (LibreTexts), sections 9.4 and 9.5: Residues, Cauchy Residue Theorem", "Matthias Beck, Gerald Marchesi, Dennis Pixton and Lucas Sabalka, A First Course in Complex Analysis, section 9.2: Residues"]
+    },
+    {
+      "id": "complex-half-circle",
+      "title": "A real integral by a detour",
+      "about": "Close the line with a half circle, and count poles",
+      "minutes": 5,
+      "plain": "Real integrals by residues",
+      "also": ["contour integration", "semicircle contour", "integral of 1/(1+x^2)", "integral of 1/(1+x^4)", "improper integral", "definite integral by residue theorem", "jordan's lemma", "closing the contour"],
+      "needs": ["complex-residue-wheel", "integral-without-end"],
+      "guess": {
+        "ask": "A round trip is 100 km long. The way back is 30 km. You never measured the way there. How long is it?",
+        "options": ["70 km", "That can't be known without measuring it", "50 km"],
+        "right": 0,
+        "then": "The whole less the way back. A hard integral along a line can be found in the same way: from a closed loop, and a way back that hardly counts."
+      },
+      "move": {
+        "visual": "engineering-math-complex-arc",
+        "say": "The loop runs along the [a:real line] from −R to R, and back on the [b:arc]. A cross is a [c:pole]. The bars show what both parts add to the integral. Pull [e:R].",
+        "tasks": [
+          { "check": "over", "ask": "Pull R out until the pole is inside.", "done": "The sum was 0. With the pole inside it is π. From here on it stays π, however large the loop gets." },
+          { "check": "large", "ask": "Pull further, until the arc adds less than 0.5.", "done": "The arc gets longer, but the function gets small faster. So the line has nearly all of the π." },
+          { "check": "four", "ask": "Choose $\\frac{1}{1 + z^4}$. Pull R until the arc adds less than 0.05.", "done": "Here two poles are inside, and the sum is $\\frac{\\pi}{\\sqrt{2}}$, about 2.22. This function falls faster, so the arc fades sooner." }
+        ]
+      },
+      "name": {
+        "text": [
+          "You look for the area under $\\frac{1}{1 + x^2}$ along the whole real line. Close the line with a half circle. The sum around the loop is $2\\pi i$ times the residue at the pole $i$.",
+          "$1 + z^2 = (z - i)(z + i)$. Cover $z - i$ and put in $i$: the residue is $\\frac{1}{2i}$. So the sum is $2\\pi i \\cdot \\frac{1}{2i} = \\pi$.",
+          "The arc is $\\pi R$ long, and on it the function is at most $\\frac{1}{R^2 - 1}$ in size. The product goes to 0 as R grows. So in the limit, the [a:line] alone has the whole $\\pi$."
+        ],
+        "formula": ["\\a{\\int_{-R}^{R}} + \\b{\\int_{\\text{arc}}} = 2\\pi i \\cdot \\sum_{\\text{inside}} \\text{residues}", "\\int_{-\\infty}^{\\infty} \\frac{dx}{1 + x^2} = \\pi"],
+        "more": [
+          "This works if the arc fades: for a fraction of polynomials, the power below has to be at least 2 higher than the one above, and no pole may lie on the real line.",
+          "The pole at $-i$ lies below the line and outside of the loop, so it isn't drawn. R jumps over 1, as the loop may not run through a pole.",
+          "The first integral can be done with the arctangent as well: $2 \\arctan R$ for the line. The second one takes much longer that way."
+        ]
+      },
+      "questions": [
+        { "ask": "What is $\\int_{-\\infty}^{\\infty} \\frac{dx}{x^2 + 4}$? The residue at $2i$ is $\\frac{1}{4i}$. Round to two decimals.", "number": 1.57, "within": 0.006, "hint": "$2\\pi i$ times the residue.", "why": "$2\\pi i \\cdot \\frac{1}{4i} = \\frac{\\pi}{2} \\approx 1.57$." },
+        { "ask": "A loop goes along the real line from −2 to 2 and back on the half circle above. What is the integral of $\\frac{1}{z^2 + 9}$ around it?", "number": 0, "hint": "Where are the poles?", "why": "They are at $3i$ and $-3i$, and both are outside. So the sum is 0." },
+        {
+          "ask": "Why may the arc be left out for $\\frac{1}{1 + z^2}$, when R grows without end?",
+          "options": ["The function falls faster than the arc gets longer", "The arc gets shorter", "On the arc the function is 0"],
+          "right": 0,
+          "why": ["About $\\frac{1}{R^2}$ in size, along a length of $\\pi R$: that is about $\\frac{\\pi}{R}$.", "It gets longer: $\\pi R$.", "It is small there, but not 0."]
+        },
+        {
+          "ask": "On a half circle of radius R, a function has about the size $\\frac{1}{R}$ everywhere. Can you leave the arc out for a large R?",
+          "options": ["Yes, the function goes to 0", "Not without a closer look", "Yes, all arcs fade"],
+          "right": 1,
+          "why": ["It does, but the arc gets longer equally fast.", "Size times length is about $\\pi$, for each R. For $\\frac{1}{z}$ the arc adds $\\pi i$.", "For $\\frac{1}{z}$ the arc adds $\\pi i$, for each R."]
+        }
+      ],
+      "practice": [
+        { "ask": "What is $\\int_{-\\infty}^{\\infty} \\frac{dx}{x^2 + 9}$? The residue at $3i$ is $\\frac{1}{6i}$. Round to two decimals.", "number": 1.05, "within": 0.006, "hint": "$2\\pi i$ times the residue.", "why": "$\\frac{2\\pi i}{6i} = \\frac{\\pi}{3} \\approx 1.05$." },
+        { "ask": "The area under $\\frac{1}{1 + x^2}$ along the whole line is $\\pi$. What is it from 0 on to the right? Round to two decimals.", "number": 1.57, "within": 0.006, "hint": "The curve is the same on both sides of 0.", "why": "Half of it: $\\frac{\\pi}{2} \\approx 1.57$." },
+        { "ask": "How many of the four poles of $\\frac{1}{1 + z^4}$ lie above the real line?", "number": 2, "hint": "They lie on the circle of radius 1, a quarter turn from each other. The first is at 45°.", "why": "Those at 45° and 135°. The other two, at 225° and 315°, lie below." },
+        { "ask": "For $\\frac{1}{1 + z^2}$, line and arc add up to $\\pi$. For R = 10 the line gives 2.942. What does the arc give? Round to one decimal.", "number": 0.2, "within": 0.011, "hint": "$\\pi \\approx 3.142$.", "why": "3.142 − 2.942 = 0.200." },
+        {
+          "ask": "You close the real line with a half circle **below** it, for $\\frac{1}{1 + x^2}$. You go along the line to the right, and then back below. What changes?",
+          "options": ["Only the pole: now it is $-i$, and the result is the same", "The result: it is $-\\pi$ now", "Everything: there is no pole inside now"],
+          "right": 0,
+          "why": ["The residue at $-i$ is $-\\frac{1}{2i}$, and the loop runs clockwise, which gives a second minus.", "The area under a positive curve can't be negative.", "The pole at $-i$ is inside."]
+        },
+        {
+          "ask": "Which of these integrals from −∞ to ∞ can't be closed like this, as a pole lies on the real line?",
+          "options": ["$\\frac{1}{x^2 + 1}$", "$\\frac{1}{x^2 - 1}$", "$\\frac{1}{x^4 + 1}$"],
+          "right": 1,
+          "why": ["Its poles are $i$ and $-i$.", "It has poles at 1 and −1, where the curve itself has no value.", "Its four poles lie at 45°, 135°, 225° and 315°, none on the real line."]
+        }
+      ],
+      "keep": "Close the real line with an arc above it. If the arc's part fades as it grows, the integral is 2πi times the sum of the residues above.",
+      "sources": ["Jeremy Orloff, Complex Variables with Applications (LibreTexts), section 10.2: Integrals", "Matthias Beck, Gerald Marchesi, Dennis Pixton and Lucas Sabalka, A First Course in Complex Analysis, section 5.3: Taking Cauchy's Formulas to the Limit"]
+    }
+  ]
+}
