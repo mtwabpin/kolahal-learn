@@ -1,0 +1,967 @@
+{
+  "id": "heat-waves",
+  "title": "Equations for heat, waves and strings",
+  "about": "Three equations with partial derivatives, and what their edges add",
+  "level": "Second year of engineering",
+  "lessons": [
+    {
+      "id": "heat-where-missing",
+      "title": "Heat flows to where it is missing",
+      "about": "Pull three temperatures and watch the middle one",
+      "minutes": 5,
+      "plain": "Heat equation",
+      "also": [
+        "diffusion equation",
+        "partial differential equation",
+        "pde",
+        "fourier's law",
+        "second derivative meaning",
+        "thermal diffusivity",
+        "heat conduction",
+        "finite differences"
+      ],
+      "needs": [
+        "many-tangent-plane",
+        "diffusion"
+      ],
+      "guess": {
+        "ask": "A rod is at 90° on the left and at 10° on the right, in °C. Heat flows through its middle. Does the temperature there change?",
+        "options": [
+          "It depends on how its middle compares with its neighbors",
+          "Yes, as heat flows through it",
+          "Yes, it gets colder, as it is warm"
+        ],
+        "right": 0,
+        "then": "If it is at the mean of its two neighbors, as much heat goes out as comes in. Then it stays, although heat flows through it."
+      },
+      "move": {
+        "visual": "engineering-math-heat-pieces",
+        "say": "Three pieces of a steel rod touch. [b:Heat] runs from warm to cold, more of it the larger the difference. Pull the temperatures, and watch what [e:B] does.",
+        "tasks": [
+          {
+            "check": "through",
+            "ask": "Leave A and C at least 20° apart. Pull B to where it neither warms nor cools.",
+            "done": "B is at the [d:mean] of A and C. Heat still flows through it, but as much goes out as comes in."
+          },
+          {
+            "check": "hot",
+            "ask": "Let B be at 70° or more and still get warmer.",
+            "done": "Being hot doesn't cool a thing. B gets warmer as long as it is below the [d:mean] of its neighbors."
+          },
+          {
+            "check": "cold",
+            "ask": "Let B be at 30° or less and still get colder.",
+            "done": "B is cold and gives heat away all the same, because it is above the [d:mean] of its neighbors."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The [c:arrow] from B to the [d:mean] says all: its length is how fast B changes. What comes in goes with $A - B$, what goes out with $B - C$. What stays is the difference: $A - 2B + C$.",
+          "Cut the rod into finer and finer pieces of length $h$, and $(A - 2B + C) / h^2$ becomes the second derivative of the temperature $u$ along the rod. This is the **heat equation**. $u_t$ is the change in time at one place, $u_{xx}$ the bend of the curve at one moment.",
+          "So a slope alone changes nothing. Where the curve is a hollow, it fills. Where it is a hill, it sinks."
+        ],
+        "formula": [
+          "\\c{u_t} = a\\,u_{xx}",
+          "\\c{B'} = \\frac{a}{h^2}\\,(A - 2\\,\\e{B} + C)"
+        ],
+        "terms": [
+          [
+            "$a$",
+            "Thermal diffusivity: how well heat is led, divided by how much heat warms 1 cm³ by 1 °C"
+          ],
+          [
+            "Partial derivative",
+            "$u_t$ holds the place still, $u_x$ and $u_{xx}$ hold the time still"
+          ]
+        ],
+        "more": [
+          "The pieces are 1 cm long, of steel with $a = 0.117$ cm²/s. Copper has about 1.11, nearly ten times as much. No heat leaves through the sides, and each piece has one temperature. The gray curve is the parabola through the three points: its second derivative is exactly $A - 2B + C$.",
+          "The same equation describes ink in still water and the spreading of chances in a random walk."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Three pieces of a rod are at 60°, 40° and 30°. The middle one changes by $0.1 \\cdot (A - 2B + C)$ °C per second. How much is that?",
+          "number": 1,
+          "unit": "°C/s",
+          "hint": "$A = 60$, $B = 40$, $C = 30$.",
+          "why": "$60 - 80 + 30 = 10$, and a tenth of that is 1: it gets warmer, as 40 is below the mean, 45."
+        },
+        {
+          "ask": "At one moment the temperature along a rod is a straight line from 80° to 20°. What happens in the middle?",
+          "options": [
+            "Heat flows, and the temperature stays",
+            "No heat flows",
+            "It gets colder, as heat flows away"
+          ],
+          "right": 0,
+          "why": [
+            "Each piece is at the mean of its neighbors: as much comes in as goes out.",
+            "There is a slope, so heat flows from the warm side to the cold one.",
+            "As much heat follows from the warm side."
+          ]
+        },
+        {
+          "ask": "At one place of a rod $u_{xx}$ is above 0. What does the temperature there do?",
+          "options": [
+            "It rises",
+            "It falls",
+            "It stays"
+          ],
+          "right": 0,
+          "why": [
+            "$u_t = a\\,u_{xx}$, and $a$ is above 0. The curve is a hollow there, so both neighbors together are warmer.",
+            "It falls where the curve is bent like a hill.",
+            "For that $u_{xx}$ has to be 0."
+          ]
+        },
+        {
+          "ask": "At one moment $u = 3x^2$ along a rod, with $x$ in cm and $u$ in °C, and $a = 0.5$ cm²/s. How fast does the temperature rise, in °C per second?",
+          "number": 3,
+          "unit": "°C/s",
+          "hint": "$u_{xx}$ is the second derivative of $3x^2$.",
+          "why": "$u_{xx} = 6$, and $0.5 \\cdot 6 = 3$, the same at each place."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The ends of a thin rod are held at 100° and 20°. Its sides are wrapped so that no heat leaves there. After a long time, how warm is its middle?",
+          "number": 60,
+          "unit": "°C",
+          "hint": "In the end each piece is at the mean of its neighbors, so the curve is a straight line.",
+          "why": "$(100 + 20) \\div 2 = 60$."
+        },
+        {
+          "ask": "Three pieces of a rod touch. The outer ones are at 50° and 10°. At what temperature does the middle one neither warm nor cool?",
+          "number": 30,
+          "unit": "°C",
+          "hint": "It is the mean of the two.",
+          "why": "$(50 + 10) \\div 2 = 30$."
+        },
+        {
+          "ask": "Heat needs about 10 s to spread over 1 cm in some metal. In $u_t = a\\,u_{xx}$ the length counts squared. About how long does it need for 3 cm?",
+          "number": 90,
+          "unit": "s",
+          "hint": "Three times the length takes $3^2$ times as long.",
+          "why": "$9 \\cdot 10 = 90$ s."
+        },
+        {
+          "ask": "At the top of a smooth hill of the temperature curve of a rod, what happens if no heat comes from outside?",
+          "options": [
+            "It gets colder there",
+            "It gets warmer there",
+            "It stays, as the slope is 0 there"
+          ],
+          "right": 0,
+          "why": [
+            "Both neighbors are colder, so heat leaves to both sides.",
+            "For that the neighbors would have to be warmer.",
+            "The slope is 0, but what counts is the bend."
+          ]
+        },
+        {
+          "ask": "$u(x, t) = e^{-kt} \\sin(2x)$ solves $u_t = 3\\,u_{xx}$. What is $k$?",
+          "number": 12,
+          "before": "$k =$",
+          "hint": "$u_{xx} = -4u$.",
+          "why": "$u_t = -k\\,u$ and $3\\,u_{xx} = -12\\,u$, so $k = 12$."
+        },
+        {
+          "ask": "What does $u_t$ mean for a temperature $u(x, t)$?",
+          "options": [
+            "How fast a thermometer that stays at one place rises",
+            "How steep the temperature is along the rod",
+            "How the temperature changes for somebody who walks along the rod"
+          ],
+          "right": 0,
+          "why": [
+            "The place is held still, and only the time goes on.",
+            "That is $u_x$, at one moment.",
+            "There both the place and the time change, so both derivatives count."
+          ]
+        }
+      ],
+      "keep": "A place gets warmer when it lies below the mean of its neighbors. That is the heat equation: change in time = a times the bend.",
+      "sources": [
+        "J. Lebl, Notes on Diffy Qs: Differential Equations for Engineers, section 4.6: PDEs, separation of variables, and the heat equation",
+        "Wikipedia, Heat equation, on the Laplacian as a comparison with the mean around a point"
+      ]
+    },
+    {
+      "id": "heat-shapes-fade",
+      "title": "Every shape dies at its own speed",
+      "about": "Draw a temperature, let go, and see the teeth go",
+      "minutes": 5,
+      "plain": "Separation of variables",
+      "also": [
+        "fourier series solution of the heat equation",
+        "eigenfunctions",
+        "normal modes of heat",
+        "decay of modes",
+        "sine series",
+        "smoothing",
+        "heat kernel",
+        "dirichlet"
+      ],
+      "needs": [
+        "heat-where-missing",
+        "fourier-how-much",
+        "half-life-window"
+      ],
+      "guess": {
+        "ask": "A rod has five narrow warm stripes, and its ends lie in ice. What does its temperature look like a little later?",
+        "options": [
+          "One smooth hill",
+          "Five lower stripes",
+          "Five wider stripes that stay"
+        ],
+        "right": 0,
+        "then": "Narrow stripes even out with their neighbors quickly. What they have in common, more warmth inside than at the ends, lasts much longer."
+      },
+      "move": {
+        "visual": "engineering-math-heat-drawn",
+        "say": "Draw the [a:temperature] of a copper rod with your finger. Time begins when you let go. The [b:bars] say how much of each sine shape is in it.",
+        "tasks": [
+          {
+            "check": "teeth",
+            "ask": "Draw at least five sharp teeth across the whole rod.",
+            "done": "The bars to the right belong to fine shapes. Teeth are made of them."
+          },
+          {
+            "check": "gone",
+            "ask": "Pull the time on until the teeth are gone, and no further.",
+            "done": "The fine shapes are gone, while [b:shape 1] still has more than half of its height. The curve is almost one smooth hill."
+          },
+          {
+            "check": "half",
+            "ask": "Pull the time to where [b:shape 1] has half of its height left.",
+            "done": "That takes about 6.3 s. By then a 16th of shape 2 is left, and of shape 3 one part in 512."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Look for curves that keep their shape and only get lower: $u = X(x) \\cdot T(t)$. In the heat equation this parts into one equation for $X$ and one for $T$: **separation of variables**. With ends at 0° only the sines fit that are 0 at both ends. Each fades as $e^{-\\lambda t}$, with its own λ.",
+          "Shape $n$ has $n$ hills and hollows. At the same height it is bent $n^2$ times as much as shape 1, so it fades $n^2$ times as fast.",
+          "Every start is a sum of such shapes, as in \"[[fourier-how-much]]\". The equation is linear, so the whole curve is the sum of all of them at each time. In the end [b:shape 1] is left, if the start has any of it."
+        ],
+        "formula": [
+          "u(x, t) = \\sum_{n=1}^{\\infty} \\b{b_n} \\sin\\frac{n\\pi x}{L}\\; e^{-n^2 t / \\tau}",
+          "\\tau = \\frac{L^2}{\\pi^2 a}, \\quad \\b{b_n} = \\frac{2}{L} \\int_0^L u(x, 0) \\sin\\frac{n\\pi x}{L}\\,dx"
+        ],
+        "terms": [
+          [
+            "$\\tau$",
+            "The time in which shape 1 falls to 1/e, about 37%: here 9.1 s"
+          ],
+          [
+            "Linear",
+            "The sum of two solutions is a solution too"
+          ]
+        ],
+        "more": [
+          "The rod is 10 cm long, of copper with $a = 1.11$ cm²/s, and no heat leaves through its sides. The bars show the first 12 of 119 shapes. A bar below the line means a shape upside down. The slider goes faster the later it is.",
+          "Backward in time the fine shapes would grow, the finest fastest. That is why an old temperature can't be worked out from a measured one: the smallest error would grow into teeth."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A rod has its ends in ice. Shape 1, one hill, halves in 36 s. In how many seconds does shape 3, with three hills and hollows, halve?",
+          "number": 4,
+          "unit": "s",
+          "hint": "Shape $n$ fades $n^2$ times as fast.",
+          "why": "$36 \\div 3^2 = 4$ s."
+        },
+        {
+          "ask": "A rod with its ends at 0° starts as $u = 5 \\sin\\frac{3\\pi x}{L}$. What does it look like later?",
+          "options": [
+            "The same shape, lower",
+            "One hill",
+            "Three hills of different heights"
+          ],
+          "right": 0,
+          "why": [
+            "Only shape 3 is in it, and it fades as one piece: $5\\,e^{-9t/\\tau}$.",
+            "There is no shape 1 in this start, so none can be left over.",
+            "The three parts sink at the same rate."
+          ]
+        },
+        {
+          "ask": "Why do sharp corners of a temperature curve vanish first?",
+          "options": [
+            "They are made of fine shapes, which are bent most",
+            "They are the hottest parts",
+            "Heat flows faster through corners of the rod"
+          ],
+          "right": 0,
+          "why": [
+            "More bend means a faster change, and a fine shape is bent strongly.",
+            "A cold, sharp dent vanishes as fast as a hot, sharp peak.",
+            "The corner is in the curve, not in the metal."
+          ]
+        },
+        {
+          "ask": "A rod is made twice as long, of the same metal, with both ends in ice. By what factor does its shape 1 take longer to halve?",
+          "number": 4,
+          "hint": "$\\tau = L^2 / (\\pi^2 a)$.",
+          "why": "$2^2 = 4$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$u_t = u_{xx}$ for $0 < x < \\pi$, with $u = 0$ at both ends. The part $\\sin 4x$ fades as $e^{-kt}$. What is $k$?",
+          "number": 16,
+          "before": "$k =$",
+          "hint": "Take the second derivative of $\\sin 4x$.",
+          "why": "$u_{xx} = -16 \\sin 4x$, so $k = 16$."
+        },
+        {
+          "ask": "Shape 1 of a rod has half of its height left. What fraction of shape 2 is left at that time, as a decimal?",
+          "number": 0.0625,
+          "within": 0.0003,
+          "hint": "Shape 2 fades 4 times as fast: it halves four times.",
+          "why": "$\\left(\\frac{1}{2}\\right)^4 = \\frac{1}{16} = 0.0625$."
+        },
+        {
+          "ask": "A rod is wrapped all around, its ends too, so that no heat leaves it. What is left after a long time?",
+          "options": [
+            "Its mean temperature everywhere",
+            "Nothing: it is at 0°",
+            "One hill in the middle"
+          ],
+          "right": 0,
+          "why": [
+            "The heat stays in the rod and spreads evenly.",
+            "That is so when the ends are held at 0°. Here no heat can leave.",
+            "A hill would still flow apart."
+          ]
+        },
+        {
+          "ask": "Putting $u = X(x)\\,T(t)$ into $u_t = a\\,u_{xx}$ gives $\\frac{T'}{aT} = \\frac{X''}{X}$. Why are both sides a constant?",
+          "options": [
+            "The left side depends only on t, the right one only on x",
+            "Both functions are constant",
+            "The metal is the same everywhere"
+          ],
+          "right": 0,
+          "why": [
+            "Change x alone, and the left side can't follow. So neither side changes at all.",
+            "Only the two fractions are constant, not X and T themselves.",
+            "That makes a constant. It isn't the reason for the two fractions."
+          ]
+        },
+        {
+          "ask": "A rod 20 cm long of some metal has $\\tau = 50$ s. What is τ for 10 cm of the same metal, in seconds?",
+          "number": 12.5,
+          "unit": "s",
+          "hint": "τ goes with the square of the length.",
+          "why": "Half of the length gives a quarter: $50 \\div 4 = 12.5$."
+        },
+        {
+          "ask": "Somebody wants to work out from the smooth temperature of a rod today how it was an hour ago. Why does that fail?",
+          "options": [
+            "Going back, tiny errors in the fine shapes grow very fast",
+            "The heat equation holds only for copper",
+            "The rod was at the same temperature then"
+          ],
+          "right": 0,
+          "why": [
+            "Backward, shape $n$ grows as $e^{n^2 t/\\tau}$.",
+            "It holds for other materials too, with a different a.",
+            "Nothing in the task says so, and heat has flowed since."
+          ]
+        }
+      ],
+      "keep": "Heat forgets fine shapes first: with cold ends, a sine with n hills and hollows fades n² times as fast as one hill.",
+      "sources": [
+        "J. Lebl, Notes on Diffy Qs: Differential Equations for Engineers, section 4.6: PDEs, separation of variables, and the heat equation",
+        "Wikipedia, Thermal diffusivity, table of values"
+      ]
+    },
+    {
+      "id": "wave-two-halves",
+      "title": "A wave runs both ways",
+      "about": "Pluck a string and find its two halves",
+      "minutes": 5,
+      "plain": "D'Alembert's solution",
+      "also": [
+        "wave equation",
+        "dalembert",
+        "d'alembert formula",
+        "plucked string",
+        "vibrating string",
+        "traveling waves",
+        "travelling waves",
+        "reflection of a wave",
+        "guitar string"
+      ],
+      "needs": [
+        "heat-where-missing",
+        "waves-that-meet",
+        "tones-of-a-string"
+      ],
+      "guess": {
+        "ask": "A string is pulled up to a corner in its middle and let go. How does it look on its way down?",
+        "options": [
+          "With a flat piece in the middle",
+          "With a corner that gets lower",
+          "With a round bow"
+        ],
+        "right": 0,
+        "then": "The corner splits into two corners that run apart. Between them the string is straight, and beyond them it is as it was."
+      },
+      "move": {
+        "visual": "engineering-math-heat-strings",
+        "say": "Pull the [b:string] and let go: it swings once, 400 times slower than in life. Below are two copies of its shape, half as high. Their sum is the [e:string].",
+        "tasks": [
+          {
+            "check": "split",
+            "ask": "Pull the time to 1 ms and look at the corner.",
+            "done": "The corner has split in two, and they run apart. Between them the string is straight. Beyond them it hasn't moved yet."
+          },
+          {
+            "check": "over",
+            "ask": "Pluck the string outside its middle. Find the time at which its first shape is upside down and back to front.",
+            "done": "After 5 ms each copy has run one length of the string. What comes back from an end is turned over."
+          },
+          {
+            "check": "flat",
+            "ask": "Find a place to pluck and a time at which the whole string is flat.",
+            "done": "Plucked in the middle, both copies cancel everywhere for a moment. The string is flat, but moving fast, so it goes on."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The tension pulls each piece of a string toward the mean of its neighbors, as with heat. But here the bend sets the **acceleration**, not the speed: $u_{tt} = c^2 u_{xx}$, the **wave equation**.",
+          "Any shape that runs to the right at the speed $c$ solves it, $F(x - ct)$, and any that runs to the left. A string let go from rest is half of each. The corners stay sharp.",
+          "The ends can't move. So think of the shape going on beyond them **turned over**, upside down and back to front: then the two copies always cancel there. The sines in \"[[tones-of-a-string]]\" do so too."
+        ],
+        "formula": [
+          "u_{tt} = c^2\\,u_{xx}",
+          "\\e{u(x, t)} = \\a{\\frac{1}{2} F(x - ct)} + \\c{\\frac{1}{2} F(x + ct)}",
+          "T = \\frac{2L}{c}"
+        ],
+        "terms": [
+          [
+            "$F$",
+            "The first shape, continued beyond the ends: upside down and back to front, and the same again after 2L"
+          ],
+          [
+            "$c$",
+            "The speed of the waves, $\\sqrt{\\text{tension} / \\text{mass per meter}}$"
+          ]
+        ],
+        "more": [
+          "The string is an example: 60 cm long, with $c = 120$ m/s. It is drawn much too high: the equation holds for small slopes. A real string is a bit stiff and loses energy, so its corners round off and the tone dies away.",
+          "If the string has a speed $g$ at the start, as when a hammer strikes it, $\\frac{1}{2c} \\int_{x-ct}^{x+ct} g\\,ds$ is added."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A string 0.5 m long carries waves at 200 m/s. After how many milliseconds is it back in its first shape?",
+          "number": 5,
+          "unit": "ms",
+          "hint": "Each wave has to run there and back: two lengths.",
+          "why": "$2 \\cdot 0.5 \\div 200 = 0.005$ s, which is 5 ms."
+        },
+        {
+          "ask": "A very long string is pulled into a small bump, 4 cm high, held still and let go. What happens?",
+          "options": [
+            "Two bumps, each 2 cm high, run apart",
+            "One bump, 4 cm high, runs to one side",
+            "The bump sinks and gets wider, as with heat"
+          ],
+          "right": 0,
+          "why": [
+            "Nothing prefers a side, so half runs each way.",
+            "For that the string would also need the right speed at the start.",
+            "That is the heat equation. Waves keep their shape."
+          ]
+        },
+        {
+          "ask": "A bump runs along a string to an end that is tied to a wall. How does it come back?",
+          "options": [
+            "Upside down",
+            "Upright",
+            "Not at all"
+          ],
+          "right": 0,
+          "why": [
+            "The end must stay at 0, so the returning wave has to cancel the arriving one there.",
+            "That is so at an end that can slide freely up and down.",
+            "A fixed end takes no energy, so all of it comes back."
+          ]
+        },
+        {
+          "ask": "$u = \\sin(3x - 12t)$ solves $u_{tt} = c^2 u_{xx}$. What is $c$?",
+          "number": 4,
+          "before": "$c =$",
+          "hint": "Write it as a function of $x - ct$.",
+          "why": "$3x - 12t = 3(x - 4t)$, so the shape runs at 4."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A string is fixed at 0 and 1, waves run at the speed 1. At the start it has a narrow bump, 1 high, at 0.5. It starts from rest. How high is it at the place 0.2 and the time 0.3?",
+          "number": 0.5,
+          "hint": "Half of the bump runs to each side.",
+          "why": "The half that runs to the left has come from 0.5 to 0.2. It is half as high."
+        },
+        {
+          "ask": "What is the same in the heat equation and in the wave equation?",
+          "options": [
+            "The bend of the curve drives the change",
+            "Every shape is smoothed",
+            "The change goes on after the curve is flat"
+          ],
+          "right": 0,
+          "why": [
+            "In both, $u_{xx}$ stands on one side. In one it sets the speed, in the other the acceleration.",
+            "Waves keep their corners.",
+            "That is so for a string. Heat rests when its curve is flat."
+          ]
+        },
+        {
+          "ask": "The tension of a string is made four times as large. By what factor does the speed of its waves grow?",
+          "number": 2,
+          "hint": "$c = \\sqrt{\\text{tension} / \\text{mass per meter}}$.",
+          "why": "$\\sqrt{4} = 2$. The tone goes up by an octave."
+        },
+        {
+          "ask": "Which of these solves $u_{tt} = 9\\,u_{xx}$?",
+          "options": [
+            "$(x - 3t)^2$",
+            "$(x - 9t)^2$",
+            "$x^2 - 3t$"
+          ],
+          "right": 0,
+          "why": [
+            "It is a shape that runs at the speed 3, and $3^2 = 9$. Check: $u_{tt} = 18$ and $9 \\cdot 2 = 18$.",
+            "It runs at the speed 9: $u_{tt} = 162$, but $9 \\cdot 2 = 18$.",
+            "$u_{tt} = 0$, but $9\\,u_{xx} = 18$."
+          ]
+        },
+        {
+          "ask": "A string 0.6 m long is plucked 10 cm from its left end. After half a swing it has a corner on the other side. How many centimeters from the right end is that corner?",
+          "number": 10,
+          "unit": "cm",
+          "hint": "After half a swing the first shape is upside down and back to front.",
+          "why": "Back to front, 10 cm from the left becomes 10 cm from the right."
+        },
+        {
+          "ask": "A plucked string is flat for a moment. Why doesn't it stay so?",
+          "options": [
+            "Its pieces are moving fast at that moment",
+            "The tension is gone for a moment",
+            "Air pushes it on"
+          ],
+          "right": 0,
+          "why": [
+            "All the energy is in the motion then, so the string swings through.",
+            "The tension is still there. It only has no bend to act on.",
+            "In a vacuum it would go on too."
+          ]
+        }
+      ],
+      "keep": "A string let go from rest is two half copies of its shape: one runs right, one runs left, and each is turned over at a fixed end.",
+      "sources": [
+        "J. Lebl, Notes on Diffy Qs: Differential Equations for Engineers, sections 4.7 and 4.8, on the wave equation and on D'Alembert's solution",
+        "D. A. Russell, Acoustics and Vibration Animations (Pennsylvania State University), on the motion of a plucked string"
+      ]
+    },
+    {
+      "id": "plate-settled",
+      "title": "A plate that has settled",
+      "about": "Carry a ring over a plate and compare its middle",
+      "minutes": 5,
+      "plain": "Laplace's equation",
+      "also": [
+        "laplace equation",
+        "harmonic function",
+        "mean value property",
+        "maximum principle",
+        "steady state temperature",
+        "dirichlet problem",
+        "potential equation",
+        "laplacian"
+      ],
+      "needs": [
+        "heat-where-missing",
+        "many-tangent-plane"
+      ],
+      "guess": {
+        "ask": "The edges of a metal plate are kept at fixed temperatures until nothing changes any more. Where can its hottest point be?",
+        "options": [
+          "On the edge",
+          "In the middle",
+          "Anywhere, it depends on the edges"
+        ],
+        "right": 0,
+        "then": "A hottest point inside would have only colder ones around it, so it would lose heat and change. But nothing changes any more."
+      },
+      "move": {
+        "visual": "engineering-math-heat-plate",
+        "say": "This plate has settled: its edges are held at 0° or 100°, and nothing changes any more. Pull the **ring** over it, and compare its center with the mean around it.",
+        "tasks": [
+          {
+            "check": "half",
+            "ask": "Only the top edge is hot. Put the center of the ring where it is 50°.",
+            "done": "Parts of the ring are hotter and parts colder, but their mean is 50° too. Move or resize the ring: center and mean stay equal."
+          },
+          {
+            "check": "three",
+            "ask": "Put the ring in the middle of the plate and make three edges hot.",
+            "done": "75°. Each hot edge adds 25° in the middle, as all four look the same from there."
+          },
+          {
+            "check": "saddle",
+            "ask": "Keep the ring in the middle. Make two opposite edges hot, and the other two cold.",
+            "done": "The middle is level, but it is no peak and no hollow: hotter on two sides, colder on the other two. A saddle."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "When nothing changes, $u_t = 0$, and the heat equation in two directions becomes **Laplace's equation**. The temperature is bent up in one direction as much as it is bent down in the other.",
+          "So each point is the **mean** of every circle around it that fits into the plate. That leaves no room for a hottest point inside: it would have to be above everything around it, and a mean isn't. The hottest and the coldest place are on the edge.",
+          "The edge alone decides everything inside, and the effects of the four edges add up."
+        ],
+        "formula": [
+          "u_{xx} + u_{yy} = 0",
+          "u(\\text{center}) = \\frac{1}{2\\pi} \\int_0^{2\\pi} u(\\text{around})\\,d\\phi"
+        ],
+        "terms": [
+          [
+            "Harmonic",
+            "A function with $u_{xx} + u_{yy} = 0$"
+          ],
+          [
+            "Steady state",
+            "What is left when nothing changes in time any more. Heat can still flow"
+          ],
+          [
+            "Dirichlet problem",
+            "Given the values on the edge, find those inside"
+          ]
+        ],
+        "more": [
+          "Heat leaves the plate only through its edges, and $a$ is the same everywhere. The colors come from the exact series of sines and hyperbolic sines. The thick line is 50°.",
+          "The same equation describes the voltage in a space without charge, and a soap film on a nearly flat frame. If heat is made inside, as by a current, it doesn't hold."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The edges of a square plate are held at 80°, 20°, 40° and 60°. How warm is its middle when it has settled?",
+          "number": 50,
+          "unit": "°C",
+          "hint": "Each edge counts for a quarter there.",
+          "why": "$(80 + 20 + 40 + 60) \\div 4 = 50$."
+        },
+        {
+          "ask": "A plate has settled. Its edges are all between 10° and 90°, and no heat is made inside. Can a point inside be at 95°?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "right": 1,
+          "fixed": true,
+          "why": [
+            "Then somewhere inside there would be a hottest point, above the mean around it, and it would cool.",
+            "Inside, each temperature is a mean of others, so none is above the hottest place of the edge."
+          ]
+        },
+        {
+          "ask": "Which function solves $u_{xx} + u_{yy} = 0$?",
+          "options": [
+            "$x^2 - y^2$",
+            "$x^2 + y^2$",
+            "$x^2 y^2$"
+          ],
+          "right": 0,
+          "why": [
+            "$2 - 2 = 0$. Its graph is a saddle.",
+            "$2 + 2 = 4$. It has a lowest point inside, which a settled plate can't have.",
+            "$2y^2 + 2x^2$ is 0 only at one point."
+          ]
+        },
+        {
+          "ask": "A plate has settled, with one edge hot and three cold. Does heat still flow?",
+          "options": [
+            "Yes, from the hot edge to the cold ones",
+            "No, as nothing changes"
+          ],
+          "right": 0,
+          "fixed": true,
+          "why": [
+            "There are slopes, so heat flows. Each place gets as much as it gives.",
+            "The temperatures don't change, but the hot edge has to be heated all the time."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$u = 3x^2 + k y^2$ solves Laplace's equation. What is $k$?",
+          "number": -3,
+          "before": "$k =$",
+          "hint": "$u_{xx} = 6$. What must $u_{yy}$ be?",
+          "why": "$6 + 2k = 0$ gives $k = -3$."
+        },
+        {
+          "ask": "In a settled plate the mean temperature on a circle of 2 cm is 37°. What is the mean on a circle of 1 cm with the same center, in °C?",
+          "number": 37,
+          "unit": "°C",
+          "hint": "Both means equal the temperature of one and the same point.",
+          "why": "Each is the temperature at the center."
+        },
+        {
+          "ask": "A computer finds a settled plate on a grid: each inner point is set to the mean of its four neighbors. They are at 10°, 30°, 20° and 40°. What does the point get?",
+          "number": 25,
+          "unit": "°C",
+          "hint": "Add them and divide by 4.",
+          "why": "$100 \\div 4 = 25$."
+        },
+        {
+          "ask": "A square plate has one edge at 60° and three at 0°. How warm is its middle when it has settled?",
+          "number": 15,
+          "unit": "°C",
+          "hint": "All four edges count the same there.",
+          "why": "$60 \\div 4 = 15$."
+        },
+        {
+          "ask": "All edges of a plate are held at 40° for a long time, and no heat is made inside. What is the temperature inside?",
+          "options": [
+            "40° everywhere",
+            "Below 40° in the middle",
+            "It depends on how warm it was at the start"
+          ],
+          "right": 0,
+          "why": [
+            "Hottest and coldest place are both on the edge, and there both are 40°.",
+            "Then there would be a coldest point inside.",
+            "The start is forgotten after a long time. Only the edge counts."
+          ]
+        },
+        {
+          "ask": "A steady current flows through a metal plate and warms it from inside, while its edges are cooled. Where is it hottest?",
+          "options": [
+            "Inside the plate",
+            "On the edge",
+            "Nowhere, all is equal"
+          ],
+          "right": 0,
+          "why": [
+            "Heat is made inside and leaves at the edge, so it must be warmer inside. Laplace's equation doesn't hold here.",
+            "That is so when no heat is made inside.",
+            "Then no heat would flow out, and the plate would get hotter and hotter."
+          ]
+        }
+      ],
+      "keep": "In a plate that has settled, each point is the mean of the circle around it. So the hottest place is on the edge.",
+      "sources": [
+        "J. Lebl, Notes on Diffy Qs: Differential Equations for Engineers, section 4.9: Steady-state temperature and the Laplacian, and section 4.10: Dirichlet problem in the circle and the Poisson kernel",
+        "Wikipedia, Harmonic function, on the mean value property and the maximum principle"
+      ]
+    },
+    {
+      "id": "edge-mirror",
+      "title": "What the edge demands",
+      "about": "A second heap of heat where there is no rod",
+      "minutes": 5,
+      "plain": "Boundary conditions and mirror images",
+      "also": [
+        "method of images",
+        "boundary condition",
+        "neumann condition",
+        "dirichlet condition",
+        "insulated end",
+        "half line",
+        "image charge",
+        "odd and even extension",
+        "initial and boundary values"
+      ],
+      "needs": [
+        "heat-shapes-fade",
+        "wave-two-halves"
+      ],
+      "guess": {
+        "ask": "The end of a hot rod is wrapped so that no heat can leave there. What must the temperature curve look like at this end?",
+        "options": [
+          "Level",
+          "At 0°",
+          "As steep as in the middle"
+        ],
+        "right": 0,
+        "then": "Heat flows wherever the curve has a slope. Where none may flow, the curve is level."
+      },
+      "move": {
+        "visual": "engineering-math-heat-mirror",
+        "say": "A rod ends at the [c:red line], and no heat may leave there. So its curve must be level at the end, at all times. Pull the [b:second heap] until it is.",
+        "tasks": [
+          {
+            "check": "shut",
+            "ask": "Pull the [b:heap] until the [c:curve below] lies on 0 the whole time.",
+            "done": "It is the mirror image of the real heap: as far behind the end, and as high. What one slopes up, the other slopes down."
+          },
+          {
+            "check": "piled",
+            "ask": "Pull the time to where the rod is hottest at its very end.",
+            "done": "Heat can't get out, so it piles up. At the end it is twice as warm as the same place in a rod that goes on."
+          },
+          {
+            "check": "ice",
+            "ask": "Now choose \"End in ice water\". The end must stay at 0°. Find the heap for that.",
+            "done": "The mirror image again, but below 0. The two cancel at the end, at all times. Inside the rod, the sum is the real temperature."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "An equation such as $u_t = a\\,u_{xx}$ holds inside the rod. What happens at its ends must be said beside it: a **boundary condition**. Held at a fixed temperature, $u = 0$ here, it is named after **Dirichlet**. With no heat flow, $u_x = 0$, it is named after **Neumann**.",
+          "The [b:second heap] solves the heat equation too, and so does the sum. Nothing of it is real. But a sum that fits the equation inside, the start and the end is the **only** solution, so any trick may find it. This one is the **method of images**."
+        ],
+        "formula": [
+          "u = \\a{G(x - d, t)} + \\b{G(x + d, t)} \\text{: } u_x = 0",
+          "u = \\a{G(x - d, t)} - \\b{G(x + d, t)} \\text{: } u = 0"
+        ],
+        "terms": [
+          [
+            "$G$",
+            "One heap of heat that flows apart in a rod without ends: a bell curve that gets wider and lower"
+          ],
+          [
+            "$d$",
+            "How far the real heap is from the end. 3 cm is chosen here"
+          ]
+        ],
+        "more": [
+          "The rod is copper, $a = 1.11$ cm²/s, without a second end and with no heat lost at its sides. The heap's width grows as $\\sigma^2 = \\sigma_0^2 + 2at$, with $\\sigma_0 = 0.8$ cm chosen for the start. The hottest place reaches the closed end when $\\sigma = d$, here after 3.8 s.",
+          "At the start the two heaps already overlap a little, by less than a tenth of a degree at the end. If the flow at the end goes with the temperature itself, one mirror image isn't enough. \"Only\" means: among temperatures that stay bounded."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The end of a rod is insulated. Which condition belongs to it?",
+          "options": [
+            "$u_x = 0$ at the end",
+            "$u = 0$ at the end",
+            "$u_t = 0$ at the end"
+          ],
+          "right": 0,
+          "why": [
+            "Heat flows along the slope. No flow means no slope.",
+            "That is an end held at 0°, such as in ice water.",
+            "The temperature of an insulated end may well change. It only lets no heat out."
+          ]
+        },
+        {
+          "ask": "A hot spot lies 4 cm from the insulated end of a long rod. In a rod that goes on, that place would be at 9° at some moment. How warm is the insulated end at that moment?",
+          "number": 18,
+          "unit": "°C",
+          "hint": "The mirror image brings the same once more.",
+          "why": "$9 + 9 = 18$."
+        },
+        {
+          "ask": "Why may you add a heap of heat outside the rod, where there is nothing?",
+          "options": [
+            "The sum still fits everything the real temperature must fit",
+            "Heat does flow in from outside",
+            "It is so small that it doesn't matter"
+          ],
+          "right": 0,
+          "why": [
+            "Inside the rod it solves the equation, it has the right start and the right end. Only one function does all that.",
+            "No heat comes in. The second heap is a way to calculate.",
+            "At the end it counts as much as the real one."
+          ]
+        },
+        {
+          "ask": "A hot spot lies near the end of a rod that is held in ice water. Which image beyond the end is needed?",
+          "options": [
+            "A cold one, at the same distance",
+            "A hot one, at the same distance",
+            "A cold one, at twice the distance"
+          ],
+          "right": 0,
+          "why": [
+            "At the end both are equally far, so they cancel at all times.",
+            "That gives a level curve at the end, as for an insulated one.",
+            "Then the two would arrive at different times and not cancel."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A rod of length 10 cm has one end in ice, the other one insulated. Mirrored at the insulated end it is a longer rod with both ends in ice. How long is that, in cm?",
+          "number": 20,
+          "unit": "cm",
+          "hint": "The mirror image is as long as the rod.",
+          "why": "$10 + 10 = 20$. So it fades as slowly as a rod of 20 cm with both ends in ice."
+        },
+        {
+          "ask": "A rod with both ends in ice has a first shape that halves in 5 s. Now one end is insulated, which makes it act like a rod twice as long. In how many seconds does its slowest shape halve?",
+          "number": 20,
+          "unit": "s",
+          "hint": "Twice the length takes four times as long.",
+          "why": "$4 \\cdot 5 = 20$ s."
+        },
+        {
+          "ask": "For $u_t = a\\,u_{xx}$ in a rod, what must be given so that there is exactly one solution?",
+          "options": [
+            "The start, and a condition at each end",
+            "Only the start",
+            "Only the conditions at the ends"
+          ],
+          "right": 0,
+          "why": [
+            "The equation says how it goes on inside, the conditions say what happens at the ends.",
+            "The same start goes on differently with ends in ice or wrapped.",
+            "The first temperature decides how it begins."
+          ]
+        },
+        {
+          "ask": "A wave on a string comes to an end that can slide freely up and down. What comes back?",
+          "options": [
+            "The same bump, upright",
+            "The bump, upside down",
+            "Nothing"
+          ],
+          "right": 0,
+          "why": [
+            "The free end demands $u_x = 0$, and an image of the same sign gives that.",
+            "That is so at a fixed end, which demands $u = 0$.",
+            "No energy leaves at the end, so the wave comes back."
+          ]
+        },
+        {
+          "ask": "A spot of 50° lies at $x = 3$ cm in a rod that ends at $x = 0$ in ice water. At which $x$ does the image lie?",
+          "number": -3,
+          "before": "$x =$",
+          "unit": "cm",
+          "hint": "It is as far beyond the end as the spot is before it.",
+          "why": "Mirrored at 0, 3 becomes −3. Its height is −50°."
+        },
+        {
+          "ask": "$u(x, t)$ is a solution in a rod without ends, and its start is **even**: the same to the left and to the right of 0. What is $u_x$ at 0 later on?",
+          "options": [
+            "0",
+            "Above 0",
+            "It depends on the time"
+          ],
+          "right": 0,
+          "why": [
+            "The curve stays even, so at 0 it is level. That is why an even start takes the place of an insulated end.",
+            "Then the right side would differ from the left.",
+            "The two sides stay alike at all times."
+          ]
+        }
+      ],
+      "keep": "An equation needs its edges. A mirror image meets them: the same if nothing may pass, turned over if the edge is held at 0.",
+      "sources": [
+        "Wikipedia, Heat equation, on the half-line with a fixed and with an insulated end",
+        "J. Lebl, Notes on Diffy Qs: Differential Equations for Engineers, section 4.6: PDEs, separation of variables, and the heat equation"
+      ]
+    }
+  ]
+}
