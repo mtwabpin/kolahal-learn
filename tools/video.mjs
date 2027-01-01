@@ -38,8 +38,10 @@ const server = createServer((ask, answer) => {
     if (path === '/data/lessons.json') return JSON.stringify(lessons().filter(there).map(({ key, course, chapter, lesson }) => ({ key, id: lesson.id, title: lesson.title, subject: course.title, chapter: chapter.title })));
     if (path.startsWith('/data/')) {
       const { lesson } = lessons().find(({ key }) => path === `/data/${key}.json`);
-      return JSON.stringify({ ...lesson, files: ['lessons/kit.js', ...(solid(lesson) ? ['lessons/solid.js'] : []), `lessons/${lesson.move.visual}.js`] });
+      return JSON.stringify({ ...lesson, files: ['lessons/kit.js', ...(lesson.young ? ['lessons/young.js'] : []), ...(solid(lesson) ? ['lessons/solid.js'] : []), `lessons/${lesson.move.visual}.js`] });
     }
+    // A drawing is in a function of its own, as on the website, so that its names don't meet those of the page.
+    if (/^\/lessons\/(?!(kit|solid|young)\.)[\w-]+\.js$/.test(path)) return `(() => {\n${readFileSync(join(ROOT, path), 'utf8')}\n})();\n`;
     return readFileSync(join(ROOT, path === '/film/kit.css' ? 'lessons/kit.css' : path.startsWith('/lessons/') ? path : join('site', path)));
   };
   try {

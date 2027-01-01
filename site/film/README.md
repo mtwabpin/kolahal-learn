@@ -10,6 +10,8 @@ A short upright video, made from a lesson's data and its drawing. Nothing is wri
 
 The finger moves the parts of `stage.parts` from where they are to where `solve` puts them, or taps a button and waits until the task is done.
 
+A lesson for small children (`"young": true`) has other scenes: its tasks, the name, its first question with the pictures, and what to keep.
+
 ## A film of a drawing's own
 
 A drawing that is tapped, or dragged by its own code, says itself what the finger does, for each task by the name of its check. It goes

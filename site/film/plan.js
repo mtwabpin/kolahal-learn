@@ -107,8 +107,8 @@ export const reading = (text) => Math.max(1.4, 0.65 + count(text) * 0.26);
 
 // ---- Scenes ----
 
-/** The names of the scenes a film can have, in order: 'question', 'task-1', …, 'answer', 'keep', 'end'. */
-export const sceneNames = (lesson, line = '') => ['question', ...lesson.move.tasks.map((_, i) => `task-${i + 1}`), 'answer', 'keep', ...(line ? ['end'] : [])];
+/** The names of the scenes a film can have, in order: 'question', 'task-1', …, 'answer', 'keep', 'end'. One for small children: 'task-1', …, 'name', 'choose', 'keep', 'end'. */
+export const sceneNames = (lesson, line = '') => [...(lesson.young ? [] : ['question']), ...lesson.move.tasks.map((_, i) => `task-${i + 1}`), ...(lesson.young ? ['name', 'choose'] : ['answer']), 'keep', ...(line ? ['end'] : [])];
 
 /**
  * When everything is shown: { scenes, seconds, tempo }. moving has the seconds that the finger needs for each task, from the
@@ -128,7 +128,7 @@ export function plan(lesson, moving, { scenes = null, line = '', clean = false }
         const asked = t, last = parts.at(-1);
         const { code } = lesson.guess;
         t += Math.max(1.3, read(last) * 0.8) + (code ? Math.min(3, 0.5 + code.length * 0.4) * k : 0);
-        const options = lesson.guess.options.map((o) => { const text = o.say ?? o; const from = t; t += (0.45 + count(text) * 0.17) * k; return { text, from }; });
+        const options = lesson.guess.options.map((text) => { const from = t; t += (0.45 + count(text) * 0.17) * k; return { text, from }; });
         t += 0.8;
         if (code) put('code', code.join('\n'), asked, t, { silent: true });
         put('ask', last, asked, t, { said: options[0]?.from ?? t });
@@ -147,7 +147,7 @@ export function plan(lesson, moving, { scenes = null, line = '', clean = false }
         t = Math.max(t, s.solved + 1.5);
         s.items.at(-1).to = t;
       } else if (name === 'answer') {
-        const then = pieces(lesson.guess.then), formula = [lesson.name.formula ?? []].flat()[0], answer = lesson.guess.options[lesson.guess.right], right = answer.say ?? answer, from = t;
+        const then = pieces(lesson.guess.then), formula = [lesson.name.formula ?? []].flat()[0], right = lesson.guess.options[lesson.guess.right], from = t;
         t += Math.max(1.2, (0.6 + count(right) * 0.22) * k);
         const said = t;
         for (const p of then) { put('then', p, t, t + read(p)); t += read(p); }
@@ -155,9 +155,23 @@ export function plan(lesson, moving, { scenes = null, line = '', clean = false }
         s.items.at(-1).to = t;
         s.items.unshift({ kind: 'right', text: right, from, to: t, said }, { kind: 'recap', text: pieces(lesson.guess.ask, 16).at(-1), from, to: t, silent: true });
         if (formula) put('formula', formula, said, t, { silent: true });
+      } else if (name === 'name') {
+        const text = lesson.name.text[0], time = read(text) + 1.4;
+        put('say', text, t, t + time);
+        put('picture', '', t, t + time, { silent: true, picture: lesson.name.picture });
+        t += time;
+      } else if (name === 'choose') {
+        // The first question of a lesson for small children: two pictures, a moment to think, then the right one.
+        const { ask, picture, options, right, why } = lesson.questions[0], from = t, asked = t + read(ask) + 2.2, to = asked + read(why[right]) + 0.9;
+        put('say', ask, from, asked);
+        if (picture) put('picture', '', from, to, { silent: true, picture });
+        options.forEach((o, i) => put('option', '', from + 0.5 + i * 0.4, to, { silent: true, picture: o, lit: i === right ? asked : null, gone: i === right ? null : asked }));
+        put('say', why[right], asked, to);
+        t = to;
       } else if (name === 'keep') {
         const time = Math.max(2.6, read(lesson.keep) + 0.7);
-        put('keep', lesson.keep, t, t + time);
+        put(lesson.young ? 'say' : 'keep', lesson.keep, t, t + time);
+        if (lesson.young) put('picture', '', t, t + time, { silent: true, picture: lesson.end });
         t += time;
       } else {
         put('title', lesson.title, t, t + 2.8, { silent: true });

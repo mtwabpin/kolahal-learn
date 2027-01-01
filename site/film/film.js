@@ -69,7 +69,7 @@ function scenes() {
     return row;
   }));
 }
-const NAMES = { question: 'Question', answer: 'Answer', keep: 'To remember' };
+const NAMES = { question: 'Question', answer: 'Answer', name: 'What it shows', choose: 'Question', keep: 'To remember' };
 /** Brings the time and the button up to date. */
 function show() {
   if (!plan || plan.hand) return;

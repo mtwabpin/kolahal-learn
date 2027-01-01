@@ -36,8 +36,8 @@ async function read(key) {
 
 let F = null; // the film that is open
 
-/** The drawing as it is before anything is moved, in place of the one that was there. The tasks of [before] are solved in it. */
-function build(before = []) {
+/** The drawing as it is before anything is moved, in place of the one that was there. The tasks of [before] are solved in it, and [next] begins. */
+function build(before = [], next) {
   F.now?.stage.stop();
   F.now?.drawn.stop?.();
   clock.restart(F.lesson.id);
@@ -47,9 +47,17 @@ function build(before = []) {
   stage.calm = false; // a film moves, whatever the person has set for other pages
   const drawn = visuals[lesson.move.visual](stage, lesson.move.options ?? {}) ?? {};
   F.now = { stage, drawn, box, controls };
-  for (const i of before) solve(i);
+  F.begun = null;
+  for (const i of before) { begin(i); solve(i); }
+  if (next !== undefined) begin(next);
   dress();
   return F.now;
+}
+/** In a lesson for small children a drawing is told which task begins. */
+function begin(i) {
+  if (!F.lesson.young || F.begun === i) return;
+  F.begun = i;
+  F.now.drawn.begin?.(F.lesson.move.tasks[i].check);
 }
 const check = (i) => !!F.now.drawn.checks[F.lesson.move.tasks[i].check]();
 /** Some can be solved only after the task before, which a film may have left out. */
@@ -90,12 +98,17 @@ function movePart(i, goal) {
   let from = now;
   const values = (p) => goal.values.map((to, k) => {
     const v = mix(from[k], to, p), step = axes[k].step;
-    return p >= 1 ? to : step && step !== 'any' ? limit(snap(v - (axes[k].min ?? 0), step) + (axes[k].min ?? 0), Math.min(from[k], to), Math.max(from[k], to)) : v;
+    // For small children a thing goes where the finger is, and to a full place when it is let go.
+    return p >= 1 ? to : F.lesson.young ? v : step && step !== 'any' ? limit(snap(v - (axes[k].min ?? 0), step) + (axes[k].min ?? 0), Math.min(from[k], to), Math.max(from[k], to)) : v;
   });
   const start = () => { from = part().get(); };
   if (kind === 'handle') {
     const [a, b] = [part().at(), goal.at], far = Math.hypot(a[0] - b[0], a[1] - b[1]);
     const move = { kind, part: i, travel: 0.5, act: limit(0.8 + far / 170, 0.9, 2.1), after: 0.25, place: () => middle(part().box) };
+    if (axes.length && F.lesson.young) {
+      const hold = (on) => { F.now.stage.held = on; };
+      return { ...move, start: () => { start(); hold(true); }, step: (p) => part().set(values(ease(p))), end: () => { hold(false); part().set(goal.values); } };
+    }
     if (axes.length) return { ...move, start, step: (p) => part().set(values(ease(p))), end: () => part().set(goal.values) };
     // Without numbers of its own it is dragged as a finger would.
     let pen, first;
@@ -225,7 +238,7 @@ function tapUntil(task, i, b, most = 12) {
 /** How task [i] is shown: { how, moves, seconds, used }. how is 'film' (the lesson's own), 'parts', 'buttons', 'jump' (the finger doesn't get there) or 'fade'. */
 async function find(i, earlier) {
   const { lesson } = F, name = lesson.move.tasks[i].check;
-  build(earlier);
+  build(earlier, i);
   const film = F.now.drawn.film?.[name];
   if (film) {
     let seconds = 0;
@@ -247,7 +260,7 @@ async function find(i, earlier) {
   const taps = F.now.stage.parts.flatMap((p, k) => (p.kind === 'buttons' ? p.all.map((_, b) => [k, b]) : [])).slice(0, 8);
   const tries = [];
   const attempt = (order, before, after) => {
-    build(earlier);
+    build(earlier, i);
     const moves = [];
     if (before) {
       const f = () => F.now.stage.parts[before[0]].all[before[1]];
@@ -297,6 +310,16 @@ function scenery() {
   for (const s of [...root.querySelectorAll('.scene:not(.draw)')]) s.remove();
   const captions = make('div', 'captions over');
   F.layer.replaceChildren(captions, F.work);
+  for (const one of F.pictures?.splice(0) ?? []) one.stop?.();
+  F.pictures ??= [];
+  /** A picture of a lesson for small children: its drawing, which nobody moves here. */
+  const drawing = ({ visual: name, options: given = {} }, className) => {
+    const box = make('div', `stage ${className}`), stage = new Stage(box, make('div'), () => {});
+    F.pictures.push(stage, visuals[name](stage, given) ?? {});
+    const { width, height } = stage.view;
+    box.style.setProperty('--ratio', width / height);
+    return box;
+  };
   for (const s of p.scenes) {
     if (s.task !== undefined) {
       if (!options.clean) for (const i of s.items) captions.append(show(i.kind === 'done' ? make('div', 'done t', mark(), make('span', '', rich(i.text))) : make('div', 'caption t', rich(i.text)), i));
@@ -313,6 +336,16 @@ function scenery() {
       page.append(show(make('div', 'recap t', rich(recap.text)), recap), show(make('div', 'right card t', make('span', '', rich(right.text)), mark()), right, { lit: right.from + 0.55 }), then);
       for (const i of of('then')) then.append(show(make('div', 'then t', rich(i.text)), i));
       if (formula) page.append(show(make('div', 'formula', tex(formula.text, true)), formula));
+    } else if (lesson.young && s.name !== 'end') {
+      page.className = 'scene small';
+      const words = make('div', 'over'), list = make('div', 'pictures');
+      page.append(words);
+      for (const i of s.items) {
+        if (i.kind === 'say') words.append(show(make('div', 'ask t', rich(i.text)), i));
+        else if (i.kind === 'picture') page.append(show(drawing(i.picture, s.name === 'choose' ? 'asked' : 'large'), i));
+        else list.append(show(make('div', 'choice-of', drawing(i.picture, ''), i.lit ? mark() : null), i, { rise: 18, lit: i.lit, gone: i.gone }));
+      }
+      if (s.name === 'choose') page.append(list);
     } else for (const i of s.items) page.append(show(make('div', `${i.kind} t`, rich(i.text)), i));
     root.append(page);
     F.shown.push({ e: page, page: true, from: s.from, to: s.to });
@@ -368,7 +401,7 @@ function paint(t) {
   // What comes first is there from the first picture: that is the one an app shows for the video.
   const comes = (s) => (s.from ? soft((t - s.from) / SEEN) : 1), look = (s) => comes(s) * (s.to >= F.plan.seconds - 1e-6 ? 1 : 1 - soft((t - s.to + GONE) / GONE));
   for (const s of F.shown) {
-    const on = look(s);
+    const on = look(s) * (s.gone ? 1 - 0.65 * soft((t - s.gone) / 0.35) : 1);
     if (s.page) { s.e.style.visibility = t >= s.from && (t < s.to || s.to >= F.plan.seconds - 1e-6) ? 'visible' : 'hidden'; continue; }
     if (s.last !== on) { s.last = on; s.e.style.opacity = round(on, 3); s.e.style.transform = on >= 1 ? '' : `translateY(${round((s.rise ?? 10) * (1 - comes(s)), 2)}px)`; }
     if (s.lit) s.e.style.setProperty('--lit', round(soft((t - s.lit) / 0.35), 3));
@@ -387,6 +420,7 @@ async function act(t) {
   F.touch = null;
   F.blink = 1;
   for (const s of F.plan.scenes) {
+    if (s.task !== undefined && t >= s.from && !F.runs[s.task]?.over) begin(s.task);
     if (s.task === undefined || t < s.begin) continue;
     const run = (F.runs[s.task] ??= { queue: [], cursor: s.begin, last: null });
     if (run.over) continue;
@@ -454,6 +488,7 @@ const film = {
     film.pause();
     trying = false;
     F?.now?.stage.stop();
+    for (const one of F?.pictures ?? []) one.stop?.();
     theme.textContent = `:root{${Object.entries(THEMES[options.theme ?? 'dark']).map(([k, v]) => `--${k}:${v}`).join(';')}}`;
     style.colorScheme = options.theme ?? 'dark';
     finger.style.opacity = 0;
@@ -563,13 +598,14 @@ function hand() {
   let i = 0;
   const show = (k) => all.forEach((e, n) => { e.style.opacity = n === k ? 1 : 0; });
   show(0);
+  begin(0);
   work.style.opacity = 1;
   F.changed = () => {
     if (!list[i] || F.held || !check(i)) return;
     show(i * 2 + 1);
     i++;
     F.held = true;
-    if (list[i]) clock.real.later(() => { if (F?.now === now) { F.held = false; show(i * 2); F.changed(); } }, (0.75 + flat(list[i - 1].done).split(' ').length * 0.29) * 1000 + 800);
+    if (list[i]) clock.real.later(() => { if (F?.now === now) { F.held = false; show(i * 2); begin(i); F.changed(); } }, (0.75 + flat(list[i - 1].done).split(' ').length * 0.29) * 1000 + 800);
   };
   film.play();
   return { key: F.key, title: lesson.title, hand: true, size: F.size };

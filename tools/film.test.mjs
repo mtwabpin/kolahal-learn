@@ -48,6 +48,18 @@ test('scenes follow each other, and a move is over before its answer is shown', 
     for (const i of s.items.filter((x) => x.kind === 'done')) is.ok(i.from >= s.solved);
   }
 });
+const SMALL = {
+  title: 'T', young: true, move: { tasks: [{ ask: 'Pull it.', done: 'It is here.' }] }, name: { text: ['This is a hand.'], picture: { visual: 'p', say: 'A hand' } },
+  questions: [{ ask: 'Which one is a hand?', options: [{ visual: 'p', say: 'A hand' }, { visual: 'q', say: 'A foot' }], right: 0, why: ['It is a hand.', 'This is a foot.'] }], keep: 'You have two hands.', end: { visual: 'p', say: 'Two hands' },
+};
+test('a film for small children begins with the drawing, and shows one question with its pictures', () => {
+  const p = plan(SMALL, [2], { line: 'Mine' });
+  is.deepEqual(p.scenes.map((s) => s.name), ['task-1', 'name', 'choose', 'keep', 'end']);
+  is.deepEqual(said(p).map((l) => l.text), ['Pull it.', 'It is here.', 'This is a hand.', 'Which one is a hand?', 'It is a hand.', 'You have two hands.', 'Mine']);
+  const options = p.scenes[2].items.filter((i) => i.kind === 'option');
+  is.equal(options.length, 2);
+  is.ok(options[0].lit > options[1].from && options[1].gone === options[0].lit);
+});
 test('scenes can be left out, and clean has only the drawing', () => {
   is.deepEqual(plan(LESSON, [2, 3], { scenes: ['task-2', 'keep'] }).scenes.map((s) => s.name), ['task-2', 'keep']);
   is.deepEqual(plan(LESSON, [2, 3], { clean: true, line: 'x' }).scenes.map((s) => s.name), ['task-1', 'task-2']);
