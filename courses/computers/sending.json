@@ -1,0 +1,884 @@
+{
+  "id": "sending",
+  "title": "Sending without losing",
+  "about": "How a file arrives whole over a network that loses pieces",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "sending-next-byte",
+      "title": "A number on every byte",
+      "plain": "Sequence and acknowledgment numbers",
+      "also": [
+        "sequence number",
+        "ack",
+        "acknowledgment",
+        "acknowledgement number",
+        "duplicate ack",
+        "cumulative ack",
+        "tcp header",
+        "packets out of order"
+      ],
+      "needs": ["packets-and-routers"],
+      "about": "Hand over pieces in any order, and read the answers",
+      "minutes": 5,
+      "guess": {
+        "ask": "A file travels in pieces. Pieces 1, 2 and 4 have arrived, and piece 3 is missing. What does your device tell the sender?",
+        "options": [
+          "\"I have piece 4\", as that came last",
+          "\"I wait for piece 3\"",
+          "Nothing, until all pieces are there"
+        ],
+        "right": 1,
+        "then": "In TCP the answer always names the first thing that is still missing. Everything before it is there, so one number is enough."
+      },
+      "move": {
+        "visual": "computers-sending-next-byte",
+        "say": "Each [b:piece] has four characters, and the number of its first one. Pull pieces down to the [a:receiver] and let go. A dot is a space.",
+        "tasks": [
+          {
+            "check": "first",
+            "ask": "Hand over the piece with the number 0, and read the [e:answer].",
+            "done": "The [e:answer] isn't the number of the piece that came. It is the number of the byte that the receiver waits for now."
+          },
+          {
+            "check": "same",
+            "ask": "Leave a gap, and get the same answer three times in a row.",
+            "done": "What lies behind a gap is kept, but the answer can't go past the gap. To the sender the repeated answer says: something came, but not what I wait for."
+          },
+          {
+            "check": "jump",
+            "ask": "Now close the gap with one piece, so that the answer jumps by 8 or more.",
+            "done": "With that piece in place, the pieces that had waited behind it count too. One answer now speaks for all of them."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The bytes of a message are counted, and each piece carries the **number** of its first byte. With it the receiver puts every piece in its place, in whatever order they come.",
+          "The receiver answers with an [e:acknowledgment]: the number of the next byte it waits for. It says \"I have everything before this\". An answer that gets lost does little harm, as the next one says it again.",
+          "The program that reads the message gets only what is complete from the start. The rest waits behind the gap."
+        ],
+        "formula": "\\e{\\text{answer}} = \\text{first byte that is missing}",
+        "terms": [
+          ["Sequence number", "The number of the first byte in a piece"],
+          ["Acknowledgment", "The number of the next byte that the receiver waits for"],
+          ["Duplicate acknowledgment", "The same answer again: something came, but not the next byte"]
+        ],
+        "more": [
+          "This is how TCP does it. Real pieces often carry up to 1460 bytes, and the count begins at a number that is hard to guess, not at 0. A receiver may also answer only every second piece when all is in order. With an addition called SACK it can name the pieces behind a gap as well."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Bytes 0 to 999 of a file have arrived, and also bytes 2000 to 2999. Which number does the receiver answer?",
+          "number": 1000,
+          "hint": "Which is the first byte that isn't there?",
+          "why": "Bytes 0 to 999 are there, so the next one it waits for is 1000. The answer says nothing about the piece from 2000 on."
+        },
+        {
+          "ask": "A sender gets the answers 3000, 3000, 3000, 3000. What is the most likely reason?",
+          "options": [
+            "The receiver has stopped",
+            "One piece is missing, and later ones arrive",
+            "Byte 3000 has arrived four times"
+          ],
+          "right": 1,
+          "why": [
+            "Then no answers would come at all.",
+            "Each piece that arrives behind the gap sets off the same answer. TCP takes three repeats as a sign of loss, and sends the piece at once.",
+            "The answer names the byte that is missing, not one that came."
+          ]
+        },
+        {
+          "ask": "The same piece arrives twice. What does the receiver do with the second one?",
+          "options": [
+            "It puts it at the end of the message",
+            "It asks the sender which one is right",
+            "It throws it away, and answers as before"
+          ],
+          "right": 2,
+          "why": [
+            "The number says where it belongs, and that place is filled.",
+            "Both have the same number, so nothing is in doubt.",
+            "The number shows that it is there already. The answer tells the sender so."
+          ]
+        },
+        {
+          "ask": "A receiver answered 5000. That answer got lost. The next answer, 7000, arrives. What does the sender know?",
+          "options": [
+            "All bytes before 7000 are there",
+            "Only bytes 5000 to 6999 are there",
+            "It has to send everything before 7000 again"
+          ],
+          "right": 0,
+          "why": [
+            "An answer speaks for everything before its number. So the lost one isn't missed.",
+            "The answer covers all bytes from the start.",
+            "Nothing is missing. Only an answer got lost, not a piece."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A piece has the number 4000 and carries 1000 bytes. Everything before it has arrived. Which number does the receiver answer?",
+          "number": 5000,
+          "hint": "Which byte comes after the last one in this piece?",
+          "why": "The piece has the bytes 4000 to 4999, so the next one is 5000."
+        },
+        {
+          "ask": "Pieces of 500 bytes each have the numbers 0, 500, 1000, 1500 and 2000. All have arrived except the one with 500. Now it comes. By how much does the answer grow?",
+          "number": 2000,
+          "hint": "What was the answer before, and what is it after?",
+          "why": "Before it was 500. Now all bytes up to 2499 are there, so it is 2500. 2500 − 500 = 2000."
+        },
+        {
+          "ask": "Two pieces arrived: bytes 0 to 1459 and bytes 2920 to 4379. How many bytes can the program read now?",
+          "number": 1460,
+          "unit": "bytes",
+          "hint": "It gets only what is complete from the start.",
+          "why": "Bytes 0 to 1459 are 1460 bytes. The second piece waits for bytes 1460 to 2919."
+        },
+        {
+          "ask": "A film is loading, and the picture stands still although data keeps coming in. Which of these explains it?",
+          "options": [
+            "A piece near the front is missing, and the rest waits behind it",
+            "The pieces came in the wrong order, so the film must start again",
+            "The numbers of the pieces are used up"
+          ],
+          "right": 0,
+          "why": [
+            "The player gets only what is complete up to there. When that piece comes, the picture goes on.",
+            "Order doesn't matter. The numbers put the pieces in place.",
+            "The count starts over when it reaches its end, so it isn't used up."
+          ]
+        },
+        {
+          "ask": "The first byte of a message got the number 7001, and the message has 300 bytes. What does the receiver answer when all are there?",
+          "number": 7301,
+          "hint": "What is the number of the last byte?",
+          "why": "The last byte has the number 7300. So the answer is 7301."
+        },
+        {
+          "ask": "TCP numbers every byte of a file. Why is that better than \"first\", \"second\", \"third\" for the pieces?",
+          "options": [
+            "Numbers are shorter than words",
+            "Pieces that are sent again can be cut to a different size and still fit",
+            "Each byte then travels in a piece of its own"
+          ],
+          "right": 1,
+          "why": [
+            "A computer writes both as numbers.",
+            "The number says where the bytes belong, however they are cut. Nobody has to count pieces.",
+            "A piece carries many bytes. Only the number of the first byte is written on it."
+          ]
+        }
+      ],
+      "keep": "Every byte has a number, and the answer names the first one that is missing.",
+      "sources": [
+        "RFC 9293, Transmission Control Protocol, sections 3.1 and 3.4: sequence and acknowledgment numbers",
+        "RFC 5681, TCP Congestion Control, sections 2 and 3.2: duplicate acknowledgments",
+        "RFC 2018, TCP Selective Acknowledgment Options"
+      ]
+    },
+    {
+      "id": "sending-when-again",
+      "title": "Send it again, but when?",
+      "plain": "Retransmission timeout",
+      "also": [
+        "rto",
+        "timeout",
+        "round trip time",
+        "rtt",
+        "ping",
+        "latency",
+        "jitter",
+        "retransmit",
+        "resend",
+        "packet loss"
+      ],
+      "needs": ["sending-next-byte"],
+      "about": "Set how long to wait for an answer, then let it be measured",
+      "minutes": 5,
+      "guess": {
+        "ask": "You send a piece over the network, and no answer comes. When should your device send it again?",
+        "options": [
+          "At once, so that no time is lost",
+          "After one second, for every server in the world",
+          "A little later than answers from there usually take"
+        ],
+        "right": 2,
+        "then": "An answer that is late can't be told from one that never comes. So the sender measures how long answers usually take, and waits a bit longer than that."
+      },
+      "move": {
+        "visual": "computers-sending-when-again",
+        "say": "Each [a:dot] is a piece, and its height is how long its answer took. Two pieces were [c:lost]. The [b:line] is how long the sender waits before it sends a piece again. The times are invented.",
+        "tasks": [
+          {
+            "check": "low",
+            "ask": "Pull the [b:wait] as low as you can without a single piece being sent twice for nothing.",
+            "done": "The [c:red bars] are the time until a loss is noticed. Here they can't get shorter: with a lower wait, slow answers would be taken for losses."
+          },
+          {
+            "check": "moved",
+            "ask": "The way gets longer. Pull the [a:later answers] up to 300 ms or more, and leave the wait low.",
+            "done": "The double dots are pieces sent twice, though they weren't lost. Their answers were on the way, but took longer than the wait."
+          },
+          {
+            "check": "learn",
+            "ask": "Leave the answers up there, and change to **Measured wait**.",
+            "done": "Where the change comes, the wait is too short for a moment and goes up quickly. Then it has learned the new time."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A [b:wait] that is too short fills the network with copies. One that is too long leaves the sender idle after every loss. The right wait for a server next door is too short for one across an ocean.",
+          "So the sender **measures**. It keeps an average of the [a:answer times], and another of how far they lie from it, their **spread**. It waits for the average plus four times the spread. The standard adds a floor of 1 second, which the drawing leaves out. Many systems have a lower one.",
+          "If no answer comes even so, it sends the piece again and **doubles** the wait. When a network is overloaded, that gives it room."
+        ],
+        "formula": "\\b{\\text{wait}} = \\a{\\text{average}} + 4 \\cdot \\text{spread}",
+        "terms": [
+          ["Round trip time", "From sending a piece until its answer is there"],
+          ["Timeout", "How long a sender waits before it sends again"]
+        ],
+        "more": [
+          "The drawing follows RFC 6298, with one piece at a time. Each new measurement counts 1/8 in the average and 1/4 in the spread. A piece that was sent twice isn't measured, as nobody knows which of the two was answered.",
+          "The first wait, before anything is measured, is 400 ms here and 1 second in the standard. The floor is there because a network can suddenly get slower. Linux, for example, goes down to 0.2 seconds. Losses are often noticed sooner, by repeated answers: [[sending-next-byte]]."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Answers take 80 ms on average, with a spread of 10 ms. How long does the sender wait, by the rule \"average plus four times the spread\"?",
+          "number": 120,
+          "unit": "ms",
+          "hint": "First four times 10.",
+          "why": "80 + 4 · 10 = 120 ms."
+        },
+        {
+          "ask": "Two servers both answer after 100 ms on average. One is steady, the other sometimes takes 60 ms and sometimes 140 ms. For which does the sender wait longer?",
+          "options": ["For the steady one", "For the one that varies", "The same for both"],
+          "right": 1,
+          "why": [
+            "With steady answers, a little more than the average is enough.",
+            "The spread is larger, and it counts four times.",
+            "The average is the same, but not the spread."
+          ]
+        },
+        {
+          "ask": "A sender waits for an answer before it sends a piece again. What happens when this wait is much too short?",
+          "options": [
+            "Pieces are sent twice, though they arrived",
+            "Losses are noticed too late",
+            "The receiver gets the message twice"
+          ],
+          "right": 0,
+          "why": [
+            "The answer was on its way. The copy only fills the line.",
+            "They are noticed early. The trouble is the pieces that weren't lost.",
+            "The receiver sees from the numbers that it has the piece already."
+          ]
+        },
+        {
+          "ask": "A sender waits 200 ms for an answer, then sends the piece again. The wait doubles after each try without an answer. The first three tries all fail. After how many ms from the first try is the piece sent for the fourth time?",
+          "number": 1400,
+          "unit": "ms",
+          "hint": "The three waits are 200, 400 and 800 ms.",
+          "why": "200 + 400 + 800 = 1400 ms."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A sender keeps an average of its answer times: 100 ms. A new answer took 180 ms, and the average moves toward it by an eighth of the difference. What is the new average?",
+          "number": 110,
+          "unit": "ms",
+          "hint": "What is an eighth of 80?",
+          "why": "The difference is 80 ms, and 80 ÷ 8 = 10. So 100 + 10 = 110 ms."
+        },
+        {
+          "ask": "Answers take 30 ms on average with a spread of 5 ms. What is the wait, by the rule \"average plus four times the spread\"?",
+          "number": 50,
+          "unit": "ms",
+          "hint": "Four times 5 is added.",
+          "why": "30 + 4 · 5 = 50 ms."
+        },
+        {
+          "ask": "Why does a sender double its wait when a piece gets no answer again and again?",
+          "options": [
+            "To save battery",
+            "So that it doesn't add load to a network that may be too full",
+            "Because each copy takes longer to travel"
+          ],
+          "right": 1,
+          "why": [
+            "That isn't the aim.",
+            "If all senders kept sending at the same pace, an overloaded network would stay full.",
+            "A copy travels like any other piece."
+          ]
+        },
+        {
+          "ask": "A piece was sent, then sent again. Now one answer arrives. Why isn't its time used for the average?",
+          "options": [
+            "It isn't known which of the two it answers",
+            "Answers to copies are always quicker",
+            "The average is only made at the start"
+          ],
+          "right": 0,
+          "why": [
+            "Counted from the wrong one, the time would be far too long or too short.",
+            "They take as long as others.",
+            "It is updated all the time."
+          ]
+        },
+        {
+          "ask": "You are on a train, and the network gets slower from one minute to the next. What does a sender that measures do?",
+          "options": [
+            "It keeps its wait until the connection ends",
+            "It sends each piece twice from then on",
+            "After some early copies, its wait grows with the answer times"
+          ],
+          "right": 2,
+          "why": [
+            "Then pieces would be sent twice whenever an answer takes longer than that.",
+            "Only until it has measured the new time.",
+            "New answers count in the average and in the spread, so the wait follows."
+          ]
+        },
+        {
+          "ask": "A sender always waits 500 ms before it sends a piece again. Answers from the server come after 40 ms. One piece is lost. How much longer than the usual 40 ms does it take until the sender notices?",
+          "number": 460,
+          "unit": "ms",
+          "hint": "It notices after 500 ms.",
+          "why": "500 − 40 = 460 ms in which it could have known."
+        }
+      ],
+      "keep": "Late can't be told from lost. So a sender measures how long answers take, and waits a bit longer.",
+      "sources": [
+        "RFC 6298, Computing TCP's Retransmission Timer, sections 2, 3 and 5",
+        "RFC 8961, Requirements for Time-Based Loss Detection, sections 1, 4 and 5",
+        "Linux kernel documentation, IP Sysctl: tcp_rto_min_us"
+      ]
+    },
+    {
+      "id": "sending-window",
+      "title": "Many pieces on the way at once",
+      "plain": "Sliding window",
+      "also": [
+        "bandwidth delay product",
+        "throughput",
+        "tcp window",
+        "window size",
+        "why is my download slow",
+        "pipelining",
+        "in flight",
+        "latency"
+      ],
+      "needs": ["sending-next-byte", "opening-a-page"],
+      "about": "Open the window until the line is never idle",
+      "minutes": 5,
+      "guess": {
+        "ask": "Two servers have equally fast lines. One is in your town, one on another continent. A download from the far one is slower. What is a likely reason?",
+        "options": [
+          "On the long way the pieces travel more slowly",
+          "The sender has to wait longer for answers",
+          "The pieces get smaller on the way"
+        ],
+        "right": 1,
+        "then": "A sender lets only so many pieces travel without an answer. Then it waits. The longer an answer takes, the longer the line stands idle, unless more pieces may be on the way."
+      },
+      "move": {
+        "visual": "computers-sending-window",
+        "say": "The sender may have only as many [b:pieces] without an [d:answer] as fit in the [e:window]. Pull the window open below, or the [a:receiver] away.",
+        "tasks": [
+          {
+            "check": "half",
+            "ask": "Open the [e:window] until the line works more than half of the time.",
+            "done": "The line isn't faster than before. The sender stands still for less time, so more pieces go over it in the same time."
+          },
+          {
+            "check": "full",
+            "ask": "With the receiver 50 ms away, find the smallest window with which the line never rests.",
+            "done": "A piece takes 10 ms to leave, and its answer is back 100 ms later. In these 110 ms 11 pieces can leave. A larger window gains nothing."
+          },
+          {
+            "check": "away",
+            "ask": "Leave the window at 11, and pull the [a:receiver] as far away as it goes.",
+            "done": "The same line and the same window, and yet fewer pieces a second. The answers take longer, and the sender waits for them."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "If a sender waited for the answer to each piece before it sent the next one, a long line would be empty most of the time. So it may have several on the way. How many it may have is the [e:window].",
+          "With each [d:answer] the window slides on along the row, and the next piece may leave. The line is full when the window is as large as what fits on the way there and back.",
+          "So there are two limits. One is the line. The other is the window for each round trip, and that limit gets lower as the distance grows."
+        ],
+        "formula": "\\text{pieces a second} = \\frac{\\e{\\text{window}}}{\\text{round trip}}",
+        "terms": [
+          ["Window", "How much may be on the way without an answer"],
+          ["Round trip", "From sending a piece until its answer is there"]
+        ],
+        "more": [
+          "The formula holds until the line is full, and the round trip here includes the 10 ms for sending the piece itself. The drawing is slowed down about 33 times. In TCP the receiver says how much it has room for, in bytes, and the sender also feels for the limit of the network: [[sending-feel-limit]]. Without an addition called window scaling, TCP's window ends at 65 535 bytes, too little for a long fast line."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A sender may have 20 pieces on the way without an answer. A round trip takes 0.1 seconds, and the line could carry far more. How many pieces arrive in a second?",
+          "number": 200,
+          "unit": "pieces",
+          "hint": "How many round trips are in a second?",
+          "why": "10 round trips in a second, with 20 pieces each: 200."
+        },
+        {
+          "ask": "A line can carry 1000 pieces a second. The round trip takes 0.05 seconds. How many pieces must the sender be allowed to have on the way, at least, so that the line is full?",
+          "number": 50,
+          "unit": "pieces",
+          "hint": "How many pieces can leave in 0.05 seconds?",
+          "why": "1000 · 0.05 = 50 pieces."
+        },
+        {
+          "ask": "A sender has such a small window (pieces on the way without an answer) that the line is idle half of the time. You rent a line that is twice as fast. What happens to a long download?",
+          "options": ["It takes half as long", "It hardly gets faster", "It gets slower"],
+          "right": 1,
+          "why": [
+            "That would be so if the line were the limit.",
+            "The sender still waits for answers, and they take about as long as before. The window is the limit.",
+            "Nothing got worse."
+          ]
+        },
+        {
+          "ask": "A sender's window is full. What makes it slide on by one piece, so that the next one may leave?",
+          "options": [
+            "A piece has left the sender",
+            "A fixed time has passed",
+            "The answer to the oldest piece has come"
+          ],
+          "right": 2,
+          "why": [
+            "That fills the window. It doesn't move it.",
+            "The clock doesn't move it. An answer does.",
+            "That piece is done, so the next one may be on the way in its place."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A sender may have 65 000 bytes on the way without an answer. The round trip takes 0.1 seconds. At most how many bytes arrive in a second?",
+          "number": 650000,
+          "unit": "bytes",
+          "hint": "One window for each round trip.",
+          "why": "10 round trips in a second: 10 · 65 000 = 650 000 bytes, however fast the line is."
+        },
+        {
+          "ask": "A server moves closer, and the round trip drops from 100 ms to 25 ms. The sender's window stays the same, and the line has room. By what factor does the download get faster?",
+          "number": 4,
+          "hint": "How many short round trips fit into a long one?",
+          "why": "100 ÷ 25 = 4. Each round trip brings one window."
+        },
+        {
+          "ask": "With a window of 1, a sender waits for each answer. The round trip is 40 ms, sending included. How many pieces does it send in one second?",
+          "number": 25,
+          "unit": "pieces",
+          "hint": "How many times does 40 ms go into 1000 ms?",
+          "why": "1000 ÷ 40 = 25."
+        },
+        {
+          "ask": "A line is full all the time. Now the sender's window is doubled. What happens?",
+          "options": [
+            "Twice as much arrives in a second",
+            "The line is used half as much",
+            "No more arrives. The extra pieces wait in a queue somewhere"
+          ],
+          "right": 2,
+          "why": [
+            "The line can't carry more than it does.",
+            "There is more to send, not less.",
+            "What leaves too early has to wait on the way, before the slowest part."
+          ]
+        },
+        {
+          "ask": "Why is it a limit for a download when the receiver has little memory?",
+          "options": [
+            "It can't promise room for many pieces, so the window is small",
+            "It can't count as far as a large device",
+            "Its answers travel more slowly than those of others"
+          ],
+          "right": 0,
+          "why": [
+            "Pieces that come before they are needed have to lie somewhere. The receiver says how much room it has.",
+            "Counting needs hardly any memory.",
+            "An answer travels equally fast for any memory."
+          ]
+        },
+        {
+          "ask": "A satellite line carries 500 pieces a second, with a round trip of 0.6 seconds. How many pieces are on the way when it is full?",
+          "number": 300,
+          "unit": "pieces",
+          "hint": "How many leave in 0.6 seconds?",
+          "why": "500 · 0.6 = 300 pieces without an answer yet."
+        }
+      ],
+      "keep": "A sender has a window of pieces on the way. Too small a window leaves a long line idle.",
+      "sources": [
+        "RFC 9293, Transmission Control Protocol, sections 3.3.1 and 3.8.6: the send and receive window",
+        "RFC 7323, TCP Extensions for High Performance, sections 1.1 and 2: long lines and window scaling"
+      ]
+    },
+    {
+      "id": "sending-feel-limit",
+      "title": "Feeling for the limit",
+      "plain": "Congestion control",
+      "also": [
+        "slow start",
+        "congestion window",
+        "cwnd",
+        "aimd",
+        "tcp reno",
+        "sawtooth",
+        "download starts slowly",
+        "internet slow in the evening",
+        "router queue",
+        "bufferbloat"
+      ],
+      "needs": ["sending-window", "sending-when-again"],
+      "about": "Follow a sender that doesn't know how much the line carries",
+      "minutes": 5,
+      "until": "2031",
+      "guess": {
+        "ask": "How does your device find out how fast it may send to a server?",
+        "options": [
+          "It tries: more and more, until something gets lost",
+          "The router tells it the speed of the line",
+          "It always sends as fast as its own connection allows"
+        ],
+        "right": 0,
+        "then": "Nobody tells it. It sends more as long as everything arrives, and much less when pieces get lost."
+      },
+      "move": {
+        "visual": "computers-sending-feel-limit",
+        "say": "Pull the [e:time] along. Above you see where the pieces are: on the [b:line], in the router's [a:queue], or [c:lost]. Below is the sender's [e:window].",
+        "tasks": [
+          {
+            "check": "first",
+            "ask": "Pull the [e:time] on until pieces are [c:lost], and let go there.",
+            "done": "The sender sees neither line nor queue. That pieces get lost is its sign that it sent too much, and it halves its [e:window]."
+          },
+          {
+            "check": "again",
+            "ask": "Pull on, to the next time that pieces get lost.",
+            "done": "After its first loss the sender is careful: only one more piece for each round trip. So it comes back to the limit slowly, and tries it again."
+          },
+          {
+            "check": "less",
+            "ask": "Others now need the line too. Pull the [b:line] on the right down to 10 or less, and see what the window does.",
+            "done": "Nobody told the sender. Losses come sooner, and after each one it takes half. Its window now swings around the lower limit."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "How much a way can carry depends on everyone who uses it, and it changes all the time. So each sender **feels** for it with a [e:window] of its own.",
+          "It begins small and doubles the window with each round trip. After a [c:loss] it takes half, once for that round trip, however many pieces were lost. From there it adds one piece for each round trip. The line looks like the teeth of a saw.",
+          "The [a:queue] in the router catches short crowds. When it is full, new pieces are thrown away. What waits in it arrives later, so a full queue makes the round trips longer. The drawing leaves that out."
+        ],
+        "formula": [
+          "\\text{all arrived: } \\e{\\text{window}} + 1",
+          "\\text{something lost: } \\e{\\text{window}} \\div 2"
+        ],
+        "terms": [
+          ["Congestion", "More is sent into a line than it can carry"],
+          ["Slow start", "The beginning: the window doubles with each round trip"],
+          ["Queue", "Where a router keeps pieces that can't leave yet"]
+        ],
+        "more": [
+          "This is the classic rule (RFC 5681), simplified: one sender, and a loss is noticed by the next round trip.",
+          "If no answers come at all, TCP begins again with one piece. Real senders may begin with up to 10 pieces. Many systems use CUBIC by default (as of 2023): it keeps 0.7 of the window after a loss and climbs along a different curve. Some also watch the delay, or a mark set by a router whose queue is filling."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A sender begins with 1 piece, and sends twice as many with each round trip. How many pieces does it send in the 6th round trip?",
+          "number": 32,
+          "unit": "pieces",
+          "hint": "1, 2, 4, …",
+          "why": "1, 2, 4, 8, 16, 32."
+        },
+        {
+          "ask": "After a loss a sender's window went from 40 pieces to 20. Now it grows by one with each round trip of 50 ms. After how many milliseconds is it back at 40?",
+          "number": 1000,
+          "unit": "ms",
+          "hint": "How many round trips does it take?",
+          "why": "20 more pieces take 20 round trips, and 20 · 50 = 1000 ms."
+        },
+        {
+          "ask": "After a loss a TCP sender halves its window. Why isn't one piece less enough?",
+          "options": [
+            "Half of the pieces were lost on the way",
+            "The full queue has to drain",
+            "The receiver asks for it"
+          ],
+          "right": 1,
+          "why": [
+            "Often only a few are lost, or a single one.",
+            "The queue is full at that moment. Only when much less comes in can it drain.",
+            "The receiver only says what it is missing."
+          ]
+        },
+        {
+          "ask": "A router gets a queue that is ten times as long. Nobody sends less. What changes?",
+          "options": [
+            "More pieces get through in a second",
+            "Nothing gets lost any more",
+            "Pieces get lost later, and wait much longer before"
+          ],
+          "right": 2,
+          "why": [
+            "The line behind the router is as slow as before.",
+            "The senders go on until this queue is full as well.",
+            "The senders notice nothing until the queue is full. Until then a call or a game gets slow answers."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A line carries 30 pieces in a round trip, and the router's queue holds 10. A sender sends 43. How many are lost?",
+          "number": 3,
+          "unit": "pieces",
+          "hint": "How many find a place on the line or in the queue?",
+          "why": "30 + 10 = 40 find a place, and 43 − 40 = 3 are thrown away."
+        },
+        {
+          "ask": "A sender's window is 24 pieces when some get lost. By the rule \"half after a loss, then one more each round trip\", how large is it 5 round trips after it was halved?",
+          "number": 17,
+          "unit": "pieces",
+          "hint": "First take half of 24.",
+          "why": "24 ÷ 2 = 12, and 12 + 5 = 17."
+        },
+        {
+          "ask": "A download runs slowly for the first moment, then quickly. What is a likely reason?",
+          "options": [
+            "The sender starts with a small window and doubles it",
+            "The first bytes of a file are heavier",
+            "The line has to warm up"
+          ],
+          "right": 0,
+          "why": [
+            "It doesn't know yet how much the way can carry.",
+            "All bytes are alike.",
+            "A line is as fast in the first second as later."
+          ]
+        },
+        {
+          "ask": "Two downloads share a line, with equally long round trips. Both add one piece per round trip, and when the queue is full, both lose pieces and halve. One had far more at the start. What happens over time?",
+          "options": [
+            "The large one keeps its lead for good",
+            "They come closer to equal shares",
+            "The small one gets nothing in the end"
+          ],
+          "right": 1,
+          "why": [
+            "Halving takes more from the large one, and both gain the same after it.",
+            "With each loss the difference is halved, and adding one to both doesn't change it.",
+            "It gains one piece with each round trip, like the other."
+          ]
+        },
+        {
+          "ask": "On a radio link, pieces get lost because of noise, though the line is far from full. What does a sender that goes only by losses do?",
+          "options": [
+            "It sends more, to make up for it",
+            "It notices that it was noise and goes on",
+            "It slows down, though there was room"
+          ],
+          "right": 2,
+          "why": [
+            "To it a loss means: too much.",
+            "A lost piece doesn't say why it was lost.",
+            "It takes the noise for a full line. That is one reason why Wi-Fi repeats lost pieces by itself."
+          ]
+        },
+        {
+          "ask": "A sender begins with 10 pieces in the first round trip, and the number doubles with each one after it. In which round trip does it send 80?",
+          "number": 4,
+          "hint": "10, 20, …",
+          "why": "10, 20, 40, 80: in the 4th."
+        }
+      ],
+      "keep": "Nobody tells a sender how much the way can carry. It takes a little more until something is lost, and then goes back to half.",
+      "sources": [
+        "RFC 5681, TCP Congestion Control, sections 3.1, 3.2 and 4.3",
+        "RFC 6928, Increasing TCP's Initial Window, section 2",
+        "RFC 9438, CUBIC for Fast and Long-Distance Networks, abstract and sections 3.4 and 4.6"
+      ]
+    },
+    {
+      "id": "sending-three-greetings",
+      "title": "Three greetings, and a goodbye",
+      "plain": "Three-way handshake",
+      "also": [
+        "tcp handshake",
+        "syn",
+        "syn ack",
+        "fin",
+        "three way handshake",
+        "connection setup",
+        "time wait",
+        "half-open connection",
+        "rst"
+      ],
+      "needs": ["sending-next-byte"],
+      "about": "Carry the first and the last messages of a connection",
+      "minutes": 5,
+      "guess": {
+        "ask": "Before any data flows, two devices greet each other. Why aren't two messages enough, a hello and an answer?",
+        "options": [
+          "It is only polite, two would be enough",
+          "With a third message the data travels faster",
+          "The one that answered doesn't know whether its answer arrived"
+        ],
+        "right": 2,
+        "then": "After two messages, only the one who began knows that both can hear each other. The third tells the other side."
+      },
+      "move": {
+        "visual": "computers-sending-greetings",
+        "say": "Pull the letter across to the other side, then the next one. If you let go on the way, it is [c:lost], and has to travel again.",
+        "tasks": [
+          {
+            "check": "open",
+            "ask": "Carry the letters across until both are connected.",
+            "done": "Each side told its own number, and got it confirmed. That makes four things to say. The second letter says two of them, so three are enough."
+          },
+          {
+            "check": "old",
+            "ask": "Choose **Old hello**: one from an earlier try, held up on the way. Carry on until the server knows.",
+            "done": "The server took the old hello for a real one. Only your answer showed that it wasn't. With two letters, it would now wait for someone who isn't there."
+          },
+          {
+            "check": "close",
+            "ask": "Choose **Goodbye**, and carry the letters until both directions are ended.",
+            "done": "Each direction ends by itself. After your goodbye, the server could still send you the rest."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A connection begins with **three messages**. Each side chooses a number to count its bytes from, tells it, and has to hear it confirmed. The messages are SYN, SYN with ACK, and ACK.",
+          "The third message shows the server that somebody is there now. A hello that was held up for a while looks like any other.",
+          "At the end each side says for itself that it has nothing more to send (FIN). The side that said goodbye first then **waits a while**. If its last message was lost, the other side repeats its goodbye, and somebody has to answer."
+        ],
+        "formula": "\\text{SYN} \\to \\text{SYN, ACK} \\to \\text{ACK}",
+        "terms": [
+          ["SYN", "Synchronize: a hello, with the number to count from"],
+          ["ACK", "Acknowledge: the next number I wait for"],
+          ["FIN", "Finish: I have nothing more to send"],
+          ["RST", "Reset: no connection, or end it now"]
+        ],
+        "more": [
+          "A SYN and a FIN count as one byte, so 300 is confirmed by 301. Real numbers are hard to guess. An answer that gets lost isn't repeated by itself: the other side repeats its message.",
+          "Either side can also end a connection at once with RST. Often ACK and FIN travel together, and then the goodbye takes three messages. The wait at the end is twice the longest life of a piece: 4 minutes in the standard, 1 minute in Linux."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "You greet a server over TCP: SYN, with the number 5000. Which number does the server send back to confirm it?",
+          "number": 5001,
+          "hint": "It names the next number that it waits for.",
+          "why": "The SYN counts as one, so the next number is 5001."
+        },
+        {
+          "ask": "A TCP connection begins with three messages: SYN, then SYN and ACK, then ACK. The third one gets lost. Who doesn't know yet that the connection works?",
+          "options": ["You, who began", "The server", "Both"],
+          "right": 1,
+          "why": [
+            "You got the server's answer, so you know that both can hear each other.",
+            "It doesn't know whether its answer arrived. After a while it sends it again.",
+            "You have known since the second message."
+          ]
+        },
+        {
+          "ask": "A round trip to a server takes 60 ms. You send SYN, get the answer, and send your first request together with the third message. How many ms after your SYN left does the request reach the server?",
+          "number": 90,
+          "unit": "ms",
+          "hint": "How many times does something go one way?",
+          "why": "There, back and there again are three ways of 30 ms: 90 ms."
+        },
+        {
+          "ask": "On a TCP connection you said \"I have nothing more to send\" (FIN). What can still happen?",
+          "options": [
+            "The other side can go on sending to you",
+            "You can send one more request",
+            "Nothing, the connection is gone"
+          ],
+          "right": 0,
+          "why": [
+            "Your goodbye ends only the direction from you to it.",
+            "After FIN no more data comes from you on this connection.",
+            "It ends when the other side has said goodbye too."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "At the start of a connection, each of two sides has to tell its number, and get it confirmed. How many messages would it take if each message could say only one thing?",
+          "number": 4,
+          "hint": "Two things for each of the two sides.",
+          "why": "2 · 2 = 4. As the server confirms and greets in one message, three are enough."
+        },
+        {
+          "ask": "A program sends SYN to a computer, for a port on which no program listens. The computer is on, and no firewall is in the way. What comes back?",
+          "options": ["SYN and ACK", "RST", "FIN"],
+          "right": 1,
+          "why": [
+            "That would mean: yes, I am here.",
+            "Reset: there is no connection here. So the program doesn't have to wait.",
+            "That ends a connection, and there is none."
+          ]
+        },
+        {
+          "ask": "A server sends SYN and ACK, and no third message ever comes. What does it do?",
+          "options": [
+            "It counts the connection as open",
+            "It sends the message again a few times, then gives up",
+            "It sends the page anyway"
+          ],
+          "right": 1,
+          "why": [
+            "Without the third message it doesn't know that anybody is there.",
+            "A message may have been lost. After some tries it forgets the greeting.",
+            "It hasn't been asked for anything yet."
+          ]
+        },
+        {
+          "ask": "Why does the side that closes a TCP connection first wait for a while, before it forgets the connection?",
+          "options": [
+            "To count all its bytes once more",
+            "So that the user can change their mind",
+            "Its last message may be lost, and then the goodbye comes again"
+          ],
+          "right": 2,
+          "why": [
+            "They are all confirmed already.",
+            "After FIN there is no way back.",
+            "Somebody has to answer it. And old pieces of this connection have time to die out."
+          ]
+        },
+        {
+          "ask": "A round trip takes 80 ms. Ten small files are fetched one after another, each over a new connection. How many ms go for the greetings alone, if each costs one round trip?",
+          "number": 800,
+          "unit": "ms",
+          "hint": "One round trip for each connection.",
+          "why": "10 · 80 = 800 ms. This is one reason why browsers keep a connection and use it again."
+        },
+        {
+          "ask": "In a TCP greeting the client counts from 900, the server from 40. Which number does the client send in the third message, to confirm the server's?",
+          "number": 41,
+          "hint": "Whose number does it confirm?",
+          "why": "It confirms the server's greeting: 40 was the SYN, so next it waits for 41."
+        }
+      ],
+      "keep": "Each side must tell its number and hear it confirmed: that takes three messages. Each side also says goodbye for itself.",
+      "sources": [
+        "RFC 9293, Transmission Control Protocol, section 3.5: the three-way handshake and the old duplicate SYN; section 3.6: closing; section 3.4.1 on the first number"
+      ]
+    }
+  ]
+}
