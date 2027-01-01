@@ -16,8 +16,10 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { browser, sleep } from './chrome.mjs';
 import { ROOT, issues, lessons, solid, unread } from './data.mjs';
+import { help } from './help.mjs';
 
 const args = process.argv.slice(2), flag = (f) => args.includes(f), outAt = args.indexOf('--out'), out = outAt >= 0 ? resolve(args[outAt + 1]) : null;
+help(import.meta.url, args.filter((_, i) => outAt < 0 || i !== outAt + 1), ['--light', '--dark', '--out', '--quick', '--off', '--say']);
 const wanted = args.filter((a, i) => !a.startsWith('--') && i !== outAt + 1 | outAt < 0);
 const list = lessons().filter(({ key }) => !wanted.length || wanted.some((w) => key === w || key.startsWith(`${w}/`)));
 if (!list.length) { console.log([`No lesson at ${wanted.join(', ')}`, ...unread].join('\n')); process.exit(1); }

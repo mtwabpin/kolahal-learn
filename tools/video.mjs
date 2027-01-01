@@ -20,9 +20,11 @@ import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 import { browser } from './chrome.mjs';
 import { ROOT, lessons, solid } from './data.mjs';
+import { help } from './help.mjs';
 import { SAFE, SIZE, srt } from '../site/film/plan.js';
 
 const args = process.argv.slice(2), WITH = ['--out', '--theme', '--speed', '--line', '--scenes', '--fps', '--port', '--browsers'];
+help(import.meta.url, args.filter((_, i) => !WITH.includes(args[i - 1])), [...WITH, '--clean', '--check', '--page']);
 const flag = (f) => args.includes(`--${f}`), value = (f, or) => { const i = args.indexOf(`--${f}`); return i < 0 ? or : args[i + 1]; };
 const wanted = args.filter((a, i) => !a.startsWith('--') && !WITH.includes(args[i - 1])).map((a) => a.replace(/\/$/, ''));
 
