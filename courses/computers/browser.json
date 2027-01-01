@@ -1,0 +1,953 @@
+{
+  "id": "browser",
+  "title": "What a browser does",
+  "about": "From a text with tags to a picture on the screen, again and again",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "browser-tree",
+      "title": "From text to a tree",
+      "about": "Take tags out of a page, and see what the browser builds",
+      "minutes": 5,
+      "plain": "HTML parsing and the DOM",
+      "also": [
+        "dom",
+        "dom tree",
+        "html parser",
+        "missing end tag",
+        "unclosed tag",
+        "stack of open elements",
+        "broken html",
+        "optional tags"
+      ],
+      "needs": [
+        "html-nesting"
+      ],
+      "guess": {
+        "ask": "Somebody forgets one `</ul>` in a web page. What does the browser show?",
+        "options": [
+          "The page, though perhaps built a little differently",
+          "An error message in place of the page",
+          "The page up to that line, and nothing after it"
+        ],
+        "right": 0,
+        "then": "For HTML the browser has rules for mistakes too. It always gets a tree out of the text, but it may not be the tree that the writer meant."
+      },
+      "move": {
+        "visual": "computers-browser-tree",
+        "say": "Above is the [a:text] of a page, below the tree that the browser makes of it. Pull **Read so far**, or tap a tag to take it out.",
+        "tasks": [
+          {
+            "check": "open",
+            "ask": "Pull **Read so far** back to where `body`, `ul` and `li` are still open, and nothing else.",
+            "done": "An element stays open until something closes it. What comes next goes into the innermost open one, here the `li`."
+          },
+          {
+            "check": "same",
+            "ask": "Let it read to the end. Now take out a tag, so that the tree stays exactly as it was.",
+            "done": "What follows, or the end of the text, closes the element as well. For `</li>` and `</p>` the rules of HTML allow leaving it out here."
+          },
+          {
+            "check": "inside",
+            "ask": "Take out the tag that lets **Bye** end up inside the list.",
+            "done": "Without `</ul>` the list was never closed, so Bye went into it. There is no error message: the browser goes on with this tree."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A page comes as one long text. The browser reads it from the front and builds a **tree** of elements, the **DOM**. Everything after that works with the tree and not with the text: the rules for looks, the places on the screen, and the programs in the page.",
+          "While it reads, it keeps a **stack** of the elements that are still open. A start tag puts one on top, an end tag takes it off. Text goes into the one on top.",
+          "For a tag that is missing or in the wrong place the standard says exactly what to do. So different browsers build the same tree from the same mistake. But nobody tells the writer, and the tree may be different from the one that was meant."
+        ],
+        "terms": [
+          [
+            "DOM",
+            "Document Object Model: the page as a tree of elements, which programs can read and change"
+          ],
+          [
+            "Stack",
+            "A pile where the last thing put on is the first taken off"
+          ]
+        ],
+        "more": [
+          "The tree here leaves out `html` and `head`, which a browser adds by itself, and the spaces between tags. The drawing follows the rules of the standard for these three elements. For others there are many more.",
+          "Take out `<p>` and leave `</p>`: the rules then make an empty `p`. A **validator** is a program that lists such mistakes."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In `<ul><li>Tea<li>Milk</ul>` both `</li>` are missing. Where does the browser put Milk?",
+          "options": [
+            "Into a second item beside Tea",
+            "Into the item of Tea",
+            "Nowhere, it is left out"
+          ],
+          "right": 0,
+          "why": [
+            "A new `<li>` closes the item that is still open.",
+            "A new `<li>` doesn't go directly into an open one. That one is closed first.",
+            "A missing `</li>` doesn't make the browser drop text."
+          ]
+        },
+        {
+          "ask": "A program in a page wants to change a heading. What does it change?",
+          "options": [
+            "The element in the tree",
+            "The text that came from the server",
+            "The dots on the screen"
+          ],
+          "right": 0,
+          "why": [
+            "The browser then works out again what has to look different.",
+            "That text was read once. Changing it afterwards would do nothing.",
+            "The browser paints those itself, from the tree."
+          ]
+        },
+        {
+          "ask": "A browser has read `<body><ul><li><b>Tea</b>` so far. How many of the elements written here are still open?",
+          "number": 3,
+          "hint": "Count the start tags, and take off those that are closed.",
+          "why": "`body`, `ul` and `li` are open. The `b` was closed."
+        },
+        {
+          "ask": "Two browsers by different makers get the same faulty HTML. Why do they usually build the same tree?",
+          "options": [
+            "The standard says what to do with faults",
+            "They ask each other",
+            "Each of them repairs the text on the server"
+          ],
+          "right": 0,
+          "why": [
+            "Its rules for reading go through the faults too.",
+            "Browsers don't talk with each other about a page.",
+            "A browser only reads the text. It can't change it on the server."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A browser reads `<section><p>One<p>Two</section>`. How many `p` elements are in the section?",
+          "number": 2,
+          "hint": "What does a second `<p>` do to the first?",
+          "why": "The second `<p>` closes the first. So they stand side by side."
+        },
+        {
+          "ask": "A browser has read `<body><section><ul><li>Salt</li><li>`. How many of the elements written here are still open?",
+          "number": 4,
+          "hint": "The first `li` is closed, the second isn't.",
+          "why": "`body`, `section`, `ul` and the second `li`."
+        },
+        {
+          "ask": "In a tree, `body` holds a heading and a list, and the list holds 4 items. How many elements are there, with `body`?",
+          "number": 7,
+          "hint": "Count body, heading, list and items.",
+          "why": "1 + 1 + 1 + 4 = 7."
+        },
+        {
+          "ask": "A page is read up to `<ul><li>Tea`. Where does the next piece of text go?",
+          "options": [
+            "Into the `li`",
+            "Into the `ul`",
+            "Into the `body`"
+          ],
+          "right": 0,
+          "why": [
+            "It is the innermost element that is still open.",
+            "The `ul` is open too, but the `li` inside it is further in.",
+            "The body is open, but it is the outermost of the three."
+          ]
+        },
+        {
+          "ask": "A page looks right, though an end tag is missing. Why is it still good to put it in?",
+          "options": [
+            "The next change may land in the wrong element",
+            "Without it the page can't be sent",
+            "The browser asks the server for it each time"
+          ],
+          "right": 0,
+          "why": [
+            "What is added later goes into the element that is still open.",
+            "The server sends any text, with or without mistakes.",
+            "The browser deals with it alone and asks nobody."
+          ]
+        },
+        {
+          "ask": "What is the DOM?",
+          "options": [
+            "The page as a tree of elements in the browser",
+            "The list of files that a page needs",
+            "The language for the looks of a page"
+          ],
+          "right": 0,
+          "why": [
+            "It is made from the HTML, and programs can change it.",
+            "The names of such files stand in the tree, but the tree is more than this list.",
+            "That is CSS. Its rules are applied to the elements in the tree."
+          ]
+        }
+      ],
+      "keep": "A browser turns the text of a page into a tree, mistakes and all, and from then on works with the tree.",
+      "sources": [
+        "WHATWG, HTML Standard: section 13.2, Parsing HTML documents (13.2.4.2, the stack of open elements)",
+        "WHATWG, HTML Standard: section 13.1.2.4, Optional tags"
+      ]
+    },
+    {
+      "id": "browser-sizes",
+      "title": "Widths go down, heights come up",
+      "about": "Pull a card wider, and see how tall it gets",
+      "minutes": 5,
+      "plain": "Page layout",
+      "also": [
+        "css layout",
+        "reflow",
+        "line wrap",
+        "auto height",
+        "overflow",
+        "text sticks out of the box",
+        "fixed height",
+        "responsive card"
+      ],
+      "needs": [
+        "box-layers"
+      ],
+      "guess": {
+        "ask": "A card on a web page holds only text. You turn the phone, and the card gets wider. What happens to its height, as a rule?",
+        "options": [
+          "It gets lower",
+          "It stays the same",
+          "It gets taller too"
+        ],
+        "right": 0,
+        "fixed": true,
+        "then": "More words fit into a line, so there are fewer lines. Without a height set by hand, the card is as tall as its content needs."
+      },
+      "move": {
+        "visual": "computers-browser-sizes",
+        "say": "A card with a [b:picture] that is twice as wide as tall, and a text. Pull the [a:blue point] to make the card wider or narrower. Its [d:height] follows.",
+        "tasks": [
+          {
+            "check": "lines",
+            "ask": "Pull the card to a width where the text has 6 lines.",
+            "done": "You chose only the [a:width]. The browser broke the lines to fit, and the [d:height] came out of that."
+          },
+          {
+            "check": "low",
+            "ask": "Find a width at which the card is low: a height of 200 or less.",
+            "done": "Narrower, the text needs more lines. Wider, the picture gets taller. The low cards lie between."
+          },
+          {
+            "check": "out",
+            "ask": "Choose **Height fixed at 200**, and pull the card until text sticks out of it.",
+            "done": "The text needs more room than the card was given. It isn't cut off by itself: it runs on over what comes below."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Once the browser knows its tree and the rules for the looks, it works out where everything goes. This step is called **layout**. For ordinary boxes the **width** comes from outside: the window gives it to the page, the page to the card, the card to the text.",
+          "The **height** comes from inside. The lines are broken to fit the width, the heights of picture and lines are added up, and that is how tall the card gets. What stands below it begins where it ends.",
+          "A height set by hand breaks this chain. It may fit today and on your screen. With a longer text, a narrower phone or larger letters the content sticks out. So a page mostly sets widths, and lets heights come."
+        ],
+        "terms": [
+          [
+            "Layout",
+            "Working out the place and the size of every box on a page. Also called reflow"
+          ],
+          [
+            "Overflow",
+            "Content that needs more room than its box has"
+          ]
+        ],
+        "more": [
+          "All numbers are in the pixels of CSS. In the drawing each letter is equally wide, each line is 18 tall, and 28 go to the edges and the gap. In a page the letters differ.",
+          "This is how boxes work if nothing else is said. Other ways to place things, such as \"[[flex-row-shares]]\", share out the room differently, and CSS can also say `min-height`: at least so tall. A page can cut off what sticks out, or let it be scrolled."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A card is 220 px wide, with 10 px of padding on each side. Its picture fills the rest of the width and is half as tall as it is wide. How tall is the picture?",
+          "number": 100,
+          "unit": "px",
+          "hint": "Take off the padding on both sides first.",
+          "why": "220 − 20 = 200 px wide, so 100 px tall."
+        },
+        {
+          "ask": "A button has a height fixed at 40 px. In another language its words need two lines. What happens if nothing else is set?",
+          "options": [
+            "Words stick out of the button",
+            "The button gets taller",
+            "The letters get smaller"
+          ],
+          "right": 0,
+          "why": [
+            "The height is given, so it doesn't follow from the words any more.",
+            "It would, if its height were left to the content.",
+            "A browser doesn't shrink letters to fit a box."
+          ]
+        },
+        {
+          "ask": "A text has 5 lines of 20 px each. The card gets narrower, and now there are 8 lines. By how many px does everything below the card move down?",
+          "number": 60,
+          "unit": "px",
+          "hint": "How many lines are added?",
+          "why": "3 more lines of 20 px: 3 · 20 = 60 px."
+        },
+        {
+          "ask": "Why does a browser need the width of a text before it can know its height?",
+          "options": [
+            "The width decides where the lines break",
+            "Widths stand first in the file",
+            "The height is always half of the width"
+          ],
+          "right": 0,
+          "why": [
+            "Only then can the lines be counted.",
+            "The order in the file makes no difference to this.",
+            "That was true of one picture. For text it depends on the number of lines."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A text needs 1200 px when written in one line. How many lines are at least needed in a box 300 px wide?",
+          "number": 4,
+          "hint": "How many times does 300 go into 1200?",
+          "why": "1200 ÷ 300 = 4. Usually it takes a little more, as words stay whole."
+        },
+        {
+          "ask": "A card has 12 px of padding at the top and at the bottom, and 6 lines of 20 px. How tall is it, without a border?",
+          "number": 144,
+          "unit": "px",
+          "hint": "Padding counts twice.",
+          "why": "12 + 6 · 20 + 12 = 144 px."
+        },
+        {
+          "ask": "A picture is 3 times as wide as tall. It fills a page 360 px wide. How tall is it?",
+          "number": 120,
+          "unit": "px",
+          "hint": "Divide the width by 3.",
+          "why": "360 ÷ 3 = 120 px."
+        },
+        {
+          "ask": "A text on a page grows by two lines. Nothing has a fixed height. What moves?",
+          "options": [
+            "What stands below the text",
+            "What stands above the text",
+            "Nothing, the text only gets longer"
+          ],
+          "right": 0,
+          "why": [
+            "The box gets taller, and what comes after it begins lower.",
+            "The boxes above are placed before it, and their size doesn't change.",
+            "The longer text needs room, and what is below makes it."
+          ]
+        },
+        {
+          "ask": "A card should never be lower than 200 px, but grow with a long text. Which rule says that?",
+          "options": [
+            "`min-height: 200px`",
+            "`height: 200px`",
+            "`width: 200px`"
+          ],
+          "right": 0,
+          "why": [
+            "At least 200 px, and more if the content needs it.",
+            "It would stay at 200 px, and a long text would stick out.",
+            "This sets how wide the card is."
+          ]
+        },
+        {
+          "ask": "Somebody sets larger letters in the browser. Which pages get on best with that?",
+          "options": [
+            "Those whose boxes get their height from the content",
+            "Those where each box has a fixed height",
+            "Those that are one large picture"
+          ],
+          "right": 0,
+          "why": [
+            "The boxes grow with the lines.",
+            "The larger letters need more room than the boxes have.",
+            "Letters in a picture don't follow that setting."
+          ]
+        }
+      ],
+      "keep": "On a page the width mostly comes from outside and the height from the content. A fixed height can be too small.",
+      "sources": [
+        "W3C, CSS 2: sections 10.3.3 (widths of blocks), 10.5 (given heights) and 10.6.3 (heights from the content)",
+        "web.dev: Rendering performance, on the step of layout"
+      ]
+    },
+    {
+      "id": "browser-again",
+      "title": "What has to be done again",
+      "about": "Change a card, and see which steps the browser repeats",
+      "minutes": 5,
+      "plain": "Layout, paint and compositing",
+      "also": [
+        "repaint",
+        "reflow",
+        "rendering pipeline",
+        "compositor",
+        "smooth animation",
+        "css transform",
+        "layers",
+        "janky animation",
+        "60 fps"
+      ],
+      "needs": [
+        "browser-sizes"
+      ],
+      "guess": {
+        "ask": "On a web page a card slides across the screen. Which way of moving it can be the least work for the browser?",
+        "options": [
+          "Shifting a finished picture of the card",
+          "Painting the whole page again each time",
+          "Working out the place of every word each time"
+        ],
+        "right": 0,
+        "then": "If the card is on a layer of its own, its picture is there already and is only put down elsewhere."
+      },
+      "move": {
+        "visual": "computers-browser-again",
+        "say": "A card, a text beside it and a box below. Pull the card at the [a:blue point], its width at the [b:yellow one], or change its color. The steps that have to run light up. The milliseconds are an example.",
+        "tasks": [
+          {
+            "check": "all",
+            "ask": "Change something that makes all four steps run again.",
+            "done": "A different width leaves more or less room for the text beside it. So the places have to be worked out again, and then the page is painted."
+          },
+          {
+            "check": "paint",
+            "ask": "Change something for which the browser has to paint, but needs no layout.",
+            "done": "With a different color everything stays where it is. Only the card is painted again."
+          },
+          {
+            "check": "lift",
+            "ask": "Change something for which neither layout nor paint has to run.",
+            "done": "The card has a layer of its own. Its picture is only put down elsewhere, over the others. They don't make room for it."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "From the tree to the screen it takes several steps. **Styles**: which rule is for which element, as in \"[[css-rule-wins]]\". **Layout**: where each box goes. **Paint**: fill in letters, colors and edges, on one or more **layers**. Then the layers are put **together** into one picture, which is called compositing.",
+          "After a change the browser doesn't begin from nothing. It repeats the steps that the change touches, and those after them. A new width needs layout and paint. A new color needs paint. A shift with `transform` can do with putting together, if the element has its own layer.",
+          "A screen with 60 pictures a second has 16.7 ms for each. If the steps take longer, a picture comes late, and a movement stutters. So for what moves, `transform` and `opacity` are the usual choice."
+        ],
+        "formula": "\\frac{1000\\ \\text{ms}}{60} \\approx 16.7\\ \\text{ms}",
+        "terms": [
+          [
+            "Layer",
+            "A part of the page that is painted on a sheet of its own"
+          ],
+          [
+            "Compositing",
+            "Putting the layers together into the picture on the screen"
+          ]
+        ],
+        "more": [
+          "The milliseconds are chosen for this example. They depend on the page and the device. A browser also tries to do again only the parts that a change can reach, so a small change can cost little.",
+          "Layers aren't free: each needs memory. So not every element gets one. A card moved with `left` or `margin` in place of `transform` needs layout as well."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A program makes a heading larger, from 20 px to 30 px. Which steps run again?",
+          "options": [
+            "Layout, paint and putting together",
+            "Paint and putting together",
+            "Only putting together"
+          ],
+          "right": 0,
+          "why": [
+            "Larger letters need more room, so what is below moves. What has moved is painted again.",
+            "That would be enough for a new color. But larger letters need more room.",
+            "That is enough only if the picture of the heading stays as it was."
+          ]
+        },
+        {
+          "ask": "A screen shows 120 pictures a second. How many milliseconds are there for each? Round to one decimal.",
+          "number": 8.3,
+          "unit": "ms",
+          "within": 0.05,
+          "hint": "1000 ms shared among 120.",
+          "why": "1000 ÷ 120 ≈ 8.3 ms, half as long as at 60 pictures."
+        },
+        {
+          "ask": "In one page layout takes 9 ms, paint 6 ms, styles 1 ms and putting together 1 ms. A change needs no layout, but all the others. How many ms does it take?",
+          "number": 8,
+          "unit": "ms",
+          "hint": "Leave out the 9 ms.",
+          "why": "1 + 6 + 1 = 8 ms."
+        },
+        {
+          "ask": "A card is moved with `transform` and now lies over a text. Why doesn't the text move aside?",
+          "options": [
+            "Its place was worked out without the shift",
+            "The browser has no time for it",
+            "Text can never move on a page"
+          ],
+          "right": 0,
+          "why": [
+            "The shift comes after layout. For the others the card is still where it was.",
+            "It isn't a matter of time: nothing tells the text to move.",
+            "It moves when layout gives it another place, for example after a change of width."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Each picture of a movement takes 25 ms of work, and nothing else runs. How many pictures a second can there be at most?",
+          "number": 40,
+          "hint": "1000 ms divided by 25 ms.",
+          "why": "1000 ÷ 25 = 40."
+        },
+        {
+          "ask": "A screen shows 50 pictures a second. How many milliseconds are there for each?",
+          "number": 20,
+          "unit": "ms",
+          "hint": "1000 ms shared among 50.",
+          "why": "1000 ÷ 50 = 20 ms."
+        },
+        {
+          "ask": "A page needs 2 ms for styles, 10 ms for layout, 5 ms for paint and 1 ms for putting together. How many ms does a change take that needs all of them?",
+          "number": 18,
+          "unit": "ms",
+          "hint": "Add up all four.",
+          "why": "2 + 10 + 5 + 1 = 18 ms. That is too long for 60 pictures a second."
+        },
+        {
+          "ask": "On a web page a red button turns green when it is pressed, and nothing else changes. What does the browser need to do after the styles?",
+          "options": [
+            "Paint, and put the layers together",
+            "Layout, paint, and put the layers together",
+            "Nothing more"
+          ],
+          "right": 0,
+          "why": [
+            "The button keeps its place and its size.",
+            "Layout is needed when a place or a size changes. Here none does.",
+            "The styles only say \"green\". Somebody has to paint it."
+          ]
+        },
+        {
+          "ask": "A menu on a web page slides in from the side. Why do many pages use `transform` for it, and not `margin`?",
+          "options": [
+            "No layout is needed for each picture",
+            "It makes the menu larger",
+            "It works without a browser"
+          ],
+          "right": 0,
+          "why": [
+            "`margin` changes places on the page, so layout would run again and again.",
+            "The size stays the same. Only the place on the screen changes.",
+            "`transform` is a rule in CSS, and the browser carries it out."
+          ]
+        },
+        {
+          "ask": "Why doesn't a browser give every element a layer of its own?",
+          "options": [
+            "Each layer needs memory",
+            "Layers can't have colors",
+            "Only pictures can be on a layer"
+          ],
+          "right": 0,
+          "why": [
+            "Many layers also have to be managed and put together.",
+            "A layer is a painted sheet, with all its colors.",
+            "A layer can hold text, boxes and pictures."
+          ]
+        }
+      ],
+      "keep": "Size changes need layout, color changes need paint, and a shifted layer only has to be put down elsewhere.",
+      "sources": [
+        "web.dev: Rendering performance, on the steps from a change to the picture",
+        "web.dev: Stick to compositor-only properties and manage layer count",
+        "W3C, CSS Transforms Module Level 1, section 3: a shift doesn't move what is around"
+      ]
+    },
+    {
+      "id": "browser-lane",
+      "title": "One lane for everything",
+      "about": "Put a tap behind a long script, and let it wait",
+      "minutes": 5,
+      "plain": "The main thread and long tasks",
+      "also": [
+        "main thread",
+        "event loop",
+        "long task",
+        "page freezes",
+        "web worker",
+        "unresponsive page",
+        "blocking javascript",
+        "slow website",
+        "input delay"
+      ],
+      "needs": [
+        "tap-goes-up"
+      ],
+      "guess": {
+        "ask": "A page is complete on the screen, but doesn't answer a tap for half a second. What is a likely reason?",
+        "options": [
+          "A program in the page is still at work",
+          "The screen didn't feel the finger",
+          "The page has to be fetched again for each tap"
+        ],
+        "right": 0,
+        "then": "Programs, taps and painting take turns on one lane. While a long program runs, the tap has to wait."
+      },
+      "move": {
+        "visual": "computers-browser-lane",
+        "say": "An example: 200 milliseconds in a page. A [a:script] works for 120 of them, a [d:tap] comes, and [b:pictures] are due 60 times a second. Pull the [d:tap] along.",
+        "tasks": [
+          {
+            "check": "long",
+            "ask": "Pull the tap to a moment when it has to wait for 100 ms or more.",
+            "done": "The script has begun, and it isn't interrupted. The tap waits for its end, and so do the pictures."
+          },
+          {
+            "check": "cut",
+            "ask": "Cut the script into pieces, until a tap waits at most 30 ms, whenever it comes.",
+            "done": "After each piece the browser looks what is waiting. The script is done a little later, but the page answers in between."
+          },
+          {
+            "check": "beside",
+            "ask": "Let the script run on a second lane, and put the tap somewhere in the middle of its work.",
+            "done": "The page's lane is nearly empty, so the tap gets its turn within a few milliseconds, and no picture is left out."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "In a page, most work happens on one lane, the **main thread**: running the page's programs, answering taps, working out places, painting. Only one thing runs there at a time, and what has begun goes on to its end.",
+          "Between two tasks the browser takes the next one that waits. This round is called the **event loop**. A task of more than 50 ms is called a **long task**, because people may feel the wait behind it.",
+          "Two things help. **Cut up** long work, so that others get their turn in between. Or give it to a **worker**, a second lane. A worker can't change the tree of the page. It sends its result as a message, and the main thread shows it."
+        ],
+        "terms": [
+          [
+            "Main thread",
+            "The one lane on which a page's programs, taps and most of the drawing take turns"
+          ],
+          [
+            "Worker",
+            "A program of the page that runs on a lane of its own"
+          ]
+        ],
+        "more": [
+          "The times are chosen: 5 ms for the tap, 3 ms for a picture, 4 ms to take over the worker's result. Here a tap always comes first, then a picture that is due. In a browser the order can differ.",
+          "Scrolling often goes on during a long task, as browsers do it on another lane if they can. Compare \"[[browser-again]]\": what only has to be put together doesn't need the main thread either."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A script starts at 100 ms and runs for 250 ms without a break. A tap comes at 180 ms. How many ms does it wait until the script is done?",
+          "number": 170,
+          "unit": "ms",
+          "hint": "When does the script end?",
+          "why": "It ends at 350 ms, and 350 − 180 = 170 ms."
+        },
+        {
+          "ask": "A script of 300 ms is cut into equal pieces of at most 50 ms. How many pieces are needed at least?",
+          "number": 6,
+          "hint": "How many times does 50 go into 300?",
+          "why": "300 ÷ 50 = 6."
+        },
+        {
+          "ask": "A web page sorts a very large list, and freezes while it does so. What helps?",
+          "options": [
+            "Sort in a worker, then show the result",
+            "Draw more pictures a second",
+            "Ask people to tap twice"
+          ],
+          "right": 0,
+          "why": [
+            "The main thread stays free for taps and pictures.",
+            "The pictures need the same lane as the sorting. More of them don't make it free.",
+            "Two taps then wait, in place of one."
+          ]
+        },
+        {
+          "ask": "A long script in a web page is cut into ten pieces. What is true?",
+          "options": [
+            "Taps wait less, and the work isn't less",
+            "The work is done ten times as fast",
+            "The pieces all run at the same moment"
+          ],
+          "right": 0,
+          "why": [
+            "The pieces together take as long as before, and a little more with what runs in between.",
+            "The same work has to be done. Only the order changes.",
+            "They still run on one lane, one after the other."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A task runs on a page's main thread from 40 ms to 190 ms. A key is pressed at 60 ms. How many ms does it wait for the end of the task?",
+          "number": 130,
+          "unit": "ms",
+          "hint": "From 60 to 190.",
+          "why": "190 − 60 = 130 ms."
+        },
+        {
+          "ask": "A script of 400 ms is cut into 20 equal pieces. How long is each?",
+          "number": 20,
+          "unit": "ms",
+          "hint": "400 shared among 20.",
+          "why": "400 ÷ 20 = 20 ms."
+        },
+        {
+          "ask": "A page should draw a picture every 20 ms. A script blocks it for 160 ms. How many pictures could have been drawn in that time?",
+          "number": 8,
+          "hint": "How many times does 20 go into 160?",
+          "why": "160 ÷ 20 = 8."
+        },
+        {
+          "ask": "Why can't a worker in a web page write its result into the page itself?",
+          "options": [
+            "Only the main thread may change the page's tree",
+            "A worker can't calculate",
+            "A worker runs on the server"
+          ],
+          "right": 0,
+          "why": [
+            "So two lanes never change the same element at once. The worker sends a message.",
+            "Calculating is what it is for.",
+            "It runs on your device, beside the page."
+          ]
+        },
+        {
+          "ask": "A web page has one script of 200 ms. Another has 20 scripts of 10 ms with breaks between them. Which one answers a tap sooner, at worst?",
+          "options": [
+            "The one with 20 short scripts",
+            "The one with one long script",
+            "Both alike, as the work is the same"
+          ],
+          "right": 0,
+          "why": [
+            "A tap waits for about one short script at most.",
+            "There a tap may have to wait for nearly 200 ms.",
+            "The work is the same, but the longest wait isn't."
+          ]
+        },
+        {
+          "ask": "What does the event loop of a browser do?",
+          "options": [
+            "It takes one waiting task after the other",
+            "It repeats the page's last tap",
+            "It loads the page again and again"
+          ],
+          "right": 0,
+          "why": [
+            "Each runs to its end, then the next gets its turn.",
+            "A tap is handled once.",
+            "The loop goes round the tasks in a page, not round the page."
+          ]
+        }
+      ],
+      "keep": "A page does most of its work on one lane. Short pieces let taps and pictures through, and a worker keeps the lane free.",
+      "sources": [
+        "WHATWG, HTML Standard: section 8.1.7, Event loops",
+        "W3C Web Incubator Community Group: Long Tasks API, sections 1 and 2",
+        "web.dev: Optimize long tasks",
+        "MDN Web Docs: Using Web Workers"
+      ]
+    },
+    {
+      "id": "browser-jump",
+      "title": "What makes a page jump",
+      "about": "A late picture pushes a button from under the finger",
+      "minutes": 4,
+      "plain": "Layout shift",
+      "also": [
+        "page jumps while loading",
+        "cls",
+        "cumulative layout shift",
+        "image width and height",
+        "aspect-ratio",
+        "tapped the wrong button",
+        "content moves",
+        "lazy loading"
+      ],
+      "needs": [
+        "browser-sizes"
+      ],
+      "guess": {
+        "ask": "You want to tap a button, and in that moment the page jumps. What may have happened?",
+        "options": [
+          "Something above it arrived and took up room",
+          "The screen felt the finger in the wrong place",
+          "The page was sent in the wrong order on purpose"
+        ],
+        "right": 0,
+        "then": "A picture, an ad or a font came late. If the page had kept no room for it, everything below was pushed down."
+      },
+      "move": {
+        "visual": "computers-browser-jump",
+        "say": "A page opens, and its [b:picture] comes 1.2 seconds later. A [a:finger] is on its way to **Keep**. Pull the [e:time] on, and the [b:picture] up or down.",
+        "tasks": [
+          {
+            "check": "jump",
+            "ask": "Leave the picture above the buttons, and pull the time on until it is there.",
+            "done": "The picture needed room and pushed the buttons down. The finger hasn't moved, but under it there is now **Delete**."
+          },
+          {
+            "check": "low",
+            "ask": "Leave **Size not given**. Put the picture where it pushes neither button when it comes.",
+            "done": "What comes late pushes only what stands below it. At the bottom there is nothing below."
+          },
+          {
+            "check": "room",
+            "ask": "Put the picture above the buttons again, and choose **Size given**. Look at the page before the picture is there, and then with it.",
+            "done": "The room was kept from the start. The picture fills it, and nothing else moves."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The text of a page comes first, its pictures after it. For a picture that isn't there yet, and whose size isn't named, a browser keeps little or no room. When it arrives, the heights are worked out again, as in \"[[browser-sizes]]\", and all that is below moves down. This is a **layout shift**.",
+          "The cure is to tell the browser beforehand. With `width` and `height` in the tag it knows the shape of the picture, and keeps the right room for any width of the page.",
+          "The same is true of ads, films and everything that a program puts in later: keep room for it, or put it below what people are reading. A change that follows at once from your own tap is another matter: you expect it."
+        ],
+        "code": [
+          "<img src=\"boat.jpg\" alt=\"A boat\"",
+          "     width=\"800\" height=\"400\">"
+        ],
+        "terms": [
+          [
+            "Layout shift",
+            "Something on a page that can be seen changes its place without anybody having asked for it"
+          ]
+        ],
+        "more": [
+          "The page, its sizes and the 1.2 seconds are chosen. If the page's style sets a different width for the picture, it also needs `height: auto`, or the shape is lost.",
+          "There is a measure for this, **cumulative layout shift**. It counts how much of the screen moves, and how far. Text can shift too, when a page's own font arrives late. Browsers can also hold the place you are reading, if the shift happens further up, out of sight."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A page has no room kept for a picture. It arrives, 180 px tall, with 12 px of space below it. By how many px does the text under it move down?",
+          "number": 192,
+          "unit": "px",
+          "hint": "The space belongs to it.",
+          "why": "180 + 12 = 192 px."
+        },
+        {
+          "ask": "The tag of a picture says `width=\"800\" height=\"400\"`. On a phone the picture is 300 px wide, and keeps its shape. How many px of height does the browser keep for it?",
+          "number": 150,
+          "unit": "px",
+          "hint": "What part of the width is the height?",
+          "why": "400 is half of 800, so 300 ÷ 2 = 150 px."
+        },
+        {
+          "ask": "An ad sometimes comes and sometimes doesn't. It stands above the text. What keeps the page from jumping?",
+          "options": [
+            "Room for it that stays, with or without an ad",
+            "Room for it that closes when no ad comes",
+            "A faster computer for the reader"
+          ],
+          "right": 0,
+          "why": [
+            "So the text has the same place in both cases.",
+            "When the room closes, the text moves up. That is a jump too.",
+            "The ad may come sooner then, but the text still moves when it does."
+          ]
+        },
+        {
+          "ask": "You tap \"Show more\" on a web page, and at once a text opens and pushes the rest down. Why is this hardly annoying?",
+          "options": [
+            "You asked for it",
+            "Nothing has moved",
+            "The text was short"
+          ],
+          "right": 0,
+          "why": [
+            "It follows from your tap, and you expect it.",
+            "The rest did move. But you knew why.",
+            "A long one is also fine if you have asked for it."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A picture is 1200 wide and 900 tall. On a web page it is shown 400 px wide, in the same shape. How many px tall is it?",
+          "number": 300,
+          "unit": "px",
+          "hint": "It is a third as wide.",
+          "why": "1200 ÷ 400 = 3, and 900 ÷ 3 = 300 px."
+        },
+        {
+          "ask": "On a web page two pictures come late above a button, one 120 px and one 90 px tall. No room was kept. By how many px does the button move altogether?",
+          "number": 210,
+          "unit": "px",
+          "hint": "Each pushes by its own height.",
+          "why": "120 + 90 = 210 px, leaving out any space around them."
+        },
+        {
+          "ask": "A picture comes late, and its size wasn't named. Which part of the page moves?",
+          "options": [
+            "What stands below it",
+            "What stands above it",
+            "The whole page"
+          ],
+          "right": 0,
+          "why": [
+            "It begins further down, because the picture now takes up room.",
+            "That has its place already, and nothing pushes it.",
+            "Only what comes after the picture is pushed."
+          ]
+        },
+        {
+          "ask": "Why does naming `width` and `height` help, though the picture is shown in a different size on each phone?",
+          "options": [
+            "The browser takes the shape from them",
+            "The picture is then sent sooner",
+            "Phones then show it in that size"
+          ],
+          "right": 0,
+          "why": [
+            "From the shape and the width on this phone it works out the height.",
+            "It takes as long as before. But the room is there from the start.",
+            "A rule in CSS can make it smaller. The shape still holds."
+          ]
+        },
+        {
+          "ask": "A news page puts a line with the latest news at the top, while people are reading. What is better?",
+          "options": [
+            "A button \"Show latest\" that puts it in",
+            "Put it in, but more slowly",
+            "Put it in twice, so nobody misses it"
+          ],
+          "right": 0,
+          "why": [
+            "Then the page moves when the reader wants it to.",
+            "The text still moves from under the eyes, only for longer.",
+            "Then the text moves down by twice as much."
+          ]
+        },
+        {
+          "ask": "A page comes with its own font, which arrives late. Why can the text jump?",
+          "options": [
+            "Its letters have other widths, so lines break elsewhere",
+            "The words are sent again with the font",
+            "A font has to stand at the top of the page"
+          ],
+          "right": 0,
+          "why": [
+            "With more or fewer lines the text has a different height.",
+            "The words are there already. Only their shapes change.",
+            "A font has no place on the page. It is only used for the letters."
+          ]
+        }
+      ],
+      "keep": "What comes late pushes down what is below it. Name its size beforehand, and its room is kept.",
+      "sources": [
+        "web.dev: Optimize Cumulative Layout Shift",
+        "WHATWG, HTML Standard: sections 15.2 and 15.4.3, on width and height of images",
+        "MDN Web Docs: Multimedia: images, on width and height"
+      ]
+    }
+  ]
+}
