@@ -1,0 +1,545 @@
+{
+  "id": "dns",
+  "title": "Names",
+  "about": "Who answers for a name, how long an answer is kept, and how one knows that it is true",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "dns-cut",
+      "title": "Where the tree of names is cut",
+      "about": "Pull scissors onto a line, and count who has to be asked",
+      "minutes": 5,
+      "plain": "DNS zones and delegation",
+      "also": ["subdomain", "dns zone", "ns record", "delegate a subdomain", "authoritative server", "glue record", "nameserver", "root server"],
+      "needs": ["name-to-address"],
+      "guess": {
+        "ask": "`api.shop.example.org` has three dots. A resolver that remembers nothing looks it up, from the root down. How many servers does it have to ask?",
+        "options": ["Three, one for each dot", "Four, one for each word", "It depends on the owners"],
+        "right": 2,
+        "then": "A dot is only a place where an owner can cut the tree. Where it isn't cut, the same server answers for the names above and below."
+      },
+      "move": {
+        "visual": "computers-dns-cut",
+        "say": "Each patch of color is a **zone**: its names are kept by the same servers. The numbers show who is asked for [e:api.shop.example.org]. Pull the [e:scissors] onto a line to cut it, or to join it again.",
+        "tasks": [
+          { "check": "shop", "ask": "Give shop servers of its own: cut the line above it.", "done": "shop has left the zone of example.org, with the names below it. The servers of example.org now know only whom to ask for them." },
+          { "check": "five", "ask": "Cut so that five servers have to be asked for api.shop.example.org.", "done": "Each cut on the way is one more server to ask. A cut can be made at any dot." },
+          { "check": "three", "ask": "Let it be found with three again.", "done": "The name still has three dots. But the servers of example.org keep all of it now, down to api." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The names form a tree, and the tree is cut into **zones**. A zone is what one owner keeps on the same servers. Where a line is cut, the upper zone has only a note: \"for everything below, ask these servers\". That is called a **delegation**.",
+          "So the root doesn't know example.org. It knows who keeps .org, and the servers of .org know who keeps example.org. Nobody has to have the whole list, and each owner can change their own part without asking.",
+          "A dot in a name is a place where a cut **can** be. An owner can also keep all names below in one zone."
+        ],
+        "terms": [
+          ["Zone", "A part of the tree of names that is kept together by the same servers"],
+          ["Delegation", "The note in the upper zone that says which servers keep the lower one"]
+        ],
+        "more": [
+          "Each server here stands for a group with the same content, so the zone still answers when one of them fails. The servers of a zone often have names in that zone, such as ns1.example.org. To find them, you would have to ask them first. So .org gives their addresses along with the note, as **glue**.",
+          "You can tap another name to see its way. A resolver begins at the root only when it remembers nothing, see \"[[dns-remember]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A zone is cut at .org, at example.org and at lab.example.org. A resolver remembers nothing. How many servers does it ask for `sensor.lab.example.org`?",
+          "number": 4,
+          "hint": "The root is asked first. Then count the cuts on the way.",
+          "why": "The root, .org, example.org and lab.example.org: 4. The last one knows sensor."
+        },
+        {
+          "ask": "The owner of example.org wants to add the name `wiki.example.org`. Who has to do something?",
+          "options": ["Only the owner, in their own zone", "The owner and the keepers of .org", "The keepers of the root"],
+          "right": 0,
+          "why": ["The name lies in the zone of example.org. Nothing changes above it.", "In .org it only says who keeps example.org, and that stays.", "The root only knows the endings."]
+        },
+        {
+          "ask": "Another department is to look after all names below `lab.example.org` by itself, on servers of its own. What has to be done in the zone of example.org?",
+          "options": ["Enter all names of the lab", "Enter which servers keep lab.example.org", "Nothing at all"],
+          "right": 1,
+          "why": ["Then they would be kept here, and not by the department.", "That is the delegation. From there on the department decides.", "Without the note nobody would find the servers of the lab."]
+        },
+        {
+          "ask": "All servers of example.org fail. `www.example.org` can't be looked up any more. What about `www.example.net`, whose servers run?",
+          "options": ["It fails too", "It works as before", "It works, but slower"],
+          "right": 1,
+          "why": ["Its way goes over .net to other servers.", "The two zones have nothing to do with each other.", "No server on its way is missing."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The tree can be cut at each dot. How many such places does `a.b.example.org` have between its words?",
+          "number": 3,
+          "hint": "Count the dots between the words.",
+          "why": "a.b, b.example and example.org: 3 dots. Whether there is a cut at each is another question."
+        },
+        {
+          "ask": "A zone is cut at .org and at example.org, and nowhere else. A resolver remembers nothing. How many servers does it ask for `one.two.three.example.org`?",
+          "number": 3,
+          "hint": "Where are cuts on the way down?",
+          "why": "The root, .org and example.org: 3. The servers of example.org keep the names below as well."
+        },
+        {
+          "ask": "A resolver still remembers the servers of example.org. Below that, only shop.example.org is a zone of its own. How many servers does it have to ask for `img.shop.example.org`?",
+          "number": 2,
+          "hint": "It can begin at example.org. Where does it have to go from there?",
+          "why": "example.org tells it the servers of shop, and those know img: 2."
+        },
+        {
+          "ask": "What does a root server answer to the question for `www.example.org`?",
+          "options": ["The address of www.example.org", "Which servers keep .org", "That there is no such name"],
+          "right": 1,
+          "why": ["It doesn't know it. That is kept two zones further down.", "It names the servers to ask next.", "It can't know that. It knows only the endings."]
+        },
+        {
+          "ask": "The servers of example.org are called ns1.example.org and ns2.example.org. Why does .org give their addresses along with their names?",
+          "options": ["To find them by name, you would have to ask them first", "Their addresses change every day", "The addresses are secret"],
+          "right": 0,
+          "why": ["A name that only these servers know can't help to find them. So the addresses are sent along.", "Then the note would be out of date every day.", "They are public. Every resolver gets them."]
+        },
+        {
+          "ask": "Which sentence is right?",
+          "options": ["Each dot in a name leads to another server", "A name with more dots always takes longer to look up", "One zone can hold names with more dots and fewer dots"],
+          "right": 2,
+          "why": ["Only where the tree is cut.", "Without another cut the same servers answer.", "The zone of example.org can hold www as well as api.shop."]
+        }
+      ],
+      "keep": "A dot is where the tree of names can be cut. Each cut hands the names below to other servers.",
+      "sources": ["RFC 1034: Domain Names, Concepts and Facilities, section 4.2", "RFC 9499: DNS Terminology (zone, zone cut, delegation, glue records)"]
+    },
+    {
+      "id": "dns-remember",
+      "title": "Remembered for a while",
+      "about": "Pull how long an answer is kept, and see who still asks",
+      "minutes": 4,
+      "plain": "DNS cache and TTL",
+      "also": ["ttl", "time to live", "dns cache", "flush dns", "caching resolver", "negative caching", "nxdomain"],
+      "needs": ["name-to-address"],
+      "guess": {
+        "ask": "An answer may be kept for 30 minutes. Your resolver fetched it 20 minutes ago, when you opened a page. Now you open the page again. For how long may the resolver still keep the address?",
+        "options": ["30 minutes, as it was used again", "10 minutes", "Until you close the page"],
+        "right": 1,
+        "then": "The time runs from the moment the answer came from the site's server. Using it doesn't make it longer."
+      },
+      "move": {
+        "visual": "computers-dns-remember",
+        "say": "Twenty people ask one resolver for the same name within an hour. Pull the [b:bar] to set how long an answer may be kept. You can pull [e:yourself] too.",
+        "tasks": [
+          { "check": "three", "ask": "Pull the [b:bar] until the site's server is asked only 3 times.", "done": "Twenty questions, and 17 were answered from memory. The [d:first one] after a bar has run out goes to the server, and its answer serves those who come after." },
+          { "check": "left", "ask": "Keep at least 10 minutes. Pull [e:yourself] to where the answer has 2 minutes left or less.", "done": "You got the answer from memory, with what was left of its time. Your question didn't make the bar longer." },
+          { "check": "short", "ask": "Now pull the bar so short that the server gets 15 questions or more.", "done": "A short time means that a change is seen soon. The price is more questions to the server, and more people who wait for it." }
+        ]
+      },
+      "name": {
+        "text": [
+          "With each answer comes a number of seconds, the **TTL**. For that long the resolver may keep a copy. Within that time it answers from memory, for everyone who asks it.",
+          "The time [b:runs down] from the moment the answer came from the server. Whoever asks later gets the rest of it. At zero the copy has run out, and the [d:next question] goes to the server again.",
+          "The owner of the name chooses the number. However many people ask, one resolver needs to ask the server only once in that time."
+        ],
+        "formula": "\\d{\\text{questions in an hour}} \\le \\frac{\\text{60 min}}{\\b{\\text{TTL}}} + 1",
+        "terms": [
+          ["TTL", "Time to live: how long an answer may be kept, in seconds"],
+          ["Cache", "A store of copies, so that they needn't be fetched again"]
+        ],
+        "more": [
+          "The times of the questions are invented. Your phone and your browser may keep answers as well. Some resolvers have limits of their own for very long times. Some fetch a popular answer again shortly before it runs out, or give out an old one for a while when the servers can't be reached.",
+          "\"There is no such name\" is an answer that is remembered too, for a time that the zone sets. If you ask for a name before it is entered, you may hear for a while that it doesn't exist."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "An answer comes at 10:00 and may be kept for 3600 seconds. Someone asks the same resolver at 10:45. For how many more minutes may this copy be kept?",
+          "number": 15,
+          "unit": "minutes",
+          "hint": "3600 seconds are 60 minutes. How many of them are gone?",
+          "why": "60 − 45 = 15 minutes."
+        },
+        {
+          "ask": "A name has a TTL of 300 seconds, and a resolver is asked for it all day, many times a minute. About how many questions an hour reach the name's server from this resolver?",
+          "number": 12,
+          "hint": "How many times does 300 go into 3600?",
+          "why": "3600 ÷ 300 = 12. All others are answered from memory."
+        },
+        {
+          "ask": "You try `new.example.org`, and it doesn't exist. Two minutes later the owner enters it. Your resolver still says that it doesn't exist. Why?",
+          "options": ["It remembers that answer too, for a while", "The name was entered wrongly", "It asks only once a day"],
+          "right": 0,
+          "why": ["\"No such name\" is kept like an address, for a time that the zone sets.", "Then others wouldn't find it either. Here it is only too early.", "It asks again as soon as the copy has run out."]
+        },
+        {
+          "ask": "An owner sets the TTL from one day to one minute and leaves it so. What follows?",
+          "options": ["Pages load faster", "The server gets more questions, and changes show sooner", "Nobody can remember the address any more"],
+          "right": 1,
+          "why": ["Rather a little slower, as more people have to wait for the server's answer.", "Each resolver may ask again after a minute.", "For one minute it may still be kept."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many hours are 86\u00a0400 seconds, a common TTL?",
+          "number": 24,
+          "unit": "hours",
+          "hint": "An hour has 3600 seconds.",
+          "why": "86\u00a0400 ÷ 3600 = 24."
+        },
+        {
+          "ask": "An answer may be kept for 10 minutes. A resolver that has no copy yet is asked for it at minute 0, 4, 9, 12 and 25. How many times does it have to ask the name's server?",
+          "number": 3,
+          "hint": "The copy from minute 0 lasts until minute 10. When is the next one fetched?",
+          "why": "Minute 0, then minute 12, whose copy lasts until 22, then minute 25: 3."
+        },
+        {
+          "ask": "A resolver hands you an answer with 120 seconds left. The owner has set 600 seconds. How many minutes ago did the resolver fetch it?",
+          "number": 8,
+          "unit": "minutes",
+          "hint": "How many seconds are gone already?",
+          "why": "600 − 120 = 480 seconds, and 480 ÷ 60 = 8."
+        },
+        {
+          "ask": "Two people use two different resolvers and open the same site for the first time, one after the other. Does the copy that the first resolver keeps help the second person?",
+          "options": ["Yes, all resolvers share one memory", "No, each resolver remembers for itself", "Only if both are in the same city"],
+          "right": 1,
+          "why": ["There is no common store.", "A copy helps only those who ask the same resolver.", "The place doesn't matter, only which resolver is asked."]
+        },
+        {
+          "ask": "Who decides how long the address of `www.example.org` may be kept?",
+          "options": ["The one who keeps the zone example.org", "The person who asks", "The root servers"],
+          "right": 0,
+          "why": ["The TTL stands beside the address in the zone.", "A copy can be thrown away sooner, but the time comes with the answer.", "They only know who keeps the endings."]
+        },
+        {
+          "ask": "A resolver serves 5000 people who all open the same site within one TTL. How many questions for the address reach the site's name server?",
+          "options": ["5000 questions", "One question", "None"],
+          "right": 1,
+          "why": ["The resolver answers all but the first from memory.", "The first one is passed on, and its answer serves the others.", "Somebody has to be the first after the copy has run out."]
+        }
+      ],
+      "keep": "An answer may be kept for the time its owner sets. That time runs down from the start, and using the answer doesn't renew it.",
+      "sources": ["RFC 1034, section 3.6 (TTL)", "RFC 2308: Negative Caching of DNS Queries, section 5", "RFC 2181, section 8, and RFC 8767, section 4 (limits, and old answers when servers can't be reached)"]
+    },
+    {
+      "id": "dns-kinds",
+      "title": "One name, many kinds of records",
+      "about": "Move the pages to another computer, and leave the email",
+      "minutes": 5,
+      "plain": "A, AAAA, CNAME and MX records",
+      "also": ["mx record", "cname", "a record", "aaaa record", "txt record", "alias", "email for my domain", "point a domain to a server", "dns records"],
+      "needs": ["name-to-address"],
+      "guess": {
+        "ask": "Your pages and your email both use example.org. You move the pages to another computer. What happens to the email?",
+        "options": ["It goes to the new computer too", "It goes where it went before", "It comes back to the senders"],
+        "right": 1,
+        "then": "A browser and a mail server ask for the same name, but for different kinds of records. You changed only one of them."
+      },
+      "move": {
+        "visual": "computers-dns-kinds",
+        "say": "Three names of one owner. [a:Pages] and [b:email] have lines of their own to the computers. Pull the round points. The owner's list below changes with them.",
+        "tasks": [
+          { "check": "move", "ask": "Move the pages: pull the point of **example.org** to .20, and leave the others.", "done": "www came along, as it is only another name for example.org. The email still goes to .25: whoever sends one asks for **MX**." },
+          { "check": "own", "ask": "Pull the point of **www** straight to a computer that example.org isn't at.", "done": "www has an address of its own now, and its record became an **A**. From now on it has to be changed by itself." },
+          { "check": "letters", "ask": "Send the email to .20 as well.", "done": "**MX** names no address, but another name: mail. So its line stayed, and only the address of mail changed." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A name can have several **records**, and each has a kind. Whoever asks says which kind is wanted. A browser asks for an address, a mail server for the computer that takes the email.",
+          "**A** is an IPv4 address, **AAAA** an IPv6 address. **CNAME** says: this is only another name, look there. So one change is enough for both. **MX** says which computer takes the [b:email], by its name.",
+          "There are more kinds: **NS** for the servers of a zone, **TXT** for any text, for example a proof that the name is yours."
+        ],
+        "terms": [
+          ["Record", "One line of a zone: a name, a kind and a value"],
+          ["CNAME", "Canonical name: says that this name is another name for that one"],
+          ["MX", "Mail exchange: which computer takes the email for a name"]
+        ],
+        "more": [
+          "The 10 before the mail server is its rank. With several MX records a sender tries the one with the lowest number first, and the others when that fails. Without any MX record the address of the name itself is used.",
+          "A name with a CNAME can have no other records beside it, so example.org itself can't have one: it needs its NS records. And an MX must not point to a name that is a CNAME."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A zone has these records. At which address does a browser end up for `www`?",
+          "code": ["example.org  A      192.0.2.10", "www          CNAME  example.org", "example.org  MX 10  mail", "mail         A      192.0.2.25"],
+          "options": ["192.0.2.10", "192.0.2.25", "None, www has no address"],
+          "right": 0,
+          "why": ["CNAME leads to example.org, and that has the A record 192.0.2.10.", "That is where email goes.", "It has one by way of the other name."]
+        },
+        {
+          "ask": "A mail provider tells you to enter its server for your domain. Which kind of record do you need?",
+          "options": ["A", "MX", "CNAME"],
+          "right": 1,
+          "why": ["It would change where your pages are found.", "It says who takes the email for your name, and leaves the pages alone.", "It would make your whole domain another name for theirs."]
+        },
+        {
+          "ask": "Six names are CNAMEs for `example.org`. The computer gets another address. How many records does the owner have to change?",
+          "number": 1,
+          "hint": "Where does the address stand?",
+          "why": "Only the A record of example.org. The six names point to it, and not to the address."
+        },
+        {
+          "ask": "A domain has two mail servers: MX 10 is `mx1`, and MX 20 is `mx2`. Both run. Which one does a sender try first?",
+          "options": ["mx1", "mx2", "Both at once"],
+          "right": 0,
+          "why": ["The lower number comes first.", "It is tried when the first one can't be reached.", "An email is given to one of them."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Four names each have an A record with the same address, and no CNAME is used. The computer gets a new address. How many records have to be changed?",
+          "number": 4,
+          "hint": "Each of the records has the old address in it.",
+          "why": "All 4. With CNAMEs to one name it would have been 1."
+        },
+        {
+          "ask": "`blog` is a CNAME for `www`, and `www` is a CNAME for `example.org`, which has an A record. How many records are read on the way from `blog` to the address?",
+          "number": 3,
+          "hint": "Count each step, the address too.",
+          "why": "blog to www, www to example.org, example.org to the address: 3."
+        },
+        {
+          "ask": "A domain has three mail servers with the numbers 30, 10 and 20. The one that is first in turn doesn't answer. Which number is tried next?",
+          "number": 20,
+          "hint": "The lowest number comes first.",
+          "why": "10 is first in turn. When it fails, 20 is tried."
+        },
+        {
+          "ask": "A computer should be reachable over IPv4 and IPv6 under one name. What does the name need?",
+          "options": ["One A record and one AAAA record", "Two CNAME records", "An MX record"],
+          "right": 0,
+          "why": ["A is for the IPv4 address, AAAA for the IPv6 address. Both may stand at one name.", "A name can have only one CNAME, and it gives no address.", "That is for email."]
+        },
+        {
+          "ask": "A service asks you to enter a certain text in your zone. What does that prove?",
+          "options": ["That your computer is fast enough", "That you can change the records of this name", "Which email you get"],
+          "right": 1,
+          "why": ["The text says nothing about a computer.", "Only who looks after the zone can enter it. So it is a proof.", "A record doesn't show what is in your mailbox."]
+        },
+        {
+          "ask": "You delete the MX record by mistake and leave everything else. What still works?",
+          "options": ["The pages", "Nothing, the name is gone", "Only the email"],
+          "right": 0,
+          "why": ["Browsers ask for addresses, and those are still there.", "A name can lose one record and keep the others.", "It is the email that loses its way."]
+        }
+      ],
+      "keep": "One name has records of different kinds. Pages and email use different ones, so each can move alone.",
+      "sources": ["RFC 1034, section 3.6", "RFC 2181: Clarifications to the DNS Specification, section 10", "RFC 5321: Simple Mail Transfer Protocol, section 5.1", "RFC 3596: DNS Extensions to Support IP Version 6, section 2"]
+    },
+    {
+      "id": "dns-change",
+      "title": "Why a change takes time",
+      "about": "Pull time past a change, and plan it a day ahead",
+      "minutes": 5,
+      "plain": "DNS propagation",
+      "also": ["dns propagation", "change nameserver how long", "domain moved still old site", "lower the ttl", "24 to 48 hours", "migrate a website"],
+      "needs": ["dns-remember"],
+      "guess": {
+        "ask": "You change the address of your site. Some people find the new one at once, others only the next day. What takes so long?",
+        "options": ["The new address travels slowly from server to server", "Old copies are kept until their time runs out", "Somebody has to approve it first"],
+        "right": 1,
+        "then": "Nobody sends the change around. It is in one place at once, and each resolver comes for it when its own copy has run out."
+      },
+      "move": {
+        "visual": "computers-dns-change",
+        "say": "24 resolvers, each with a copy of an address. The slice is the time a copy has left. At hour 0 the address changes. A check mark shows a copy of the [d:new one]. Pull [e:now] along the time.",
+        "tasks": [
+          { "check": "half", "ask": "Pull [e:now] ahead until about half of them have the new address.", "done": "They aren't told. Each copy runs out at its own moment, and then the new address is fetched." },
+          { "check": "all", "ask": "Go on until all have it. Leave the lower point at hour 0.", "done": "It took as long as an answer may be kept, 24 hours here. No old copy may be kept longer." },
+          { "check": "plan", "ask": "Plan it better. Pull the lower point to let answers be kept for only 1 hour, early enough. Then all should have the new address 1 hour after the change.", "done": "The short time has to be set about a day ahead. Copies that still said 24 hours had to run out first." }
+        ]
+      },
+      "name": {
+        "text": [
+          "People say that a change \"spreads\" through the DNS. But nothing is sent around. The owner's servers have the new address almost at once. Elsewhere there are copies, and each is used until its time is over.",
+          "So the longest wait is the **TTL that the old answer had**. Lowering it at the moment of the change helps nobody: the old copies were given out with the old time.",
+          "A planned move has three steps. Lower the TTL, and wait as long as the old one was. Change the address. Raise the TTL again when all is well."
+        ],
+        "formula": "\\text{longest wait} = \\b{\\text{the old TTL}}",
+        "terms": [
+          ["TTL", "How long an answer may be kept"],
+          ["Propagation", "The common word for the time until the last old copy has run out"]
+        ],
+        "more": [
+          "In the drawing each resolver asks again as soon as its copy has run out, as busy ones nearly do. The moments are spread evenly over a day. Some programs keep an address longer than they should, and some resolvers use an old copy for a while when the servers can't be reached.",
+          "Keep the old computer running until the wait is over, or those with an old copy find nothing. A move to other name servers can take longer, as the note in the zone above has a TTL of its own."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The TTL of a name has been 4 hours. At 10:00 the owner lowers it to 5 minutes. By what full hour of the day (0 to 23) have all copies with the old time run out?",
+          "number": 14,
+          "hint": "A copy may have been fetched right before 10:00. How long does it last?",
+          "why": "It may be kept for 4 hours: 10 + 4 = 14. From 14:00 on every copy has the short time."
+        },
+        {
+          "ask": "The TTL is 24 hours. An owner changes the address, and in the same minute sets the TTL to 5 minutes. How long may a resolver still give out the old address?",
+          "options": ["5 minutes", "24 hours", "Forever"],
+          "right": 1,
+          "why": ["The old copies don't know about that. They came with 24 hours.", "Its copy may have been fetched right before the change.", "A copy has an end: when its time is over, the resolver asks again."],
+          "fixed": true
+        },
+        {
+          "ask": "During a move the old and the new computer both show the page for a while. Why is that wise?",
+          "options": ["Two computers are faster than one", "Some visitors still come by the old address", "The old one has to send its address to the new one"],
+          "right": 1,
+          "why": ["Visitors don't choose between them.", "Until the last old copy has run out, both addresses are in use.", "The owner enters the address in the zone."]
+        },
+        {
+          "ask": "A friend already sees the new page, you still see the old one. What does your friend have?",
+          "options": ["A resolver without an old copy", "A faster connection", "A newer phone"],
+          "right": 0,
+          "why": ["It fetched the address after the change. Yours still has a copy from before.", "Speed doesn't change which address is given.", "The copy is what counts, not the phone's age."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "An answer with a TTL of 6 hours was fetched 2 hours before a change. How many hours after the change does this copy run out?",
+          "number": 4,
+          "unit": "hours",
+          "hint": "How much of its time was gone at the change?",
+          "why": "6 − 2 = 4 hours."
+        },
+        {
+          "ask": "The TTL is 12 hours, and many busy resolvers fetched their copies at moments spread evenly. What percentage of them have the new address 3 hours after a change?",
+          "number": 25,
+          "unit": "%",
+          "hint": "In each hour the same share of the copies runs out.",
+          "why": "3 ÷ 12 = 0.25, so 25%."
+        },
+        {
+          "ask": "You want to move a site on Friday at 12:00 so that nobody has an old copy for more than 10 minutes. The TTL is 48 hours now. How many hours before, at the latest, do you lower it?",
+          "number": 48,
+          "unit": "hours",
+          "hint": "The copies with the long time have to be gone by Friday noon.",
+          "why": "A copy fetched right before you lower it lasts 48 hours. So on Wednesday at 12:00."
+        },
+        {
+          "ask": "Why not leave the TTL at one minute all the time?",
+          "options": ["It isn't allowed", "Resolvers would ask far more than needed", "The address would change each minute"],
+          "right": 1,
+          "why": ["Short times are allowed.", "More questions, more waiting, and a failure of the name servers is felt sooner.", "The TTL says how long a copy is kept. It doesn't change the address."]
+        },
+        {
+          "ask": "What does it mean when people say \"the change has to propagate\"?",
+          "options": ["Servers pass the change on to their neighbors", "Copies of the old answer have to run out", "The root servers have to load it"],
+          "right": 1,
+          "why": ["Resolvers don't tell each other anything.", "Then each resolver fetches the new answer by itself.", "They don't know the address at all."]
+        },
+        {
+          "ask": "A resolver has never been asked for your site. You change the address, and a minute later somebody asks it. What does it answer?",
+          "options": ["The old address", "The new address", "Both"],
+          "right": 1,
+          "why": ["It has no copy of it.", "It has nothing in its memory, so it asks your servers, and they have the new one.", "Only the new one is in the zone."]
+        }
+      ],
+      "keep": "A change isn't sent around. Old copies run out, each in its own time, so lower the TTL well before.",
+      "sources": ["RFC 1034, section 3.6 (the TTL can be reduced prior to a change)", "RFC 9499: DNS Terminology"]
+    },
+    {
+      "id": "dns-signed",
+      "title": "An answer with a signature",
+      "about": "Change one number in a chain of keys, and make it hold again",
+      "minutes": 5,
+      "plain": "DNSSEC",
+      "also": ["dnssec", "ds record", "dnskey", "rrsig", "trust anchor", "dns spoofing", "cache poisoning", "servfail", "chain of trust"],
+      "needs": ["dns-cut"],
+      "guess": {
+        "ask": "An answer comes back: \"www.example.org is 192.0.2.10\". It passed through many hands. How can a resolver be sure that nobody changed it?",
+        "options": ["It asks twice and compares", "The answer is signed, and the zone above vouches for the key", "It checks whether the page looks right"],
+        "right": 1,
+        "then": "Whoever changes the answer can't make the signature that fits it. And the key that checks it is named one level higher, up to the root."
+      },
+      "move": {
+        "visual": "computers-dns-signed",
+        "say": "A resolver checks the chain from the root down to the answer. Pull the numbers sideways: the [b:key that .org names], the [a:key of example.org] and the [e:address].",
+        "tasks": [
+          { "check": "changed", "ask": "An answer is changed on the way: pull the [e:address] to another number, and sign nothing.", "done": "The signature was made for another address, so it doesn't fit. The resolver throws the answer away and reports an error." },
+          { "check": "other", "ask": "Now somebody signs the changed address with another key: pull the [a:key of example.org] to another number, then press **Sign with this key**.", "done": "The signature fits now. But .org names another key for example.org, so the chain is open one level higher. A key that .org doesn't name is no help." },
+          { "check": "again", "ask": "You are the owner, and the address may change. Make the chain hold for the address that is there now.", "done": "It holds when .org names the same key that has signed. The owner can do both. Somebody on the way can't." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each zone that takes part has a pair of keys. With the secret one its owner **signs** the answers, and with the public one everybody can check them. That is **DNSSEC**.",
+          "But whose key is it? The zone above says so: .org has the [b:fingerprint] of example.org's key, and signs that. The root does the same for .org. The root's key is the only one that a resolver has to know from the start.",
+          "So one false number opens the chain. To forge an answer, somebody would need the secret key of the zone, or of one above it."
+        ],
+        "terms": [
+          ["Signature", "A number made from a text with a secret key. The public key shows whether it fits the text"],
+          ["Fingerprint", "A short number made from a key. In the DNS it stands in the DS record of the zone above"],
+          ["Trust anchor", "The key that is known from the start: the root's"]
+        ],
+        "more": [
+          "The signatures are real RSA, but with tiny numbers that anyone could break. The number on a key is its fingerprint. What .org and the root say is signed too, which isn't drawn. Many zones have two pairs of keys, and one signs the other.",
+          "DNSSEC hides nothing: answers can be read on the way. Not every zone is signed, and then a resolver can't tell whether an answer was changed. The lock in the browser is another check, for the page itself."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A resolver checks an answer for `www.example.org`. Which key must it have known before, without asking?",
+          "options": ["The key of example.org", "The key of .org", "The key of the root"],
+          "right": 2,
+          "why": ["It gets that one on the way, and .org vouches for it.", "It gets that one on the way, and the root vouches for it.", "The chain has to begin at something that is known already."]
+        },
+        {
+          "ask": "An owner changes the key of example.org and forgets to tell .org. What do resolvers that check do with answers from example.org?",
+          "options": ["They take them, as the signature fits", "They throw them away", "They ask the owner"],
+          "right": 1,
+          "why": ["It fits the new key, but .org still names the old one.", "The chain is open between .org and example.org. The site can't be found until it is put right.", "A resolver has nobody to ask."]
+        },
+        {
+          "ask": "What does DNSSEC protect against?",
+          "options": ["Others seeing which names you look up", "A changed address in an answer", "A server that is down"],
+          "right": 1,
+          "why": ["It encrypts nothing. Other methods are for that.", "A changed answer has no signature that fits.", "A signature doesn't keep a server running."]
+        },
+        {
+          "ask": "A chain goes from the root over .org and example.org to lab.example.org, a zone of its own. How many zones have a key in it?",
+          "number": 4,
+          "hint": "Count the root too.",
+          "why": "The root, .org, example.org and lab.example.org: 4. Each vouches for the next."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A toy signature, much simpler than a real one: the secret key multiplies by 7 and keeps the rest after dividing by 10. The public key multiplies by 3 and keeps the rest after dividing by 10. The text is the number 4. What is the signature?",
+          "number": 8,
+          "hint": "4 · 7 = 28. What is the rest after dividing by 10?",
+          "why": "28 leaves the rest 8. To check it: 8 · 3 = 24 leaves 4, the text again."
+        },
+        {
+          "ask": "A toy signature, much simpler than a real one, is checked like this: multiply the signature by 3 and keep the rest after dividing by 10. The result has to be the text. Which signature from 0 to 9 fits the text 6?",
+          "number": 2,
+          "hint": "Which number times 3 ends in 6?",
+          "why": "2 · 3 = 6, and 6 is the text. Of the ten numbers it is the only one that fits."
+        },
+        {
+          "ask": "A toy signature, much simpler than a real one, is checked like this: multiply it by 3 and keep the rest after dividing by 10. The result is the text. The signature is 9. Which text does it belong to?",
+          "number": 7,
+          "hint": "9 · 3 = 27.",
+          "why": "27 leaves the rest 7. Any other text with this signature is thrown away."
+        },
+        {
+          "ask": "DNSSEC signs the answers of example.org. Where is the fingerprint of its key kept for others to compare?",
+          "options": ["In the zone .org", "In the zone example.org alone", "In your browser"],
+          "right": 0,
+          "why": ["The zone above vouches for the key.", "A key that only vouches for itself proves nothing.", "A browser can't keep a list of all zones."]
+        },
+        {
+          "ask": "Signatures in the DNS have a date after which they aren't valid any more. An owner forgets to sign again in time. What happens?",
+          "options": ["Nothing, the address is still right", "Resolvers that check don't accept the answers any more", "The address is deleted"],
+          "right": 1,
+          "why": ["A resolver can't know that. It goes by the rules.", "An old signature is treated like a false one.", "It still stands in the zone."]
+        },
+        {
+          "ask": "Can somebody who listens on the line read an answer that is signed with DNSSEC?",
+          "options": ["Yes, it is signed but not hidden", "No, it is encrypted", "Only with the root's key"],
+          "right": 0,
+          "why": ["A signature shows who wrote it. It doesn't cover it up.", "Signing and encrypting are two different things.", "No key is needed for reading."]
+        }
+      ],
+      "keep": "Each zone signs its answers, and the zone above vouches for its key, up to the root, whose key a resolver knows from the start.",
+      "sources": ["RFC 4033: DNS Security Introduction and Requirements, sections 2 to 5 and 12", "RFC 4034: Resource Records for the DNS Security Extensions, sections 3 and 5", "IANA: Root zone trust anchors"]
+    }
+  ]
+}
