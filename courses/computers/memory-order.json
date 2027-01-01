@@ -1,0 +1,275 @@
+{
+  "id": "memory-order",
+  "title": "Why memory order matters",
+  "about": "What is fetched when a program reads one number, and what two cores see of each other",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "memory-line",
+      "title": "You ask for one, you get eight",
+      "about": "Stretch a comb of eight reads over the memory",
+      "minutes": 4,
+      "plain": "Cache line",
+      "also": ["cache lines", "64 bytes", "cache miss", "cache hit", "l1 cache", "spatial locality", "stride", "why is a linked list slow", "memory latency"],
+      "needs": ["small-processor"],
+      "until": "2029",
+      "guess": {
+        "ask": "A list has 8000 numbers of 8 bytes. One program reads all of them, another only every eighth. How many trips to the memory does the second one save?",
+        "options": ["About seven of eight", "About half", "None"],
+        "right": 2,
+        "then": "The processor fetches 64 bytes at a time, which is eight of these numbers. Both programs need every one of the 1000 lines."
+      },
+      "move": {
+        "visual": "computers-memory-line",
+        "say": "A program reads 8 numbers, one for each [a:tooth]. Pull the last tooth to spread them, and the [e:lower knob] to move them all. [b:Yellow] is what gets fetched.",
+        "tasks": [
+          { "check": "one", "ask": "Push the comb together until one trip is enough.", "done": "One trip. The other seven numbers came along with the first, as all eight lie in one line." },
+          { "check": "every", "ask": "Stretch the comb until every read is a trip.", "done": "Still 8 reads, and 8 times the trips. In each line, seven of the eight numbers were fetched for nothing." },
+          { "check": "edge", "ask": "Push it together again. Then move it so that eight neighbors need two trips.", "done": "They lie across a border. A line begins at a fixed place, not where your data begins." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The memory is far away for a processor. So it doesn't fetch single numbers from there, but the whole **cache line** around each, 64 bytes on most processors. It keeps the line close by in the **cache**.",
+          "The [c:first read] in a line waits. All others in the same line find their number in the cache: a **hit**. So what is used together should lie together.",
+          "How long is the wait? For one processor, a paper from 2007 gives about 3 cycles for a number in the nearest cache, and about 240 for one in the memory. A cycle is one tick of its clock. The numbers differ between processors."
+        ],
+        "formula": "\\frac{64 \\text{ bytes}}{8 \\text{ bytes}} = 8 \\text{ numbers in a line}",
+        "terms": [["Cache line", "The piece of memory that is fetched and kept as a whole"], ["Hit", "A read that finds its number in the cache"], ["Miss", "A read that has to wait until its line is fetched"]],
+        "more": [
+          "Here a trip takes as long as 100 reads from the cache. This number is chosen for the drawing. Some processors have lines of 128 bytes, and there are mostly two or three caches, each larger and slower than the one before.",
+          "A processor also guesses. When reads come in equal steps, it fetches the next lines before they are asked for, and so hides a part of the wait. With jumps that it can't guess, as in a linked list that is spread over the memory, each miss costs its full time."
+        ]
+      },
+      "questions": [
+        { "ask": "A line has 64 bytes. How many numbers of 4 bytes are in it?", "number": 16, "hint": "Divide the line by the size of one number.", "why": "64 ÷ 4 = 16." },
+        { "ask": "A program adds up 1000 numbers of 8 bytes that lie one after another, beginning at the start of a line. Lines have 64 bytes. How many lines are fetched?", "number": 125, "hint": "8 numbers lie in one line.", "why": "1000 ÷ 8 = 125 trips for 1000 reads." },
+        { "ask": "A list in which each element says where the next one is lies scattered over the memory. An array has the same numbers side by side. Why is reading the array faster?", "options": ["Its numbers are smaller", "Most of its numbers come along with one before", "The processor reads arrays without the memory"], "right": 1, "why": ["They are the same numbers.", "In the list nearly each element can be a trip of its own, in the array only the first one in each line.", "Both lie in the memory. Only the number of trips differs."] },
+        { "ask": "Eight numbers of 8 bytes lie side by side. Two trips were needed to read them, though a line has room for eight. Why?", "options": ["They begin in the middle of a line", "Each trip brings only half a line", "The first trip is always repeated"], "right": 0, "why": ["Then the border between two lines runs through them.", "A trip brings a whole line.", "A line that was fetched stays in the cache for a while."] }
+      ],
+      "practice": [
+        { "ask": "Lines have 64 bytes. A record of 24 bytes begins at byte 56, and the first byte in the memory is byte 0. How many lines does it lie in?", "number": 2, "hint": "The first line ends with byte 63.", "why": "It goes from byte 56 to byte 79, across the border at 64." },
+        { "ask": "A row of a photo has 4000 pixels of 4 bytes, and begins at the start of a line of 64 bytes. How many lines is it long?", "number": 250, "hint": "How many pixels are in a line?", "why": "16 pixels are in a line, and 4000 ÷ 16 = 250." },
+        { "ask": "In a model each read takes 1 step, and a trip to the memory 100 steps more. 800 numbers are read in a row, 8 to a line, from the start of a line. How many steps is that?", "number": 10800, "hint": "First count the trips.", "why": "800 reads and 100 trips: 800 + 100 · 100 = 10 800." },
+        { "ask": "Numbers of 8 bytes, lines of 64 bytes. A program reads the places 0, 3, 6, 9, 12, 15, 18 and 21. Place 0 is at the start of a line. How many lines are fetched?", "number": 3, "hint": "A new line begins at the places 0, 8, 16 and so on.", "why": "The reads lie in the places 0 to 7, 8 to 15 and 16 to 23: three lines." },
+        { "ask": "A program keeps a million ages as numbers of 8 bytes. What happens if it uses 1 byte for each?", "options": ["Eight times as many ages come with each trip", "Each trip gets eight times as fast", "Nothing, a line stays a line"], "right": 0, "why": ["An age fits into one byte, and 64 of them into a line.", "A trip takes as long as before. There are fewer of them.", "The line stays as large, but more of what is needed fits into it."] },
+        { "ask": "A program reads one byte from the memory, and then the byte beside it. What is most likely for the second one?", "options": ["It takes as long as the first", "It is in the cache already", "It is fetched alone, as it is so small"], "right": 1, "why": ["Only if a border between two lines runs between them.", "It came along in the same line.", "A trip brings a whole line, however small the number is."] }
+      ],
+      "keep": "The processor fetches whole lines of memory, mostly 64 bytes. What is used together should lie together.",
+      "sources": ["Ulrich Drepper, What Every Programmer Should Know About Memory, section 3.2, Cache Operation at High Level", "The Linux Kernel documentation, False Sharing, on lines of 64 bytes or more"]
+    },
+    {
+      "id": "memory-rows",
+      "title": "Along the rows or down the columns?",
+      "about": "Walk through a table, and count the trips",
+      "minutes": 5,
+      "plain": "Row-major order",
+      "also": ["row major", "column major", "loop order", "nested loop slow", "2d array", "cache friendly code", "loop interchange", "temporal locality", "lru cache", "matrix"],
+      "needs": ["memory-line"],
+      "guess": {
+        "ask": "Two programs add up the same large table. One goes row by row, the other column by column. What differs?",
+        "options": ["The result", "The number of additions", "How long they wait for the memory"],
+        "right": 2,
+        "then": "Both add the same numbers. But in the memory the rows often lie one after another. Then only the first program uses all that each trip brings."
+      },
+      "move": {
+        "visual": "computers-memory-walk",
+        "say": "Pull the [e:reader] from number to number. Each row is one line of the memory. [b:Yellow] rows are in the cache. When it is full, the one that wasn't used for longest goes.",
+        "tasks": [
+          { "check": "along", "ask": "Pull the reader along one row, from end to end.", "done": "Eight numbers from one line. After the first one, the others were there already." },
+          { "check": "down", "ask": "Now pull it along one column, from end to end.", "done": "Each step goes into another line. The cache has room for 4, and the column has 8." },
+          { "check": "table", "ask": "Let a program read the whole table, by row and then by column.", "done": "8 trips, and 64. By column, each row has left the cache before the reader comes back to it." },
+          { "check": "fits", "ask": "Make room for 8 rows, and read by column again.", "done": "8 trips. When all rows fit into the cache, the order doesn't count." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A table has two directions, the memory only one. Many languages put [b:one row after another], so that neighbors in a row are neighbors in the memory. Neighbors in a column are a whole row apart.",
+          "So the inner loop should go along the row. The sum is the same, and each line is used up before it goes.",
+          "A small table hides this, because it fits into the cache. The program gets slow when the table grows."
+        ],
+        "code": ["for row in 0..999:", "  for col in 0..999:", "    sum += table[row][col]"],
+        "terms": [["Row-major", "Stored row by row, as in C and in most uses of NumPy. Fortran, MATLAB and R store column by column: there the inner loop goes down"]],
+        "more": [
+          "In a measurement from 2007 two tables of 1000 by 1000 were multiplied. Once both were read along their rows, it took less than a quarter of the time.",
+          "Real caches have room for hundreds of lines and more, real rows are longer than a line, and which line goes is decided in a similar way, not always in exactly this one. If a job needs both directions, as turning a picture by 90° does, programs cut the table into small squares that fit into the cache."
+        ]
+      },
+      "questions": [
+        { "ask": "A table has 100 rows. Each row is 128 bytes long, and begins at the start of a line of 64 bytes. It is read row by row. How many lines are fetched?", "number": 200, "hint": "How many lines is one row?", "why": "Each row is 2 lines, and 100 · 2 = 200. Each is fetched once." },
+        { "ask": "A program goes through a picture column by column, though it is stored row by row. With a small icon nobody notices, with a large photo it is slow. Why?", "options": ["All rows of the icon fit into the cache", "An icon has no columns", "A photo is stored column by column"], "right": 0, "why": ["Its lines are still there for the next column. Those of the photo have long been replaced.", "It has, only fewer.", "Both are stored row by row."] },
+        { "ask": "A language stores tables column by column. Which loop should be the inner one?", "options": ["The one over the rows, so that it goes down a column", "The one over the columns, so that it goes along a row", "It makes no difference in any language"], "right": 0, "why": ["Neighbors in the memory are then the numbers in one column.", "That is right for languages that store row by row.", "For a large table it does, and which one is right depends on how the table is stored."] },
+        { "ask": "A table has 400 rows, each longer than a line, and a line holds 8 numbers. The cache keeps 500 lines. The first column begins at the start of a line in each row, and was read a moment ago. How many trips does the second column cost?", "number": 0, "hint": "Are the lines of the first column still there?", "why": "The 400 lines fit into the cache, and each has the number of the second column beside that of the first." }
+      ],
+      "practice": [
+        { "ask": "A table has 10 rows of 8 numbers, and each row is one line. The cache has room for 4 lines, and the one that wasn't used for longest goes first. The table is read column by column. How many trips is that?", "number": 80, "hint": "Is a row still in the cache when the reader comes back to it?", "why": "Before it comes back, 9 other rows were fetched. So each of the 10 · 8 reads is a trip." },
+        { "ask": "A table of 1000 by 1000 numbers of 8 bytes is read row by row, from the start of a line of 64 bytes. How many thousand lines are fetched?", "number": 125, "unit": "thousand", "hint": "A million numbers, 8 in each line.", "why": "1 000 000 ÷ 8 = 125 000." },
+        { "ask": "In C a table has rows of 500 numbers of 8 bytes. How many bytes lie between a number and the one right under it?", "number": 4000, "unit": "bytes", "hint": "One whole row.", "why": "500 · 8 = 4000. That is more than 60 lines of 64 bytes further on." },
+        { "ask": "In a loop over a large table of whole numbers somebody swaps the inner and the outer loop. What can change?", "options": ["The sum", "The time", "The size of the table"], "right": 1, "why": ["The same whole numbers are added, in a different order.", "The order decides how many times a line has to be fetched.", "Everything is stored as before."] },
+        { "ask": "A table of 2000 rows is read column by column, and the cache keeps 1000 lines. Each row is many lines long, and the line that wasn't used for longest goes first. Would a cache of 1100 lines help much?", "options": ["Yes, by about a tenth", "Hardly: the rows still don't all fit", "Yes, the program would be twice as fast"], "right": 1, "why": ["It isn't a share. Before a line is needed again, 1999 others come.", "So each line has to go before the reader comes back to it, with 1100 lines as with 1000.", "For that, most of the lines would have to be there when the reader comes back."] },
+        { "ask": "Why do programs cut a large picture into small squares before they turn it by 90°?", "options": ["So that all lines of a square fit into the cache", "So that fewer pixels have to be moved", "So that the picture takes up less memory"], "right": 0, "why": ["Turning reads along rows and writes along columns. No order suits both, but a small square is there as a whole.", "Every pixel is moved once, either way.", "It has as many pixels as before."] }
+      ],
+      "keep": "Go through a table the way it lies in the memory. Otherwise each step can be a trip of its own.",
+      "sources": ["Ulrich Drepper, What Every Programmer Should Know About Memory, section 6.2.1, with the two tables of 1000 by 1000", "The same, section 3.2, on lines that make room for others"]
+    },
+    {
+      "id": "memory-apart",
+      "title": "Side by side, or apart?",
+      "about": "Pull the ages out of eight people's records",
+      "minutes": 4,
+      "plain": "Array of structs, struct of arrays",
+      "also": ["aos", "soa", "data oriented design", "column store", "columnar database", "struct layout", "object layout", "hot and cold fields", "row store"],
+      "needs": ["memory-line"],
+      "guess": {
+        "ask": "A program keeps name, age, town and points for each person, and often works out the average age. How should the values lie in the memory?",
+        "options": ["Person by person, as on a list", "All ages side by side", "It makes no difference, they are the same values"],
+        "right": 1,
+        "then": "For this question only the ages count. If they lie side by side, each trip brings nothing but ages."
+      },
+      "move": {
+        "visual": "computers-memory-apart",
+        "say": "Eight people with name, [b:age], town and points. Each row is one line of the memory. [c:Red] lines have to be fetched for what is read.",
+        "tasks": [
+          { "check": "ages", "ask": "All ages are read. Pull the last [b:age] up, until the ages lie side by side.", "done": "One line instead of four. Person by person, three of four values came along for nothing." },
+          { "check": "person", "ask": "Now read all about one person, Chen.", "done": "Four lines for four values. For this question, apart is worse." },
+          { "check": "back", "ask": "Find the order in which Chen needs only one line.", "done": "Person by person. Which order is better depends on what is read most often." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The same values can lie in the memory in two ways. Person by person: then one record is together. Or field by field: then all [b:ages] are together.",
+          "A trip always brings a whole line. So count what you use of it. With records of 32 bytes and one field of 8 bytes, it is a quarter.",
+          "There are databases of both kinds. One made for looking up single orders usually keeps each order together. One made for adding up a column of millions of orders often keeps each column by itself."
+        ],
+        "formula": "\\text{used} = \\frac{8 \\text{ bytes}}{32 \\text{ bytes}} = 25\\%",
+        "terms": [["Array of structs", "Record by record, each with all its fields"], ["Struct of arrays", "Field by field, each in an array of its own"]],
+        "more": [
+          "Each value here takes 8 bytes, and the records begin at the start of a line. Names and towns that are longer are often kept somewhere else, and the record has only their address. Then reading a name can be one more trip.",
+          "There is a middle way: keep together what is often used together, and put the rest into a second record. In many languages a list of objects has only the addresses of the objects, and these can lie anywhere."
+        ]
+      },
+      "questions": [
+        { "ask": "1000 orders lie one after another, each 64 bytes long, exactly one line. A program adds up their prices, of 8 bytes each. How many lines would it need if the prices lay side by side, from the start of a line?", "number": 125, "hint": "8 prices are in a line.", "why": "1000 ÷ 8 = 125. Order by order it is 1000." },
+        { "ask": "Records of 40 bytes lie one after another. A program needs only one field of 4 bytes from each of them. What percent of the bytes it fetches does it use, about?", "number": 10, "unit": "%", "hint": "4 of 40.", "why": "4 ÷ 40 = 0.1, which is 10%." },
+        { "ask": "An app shows one contact at a time, with all its fields. Which order suits it?", "options": ["Contact by contact", "All names together, then all numbers, then all addresses", "Sorted by the length of the names"], "right": 0, "why": ["What is shown together then lies together.", "Then the fields of one contact lie far apart, and each can be a trip.", "The order of the contacts doesn't bring their fields together."] },
+        { "ask": "A game moves 10 000 things in each picture. It needs place and speed of all, and hardly ever their names and colors. What helps?", "options": ["Put names and colors into records of their own", "Put the names first in each record", "Give each thing a longer name"], "right": 0, "why": ["The records that are read all the time get shorter, so more of them come with each trip.", "They would still be fetched along with the rest.", "Then even more is fetched for nothing."] }
+      ],
+      "practice": [
+        { "ask": "Each of 8 people has 4 values of 8 bytes, stored field by field from the start of a line. Lines have 64 bytes. How many lines are fetched to read the age and the points of everybody?", "number": 2, "hint": "How many lines does one field of all 8 take?", "why": "8 · 8 = 64 bytes: one line for each field." },
+        { "ask": "Records of 16 bytes lie side by side from the start of a line of 64 bytes. How many whole records come with one trip?", "number": 4, "hint": "64 ÷ 16", "why": "Four records, with all their fields." },
+        { "ask": "A table of 1 000 000 sales has 20 columns of 8 bytes. A report adds up one column. How many million bytes must be read if each column is stored by itself?", "number": 8, "unit": "million bytes", "hint": "Only one column is read.", "why": "1 000 000 · 8 bytes = 8 million. Sale by sale it would be 160 million." },
+        { "ask": "A shop's computer writes one complete sale after another, and shows single sales. What is the drawback if each column is stored by itself?", "options": ["Each sale is spread over as many places as it has columns", "The sales can't be added up any more", "Each sale takes up more bytes"], "right": 0, "why": ["Writing or reading one sale then touches each column.", "Adding up is where this order is strong.", "They are the same values. In practice, columns can often even be packed smaller."] },
+        { "ask": "A record has one field that is read all the time, and 15 that are hardly ever used. What is the middle way?", "options": ["The one field in an array, the other 15 together in records", "All 16 fields in arrays of their own, in any case", "The one field twice in each record"], "right": 0, "why": ["What is used often comes without the rest, and the rest stays together for when it is needed.", "Then the 15 are spread out too, though nobody gains from it.", "Then the records get longer, and fewer come with each trip."] },
+        { "ask": "All values that a program needs are in the nearest cache already. How much does their order matter then?", "options": ["Much less than in the memory", "Even more than in the memory", "As much as in the memory"], "right": 0, "why": ["Lines that are there cost no trip, whichever way they are read.", "The trips made the difference, and there are none.", "The difference came from waiting for the memory."] }
+      ],
+      "keep": "Put together in memory what is read together: the whole record, or one field of all.",
+      "sources": ["Ulrich Drepper, What Every Programmer Should Know About Memory, section 6.2.1, with a record of an order that is split in two", "The Linux Kernel documentation, False Sharing, on grouping the members of a structure"]
+    },
+    {
+      "id": "memory-two-cores",
+      "title": "Two counters in one line",
+      "about": "Pull two counters apart until nobody waits",
+      "minutes": 5,
+      "plain": "False sharing",
+      "also": ["cache coherence", "cache line bouncing", "padding", "alignas", "mesi", "multicore slow", "threads don't scale", "more threads slower", "per thread counter", "@contended"],
+      "needs": ["memory-line", "process-lost-update"],
+      "guess": {
+        "ask": "Two threads on two cores count, each in a variable of its own. With both running, each is much slower than alone. What can be the reason?",
+        "options": ["Two cores can't count at the same time", "The two variables lie close together in the memory", "Each core gets half of the speed"],
+        "right": 1,
+        "then": "If both lie in the same 64 bytes, the cores have to hand this line to each other all the time."
+      },
+      "move": {
+        "visual": "computers-memory-two-cores",
+        "say": "Core A counts in [a:A], core B in [b:B]. Before a core can add, it needs the whole [e:line] with its counter for itself. Pull the counters to other places.",
+        "tasks": [
+          { "check": "far", "ask": "Pull [b:B] as far from [a:A] as it goes inside the same line.", "done": "In this model the line is still handed over 11 times. Inside a line, the distance doesn't help." },
+          { "check": "apart", "ask": "Pull [b:B] into the other line.", "done": "Each core fetches its line once and keeps it. After that nobody waits." },
+          { "check": "border", "ask": "Put [a:A] and [b:B] right beside each other, and still without handing over.", "done": "Neighbors, but the border between two lines runs between them. Only the line counts." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each core has a cache of its own. So that no core keeps an old value, one rule holds: to change a line, a core must have it **alone**. All other copies of it become invalid.",
+          "The rule is about lines, not variables. If two cores keep changing two variables in the same line, it goes [c:back and forth], though neither needs what the other wrote. This is **false sharing**.",
+          "The results are right, and nothing in the program looks wrong. It is only slow. The remedy: give each thread's counter a line of its own, or let each thread count in a local variable and add up at the end."
+        ],
+        "terms": [["False sharing", "Two cores slow each other down because their separate data lie in one line"], ["Padding", "Unused bytes, put in so that the next value begins in the next line"]],
+        "more": [
+          "Here handing over takes as long as 6 additions, and the cores take strict turns. Both are chosen for the drawing. A real core often adds several times before the line is taken from it, and the loss depends on the processor.",
+          "In a measurement from 2007, threads that counted in one line took many times as long as threads with a line each: about 4 times with two processors, more than 11 times with four. On a chip with four cores the same test lost only little. A line that all cores only read does no harm: each can have a copy."
+        ]
+      },
+      "questions": [
+        { "ask": "Two threads each add to a counter of their own. Both counters lie in one line. What happens?", "options": ["Some additions get lost", "The counts are right, but it takes longer", "The program stops with an error"], "right": 1, "why": ["That happens when two threads change the same variable without a lock. Here each has its own.", "The line is handed back and forth, and each core adds only while it has it.", "Nothing is forbidden here. It is only slow."] },
+        { "ask": "Lines have 64 bytes. Each of 4 threads gets a counter in a line of its own. How many bytes do the 4 lines take up?", "number": 256, "unit": "bytes", "hint": "4 whole lines.", "why": "4 · 64 = 256, though the counters themselves need only 4 · 8 = 32." },
+        { "ask": "Ten threads read the same table all the time, and nobody writes to it. Does it get slow because they share its lines?", "options": ["Yes, each line goes around between the ten cores", "No, each core can keep a copy", "Only the first thread is slow"], "right": 1, "why": ["Only for a change does a core need a line alone.", "As long as nobody writes, all copies stay valid.", "Each has to fetch the lines once, and then has them."] },
+        { "ask": "Threads add to counters that lie side by side in an array, one place for each. What is a good way to make this faster?", "options": ["Count in a local variable, and write to the array once at the end", "Put a lock around each addition of each thread", "Sort the array by the size of the counters"], "right": 0, "why": ["Then each thread touches the shared line only once.", "Then they wait for the lock as well as for the line.", "The counters still lie in the same line."] }
+      ],
+      "practice": [
+        { "ask": "Lines have 64 bytes, and line 0 begins at byte 0. In which line does byte 200 lie?", "number": 3, "hint": "Line 1 begins at byte 64. Where do the next ones begin?", "why": "Line 3 goes from byte 192 to byte 255." },
+        { "ask": "Lines have 64 bytes, and the first begins at byte 0. Counter A lies at bytes 120 to 127, counter B at bytes 128 to 135. Do they share a line?", "options": ["Yes, they lie right beside each other", "No, a line begins at byte 128", "Yes, together they have only 16 bytes"], "right": 1, "why": ["Neighbors share a line only if no border runs between them.", "128 is 2 · 64. A is at the end of one line, B at the start of the next.", "The size doesn't decide it. The border does."] },
+        { "ask": "In a model an addition takes 1 step, and handing over a line 6. Two cores take turns, and before each of 20 additions the line is handed over. How many steps is that?", "number": 140, "hint": "Each addition comes with one handover.", "why": "20 · (6 + 1) = 140." },
+        { "ask": "16 threads have one counter of 8 bytes each, in a row that begins at the start of a line. How many lines of 64 bytes do the counters lie in?", "number": 2, "hint": "8 counters are in a line.", "why": "16 · 8 = 128 bytes, which is 2 lines. So eight threads fight for each of them." },
+        { "ask": "A setting is read by all threads all the time. Beside it, in the same line, lies a counter that one thread changes all the time. What follows?", "options": ["Reading the setting gets slow too", "Only the counter gets slow", "The setting can get a wrong value"], "right": 0, "why": ["With each change of the counter, all copies of the line become invalid, and the readers have to fetch it again.", "The readers lose their copies each time.", "It is never changed. It only has to be fetched again and again."] },
+        { "ask": "Why doesn't a processor watch over single bytes instead of whole lines?", "options": ["It would need a note for each byte, and far more messages", "Bytes can't be changed one by one", "The programs would give other results"], "right": 0, "why": ["With lines there is one note for 64 bytes. This is why data that lies together also goes together.", "A program can well change one byte. The line around it has to be there.", "The results would be the same."] }
+      ],
+      "keep": "To change one byte, a core needs its whole line alone. So give what two threads change all the time a line each.",
+      "sources": ["The Linux Kernel documentation, False Sharing", "Ulrich Drepper, What Every Programmer Should Know About Memory, section 6.4.1, with threads that count in one line"]
+    },
+    {
+      "id": "memory-ready",
+      "title": "Ready, but the data isn't there",
+      "about": "Let one write overtake the other on its way to a second core",
+      "minutes": 5,
+      "plain": "Release and acquire",
+      "also": ["memory barrier", "memory fence", "memory model", "volatile", "atomic", "happens before", "store buffer", "reordering", "weak memory", "data race", "memory_order_release"],
+      "needs": ["memory-two-cores"],
+      "guess": {
+        "ask": "In Java, one thread writes `x = 42` and then `ready = 1`. A second thread waits until it sees that `ready` is 1, and then reads `x`, which was 0. Both are plain variables, and nothing keeps the order. What can the second thread get?",
+        "options": ["Always 42, as x was written first", "42 or 0", "Always 0"],
+        "right": 1,
+        "then": "The order in which one core writes isn't always the order in which a second core sees the writes."
+      },
+      "move": {
+        "visual": "computers-memory-two-see",
+        "say": "Time goes down. Core A writes [a:x] and then [b:ready]. Core B waits for ready, and then reads x. Pull the knobs: they say when each of the two arrives at core B.",
+        "tasks": [
+          { "check": "early", "ask": "Let [a:x] arrive later, until core B reads 0.", "done": "Core B saw ready = 1 and read x too soon. In the program of core A the order is right." },
+          { "check": "luck", "ask": "Leave x where it is now, and get 42 by pulling only [b:ready].", "done": "It works, but only because ready happened to be slow. Such a program can pass a thousand tests." },
+          { "check": "order", "ask": "Choose **In order**, and pull [a:x] down as far as it goes.", "done": "Ready can no longer arrive before x. Core B may have to wait longer, and finds 42." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A write doesn't reach the other cores at once. It waits in its core until the line is there, and on many processors a later write can be done first. The compiler may swap two writes as well.",
+          "So a program says where the order counts. Core A writes ready with **release**: all earlier writes have to be seen first. Core B reads it with **acquire**: later reads wait for it.",
+          "A **lock** does both, and is often the simplest way. Java has `volatile` for it, Kotlin `@Volatile`. C and C++ need an atomic variable, not `volatile`."
+        ],
+        "code": ["# core A          # core B", "x = 42            while ready == 0:", "ready = 1             wait", "                  print(x)"],
+        "terms": [["Release", "A write seen after all earlier ones"], ["Acquire", "A read after which all is seen that came before the release"]],
+        "more": [
+          "An x86 processor shows ordinary writes in their order. An Arm processor, as in most phones, may swap them, and then the 0 of the drawing is possible. So a mistake can stay hidden on one computer and show on another.",
+          "Plain variables used like this are a **data race**. A C or C++ program with one has no defined behavior at all: not even 42 or 0 is promised. Java promises one of the two, but not that the wait ends.",
+          "The times are chosen. Core B could also read x too early by itself, so both sides have to say something."
+        ]
+      },
+      "questions": [
+        { "ask": "A program works on a laptop, and now and then reads an old value on a phone. Two threads use plain variables, without a lock. What is most likely?", "options": ["The phone calculates wrongly", "The mistake was always there, and the phone shows it", "The phone is too slow for two threads"], "right": 1, "why": ["Both do what they promise. The program counted on an order that nobody promised.", "The two processors differ in how freely they let writes overtake each other.", "Speed isn't the point. The order is."] },
+        { "ask": "What makes sure that the other thread sees `x = 42` once it sees `ready = 1`?", "options": ["Waiting a moment before `ready = 1` is written", "Writing ready with release and reading it with acquire", "Writing `ready = 1` twice"], "right": 1, "why": ["A pause makes the mistake rarer, and promises nothing.", "Release puts x before ready, and acquire makes the reader keep to it.", "Both can still overtake x."] },
+        { "ask": "A thread writes a = 1, b = 2, c = 3, and then ready = 1 with release. Another reads ready with acquire and gets 1. How many of the three values does it see for sure?", "number": 3, "hint": "Release holds for all that was written before.", "why": "All three. One release after many writes is enough." },
+        { "ask": "A single thread writes `x = 42` and reads x in the next line. Can it get the old value?", "options": ["Yes, if the write is still on its way", "No, a thread always sees its own writes", "Only on a phone"], "right": 1, "why": ["The core looks first at what it has written itself.", "Swapping is allowed only where the thread itself can't notice it.", "This holds on all of them."] }
+      ],
+      "practice": [
+        { "ask": "x is 0 at first. The write x = 42 arrives at core B after 70 ns, the write ready = 1 after 40 ns. Core B sees ready at once, and reads x 10 ns later. Which value does it get?", "number": 0, "hint": "When does it read, and is x there then?", "why": "It reads after 50 ns, and x arrives only after 70 ns." },
+        { "ask": "x takes 70 ns to core B, and ready would take 40 ns. Ready is written with release and read with acquire. After how many ns can core B go on at the earliest?", "number": 70, "unit": "ns", "hint": "Ready must not be seen before x.", "why": "It can use ready only once x is there too." },
+        { "ask": "A thread writes ready = 1 with release, and only afterward x = 42. Another sees ready = 1 with acquire. What does it know about x?", "options": ["It is 42", "Nothing: x was written after the release", "It is 0"], "right": 1, "why": ["Release holds for what was written before it.", "x can be there already, or not yet.", "It can also have arrived by then."] },
+        { "ask": "Two threads change a list, and both do so only while they hold the same lock. Do they need anything more for the order?", "options": ["No, the lock takes care of it", "Yes, each variable has to be atomic as well", "Yes, a pause after each change"], "right": 0, "why": ["Letting go of a lock works as release, and taking it as acquire.", "Inside the lock plain variables are enough.", "A pause promises nothing, and the lock has done it already."] },
+        { "ask": "Why may a compiler swap two writes at all?", "options": ["It makes programs faster, and the thread itself can't tell", "It is a mistake in the compiler", "The memory can only be written backward"], "right": 0, "why": ["It counts as allowed as long as one thread alone gets the same result.", "The rules of languages like Java and C++ allow it.", "Any order is possible."] },
+        { "ask": "A test ran a million times without an error. Does this show that the order of two writes is safe?", "options": ["Yes, a million is enough", "No, on a different processor it can still fail", "Yes, if the computer has many cores"], "right": 1, "why": ["It shows that it went well a million times under these conditions.", "Only the rules of the language say what is promised.", "Many cores on one kind of processor still keep that processor's habits."] }
+      ],
+      "keep": "Another core may see your writes in a different order, unless a lock, or release and acquire, keeps it.",
+      "sources": ["The Linux Kernel documentation, Linux kernel memory barriers, sections Abstract Memory Access Model and SMP Barrier Pairing", "The Java Language Specification, chapter 17, section 17.4, Memory Model", "cppreference.com, std::memory_order, on release and acquire, data races and volatile", "Jeff Preshing, Weak vs. Strong Memory Models, on x86 and Arm"]
+    }
+  ]
+}
