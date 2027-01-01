@@ -8,8 +8,8 @@ with a finger, what it is called, and a few questions. The questions come back d
 The same lessons make three things:
 
 - **[A website](https://mtwabpin.github.io/kolahal-learn/)** that works on a phone, a tablet and a computer, and without a network once a chapter was saved.
-- **A plugin for [Kolahal](https://github.com/mtwabpin/kolahal)**, `learn`, with pages for the subjects and a widget. It needs Kolahal 1.28.0. Add this
-  repository to the sources of Get plugins: `plugin source add mtwabpin/kolahal-learn`, then `plugin get learn`.
+- **A plugin for [Kolahal](https://github.com/mtwabpin/kolahal)**, `learn`, with pages for the subjects and a widget. It needs Kolahal 1.28.0 and
+  Android 11. In Kolahal: `plugin get learn`, then `gui learn`.
 - **Upright films** for short videos: each lesson has a [film mode](https://mtwabpin.github.io/kolahal-learn/film/), and a tool that makes a video file of it.
 
 No accounts, no ads and nothing sent anywhere: what someone has learned stays on their device.
