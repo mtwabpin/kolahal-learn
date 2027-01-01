@@ -1,0 +1,660 @@
+{
+  "id": "repair-codes",
+  "title": "Codes that repair themselves",
+  "about": "How a few numbers more bring back what was lost or went wrong",
+  "level": "Grades 11 and up",
+  "lessons": [
+    {
+      "id": "repair-distance",
+      "title": "Room between the words",
+      "about": "Choose corners of a cube so that an error stands out",
+      "minutes": 5,
+      "plain": "Hamming distance",
+      "also": ["minimum distance", "error detection", "error correction", "hamming cube", "code distance", "coding theory", "bit flip"],
+      "needs": ["parity-bit", "mend-a-bit"],
+      "guess": {
+        "ask": "Only the words 000 and 111 are ever sent. 010 arrives, and at most one bit is wrong. Which word was sent?",
+        "options": ["000", "111", "It can't be known"],
+        "right": 0,
+        "then": "010 is one flip away from 000, but two from 111."
+      },
+      "move": {
+        "visual": "programming-repair-distance",
+        "say": "Each corner is three bits, and along an edge one of them flips. Tap corners to make them [a:words] that may be sent, or to take them out again. The [e:ring] is what arrives.",
+        "tasks": [
+          {
+            "check": "two",
+            "ask": "Make four words, each at least two edges away from every other.",
+            "done": "From a word, one flip always leads to a corner that is no word. So one error is noticed. But several words are equally near, so nobody knows which one was sent."
+          },
+          {
+            "check": "three",
+            "ask": "Now choose words that are three edges apart.",
+            "done": "Two words are all that fit. Each other corner has one of them next to it, so after one error it is clear which was sent."
+          },
+          {
+            "check": "wrong",
+            "ask": "With two words three edges apart, put the ring on one of them. Then pull it to where two bits are wrong.",
+            "done": "It goes to the nearest word, and that is the other one. Two errors are too many for this distance."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The number of places in which two words differ is their **Hamming distance**. In the cube it is the number of edges on the shortest way. For a code, the smallest distance $d$ between any two of its [a:words] counts.",
+          "Fewer than $d$ wrong bits can't turn one word into another, so they are noticed. Mending needs more room: each word has its [d:own neighborhood], and no two of these may overlap.",
+          "The price is words. Of 8 corners, 4 are left to notice one error, and 2 to mend one."
+        ],
+        "formula": ["\\text{noticed: up to } d - 1", "\\text{mended: up to } \\frac{d - 1}{2}"],
+        "terms": [["Code", "The words that may be sent. All others can only come from an error"]],
+        "more": [
+          "If $d − 1$ is odd, the half is rounded down: with $d = 4$, one error is mended. Such a code can notice two errors besides, as in \"[[repair-address]]\".",
+          "The four words are those with an even number of ones, or those with an odd one. That is the parity bit of \"[[parity-bit]]\". The two words 000 and 111 are one bit, sent three times."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What is the Hamming distance between 10110 and 11100?",
+          "number": 2,
+          "hint": "Compare them place by place.",
+          "why": "They differ in the second and in the fourth place."
+        },
+        {
+          "ask": "Any two words of a code differ in at least 7 places. How many wrong bits in a word can surely be mended?",
+          "number": 3,
+          "hint": "Half of 7 − 1.",
+          "why": "With 3 wrong bits the sent word is still at a distance of 3, and every other one at 4 or more."
+        },
+        {
+          "ask": "Any two words of a code differ in at least 5 places. It is only used to notice errors, not to mend them. Up to how many wrong bits in a word are surely noticed?",
+          "number": 4,
+          "hint": "How many flips does it take at least to get from one word to another?",
+          "why": "Only 5 flips or more could turn a word into another one."
+        },
+        {
+          "ask": "A code has the words 0000 and 1111. 0110 arrives. What can the receiver say?",
+          "options": ["0000 was sent", "There is an error, and no more", "Nothing is wrong"],
+          "right": 1,
+          "why": [
+            "Two flips away, but 1111 is equally near.",
+            "It is no word, and both words are two flips away.",
+            "0110 is no word of this code, so there is an error."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Each bit is sent five times, and the receiver takes what arrives more often. How many of the five may be wrong at most?",
+          "number": 2,
+          "hint": "The right ones have to be more.",
+          "why": "With 2 wrong there are 3 right ones. With 3 wrong, the wrong value wins."
+        },
+        {
+          "ask": "What smallest distance does a code need, so that 4 wrong bits in a word can surely be mended?",
+          "number": 9,
+          "hint": "The neighborhoods of two words must not overlap.",
+          "why": "2 · 4 + 1 = 9."
+        },
+        {
+          "ask": "The words of a code are all words of 4 bits with an even number of ones. How many words does it have?",
+          "number": 8,
+          "hint": "The first three bits are free. What about the fourth?",
+          "why": "The first three bits give 2 · 2 · 2 = 8 cases, and each has one fitting fourth bit."
+        },
+        {
+          "ask": "A code has the four words 00000, 01011, 10101 and 11110. What is the smallest distance between two of them?",
+          "number": 3,
+          "hint": "Compare each with each: that is 6 pairs.",
+          "why": "The distances are 3, 3, 4, 4, 3 and 3."
+        },
+        {
+          "ask": "All 8 words of three bits are used for messages. Why is no error noticed then?",
+          "options": ["Each flip leads to another word that may be sent", "Three bits are too short to be checked", "Errors happen only in longer words"],
+          "right": 0,
+          "why": [
+            "The distance is 1. What arrives always looks right.",
+            "000 and 111 have three bits, and with these two words an error is noticed.",
+            "A bit can flip in a word of any length."
+          ]
+        },
+        {
+          "ask": "Codes for lockers have three digits, and any two codes that are given out differ in at least two digits. Someone gets one digit wrong. What happens?",
+          "options": ["Another locker may open", "It can be worked out which code was meant", "No locker opens"],
+          "right": 2,
+          "why": [
+            "For that, at least two digits would have to be wrong.",
+            "With a distance of 2 an error is noticed, but not mended for sure.",
+            "A code with one wrong digit is never one that was given out."
+          ]
+        }
+      ],
+      "keep": "The farther apart the words of a code are, the more errors it bears: fewer than the distance are noticed, fewer than half of it are mended.",
+      "sources": [
+        "Richard W. Hamming, Error Detecting and Error Correcting Codes, Bell System Technical Journal 29, 1950",
+        "Wikipedia, Hamming distance: minimum distance, error detection and correction"
+      ]
+    },
+    {
+      "id": "repair-address",
+      "title": "The checks spell the place",
+      "about": "Flip a bit, and add up the checks that are odd",
+      "minutes": 5,
+      "plain": "Extended Hamming code",
+      "also": ["ecc memory", "secded", "ecc ram", "syndrome", "hamming 15 11", "error correcting memory", "parity check"],
+      "needs": ["mend-a-bit", "binary-lamps"],
+      "guess": {
+        "ask": "At most one of 15 bits is wrong. What is the smallest number of yes-or-no questions that surely tells which one, or that none is?",
+        "options": ["4", "8", "15"],
+        "right": 0,
+        "then": "15 places and \"none\" are 16 cases. Each answer can halve them: 16, 8, 4, 2, 1. Fewer than 4 questions aren't enough."
+      },
+      "move": {
+        "visual": "programming-repair-address",
+        "say": "Each check watches the eight places that are filled in its small picture. The number of ones there should be even. Tap a bit to flip it.",
+        "tasks": [
+          {
+            "check": "even",
+            "ask": "Tap the [b:places 1, 2, 4 and 8] until no check is odd. If all 16 together are odd then, tap [e:place 0].",
+            "done": "Each of the places 1, 2, 4 and 8 is watched by one check only. So each can be set without disturbing the others."
+          },
+          {
+            "check": "mend",
+            "ask": "Press **One error**. Flip the wrong bit back.",
+            "done": "The checks that were odd add up to its place. That is how it was decided which places each one watches."
+          },
+          {
+            "check": "twelve",
+            "ask": "Now make two errors yourself, so that the checks give 12.",
+            "done": "After one error at place 12, all 16 together would be odd. They are even, so the receiver knows that there are two, and mends nothing."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each place from 1 to 15 is a sum of 8, 4, 2 and 1, each used once at most. Check 8 watches the places with an 8 in their sum, check 4 those with a 4, and so on. For place 11 these are the checks 8, 2 and 1. So [c:these three] get odd when its bit is wrong.",
+          "The bit at [e:place 0] makes the number of ones in all 16 even. One error makes it odd, and two leave it even. So this code mends one error and notices two.",
+          "4 checks are enough for 15 places, 5 for 31, and 10 for 1023. So in long words the checks take little room. But also there, only one error in each word can be mended."
+        ],
+        "formula": "11 = \\c{8} + \\c{2} + \\c{1}",
+        "terms": [["Syndrome", "What the checks say together: 0 if all are even, else the place of a single error"]],
+        "more": [
+          "Memory with error correction can work like this, for example with 8 more bits for each 64.",
+          "Three errors look like one: all 16 together are odd, and the receiver flips a fourth bit. The code of \"[[mend-a-bit]]\" is the same with 7 places and without place 0."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a Hamming code with the checks 8, 4, 2 and 1, one bit is wrong. The checks 4 and 1 are odd, the others even. At which place is the error?",
+          "number": 5,
+          "hint": "Add the checks that are odd.",
+          "why": "4 + 1 = 5."
+        },
+        {
+          "ask": "A Hamming code has the checks 16, 8, 4, 2 and 1, and so the places 1 to 31. Five of the bits are check bits. How many bits are left for the message?",
+          "number": 26,
+          "hint": "Each check has one bit of its own.",
+          "why": "31 − 5 = 26."
+        },
+        {
+          "ask": "A Hamming code has one more bit that makes the number of ones in the whole word even. In a word that arrives, the checks 8 and 4 are odd, and the number of all ones is even. What does the receiver take from that?",
+          "options": ["The bit at place 12 is wrong", "Two bits are wrong, and it isn't known which", "The extra bit is wrong"],
+          "right": 1,
+          "why": [
+            "Then the number of all ones would be odd.",
+            "Something is wrong, as checks are odd, but it isn't a single error.",
+            "Then no other check would be odd."
+          ]
+        },
+        {
+          "ask": "In a Hamming code with the checks 8, 4, 2 and 1, the bit at place 6 is wrong. Which checks are odd?",
+          "options": ["Only 2", "8 and 2", "4 and 2"],
+          "right": 2,
+          "why": ["Check 4 watches place 6 too.", "8 + 2 is place 10.", "6 = 4 + 2."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In a Hamming code with the checks 8, 4, 2 and 1, the bit at place 13 is wrong. How many of the four checks are odd?",
+          "number": 3,
+          "hint": "Write 13 as a sum of 8, 4, 2 and 1.",
+          "why": "13 = 8 + 4 + 1, so three of them."
+        },
+        {
+          "ask": "A memory keeps 8 check bits for each 64 bits of data. What percentage is added?",
+          "number": 12.5,
+          "unit": "%",
+          "hint": "8 is an eighth of 64.",
+          "why": "1 ÷ 8 = 0.125, that is 12.5%."
+        },
+        {
+          "ask": "The places 1 to 15 are written as sums of 8, 4, 2 and 1. Check 2 watches all places with a 2 in their sum. How many places does it watch?",
+          "number": 8,
+          "hint": "2, 3, 6, 7, and so on.",
+          "why": "2, 3, 6, 7, 10, 11, 14 and 15."
+        },
+        {
+          "ask": "In a Hamming code with the checks 8, 4, 2 and 1, the bits at places 3 and 9 are both wrong. What do the odd checks add up to?",
+          "number": 10,
+          "hint": "3 = 2 + 1 and 9 = 8 + 1. Check 1 watches both.",
+          "why": "Check 1 has two errors and stays even. 8 + 2 = 10, a place where nothing is wrong."
+        },
+        {
+          "ask": "A code has 16 places, 0 to 15. Four checks watch the places 1 to 15, and the bit at place 0 makes the number of all ones even. All four checks are even, but the number of all ones is odd. Where is the single error?",
+          "options": ["At place 15", "At place 0", "There is none"],
+          "right": 1,
+          "why": ["All four checks watch place 15, so they would be odd.", "None of the four watches place 0.", "Then the number of all ones would be even."]
+        },
+        {
+          "ask": "A code mends one error in each word and notices two. Three bits of a word are wrong. What can happen?",
+          "options": ["All three are mended", "It surely notices that there are three of them", "It takes them for one error and flips a fourth bit"],
+          "right": 2,
+          "why": [
+            "It flips one bit at most, and here a right one.",
+            "Three flips make the number of ones odd, as one does.",
+            "The word then looks right and isn't."
+          ]
+        }
+      ],
+      "keep": "Each check watches the places that have one certain bit in their number. So the checks that are odd spell where a single error is.",
+      "sources": [
+        "Richard W. Hamming, Error Detecting and Error Correcting Codes, Bell System Technical Journal 29, 1950",
+        "Wikipedia, Hamming code: general algorithm, and Hamming codes with additional parity (SECDED)"
+      ]
+    },
+    {
+      "id": "repair-curve",
+      "title": "A curve through the points that are left",
+      "about": "Lose two of five points, and nothing is lost",
+      "minutes": 5,
+      "plain": "Erasure coding",
+      "also": ["erasure code", "polynomial interpolation", "any k of n", "distributed storage", "missing packets", "data recovery", "lost disks"],
+      "needs": ["raid-parity", "parabola-by-vertex"],
+      "guess": {
+        "ask": "A file is turned into 5 pieces, each a third as large as the file. Which 3 of them are needed to get it back?",
+        "options": ["The first three", "Any three", "All five"],
+        "right": 1,
+        "then": "With the right way of calculating, each piece is as good as any other. What counts is how many are left."
+      },
+      "move": {
+        "visual": "programming-repair-curve",
+        "say": "The [a:three numbers] of a message fix a curve. Two [b:more points] are read off it, and all five are sent. Pull a point down, and it gets lost.",
+        "tasks": [
+          {
+            "check": "two",
+            "ask": "Pull any two points down.",
+            "done": "The curve stands still. Three points fix it, so [d:what is missing] can be read off."
+          },
+          {
+            "check": "swing",
+            "ask": "Pull down a third one. Then pull the [e:end of the curve] up or down.",
+            "done": "The curve still goes through the two that are left. Many curves do, and nothing says which one was meant."
+          },
+          {
+            "check": "extra",
+            "ask": "Leave three points: the [b:two added ones] and only one of the message.",
+            "done": "Two of the three numbers of the message are gone, and the curve gives them back. Which points are left doesn't matter, only how many."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Through three points at different places across there is exactly one curve of the form $y = ax^2 + bx + c$. So any three of the five give the whole curve, and with it the message.",
+          "This is an **erasure code**: $k$ numbers are sent as $n$ points, and any $k$ of them are enough. Storage for large amounts of data can work in this way. Ten pieces and four more take 1.4 times the room, and any four may be lost. Three full copies take 3 times the room, and only two may be lost.",
+          "The receiver has to know which points are missing. One that is there but wrong is harder to deal with: see \"[[repair-line]]\"."
+        ],
+        "formula": "\\text{may be missing: } n - k = 5 - 3 = 2",
+        "terms": [["Erasure", "A piece that is missing, and it is known which one"]],
+        "more": [
+          "With two numbers the curve is a line, and with ten it has the powers of $x$ up to 9. If $a$ is 0, the curve is a line as well, and the rule still holds.",
+          "On a real curve the added points can get large, or have many digits. So real codes calculate with a fixed set of numbers and stay inside it."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A file is turned into 14 pieces, and any 10 of them are enough to get it back. How many pieces may be lost?",
+          "number": 4,
+          "hint": "How many have to be left?",
+          "why": "14 − 10 = 4."
+        },
+        {
+          "ask": "Two numbers fix a straight line. 6 points of it are sent. How many of them may be missing so that the line can still be drawn?",
+          "number": 4,
+          "hint": "How many points does a line need?",
+          "why": "Two points are enough, and 6 − 2 = 4."
+        },
+        {
+          "ask": "A straight line goes through the point at $x = 1$ with $y = 3$ and the one at $x = 2$ with $y = 5$. The point at $x = 4$ was lost. What was its $y$?",
+          "number": 9,
+          "hint": "How much does the line rise for each step?",
+          "why": "2 for each step: 7 at $x = 3$, and 9 at $x = 4$."
+        },
+        {
+          "ask": "A file is kept as 14 pieces, and any 10 of them are enough. That takes less room than three full copies. What is the price when one piece is lost?",
+          "options": ["Up to 10 other pieces have to be read to restore it", "The file can't be read until then", "The file gets smaller"],
+          "right": 0,
+          "why": [
+            "With full copies, one of them is enough. Here the missing piece has to be calculated from ten others.",
+            "13 pieces are left, and 10 are enough.",
+            "The file is complete. Only the spare is smaller."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A file of 100 MB is cut into 10 equal parts. 4 more pieces of the same size are calculated. How many MB are stored in all?",
+          "number": 140,
+          "hint": "How large is one part?",
+          "why": "14 pieces of 10 MB."
+        },
+        {
+          "ask": "A curve has the form $y = x^2 + c$. At $x = 2$ it has the height 5. What height does it have at $x = 3$?",
+          "number": 10,
+          "hint": "First find $c$.",
+          "why": "5 = 4 + $c$, so $c$ = 1, and 9 + 1 = 10."
+        },
+        {
+          "ask": "A message has 3 numbers, and it should survive the loss of any 4 points. How many points of the curve have to be sent?",
+          "number": 7,
+          "hint": "How many have to be left at the end?",
+          "why": "3 have to be left, and 4 may go: 3 + 4 = 7."
+        },
+        {
+          "ask": "A file was turned into 14 pieces, of which any 10 are enough. 5 pieces are lost for good. What is left of the file?",
+          "options": ["All of it, a bit slower", "Nothing at all in any case", "Too little to calculate it back as a whole"],
+          "right": 2,
+          "why": [
+            "For that, 10 pieces are needed. 9 are left.",
+            "If some of the pieces hold parts of the file as they are, these can still be read.",
+            "9 pieces fit many different files."
+          ]
+        },
+        {
+          "ask": "Three numbers fix a curve, and five points of it are sent. All five arrive, but one of them has a wrong height and nobody knows that. The receiver takes three of them, the wrong one included. What does it get?",
+          "options": ["The right curve", "Another curve", "No curve at all"],
+          "right": 1,
+          "why": [
+            "That would take three right points.",
+            "Through any three points at different places goes one curve, but this isn't the one that was sent.",
+            "There is always one that fits three points at different places."
+          ]
+        },
+        {
+          "ask": "With one parity disk, any one of the disks may be missing. In what way is that the same idea as points on a curve?",
+          "options": [
+            "One piece more is stored than is needed, so one may be missing",
+            "Each disk is stored twice",
+            "The parity disk finds out which disk is wrong"
+          ],
+          "right": 0,
+          "why": [
+            "It is the case $n − k = 1$, with a calculation of its own.",
+            "Then half of the room would be for copies.",
+            "It has to be known which disk is missing. Parity alone doesn't tell."
+          ]
+        }
+      ],
+      "keep": "Three numbers fix a curve. Send five of its points, and any three that arrive give the message back.",
+      "sources": [
+        "Wikipedia, Erasure code: optimal erasure codes, and the example with a line",
+        "Apache Hadoop documentation, HDFS Erasure Coding: storage overhead and reconstruction"
+      ]
+    },
+    {
+      "id": "repair-line",
+      "title": "The line that most points agree on",
+      "about": "Pull points off a line until the wrong one wins",
+      "minutes": 6,
+      "plain": "Reed-Solomon code",
+      "also": ["reed solomon", "finite field", "galois field", "modular arithmetic", "qr code error correction", "majority", "polynomial code"],
+      "needs": ["repair-curve", "repair-distance", "remainder-number-spiral"],
+      "guess": {
+        "ask": "Six points of a straight line were sent. Some may have been changed on the way, and nobody knows which. Four of the six that arrive lie on one line. Which line was probably sent?",
+        "options": ["The one through the first two points", "It can't be known", "The one with the four points"],
+        "right": 2,
+        "then": "If two points at most are wrong, no other line can have four of them on it."
+      },
+      "move": {
+        "visual": "programming-repair-line",
+        "say": "The message 1, 2 makes a [d:line]: from 1 on, add 2 for each step. After 6 comes 0 again, so that gives 3, 5, 0, 2, 4, 6. Out at the top, it comes in at the bottom. Pull points up or down, as errors on the way.",
+        "tasks": [
+          {
+            "check": "one",
+            "ask": "Pull one point off the line.",
+            "done": "Five points still lie on one line. So the receiver sees which one is [b:wrong], and where it belongs."
+          },
+          {
+            "check": "two",
+            "ask": "Pull off a second one.",
+            "done": "Four points agree. No other line has more than three of the six on it, so the answer is still sure."
+          },
+          {
+            "check": "fool",
+            "ask": "Now make the receiver read a wrong message.",
+            "done": "More points lie on [c:another line] now. The receiver takes that one, and doesn't notice that the message is wrong. This takes at least three wrong points."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a small **Reed-Solomon code**. Two different lines have one point in common at most. So the six points of two messages differ in at least five places, and with two errors the sent line is still the nearest.",
+          "The calculating here is as on a clock with seven hours: 5 + 4 is 9, and 9 − 7 is 2. As 7 is a prime, adding, subtracting, multiplying and dividing always give one of the numbers 0 to 6 again. Such a set is a **finite field**. So each point stays a small number.",
+          "For $k$ numbers, $n$ points are sent. Then $n − k$ may be missing, but only half as many may be wrong: for a wrong one it has to be found out first which it is."
+        ],
+        "formula": "\\text{wrong} \\le \\frac{n - k}{2} = \\frac{6 - 2}{2} = 2",
+        "terms": [["Finite field", "A limited set of numbers in which one can add, subtract, multiply and divide, except by 0"]],
+        "more": [
+          "The receiver here tries all 49 lines. Real codes have far too many for that, and calculate the wrong places with equations. With three wrong points it can also happen that two lines have equally many, or that the right one still wins.",
+          "QR codes and CDs calculate with 256 numbers, one for each byte. 256 isn't a prime, so that field is built in another way, but curves and points work as here. In \"[[print-square-code]]\" you can cover such a code."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Only the numbers 0 to 6 are used, and after 6 comes 0 again. What is 4 + 5?",
+          "number": 2,
+          "hint": "Calculate as usual, then take 7 away.",
+          "why": "9 − 7 = 2."
+        },
+        {
+          "ask": "The message 3, 4 means: start with 3, and add 4 for each step. Only the numbers 0 to 6 are used, and after 6 comes 0. What is the number after three steps?",
+          "number": 1,
+          "hint": "3 + 3 · 4, then the remainder after dividing by 7.",
+          "why": "3 + 12 = 15, and 15 − 14 = 1."
+        },
+        {
+          "ask": "A Reed-Solomon code sends 10 points for a message of 4 numbers. How many wrong points can it surely mend?",
+          "number": 3,
+          "hint": "Half of what was added.",
+          "why": "(10 − 4) ÷ 2 = 3."
+        },
+        {
+          "ask": "Six points for a message of two numbers arrive. Four lie on one line. Two at most are wrong. Can another line have been sent?",
+          "options": ["Yes, the one through the other two points", "No, it would also need four points on it", "Yes, any line"],
+          "right": 1,
+          "why": [
+            "Then the four points would be wrong, and that is more than two, apart from one they may share.",
+            "Two lines with four points each would have at least two of the six in common, but two different lines share one at most.",
+            "Nearly all lines would have far more than two wrong points."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Only the numbers 0 to 6 are used, and after 6 comes 0 again. What is 3 · 5?",
+          "number": 1,
+          "hint": "15 is two times 7 and a remainder.",
+          "why": "15 − 14 = 1."
+        },
+        {
+          "ask": "A Reed-Solomon code sends 255 bytes, of which 223 are the message. How many wrong bytes can it surely mend?",
+          "number": 16,
+          "hint": "How many bytes were added?",
+          "why": "255 − 223 = 32, and half of that is 16."
+        },
+        {
+          "ask": "The message 2, 5 means: start with 2, and add 5 for each step. Only the numbers 0 to 6 are used, and after 6 comes 0. What is the number after one step?",
+          "number": 0,
+          "hint": "2 + 5 is 7.",
+          "why": "7 − 7 = 0."
+        },
+        {
+          "ask": "Why can a code mend twice as many missing numbers as wrong ones?",
+          "options": ["Wrong numbers are larger", "Missing numbers can be sent again", "For a wrong number it isn't known where it is"],
+          "right": 2,
+          "why": [
+            "Their size plays no part.",
+            "That may be, but here everything is calculated from what has arrived.",
+            "A missing one is known from the start. To find a wrong one takes further points."
+          ]
+        },
+        {
+          "ask": "A Reed-Solomon code works with bytes of 8 bits. In byte A one bit is wrong, in byte B all 8 are. How many wrong pieces does the code count?",
+          "options": ["2", "9", "1"],
+          "right": 0,
+          "why": [
+            "Each of the two bytes counts as one wrong piece, no matter how much of it is wrong.",
+            "That would be the wrong bits. The code counts bytes.",
+            "Two different bytes are wrong."
+          ]
+        },
+        {
+          "ask": "A message of 2 numbers is sent as points of a line, and up to 3 wrong points should surely be mended. How many points have to be sent at least?",
+          "number": 8,
+          "hint": "For each wrong point, two more are needed.",
+          "why": "2 + 2 · 3 = 8."
+        }
+      ],
+      "keep": "Two lines share one point at most. So the line with most of the points is the right one, as long as few enough of them are wrong.",
+      "sources": [
+        "I. S. Reed and G. Solomon, Polynomial Codes over Certain Finite Fields, Journal of the Society for Industrial and Applied Mathematics 8, 1960",
+        "Wikipedia, Reed-Solomon error correction: the original view, and what can be corrected"
+      ]
+    },
+    {
+      "id": "repair-clumps",
+      "title": "Errors in clumps",
+      "about": "Scratch mixed letters, and read them all the same",
+      "minutes": 5,
+      "plain": "Interleaving",
+      "also": ["interleaver", "burst error", "scratched cd", "scratch on a disc", "noise burst", "circ", "deinterleaving"],
+      "needs": ["mend-a-bit"],
+      "guess": {
+        "ask": "A code can mend one wrong bit in each word. A scratch spoils six bits in a row. What helps without a single bit more?",
+        "options": ["Sending each word more slowly", "Mixing the bits of many words before sending", "Nothing: more check bits are needed"],
+        "right": 1,
+        "then": "The six wrong bits then belong to six different words, and each word can mend one."
+      },
+      "move": {
+        "visual": "programming-repair-clumps",
+        "say": "Under the [c:scratch] every bit of the strip is wrong. Below, the bits are sorted into eight words. Each can mend one wrong bit. Pull the [e:upper knob] to move the scratch, the lower one to make it longer.",
+        "tasks": [
+          {
+            "check": "lost",
+            "ask": "Make the scratch longer until a letter is wrong.",
+            "done": "At least one word has two wrong bits or more, and this code mends one. Words without a wrong bit can't help it."
+          },
+          {
+            "check": "mixed",
+            "ask": "Let the scratch cover 4 to 8 bits, and choose **Mixed**.",
+            "done": "On the strip the wrong bits lie side by side, but each belongs to another word. So every word mends its own."
+          },
+          {
+            "check": "most",
+            "ask": "Find the longest scratch that does no harm.",
+            "done": "8 bits, one for each of the 8 words, wherever the scratch lies. A ninth gets into a word that has a wrong one already."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Errors often come in clumps: a scratch on a disc, a crackle on the radio. A code that mends one error in each word is helpless when they all hit the same word, while the words beside it have nothing to do.",
+          "**Interleaving** changes only the order. First the first bit of every word is sent, then the second of every word, and so on. The receiver sorts them back. Out of one clump come single errors in many words.",
+          "No bit is added. The price is time: the last bit of the first word comes only in the last round, so the receiver has to wait for nearly all eight words."
+        ],
+        "formula": "8 \\text{ words} \\cdot 1 \\text{ error each} = 8 \\text{ in a row}",
+        "terms": [["Burst error", "Many errors close together"]],
+        "more": [
+          "Each word is a Hamming code with 4 bits of a letter and 3 check bits. The scratch here turns every bit around. Under a real one, some would be right by chance. Two scratches can hit the same word, and then mixing doesn't help.",
+          "A music CD mixes the bytes of Reed-Solomon codes, as in \"[[repair-line]]\". It can correct about 4000 wrong bits of data in a row. That is about 2.5 mm along the track."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "12 words are mixed: first the first bit of each, then the second of each, and so on. Each word can mend one wrong bit. How many wrong bits in a row are surely mended?",
+          "number": 12,
+          "hint": "How many bits are there until the same word comes again?",
+          "why": "12 bits in a row belong to 12 different words."
+        },
+        {
+          "ask": "10 words are mixed: first the first bit of each, then the second of each, and so on. Each word can mend 2 wrong bits. How many wrong bits in a row are surely mended?",
+          "number": 20,
+          "hint": "After 10 bits the same word comes again.",
+          "why": "20 bits in a row are 2 for each word."
+        },
+        {
+          "ask": "On a line the errors don't come in clumps, but singly and at random. What does mixing the bits of the words bring?",
+          "options": ["Hardly anything", "The errors get fewer", "It is needed even more"],
+          "right": 0,
+          "why": [
+            "The errors are spread already. Mixing spreads them in another way, no better.",
+            "The same number of bits is wrong. Mixing only changes to which word they belong.",
+            "It is needed where errors lie close together."
+          ]
+        },
+        {
+          "ask": "In a phone call the bits of many words are mixed against crackling. The more words are mixed, the longer a crackle may be. What speaks against mixing a great many?",
+          "options": ["The words get longer", "The voice comes later", "More bits have to be sent"],
+          "right": 1,
+          "why": [
+            "Each word stays as it was.",
+            "The receiver has to wait until nearly all words of a group are there. In a talk this delay is noticed.",
+            "Mixing adds no bits."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "8 words of 7 bits are mixed: first the first bit of each, then the second of each, and so on. How many places apart on the line are two neighboring bits of the same word?",
+          "number": 8,
+          "hint": "Between them lies one bit of each other word.",
+          "why": "After the 8 first bits come the 8 second bits."
+        },
+        {
+          "ask": "Words of 7 bits are sent one after another, not mixed. 10 bits in a row are wrong, from the first bit of a word on. How many wrong bits does the second word have?",
+          "number": 3,
+          "hint": "The first word takes 7 of them.",
+          "why": "10 − 7 = 3."
+        },
+        {
+          "ask": "A crackle lasts 2 ms. 10 000 bits are sent in a second. How many bits does it cover?",
+          "number": 20,
+          "hint": "How many bits are sent in 1 ms?",
+          "why": "10 bits in each ms, so 20."
+        },
+        {
+          "ask": "A word of a code mends one error. 8 words are mixed. Two short scratches at different places each spoil 3 bits. Is everything mended?",
+          "options": ["Yes, surely: 6 is less than 8", "No, never", "Only if they hit different words"],
+          "right": 2,
+          "why": [
+            "That holds for 6 bits in a row. Two scratches can hit the same word.",
+            "If they hit six different words, each mends its own.",
+            "If a word gets one wrong bit from each scratch, it has two and is lost."
+          ]
+        },
+        {
+          "ask": "A message of 560 bits is mixed before it is sent. How many bits are sent?",
+          "options": ["More than 560", "560", "Fewer than 560"],
+          "right": 1,
+          "why": ["Mixing needs no further bits.", "Only their order is different.", "Nothing is left out."]
+        },
+        {
+          "ask": "A scratch can spoil up to 48 bits in a row. Each word of the code mends 3 wrong bits. At least how many words have to be mixed?",
+          "number": 16,
+          "hint": "Each word can take 3 of the 48.",
+          "why": "48 ÷ 3 = 16."
+        }
+      ],
+      "keep": "Mixed before sending, a clump of errors becomes single errors in many words, and those can be mended.",
+      "sources": ["Wikipedia, Burst error-correcting code: block interleaver", "Wikipedia, Cross-interleaved Reed-Solomon coding: bursts on a CD"]
+    }
+  ]
+}
