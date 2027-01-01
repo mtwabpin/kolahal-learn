@@ -73,7 +73,8 @@ const list = (names) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} an
 const items = (chapter, from, now) => `<ol class="items">${chapter.lessons.map((l, i) => `<li><a class="item" href="${from}${l.id}/" data-lesson="${l.id}"${l === now ? ' aria-current="page"' : ''}><span class="mark"><span>${i + 1}</span>${icon('done')}</span><span class="what"><span class="title">${escape(bare(l.title))}</span>${now ? '' : ` <span class="dim">${escape(bare(l.about))}</span>`}</span>${now ? '' : ` <span class="dim time">${l.minutes} min</span>`}</a></li>`).join('')}</ol>`;
 
 export function home({ courses, pictures, first }) {
-  const names = courses.map((c) => c.title.toLowerCase());
+  // The subjects for engineers are one word here. The cards below name each.
+  const names = [...new Set(courses.map((c) => (c.id.startsWith('engineering') ? 'engineering' : c.title.toLowerCase())))];
   return `<div class="hello">
 <div class="intro">
 <h1>Lessons in ${list(names)}</h1>
