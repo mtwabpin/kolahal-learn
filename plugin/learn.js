@@ -1,6 +1,6 @@
-// learn.js: lessons in math, physics, chemistry, biology, programming and engineering, with drawings to move. No network, no permissions.
+// learn.js: lessons in math, science, computers and engineering, and on how things around us work, with drawings to move. No network, no permissions.
 // @command
-// @desc Lessons in math, physics, chemistry, biology, programming and engineering, each with a drawing to move. Questions are optional
+// @desc Lessons in math, science, computers and engineering, and on how things around us work, each with a drawing to move. Questions are optional
 // @usage [<words to find>|review]
 // @title Learn
 // @icon school
@@ -12,7 +12,7 @@
 // @web lesson.html
 // @data subjects.json
 // @setup
-// @tags learn, school, math, physics, chemistry, biology, programming, engineering, files, science, lesson, course, study, students, kids
+// @tags learn, school, primary, math, physics, chemistry, biology, programming, engineering, files, science, earth, sky, calendar, time, lesson, course, study, students, kids
 // @requires 1.28.0
 //
 // Usage:

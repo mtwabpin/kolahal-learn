@@ -1,6 +1,6 @@
 # kolahal-learn
 
-Lessons in math, physics, chemistry, biology and programming for grades 6 to 12, and in engineering for the first year of a degree. A lesson takes some minutes: a drawing you move
+Lessons in math, physics, chemistry, biology and programming for grades 6 to 12, in engineering for the first year of a degree, and for children in grades 1 to 5. Others are for everyone: on time, the earth and the sky. A lesson takes some minutes: a drawing you move
 with a finger, what it is, and one sentence to remember. Questions are an offer after that, and come back days later until you know them.
 One switch turns them all off: then the lessons are pages to look things up in, and nothing asks you anything.
 
