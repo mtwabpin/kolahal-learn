@@ -1,0 +1,514 @@
+{
+  "id": "nix-store",
+  "title": "Nix: the store",
+  "about": "Every package at a path of its own, and what follows from that",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "store-side-by-side",
+      "title": "Two versions side by side",
+      "about": "One shared folder, or a path for each package",
+      "minutes": 5,
+      "guess": {
+        "ask": "You update a program, and a library with it. Why can another program stop working?",
+        "options": ["It was changed by the update too", "Its library was written over", "Two programs can't share a library"],
+        "right": 1,
+        "then": "All programs share one folder. There is one place for the library, and now another version is in it."
+      },
+      "move": {
+        "visual": "programming-store-side-by-side",
+        "say": "Two programs need two versions of `libpng`. Pull the libraries up to install them.",
+        "tasks": [
+          { "check": "over", "ask": "Install both libraries in the shared folder.", "done": "The second was written [c:over the first]. Now one program finds the wrong version." },
+          { "check": "back", "ask": "Repair the program that fails: install its library again.", "done": "Now the other one fails." },
+          { "check": "both", "ask": "Choose the Nix store, and install both there.", "done": "Each has a path of its own. [d:Both run.]" }
+        ]
+      },
+      "name": {
+        "text": [
+          "Most Linux systems put the files of all programs into shared folders, such as `/usr/lib`. A program asks for a file by its name there, and gets whatever is in that place.",
+          "Nix puts each package into a folder of its own in the **Nix store**, `/nix/store`. Its name begins with a **hash**, a few letters and digits that no other package has.",
+          "A program has the full path of its library written into it. Installing something new never changes what is already there."
+        ],
+        "formula": "\\text{/nix/store/}\\b{\\text{m8v2…}}\\text{-libpng-1.5}",
+        "terms": [
+          ["Package", "A program or a library with all its files"],
+          ["Store path", "The folder or file of one package in the store: `/nix/store/`, the hash, and the name"]
+        ],
+        "more": [
+          "Other systems have ways around this: file names with a version in them, so that large steps can lie side by side, and people who test which versions fit together.",
+          "The hashes in this chapter are short and made up, and so is which version these programs need. Real hashes have 32 characters. After a package is finished, its folder in the store is read-only."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a shared folder there is one place for `libssl.so`. Three programs need three different versions of it, one each. How many of them find the right one?",
+          "number": 1,
+          "hint": "How many files can be in that place?",
+          "why": "Only one version can be there. In the Nix store all three would be."
+        },
+        {
+          "ask": "In the Nix store, version 2 of a library is installed beside version 1. What happens to a program that uses version 1?",
+          "options": ["It uses version 2 from now on", "Nothing", "It has to be told where version 1 is now"],
+          "right": 1,
+          "why": ["It has the full path of version 1, and that leads to version 1.", "Its library is still at the same path, unchanged.", "Version 1 hasn't moved."]
+        },
+        {
+          "ask": "Two store paths end in `-zlib-1.3`, but their hashes differ. What does that mean?",
+          "options": ["One of them is broken and has to go", "Something that went into them differs", "It is the same folder twice"],
+          "right": 1,
+          "why": ["Both can be fine.", "They have the same name and version, but may be made with different compilers, for example. The next lesson shows what counts.", "Two paths are two folders."]
+        },
+        {
+          "ask": "What is the price of giving each package a path of its own?",
+          "options": ["More room on the disk", "Programs can't share libraries any more", "Only one program can run at a time"],
+          "right": 0,
+          "why": ["Old and new versions lie side by side until somebody clears up.", "They can. Two programs that need the same package point to the same path.", "The paths have nothing to do with what is running."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Which part of `/nix/store/k3f9…-hello-2.12` keeps two packages apart even if they have the same name and version?",
+          "options": ["`/nix/store`", "`k3f9…`", "`hello-2.12`"],
+          "right": 1,
+          "why": ["All packages begin like this.", "This is the hash.", "This part can be the same for several packages."]
+        },
+        {
+          "ask": "5 programs need `zlib`: 3 of them the same one, and 2 of them another one, the same for both. How many `zlib` are in the Nix store for them?",
+          "number": 2,
+          "hint": "Who needs the same one points to the same path.",
+          "why": "Two different ones, so two paths. Packages are shared wherever they are the same."
+        },
+        {
+          "ask": "Your computer runs Ubuntu, and you want a program from nixpkgs beside what is there. What do you need?",
+          "options": ["NixOS in place of Ubuntu", "Nix, installed on Ubuntu", "Nothing, nixpkgs is a part of Ubuntu"],
+          "right": 1,
+          "why": ["NixOS is a whole system. A single program doesn't need it.", "Nix runs on other Linux systems too. It puts the program into `/nix/store`, and Ubuntu's own folders stay as they are.", "nixpkgs is the collection of packages for Nix. Ubuntu has its own."]
+        },
+        {
+          "ask": "An update in the Nix store is cut off by a power cut. The old version of the program was in use. What about it?",
+          "options": ["It is half old and half new", "It is whole, at its own path", "It is gone"],
+          "right": 1,
+          "why": ["That can happen where files are written over in their place.", "As with copy on write: new things are written beside the old ones.", "Nothing was deleted or written over."]
+        },
+        {
+          "ask": "Can two versions of the same program be used on one computer with Nix?",
+          "options": ["Yes, each has its own path", "No, the newer one replaces the older one", "Only if they have different names"],
+          "right": 0,
+          "why": ["Each path has one version in it, with the libraries it was made with.", "Nothing in the store is replaced.", "The hash keeps them apart, even with the same name."]
+        },
+        {
+          "ask": "A store has 4 programs, each with a library of its own version. One library gets a new version, and the new one is added. How many packages are in the store then, if nothing was cleared up?",
+          "number": 9,
+          "hint": "Is anything replaced?",
+          "why": "4 programs and 4 libraries are 8, and the new library makes 9. No program uses it yet."
+        }
+      ],
+      "keep": "Each package has a path of its own in the store. So no version is in the way of another.",
+      "sources": ["Nix Reference Manual, chapter Nix Store, Store Path (nix.dev/manual/nix)", "Eelco Dolstra, The Purely Functional Software Deployment Model, Utrecht 2006, Introduction"]
+    },
+    {
+      "id": "store-hash",
+      "title": "A hash of all that goes in",
+      "about": "Change one input, and change it back",
+      "minutes": 5,
+      "guess": {
+        "ask": "`hello` 2.12 is built again with a newer compiler, from the same source. Is its path in the store the same?",
+        "options": ["Yes, name and version are the same", "No, the compiler counts too", "Only if the finished files are the same"],
+        "right": 1,
+        "then": "The hash in the path is worked out from all that goes into the package."
+      },
+      "move": {
+        "visual": "programming-store-hash",
+        "say": "Four things go into this package. Pull a [e:knob] to the other side to change one of them, and watch the path. Below is what is in the store.",
+        "tasks": [
+          { "check": "other", "ask": "Take another version of the library.", "done": "Same name, another hash. So it is another package, built beside the first." },
+          { "check": "back", "ask": "Get back to the very first path.", "done": "Same inputs, same hash. It was there already, so nothing was built." },
+          { "check": "comment", "ask": "From the first package on, change only what has no effect on the program.", "done": "A comment does nothing, and still the path is new. It comes from what goes in, not from what comes out." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Before anything is built, Nix takes **all inputs** together: the source, the libraries, the compiler, the build script and all settings. From them it works out a [a:hash], which goes into the path.",
+          "You know this from the fingerprint of a file: a small change gives a completely different hash, and the same content always the same one.",
+          "So the path is known **before** the build. If it is there already, there is nothing to do."
+        ],
+        "formula": "\\text{all inputs} \\to \\a{\\text{hash}} \\to \\text{path}",
+        "terms": [["Input", "Everything that is given to a build: sources, other packages, script and settings"]],
+        "more": [
+          "Two exceptions: the path of a download comes from its content, whose hash is given beforehand, and not from its address. And there is an experimental kind of package whose path comes from its result.",
+          "The kind of system (such as Linux on ARM) and the store folder, normally `/nix/store`, go into the hash too.",
+          "The comment in the drawing is inside the build script, which is an input. A comment in the Nix file itself changes nothing."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "You change a library to a newer version, and the path of your program changes. Then you take the old version again. What path does the program have now?",
+          "options": ["A third one", "The first one again", "The second one, as it is newer"],
+          "right": 1,
+          "why": ["The hash doesn't count how often something was changed.", "The same inputs as at first, so the same hash.", "Only the inputs count, not what came last."]
+        },
+        {
+          "ask": "Three inputs of a package can each have 2 forms. How many different paths can it get?",
+          "number": 8,
+          "hint": "Every combination is another package.",
+          "why": "2 · 2 · 2 = 8."
+        },
+        {
+          "ask": "Why does Nix use the inputs for the hash, and not the finished files?",
+          "options": ["So that the path is known before the build", "The finished files are too large for a hash", "So that two packages can have the same path"],
+          "right": 0,
+          "why": ["Then Nix can look whether the package is already there, and skip the build.", "A hash can be made of files of any size.", "Different packages must not have the same path."]
+        },
+        {
+          "ask": "Somebody adds a blank line to a build script, and nothing else. What does Nix do?",
+          "options": ["Nothing, a blank line has no effect", "It builds the package again, at another path", "It changes the old package"],
+          "right": 1,
+          "why": ["It can't know that. The script is an input, and its text is different.", "Another input gives another hash, and that path isn't there yet.", "What is in the store is never changed."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Two computers have the same Nix files, with exactly the same inputs. Both run the same kind of system, with the store in `/nix/store`. What can be said about the path of a package on both?",
+          "options": ["It is the same", "It depends on who builds first", "It contains the name of the computer"],
+          "right": 0,
+          "why": ["The hash comes from the inputs, and they are the same. That is why others can build a package for you.", "Time isn't an input.", "The name of the computer isn't an input."]
+        },
+        {
+          "ask": "Which of these changes the path of a package?",
+          "options": ["Building it on another day", "A setting for the compiler", "Starting the program often"],
+          "right": 1,
+          "why": ["The date isn't among the inputs.", "Settings are inputs as well.", "Using a program doesn't change what it was made from."]
+        },
+        {
+          "ask": "You take library A for a package, then B, then A again, then C, then B again. All other inputs stay. After each change you ask Nix for the package. How many times is it really built?",
+          "number": 3,
+          "hint": "What was built stays in the store.",
+          "why": "Once each for A, B and C. The other two times the path was there already."
+        },
+        {
+          "ask": "The program for phones with one kind of processor and for computers with another kind is built from the same source. Same path?",
+          "options": ["Yes, the source is the same", "No, the kind of system is an input too"],
+          "right": 1,
+          "why": ["The source is only one of the inputs.", "The machine code is different, and the system is part of what Nix puts into the hash."]
+        },
+        {
+          "ask": "You find the path `…-python-3.13` with a hash you don't know. What can you not read from the path alone?",
+          "options": ["The name of the package", "Its version", "With which settings it was built"],
+          "right": 2,
+          "why": ["It is there: python.", "It is there: 3.13.", "They are in the hash, but a hash can't be turned back. It only says whether two are the same."]
+        },
+        {
+          "ask": "A package has 6 inputs. One of them changes, 5 stay. How many packages with this name are in the store after the build, if there was one before?",
+          "number": 2,
+          "hint": "Does the new one replace the old one?",
+          "why": "The old one stays at its path, and the new one is beside it."
+        }
+      ],
+      "keep": "The hash comes from everything that goes in. Same inputs, same path, known before the build.",
+      "sources": ["Nix Reference Manual, chapter Nix Store, Store Path and Derivation outputs (nix.dev/manual/nix)", "Eelco Dolstra, The Purely Functional Software Deployment Model, Utrecht 2006, chapter The Extensional Model"]
+    },
+    {
+      "id": "store-closure",
+      "title": "All that belongs to it",
+      "about": "Take a program to another computer, whole",
+      "minutes": 5,
+      "guess": {
+        "ask": "You copy `git` to a computer with nothing else on it. `git` uses `curl`. What has to come along, so that it runs?",
+        "options": ["Nothing, the folder is complete", "Only `curl`", "`curl`, and what `curl` needs, and so on"],
+        "right": 2,
+        "then": "`curl` doesn't run alone either. All that can be reached from `git` has to be there."
+      },
+      "move": {
+        "visual": "programming-store-closure",
+        "say": "An arrow leads to what a package needs. Pull packages down to the second computer. Red is what is still missing there.",
+        "tasks": [
+          { "check": "git", "ask": "Get `git` to run on the second computer, and copy nothing that it doesn't need.", "done": "5 packages: `git`, what it needs, and what those need. Now no arrow leads to something that isn't there." },
+          { "check": "python", "ask": "Now `python` too. Copy only what is still missing.", "done": "Only 2 more: `python` and `libffi`. They share `openssl` and `glibc` with `git`, and those are there already." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Start at a package, follow all arrows, and from there again all arrows, until nothing new comes up. What you have then is the **closure** of the package, with itself in it.",
+          "In the store every arrow is a full path, so Nix knows the closure exactly. It can copy a program with all that belongs to it to another computer, and there it runs.",
+          "What is on the other side already, at the same path, isn't sent again."
+        ],
+        "terms": [
+          ["Closure", "A package, all that it needs, and all that those need, down to the last one"],
+          ["glibc", "The library that nearly every program on Linux uses to talk to the system"]
+        ],
+        "more": [
+          "How does Nix find the arrows? After a build it searches the finished files for the hashes of the inputs. An input whose path isn't in them, often the compiler, is needed for building only and isn't in this closure.",
+          "`nix-store -q --requisites` with a path lists its closure. `nix-copy-closure` copies it. Both computers need the same kind of system. The real closures of `git` and `python` are larger, and arrows that go straight to glibc are left out."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A needs B and C. B needs D. C needs D. D needs nothing. How many packages are in the closure of A?",
+          "number": 4,
+          "hint": "Count each package once, and A too.",
+          "why": "A, B, C and D. Two arrows lead to D, but it is there once."
+        },
+        {
+          "ask": "A needs B, B needs C, and D needs C. What is the closure of B?",
+          "options": ["B and C", "A, B and C", "B, C and D"],
+          "right": 0,
+          "why": ["From B an arrow leads to C, and from there to nothing.", "A needs B, not the other way round. Arrows are followed in their direction only.", "D needs C, but C doesn't need D."]
+        },
+        {
+          "ask": "The closure of a program has 40 packages. 37 of them are on the other computer already. How many are sent?",
+          "number": 3,
+          "hint": "Same path, same package.",
+          "why": "40 − 37 = 3. The paths say which ones are there."
+        },
+        {
+          "ask": "A compiler builds a program, and its path appears nowhere in the finished program. Does the compiler belong to the program's closure?",
+          "options": ["Yes, nothing works without it", "No, it was needed for building only"],
+          "right": 1,
+          "why": ["The build needs it, but the finished program doesn't.", "No arrow leads from the finished program to it. So it needn't be copied."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A needs B, B needs C, C needs D, and D needs nothing. How many packages have to be copied so that A runs on an empty computer?",
+          "number": 4,
+          "hint": "Follow the chain to its end.",
+          "why": "A, B, C and D. A missing D would be enough for A not to run."
+        },
+        {
+          "ask": "P has a closure of 12 packages, and Q one of 9. 6 packages are in both. How many are needed for P and Q together?",
+          "number": 15,
+          "hint": "Those in both count once.",
+          "why": "12 + 9 − 6 = 15."
+        },
+        {
+          "ask": "X needs nothing. What is its closure?",
+          "options": ["Empty", "Only X", "All packages that need X"],
+          "right": 1,
+          "why": ["A package is always in its own closure.", "No arrow leads on from it.", "That is the other direction. It matters in the next lesson."]
+        },
+        {
+          "ask": "A program's closure is 300 MB, but its own folder is only 2 MB. How can it be made smaller?",
+          "options": ["Do without a large package that it needs", "Give the program a shorter name", "Copy only the 2 MB"],
+          "right": 0,
+          "why": ["298 MB come from what it needs. One arrow less can take many packages with it.", "The name has no part in the size.", "Then it wouldn't run on the other side."]
+        },
+        {
+          "ask": "How does Nix know which packages a finished program needs?",
+          "options": ["It finds their hashes in the program's files", "It starts the program and waits for errors", "The user writes it into a list after the build"],
+          "right": 0,
+          "why": ["Such a hash is so unusual that it doesn't turn up by chance.", "A missing part might only be noticed months later.", "Nobody has to, and nobody can forget one."]
+        },
+        {
+          "ask": "M needs N and O. N needs P. O needs P and Q. Q needs R. How many packages does the closure of O have?",
+          "number": 4,
+          "hint": "Begin at O, not at M.",
+          "why": "O, P, Q and R. M and N aren't reached from O."
+        }
+      ],
+      "keep": "The closure: the package, all that it needs, and all that those need.",
+      "sources": ["Nix Reference Manual, Glossary: closure, reference, and the commands nix-store --query and nix-copy-closure (nix.dev/manual/nix)", "Eelco Dolstra, The Purely Functional Software Deployment Model, Utrecht 2006, chapters Deployment as Memory Management and The Extensional Model"]
+    },
+    {
+      "id": "store-ripple",
+      "title": "A change goes up",
+      "about": "What is built again, and what is not",
+      "minutes": 5,
+      "guess": {
+        "ask": "`openssl` gets a fix. `git` uses `curl`, and `curl` uses `openssl`. Does `git` get a new path?",
+        "options": ["No, `git` is the same", "Yes, what it stands on is another one", "Only if `git` is started again"],
+        "right": 1,
+        "then": "`curl` has the path of `openssl` in it, and `git` has the path of `curl` in it."
+      },
+      "move": {
+        "visual": "programming-store-ripple",
+        "say": "Each package stands on those its arrows point to. Pull the [e:new version] onto one, and watch how far the change goes.",
+        "tasks": [
+          { "check": "openssl", "ask": "Pull it onto `openssl`.", "done": "5 of 8 have a new path: `openssl`, and all that stands on it." },
+          { "check": "three", "ask": "Find a package where exactly 3 are built again.", "done": "The changed one, and the two that stand on it." },
+          { "check": "all", "ask": "Now find the one where everything is built again.", "done": "All stand on `glibc`, directly or not." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The paths of its inputs go into the hash of a package. If one of them has a new path, the package gets a new one too, and so do those that use it, up to the top.",
+          "You know this from the tree of blocks in copy on write: a change goes up, and all else is shared. The old packages stay beside the new ones, and old programs keep running with them.",
+          "So a change low down is expensive, and one at the top is cheap."
+        ],
+        "formula": "\\text{built again} = \\text{it} + \\text{all above it}",
+        "more": [
+          "That way a program normally runs with exactly the library it was built with. Settings such as `LD_LIBRARY_PATH` can still put another one in front. The price is that a fix deep down means building very much again. In nixpkgs such changes are collected in a branch of their own, and then built together.",
+          "You seldom build this yourself: finished packages can be downloaded. The chapter on building shows how. Real packages have many more arrows, also to what is needed for building only: a new compiler changes nearly everything. A download keeps its path, as that comes from its content."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "B and C need A. D needs B. E needs nothing of these. A gets a fix. How many packages are built again, with A?",
+          "number": 4,
+          "hint": "Who stands on A, directly or not?",
+          "why": "A, B, C and D. E has no arrow that leads to A."
+        },
+        {
+          "ask": "In a store, which change means the least work?",
+          "options": ["One in a library that everything uses", "One in a program that nobody else uses", "All are the same"],
+          "right": 1,
+          "why": ["Then everything is built again.", "Nothing stands on it, so only it is built.", "It depends on how many stand on the changed one."]
+        },
+        {
+          "ask": "After a fix in `zlib`, the new `git` has the same version number as before. What is different about it?",
+          "options": ["Nothing, it was copied", "Its path, and the `zlib` it uses", "Its source"],
+          "right": 1,
+          "why": ["A copy would still point to the old `zlib`.", "It was built again with the new `zlib`, and has the new path in it.", "Nobody changed the source of `git`."]
+        },
+        {
+          "ask": "While the new packages are built, somebody uses the old `git`. What happens to it?",
+          "options": ["It keeps working with the old library", "It uses the new library from now on", "It stops when the build is finished"],
+          "right": 0,
+          "why": ["The old packages are all still there, at their paths.", "The path of the old library is written into it.", "The build changes nothing that is there already."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A chain: P5 needs P4, P4 needs P3, P3 needs P2, P2 needs P1. P3 changes. How many are built again, with P3?",
+          "number": 3,
+          "hint": "The change goes toward those that need P3.",
+          "why": "P3, P4 and P5. P1 and P2 are below and stay."
+        },
+        {
+          "ask": "In the same chain of 5, how many packages keep their path when P5 changes?",
+          "number": 4,
+          "hint": "Who needs P5?",
+          "why": "Nobody. So only P5 is new, and 4 stay."
+        },
+        {
+          "ask": "Of 200 packages, 29 need X, for building or for running, directly or through others. X changes. How many of the 200 are not built again?",
+          "number": 170,
+          "hint": "X itself is built again too.",
+          "why": "The 29 and X make 30, and 200 − 30 = 170."
+        },
+        {
+          "ask": "What is the closure of a package, and what is built again when it changes?",
+          "options": ["The closure is below it, what is built again is above it", "Both are the same", "The closure is above it, what is built again is below it"],
+          "right": 0,
+          "why": ["The arrows lead down to what it needs. The change goes up, against the arrows.", "They go in opposite directions.", "It is the other way round."]
+        },
+        {
+          "ask": "A security fix for a library is out. With Nix, how can you be sure that a program uses the fixed one?",
+          "options": ["Its closure has the path of the fixed library, and not the old one", "The fixed library is somewhere in the store", "The program was started again"],
+          "right": 0,
+          "why": ["The paths say exactly which one it uses.", "That alone isn't enough. An old program still points to the old one.", "An old program that is started again still uses its old library."]
+        },
+        {
+          "ask": "T needs R and S. R needs Q. S needs Q. Q gets a new version. How many times is T built again?",
+          "number": 1,
+          "hint": "T waits until all that it needs is ready.",
+          "why": "First Q, then R and S, and then T once, with both."
+        }
+      ],
+      "keep": "A change goes up to all that stands on it. Everything else keeps its path.",
+      "sources": ["Eelco Dolstra, The Purely Functional Software Deployment Model, Utrecht 2006, chapters Introduction and The Extensional Model", "Nixpkgs, CONTRIBUTING.md: staging branch (github.com/NixOS/nixpkgs)"]
+    },
+    {
+      "id": "store-garbage",
+      "title": "What nobody holds any more",
+      "about": "Pull out a root, and see what comes loose",
+      "minutes": 5,
+      "guess": {
+        "ask": "Old and new packages lie side by side, and the store grows. How does Nix know what may be deleted?",
+        "options": ["What hasn't been used for 30 days", "What can't be reached from what is wanted", "All but the newest version"],
+        "right": 1,
+        "then": "From a few starting points, Nix follows all arrows. Nobody needs what it doesn't come to."
+      },
+      "move": {
+        "visual": "programming-store-garbage",
+        "say": "Packages hang from [e:roots], directly or from each other. Pull a root up to take it out, and see what comes loose.",
+        "tasks": [
+          { "check": "loose", "ask": "The system before the update isn't needed any more. Take out its root.", "done": "The old `git` and `zlib` hang loose. `glibc` is still held by others." },
+          { "check": "gone", "ask": "Now collect the garbage.", "done": "Only what was loose is gone." },
+          { "check": "shared", "ask": "Get rid of `zlib` 1.3 as well.", "done": "Two roots held it. Only without both could it go." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **root** is a starting point that says: this is wanted. On NixOS, the Linux system built with Nix, the system in use is one. Older states of it are others, and so are results of builds that you keep.",
+          "What can be reached from a root along the arrows is **live** and stays. All else is **garbage**, and the collector deletes it.",
+          "You know this from snapshots: an old one holds on to its blocks. In the same way an old state of the system holds on to its packages, until you take it away."
+        ],
+        "formula": "\\text{live} = \\text{closures of all }\\e{\\text{roots}}",
+        "terms": [["Garbage collection", "Finding all that can't be reached any more, and freeing its room"]],
+        "more": [
+          "The command is `nix-collect-garbage`. With `-d` it first takes away older states: your own, and with administrator rights those of the system. After that you can't go back to them.",
+          "Nix only collects when it is told to, by you or by a setting. It also keeps what running programs have open. If something collected is needed later, it is built or downloaded again. The sizes here are made up, and the root of the system in use can only be taken out in this drawing."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A root holds A. A needs B, and B needs C. D needs C, and no root holds D. What is garbage?",
+          "options": ["Only D", "C and D", "B, C and D"],
+          "right": 0,
+          "why": ["A, B and C are reached from the root. Nothing leads to D.", "C is reached through A and B.", "B and C hang from A, which a root holds."]
+        },
+        {
+          "ask": "You delete the root of an old system state, and the disk is as full as before. Why?",
+          "options": ["The garbage hasn't been collected yet", "Roots can't be deleted", "The store only grows"],
+          "right": 0,
+          "why": ["Taking away a root only makes things loose. Their room is freed when they are collected.", "They can. Nothing else would ever become free otherwise.", "It gets smaller with each collection that finds something."]
+        },
+        {
+          "ask": "Root 1 reaches packages of 400 MB in all, root 2 of 300 MB. 250 MB of them are in both. Root 2 is taken away. How many MB can be collected?",
+          "number": 50,
+          "unit": "MB",
+          "hint": "What does only root 2 reach?",
+          "why": "300 − 250 = 50. The shared 250 MB are still held by root 1."
+        },
+        {
+          "ask": "Suppose two packages needed each other, so that an arrow leads to each of them, and no root reached either. What would they be?",
+          "options": ["Both are garbage", "Both are live, as somebody needs each of them", "One of them is live"],
+          "right": 0,
+          "why": ["Nothing that is wanted leads to them. That is why one begins at the roots, and doesn't count arrows. In a real store, packages can't need each other in a circle.", "They only hold each other.", "No root reaches either of them."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A store has 90 packages. The closures of all roots together have 70 of them. How many can be collected?",
+          "number": 20,
+          "hint": "Whatever isn't in one of the closures is garbage.",
+          "why": "90 − 70 = 20."
+        },
+        {
+          "ask": "You haven't used a package for a year, but a root reaches it. What does the collector do?",
+          "options": ["It keeps it", "It deletes it", "It asks you"],
+          "right": 0,
+          "why": ["Only the arrows from the roots count, not the time.", "Time doesn't matter to it. Somebody still wants the package.", "The roots have answered this already."]
+        },
+        {
+          "ask": "A root holds X. X needs Y and Z, and Z needs Y. The root is taken away, and there is no other. How many packages become garbage?",
+          "number": 3,
+          "hint": "Nothing else holds any of them.",
+          "why": "X, Y and Z. Y is needed by two others, but those are garbage too."
+        },
+        {
+          "ask": "Why can the collector never break a program that a root holds?",
+          "options": ["Its whole closure is live", "It makes a copy first", "It deletes only small packages"],
+          "right": 0,
+          "why": ["Everything the program needs is reached through it. So nothing of that is deleted.", "It copies nothing.", "The size has no part in it."]
+        },
+        {
+          "ask": "You want to be able to go back to the system of last week. What must you not do?",
+          "options": ["Take away its root and collect the garbage", "Install something new", "Collect garbage while its root is there"],
+          "right": 0,
+          "why": ["Then its packages can be deleted, and the way back is gone.", "New packages go beside the old ones.", "As long as the root is there, its packages stay."]
+        },
+        {
+          "ask": "Three old states of a system each hold 2 GB that nobody else holds. The state in use has 9 GB. All three old ones are taken away, and the garbage is collected. How many GB are left?",
+          "number": 9,
+          "unit": "GB",
+          "hint": "What does the state in use need?",
+          "why": "Before, there were 9 + 3 · 2 = 15 GB. The 6 GB of the old ones go, and 9 stay."
+        }
+      ],
+      "keep": "What can be reached from a root stays. All else can be deleted, and nothing that a root holds breaks.",
+      "sources": ["Nix Reference Manual, chapter Package Management, Garbage Collection and Garbage Collector Roots (nix.dev/manual/nix)", "Eelco Dolstra, The Purely Functional Software Deployment Model, Utrecht 2006, section Garbage Collection"]
+    }
+  ]
+}
