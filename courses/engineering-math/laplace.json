@@ -1,0 +1,786 @@
+{
+  "id": "laplace",
+  "title": "The Laplace transform",
+  "about": "Differential equations turned into fractions, and back",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "laplace-weighed-area",
+      "title": "A function under a falling weight",
+      "about": "Pull a falling weight and read the area under it",
+      "minutes": 7,
+      "guess": {
+        "ask": "The area under 1, from 0 to forever, has no end. How large is it under $1 \\cdot e^{-t/2}$?",
+        "options": [
+          "Still without end",
+          "2",
+          "½"
+        ],
+        "right": 1,
+        "then": "The weight $e^{-t/2}$ falls so quickly that the endless rest adds little."
+      },
+      "move": {
+        "visual": "engineering-math-laplace-weight",
+        "say": "The [a:function] is multiplied by the [b:weight]. The [e:area] under the product goes on to the right without an end. Pull the point on the weight.",
+        "tasks": [
+          {
+            "check": "two",
+            "ask": "Pull the [b:weight] until the [e:area] is 2.",
+            "done": "s = 0.5, and the area is 1/s."
+          },
+          {
+            "check": "ramp",
+            "ask": "Take f = t, with the same s.",
+            "done": "Now it is 4, which is 1/s²."
+          },
+          {
+            "check": "endless",
+            "ask": "Take $f = e^{0.5t}$. Pull the [b:weight] up until the area has no end.",
+            "done": "From s = 0.5 down, f grows at least as fast as the weight falls."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "For each $s$ there is an area. So a function of the time $t$ gives a function of $s$: its **Laplace transform** $F(s)$. An arrow below means \"has the transform\".",
+          "A sum gives the sum of the transforms, and a factor stays a factor. That makes a short table enough for most tasks.",
+          "$s$ is measured per second, like a frequency. It may be complex, which comes to use in \"Poles tell how it moves\"."
+        ],
+        "formula": [
+          "\\e{F(s)} = \\int_0^{\\infty} \\a{f(t)} \\, \\b{e^{-st}} \\, dt",
+          "1 \\to \\frac{1}{s} \\quad t \\to \\frac{1}{s^2} \\quad e^{at} \\to \\frac{1}{s - a}",
+          "\\cos \\omega t \\to \\frac{s}{s^2 + \\omega^2} \\quad \\sin \\omega t \\to \\frac{\\omega}{s^2 + \\omega^2}"
+        ],
+        "more": [
+          "The integral starts at 0: what was before doesn't count. This is the one-sided transform. The area is finite only for large enough $s$, here for $s > a$. \"An area without an end\" shows such integrals. In general $t^n$ gives $n!/s^{n+1}$."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What is the Laplace transform of $f(t) = 1$ at $s = 4$?",
+          "number": 0.25,
+          "hint": "It is $\\frac{1}{s}$.",
+          "why": "$\\frac{1}{4} = 0.25$."
+        },
+        {
+          "ask": "For which $s$ does $f(t) = e^{3t}$ have a Laplace transform?",
+          "options": [
+            "For $s > 3$",
+            "For $s > 0$",
+            "For $s < 3$"
+          ],
+          "right": 0,
+          "why": [
+            "The product is $e^{-(s-3)t}$. It falls only if $s$ is larger than 3.",
+            "With $s = 1$ the product is $e^{2t}$, which grows without end.",
+            "There the product grows, and the area has no end."
+          ]
+        },
+        {
+          "ask": "What is the transform of $f(t) = 5 e^{-2t}$ at $s = 3$?",
+          "number": 1,
+          "hint": "$e^{at}$ gives $\\frac{1}{s - a}$, with $a = -2$ here.",
+          "why": "$\\frac{5}{3 + 2} = 1$."
+        },
+        {
+          "ask": "$s$ gets larger and larger. What happens to $F(s)$ for $f(t) = 1$, $t$ or $\\cos t$?",
+          "options": [
+            "It goes to 0",
+            "It goes to $f(0)$",
+            "It grows without end"
+          ],
+          "right": 0,
+          "why": [
+            "The weight falls so steeply that nearly nothing of the function is left under it.",
+            "That is what $s \\cdot F(s)$ does, as the next lesson shows.",
+            "A larger $s$ makes the weight smaller everywhere, so the area gets smaller too."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the transform of the constant $f(t) = 6$ at $s = 1.5$?",
+          "number": 4,
+          "hint": "A factor stays a factor.",
+          "why": "$\\frac{6}{1.5} = 4$."
+        },
+        {
+          "ask": "What is the transform of $f(t) = 3 + 2 e^{-t}$ at $s = 1$?",
+          "number": 4,
+          "hint": "Add the two transforms: $\\frac{3}{s} + \\frac{2}{s + 1}$.",
+          "why": "$3 + \\frac{2}{2} = 4$."
+        },
+        {
+          "ask": "What is the transform of $\\cos 2t$ at $s = 2$?",
+          "number": 0.25,
+          "hint": "$\\frac{s}{s^2 + \\omega^2}$",
+          "why": "$\\frac{2}{4 + 4} = 0.25$."
+        },
+        {
+          "ask": "A voltage is 1 from $t = 0$ to $t = 2$, and 0 after that. What is its transform at $s = 1$? Round to two decimals.",
+          "number": 0.86,
+          "within": 0.006,
+          "hint": "$\\int_0^2 e^{-t} \\, dt$",
+          "why": "$1 - e^{-2} = 1 - 0.135 = 0.86$."
+        },
+        {
+          "ask": "Which of these functions has no Laplace transform, for any $s$?",
+          "options": [
+            "$e^{t^2}$",
+            "$e^{100t}$",
+            "$t^{100}$"
+          ],
+          "right": 0,
+          "why": [
+            "It grows faster than every $e^{st}$, so no weight can hold it down.",
+            "For $s > 100$ the weight wins.",
+            "Every power of $t$ grows more slowly than $e^{st}$, so every $s > 0$ will do."
+          ]
+        },
+        {
+          "ask": "A transform is $\\frac{6}{s^2 + 9}$. Which function is it from?",
+          "options": [
+            "$2 \\sin 3t$",
+            "$6 \\sin 3t$",
+            "$6 \\cos 9t$"
+          ],
+          "right": 0,
+          "why": [
+            "$\\sin 3t$ gives $\\frac{3}{s^2 + 9}$, and this is twice that.",
+            "That gives $\\frac{18}{s^2 + 9}$: the 3 from $\\omega$ comes above the line too.",
+            "A cosine has an $s$ above the line, and $s^2 + 9$ means $\\omega = 3$."
+          ]
+        }
+      ],
+      "keep": "The Laplace transform is the area under a function times the falling weight $e^{-st}$, for each $s$.",
+      "sources": [
+        "Erwin Kreyszig, Advanced Engineering Mathematics, chapter on Laplace transforms",
+        "MIT OpenCourseWare 18.03SC, Differential Equations, unit on Fourier series and the Laplace transform"
+      ]
+    },
+    {
+      "id": "laplace-derivative",
+      "title": "Derivatives become multiplication",
+      "about": "See a change turn into a factor s and a start value",
+      "minutes": 7,
+      "guess": {
+        "ask": "$y$ has the Laplace transform $Y(s)$. What is the transform of its derivative?",
+        "options": [
+          "The derivative of $Y(s)$",
+          "$s \\cdot Y(s)$ minus the start value",
+          "It needs a new integral each time"
+        ],
+        "right": 1,
+        "then": "This rule turns a differential equation into one without derivatives."
+      },
+      "move": {
+        "visual": "engineering-math-laplace-level",
+        "say": "$y$ goes from a [b:start] to an [a:end]. The line $\\d{s \\cdot Y}$ is its average, where early moments count more. Two arrows add up to it: the [b:start] and the [c:change]. Pull the points.",
+        "tasks": [
+          {
+            "check": "zero",
+            "ask": "Pull the [b:start] down to 0.",
+            "done": "From 0, the [c:change] alone makes up [d:s · Y]."
+          },
+          {
+            "check": "early",
+            "ask": "Turn s up to 10.",
+            "done": "The average goes to the start: only the first moments count."
+          },
+          {
+            "check": "late",
+            "ask": "Turn s down to 0.1.",
+            "done": "The average goes to the end: now most of the weight lies at late times."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The area under the weight $s \\, e^{-st}$ is 1. So $y$ times this weight has the area $s \\, Y(s)$, and that is an average of $y$.",
+          "The [c:change] is the transform of $y'$: $\\int_0^{\\infty} y' e^{-st} \\, dt$. In the drawing it is the average minus the start. Integration by parts gives the same: the first line. Used twice, it gives the second.",
+          "An example: $y' + 2y = 0$ with $y(0) = 5$. Transformed it is $sY - 5 + 2Y = 0$, so $Y = \\frac{5}{s + 2}$. By the table that is $y = 5e^{-2t}$.",
+          "For large and small $s$ the average went to the start and to the end. That is the last line, the **initial value** and the **final value theorem**."
+        ],
+        "formula": [
+          "y' \\to \\d{s \\, Y(s)} - \\b{y(0)}",
+          "y'' \\to s^2 \\, Y(s) - s \\, y(0) - y'(0)",
+          "\\lim_{s \\to \\infty} sY = y(0) \\quad \\lim_{s \\to 0} sY = y(\\infty)"
+        ],
+        "more": [
+          "The final value theorem holds only if $y$ does come to an end value. For $\\sin t$ it gives 0, which is wrong: a sine never settles. To integrate is the way back: $\\int_0^t y \\, d\\tau$ has the transform $\\frac{Y(s)}{s}$."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "$y(0) = 3$. What is the transform of $y'$?",
+          "options": [
+            "$sY - 3$",
+            "$sY + 3$",
+            "$3sY$"
+          ],
+          "right": 0,
+          "why": [
+            "Times s, minus the start value.",
+            "The start value is taken away: $sY$ has it in it already.",
+            "The start value is a term of its own, not a factor."
+          ]
+        },
+        {
+          "ask": "$y' + 4y = 0$ with $y(0) = 7$. What is $Y(s)$?",
+          "options": [
+            "$\\frac{7}{s + 4}$",
+            "$\\frac{7}{s - 4}$",
+            "$\\frac{4}{s + 7}$"
+          ],
+          "right": 0,
+          "why": [
+            "$sY - 7 + 4Y = 0$, so $(s + 4) \\, Y = 7$.",
+            "That belongs to $e^{4t}$, which grows. The equation makes $y$ fall.",
+            "The start value stands above the line, the 4 from the equation below."
+          ]
+        },
+        {
+          "ask": "$y(0) = 2$, $y'(0) = 1$ and $Y(3) = 1$. What is the transform of $y''$ at $s = 3$?",
+          "number": 2,
+          "hint": "$s^2 \\, Y - s \\, y(0) - y'(0)$",
+          "why": "$9 \\cdot 1 - 3 \\cdot 2 - 1 = 2$."
+        },
+        {
+          "ask": "$Y(s) = \\frac{6}{s(s + 2)}$, and $y$ comes to an end value. Which one?",
+          "number": 3,
+          "hint": "Work out $s \\, Y(s)$ and let $s$ go to 0.",
+          "why": "$sY = \\frac{6}{s + 2}$, and at $s = 0$ that is 3."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$y' + 4y = 8$ with $y(0) = 0$. What is $Y$ at $s = 1$?",
+          "number": 1.6,
+          "hint": "The 8 becomes $\\frac{8}{s}$, so $(s + 4) \\, Y = \\frac{8}{s}$.",
+          "why": "$\\frac{8}{1 \\cdot 5} = 1.6$."
+        },
+        {
+          "ask": "$Y(s) = \\frac{5s + 1}{s(s + 3)}$. What is $y(0)$?",
+          "number": 5,
+          "hint": "Let $s$ grow without end in $s \\, Y(s)$.",
+          "why": "$sY = \\frac{5s + 1}{s + 3}$, and for very large $s$ that is $\\frac{5s}{s} = 5$."
+        },
+        {
+          "ask": "A level rises by $y' + 4y = 10$, from $y(0) = 0$. To which level does it come in the end?",
+          "number": 2.5,
+          "hint": "$sY = \\frac{10}{s + 4}$, with $s \\to 0$.",
+          "why": "$\\frac{10}{4} = 2.5$. The same comes out of $y' = 0$ in the equation."
+        },
+        {
+          "ask": "A capacitor discharges by $y' + 2y = 0$ from $y(0) = 12$ V. What is $Y$ at $s = 1$?",
+          "number": 4,
+          "unit": "V · s",
+          "hint": "$(s + 2) \\, Y = 12$",
+          "why": "$\\frac{12}{3} = 4$."
+        },
+        {
+          "ask": "$F(s) = \\frac{6}{s + 1}$ is the transform of $f$. What is the transform of $\\int_0^t f \\, d\\tau$ at $s = 2$?",
+          "number": 1,
+          "hint": "To integrate is to divide by $s$.",
+          "why": "$\\frac{1}{2} \\cdot \\frac{6}{3} = 1$."
+        },
+        {
+          "ask": "For which of these can you not use the final value theorem?",
+          "options": [
+            "$Y = \\frac{1}{s^2 + 1}$",
+            "$Y = \\frac{1}{s(s + 1)}$",
+            "$Y = \\frac{1}{s + 5}$"
+          ],
+          "right": 0,
+          "why": [
+            "This is sin t, which swings forever and has no end value. The theorem would say 0.",
+            "This is $1 - e^{-t}$, which comes to 1.",
+            "This is $e^{-5t}$, which comes to 0."
+          ]
+        }
+      ],
+      "keep": "Under the Laplace transform, to differentiate is to multiply by s and take away the start value.",
+      "sources": [
+        "Erwin Kreyszig, Advanced Engineering Mathematics, chapter on Laplace transforms, on transforms of derivatives and integrals",
+        "William E. Boyce, Richard C. DiPrima, Elementary Differential Equations and Boundary Value Problems, chapter on the Laplace transform"
+      ]
+    },
+    {
+      "id": "laplace-partial-fractions",
+      "title": "Back again with partial fractions",
+      "about": "Cover a factor and read the number over it",
+      "minutes": 7,
+      "guess": {
+        "ask": "The table has $\\frac{1}{s + 1}$ and $\\frac{1}{s + 3}$. But your result is one fraction with both factors below the line. What now?",
+        "options": [
+          "Multiply the two functions of the table",
+          "Take it apart into a sum of two fractions",
+          "There is no function of time"
+        ],
+        "right": 1,
+        "then": "Each part of a sum is in the table. A product in s isn't a product in time."
+      },
+      "move": {
+        "visual": "engineering-math-laplace-cover",
+        "say": "The curve runs away at the two [c:poles], where a factor below the line is 0. [b:Cover] a factor, and pull the [e:point] to the place where that factor is 0.",
+        "tasks": [
+          {
+            "check": "one",
+            "ask": "Cover (s + 1), and pull the [e:point] to $s = -1$.",
+            "done": "Without the factor the curve runs smoothly through there, at the value 2. So one part is 2/(s + 1)."
+          },
+          {
+            "check": "three",
+            "ask": "Cover (s + 3), and pull the [e:point] to $s = -3$.",
+            "done": "The value is −1. Both parts are known, and with them the function of time."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "**Partial fractions**: $F(s) = \\frac{A}{s + 1} + \\frac{B}{s + 3}$. Multiply by $(s + 1)$ and put in $s = -1$. Then $B$ has the factor 0, and only $A$ is left. This is the **cover-up method**.",
+          "$A = \\frac{-1 + 5}{-1 + 3} = 2$ and $B = \\frac{-3 + 5}{-3 + 1} = -1$. The table gives each part its function of time.",
+          "This $F$ comes from $y'' + 4y' + 3y = 0$ with $y(0) = 1$ and $y'(0) = 1$, a strongly damped oscillator."
+        ],
+        "formula": [
+          "\\frac{s + 5}{(s + 1)(s + 3)} = \\a{\\frac{2}{s + 1}} - \\b{\\frac{1}{s + 3}}",
+          "\\d{y(t)} = \\a{2 e^{-t}} - \\b{e^{-3t}}"
+        ],
+        "more": [
+          "The power of $s$ must be lower above the line than below. For a double factor $(s + 2)^2$ covering gives only the number over the square, and $\\frac{1}{(s + 2)^2}$ is $t \\, e^{-2t}$. A factor without real zeros is written as $(s + a)^2 + \\omega^2$: then $\\frac{\\omega}{(s + a)^2 + \\omega^2}$ is $e^{-at} \\sin \\omega t$."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "$\\frac{s + 7}{(s + 1)(s + 4)} = \\frac{A}{s + 1} + \\frac{B}{s + 4}$. What is $B$?",
+          "number": -1,
+          "hint": "Cover $(s + 4)$ and put in $s = -4$.",
+          "why": "$\\frac{-4 + 7}{-4 + 1} = \\frac{3}{-3} = -1$."
+        },
+        {
+          "ask": "Which function of time belongs to $\\frac{4}{s + 3}$?",
+          "options": [
+            "$4 e^{-3t}$",
+            "$4 e^{3t}$",
+            "$3 e^{-4t}$"
+          ],
+          "right": 0,
+          "why": [
+            "$\\frac{1}{s - a}$ is $e^{at}$, with $a = -3$.",
+            "That has $s - 3$ below the line.",
+            "The number above the line is the factor, the one below goes into the exponent."
+          ]
+        },
+        {
+          "ask": "$\\frac{6}{s(s + 2)} = \\frac{A}{s} + \\frac{B}{s + 2}$. What is $A$?",
+          "number": 3,
+          "hint": "Cover $s$ and put in $s = 0$.",
+          "why": "$\\frac{6}{0 + 2} = 3$. It is also the end value of $y$."
+        },
+        {
+          "ask": "Which function of time belongs to $\\frac{2}{(s + 1)^2 + 4}$?",
+          "options": [
+            "$e^{-t} \\sin 2t$",
+            "$e^{-2t} \\sin t$",
+            "$2 e^{-t} - 2 e^{-4t}$"
+          ],
+          "right": 0,
+          "why": [
+            "$\\frac{\\omega}{(s + a)^2 + \\omega^2}$ with $a = 1$ and $\\omega = 2$.",
+            "The 1 beside $s$ goes into the exponent, and $\\omega^2 = 4$.",
+            "For that the part below the line would have real zeros. $(s + 1)^2 + 4$ is never 0 for a real $s$."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$y(t) = 3 - 3e^{-2t}$ belongs to $\\frac{6}{s(s + 2)}$. What is $y$ at $t = 0.5$? Round to one decimal.",
+          "number": 1.9,
+          "within": 0.05,
+          "hint": "$e^{-1} = 0.368$",
+          "why": "$3 \\cdot (1 - 0.368) = 1.9$."
+        },
+        {
+          "ask": "$\\frac{10}{(s + 1)(s + 6)} = \\frac{A}{s + 1} + \\frac{B}{s + 6}$. What is $A$?",
+          "number": 2,
+          "hint": "Cover $(s + 1)$ and put in $s = -1$.",
+          "why": "$\\frac{10}{-1 + 6} = 2$, and $B = -2$."
+        },
+        {
+          "ask": "$F(s) = \\frac{3s + 8}{(s + 1)(s + 2)}$. Take it apart, and give $y(0)$.",
+          "number": 3,
+          "hint": "$y(0) = A + B$, because $e^0 = 1$.",
+          "why": "$A = \\frac{5}{1} = 5$ and $B = \\frac{2}{-1} = -2$, so $y(0) = 3$. As a check: $s \\, F(s)$ goes to 3 for large $s$."
+        },
+        {
+          "ask": "Which function of time belongs to $\\frac{1}{(s + 2)^2}$?",
+          "options": [
+            "$t \\, e^{-2t}$",
+            "$e^{-4t}$",
+            "$2 e^{-2t}$"
+          ],
+          "right": 0,
+          "why": [
+            "$\\frac{1}{s^2}$ is $t$, and $s + 2$ in place of $s$ brings the factor $e^{-2t}$.",
+            "That is $\\frac{1}{s + 4}$.",
+            "That is $\\frac{2}{s + 2}$, without the square."
+          ]
+        },
+        {
+          "ask": "$\\frac{1}{(s + 1)(s + 3)} = \\frac{A}{s + 1} + \\frac{B}{s + 3}$. What is $B$?",
+          "number": -0.5,
+          "hint": "Cover $(s + 3)$ and put in $s = -3$.",
+          "why": "$\\frac{1}{-3 + 1} = -\\frac{1}{2}$."
+        },
+        {
+          "ask": "$F(s) = \\frac{1}{s + 1} \\cdot \\frac{1}{s + 2}$. What is its function of time?",
+          "options": [
+            "$e^{-t} - e^{-2t}$",
+            "$e^{-t} \\cdot e^{-2t}$",
+            "$e^{-t} + e^{-2t}$"
+          ],
+          "right": 0,
+          "why": [
+            "$A = \\frac{1}{-1 + 2} = 1$ and $B = \\frac{1}{-2 + 1} = -1$.",
+            "That is $e^{-3t}$, and its transform is $\\frac{1}{s + 3}$. A product in $s$ isn't a product in time.",
+            "The sum of the two transforms would be $\\frac{2s + 3}{(s + 1)(s + 2)}$."
+          ]
+        }
+      ],
+      "keep": "To get back from s to time, split the fraction at its poles. Cover a factor, put in its zero, and read the number.",
+      "sources": [
+        "Erwin Kreyszig, Advanced Engineering Mathematics, chapter on Laplace transforms",
+        "MIT OpenCourseWare 18.03SC, Differential Equations, unit on Fourier series and the Laplace transform, on partial fractions and the inverse transform"
+      ]
+    },
+    {
+      "id": "laplace-poles-move",
+      "title": "Poles tell how it moves",
+      "about": "Drag a pole and see the motion that belongs to it",
+      "minutes": 6,
+      "guess": {
+        "ask": "The transform of a bridge in motion has $(s + 0.1)^2 + 4$ below the line. What does the bridge do?",
+        "options": [
+          "It swings, and the swings die away",
+          "It swings more and more",
+          "It sinks back without swinging"
+        ],
+        "right": 0,
+        "then": "The zeros of that are $s = -0.1 \\pm 2i$. The −0.1 makes it die away, and the 2 makes it swing."
+      },
+      "move": {
+        "visual": "engineering-math-laplace-poles",
+        "say": "Each × is a **pole**: an s at which the transform has a 0 below the line. Pull the upper one. The lower is its mirror image. Below is the motion over 6 s.",
+        "tasks": [
+          {
+            "check": "forever",
+            "ask": "Pull the pole until it swings on forever.",
+            "done": "On the upright axis, the real part is 0."
+          },
+          {
+            "check": "grows",
+            "ask": "Now make the swings grow.",
+            "done": "To the right of the axis, each swing is larger than the last."
+          },
+          {
+            "check": "creeps",
+            "ask": "Let it come to rest without a swing.",
+            "done": "On the level axis, to the left. The imaginary part was the swinging."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A pole at $\\sigma + i\\omega$ belongs to $e^{(\\sigma + i\\omega)t}$. The length of this number is $e^{\\sigma t}$, and it turns with the angular frequency $\\omega$. Together with its mirror image it makes the real motion $e^{\\sigma t} \\cos \\omega t$.",
+          "**Real part**: how fast it dies away or grows. **Imaginary part**: how fast it swings. A system is **stable** if all of its poles lie to the left of the upright axis."
+        ],
+        "formula": [
+          "s = \\sigma \\pm i\\omega \\quad \\to \\quad e^{\\sigma t} \\cos \\omega t",
+          "\\frac{s - \\sigma}{(s - \\sigma)^2 + \\omega^2}"
+        ],
+        "more": [
+          "The door in \"A swing that dies away\" has its poles at $-\\gamma \\pm \\sqrt{\\gamma^2 - \\omega_0^2}$: two on the level axis if it creeps, one above the other if it swings. The zeros above the line change how much of each motion there is, not which ones. A double pole adds a factor $t$. On the level axis the drawing has a single pole, and shows $e^{\\sigma t}$."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A system has its poles at $-2 \\pm 3i$. What does it do after a push?",
+          "options": [
+            "It swings, and that dies away",
+            "It swings on forever",
+            "It creeps back without swinging"
+          ],
+          "right": 0,
+          "why": [
+            "The real part −2 makes it fall, the imaginary part 3 makes it swing.",
+            "For that the real part would have to be 0.",
+            "For that the imaginary part would have to be 0."
+          ]
+        },
+        {
+          "ask": "Below the line stands $s^2 + 6s + 25$. With which angular frequency does the system swing?",
+          "number": 4,
+          "unit": "per second",
+          "hint": "Write it as $(s + 3)^2 + \\omega^2$.",
+          "why": "$(s + 3)^2 + 16$, so the poles are $-3 \\pm 4i$."
+        },
+        {
+          "ask": "Which of these has an unstable system below the line?",
+          "options": [
+            "$(s + 1)(s - 2)$",
+            "$(s + 1)(s + 2)$",
+            "$(s + 1)^2 + 4$"
+          ],
+          "right": 0,
+          "why": [
+            "The pole at +2 brings $e^{2t}$, which grows without end.",
+            "Both poles are negative: −1 and −2.",
+            "The poles are $-1 \\pm 2i$, to the left of the axis."
+          ]
+        },
+        {
+          "ask": "All poles of a controller are moved twice as far to the left, at the same height. What changes?",
+          "options": [
+            "It settles in half the time",
+            "It swings twice as fast",
+            "It gets unstable"
+          ],
+          "right": 0,
+          "why": [
+            "$e^{\\sigma t}$ falls twice as fast. The imaginary part stays, so the swings take as long as before.",
+            "How fast it swings is the imaginary part, and that is the same.",
+            "To the left is the safe side."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A system has the poles $-0.5 \\pm 8i$. After how many seconds are its swings down to 5%? Take $\\ln 20 = 3.0$.",
+          "number": 6,
+          "within": 0.05,
+          "unit": "s",
+          "hint": "$e^{-0.5t} = 0.05$",
+          "why": "$0.5 \\, t = 3.0$, so $t = 6$ s. The 8 doesn't matter for it."
+        },
+        {
+          "ask": "Below the line stands $s^2 + 4s + 13$. What is the real part of its poles?",
+          "number": -2,
+          "unit": "per second",
+          "hint": "Write it as $(s + 2)^2 + …$",
+          "why": "$(s + 2)^2 + 9$, so the poles are $-2 \\pm 3i$."
+        },
+        {
+          "ask": "Below the line stands $s^2 + ks + 9$. From which positive $k$ on does the system no longer swing?",
+          "number": 6,
+          "hint": "When $k^2 - 4 \\cdot 9$ is no longer negative, the poles are real.",
+          "why": "$k^2 = 36$, so $k = 6$. There both poles lie at −3: critical damping."
+        },
+        {
+          "ask": "A machine has its poles at $-0.2 \\pm 12.57i$ per second. How often does it swing in a second?",
+          "number": 2,
+          "within": 0.005,
+          "unit": "Hz",
+          "hint": "The imaginary part is $\\omega = 2\\pi f$.",
+          "why": "$\\frac{12.57}{2\\pi} = 2$ Hz."
+        },
+        {
+          "ask": "A motion has two parts that start equally large, with the poles −1 and −20. Which one do you see after a second?",
+          "options": [
+            "Only the −1",
+            "Only the −20",
+            "Both, equally much"
+          ],
+          "right": 0,
+          "why": [
+            "$e^{-1}$ is 0.37, but $e^{-20}$ is about 0.000000002. The pole next to the upright axis decides how long it takes.",
+            "That part is gone first: it falls 20 times as fast.",
+            "After a second the part with −20 is more than 100 million times smaller."
+          ]
+        },
+        {
+          "ask": "What does a single pole at $s = 0$ stand for?",
+          "options": [
+            "A part that stays constant",
+            "A part that grows without end",
+            "A part that swings"
+          ],
+          "right": 0,
+          "why": [
+            "$\\frac{1}{s}$ is the constant 1, or $e^{0 \\cdot t}$.",
+            "Growth would need a pole to the right of 0, or a double one at 0: $\\frac{1}{s^2}$ is $t$.",
+            "For a swing the pole would need an imaginary part."
+          ]
+        }
+      ],
+      "keep": "The real part of a pole says whether a motion dies away or grows, the imaginary part how fast it swings.",
+      "sources": [
+        "Erwin Kreyszig, Advanced Engineering Mathematics, chapter on Laplace transforms",
+        "Gene F. Franklin, J. David Powell, Abbas Emami-Naeini, Feedback Control of Dynamic Systems, chapter on dynamic response"
+      ]
+    },
+    {
+      "id": "laplace-push-answer",
+      "title": "A push and an answer",
+      "about": "Put the answer to any input together from short pushes",
+      "minutes": 7,
+      "guess": {
+        "ask": "You know how one dose of a medicine fades. Do you know what a dose every day does?",
+        "options": [
+          "Yes: add up what is left of each dose",
+          "No, each dose changes how the others fade",
+          "Only if all doses are equal"
+        ],
+        "right": 0,
+        "then": "In a linear system every dose fades as if it were alone."
+      },
+      "move": {
+        "visual": "engineering-math-laplace-pushes",
+        "say": "Each [b:arrow] is a short push. The thin lines are what each brings: half of it is gone after a second. The [e:answer] is their sum. Pull the arrows.",
+        "tasks": [
+          {
+            "check": "two",
+            "ask": "Add a second push, as strong as the first.",
+            "done": "The same answer, only later. The [e:sum] is what you see."
+          },
+          {
+            "check": "step",
+            "ask": "Now push with 1 each second.",
+            "done": "It climbs 1, 1.5, 1.75 … toward 2."
+          },
+          {
+            "check": "hold",
+            "ask": "Change the first push so that the level is 2 after each.",
+            "done": "First 2, then 1 each. For the same reason some medicines start with a larger dose."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The answer to one very short push of the size 1 is the **impulse response** $h(t)$. An input $u(t)$ without gaps is a row of thin pushes $u(\\tau) \\, d\\tau$. Each brings $h$, from its own time $\\tau$ on. Their sum is an integral, the **convolution** of $u$ and $h$.",
+          "In $s$ this is a multiplication. $H(s)$ is the **transfer function**: the transform of $h$, and the output divided by the input when all starts at 0."
+        ],
+        "formula": [
+          "\\e{y(t)} = \\int_0^t \\b{u(\\tau)} \\, h(t - \\tau) \\, d\\tau",
+          "\\e{Y(s)} = H(s) \\cdot \\b{U(s)}"
+        ],
+        "terms": [
+          [
+            "Impulse",
+            "A push of the area 1 in no time. Its transform is 1, so $Y = H$"
+          ],
+          [
+            "Step",
+            "An input that is 1 from $t = 0$ on. Its transform is $\\frac{1}{s}$, so $Y = \\frac{H(s)}{s}$"
+          ]
+        ],
+        "more": [
+          "All of this holds for systems that are linear and don't change with time. Many medicines at usual doses are close to that. Here $h(t) = 2^{-t} = e^{-0.69t}$, so $H(s) = \\frac{1}{s + 0.69}$. The pushes of the drawing are real impulses, one each second. An input without gaps would give a smooth curve."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A system has $H(s) = \\frac{1}{s + 2}$. Its input is a step of 1. To which value does the output come?",
+          "number": 0.5,
+          "hint": "$Y = \\frac{H(s)}{s}$, and the end value is $s \\, Y$ for $s \\to 0$.",
+          "why": "$H(0) = \\frac{1}{2}$. The end value of a step is always $H(0)$, if the system is stable."
+        },
+        {
+          "ask": "Two filters are connected one after the other, and the second doesn't load the first. What is the transfer function of both?",
+          "options": [
+            "$H_1 \\cdot H_2$",
+            "$H_1 + H_2$",
+            "The convolution of $H_1$ and $H_2$"
+          ],
+          "right": 0,
+          "why": [
+            "The output of the first, $H_1 U$, is the input of the second.",
+            "That is for two filters side by side with their outputs added.",
+            "The convolution belongs to $h_1$ and $h_2$ in time. In $s$ it is a product."
+          ]
+        },
+        {
+          "ask": "A push gives an answer that peaks at 4 mm after 1 s. Now the push is twice as strong and comes 3 s later. What is the new peak?",
+          "options": [
+            "8 mm, at 4 s",
+            "8 mm, at 1 s",
+            "4 mm, at 4 s"
+          ],
+          "right": 0,
+          "why": [
+            "Twice the input gives twice the output, and it is later by the same 3 s.",
+            "The answer can't come before the push.",
+            "In a linear system the answer grows with the push."
+          ]
+        },
+        {
+          "ask": "$u = 1$ and $h(t) = e^{-t}$. What is the convolution $\\int_0^t e^{-(t - \\tau)} \\, d\\tau$ at $t = 1$? Round to two decimals.",
+          "number": 0.63,
+          "within": 0.005,
+          "hint": "It comes to $1 - e^{-t}$.",
+          "why": "$1 - 0.368 = 0.63$. So after one time constant a step is at 63%."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A heater has $H(s) = \\frac{20}{s + 4}$. It is switched on with the input 1. At which output does it settle?",
+          "number": 5,
+          "hint": "The end value of a step is $H(0)$.",
+          "why": "$\\frac{20}{4} = 5$."
+        },
+        {
+          "ask": "Of a medicine, half is left after each day. A patient takes 100 mg every day, for a long time. How much is in the body right after a dose, in mg?",
+          "number": 200,
+          "unit": "mg",
+          "hint": "In a day half of it has to go, and 100 mg come.",
+          "why": "200 mg fall to 100 mg, and the dose makes it 200 mg again. As a sum: 100 + 50 + 25 + … = 200."
+        },
+        {
+          "ask": "An RC filter has $H(s) = \\frac{1}{1 + RCs}$ with RC = 0.1 s. What is $h(0)$, right after an impulse?",
+          "number": 10,
+          "unit": "per second",
+          "hint": "Divide above and below by RC: $\\frac{10}{s + 10}$.",
+          "why": "$h(t) = 10 \\, e^{-10t}$, and at 0 that is 10 per second."
+        },
+        {
+          "ask": "What is the convolution of $u = 1$ and $h = 1$ at $t = 5$?",
+          "number": 5,
+          "hint": "$\\int_0^t 1 \\cdot 1 \\, d\\tau$, or $\\frac{1}{s} \\cdot \\frac{1}{s}$.",
+          "why": "It is $t$, so 5. In $s$ it is $\\frac{1}{s^2}$, the transform of $t$."
+        },
+        {
+          "ask": "The answer to a step is $1 - e^{-2t}$. What is the answer to an impulse?",
+          "options": [
+            "$2 e^{-2t}$",
+            "$e^{-2t}$",
+            "$t + \\frac{1}{2} e^{-2t}$"
+          ],
+          "right": 0,
+          "why": [
+            "$Y = \\frac{H}{s}$ for the step, so $H = s \\, Y$: the derivative.",
+            "The derivative of $e^{-2t}$ brings out the factor 2.",
+            "That goes toward the integral. From the step to the impulse you differentiate."
+          ]
+        },
+        {
+          "ask": "A system answers an impulse with $3 e^{-5t}$. What is its transfer function?",
+          "options": [
+            "$\\frac{3}{s + 5}$",
+            "$\\frac{3}{s - 5}$",
+            "$\\frac{5}{s + 3}$"
+          ],
+          "right": 0,
+          "why": [
+            "The transform of the impulse response.",
+            "That belongs to $3 e^{5t}$, which grows.",
+            "That belongs to $5 e^{-3t}$."
+          ]
+        }
+      ],
+      "keep": "The answer to one short push gives the answer to every input: shift, scale and add.",
+      "sources": [
+        "Erwin Kreyszig, Advanced Engineering Mathematics, chapter on Laplace transforms, on convolution and the unit impulse",
+        "MIT OpenCourseWare 18.03SC, Differential Equations, unit on Fourier series and the Laplace transform, on convolution and transfer functions"
+      ]
+    }
+  ]
+}
