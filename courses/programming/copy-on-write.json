@@ -1,0 +1,625 @@
+{
+  "id": "copy-on-write",
+  "title": "Copy on write",
+  "about": "File systems that never write over old data, and what this makes possible",
+  "level": "Grades 10 to 12",
+  "lessons": [
+    {
+      "id": "cow-switch",
+      "title": "Never write over what is there",
+      "about": "Write beside it, then pull one arrow over",
+      "minutes": 5,
+      "guess": {
+        "ask": "A file says 19 and should say 20. Two blocks have to change. Can it be saved so that there is no moment at which it says 29?",
+        "options": ["No, one block is always written first", "Yes, by writing the new blocks somewhere else first", "Only if the disk is fast enough"],
+        "right": 1,
+        "then": "As long as the old blocks stay untouched, the old version is whole. Then a single write switches to the new one."
+      },
+      "move": {
+        "visual": "programming-cow-switch",
+        "say": "Pull the two [d:new digits] onto free blocks of the disk. The [e:list] says which blocks are the file, and the name points to the list.",
+        "tasks": [
+          { "check": "placed", "ask": "Put both new digits into free blocks.", "done": "A second list was written too, into block 11. But the name still points to the first one, so the file says 19 as before." },
+          { "check": "over", "ask": "Pull the arrow of the name over to the second list.", "done": "With this one write the file says 20. Before it all was old, after it all is new. The old blocks count as free now, but 19 is still in them." }
+        ]
+      },
+      "name": {
+        "text": [
+          "**Copy on write** means: a block that is in use is never written over. The changed content goes to a [d:free block], and the list, which has to change as well, also gets a new block.",
+          "Only the last write makes it count: one pointer is set from the old list to the new one. A single write is done or not done.",
+          "So after a power cut the file is old or new, never half, and no journal is needed for that. The old blocks become free, but only after the switch."
+        ],
+        "formula": ["\\text{in place: old} \\to \\c{\\text{mix}} \\to \\text{new}", "\\text{copy on write: old} \\to \\text{new}"],
+        "terms": [["Copy on write", "Changes go to free blocks, then a pointer is switched. Short: CoW"]],
+        "more": [
+          "ZFS works this way for content and lists, and so does btrfs as usually set up. APFS, on iPhones and Macs, does it for its lists, maps and folders.",
+          "In real systems the pointer is higher up: the next lesson shows where. All other blocks have to be on the disk before it is written. A program that saves in many steps can still be cut off between two switches."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "With copy on write, 5 blocks of a file have been written to free places. The pointer isn't switched yet, and the power goes out. What does the file show?",
+          "options": ["The old version", "The new version", "5 new blocks, the rest old"],
+          "right": 0,
+          "why": ["The pointer still leads to the old list, and its blocks weren't touched.", "For that the pointer would have to be switched.", "The old list doesn't know the new blocks."]
+        },
+        {
+          "ask": "When may the old blocks be given to somebody else?",
+          "options": ["As soon as the new blocks are written", "After the pointer is switched", "Before the new blocks are written"],
+          "right": 1,
+          "why": ["The pointer still leads to the old list. A power cut now would need the old blocks.", "From then on nothing leads to them.", "Then a power cut could leave no whole version."]
+        },
+        {
+          "ask": "A disk has 100 blocks, and 97 are in use. With copy on write, 4 blocks of one file are to change in a single step. What happens?",
+          "options": ["It works, as the file doesn't get longer", "There isn't enough room"],
+          "right": 1,
+          "why": ["The old and the new version have to be there at the same time for a moment.", "4 free blocks and some for the list are needed, and only 3 are there."]
+        },
+        {
+          "ask": "A file has 3 blocks and a list in 1 block. 2 of its blocks change. How many blocks are written before the pointer is switched?",
+          "number": 3,
+          "hint": "The list changes too.",
+          "why": "2 new blocks and 1 new list. The third block stays, and the new list points to it as well."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does copy on write do with a block that is in use and has to change?",
+          "options": ["It writes the change to a free block", "It writes over it", "It first clears it and then fills it"],
+          "right": 0,
+          "why": ["The old one stays as it is until nobody needs it.", "That is overwriting in place.", "Then for a moment neither version would be there."]
+        },
+        {
+          "ask": "A file says 358, a digit in each block. 412 is saved with copy on write. How many different numbers can the file show after a power cut at any moment?",
+          "number": 2,
+          "hint": "Which versions are whole?",
+          "why": "358 or 412. With overwriting from left to right, 458 and 418 would be possible too."
+        },
+        {
+          "ask": "Why is switching a single pointer safe, when writing 10 blocks is not?",
+          "options": ["One write is done or not done", "A pointer is never lost", "Pointers are written twice"],
+          "right": 0,
+          "why": ["Between 10 writes there are moments in which a part is done. With one there is no between.", "It is a block like any other, and a disk can fail.", "That isn't what makes the switch safe. It is that there is one step only."]
+        },
+        {
+          "ask": "A program saves your text like this: it writes all of it to a new file, and then gives the new file the name of the old one. What does this have in common with copy on write?",
+          "options": ["The old text is whole until one last step", "It needs no extra room", "Only the changed blocks are written"],
+          "right": 0,
+          "why": ["Many programs do it for this reason. The name is the pointer that is switched.", "Both versions are on the disk for a moment.", "Here the whole text is written, also what hasn't changed."]
+        },
+        {
+          "ask": "Old list: 3, 4, 5. The second of the three blocks is changed with copy on write. The new one goes to block 9. What does the new list say?",
+          "options": ["3, 4, 5, 9", "3, 9, 5", "9, 4, 5"],
+          "right": 1,
+          "why": ["The file doesn't get longer. Block 9 takes the place of block 4.", "Blocks 3 and 5 are in both lists.", "It is the second part that changed, not the first."]
+        },
+        {
+          "ask": "A file system writes each changed block twice: to the journal and to its place. Another one uses copy on write. 50 blocks of content change. How many fewer writes of content does the second one need?",
+          "number": 50,
+          "hint": "How many times does each of them write the 50 blocks?",
+          "why": "100 against 50. The new lists come on top, but the content is written only once."
+        }
+      ],
+      "keep": "Write the new version beside the old one, then switch one pointer. So it is old or new, never half.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapters Crash Consistency: FSCK and Journaling, and Log-structured File Systems", "btrfs documentation (btrfs.readthedocs.io)"]
+    },
+    {
+      "id": "cow-tree",
+      "title": "Up to the root",
+      "about": "Change a leaf of a tree of blocks",
+      "minutes": 6,
+      "guess": {
+        "ask": "A disk has a million blocks in use. One of them changes, and no old block may be written over. How many blocks have to be written?",
+        "options": ["Only this one", "A handful", "All of them"],
+        "right": 1,
+        "then": "The block that points to it has to change too, and the one above that. But this way is short, even for a million blocks."
+      },
+      "move": {
+        "visual": "programming-cow-tree",
+        "say": "The [a:leaves] are the blocks of files. The [e:blocks above] are lists. Pull the change of leaf 6 upward, level by level.",
+        "tasks": [
+          { "check": "nearly", "ask": "Pull it up until the root is new, but the start still points to the old one.", "done": "4 blocks are [d:new], and nobody can see them yet. After a power cut now, the old tree is there, whole." },
+          { "check": "over", "ask": "Pull it up to the start.", "done": "One write, and the new tree counts. It has 4 blocks of its own and shares the other 11 with the old one." },
+          { "check": "five", "ask": "**Two at once**: find two neighbors that need only 5 new blocks.", "done": "They have the same parent, so from there on they share the way up. Only the second leaf is added." },
+          { "check": "seven", "ask": "Now find two neighbors that need 7 new blocks.", "done": "Leaves 4 and 5 lie side by side, but their ways meet only at the root: 3 + 3 + 1 = 7." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A large file system keeps its lists as a **tree**. The [a:leaves] hold the content. Each block above holds the numbers of the blocks below it, and at the top is the [e:root].",
+          "When one leaf moves to another block, the block above has to say the new number. So it gets a [d:new block] too, and so on up to the root. All else is **shared** by the old and the new tree.",
+          "At last one pointer at a known place is set to the new root. With this one write the whole change counts, for one leaf or for thousands."
+        ],
+        "formula": "\\text{new blocks} = \\text{levels}",
+        "terms": [
+          ["Root", "The topmost block, the way to all others"],
+          ["Leaf", "A block with nothing below it"]
+        ],
+        "more": [
+          "Real blocks point to hundreds of others, not to 2. So 3 or 4 levels are enough for millions. Changes are collected for some seconds and written together. For programs that can't wait, btrfs and ZFS keep a small log.",
+          "The block that points to the root is called superblock in btrfs and uberblock in ZFS. ZFS doesn't write over the last one either: it has many places for it, and the newest whole one counts."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A tree has 5 levels, with the root and the leaves. One leaf changes. How many new blocks are written?",
+          "number": 5,
+          "hint": "One on each level.",
+          "why": "The leaf, 3 blocks above it and the root: 5."
+        },
+        {
+          "ask": "A tree has 15 blocks. One change gives 4 new ones, and the old tree is kept as well. How many blocks do both trees take together?",
+          "number": 19,
+          "hint": "What isn't new is shared.",
+          "why": "15 + 4 = 19, and not 30."
+        },
+        {
+          "ask": "Why does the parent of a changed leaf need a new block too?",
+          "options": ["It has to hold the new number of the leaf", "It has to hold the content of the leaf", "It lies beside the leaf on the disk"],
+          "right": 0,
+          "why": ["The leaf is in another block now. The old parent still points to the old one.", "It holds only numbers of blocks.", "Where it lies doesn't matter."]
+        },
+        {
+          "ask": "Each block of a tree points to 100 others. The root is level 1, the leaves are level 4. How many leaves can it have?",
+          "number": 1000000,
+          "hint": "From level to level the number grows 100 times.",
+          "why": "100 · 100 · 100 = 1 000 000. A change of one of them writes 4 blocks."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In a tree of blocks, 8 leaves have 4 parents, these have 2 parents, and above is the root. All 8 leaves change at once, with copy on write. How many new blocks are written?",
+          "number": 15,
+          "hint": "Then every block of the tree has to change.",
+          "why": "8 + 4 + 2 + 1 = 15. One after another, each with a switch of its own, it would be 8 · 4 = 32."
+        },
+        {
+          "ask": "Why do file systems with copy on write collect changes for some seconds before they write them?",
+          "options": ["The blocks near the root are then written once for all of them", "The disk has to rest between two writes", "Old blocks need time to become empty"],
+          "right": 0,
+          "why": ["Each change alone would need its own way up to the root.", "A disk needs no rest.", "They are free as soon as nothing points to them."]
+        },
+        {
+          "ask": "A new tree is written in full, but the start still points to the old root. What is the new tree at this moment?",
+          "options": ["Valid, because it is complete", "Of no effect, as nothing leads to it", "Mixed with the old one"],
+          "right": 1,
+          "why": ["Whoever reads begins at the start, and that leads to the old root.", "Its blocks would count as free after a power cut.", "The old tree wasn't touched."]
+        },
+        {
+          "ask": "Each block points to 2 blocks below it. The tree has 6 levels, and the root is the first. How many leaves does it have?",
+          "number": 32,
+          "hint": "1 on the first level, 2 on the second.",
+          "why": "1, 2, 4, 8, 16, 32."
+        },
+        {
+          "ask": "A tree of 4 levels has two leaves that change at once. Their ways up meet on the level right below the root. How many new blocks are written?",
+          "number": 6,
+          "hint": "Count level by level, from the leaves: where are there two, where one?",
+          "why": "2 leaves, 2 parents, then 1 block below the root and the root: 2 + 2 + 1 + 1 = 6."
+        },
+        {
+          "ask": "The old and the new tree share most of their blocks. Why isn't this dangerous when something changes later?",
+          "options": ["Shared blocks are never written over", "Each shared block is on the disk twice", "The old tree is always deleted first"],
+          "right": 0,
+          "why": ["A change goes to a free block, so whoever still uses the old one sees no difference.", "It is there once, and both trees point to it. That is what saves the room.", "It can stay as long as you like. That is what snapshots are made of."]
+        }
+      ],
+      "keep": "A change goes up from the leaf to the root. Only this way is new, and all other blocks are shared.",
+      "sources": ["Ohad Rodeh, B-trees, Shadowing, and Clones, ACM Transactions on Storage, 2008", "btrfs documentation (btrfs.readthedocs.io)"]
+    },
+    {
+      "id": "cow-reflink",
+      "title": "A copy that copies nothing",
+      "about": "Two files that share their blocks until one changes",
+      "minutes": 5,
+      "guess": {
+        "ask": "On some computers a copy of a film of 4 GB is there at once, and the disk isn't any fuller. Yet you can change the copy, and the film stays as it is. How?",
+        "options": ["The copy is made later, when nobody looks", "Both files use the same blocks until one of them changes", "The copy is only a second name for the film"],
+        "right": 1,
+        "then": "Only the list of blocks is copied. When one of the two files changes, the new content gets a block of its own."
+      },
+      "move": {
+        "visual": "programming-cow-reflink",
+        "say": "Two files have 6 parts each, and lines lead to their blocks. What both use is [e:shared]. Tap a part to change it.",
+        "tasks": [
+          { "check": "one", "ask": "**Reflink**: change one part of one of the files.", "done": "Only this part has a block of its own now. 7 blocks for two files of 6, and the other file is as before." },
+          { "check": "both", "ask": "**Hard link**: change a part here too.", "done": "It changed at the top and at the bottom. A hard link is a second name for the same file, and no copy." },
+          { "check": "full", "ask": "Choose **Full copy**, and look at the disk.", "done": "12 blocks from the start, though both files say the same." },
+          { "check": "parted", "ask": "Back to **Reflink**: change parts until nothing is shared any more.", "done": "Now it takes 12 blocks too. A reflink saves room as long as the files are alike, and parts block by block." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **reflink** is a copy of the list only. At first both lists have the same numbers, so the blocks are [e:shared].",
+          "When one file changes, the new content goes to a free block, and only the list of this file gets its number.",
+          "A block becomes free only when the last file lets go of it."
+        ],
+        "formula": "\\text{used} = \\text{one file} + \\text{changed blocks}",
+        "terms": [
+          ["Reflink", "A copy that shares its blocks until they change. Also called a clone"],
+          ["Hard link", "A second name for the same file"],
+          ["Full copy", "All blocks are written again"]
+        ],
+        "more": [
+          "btrfs, XFS and APFS have reflinks. ZFS has them since OpenZFS 2.2, switched on by default since 2.3, and calls them block cloning. XFS otherwise writes in place: only for blocks that are shared does it take new ones. ext4 and NTFS have no reflinks.",
+          "On Linux, `cp` of the GNU tools makes a reflink where it can since version 9.0, and a full copy elsewhere.",
+          "The formula holds while each part is changed in one of the two files only."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A file has 1000 blocks. You make a reflink of it and change 30 blocks of the copy. How many blocks do both take together?",
+          "number": 1030,
+          "hint": "What hasn't changed is there once.",
+          "why": "1000 + 30 = 1030. A full copy would take 2000."
+        },
+        {
+          "ask": "You want to try out changes on a text and keep the original. Which of these would spoil the original?",
+          "options": ["A reflink", "A hard link", "A full copy"],
+          "right": 1,
+          "why": ["A change goes to a block of its own. The original doesn't see it.", "Both names lead to the same file, so a change written into it is in the original too.", "It has blocks of its own from the start."]
+        },
+        {
+          "ask": "You have a film and a reflink of it. You delete the film to get room. How much room do you get, as long as the reflink hasn't been changed?",
+          "options": ["As much as the film is large", "Hardly any", "Half of it"],
+          "right": 1,
+          "why": ["All of its blocks are still used by the second file.", "Every block is still in the list of the reflink, so none becomes free.", "Blocks aren't split between the two. Each of them is used by both."]
+        },
+        {
+          "ask": "Is a reflink a backup?",
+          "options": ["No, damage to a shared block hits both files", "Yes, as it is a file of its own", "Yes, if it is in another folder"],
+          "right": 0,
+          "why": ["The block is there only once. For a backup, the content has to be there twice, best on another disk.", "It has a list of its own, but the blocks are the same.", "A folder only holds names. The blocks are still the same."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A file of 200 blocks has two reflinks. In the first one 10 blocks are changed, in the second 25. How many blocks do the three files take in all?",
+          "number": 235,
+          "hint": "The unchanged blocks are there only once.",
+          "why": "200 + 10 + 25 = 235. Three full copies would take 600."
+        },
+        {
+          "ask": "Why can a reflink not be made from one disk to another?",
+          "options": ["A list can only point to blocks of its own disk", "The other disk is too slow", "Reflinks work only inside one folder"],
+          "right": 0,
+          "why": ["A block number has a meaning only on its disk. So the content has to be copied.", "The speed doesn't matter for this.", "They work between folders of the same file system."]
+        },
+        {
+          "ask": "A file of 8 blocks and its reflink share everything. First block 3 of the original is changed, then block 3 of the copy, each to something else. How many blocks are still shared?",
+          "number": 7,
+          "hint": "How many different parts were touched?",
+          "why": "Only part 3 has parted. The other 7 are still shared."
+        },
+        {
+          "ask": "A disk shows 50 GB taken. You add up the sizes of all files and get 70 GB. How can this be?",
+          "options": ["Some files share blocks", "The last block of each file is partly empty", "The disk has lost 20 GB"],
+          "right": 0,
+          "why": ["A shared block counts in the size of each file, but takes room only once.", "That makes the disk fuller than the sum of the sizes, not emptier.", "Then files couldn't be read any more. Here all is as it should be."]
+        },
+        {
+          "ask": "What is the same for a hard link and a fresh reflink?",
+          "options": ["A change is seen under both names", "No block of the content is written", "Both have a list of their own"],
+          "right": 1,
+          "why": ["This holds for the hard link only.", "One adds a name, the other a name and a list. The content is there already.", "A hard link has none. It points to the same file, with its one list."]
+        },
+        {
+          "ask": "A virtual computer is a file of 20 GB. You need 5 of them that start out alike. Each will change 2 GB of its own. You keep the first as the model and make 5 reflinks. How many GB does it all take?",
+          "number": 30,
+          "unit": "GB",
+          "hint": "The model is there once. What does each of the 5 add?",
+          "why": "20 + 5 · 2 = 30 GB. With full copies it would be 6 · 20 = 120 GB."
+        }
+      ],
+      "keep": "A reflink copies only the list. Two files share their blocks, and a block parts when one of them changes it.",
+      "sources": ["Linux manual pages: ioctl_ficlone(2), cp(1)", "btrfs documentation (btrfs.readthedocs.io), Reflink", "OpenZFS manual pages: zpool-features(7), block_cloning"]
+    },
+    {
+      "id": "cow-snapshots",
+      "title": "Snapshots: keep the old root",
+      "about": "Hold on to yesterday, and let go of it again",
+      "minutes": 6,
+      "guess": {
+        "ask": "The disk is full. You delete a film of 4 GB, but there is no more room than before. What can be the reason?",
+        "options": ["The disk needs some hours to clear it", "An older state of the disk is kept, and the film is in it", "Films can't be deleted in full"],
+        "right": 1,
+        "then": "A snapshot keeps the state of a moment. Whatever was there then stays on the disk as long as the snapshot does."
+      },
+      "move": {
+        "visual": "programming-cow-snapshots",
+        "say": "A dot means: this row holds the block above. [a:Today] can change, a [b:snapshot] can't. A block without any dot is free.",
+        "tasks": [
+          { "check": "kept", "ask": "Take a snapshot. Then delete 3 blocks of today.", "done": "Today has 3 blocks, and yet 6 are taken. The snapshot holds on to what you deleted." },
+          { "check": "freed", "ask": "Pull the snapshot away to the right.", "done": "3 blocks came free: those that nobody else had. The other 3 still belong to today." },
+          { "check": "one", "ask": "Start again. Take a snapshot, change one block, take a second one. Then pull the first away.", "done": "Only one block came free: the one that no other row had. The rest is held by the other snapshot, by today or by both." }
+        ]
+      },
+      "name": {
+        "text": [
+          "With copy on write, the old tree is still whole after a change. Whoever keeps its root keeps the whole old state: a **snapshot**. Taking one writes only a few blocks.",
+          "At first it takes next to no room, as it shares every block with [a:today]. But for each block that changes or is deleted later, the [b:snapshot] holds the old one. So it grows with the changes.",
+          "A block is free when **nobody** holds it any more. Deleting a file frees nothing that a snapshot still has. And deleting a snapshot frees only the blocks that are in no other snapshot and not in today."
+        ],
+        "terms": [["Snapshot", "The state of a file system at one moment, kept by its root"]],
+        "more": [
+          "How does a file system know whether a block is still held? btrfs counts for each block how many point to it. ZFS notes when a block was written. If today lets go of a block that is older than the last snapshot, that snapshot still has it. If the block is younger, it becomes free.",
+          "The drawing has a dot for every block. A real snapshot only points to its root, and whole branches are shared. Some systems take one before an update, to be able to go back."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A disk has 500 blocks in use. You take a snapshot and then change 40 of them. About how many blocks are in use then, without the few for lists?",
+          "number": 540,
+          "hint": "The old versions of the 40 blocks are still there.",
+          "why": "500 + 40 = 540. The snapshot holds the 40 old ones."
+        },
+        {
+          "ask": "A snapshot was taken on Monday. On Tuesday a new file of 30 blocks was saved, and on Wednesday it was deleted. How many of its blocks are freed?",
+          "number": 30,
+          "hint": "Does the snapshot know this file?",
+          "why": "On Monday the file wasn't there, so the snapshot holds none of its blocks. All 30 become free."
+        },
+        {
+          "ask": "Why is a snapshot of a disk with 1 TB done in a moment?",
+          "options": ["Only the root is kept, and nothing is copied", "It is written in the background later", "Only the names of the files are copied"],
+          "right": 0,
+          "why": ["All blocks below the root stay where they are, and both share them.", "There is nothing to be written later. Only changes need room.", "Names and contents are all reached from the old root. None of it is copied."]
+        },
+        {
+          "ask": "A block is in the snapshots of Monday and Tuesday, but not in today any more. You delete the snapshot of Monday. What happens to the block?",
+          "options": ["It becomes free", "It stays, as Tuesday has it", "It goes back to today"],
+          "right": 1,
+          "why": ["Somebody still holds it.", "Only when Tuesday goes too is there nobody left.", "Deleting a snapshot doesn't change today."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A file of 80 blocks is in two snapshots and in today. You delete the file, and then one of the snapshots. How many of its blocks are free then?",
+          "number": 0,
+          "hint": "Who still has the file?",
+          "why": "The second snapshot holds all 80."
+        },
+        {
+          "ask": "Today holds blocks 1, 2, 3, 7. Snapshot A holds 1, 2, 3, 4. Snapshot B holds 1, 2, 4, 5. How many blocks become free when B is deleted?",
+          "number": 1,
+          "hint": "Look for blocks that are only in B.",
+          "why": "1 and 2 are in all three, 4 is in A too. Only 5 is in no other."
+        },
+        {
+          "ask": "A snapshot was taken a month ago. When does it take the most room?",
+          "options": ["When much has changed since then", "When nothing has changed since then", "It always takes as much as the whole disk"],
+          "right": 0,
+          "why": ["It holds the old version of everything that changed or was deleted.", "Then it shares all its blocks with today and costs next to nothing.", "It shares what is unchanged. Only the rest costs room."]
+        },
+        {
+          "ask": "You deleted a text by mistake an hour ago. There is a snapshot from this morning, and the text was last changed yesterday. What can you do?",
+          "options": ["Take the text from the snapshot", "Nothing, the text is deleted", "Take a new snapshot to get it back"],
+          "right": 0,
+          "why": ["In the snapshot the morning is still there, with the text.", "It is deleted from today, not from the snapshot.", "A new one keeps the state of now, without the text."]
+        },
+        {
+          "ask": "A camera saves 2 GB of new films each day and deletes the 2 GB that are 10 days old. A snapshot is taken and then forgotten. By how many GB is the disk fuller after 5 days than without it?",
+          "number": 10,
+          "unit": "GB",
+          "hint": "What was deleted in these 5 days, and who holds it?",
+          "why": "Each day 2 GB are deleted that the snapshot still holds: 5 · 2 = 10 GB."
+        },
+        {
+          "ask": "You want to delete one of 3 snapshots. How do you find out which one gives the most room?",
+          "options": ["By the oldest date", "By how many blocks each one holds alone", "By how many blocks each one holds in all"],
+          "right": 1,
+          "why": ["The oldest may share nearly all of its blocks with the next one.", "Only the blocks that nobody else has become free.", "Blocks that others hold too stay on the disk."]
+        }
+      ],
+      "keep": "A snapshot is an old root that is kept. A block becomes free only when nobody holds it any more.",
+      "sources": ["OpenZFS manual pages: zfs-snapshot(8), zfsconcepts(7)", "btrfs documentation (btrfs.readthedocs.io), Subvolumes", "Ohad Rodeh, B-trees, Shadowing, and Clones, ACM Transactions on Storage, 2008"]
+    },
+    {
+      "id": "cow-send",
+      "title": "Sending only what changed",
+      "about": "Carry the changes to a second disk",
+      "minutes": 5,
+      "guess": {
+        "ask": "A disk of 1 TB keeps snapshots, and each night it is copied to a second one. During the day only 2 GB changed. How much of the first disk has to be read to find them?",
+        "options": ["All of it, to compare", "Only about what changed", "Nothing, the second disk knows it"],
+        "right": 1,
+        "then": "What didn't change is the same block in both snapshots. Whole branches of the tree can be skipped."
+      },
+      "move": {
+        "visual": "programming-cow-send",
+        "say": "Pull the [d:green blocks] down to disk 2. This takes a snapshot of today and sends what disk 2 doesn't have yet.",
+        "tasks": [
+          { "check": "changes", "ask": "Send the file. Then change 2 parts of today, and send again.", "done": "At first all 6 blocks went over. Then two numbers differed from the [b:snapshot], so only 2 went. Nobody had to look into the other 4." },
+          { "check": "broken", "ask": "Now let disk 1 break.", "done": "Today and the snapshot were both on disk 1, and both are gone. Disk 2 still has the file as it was last sent." }
+        ]
+      },
+      "name": {
+        "text": [
+          "With copy on write, a changed part is always in another block than before. So two snapshots are compared by their **block numbers**: the same number means the same content. Only the [d:blocks that differ] are read and sent.",
+          "This is an **incremental** backup. It is small enough to be made every hour. Both disks need the last snapshot they have in common, as that is what the changes are added to.",
+          "A snapshot on the same disk is **no backup**. It helps when you delete something by mistake. But if the disk breaks, is lost or is stolen, its snapshots are gone too."
+        ],
+        "formula": "\\text{sent} = \\d{\\text{blocks that differ}}",
+        "terms": [["Incremental backup", "A backup that adds only what changed since the one before"]],
+        "more": [
+          "btrfs and ZFS each have a command for this, called send, and one that takes it in on the other side, called receive. Whole branches of the tree are skipped when their topmost block is the same. ZFS goes by when a block was written.",
+          "Copy on write has a cost too. A file that is often changed in the middle, such as a database, ends up in many pieces all over the disk. On a hard disk reading it gets slower, on an SSD hardly."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Monday's snapshot has the list 4, 5, 6, 7, 8. Today's has 4, 12, 6, 7, 13. How many blocks have to be sent to a disk that has Monday's state?",
+          "number": 2,
+          "hint": "Compare the lists place by place.",
+          "why": "Blocks 12 and 13 are new. The other 3 are the same blocks, so their content is the same."
+        },
+        {
+          "ask": "You take a snapshot each hour, all on the same disk. Against which of these does it not help?",
+          "options": ["A text deleted by mistake", "A disk that breaks", "An update that went wrong"],
+          "right": 1,
+          "why": ["The text is still in an older snapshot.", "The snapshots share the blocks of this disk, and they go with it. That is what a backup on another disk is for.", "You can go back to the snapshot before the update."]
+        },
+        {
+          "ask": "How can a file system know that a block hasn't changed, without reading it?",
+          "options": ["Both snapshots have the same block number", "The file has the same name", "The file has the same size"],
+          "right": 0,
+          "why": ["A change would have gone to another block. So the same number means the same content.", "A file keeps its name when its content changes.", "A letter can be swapped for another one without changing the size."]
+        },
+        {
+          "ask": "The last backup was made at 14:00, and one is made every hour. At 14:40 the disk breaks. How many minutes of work are lost?",
+          "number": 40,
+          "unit": "min",
+          "hint": "What is on the second disk?",
+          "why": "The second disk has the state of 14:00. With one backup each night it would be the work of the whole day."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A full copy of a disk sends 800 GB. Between two days about 4 GB change. How many times less is sent when only the changes go over?",
+          "number": 200,
+          "hint": "Divide the two amounts.",
+          "why": "800 ÷ 4 = 200."
+        },
+        {
+          "ask": "A file system with copy on write: a file of 100 blocks lies in one piece. Then 3 single blocks in the middle, far from each other, are changed and go to 3 places far apart. In how many pieces is the file now?",
+          "number": 7,
+          "hint": "3 holes cut the old run into how many parts?",
+          "why": "3 holes leave 4 parts of the old run, and 3 single blocks come on top: 4 + 3 = 7."
+        },
+        {
+          "ask": "Which file gets into the most pieces with copy on write?",
+          "options": ["A photo that is saved once", "A database that changes here and there all day", "A film that is only watched"],
+          "right": 1,
+          "why": ["It is written once, mostly in one piece, and never changed.", "Each change in the middle moves a block to another place.", "Watching only reads. Nothing moves."]
+        },
+        {
+          "ask": "A disk has 300 GB in use. On the first day all of it is sent to a second disk, on each of the next 10 days the 2 GB that changed. How many GB are sent in all?",
+          "number": 320,
+          "unit": "GB",
+          "hint": "The first day is different from the others.",
+          "why": "300 + 10 · 2 = 320 GB. Full copies on all 11 days would be 3300 GB."
+        },
+        {
+          "ask": "The second disk has the state of Monday. On the first disk Monday's snapshot was deleted, and only Wednesday's is left. Can only the changes be sent?",
+          "options": ["Yes, Wednesday's snapshot is enough", "No, there is nothing left to compare with"],
+          "right": 1,
+          "why": ["It says what is there on Wednesday, but not what was different on Monday.", "Both disks need a snapshot in common. Without one, all has to be sent again. ZFS can keep a bookmark in its place, if it was made before the snapshot was deleted."]
+        },
+        {
+          "ask": "Since the last snapshot, one block was changed 5 times. Then the next snapshot is taken and sent. How many blocks of content go over for it?",
+          "number": 1,
+          "hint": "Which of the 5 versions is in the next snapshot?",
+          "why": "Only the last version is in the snapshot. The ones in between are in none, so they aren't sent."
+        }
+      ],
+      "keep": "Two snapshots show what changed, so only that is sent. A backup has to be on another disk.",
+      "sources": ["btrfs documentation (btrfs.readthedocs.io), btrfs-send(8) and btrfs-receive(8)", "OpenZFS manual pages: zfs-send(8), zfs-receive(8)"]
+    },
+    {
+      "id": "cow-checksum",
+      "title": "A block that went bad",
+      "about": "Damage a block, and see who notices",
+      "minutes": 5,
+      "guess": {
+        "ask": "On an old disk one digit in a file has changed by itself. You open the file. What does a file system without checksums do?",
+        "options": ["It warns you", "It shows the wrong digit as if it were right", "It puts the right digit back"],
+        "right": 1,
+        "then": "It hands out what is in the block. To notice the damage, it would have to know what should be there."
+      },
+      "move": {
+        "visual": "programming-cow-checksum",
+        "say": "Tap a [a:block] to damage it, and tap it again to undo that. Pull the reader at the bottom to the right to read the file.",
+        "tasks": [
+          { "check": "silent", "ask": "**No checksums**: damage a block, then read the whole file.", "done": "The [c:wrong number] came out like all the others, and without a message. The list only knows where the block is." },
+          { "check": "error", "ask": "**With checksums**: damage the same part on both disks, then read the whole file.", "done": "The digits didn't add up to the sum in the list, so the damage was noticed. An error is better than a wrong number that looks right." },
+          { "check": "mended", "ask": "Start again, **with checksums**. Damage a block of disk 1 only, and read the whole file.", "done": "The sum showed that the block was bad. The copy on disk 2 was good, and the bad block was [d:mended] with it." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **checksum** is a short number worked out from the content of a block, here the sum of its digits. When the block is read, it is worked out again and compared.",
+          "Here it is kept in the [e:list above], and not in the block itself. So a block that holds something old is noticed too. The list has its own checksum in the block above it, and so on up to the root.",
+          "A checksum can't undo the damage. This needs a **second copy**, and the checksum says which of the two is right."
+        ],
+        "formula": "\\a{47} \\to 4 + 7 = \\e{11}",
+        "terms": [
+          ["Checksum", "A short number that shows damage"],
+          ["Mirror", "Two disks that always hold the same"]
+        ],
+        "more": [
+          "btrfs and ZFS check all content, if it isn't turned off. The drawing is like ZFS: btrfs keeps the checksums of content in a tree of their own, and that of a list in the list itself. APFS and ext4 have them for lists only.",
+          "A sum of digits misses some damage: 47 and 74 have the same. Real checksums are far longer. Drives have checks of their own, but miss some errors.",
+          "Damage is noticed only when a block is read. So a command called scrub reads everything."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The checksum of a block is the sum of its digits. In the list is 15, and the block says 3 8 5. Is the block damaged?",
+          "options": ["Yes", "No"],
+          "right": 0,
+          "fixed": true,
+          "why": ["3 + 8 + 5 = 16, and it should be 15. At least one digit is wrong.", "Add the digits: 3 + 8 + 5 = 16, and the list says 15."]
+        },
+        {
+          "ask": "Two disks hold the same block. One says 62, the other 67. The list has the checksum 8, the sum of the digits. Which one is right?",
+          "options": ["62", "67", "It can't be told"],
+          "right": 0,
+          "why": ["6 + 2 = 8. The other block is mended with this one.", "6 + 7 = 13, and the list says 8.", "Without a checksum it couldn't. With it, it can."]
+        },
+        {
+          "ask": "In ZFS a checksum is kept in the list above the block. Why not in the block itself?",
+          "options": ["So that it also notices a block that wasn't written at all", "Because blocks have no room for a number", "Because the list is never damaged"],
+          "right": 0,
+          "why": ["An old block with its own old checksum would fit together. The list knows what should be there.", "There would be room. It is about what it can find.", "It can be damaged like any block. So its own checksum is in the block above it."]
+        },
+        {
+          "ask": "A disk has a checksum for each block, but only one copy of everything. A block is bad. What can the file system do?",
+          "options": ["Say that the block is bad", "Work out the right content from the checksum", "Take the content from an older snapshot on this disk"],
+          "right": 0,
+          "why": ["This is worth a lot: you don't use wrong data, and can fetch it from a backup.", "A checksum is far too short to hold the content.", "If the part hasn't changed, the snapshot has the very same bad block. If it has changed, it has other content."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The checksum of a block is the sum of its digits. The block said 58. Which damage would not be noticed?",
+          "options": ["58 becomes 85", "58 becomes 59", "58 becomes 48"],
+          "right": 0,
+          "why": ["8 + 5 is 13 as well. So real checksums are made so that the order counts too.", "The sum would be 14 instead of 13.", "The sum would be 12 instead of 13."]
+        },
+        {
+          "ask": "The checksum is the sum of the digits, and it is 20. The block says 7 ? 4, and the middle digit can't be read. Which digit is it?",
+          "number": 9,
+          "hint": "What do the other two add up to?",
+          "why": "7 + 4 = 11, and 20 − 11 = 9. This works only when you know which digit is missing."
+        },
+        {
+          "ask": "Two disks hold the same, but there are no checksums. A block says 62 on one and 67 on the other. What does the file system know?",
+          "options": ["That at least one of them is wrong, but not which", "That 62 is right, as it is on the first disk", "That both are wrong"],
+          "right": 0,
+          "why": ["They differ, so something is wrong. Nothing says which of them to trust.", "The first disk can go bad as well as the second.", "Most likely one of them is still as it was written."]
+        },
+        {
+          "ask": "A checksum of 4 bytes is kept for each block of 4 KB, which is 4096 bytes. How many bytes of checksums are needed for 1000 blocks?",
+          "number": 4000,
+          "unit": "bytes",
+          "hint": "4 bytes for each block.",
+          "why": "1000 · 4 = 4000 bytes, for about 4 million bytes of content. That is about a thousandth."
+        },
+        {
+          "ask": "A photo hasn't been opened for 5 years. Both disks of a mirror keep it, with checksums. Why is it still good to read all blocks once in a while?",
+          "options": ["A bad copy is found while the other one is still good", "Blocks fade when nobody reads them", "Reading makes the photo smaller"],
+          "right": 0,
+          "why": ["Damage is noticed only when a block is read. If it waits for years, the second copy may go bad too.", "Reading isn't what keeps them. It is what finds the bad ones in time.", "Reading changes nothing about a good block."]
+        },
+        {
+          "ask": "You delete a file by mistake on a mirror of two disks with checksums. What does the mirror do for you?",
+          "options": ["It brings the file back from the second disk", "Nothing, the file is deleted on both", "It notices a wrong checksum"],
+          "right": 1,
+          "why": ["Both disks always hold the same, so the file is gone there too.", "A mirror helps against a bad disk. Against mistakes you need a snapshot or a backup.", "Nothing is damaged. Deleting is an ordinary change."]
+        }
+      ],
+      "keep": "A checksum shows that a block is wrong, and a second copy mends it. Without one, nobody notices.",
+      "sources": ["Remzi and Andrea Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapter Data Integrity and Protection", "btrfs documentation (btrfs.readthedocs.io), Checksumming and Scrub", "OpenZFS manual pages: zpool-scrub(8)"]
+    }
+  ]
+}
