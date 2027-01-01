@@ -1,0 +1,979 @@
+{
+  "id": "syncing",
+  "title": "Copies that come together again",
+  "about": "Two phones go offline, both change the same things, and still end the same",
+  "level": "For everyone",
+  "lessons": [
+    {
+      "id": "sync-last-wins",
+      "title": "The last one wins",
+      "about": "Two change one entry, and a clock decides",
+      "minutes": 5,
+      "plain": "Last writer wins",
+      "also": [
+        "lww",
+        "last write wins",
+        "sync conflict",
+        "lost update",
+        "timestamp",
+        "clock skew",
+        "wrong clock",
+        "calendar sync",
+        "offline changes",
+        "conflicted copy"
+      ],
+      "needs": [],
+      "guess": {
+        "ask": "Two phones share a calendar, and both are offline. Ana changes the place of a dinner, later Ben changes its hour. The calendar keeps the later version of the whole entry. What does it show then?",
+        "options": [
+          "Ana's place and Ben's hour",
+          "The old place and Ben's hour",
+          "Ana's place and the old hour"
+        ],
+        "right": 1,
+        "then": "Ben's phone had never heard of the new place. His version is the later one, and Ana's change is gone."
+      },
+      "move": {
+        "visual": "computers-sync-last",
+        "say": "[a:Ana] and [b:Ben] change the same entry while they are offline. Pull the dots to set when. Each change gets a stamp from that phone's own clock, and the later stamp wins.",
+        "tasks": [
+          {
+            "check": "ana",
+            "ask": "Let Ana's version win.",
+            "done": "Her stamp is the later one. What Ben changed in this entry is gone."
+          },
+          {
+            "check": "wrong",
+            "ask": "Set Ben's clock wrong, until the change that was really made earlier wins.",
+            "done": "The phones compare stamps. Neither can see that one of the clocks is wrong."
+          },
+          {
+            "check": "parts",
+            "ask": "Choose **Each part**, with Ben changing the hour.",
+            "done": "The place comes from Ana and the hour from Ben. Nothing is lost."
+          },
+          {
+            "check": "same",
+            "ask": "Now let Ben change the place too.",
+            "done": "Both changed the same part. One of the two places is lost again."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each phone has a copy and goes on without the other. Later they compare. Every change has a **stamp**: the time on the phone that made it. On both phones the later stamp wins, so both end the same.",
+          "The other change is gone, often without a message. And a phone whose clock is fast can win against changes that were really made after its own.",
+          "If each part of an entry has a stamp of its own, changes to different parts both stay. In the same part, one is still lost."
+        ],
+        "terms": [
+          [
+            "Stamp",
+            "The time by the clock of the phone that made the change"
+          ],
+          [
+            "Offline",
+            "Without a connection to the others"
+          ]
+        ],
+        "more": [
+          "With equal stamps a fixed rule has to decide, the same on all phones. In the drawing it is Ben's change that wins then.",
+          "Parts put together can make something that nobody wanted: the new place may be closed at the new hour.",
+          "Another way is to keep both and let a person decide, as in \"[[git-conflict]]\". A rule with stamps for several copies of the same data was written down as early as 1975."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Ana changes a note at 12:20, and her clock is right. Ben changes it at 12:10, and his clock is 15 minutes fast. The later stamp wins. Whose change stays?",
+          "options": [
+            "Ben's",
+            "Ana's",
+            "Both"
+          ],
+          "right": 0,
+          "why": [
+            "His stamp is 12:25, and hers 12:20.",
+            "Hers was really later, but the stamps say 12:20 and 12:25.",
+            "One rule for the whole note keeps only one of them."
+          ]
+        },
+        {
+          "ask": "Ben's clock is 12 minutes fast. He changes a note when it is really 3 minutes past 2. How many minutes past 2 does his stamp show?",
+          "number": 15,
+          "unit": "minutes",
+          "hint": "What does his clock show at that moment?",
+          "why": "3 + 12 = 15. A change that Ana makes at 14 minutes past, with a right clock, loses against it."
+        },
+        {
+          "ask": "A note has one stamp for all of it. On the train Ana adds a line at the top. Later Ben corrects a word at the end, offline too. What is left after both have synced?",
+          "options": [
+            "Ben's note, without Ana's line",
+            "Ana's line and Ben's word",
+            "Ana's note, without Ben's word"
+          ],
+          "right": 0,
+          "why": [
+            "His stamp is later, and it is for the whole note.",
+            "For that, the parts would need stamps of their own.",
+            "The later stamp wins, and that is Ben's."
+          ]
+        },
+        {
+          "ask": "The later stamp wins. But two phones have exactly the same stamp for different changes of one note. What is important then?",
+          "options": [
+            "Both phones use the same rule",
+            "The quicker phone wins",
+            "Each keeps its own"
+          ],
+          "right": 0,
+          "why": [
+            "For example the name that comes later in the alphabet. Then both end the same.",
+            "The two phones may not agree on which was quicker.",
+            "Then the copies stay different."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Of two changes to a note, the one with the later stamp wins. The clock of a phone is set to next year by mistake, and the note is changed on it. What happens to changes that others make to it today?",
+          "options": [
+            "They lose against that one",
+            "They win, they are newer",
+            "They are put together with it"
+          ],
+          "right": 0,
+          "why": [
+            "Its stamp is later than all of theirs, until next year.",
+            "They are newer in truth. But the stamps are compared.",
+            "One stamp for the whole note keeps only one change."
+          ]
+        },
+        {
+          "ask": "A contact has 4 parts, each with a stamp of its own. In each part the later stamp wins. Offline, Ana changes 3 of them and Ben changes 2. One part was changed by both. How many of the 5 changes stay after both synced?",
+          "number": 4,
+          "unit": "changes",
+          "hint": "In how many parts did both write?",
+          "why": "Only in the part that both changed is one lost: 5 − 1 = 4."
+        },
+        {
+          "ask": "Two phones compare the stamps of their changes, and the later one wins. One clock was wrong. Why don't the phones notice?",
+          "options": [
+            "They only see the stamps",
+            "They fix it without saying so",
+            "Clocks of phones are never wrong"
+          ],
+          "right": 0,
+          "why": [
+            "A stamp doesn't say how good the clock was.",
+            "They have nothing to compare the clock with, so they can't fix it.",
+            "A clock can be set by hand, or be off after a time without a connection."
+          ]
+        },
+        {
+          "ask": "Ana's clock is 4 minutes slow, and Ben's is right. Ben changes an entry at 9:10. How many minutes past 9 is it really when Ana's clock shows 9:10?",
+          "number": 14,
+          "unit": "minutes",
+          "hint": "Her clock shows 4 minutes less than it is.",
+          "why": "Her clock shows 9:10 when it is 9:14. If she changes the entry before that, her stamp is earlier than Ben's, and his older change wins."
+        },
+        {
+          "ask": "When is \"the last one wins\" a good rule?",
+          "options": [
+            "For how bright the screen is",
+            "For a list that many add to",
+            "For the number of guests, counted by three people"
+          ],
+          "right": 0,
+          "why": [
+            "Only the newest value is of use. Nobody misses the one before.",
+            "What one of them adds would be lost when another one writes.",
+            "Each would write over what the others have counted."
+          ]
+        },
+        {
+          "ask": "A meeting is on Monday. Offline, Ana moves it to Tuesday, and Ben moves it to room 4. Day and room each have a stamp of their own. Room 4 is only free on Mondays. What do the phones show?",
+          "options": [
+            "Tuesday in room 4",
+            "Monday in room 4",
+            "Tuesday in the old room"
+          ],
+          "right": 0,
+          "why": [
+            "Both changes stay, and together they don't fit. The program doesn't know that.",
+            "Monday was changed by Ana, and nobody changed it back.",
+            "Ben's change is to another part, so it stays too."
+          ]
+        }
+      ],
+      "keep": "If the last one wins, the other change is lost. And a wrong clock can decide which one that is.",
+      "sources": [
+        "RFC 677: The Maintenance of Duplicate Databases, 1975",
+        "Preguiça, Baquero and Shapiro: Conflict-free Replicated Data Types, arXiv:1805.06358, 2018"
+      ]
+    },
+    {
+      "id": "sync-before-after",
+      "title": "Before, after, or neither",
+      "about": "A counter says more than a clock",
+      "minutes": 6,
+      "plain": "Lamport clock",
+      "also": [
+        "logical clock",
+        "happened before",
+        "lamport timestamp",
+        "causality",
+        "concurrent",
+        "event ordering",
+        "vector clock",
+        "distributed systems",
+        "which came first"
+      ],
+      "needs": [
+        "sync-last-wins"
+      ],
+      "guess": {
+        "ask": "Ana and Cleo each change a plan, far from each other. Neither has heard of the other's change, and their clocks may be wrong. Which change surely came before the other?",
+        "options": [
+          "The one with the earlier time",
+          "Neither of them",
+          "The one that arrives first"
+        ],
+        "right": 1,
+        "then": "Neither was made in knowledge of the other, so they stand side by side. A clock may be wrong, and a message may be slow."
+      },
+      "move": {
+        "visual": "computers-sync-clock",
+        "say": "Time runs to the right. Each dot on a line gets the next number. An arrow is a message, and brings its number along. Pull [a:P], [b:Q] and the [e:arrival].",
+        "tasks": [
+          {
+            "check": "way",
+            "ask": "Pull the arrival of Ana's message, until a path leads from P to Q: along the lines and with the arrows, always to the right.",
+            "done": "Each number on the path is greater than the one before. Ana's message left after P, and Ben had it when he wrote to Cleo."
+          },
+          {
+            "check": "smaller",
+            "ask": "Leave the arrival there. Pull P or Q so that the path is broken, and P still has the smaller number.",
+            "done": "P has the smaller number, and yet Cleo couldn't know of P at Q. A smaller number alone proves nothing."
+          },
+          {
+            "check": "greater",
+            "ask": "Let P have a greater number than Q.",
+            "done": "Now one thing is sure: P didn't come before Q. On a path the numbers only grow."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each phone counts what happens on it. A message carries its number along, and whoever gets it goes on with a number one greater than the larger of the two: its own last one and the one that came. This is **Lamport's rule**.",
+          "If [d:a path] leads from P to Q, then P came **before** Q: it may have had an effect on it. And then P has the smaller number, without any clock.",
+          "If no path leads from one to the other, neither came before. They are **concurrent**: neither could know of the other. Two such changes to the same thing are a conflict, whatever the numbers say."
+        ],
+        "formula": "\\text{next} = \\max(\\text{own}, \\text{brought}) + 1",
+        "terms": [
+          [
+            "Concurrent",
+            "Without a path from one to the other, in either direction"
+          ],
+          [
+            "$\\max$",
+            "The larger of the two"
+          ]
+        ],
+        "more": [
+          "Leslie Lamport described this in 1978. Where one order for all is needed, equal numbers are sorted by the name of the phone. Any two then have an order, but for concurrent ones it is only a rule.",
+          "To tell from the numbers alone whether two changes were concurrent, one counter is too little. One number for each phone does it: that is a vector clock.",
+          "In the drawing no message goes from Cleo to the others, so Q never comes before P."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Phones number their events by Lamport's rule. A phone's last number is 4. A message arrives that brings the number 9. Which number does the arrival get?",
+          "number": 10,
+          "hint": "Greater than both.",
+          "why": "The larger of 4 and 9 is 9, and the next one is 10."
+        },
+        {
+          "ask": "Phones number their events by Lamport's rule. A phone's last number is 12. A message arrives that brings the number 5. Which number does the arrival get?",
+          "number": 13,
+          "hint": "Greater than both.",
+          "why": "The larger of 12 and 5 is 12, and the next one is 13."
+        },
+        {
+          "ask": "Phones number their changes by Lamport's rule. Change P has the number 3, and change Q on another phone the number 7. What is sure?",
+          "options": [
+            "Q didn't come before P",
+            "P came before Q",
+            "P had an effect on Q"
+          ],
+          "right": 0,
+          "why": [
+            "On a path the numbers only grow, so none leads from 7 to 3.",
+            "Perhaps the other phone only counted more. The two can be concurrent.",
+            "Only if a path of messages leads from P to Q, and the numbers don't show that."
+          ]
+        },
+        {
+          "ask": "Ana writes \"Shall we move it to 5?\" Ben reads it and sets the plan to 5. Which is true?",
+          "options": [
+            "Ana's message came before Ben's change",
+            "They are concurrent",
+            "Only the clocks can tell"
+          ],
+          "right": 0,
+          "why": [
+            "A path leads from one to the other: Ben had read it.",
+            "Ben knew of the message when he made the change.",
+            "The path is enough, even if the clocks are wrong."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Two phones number their events by Lamport's rule. Ana's last number is 6, and her next event is to send a message. Ben's last number is 2. Which number does the arrival at Ben get?",
+          "number": 8,
+          "hint": "First: which number does the sending get?",
+          "why": "The sending gets 7. The larger of 2 and 7 is 7, so the arrival gets 8."
+        },
+        {
+          "ask": "A message goes from Ana to Ben, from Ben to Cleo, and from Cleo to Ana. All start at 0, and nothing else happens. Each sending and each arrival is an event with a number by Lamport's rule. Which number does the last arrival get?",
+          "number": 6,
+          "hint": "How many events are on the path?",
+          "why": "Three times sent and three times arrived, one after the other: 1, 2, 3, 4, 5, 6."
+        },
+        {
+          "ask": "Phones number their changes by Lamport's rule. Two changes on two phones have the same number. What follows?",
+          "options": [
+            "Neither came before the other",
+            "They are the same change",
+            "They were made at the same time of day"
+          ],
+          "right": 0,
+          "why": [
+            "On a path each number is greater than the one before.",
+            "Each phone counts by itself, so numbers can be equal.",
+            "The numbers say nothing about the time of day."
+          ]
+        },
+        {
+          "ask": "Ben reads Ana's change, and then changes the same line. Each change has a number by Lamport's rule, and the one with the greater number stays. Whose stays?",
+          "options": [
+            "Ben's, as it came after",
+            "Ana's, as it came first",
+            "It depends on their clocks"
+          ],
+          "right": 0,
+          "why": [
+            "He had Ana's number, and his is greater. He also knew what he wrote over.",
+            "Her number is smaller.",
+            "No clock is used. Ben's number is greater, even if his clock is slow."
+          ]
+        },
+        {
+          "ask": "Two people edit the same file on two laptops without a connection. Afterwards both push to one place. Which word fits the two changes?",
+          "options": [
+            "Concurrent",
+            "One came before the other",
+            "Lost"
+          ],
+          "right": 0,
+          "why": [
+            "Neither knew of the other, whatever the clocks of the laptops say.",
+            "For that, one would have to know of the other.",
+            "Both are still there. Somebody has to put them together."
+          ]
+        },
+        {
+          "ask": "Phones number their events by Lamport's rule. Ana's numbers run up to 20. Cleo has been alone and has reached 3. Then a message of Ana's with the number 20 arrives at Cleo. What number does the event after this arrival get at Cleo?",
+          "number": 22,
+          "hint": "The arrival comes first, then the next one.",
+          "why": "The arrival gets 21, and the next event 22."
+        }
+      ],
+      "keep": "What came before has the smaller number. But a smaller number doesn't prove that it came before.",
+      "sources": [
+        "Lamport: Time, Clocks, and the Ordering of Events in a Distributed System, 1978, with the rules IR1 and IR2",
+        "Preguiça, Baquero and Shapiro: Conflict-free Replicated Data Types, arXiv:1805.06358, 2018"
+      ]
+    },
+    {
+      "id": "sync-count",
+      "title": "Counting on three phones",
+      "about": "Send in any order, and even twice",
+      "minutes": 5,
+      "plain": "Grow-only counter (CRDT)",
+      "also": [
+        "g-counter",
+        "crdt",
+        "conflict-free replicated data type",
+        "likes counter",
+        "double counting",
+        "idempotent merge",
+        "commutative",
+        "eventual consistency",
+        "count offline"
+      ],
+      "needs": [],
+      "guess": {
+        "ask": "Three people count guests at three doors, each on a phone. They send each other their totals, and add what arrives to their own. What goes wrong?",
+        "options": [
+          "Nothing, plus works in any order",
+          "Some guests are counted twice",
+          "Some guests are left out"
+        ],
+        "right": 1,
+        "then": "A total that arrives may include guests that the phone has counted in already. Then they are added again."
+      },
+      "move": {
+        "visual": "computers-sync-count",
+        "say": "[a:Ana], [b:Ben] and [d:Cleo] count at three doors. Pull an envelope to another phone: it brings all that the sender knows, and the larger number of each door stays.",
+        "tasks": [
+          {
+            "check": "all",
+            "ask": "Send envelopes until all three phones show the right total.",
+            "done": "Each phone has all three numbers now. Another order of envelopes would have led to the same."
+          },
+          {
+            "check": "again",
+            "ask": "Send one of the envelopes once more.",
+            "done": "Nothing changes. The larger of two equal numbers is the same number."
+          },
+          {
+            "check": "twice",
+            "ask": "Choose **Add the totals**. Send until a phone shows more guests than were counted.",
+            "done": "Some guests were added more than once. A total alone doesn't say who is in it."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each phone keeps **a number for each door**, not only a total. And only Ana's phone counts up the number of Ana's door.",
+          "When an envelope arrives, the larger number of each door stays. A number here only ever grows, so the larger one is the newer one. The total is added up at the end, and no guest is in it twice.",
+          "So it doesn't matter in which order envelopes come, by which way, or whether one comes twice. Once all have heard of everything, all show the same. Data that can be put together like this is called a **CRDT**."
+        ],
+        "formula": [
+          "\\max(a, b) = \\max(b, a)",
+          "\\max(a, a) = a"
+        ],
+        "terms": [
+          [
+            "$\\max$",
+            "The larger of the two"
+          ],
+          [
+            "CRDT",
+            "Conflict-free replicated data type: copies that can be changed alone and always be put together"
+          ]
+        ],
+        "more": [
+          "A third rule belongs to it: for three numbers it doesn't matter which two are compared first.",
+          "If guests also leave, a second number for each door counts those who go. The total is all who came minus all who left.",
+          "Until an envelope has arrived, a phone shows too few. It can't know that."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Ana's phone has 5, 2, 0 for three doors. Another phone sends 4, 6, 1. The larger number of each door stays. Which total does her phone show afterwards?",
+          "number": 12,
+          "unit": "guests",
+          "hint": "The larger one for each door, then add.",
+          "why": "5, 6 and 1 stay, and 5 + 6 + 1 = 12."
+        },
+        {
+          "ask": "Phones keep a number of guests for each door, and the larger one stays. The same message arrives three times, as the network was bad. What is the result?",
+          "options": [
+            "The same as with once",
+            "The guests are counted three times",
+            "The numbers go back to 0"
+          ],
+          "right": 0,
+          "why": [
+            "After the first time, no number in it is larger than what is there.",
+            "That would happen if it were added.",
+            "The larger number stays, so none gets smaller."
+          ]
+        },
+        {
+          "ask": "Three phones count guests at three doors and send each other what they know. Why does each door have a number of its own?",
+          "options": [
+            "So that one sees which guests are already counted",
+            "So that the total is added sooner",
+            "So that nobody sees the others' numbers"
+          ],
+          "right": 0,
+          "why": [
+            "In a total of 5 one can't see whose guests are in it.",
+            "It is a little more to add. That isn't the reason.",
+            "Everybody gets all of them."
+          ]
+        },
+        {
+          "ask": "Ana counted 3 and Ben 2, and each sends a single total. Ana adds Ben's total to hers. Then Ben adds Ana's new total to his. What does Ben's phone show?",
+          "number": 7,
+          "unit": "guests",
+          "hint": "What is Ana's total when she sends it?",
+          "why": "Ana has 3 + 2 = 5. Ben has 2 + 5 = 7, and his own 2 are in it twice. Only 5 were counted."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A phone has 7, 0, 3 guests for three doors. Two messages arrive, with 6, 4, 3 and with 7, 2, 5. The larger number of each door stays. Which total does it show afterwards?",
+          "number": 16,
+          "unit": "guests",
+          "hint": "The largest of the three for each door.",
+          "why": "7, 4 and 5 stay: 16. In the other order it would be the same."
+        },
+        {
+          "ask": "At a door 20 people came in and 6 went out. At another one 15 came in and 9 went out. For each door the phones keep one number for coming and one for going. How many are inside?",
+          "number": 20,
+          "unit": "people",
+          "hint": "All who came, minus all who went.",
+          "why": "35 − 15 = 20. Each of the four numbers only grows, so the larger one is always the newer."
+        },
+        {
+          "ask": "Which way of putting two copies together does no harm if it is done twice?",
+          "options": [
+            "Take the larger number",
+            "Add the two numbers",
+            "Add 1 for each copy"
+          ],
+          "right": 0,
+          "why": [
+            "The larger of a number and itself is that number.",
+            "The second time adds it again.",
+            "The second time adds 1 again."
+          ]
+        },
+        {
+          "ask": "Three phones count guests, and a message has all that its sender knows. Ana sends to Ben, and then Ben to Cleo. Does Cleo's phone know Ana's number?",
+          "options": [
+            "Yes, Ben's message has it too",
+            "No, Ana must send it herself",
+            "Only the total"
+          ],
+          "right": 0,
+          "why": [
+            "Ben's phone had it by then, and sent it on.",
+            "Ben had it already, and he sends on everything.",
+            "The numbers of all doors are in it, one by one."
+          ]
+        },
+        {
+          "ask": "Phones keep a number of guests for each door, and the larger one stays. Ana's phone breaks. The new one begins at 0 for her door and sends this. What do the others keep for her door?",
+          "options": [
+            "The old, larger number",
+            "The 0, as it is newer",
+            "Both added"
+          ],
+          "right": 0,
+          "why": [
+            "The larger one stays. But her new guests aren't seen until she has counted past the old number. So the new phone first asks the others for it.",
+            "Newer, but smaller. The rule takes the larger one.",
+            "Nothing is added."
+          ]
+        },
+        {
+          "ask": "3 phones know 4, 9 and 2 guests, each only those of its own door. How many guests does each phone show once all know everything?",
+          "number": 15,
+          "unit": "guests",
+          "hint": "Nobody is counted at two doors.",
+          "why": "4 + 9 + 2 = 15."
+        }
+      ],
+      "keep": "Merge by a rule where order and repeats don't matter. Then all copies that have heard everything are the same.",
+      "sources": [
+        "Preguiça, Baquero and Shapiro: Conflict-free Replicated Data Types, arXiv:1805.06358, 2018",
+        "Shapiro, Preguiça, Baquero and Zawirski: Conflict-free Replicated Data Types, SSS 2011"
+      ]
+    },
+    {
+      "id": "sync-set",
+      "title": "Gone must stay gone",
+      "about": "Why milk comes back to a shopping list",
+      "minutes": 6,
+      "plain": "Observed-remove set (OR-Set)",
+      "also": [
+        "or-set",
+        "tombstone",
+        "deleted items come back",
+        "zombie entries",
+        "crdt set",
+        "add wins",
+        "sync deletes",
+        "shared shopping list",
+        "deleted contact returns"
+      ],
+      "needs": [
+        "sync-count"
+      ],
+      "guess": {
+        "ask": "Two phones share a list. Offline, Ana takes the milk off. Ben's phone still has it. The phones compare their lists, and milk is on only one. What can they tell from that?",
+        "options": [
+          "Ana took it off",
+          "Ben has added it",
+          "The lists alone can't tell"
+        ],
+        "right": 2,
+        "then": "Ana may have taken it off, or Ben may have added it: the lists look the same. So whoever takes something off has to leave a note of it."
+      },
+      "move": {
+        "visual": "computers-sync-set",
+        "say": "Pull cards off [a:Ana's] or [b:Ben's] list and back on, as if both were offline. Then tap **Sync**.",
+        "tasks": [
+          {
+            "check": "back",
+            "ask": "Take the milk off Ana's list, and tap **Sync**.",
+            "done": "It is on both lists again. The other phone still had it, and that looks as if it had been added there."
+          },
+          {
+            "check": "anew",
+            "ask": "Choose **With marks**, where each card has a dot. Take the bread off both lists, and put it back on Ben's. Then tap **Sync**.",
+            "done": "It is on both lists. The old dot is crossed out. The new card has a dot of its own, which nobody has crossed out."
+          },
+          {
+            "check": "stays",
+            "ask": "**With marks**, take the milk off Ana's list, and tap **Sync**.",
+            "done": "This time it stays away. Its dot is crossed out now, on both phones."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "If only the lists are compared, something that is missing has two meanings: taken off, or never heard of. So things that were taken off come back.",
+          "The way out: each card gets a **mark of its own** when it is put on. Whoever takes it off crosses out the marks that are there, and sends these along. What is crossed out is kept, as a **tombstone**.",
+          "To sync, both take all marks of both, and all crosses of both. A thing is on the list if one of its marks isn't crossed out. Put on again, it gets a new mark, and so it stays."
+        ],
+        "terms": [
+          [
+            "Tombstone",
+            "A note that something was here and was taken off"
+          ]
+        ],
+        "more": [
+          "If Ana takes the bread off while Ben puts it on anew, it stays on the list: she can't have crossed out a mark that she had never seen. Other rules are possible, where taking off wins.",
+          "Crosses take up room. Here they may only be thrown away when every phone has them: one that comes back after a long time could bring the milk again. Other methods note how far each phone has got, and keep no crosses.",
+          "Two phones are drawn. We tried the rule with three, in many orders and with things sent twice: all ended the same."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Ana deletes a contact on her phone. Her tablet was off for weeks and still has it. They compare only what is there, and nothing of what was deleted. What happens?",
+          "options": [
+            "The contact comes back",
+            "The contact is deleted on both",
+            "The tablet asks"
+          ],
+          "right": 0,
+          "why": [
+            "For the phone it looks like a contact that was added on the tablet.",
+            "The tablet hears nothing of a deletion.",
+            "It doesn't notice that there is something to ask."
+          ]
+        },
+        {
+          "ask": "On a shared list, bread has the marks 1 and 2 on both phones. Offline, Ana takes it off, and both are crossed out. Ben, offline too, takes it off and puts it on again with mark 3. And after the sync?",
+          "options": [
+            "Bread is on the list",
+            "Bread is off the list",
+            "Bread is on Ben's list only"
+          ],
+          "right": 0,
+          "why": [
+            "Mark 3 isn't crossed out. Ana had never seen it.",
+            "Only marks 1 and 2 are crossed out.",
+            "After a sync both have the same marks and the same crosses."
+          ]
+        },
+        {
+          "ask": "A thing on a shared list has marks 1, 2, 3 and 4. On Ana's phone 1 and 2 are crossed out, on Ben's 2 and 3. They sync. How many marks are left that aren't crossed out?",
+          "number": 1,
+          "hint": "Which are crossed out on one of the two at least?",
+          "why": "1, 2 and 3 are crossed out. Only 4 is left, so the thing is on the list."
+        },
+        {
+          "ask": "A phone keeps a tombstone for each card that was taken off a shared list. When can it safely throw one away?",
+          "options": [
+            "When all phones have it",
+            "As soon as the thing is off the list",
+            "When the screen is full"
+          ],
+          "right": 0,
+          "why": [
+            "Then none is left that could bring the old card back.",
+            "Another phone may still have the card, and would bring it back.",
+            "It isn't shown at all. It takes up memory."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Ana's list has apples and rice. Ben's has rice and tea. Both put together all that is there, without marks. What is on both lists?",
+          "options": [
+            "Apples, rice and tea",
+            "Only rice",
+            "Apples and tea"
+          ],
+          "right": 0,
+          "why": [
+            "All that is on one of the two at least. Even if somebody had taken the apples off.",
+            "That is what was on both before.",
+            "Rice is on both, so it stays."
+          ]
+        },
+        {
+          "ask": "A list has 8 cards, each with one mark, and 5 tombstones. 3 more cards are taken off, and one of these things is put on again. How many tombstones are there?",
+          "number": 8,
+          "hint": "Does a new card take a tombstone away?",
+          "why": "5 + 3 = 8. The card that was put on again has a new mark, and the old one stays crossed out."
+        },
+        {
+          "ask": "Milk was taken off on Monday and put on again on Tuesday. Each card has a mark, and taking it off crosses that mark out. On Wednesday a phone comes back that knows only of Monday. Is the milk on the list after the sync?",
+          "options": [
+            "Yes, with the mark of Tuesday",
+            "No, Monday's cross counts",
+            "Only on the other phones"
+          ],
+          "right": 0,
+          "why": [
+            "Monday's cross is for the old mark only.",
+            "It crosses out the old mark, not the new one.",
+            "This phone gets the new mark as well."
+          ]
+        },
+        {
+          "ask": "On a shared list, taking a card off crosses out its mark. Why does each card need a mark that no other card has?",
+          "options": [
+            "So that crossing out one doesn't hit another",
+            "So that the list can be sorted",
+            "So that one sees who buys it"
+          ],
+          "right": 0,
+          "why": [
+            "Else a card that was put on later would be crossed out as well.",
+            "The marks have nothing to do with the order.",
+            "A mark can show who put it on, but it isn't there for that."
+          ]
+        },
+        {
+          "ask": "Two phones share a list with marks and crosses. They sync, and then sync again right away. What does the second time change?",
+          "options": [
+            "Nothing",
+            "Everything is on the list twice",
+            "The crosses disappear"
+          ],
+          "right": 0,
+          "why": [
+            "All marks and crosses are there already. Taking them again adds nothing.",
+            "The same mark counts once.",
+            "They are kept, as others may still need them."
+          ]
+        },
+        {
+          "ask": "Ana has the marks 1, 2, 5 for milk, and Ben has 1, 3. Nothing is crossed out. How many different marks does each have after the sync?",
+          "number": 4,
+          "unit": "marks",
+          "hint": "The same mark counts once.",
+          "why": "1, 2, 3 and 5."
+        }
+      ],
+      "keep": "If something is to stay gone on every copy, its removal has to be written down and sent too.",
+      "sources": [
+        "Bieniusa and others: An Optimized Conflict-free Replicated Set, arXiv:1210.3368, 2012, section 4",
+        "Preguiça, Baquero and Shapiro: Conflict-free Replicated Data Types, arXiv:1805.06358, 2018"
+      ]
+    },
+    {
+      "id": "sync-text",
+      "title": "Two people typing in one text",
+      "about": "A place moves, a letter stays itself",
+      "minutes": 5,
+      "plain": "Collaborative editing",
+      "also": [
+        "real-time editing",
+        "shared document",
+        "crdt text",
+        "rga",
+        "operational transformation",
+        "two cursors",
+        "live collaboration",
+        "merge text"
+      ],
+      "needs": [
+        "sync-before-after",
+        "sync-set"
+      ],
+      "guess": {
+        "ask": "A text says CAT. At the same moment Ana types an H after the C, and Ben an S at the end. Her phone tells him: \"H in place 2.\" His tells her: \"S in place 4.\" What do they read then?",
+        "options": [
+          "Both read CHATS",
+          "They read different words",
+          "Both read CATS"
+        ],
+        "right": 1,
+        "then": "In Ana's word the T has moved to place 4 already. So she reads CHAST, and Ben reads CHATS."
+      },
+      "move": {
+        "visual": "computers-sync-text",
+        "say": "Both phones have the word CAT. [a:Ana] types an H, and [b:Ben] an S. Pull the dots to set where. Below is what both read when the letters have arrived.",
+        "tasks": [
+          {
+            "check": "chats",
+            "ask": "Let Ana type after the C, and Ben after the T.",
+            "done": "Ben reads CHATS, and Ana CHAST. He counted place 4 in a word without her H."
+          },
+          {
+            "check": "letter",
+            "ask": "Choose **The letter before**.",
+            "done": "Both read the same, wherever the two typed. The letter before is the same one on both phones."
+          },
+          {
+            "check": "gap",
+            "ask": "Let both type at the same place.",
+            "done": "Both still read the same. A rule that both phones know puts Ben's letter first."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "\"Place 4\" depends on what stands before it. If somebody else has typed there meanwhile, place 4 is a different one on each phone.",
+          "So each letter gets a **number of its own** that never changes, and a new letter says which one it comes **after**. That stays true, whatever the others type.",
+          "If two letters come after the same one, a fixed rule decides: the greater number stands first, and with equal numbers the name of the phone decides. It may not be the order that one of them wanted, but it is the same for both."
+        ],
+        "terms": [
+          [
+            "Number of a letter",
+            "One more than the greatest this phone has seen, together with the name of the phone"
+          ]
+        ],
+        "more": [
+          "There are 16 ways to put the two letters here. With places, the two words differ in all of them. With the letter before, they never do. We also tried three phones and longer texts in many orders: all ended the same.",
+          "A letter that is deleted leaves a mark behind, as in \"[[sync-set]]\": somebody else may have typed after it.",
+          "The numbers are those of \"[[sync-before-after]]\". There is another way too: to work out each place anew when letters of others arrive. It is called operational transformation."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Two people edit \"I like tea\". Ana puts \"really \" before \"like\". At the same moment Ben deletes the letter in place 8, the t of \"tea\". Only the number of the place is sent. What does Ana's phone delete?",
+          "options": [
+            "A letter in \"really\"",
+            "The t of \"tea\"",
+            "Nothing"
+          ],
+          "right": 0,
+          "why": [
+            "Place 8 of \"I really like tea\" is the y of \"really\".",
+            "In her text the t is in place 15 now.",
+            "There is a letter in place 8, only a wrong one."
+          ]
+        },
+        {
+          "ask": "In \"I like tea\" the t is in place 8, with the spaces counted. Somebody puts \"really \" before \"like\", which is 7 characters with its space. In which place is the t now?",
+          "number": 15,
+          "hint": "All characters behind it move by the same number.",
+          "why": "8 + 7 = 15. Its own number, if it had one, would be the same as before."
+        },
+        {
+          "ask": "In a shared text, two people type a letter after the same letter at the same moment. What matters most?",
+          "options": [
+            "All phones put them in the same order",
+            "The letter that was typed first stands first",
+            "The alphabet decides"
+          ],
+          "right": 0,
+          "why": [
+            "Else the texts stay different. Which of the two comes first matters less.",
+            "The phones can't know for sure which one that was.",
+            "It could, but any other fixed rule will do as well."
+          ]
+        },
+        {
+          "ask": "Ana typed a letter with the number 5 after the C, and at the same moment Ben one with the number 7 after the same C. The greater number stands first. What is the order?",
+          "options": [
+            "C, Ben's, Ana's",
+            "C, Ana's, Ben's",
+            "It is different on each phone"
+          ],
+          "right": 0,
+          "why": [
+            "7 is greater than 5, so Ben's letter stands right after the C.",
+            "That would be the smaller number first.",
+            "Both phones have the same numbers and the same rule."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Ben's phone is offline, and he types after a word. Meanwhile Ana deletes this word. Why does the deleted word leave a mark?",
+          "options": [
+            "So that Ben's letters find their place",
+            "So that it can be read later",
+            "So that Ben can't type there"
+          ],
+          "right": 0,
+          "why": [
+            "They say: after this letter. So it has to be known where that letter was.",
+            "The mark isn't for reading.",
+            "He may. His letters stand where the word was."
+          ]
+        },
+        {
+          "ask": "A text has 100 letters. Ana types 5 letters at the start, and then Ben, who hasn't got them yet, types one behind the 40th. After which place does it have to go on Ana's phone?",
+          "number": 45,
+          "hint": "How far has everything moved there?",
+          "why": "40 + 5 = 45."
+        },
+        {
+          "ask": "In a shared text each letter has a number. The greatest that a phone has seen is 31. Somebody types 3 letters on it. Which number does the third one get?",
+          "number": 34,
+          "hint": "Each is one more than the greatest so far.",
+          "why": "32, 33, 34."
+        },
+        {
+          "ask": "Two phones send only places, but always wait until the other one has got the last letter before anybody types again. Does it work?",
+          "options": [
+            "Yes, but everybody has to wait often",
+            "No, places never work",
+            "Yes, and nobody notices"
+          ],
+          "right": 0,
+          "why": [
+            "Then both always count in the same text. Offline, nobody could type.",
+            "They do if both have the same text at that moment.",
+            "Each letter would take as long as a message there and back."
+          ]
+        },
+        {
+          "ask": "In a shared text, two people type an X after the same letter at the same moment. Each X has a number of its own. What do both read?",
+          "options": [
+            "Two X",
+            "One X",
+            "One of them reads two"
+          ],
+          "right": 0,
+          "why": [
+            "They are two letters with two numbers. That they look alike doesn't matter.",
+            "The numbers are different, so neither replaces the other.",
+            "Both phones get both letters."
+          ]
+        },
+        {
+          "ask": "The word is TEN. Ana types S after the N. At the same moment Ben types O after the T. Each says which letter it comes after. What do both read?",
+          "options": [
+            "TOENS",
+            "TOESN",
+            "TENOS"
+          ],
+          "right": 0,
+          "why": [
+            "O after T, and S after N.",
+            "This comes out if S is put into the place 4 that was counted before the O.",
+            "O comes after the T, not after the N."
+          ]
+        }
+      ],
+      "keep": "Say after which letter, not at which place. Places move, and a letter stays itself.",
+      "sources": [
+        "Kleppmann and Beresford: A Conflict-Free Replicated JSON Datatype, arXiv:1608.03960, 2017, sections 4.2.1 and 4.3",
+        "Roh, Jeon, Kim and Lee: Replicated Abstract Data Types: Building Blocks for Collaborative Applications, 2011"
+      ]
+    }
+  ]
+}
