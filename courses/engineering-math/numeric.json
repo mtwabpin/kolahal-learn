@@ -1,0 +1,868 @@
+{
+  "id": "numeric",
+  "title": "Calculating with a machine",
+  "about": "Steps, their errors, and when a calculation goes wild",
+  "level": "First year of engineering",
+  "lessons": [
+    {
+      "id": "numeric-two-errors",
+      "title": "Smaller isn't always better",
+      "about": "Shrink a distance and watch the error fall, then rise",
+      "minutes": 5,
+      "plain": "Truncation and rounding error",
+      "also": [
+        "numerical differentiation",
+        "finite difference",
+        "forward difference",
+        "central difference",
+        "round-off error",
+        "cancellation",
+        "step size h",
+        "loss of significance",
+        "machine epsilon"
+      ],
+      "needs": [
+        "speed-at-a-moment",
+        "number-gaps"
+      ],
+      "guess": {
+        "ask": "A computer finds the slope of a curve from two points close together. How close should they be for the best result?",
+        "options": [
+          "As close as the computer can go",
+          "Close, but not too close",
+          "The distance makes no difference"
+        ],
+        "right": 1,
+        "then": "Far apart, the curve bends between them. Very close, the two heights agree in nearly all of their digits, and little is left of their difference."
+      },
+      "move": {
+        "visual": "engineering-math-numeric-two-errors",
+        "say": "The [b:slope] of the [a:curve] is calculated from two points that are [b:h] apart. The right slope is 1. Pull [b:h] to the left: the magnifier above goes in with it.",
+        "tasks": [
+          {
+            "check": "good",
+            "ask": "Pull [b:h] until the [c:error] is below $10^{-7}$.",
+            "done": "With h this small, the curve looks straight in the magnifier, and the line through both points has nearly its slope."
+          },
+          {
+            "check": "central",
+            "ask": "Choose \"Both sides\": one point before, one after. Get the [c:error] below $10^{-9}$.",
+            "done": "From both sides the bend of the curve cancels out. So h can stay larger, where rounding does less harm."
+          },
+          {
+            "check": "zero",
+            "ask": "Take \"One side\", and pull [b:h] to the far left, to $10^{-16}$.",
+            "done": "The slope comes out as 0. You see the steps between the numbers that a computer has: both heights come out as exactly 1."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Two errors pull in opposite directions. The **truncation error** comes from the method: a curve is taken for a straight line. It gets smaller with [b:h].",
+          "The **rounding error** comes from the numbers. Each height is off by up to about $10^{-16}$. The difference is divided by [b:h], and so is that error: it gets larger as [b:h] gets smaller.",
+          "The best [b:h] is in between. Here it is about $10^{-8}$ with one side, and about $10^{-5}$ with both."
+        ],
+        "formula": [
+          "\\frac{e^{\\b{h}} - 1}{\\b{h}}: \\; \\c{\\text{error}} \\approx \\frac{\\b{h}}{2} + \\frac{10^{-16}}{\\b{h}}",
+          "\\frac{e^{\\b{h}} - e^{-\\b{h}}}{2\\b{h}}: \\; \\c{\\text{error}} \\approx \\frac{\\b{h}^2}{6} + \\frac{10^{-16}}{\\b{h}}"
+        ],
+        "terms": [
+          [
+            "Truncation error",
+            "What the method leaves out, even with exact numbers"
+          ],
+          [
+            "Rounding error",
+            "What is lost because numbers have a limited number of digits"
+          ]
+        ],
+        "more": [
+          "The curve is $e^x$ at $x = 0$. The drawing calculates with the 64-bit numbers of your device, and the dots are its real errors. They jump, because rounding sometimes happens to fit. The second part of each formula is a rough size, not an exact value. For other functions and places, the best h is different."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A method for slopes has the truncation error $\\frac{h}{2}$. How large is that for $h = 0.01$?",
+          "number": 0.005,
+          "hint": "Put h into the formula.",
+          "why": "0.01 ÷ 2 = 0.005."
+        },
+        {
+          "ask": "Two numbers are known to 16 digits, and their first 10 digits are the same. How many digits can be trusted in their difference, at most?",
+          "number": 6,
+          "hint": "The digits that agree cancel out.",
+          "why": "16 − 10 = 6. This is called cancellation."
+        },
+        {
+          "ask": "In 64-bit numbers, a program calculates $(1 + 10^{-17}) - 1$ and gets 0. Why?",
+          "options": [
+            "$1 + 10^{-17}$ is rounded to 1",
+            "$10^{-17}$ is too small for such a number",
+            "The program has a mistake"
+          ],
+          "right": 0,
+          "why": [
+            "Next to 1 the numbers have gaps of about $2 \\cdot 10^{-16}$.",
+            "Far smaller numbers can be kept, since near 0 the gaps are far finer. It is lost only when it is added to 1.",
+            "Each step is rounded as the standard for these numbers says."
+          ]
+        },
+        {
+          "ask": "A slope is calculated from two points. A smaller h made the result worse. Which error has taken over?",
+          "options": [
+            "The rounding error",
+            "The truncation error"
+          ],
+          "right": 0,
+          "why": [
+            "It is divided by h, so it grows when h shrinks.",
+            "That one gets smaller with h."
+          ],
+          "fixed": true
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The slope of $x^2$ at 3 is calculated from the points at 3 and 3.1. What comes out?",
+          "number": 6.1,
+          "hint": "$3.1^2 = 9.61$.",
+          "why": "(9.61 − 9) ÷ 0.1 = 6.1. The right slope is 6."
+        },
+        {
+          "ask": "The slope of $x^2$ at 3 is calculated from the points at 2.9 and 3.1. What comes out?",
+          "number": 6,
+          "hint": "$3.1^2 = 9.61$ and $2.9^2 = 8.41$. The points are 0.2 apart.",
+          "why": "1.2 ÷ 0.2 = 6, which is exact here."
+        },
+        {
+          "ask": "The truncation error of a method is $\\frac{h^2}{6}$. By what factor does it get smaller when h is made 10 times smaller?",
+          "number": 100,
+          "hint": "h is squared.",
+          "why": "$10^2 = 100$."
+        },
+        {
+          "ask": "A calculator keeps 7 digits. It subtracts 1.234512 from 1.234567. How many digits of the result, not counting zeros in front, can be trusted at most?",
+          "number": 2,
+          "hint": "The result is 0.000055.",
+          "why": "Only 55 is left. The five digits 1.2345 canceled out."
+        },
+        {
+          "ask": "A program uses numbers with 7 digits in place of 16. What happens to the best h for a slope from two points?",
+          "options": [
+            "It gets larger",
+            "It stays the same",
+            "It gets smaller"
+          ],
+          "right": 0,
+          "why": [
+            "The rounding error is larger, so the points have to stay farther apart.",
+            "The rounding error is larger now, so the balance moves.",
+            "A smaller h would make the larger rounding error even worse."
+          ],
+          "fixed": true
+        },
+        {
+          "ask": "Which of these is a truncation error?",
+          "options": [
+            "An endless sum is stopped after 10 terms",
+            "0.1 is kept as the nearest binary number",
+            "A result is printed with 3 digits"
+          ],
+          "right": 0,
+          "why": [
+            "It would be there with exact numbers too, since the method leaves something out.",
+            "That is rounding.",
+            "That is rounding too."
+          ]
+        }
+      ],
+      "keep": "A smaller step makes the error of the method smaller and that of rounding larger. The best step lies in between.",
+      "sources": [
+        "Wikipedia, Numerical differentiation",
+        "Wikipedia, Double-precision floating-point format",
+        "T. A. Driscoll, R. J. Braun, Fundamentals of Numerical Computation, section 5.5: Convergence of finite differences"
+      ]
+    },
+    {
+      "id": "numeric-euler-steps",
+      "title": "A step in time",
+      "about": "Walk down a cooling curve in straight steps",
+      "minutes": 5,
+      "plain": "Euler's method",
+      "also": [
+        "euler method",
+        "explicit euler",
+        "forward euler",
+        "initial value problem",
+        "numerical solution of a differential equation",
+        "first order method",
+        "time step",
+        "simulation step",
+        "global error"
+      ],
+      "needs": [
+        "slope-field-drop",
+        "half-life-window"
+      ],
+      "guess": {
+        "ask": "A program calculates how soup cools, in steps of one minute. In each step it takes the cooling at the start of the minute for the whole minute. What comes out?",
+        "options": [
+          "Soup that is a little too cold",
+          "Soup that is a little too warm",
+          "The exact temperature"
+        ],
+        "right": 0,
+        "then": "During the minute the soup gets cooler and so loses heat more slowly. The program doesn't notice until the next step."
+      },
+      "move": {
+        "visual": "engineering-math-numeric-euler",
+        "say": "The [d:green curve] is how the soup really cools in this model. The [a:steps] go straight on with the slope at their start. Pull the first [a:corner] along its line: all steps get as long.",
+        "tasks": [
+          {
+            "check": "two",
+            "ask": "Take only two steps of 10 minutes.",
+            "done": "After the first step the soup would be as cold as the room. It is still 29° warmer then. The slope at the start was right, but not for so long."
+          },
+          {
+            "check": "near",
+            "ask": "Take steps of 2.5 minutes.",
+            "done": "Each step starts with the slope for the place where it stands. Now the end is off by 2.8°."
+          },
+          {
+            "check": "half",
+            "ask": "Take steps of 1.25 minutes: half as long as 2.5.",
+            "done": "The end is off by 1.4°. With steps of 2.5 minutes it was twice as much, 2.8°, but there were only half as many steps."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A computer can't follow a curve at every moment. It takes the slope where it is, goes straight on for a time $\\a{h}$, and looks at the slope again. This is **Euler's method**.",
+          "Here the slope is $y' = -0.1 y$: each minute the soup loses a tenth of what it is warmer than the room. A step of 2.5 minutes takes a quarter of that away.",
+          "Short steps give about half the error for half the length. A method with this behavior is of **first order**. Ten times as exact means about ten times the work."
+        ],
+        "formula": [
+          "y_{\\text{next}} = y + \\a{h} \\cdot y'",
+          "80 + 2.5 \\cdot (-0.1 \\cdot 80) = 60"
+        ],
+        "more": [
+          "The curve is $y = 80 \\, e^{-0.1 t}$, with $t$ in minutes and $y$ as degrees above the room. That the steps end below the curve holds for curves that bend upward, as this one does. \"About half\" gets more exact the shorter the steps are, until rounding matters: \"[[numeric-two-errors]]\". The rule has to be smooth enough for this."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "$y' = -0.5 y$, and $y = 8$ now. What is $y$ after one Euler step of length 1?",
+          "number": 4,
+          "hint": "The slope now is $-0.5 \\cdot 8$.",
+          "why": "8 + 1 · (−4) = 4."
+        },
+        {
+          "ask": "$y' = y$ and $y(0) = 1$. What do two Euler steps of length 0.5 give for $y(1)$?",
+          "number": 2.25,
+          "hint": "Each step multiplies by 1.5.",
+          "why": "$1.5^2 = 2.25$. The exact value is $e \\approx 2.72$."
+        },
+        {
+          "ask": "With steps of 0.1 Euler's method is off by 0.4 at the end. About how much is it off with steps of 0.05?",
+          "number": 0.2,
+          "hint": "It is a method of first order.",
+          "why": "Half the step, about half the error."
+        },
+        {
+          "ask": "A car speeds up more and more. A program takes its speed at the start of each second for the whole second. Where is the calculated car?",
+          "options": [
+            "Behind the real one",
+            "In front of the real one",
+            "Exactly where the real one is"
+          ],
+          "right": 0,
+          "why": [
+            "In each second the real car gets faster than the program thinks.",
+            "For that the car would have to get slower.",
+            "Only at a steady speed."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$y' = 2t$ and $y(0) = 0$. What do three Euler steps of length 1 give for $y(3)$?",
+          "number": 6,
+          "hint": "The slopes at the starts are 0, 2 and 4.",
+          "why": "0 + 2 + 4 = 6. The exact value is 9."
+        },
+        {
+          "ask": "$y' = 3 - y$, and $y = 1$ now. What is $y$ after one Euler step of length 0.5?",
+          "number": 2,
+          "hint": "The slope now is 2.",
+          "why": "1 + 0.5 · 2 = 2."
+        },
+        {
+          "ask": "Euler's method is off by 0.08 with 100 steps. About how many steps does it need to be off by 0.01?",
+          "number": 800,
+          "hint": "The error has to be 8 times smaller.",
+          "why": "First order: 8 times as many steps."
+        },
+        {
+          "ask": "Something grows by the rule that its slope is a tenth of its size. Its size is 100. What does one Euler step of length 2 give?",
+          "number": 120,
+          "hint": "The slope is 10.",
+          "why": "100 + 2 · 10 = 120. The exact value is about 122."
+        },
+        {
+          "ask": "For which solution is Euler's method exact, apart from rounding?",
+          "options": [
+            "For a straight line",
+            "For a parabola",
+            "For every solution that grows"
+          ],
+          "right": 0,
+          "why": [
+            "Its slope is the same everywhere, so the slope at the start is right for the whole step.",
+            "Its slope changes during each step.",
+            "If it grows along a curve, the slope changes during each step."
+          ]
+        },
+        {
+          "ask": "What does one Euler step need to know?",
+          "options": [
+            "The place now and the rule",
+            "The exact curve",
+            "All earlier places"
+          ],
+          "right": 0,
+          "why": [
+            "From the place comes the slope, and the rest is a multiplication and an addition.",
+            "If one had that, no steps would be needed.",
+            "Only the last one counts."
+          ]
+        }
+      ],
+      "keep": "Go straight on with the slope where you are, then look again. Half the step gives about half the error.",
+      "sources": [
+        "OpenStax, Calculus Volume 2, section 4.2: Direction Fields and Numerical Methods",
+        "E. Süli, D. F. Mayers, An Introduction to Numerical Analysis, chapter 12: Initial value problems for ODEs"
+      ]
+    },
+    {
+      "id": "numeric-four-looks",
+      "title": "Four looks before a step",
+      "about": "Bring a leaf once around, with the same work in two ways",
+      "minutes": 5,
+      "plain": "Runge-Kutta method",
+      "also": [
+        "rk4",
+        "runge kutta 4",
+        "fourth order method",
+        "midpoint method",
+        "ode solver",
+        "higher order method",
+        "numerical integration of motion",
+        "game physics"
+      ],
+      "needs": [
+        "numeric-euler-steps",
+        "integral-few-strips"
+      ],
+      "guess": {
+        "ask": "A program may look at the rule for the slope 24 times. Which use of them comes closest to the right result, for a smooth motion?",
+        "options": [
+          "24 short steps with one look each",
+          "6 long steps with four looks each",
+          "Both come equally close"
+        ],
+        "right": 1,
+        "then": "Four looks that build on each other notice how the slope changes during a step. That is usually worth more than shorter steps."
+      },
+      "move": {
+        "visual": "engineering-math-numeric-four-looks",
+        "say": "A leaf floats on water that turns like a disc. After one round it should be back at its start. Pull the [a:point]: all steps get as long as the first. At the [b:numbers] the step looks at the flow.",
+        "tasks": [
+          {
+            "check": "four",
+            "ask": "Take long steps with 4 looks: 6 steps for a round, 24 looks in all.",
+            "done": "The leaf comes back near its start, about 6% off. The looks 2, 3 and 4 already turn with the water."
+          },
+          {
+            "check": "finer",
+            "ask": "Keep 4 looks. Now take 12 steps for a round.",
+            "done": "Twice the work, and the error falls from 6% to 0.4%: about a sixteenth."
+          },
+          {
+            "check": "one",
+            "ask": "Choose 1 look, and take 24 steps for a round. That is 24 looks too, as in 6 steps with 4.",
+            "done": "Each step goes straight on, a little outward. The leaf has left the pool, and after a round it is 2.2 times as far from the middle."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is the **Runge-Kutta method** with four looks, RK4 for short. It looks at the start, twice in the middle of the step, and at its end. Each look goes to where the one before it points.",
+          "Then it goes back to the start and makes the step with a mean of all four. The two in the middle count twice.",
+          "For smooth rules the method is of **fourth order**: half the step gives about $\\frac{1}{16}$ of the error. With one look, Euler's method, it is a half, and with two a quarter."
+        ],
+        "formula": [
+          "\\b{k_1} = f(y), \\quad \\b{k_2} = f(y + \\frac{h}{2} \\b{k_1})",
+          "\\b{k_3} = f(y + \\frac{h}{2} \\b{k_2}), \\quad \\b{k_4} = f(y + h \\b{k_3})",
+          "y_{\\text{next}} = y + \\frac{h}{6} (\\b{k_1} + 2\\b{k_2} + 2\\b{k_3} + \\b{k_4})"
+        ],
+        "more": [
+          "$f$ is the rule for the slope, here the flow at the place $y$. If it also depends on time, looks 2 and 3 are taken half a step later, and look 4 a whole one. If it depends on time alone, this is Simpson's rule from \"[[integral-few-strips]]\". The error is given as a part of the distance from the middle. When the steps are short, only look 1 is drawn. \"2 looks\" is the midpoint method."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A method is of fourth order. By about what factor does its error get smaller when the steps are made half as long?",
+          "number": 16,
+          "hint": "$2^4$",
+          "why": "$2^4 = 16$, as long as the rule is smooth and the steps are short enough."
+        },
+        {
+          "ask": "A step has the length $h = 0.1$ and the looks $k_1 = 2$, $k_2 = 3$, $k_3 = 3$, $k_4 = 4$. By how much does $y$ change in this RK4 step?",
+          "number": 0.3,
+          "hint": "The two in the middle count twice, and the sum is divided by 6.",
+          "why": "(2 + 6 + 6 + 4) ÷ 6 = 3, and 0.1 · 3 = 0.3."
+        },
+        {
+          "ask": "With the same number of looks, RK4 takes longer steps than Euler's method. Why does it still usually come closer?",
+          "options": [
+            "Its looks notice a bend in the step",
+            "Its steps are shorter",
+            "It rounds less"
+          ],
+          "right": 0,
+          "why": [
+            "It can follow a bend, while Euler's method goes straight on.",
+            "They are four times as long.",
+            "Rounding hardly matters at such steps. What counts is what the method leaves out."
+          ]
+        },
+        {
+          "ask": "A program may look at the rule 40 times. How many steps of RK4 is that?",
+          "number": 10,
+          "hint": "Each step takes four looks.",
+          "why": "40 ÷ 4 = 10."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$y' = y$ and $y(0) = 1$. One RK4 step of length 1 has the looks 1, 1.5, 1.75 and 2.75. What does it give for $y(1)$? Round to two places.",
+          "number": 2.71,
+          "hint": "The sum is 1 + 3 + 3.5 + 2.75.",
+          "why": "1 + 10.25 ÷ 6 ≈ 2.71. The exact value is $e \\approx 2.718$.",
+          "within": 0.005
+        },
+        {
+          "ask": "A method is of second order. By about what factor does its error get smaller when the steps are made three times as short?",
+          "number": 9,
+          "hint": "Take the factor of the steps to the power of the order.",
+          "why": "$3^2 = 9$."
+        },
+        {
+          "ask": "The four looks of an RK4 step are 6, 3, 3 and 0. What slope does the step take?",
+          "number": 3,
+          "hint": "The ones in the middle count twice, and the sum is divided by 6.",
+          "why": "(6 + 6 + 6 + 0) ÷ 6 = 3."
+        },
+        {
+          "ask": "In RK4, where is the second look taken?",
+          "options": [
+            "Half a step on, going with the first look",
+            "A whole step on, going with the first look",
+            "At the start once more"
+          ],
+          "right": 0,
+          "why": [
+            "The third one goes half a step too, but with the second look.",
+            "A whole step on is the fourth look, and it goes with the third.",
+            "There it would see the same as the first."
+          ]
+        },
+        {
+          "ask": "A ball hits the floor in the middle of a long RK4 step, and its speed jumps. What can you expect of this step?",
+          "options": [
+            "A large error, since the rule isn't smooth there",
+            "The usual small error of fourth order",
+            "No error, since RK4 is exact"
+          ],
+          "right": 0,
+          "why": [
+            "The order only holds for smooth rules. Programs look for the moment of the hit and begin a new step there.",
+            "That only holds if the rule is smooth during the step.",
+            "RK4 has an error too, a small one for smooth rules."
+          ]
+        },
+        {
+          "ask": "A planet on a round path is calculated with Euler's method. What happens to it from step to step?",
+          "options": [
+            "It drifts outward",
+            "It drifts inward",
+            "It stays on its path"
+          ],
+          "right": 0,
+          "why": [
+            "Each step goes along the tangent, and a tangent leads out of the circle.",
+            "For that, a step would have to turn inward by more than the path does. It goes straight on.",
+            "Only if it turned during the step."
+          ]
+        }
+      ],
+      "keep": "Four looks for a step cost more than one, but for smooth motions they usually bring far more than four short steps.",
+      "sources": [
+        "Wikipedia, Runge-Kutta methods",
+        "T. A. Driscoll, R. J. Braun, Fundamentals of Numerical Computation, section 6.4: Runge-Kutta methods"
+      ]
+    },
+    {
+      "id": "numeric-steps-explode",
+      "title": "Steps that explode",
+      "about": "Lengthen a time step until a calm rod goes wild",
+      "minutes": 5,
+      "plain": "Stability of a numerical method",
+      "also": [
+        "numerical instability",
+        "heat equation",
+        "cfl condition",
+        "von neumann stability",
+        "implicit method",
+        "backward euler",
+        "stiff equation",
+        "simulation blows up",
+        "ftcs",
+        "zigzag oscillation"
+      ],
+      "needs": [
+        "numeric-euler-steps"
+      ],
+      "guess": {
+        "ask": "A program calculates how heat levels out in a rod. With longer time steps, what is the worst that can happen?",
+        "options": [
+          "The result gets a little less exact",
+          "Some cells come out colder than everything around them",
+          "The heat comes out as spread too evenly"
+        ],
+        "right": 1,
+        "then": "In the most direct way of calculating, steps above a certain length make the errors larger each time. After some more steps nothing else is left."
+      },
+      "move": {
+        "visual": "engineering-math-numeric-explode",
+        "say": "A rod of aluminum was heated in the middle, and its ends are in ice water. The [a:bars] are calculated step by step, and the [d:line] is how it should be. Pull the [e:time].",
+        "tasks": [
+          {
+            "check": "wild",
+            "ask": "Keep \"Start of a step\". Make the steps longer than 0.5 s, and pull the [e:time] until a bar gets [c:red].",
+            "done": "A red cell is colder than the ice water or hotter than the rod was at first. Heat can't do that: the calculation made it."
+          },
+          {
+            "check": "calm",
+            "ask": "Now take steps of 0.5 s or shorter, and pull the [e:time] to the end.",
+            "done": "The heat flows apart and out at the ends, and the bars end up close to the line. With 0.5 s they jump up and down at first, and the jumps slowly die out."
+          },
+          {
+            "check": "back",
+            "ask": "Choose \"End of a step\": the changes come from the temperatures after the step. Take steps of 1 s, and go to 12 s.",
+            "done": "No zigzag, even with long steps. Each step has to solve equations for it, one for each cell."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "In a step, a cell moves toward the mean of its neighbors. If the step is too long, it shoots past it, and its own temperature counts with a minus: $1 - 2r$ is below 0. Beyond $r = \\frac{1}{2}$ a zigzag grows with each step. The method is **unstable** then.",
+          "With cells of 1 cm in aluminum that is half a second. With cells half as wide, it is only a quarter of that.",
+          "The way out: use the temperatures at the **end** of the step for the changes. They are still unknown, so each step is a system of equations. This **implicit** method stays calm for steps of any length, but long steps still make it less exact."
+        ],
+        "formula": [
+          "\\a{u}_{\\text{next}} = (1 - 2r) \\, \\a{u} + r \\, (\\a{u}_{\\text{left}} + \\a{u}_{\\text{right}})",
+          "r = D \\, \\frac{\\Delta t}{\\Delta x^2} \\le \\frac{1}{2}"
+        ],
+        "more": [
+          "$D$ says how fast heat spreads in a material: for pure aluminum about 1 cm² per second, for its alloys less. $\\Delta t$ is the step in time, $\\Delta x$ the width of a cell. The sides of the rod lose no heat here. The line has very short steps. In a model with a fast and a slow process the fast one sets the limit, even when it is long over. Such equations are called **stiff**: implicit methods suit them."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "$y' = -10 y$ is calculated with Euler's method in steps of 0.3. By what factor is $y$ multiplied in each step?",
+          "number": -2,
+          "hint": "$y + 0.3 \\cdot (-10 y)$",
+          "why": "1 − 3 = −2. The size doubles with each step, though the true solution dies away."
+        },
+        {
+          "ask": "The temperatures in a rod are calculated cell by cell with Euler's method. With cells of 1 cm, steps of up to 0.5 s are stable. How long may they be with cells of 0.5 cm, in seconds?",
+          "number": 0.125,
+          "hint": "$\\Delta x$ is squared in the limit.",
+          "why": "0.5 ÷ 4 = 0.125.",
+          "unit": "s"
+        },
+        {
+          "ask": "A simulation shows wild zigzags. How can you find out whether they come from the method and not from nature?",
+          "options": [
+            "Calculate again with much shorter steps",
+            "Let the simulation run longer",
+            "Show more digits of the result"
+          ],
+          "right": 0,
+          "why": [
+            "If the zigzag goes away, the steps made it.",
+            "It will grow on, and say nothing about why.",
+            "The zigzag is the same with more digits."
+          ]
+        },
+        {
+          "ask": "An implicit method is stable for every length of step. Are its results exact with very long steps?",
+          "options": [
+            "No, only calm",
+            "Yes"
+          ],
+          "right": 0,
+          "why": [
+            "Stable means that errors don't grow. How close the result is depends on the steps all the same.",
+            "A long step still leaves out what happens in between."
+          ],
+          "fixed": true
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$y' = -4y$ is calculated with Euler's method. Each step multiplies by $1 - 4h$. What is the longest step h with which the size of $y$ doesn't grow?",
+          "number": 0.5,
+          "hint": "The factor may go down to −1.",
+          "why": "1 − 4h = −1 gives h = 0.5."
+        },
+        {
+          "ask": "A cell has 40°, its neighbors 80° and 20°, and $r = 0.25$. What temperature does the cell have after one step that uses the values at its start?",
+          "number": 45,
+          "hint": "$40 + r \\cdot (80 - 2 \\cdot 40 + 20)$",
+          "why": "40 + 0.25 · 20 = 45.",
+          "unit": "°"
+        },
+        {
+          "ask": "Each step multiplies an error by −1.2. The error is 1 now. What is it after 2 steps?",
+          "number": 1.44,
+          "hint": "Minus times minus.",
+          "why": "$(-1.2)^2 = 1.44$. It grows, and changes its sign each time."
+        },
+        {
+          "ask": "In a heat calculation from the start of each step, the cells are made 3 times as narrow. How many times as many steps are needed for the same time, if the steps stay as long as the limit allows?",
+          "number": 9,
+          "hint": "The limit goes with $\\Delta x^2$.",
+          "why": "$3^2 = 9$. And there are 3 times as many cells to calculate in each."
+        },
+        {
+          "ask": "Euler's method multiplies by 0.5 in each step for one equation and by −1.5 for another. Both true solutions die away. Which calculation is stable?",
+          "options": [
+            "The first",
+            "The second",
+            "Both"
+          ],
+          "right": 0,
+          "why": [
+            "Its values get smaller, as they should.",
+            "Its size grows by half in each step, and the sign changes.",
+            "The second one grows, though the true solution dies away."
+          ]
+        },
+        {
+          "ask": "In a chemical model one reaction takes a millionth of a second, another an hour. You want to follow the whole hour. Which method fits?",
+          "options": [
+            "An implicit one",
+            "Euler's method from the start of each step",
+            "Either, they take equally long"
+          ],
+          "right": 0,
+          "why": [
+            "It can take long steps once the fast reaction is over.",
+            "It would need steps of about a millionth of a second for the whole hour.",
+            "The explicit one is held to tiny steps, the implicit one isn't."
+          ]
+        }
+      ],
+      "keep": "If a time step is too long, a calculation can explode although nature is calm. Try shorter steps, or an implicit method.",
+      "sources": [
+        "Wikipedia, FTCS scheme",
+        "Wikipedia, Thermal diffusivity",
+        "Wikipedia, Stiff equation",
+        "T. A. Driscoll, R. J. Braun, Fundamentals of Numerical Computation, section 11.3: Absolute stability"
+      ]
+    },
+    {
+      "id": "numeric-many-points",
+      "title": "A curve through too many points",
+      "about": "Add points to a curve until its ends swing",
+      "minutes": 5,
+      "plain": "Runge's phenomenon",
+      "also": [
+        "polynomial interpolation",
+        "lagrange polynomial",
+        "chebyshev nodes",
+        "cubic spline",
+        "spline interpolation",
+        "runge function",
+        "oscillation at the edges",
+        "high degree polynomial",
+        "curve fitting"
+      ],
+      "needs": [
+        "graph-between-readings",
+        "poly-turning-points"
+      ],
+      "guess": {
+        "ask": "A smooth curve is measured at some points. One polynomial goes exactly through all of them. What do more points do?",
+        "options": [
+          "They always bring it closer to the curve",
+          "They can make it worse between the points",
+          "Nothing changes"
+        ],
+        "right": 1,
+        "then": "It is exact at each point. But between the outer ones it can swing more and more."
+      },
+      "move": {
+        "visual": "engineering-math-numeric-many-points",
+        "say": "The dashed [d:curve] is the truth. The [a:blue one] goes exactly through the [b:points], and is a single polynomial. Take more points.",
+        "tasks": [
+          {
+            "check": "wild",
+            "ask": "Keep \"Even\". Take more points until the [a:blue curve] is off by more than 1.5.",
+            "done": "It meets every point, and between the outer ones it swings far away. In the middle it got better."
+          },
+          {
+            "check": "dense",
+            "ask": "Choose \"Dense ends\", with 11 points or more.",
+            "done": "Still one polynomial of a high degree. But the points are closer together where it would swing, and that holds it."
+          },
+          {
+            "check": "push",
+            "ask": "Back to \"Even\", with 11 points or more. Pull the [b:middle point] up or down.",
+            "done": "You moved one value in the middle, and the ends move far more than that."
+          },
+          {
+            "check": "local",
+            "ask": "Choose \"Pieces\", again with 11 points or more, and move the middle point by 0.3 or more.",
+            "done": "The curve changes near the point. Near the ends hardly anything happens."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Through $n$ points with different $x$ there is exactly one polynomial of degree $n - 1$ or less. For this curve and even spacing, its largest error grows without limit as points are added: **Runge's phenomenon**.",
+          "If you can choose where to measure, points that are denser toward the ends help, such as **Chebyshev points**.",
+          "With given points, take a cubic for each gap, joined with the same slope and the same bend. This is a **spline**. It is often used for drawing smooth curves through given points."
+        ],
+        "formula": [
+          "\\d{y = \\frac{1}{1 + 25x^2}}, \\quad -1 \\le x \\le 1",
+          "11 \\text{ points: } \\text{off by } 1.92, \\; 0.11, \\; 0.02"
+        ],
+        "more": [
+          "The three errors are for \"Even\", \"Dense ends\" and \"Pieces\". It depends on the function: for $e^x$ or a sine, evenly spaced points work well on the same stretch, until rounding disturbs. With the dense points the middle one is included, since their number is always odd here. If the values have errors of measurement, a curve shouldn't go through all of them: \"[[least-line]]\" shows another way."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What is the highest degree that the polynomial through 6 points, all with different x, can need?",
+          "number": 5,
+          "hint": "Two points need a line, three a parabola.",
+          "why": "6 − 1 = 5."
+        },
+        {
+          "ask": "You have 30 evenly spaced exact values of a smooth curve and want to draw it between them. What is a good choice?",
+          "options": [
+            "A cubic spline",
+            "One polynomial of degree 29",
+            "Only the first and the last point, and a line"
+          ],
+          "right": 0,
+          "why": [
+            "Each piece only has to fit its gap, and the joints are smooth.",
+            "With even spacing it can swing far away near the ends.",
+            "That throws away 28 values."
+          ]
+        },
+        {
+          "ask": "One polynomial goes through 11 evenly spaced points. One value in the middle is changed a little. Where does the polynomial change?",
+          "options": [
+            "On the whole stretch, most near the ends",
+            "Only near that point",
+            "Only to the right of it"
+          ],
+          "right": 0,
+          "why": [
+            "All its coefficients depend on every value.",
+            "That holds nearly for a spline, not for one polynomial.",
+            "The change reaches both sides alike."
+          ]
+        },
+        {
+          "ask": "A spline goes through 12 points, with a cubic for each gap. How many cubics is that?",
+          "number": 11,
+          "hint": "Count the gaps.",
+          "why": "12 − 1 = 11."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A straight line goes through (0, 1) and (2, 5). What is its value at x = 1?",
+          "number": 3,
+          "hint": "Half way between both points.",
+          "why": "(1 + 5) ÷ 2 = 3."
+        },
+        {
+          "ask": "The parabola through (−1, 1), (0, 0) and (1, 1) is used to guess the value at x = 3. What does it give?",
+          "number": 9,
+          "hint": "It is $y = x^2$.",
+          "why": "3² = 9. Outside the points such a guess can be far off."
+        },
+        {
+          "ask": "A spline has 5 pieces, and each is a cubic with its own 4 coefficients. How many coefficients is that?",
+          "number": 20,
+          "hint": "Multiply.",
+          "why": "5 · 4 = 20."
+        },
+        {
+          "ask": "You may measure a smooth curve at 15 places and will put one polynomial through them. Where should they be?",
+          "options": [
+            "Closer together toward both ends",
+            "Closer together in the middle",
+            "All at one end"
+          ],
+          "right": 0,
+          "why": [
+            "That holds the polynomial where it would swing.",
+            "Then the gaps at the ends are wide, and there it swings even more.",
+            "Then nothing holds it at the other end."
+          ]
+        },
+        {
+          "ask": "Two programs put a polynomial of degree 4 or less through the same 5 points, by different methods. Apart from rounding, are the results the same curve?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "right": 0,
+          "why": [
+            "Through 5 points with different x there is exactly one such polynomial.",
+            "It may be written in another form, but it is the same function."
+          ],
+          "fixed": true
+        },
+        {
+          "ask": "The measured values have small errors, and there are 20 of them, evenly spaced. Why is one polynomial through all of them a poor choice?",
+          "options": [
+            "It makes the small errors large near the ends",
+            "It misses most of the points",
+            "A polynomial can't have so many points"
+          ],
+          "right": 0,
+          "why": [
+            "A small change in one value can move the ends by far more.",
+            "It meets all of them, and that is no help between them.",
+            "It can: with degree 19 or less."
+          ]
+        }
+      ],
+      "keep": "A curve that meets every point can still be far off between them. Smooth pieces are often better than one high degree.",
+      "sources": [
+        "Wikipedia, Runge's phenomenon",
+        "J. F. Epperson, On the Runge example, The American Mathematical Monthly 94 (1987), pages 329 to 341",
+        "T. A. Driscoll, R. J. Braun, Fundamentals of Numerical Computation, section 9.3: Stability of polynomial interpolation"
+      ]
+    }
+  ]
+}
