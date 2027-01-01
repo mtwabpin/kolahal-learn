@@ -1,0 +1,965 @@
+{
+  "id": "memory-cells",
+  "title": "How memory cells work",
+  "about": "What holds a bit: a leaking charge, a ring of gates, a wall",
+  "level": "Grades 9 to 12, programmers",
+  "lessons": [
+    {
+      "id": "cells-leak",
+      "title": "A cell that leaks",
+      "about": "Pull refreshes apart until the first bit is lost",
+      "minutes": 5,
+      "plain": "DRAM and refresh",
+      "also": [
+        "dram",
+        "memory refresh",
+        "dynamic ram",
+        "how does ram work",
+        "capacitor memory",
+        "why is ram volatile",
+        "retention time",
+        "ram temperature",
+        "main memory"
+      ],
+      "needs": [
+        "small-word"
+      ],
+      "guess": {
+        "ask": "Why does the main memory of a computer lose what it keeps when the power is off?",
+        "options": [
+          "It is cleared on purpose when the computer is switched off",
+          "Its charge leaks away, and nobody puts it back",
+          "The power keeps it cold"
+        ],
+        "right": 1,
+        "then": "Each bit is a little charge that leaks. While the power is on, it is filled up again many times a second."
+      },
+      "move": {
+        "visual": "computers-cells-leak",
+        "say": "Each of four cells keeps a 1 as a charge that leaks. A [e:refresh] fills it up if more than half is left. Pull the [e:knob] to put more time between refreshes.",
+        "tasks": [
+          {
+            "check": "lose",
+            "ask": "At the cool temperature, pull the refreshes apart until exactly one bit is lost.",
+            "done": "Cell 1 leaks fastest. At the refresh less than half was left, so it was read as 0, and was filled up as a 0."
+          },
+          {
+            "check": "longest",
+            "ask": "Find the longest time at which all four bits are kept.",
+            "done": "A little less than cell 1 needs to lose half. The other three could wait much longer, but the weakest cell decides."
+          },
+          {
+            "check": "warm",
+            "ask": "Choose **10 °C warmer**, and find the longest time again.",
+            "done": "Only about half as long. Warm cells leak faster, so they have to be refreshed more often."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "In **DRAM**, the main memory of most computers, a bit is a [d:charge] in a tiny store, a capacitor, behind one transistor. Charged is 1, empty is 0. This takes little room, so a chip has billions of them. But the charge leaks away.",
+          "So each cell is read and filled up again, over and over: the [e:refresh]. Reading takes the charge out of the cell as well, so whatever is read has to be written back.",
+          "The refresh comes so often that even weak cells keep their bit: every 64 or 32 ms is usual, depending on the kind, and twice as often above 85 °C."
+        ],
+        "terms": [
+          [
+            "DRAM",
+            "Dynamic memory: one capacitor and one transistor for each bit"
+          ],
+          [
+            "Refresh",
+            "Reading a cell and filling it up again, before its bit is lost"
+          ],
+          [
+            "Capacitor",
+            "A part that stores charge"
+          ]
+        ],
+        "more": [
+          "The four cells and their speeds are invented. Most real cells hold for seconds. A study of 2012 estimated that of the more than 100 billion cells in 32 GB, fewer than 1000 need a refresh within 256 ms.",
+          "That 10 °C more halves the time is the rule of this model. Real chips differ. A whole row of cells is refreshed at once. How a capacitor empties is in \"[[capacitor-fills]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A memory chip has a billion cells. 20 of them leak much faster than the rest. All are refreshed equally often. What decides how often?",
+          "options": [
+            "The average cell",
+            "The cells that leak fastest",
+            "The cells that leak slowest"
+          ],
+          "right": 1,
+          "why": [
+            "Then the weak ones would lose their bits.",
+            "Every bit has to be kept, so the weakest ones set the time.",
+            "They would be fine with far fewer refreshes, but the others wouldn't."
+          ]
+        },
+        {
+          "ask": "A memory is refreshed every 64 ms. About how many times is that in one second? Round to a whole number.",
+          "number": 16,
+          "hint": "A second has 1000 ms.",
+          "why": "1000 ÷ 64 ≈ 15.6, so about 16 times."
+        },
+        {
+          "ask": "A memory cell loses half of its charge in 80 ms, and half of what is left in the next 80 ms. What percentage is left after 160 ms without a refresh?",
+          "number": 25,
+          "unit": "%",
+          "hint": "Take the half twice.",
+          "why": "Half of a half is a quarter: 25%."
+        },
+        {
+          "ask": "A cell has lost so much charge that it is read as 0. Then comes the refresh. What does it do?",
+          "options": [
+            "It brings back the 1",
+            "It makes the cell a proper 0",
+            "It marks the cell as broken"
+          ],
+          "right": 1,
+          "why": [
+            "The refresh knows only what it reads, and that is a 0.",
+            "It writes back what it read. So a refresh that is too late doesn't help.",
+            "It can't know that there was a 1 before."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A memory has 8192 rows, and each is refreshed once in 64 ms, evenly spread. How many rows are refreshed in 1 ms?",
+          "number": 128,
+          "hint": "Divide the rows by the time.",
+          "why": "8192 ÷ 64 = 128."
+        },
+        {
+          "ask": "The weakest cell of a memory loses its bit after 90 ms, the others after 200, 380 and 900 ms. Refreshes are possible only every 20, 40, 60, 80 or 100 ms. What is the longest time that keeps all bits?",
+          "number": 80,
+          "unit": "ms",
+          "hint": "Look at the weakest cell only.",
+          "why": "80 ms is under 90 ms, and 100 ms isn't."
+        },
+        {
+          "ask": "What is a bit in DRAM, the main memory of most computers?",
+          "options": [
+            "A charge in a tiny store",
+            "A magnet that points up or down",
+            "A switch that stays where it is put"
+          ],
+          "right": 0,
+          "why": [
+            "Charged is one value, empty the other.",
+            "That is how a hard disk does it.",
+            "A switch wouldn't need a refresh."
+          ]
+        },
+        {
+          "ask": "Cells of a memory leak faster when they are warm. What follows for a hot computer?",
+          "options": [
+            "Its memory has to be refreshed more often",
+            "Its memory needs no refresh",
+            "It has more memory"
+          ],
+          "right": 0,
+          "why": [
+            "Otherwise the weakest cells would lose their bits.",
+            "It is the other way around.",
+            "The number of cells stays the same."
+          ]
+        },
+        {
+          "ask": "Why is main memory made of cells that leak, and not of cells that hold by themselves?",
+          "options": [
+            "A leaking cell needs fewer parts, so more fit on a chip",
+            "Leaking makes it faster than all others",
+            "Nobody knows cells that hold"
+          ],
+          "right": 0,
+          "why": [
+            "One transistor and one capacitor, in place of six transistors.",
+            "Cells of six transistors are the faster ones.",
+            "They are used inside processors."
+          ]
+        },
+        {
+          "ask": "Each refresh of a memory takes 0.2 ms, and there is one every 50 ms. What percentage of the time does this take?",
+          "number": 0.4,
+          "unit": "%",
+          "hint": "What fraction of 50 is 0.2?",
+          "why": "0.2 ÷ 50 = 0.004, which is 0.4%."
+        }
+      ],
+      "keep": "The main memory of most computers keeps bits as charge that leaks. It is filled up again so often that even weak cells don't forget.",
+      "sources": [
+        "J. Liu and others: RAIDR: Retention-Aware Intelligent DRAM Refresh, ISCA 2012, sections 1 to 3",
+        "Wikipedia, Memory refresh",
+        "Wikipedia, DDR5 SDRAM, Refreshing"
+      ]
+    },
+    {
+      "id": "cells-latch",
+      "title": "Two that hold each other",
+      "about": "Push a bit, let go, and see where it comes to rest",
+      "minutes": 5,
+      "plain": "The SRAM cell",
+      "also": [
+        "sram",
+        "static ram",
+        "six transistor cell",
+        "6t cell",
+        "cross-coupled inverters",
+        "bistable",
+        "cache memory cell",
+        "latch",
+        "what is cache made of"
+      ],
+      "needs": [
+        "switches-and-gates",
+        "cells-leak"
+      ],
+      "guess": {
+        "ask": "The fast memory inside a processor needs no refresh. Why not?",
+        "options": [
+          "Its cells push themselves back to 0 or 1 all the time",
+          "Its cells don't leak at all",
+          "It is used so often that it can't forget"
+        ],
+        "right": 0,
+        "then": "Each cell is two gates that feed each other. A small error is put right at once, as long as there is power."
+      },
+      "move": {
+        "visual": "computers-cells-latch",
+        "say": "Two gates in a ring: each makes the opposite of what it gets. So if [a:Q] is high, [b:not Q] is low, and that keeps Q high. Pull the level of [a:Q], and let go.",
+        "tasks": [
+          {
+            "check": "back",
+            "ask": "Pull [a:Q] down a little, to about 0.7 V, and let go.",
+            "done": "It went back up to 1 V. The other side stayed low, and that pulled it back."
+          },
+          {
+            "check": "flip",
+            "ask": "Now pull [a:Q] far below the middle, and let go.",
+            "done": "The other side rose, and now that one keeps Q low. The cell has changed its bit, and holds the 0 as firmly as the 1."
+          },
+          {
+            "check": "power",
+            "ask": "The cell holds a 0. Pull the supply down to 0, and up to 1 V again.",
+            "done": "Now it holds a 1. Without power both sides were empty, and the small difference between the two gates decided."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The two gates are **inverters**, two transistors each. In a ring they have two states in which they rest: Q high or Q low. What lies between moves to the nearer one. So the cell corrects small errors by itself, and needs no refresh.",
+          "Two more transistors are its doors. To write, they open, and strong drivers pull the sides to the other state. That makes six transistors for a bit: **SRAM**. It is fast, and it takes much more room than DRAM. So processors use it for their caches, and DRAM for the large main memory."
+        ],
+        "terms": [
+          [
+            "Inverter",
+            "A gate that makes 0 from 1, and 1 from 0"
+          ],
+          [
+            "SRAM",
+            "Static memory: a ring of two inverters for each bit, and two doors"
+          ],
+          [
+            "Volatile",
+            "Loses what it keeps without power"
+          ]
+        ],
+        "more": [
+          "The voltages and the time of this model are chosen. The real change is over far too quickly to see. The doors aren't drawn: your finger is the driver behind them.",
+          "In this drawing one gate is a little stronger, so the cell always wakes up with a 1. In a chip some cells lean one way, some the other, and some can wake up either way. What the caches do with these cells is in \"[[cache-near]]\", and the same ring with gates in \"[[logic-flip-flop]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "One side of a cell with two inverters in a ring is at 1 V. A disturbance pulls it to 0.8 V for a moment. What happens, if the middle is 0.5 V?",
+          "options": [
+            "It stays at 0.8 V",
+            "It goes back to 1 V",
+            "It falls to 0 V"
+          ],
+          "right": 1,
+          "why": [
+            "It rests only at the two ends.",
+            "The other side is still low, and that pulls it up.",
+            "For this it would have to go below the middle."
+          ]
+        },
+        {
+          "ask": "A cell of static memory (SRAM) has 6 transistors. How many do 1000 such cells have?",
+          "number": 6000,
+          "hint": "Multiply.",
+          "why": "1000 · 6 = 6000."
+        },
+        {
+          "ask": "Why isn't the large main memory built from cells of six transistors, though they are faster?",
+          "options": [
+            "They lose their bits when they are warm",
+            "They take much more room, and cost more for each bit",
+            "They can't be written more than once"
+          ],
+          "right": 1,
+          "why": [
+            "They hold their bits as long as they have power.",
+            "A cell of DRAM has one transistor and a capacitor.",
+            "They can be written again and again."
+          ]
+        },
+        {
+          "ask": "A computer with static memory (SRAM) loses its power for an hour. What is in the cells when the power comes back?",
+          "options": [
+            "What was in them before",
+            "Whatever state each cell falls into",
+            "Only zeros"
+          ],
+          "right": 1,
+          "why": [
+            "Without power neither side can hold the other.",
+            "It depends on small differences between the two halves of a cell, and in some cells on chance.",
+            "Some fall to 0, others to 1. Only a program makes them all 0."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "How many transistors does a cell of static memory have, if it is made of two inverters with two transistors each, and two more as doors?",
+          "number": 6,
+          "hint": "First the inverters, then the doors.",
+          "why": "2 · 2 + 2 = 6."
+        },
+        {
+          "ask": "What does an inverter give if it gets a 1?",
+          "options": [
+            "0",
+            "1",
+            "First 1, then 0"
+          ],
+          "right": 0,
+          "why": [
+            "It gives the opposite.",
+            "That would be a wire.",
+            "Two in a row would bring back the 1."
+          ]
+        },
+        {
+          "ask": "A cache has 32 768 bytes of 8 bits, and 6 transistors for each bit. How many transistors is that, in thousands? Round to a whole number of thousands.",
+          "number": 1573,
+          "hint": "Bytes times bits times transistors.",
+          "why": "32 768 · 8 · 6 = 1 572 864, or about 1573 thousand."
+        },
+        {
+          "ask": "Which thing behaves like a memory cell of two inverters?",
+          "options": [
+            "A ball in one of two hollows",
+            "A bucket with a hole in it",
+            "A candle that burns down"
+          ],
+          "right": 0,
+          "why": [
+            "After a small push it rolls back. Only a strong one takes it over the hill to the other hollow.",
+            "That is like DRAM, which leaks.",
+            "It has only one end, and can't go back."
+          ]
+        },
+        {
+          "ask": "Three inverters are joined in a ring. Can this ring rest with each at a clear 0 or 1?",
+          "options": [
+            "Yes, like a ring of two",
+            "No, it never fits"
+          ],
+          "right": 1,
+          "why": [
+            "With two, the value fits again after one round. With three it comes back as its opposite.",
+            "After one round a 1 would have to be a 0. Such a ring swings all the time, and is used as a clock."
+          ]
+        },
+        {
+          "ask": "What is needed to write a 0 into a static memory cell that holds a 1?",
+          "options": [
+            "Its sides have to be pulled over the middle",
+            "Its power has to be switched off first",
+            "You have to wait until it has leaked empty"
+          ],
+          "right": 0,
+          "why": [
+            "Then the ring runs to the other state by itself.",
+            "That would clear it, but to an unknown value.",
+            "It doesn't get empty while it has power."
+          ]
+        }
+      ],
+      "keep": "Two gates that feed each other hold a bit firmly, without a refresh, for as long as they have power.",
+      "sources": [
+        "Wikipedia, Static random-access memory",
+        "D. Holcomb, W. Burleson, K. Fu: Power-Up SRAM State as an Identifying Fingerprint and Source of True Random Numbers, IEEE Transactions on Computers 2009",
+        "Wikipedia, Flip-flop (electronics)"
+      ]
+    },
+    {
+      "id": "cells-wall",
+      "title": "Charge behind a wall",
+      "about": "Push electrons through a wall, and read if they are there",
+      "minutes": 5,
+      "plain": "The flash memory cell",
+      "also": [
+        "flash memory",
+        "floating gate",
+        "charge trap",
+        "nand flash",
+        "how does an ssd work",
+        "how does a usb stick work",
+        "memory card",
+        "tunneling",
+        "non-volatile memory",
+        "threshold voltage"
+      ],
+      "needs": [
+        "cells-leak"
+      ],
+      "guess": {
+        "ask": "A memory card keeps its pictures in a drawer, without any power. What holds them?",
+        "options": [
+          "A small battery inside the card",
+          "Electrons behind insulating walls",
+          "Tiny magnets that stay as they are"
+        ],
+        "right": 1,
+        "then": "Each cell has a layer with insulator all around. What got in there stays for years."
+      },
+      "move": {
+        "visual": "computers-cells-wall",
+        "say": "A flash cell, cut open. The [a:layer] in the middle has insulator all around it. Pull the [b:gate] to change its voltage. The [d:green] part of the scale is for reading.",
+        "tasks": [
+          {
+            "check": "one",
+            "ask": "Read the cell: pull the [b:gate] to the [d:green] part, about 3 V.",
+            "done": "A current flows below. In a cell without electrons this is read as a 1."
+          },
+          {
+            "check": "zero",
+            "ask": "Write a 0: pull the [b:gate] up to 20 V until the [a:layer] is full. Then read again.",
+            "done": "No current flows now: that is a 0. The electrons above the channel work against the gate. Reading doesn't let them out."
+          },
+          {
+            "check": "empty",
+            "ask": "Clear it: pull the [b:gate] down to −20 V until the [a:layer] is empty, and read once more.",
+            "done": "The electrons have gone back through the wall. The cell reads as 1 again."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **flash** cell is a transistor with an extra [a:layer] between gate and channel. The layer is shut in by insulator. At a high voltage some [a:electrons] get through the thin wall, although it doesn't conduct. This is called **tunneling**.",
+          "At low voltages next to none get through. So the electrons stay for years, without any power, and the cell can be read again and again. To read means to ask: does a [d:current] flow at about 3 V? Electrons in the layer hold it back."
+        ],
+        "terms": [
+          [
+            "Flash memory",
+            "Memory of cells that keep charge behind an insulating wall. In SSDs, memory cards and phones"
+          ],
+          [
+            "Tunneling",
+            "Electrons get through a thin wall for which they don't have the energy"
+          ]
+        ],
+        "more": [
+          "Real chips write with about 15 to 20 V. The voltage for reading, and how much each electron adds, are chosen. 20 electrons are drawn, and real cells have more. In many chips the layer is itself an insulator, in which the electrons get stuck. In a real chip a cell is cleared by a high voltage from below, for a whole block at once: \"[[cells-blocks]]\".",
+          "How a gate opens a channel is in \"[[fet-channel]]\", and why electrons get through walls in \"[[tunnel-through-a-wall]]\". Each passage harms the wall a little: \"[[cells-levels]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What is the difference between main memory and flash memory when the power goes off?",
+          "options": [
+            "Both lose their bits at once",
+            "Flash keeps its charge, as it is shut in by insulator",
+            "Main memory keeps its bits longer"
+          ],
+          "right": 1,
+          "why": [
+            "A memory card works without power in a drawer.",
+            "The cells of main memory lose their charge within seconds to minutes.",
+            "It is the other way around."
+          ]
+        },
+        {
+          "ask": "In a model of a flash cell an empty cell conducts from 1 V on, and each electron puts this up by 0.25 V. From how many volts on does it conduct with 12 electrons?",
+          "number": 4,
+          "unit": "V",
+          "hint": "First work out what 12 electrons add.",
+          "why": "1 + 12 · 0.25 = 4 V."
+        },
+        {
+          "ask": "A flash cell is read with 3 V a thousand times. What about its electrons?",
+          "options": [
+            "Nearly all stay, as 3 V is far too little to get them through the wall",
+            "Each reading uses up a thousandth of them",
+            "Each reading puts new ones in"
+          ],
+          "right": 0,
+          "why": [
+            "Getting through needs a high voltage. Only in very great numbers does reading disturb cells a little.",
+            "Reading only asks whether a current flows.",
+            "That needs a high voltage."
+          ]
+        },
+        {
+          "ask": "A flash cell has electrons in its layer, and 3 V at its gate. Why does no current flow in the channel?",
+          "options": [
+            "The electrons in the layer work against the gate",
+            "The electrons block the way in the channel",
+            "The gate is switched off"
+          ],
+          "right": 0,
+          "why": [
+            "They are negative and weaken the pull of the gate on the electrons in the channel.",
+            "They are above the channel, behind a wall.",
+            "It has 3 V, which is enough for an empty cell."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What does writing do in a flash cell?",
+          "options": [
+            "It brings electrons behind the wall",
+            "It turns a magnet around",
+            "It makes a hole in the wall"
+          ],
+          "right": 0,
+          "why": [
+            "At a high voltage some get through, and stay.",
+            "That is how hard disks do it.",
+            "The wall has to stay whole, or they would get out again."
+          ]
+        },
+        {
+          "ask": "In a model of a flash cell an empty cell conducts from 1 V on, and each electron puts this up by 0.25 V. At least how many electrons are needed so that it doesn't conduct at 3 V, if it conducts only above its limit?",
+          "number": 8,
+          "hint": "How many volts have to be added?",
+          "why": "3 − 1 = 2 V, and 2 ÷ 0.25 = 8."
+        },
+        {
+          "ask": "Which of these keeps its bits without power?",
+          "options": [
+            "Main memory (DRAM)",
+            "The cache of a processor (SRAM)",
+            "A memory card (flash)"
+          ],
+          "right": 2,
+          "why": [
+            "Its charge leaks away within seconds to minutes.",
+            "It holds only with power.",
+            "Its charge is shut in by insulator."
+          ]
+        },
+        {
+          "ask": "Why does flash need a much higher voltage for writing than for reading?",
+          "options": [
+            "The electrons have to get through an insulating wall",
+            "There are more cells to write than to read",
+            "Writing has to be faster than reading"
+          ],
+          "right": 0,
+          "why": [
+            "Next to none do so at a low voltage.",
+            "Both are about the same cells.",
+            "It is slower."
+          ]
+        },
+        {
+          "ask": "A flash cell without electrons is read. A current flows. Which bit is this, as usual in flash?",
+          "options": [
+            "0",
+            "1"
+          ],
+          "right": 1,
+          "why": [
+            "0 is a cell with electrons, in which no current flows at this voltage.",
+            "Empty cells count as 1. So a cleared memory is full of ones."
+          ]
+        },
+        {
+          "ask": "From a flash cell with 200 electrons 1% is lost each year, counted from the 200. How many are left after 10 years in this model?",
+          "number": 180,
+          "hint": "How many electrons are 1%?",
+          "why": "1% of 200 is 2. In 10 years that is 20, so 180 are left."
+        }
+      ],
+      "keep": "Flash keeps a bit as electrons behind an insulating wall. They get in and out only at a high voltage.",
+      "sources": [
+        "Y. Cai and others: Error Characterization, Mitigation, and Recovery in Flash Memory Based Solid-State Drives, Proceedings of the IEEE 2017, section 3",
+        "Wikipedia, Flash memory"
+      ]
+    },
+    {
+      "id": "cells-blocks",
+      "title": "Why an SSD can't write over",
+      "about": "Fill the pages of an SSD, and make room again",
+      "minutes": 6,
+      "plain": "Garbage collection in flash",
+      "also": [
+        "ssd",
+        "garbage collection",
+        "write amplification",
+        "trim",
+        "wear leveling",
+        "over-provisioning",
+        "why is a full ssd slow",
+        "flash translation layer",
+        "erase block",
+        "secure delete ssd"
+      ],
+      "needs": [
+        "cells-wall"
+      ],
+      "guess": {
+        "ask": "You change one letter in a file on an SSD. What does the SSD do with the old page?",
+        "options": [
+          "It writes the letter over the old one",
+          "It leaves it, and writes the whole page to a free place",
+          "It clears the whole SSD and writes everything again"
+        ],
+        "right": 1,
+        "then": "Pages can't be written over. The old one stays until its block is cleared."
+      },
+      "move": {
+        "visual": "computers-cells-blocks",
+        "say": "An SSD with four blocks of four pages. Tap a [a:letter] to change that piece of data. Tap a full block to clear it: what is still needed is copied first.",
+        "tasks": [
+          {
+            "check": "change",
+            "ask": "Change B twice, and see where it is written.",
+            "done": "Each time to a free page. The pages before can't be written over, so they stay, and are old."
+          },
+          {
+            "check": "clear",
+            "ask": "Go on until there is no free page but for the empty block. Then clear the full block with the fewest pages that are needed.",
+            "done": "Each page that was still needed was copied, and then the block was cleared as a whole. That makes room, but each copy is extra writing."
+          },
+          {
+            "check": "cheap",
+            "ask": "**Start again**, and make 12 changes with 3 copied pages at most.",
+            "done": "Blocks full of old pages cost nothing to clear. So it is good if what changes often lies together."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The flash in an SSD is written in **pages**, and only on cleared cells. It is cleared in whole **blocks**. So a change goes to a free page, the SSD notes where the data is now, and the old page waits.",
+          "When free pages run low, the SSD looks for a block with few needed pages, copies them, and clears the block: **garbage collection**. So it writes more than it was asked to, which is called **write amplification**. The fuller it is, the more has to be copied, and the slower it can get."
+        ],
+        "formula": "\\text{amplification} = \\frac{\\text{pages written}}{\\text{pages asked for}}",
+        "terms": [
+          [
+            "Page",
+            "What is written at once, mostly 4 to 16 KiB"
+          ],
+          [
+            "Block",
+            "What is cleared at once: many pages, often some MB"
+          ],
+          [
+            "Garbage collection",
+            "Copying what is needed out of a block, and clearing it"
+          ]
+        ],
+        "more": [
+          "A real block has hundreds of pages or more, and an SSD many thousands of blocks. Many SSDs clear them in quiet moments. An SSD keeps some room that you can't use, for the copies.",
+          "When a file is deleted, the system can tell the SSD, at once or later, which pages are no longer needed. This is called TRIM, and it saves copies. As old pages stay for a while, overwriting a file on an SSD doesn't surely remove it. SSDs also spread the clearing over all blocks, as each bears only so much of it: \"[[cells-levels]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A program changes 200 pages on an SSD. To make room, the SSD copies 100 more. How large is its write amplification (pages written for each page asked for)?",
+          "number": 1.5,
+          "hint": "How many pages were written in all?",
+          "why": "300 pages were written for 200: 300 ÷ 200 = 1.5."
+        },
+        {
+          "ask": "Which block of an SSD is best to clear first?",
+          "options": [
+            "One with many pages that are still needed",
+            "One with few pages that are still needed",
+            "The one that was written last"
+          ],
+          "right": 1,
+          "why": [
+            "All of them would have to be copied.",
+            "Little to copy, and much room won.",
+            "Its pages are mostly still needed."
+          ]
+        },
+        {
+          "ask": "A block of an SSD has 64 pages, and 48 of them are old. It is cleared, and what is needed is copied elsewhere first. How many free pages are won in all?",
+          "number": 48,
+          "hint": "How many pages have to be copied?",
+          "why": "The block gives 64 free pages, and 64 − 48 = 16 copies take up others. 64 − 16 = 48."
+        },
+        {
+          "ask": "Why does an SSD often get slower when it is nearly full?",
+          "options": [
+            "It has to copy more before it can write",
+            "Cells that are full take longer to read",
+            "Its pages get smaller and smaller"
+          ],
+          "right": 0,
+          "why": [
+            "Each block to be cleared has many needed pages in it.",
+            "Reading stays nearly the same.",
+            "Their size is fixed."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "An SSD was asked to write 10 GB, and its write amplification was 2.5. How many GB did it write to its flash?",
+          "number": 25,
+          "unit": "GB",
+          "hint": "For each GB asked for it wrote 2.5.",
+          "why": "10 · 2.5 = 25 GB."
+        },
+        {
+          "ask": "What is special about the flash memory in an SSD?",
+          "options": [
+            "It is written in pages, and cleared only in whole blocks",
+            "It can be read only once",
+            "It has to be refreshed many times a second"
+          ],
+          "right": 0,
+          "why": [
+            "So single pages can't be made free.",
+            "It can be read very often.",
+            "That is DRAM."
+          ]
+        },
+        {
+          "ask": "A block of flash has 128 pages, of which 32 are still needed. How many copies does clearing it cost?",
+          "number": 32,
+          "hint": "What about the old ones?",
+          "why": "Only needed pages are copied."
+        },
+        {
+          "ask": "Why does the system tell an SSD which files were deleted?",
+          "options": [
+            "So that it needn't copy their pages any more",
+            "So that it can count the files",
+            "So that it shows them in the bin"
+          ],
+          "right": 0,
+          "why": [
+            "Without this it would take them for needed ones.",
+            "It knows nothing of files, only of pages.",
+            "The bin is a matter of the system."
+          ]
+        },
+        {
+          "ask": "The same small file on an SSD is changed 1000 times. Do all changes wear out the same cells?",
+          "options": [
+            "Yes, as the file stays in its place",
+            "No, each change goes to another page"
+          ],
+          "right": 1,
+          "why": [
+            "Only its name stays. Its place is a different one each time.",
+            "The SSD notes where it is now, and spreads the work."
+          ]
+        },
+        {
+          "ask": "An SSD has 16 pages. 6 hold data that is needed, 6 are old, and the rest are free. How many are free?",
+          "number": 4,
+          "hint": "Take away both kinds.",
+          "why": "16 − 6 − 6 = 4."
+        }
+      ],
+      "keep": "An SSD writes single pages but clears only whole blocks. So a change goes elsewhere, and room is made by copying.",
+      "sources": [
+        "Y. Cai and others: Error Characterization, Mitigation, and Recovery in Flash Memory Based Solid-State Drives, Proceedings of the IEEE 2017, sections 2 and 3",
+        "Wikipedia, Write amplification",
+        "Wikipedia, Trim (computing)"
+      ]
+    },
+    {
+      "id": "cells-levels",
+      "title": "Sixteen values in one cell",
+      "about": "Put more bits into a cell, and wear it out",
+      "minutes": 6,
+      "plain": "SLC, MLC, TLC and QLC flash",
+      "also": [
+        "slc",
+        "mlc",
+        "tlc",
+        "qlc",
+        "ssd lifespan",
+        "how long does an ssd last",
+        "write endurance",
+        "terabytes written",
+        "tbw",
+        "wear out",
+        "read retry",
+        "bits per cell"
+      ],
+      "needs": [
+        "cells-wall"
+      ],
+      "until": "2029",
+      "guess": {
+        "ask": "Two flash chips have equally many cells. One keeps 1 bit in each cell, the other 4 bits. What is the price of the 4 bits?",
+        "options": [
+          "None, it is only newer",
+          "Its cells wear out after fewer writings",
+          "It forgets everything without power"
+        ],
+        "right": 1,
+        "then": "4 bits are 16 amounts of charge in the same space. They have to be told apart much more exactly."
+      },
+      "move": {
+        "visual": "computers-cells-levels",
+        "say": "How much charge many cells have: a hill for each value. The [e:lines] part one value from the next when a cell is read. Choose how many bits a cell keeps.",
+        "tasks": [
+          {
+            "check": "four",
+            "ask": "Put 4 bits into each cell.",
+            "done": "4 bits need 16 values in the same width. Each further bit doubles the number of hills, and leaves less room between them."
+          },
+          {
+            "check": "worn",
+            "ask": "Set the cells to 2000 times, and read them **at once**. Find the most bits with which 50 or fewer are read wrong.",
+            "done": "With 3 bits. Wear has made the hills broader, and with 4 bits they run into each other."
+          },
+          {
+            "check": "later",
+            "ask": "Keep this, and choose **A year later**. Pull the [e:line] until 50 or fewer are read wrong again.",
+            "done": "Some charge has got out, so the hills have sunk, the highest ones most. The values were still there. They were only parted at the wrong places."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A flash cell can have more than \"full\" or \"empty\". With 4 amounts of charge it keeps 2 bits, with 8 it keeps 3, with 16 it keeps 4. That makes storage cheap, but the amounts lie closer together.",
+          "Each writing and clearing harms the insulating wall a little. The hills get broader, and charge gets out sooner. So a cell with many bits is worn out sooner: as a rough guide, tens of thousands of times with 1 bit, and a thousand or fewer with 4.",
+          "Among so many cells, some are always read wrong. Extra bits are stored with the data, by which the SSD finds and repairs a few errors. If there are too many, it moves its [e:lines] and reads again."
+        ],
+        "formula": "\\text{values} = 2^{\\text{bits}}",
+        "terms": [
+          [
+            "SLC, MLC, TLC, QLC",
+            "Flash with 1, 2, 3 and 4 bits in a cell"
+          ],
+          [
+            "Wear",
+            "Damage to the wall by writing and clearing. Reading does very little of it"
+          ]
+        ],
+        "more": [
+          "The widths, the sinking and the limit of 50 are chosen for this model, so its errors are no data of a real chip. In real ones the emptiest hill is broader than the others, the hills get broader with time, too, and the lowest ones rise a little.",
+          "How extra bits repair errors is in \"[[repair-address]]\". An SSD that is left without power for a long time can lose data, sooner if it is worn or warm. For keeping things, more than one copy counts: \"[[backup-deleted]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A flash cell keeps 3 bits. How many amounts of charge must be told apart?",
+          "number": 8,
+          "hint": "Each bit doubles the number.",
+          "why": "2 · 2 · 2 = 8."
+        },
+        {
+          "ask": "A chip with 1 bit in each cell keeps 64 GB. How many GB does a chip with equally many cells keep, with 4 bits in each?",
+          "number": 256,
+          "unit": "GB",
+          "hint": "Each cell has four times as many bits.",
+          "why": "4 · 64 = 256 GB."
+        },
+        {
+          "ask": "From 1 bit to 4 bits in a cell, the storage grows to 4 times. What about the number of amounts of charge that must be told apart?",
+          "options": [
+            "It grows to 4 times",
+            "It grows to 8 times",
+            "It stays the same"
+          ],
+          "right": 1,
+          "why": [
+            "That is the bits. The amounts go from 2 to 16.",
+            "From 2 to 16. So each further bit costs more than the one before.",
+            "More bits need more amounts."
+          ]
+        },
+        {
+          "ask": "What wears out a flash cell most?",
+          "options": [
+            "Being read",
+            "Being written and cleared",
+            "Lying in a drawer"
+          ],
+          "right": 1,
+          "why": [
+            "Reading uses a low voltage, and does very little harm.",
+            "Each time electrons are forced through the wall, which harms it.",
+            "Charge can get lost by this, but the wall is hardly harmed."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "An SSD has 500 GB, and each cell can be written 1000 times. How many terabytes can be written to its flash in all, if the work is spread evenly? (1 TB is 1000 GB.)",
+          "number": 500,
+          "unit": "TB",
+          "hint": "First in GB, then divide by 1000.",
+          "why": "500 · 1000 = 500 000 GB = 500 TB."
+        },
+        {
+          "ask": "The flash of an SSD bears 600 TB of writing. Each day 0.1 TB is written to it. After how many days is this used up?",
+          "number": 6000,
+          "unit": "days",
+          "hint": "How many times does 0.1 go into 600?",
+          "why": "600 ÷ 0.1 = 6000 days, more than 16 years."
+        },
+        {
+          "ask": "How many bits does a flash cell keep that can have 4 different amounts of charge?",
+          "number": 2,
+          "hint": "How many numbers can you write with 1 bit, and with 2?",
+          "why": "2 · 2 = 4, so 2 bits: 00, 01, 10 and 11."
+        },
+        {
+          "ask": "A chip that can keep 3 bits in each cell is used with only 1 bit in each. What is won?",
+          "options": [
+            "It bears more writing, but keeps a third",
+            "It keeps three times as much",
+            "Nothing"
+          ],
+          "right": 0,
+          "why": [
+            "With only two amounts there is much room between them.",
+            "It keeps less: 1 bit in place of 3.",
+            "Errors get rarer, and writing faster. Many SSDs do this with a part of their cells."
+          ]
+        },
+        {
+          "ask": "After a long time the cells of an SSD have lost a little charge, and many are read wrong. What can the SSD do first?",
+          "options": [
+            "Read again with the limits moved",
+            "Clear the cells",
+            "Write 1 into all cells"
+          ],
+          "right": 0,
+          "why": [
+            "The amounts are still different, only all a little lower.",
+            "Then the data would be gone.",
+            "Then the data would be gone."
+          ]
+        },
+        {
+          "ask": "The amounts of charge in a flash cell lie evenly between 0 and 30 units, one at 0 and one at 30. With 2 bits there are 4 amounts. How many units lie between two of them?",
+          "number": 10,
+          "hint": "How many gaps are there between 4 points?",
+          "why": "4 amounts have 3 gaps: 30 ÷ 3 = 10. With 4 bits it would be 30 ÷ 15 = 2."
+        }
+      ],
+      "keep": "More bits in a cell mean finer differences in charge. So it is cheaper, and worn out after fewer writings.",
+      "sources": [
+        "Y. Cai and others: Error Characterization, Mitigation, and Recovery in Flash Memory Based Solid-State Drives, Proceedings of the IEEE 2017, sections 3 to 5",
+        "Wikipedia, Multi-level cell"
+      ]
+    }
+  ]
+}
