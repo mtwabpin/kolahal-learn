@@ -16,7 +16,8 @@ const found = () => {
 export async function browser({ calm = true } = {}) {
   // Its own folder for temporary files too: it leaves some behind, which go with the folder.
   const dir = mkdtempSync(join(tmpdir(), 'learn-'));
-  const process_ = spawn(found(), ['--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-first-run', '--hide-scrollbars', '--disable-extensions',
+  // Without a graphics card, painting through an emulated one (SwiftShader) took most of the time. Pages are painted directly; only WebGL needs it.
+  const process_ = spawn(found(), ['--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-compositing', '--disable-gpu-rasterization', '--no-first-run', '--hide-scrollbars', '--disable-extensions',
     '--disable-background-networking', '--disable-component-update', '--allow-file-access-from-files', '--touch-events=enabled', ...(calm ? ['--force-prefers-reduced-motion'] : []), `--user-data-dir=${dir}`, '--remote-debugging-port=0', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'], env: { ...process.env, TMPDIR: dir } });
   // Its window-less browser goes with the script, also when a time limit or Ctrl+C ends that.
   const gone = () => { try { process_.kill('SIGKILL'); rmSync(dir, { recursive: true, force: true, maxRetries: 3 }); } catch { /* it is gone */ } };
