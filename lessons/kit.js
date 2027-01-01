@@ -861,6 +861,132 @@ function questions(list, box, foot, ended) {
   next();
 }
 
+// ---- A lesson for small children ----
+
+const ARROW = 'M12 20 10.6 18.6 16.2 13H4V11H16.2L10.6 5.4 12 4 20 12Z';
+const GRID = 'M4 11V4H11V11ZM4 20V13H11V20ZM13 11V4H20V11ZM13 20V13H20V20Z';
+/** A button with a sign in place of words, which are only said. */
+const sign = (path, words) => [icon(path), make('span', 'said', words)];
+
+/**
+ * The five steps of a lesson with "young": true, for those who don't read yet: one short sentence at a time, and everything else is a
+ * drawing. A picture is { visual, options, say }: a drawing by its name, and its words for a screen reader. An option is a picture, and a
+ * question has options or { pull: picture }, a drawing whose checks.right() says whether the hand is where it should be.
+ * hold(drawing) keeps one until the step is left.
+ */
+function youngPages({ data, body, at, go, hold }) {
+  const draw = (picture, box, changed = () => {}) => {
+    const stage = new Stage(box, null, () => changed()), drawn = visuals[picture.visual](stage, picture.options ?? {}) ?? {};
+    if (picture.say) stage.view.root.setAttribute('aria-label', picture.say);
+    hold(stage, drawn);
+    return drawn;
+  };
+  const shown = (picture, className = 'stage shown') => { const box = make('div', className); if (picture) draw(picture, box); if (box.firstChild?.viewBox?.baseVal.width > 180) box.classList.add('wide'); return picture ? box : null; };
+  /** The one sentence of a step: say(words, right) changes it. */
+  const sentence = () => {
+    const box = make('div', 'task');
+    box.setAttribute('aria-live', 'polite');
+    return { box, say(words, right) { box.className = `task${right ? ' right' : ''}`; box.replaceChildren(...(right ? [icon(CHECK)] : []), make('p', '', rich(words))); } };
+  };
+  const options = (list, act) => {
+    const box = make('div', 'options');
+    list.forEach((o, i) => {
+      const b = button([shown(o, 'stage')], '', () => act(i, b, box));
+      b.setAttribute('aria-label', o.say);
+      b.dataset.option = i;
+      box.append(b);
+    });
+    return box;
+  };
+  const question = (q, next) => {
+    const words = sentence();
+    const over = () => { words.say([q.why].flat()[q.right ?? 0], true); on([sign(ARROW, 'Continue'), next]); };
+    words.say(q.ask);
+    body.replaceChildren(...[words.box, shown(q.picture)].filter(Boolean));
+    at();
+    if (q.options) {
+      let done = false;
+      body.append(options(q.options, (i, b, box) => {
+        if (done) return;
+        if (i === q.right) {
+          done = true;
+          b.classList.add('right');
+          b.append(icon(CHECK));
+          box.classList.add('done');
+          return over();
+        }
+        // What is right is shown at once, and taken with a tap.
+        b.classList.add('not');
+        box.querySelector(`[data-option="${q.right}"]`).classList.add('this');
+        words.say(q.why[i]);
+      }));
+    } else {
+      const box = make('div', 'stage');
+      body.append(box);
+      const drawn = draw(q.pull, box);
+      window.learn = { drawn, data }; // for the tests
+      drawn.begin?.('right');
+      at([sign(CHECK, 'Check'), () => { if (drawn.checks.right()) over(); else { words.say(q.hint); drawn.show?.(); } }]);
+    }
+    changedHeight(true);
+  };
+  /** The button that leads on came up: it is in sight, also on a small phone. */
+  const on = (...list) => { at(...list); requestAnimationFrame(() => document.querySelector('.young .foot')?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })); };
+  return [
+    () => {
+      const words = sentence();
+      words.say(data.guess.ask);
+      body.append(...[words.box, shown(data.guess.picture), options(data.guess.options, (i, b, box) => {
+        for (const x of box.children) x.classList.toggle('picked', x === b);
+        on([sign(ARROW, 'Continue'), () => go(1)]);
+      })].filter(Boolean));
+      at();
+    },
+    () => {
+      const words = sentence(), box = make('div', 'stage'), list = data.move.tasks;
+      body.append(words.box, box);
+      let now = -1, open = false;
+      const next = () => {
+        if (++now === list.length) return go(2);
+        open = false;
+        words.say(list[now].ask);
+        drawn.begin?.(list[now].check);
+        open = true;
+        at([sign(ARROW, 'Skip'), next, 'tonal']);
+      };
+      const drawn = draw({ visual: data.move.visual, options: data.move.options }, box, () => {
+        if (!open || !drawn.checks[list[now].check]()) return;
+        open = false;
+        words.say(list[now].done, true);
+        at([sign(ARROW, 'Continue'), next]);
+      });
+      next();
+      window.learn = { drawn, data }; // for the tests
+    },
+    () => {
+      const words = sentence(), box = make('div', 'stage');
+      words.say(data.name.text[0]);
+      body.append(words.box, box);
+      draw(data.name.picture, box);
+      at([sign(ARROW, 'Continue'), () => go(3)]);
+    },
+    () => {
+      const results = [];
+      const next = () => {
+        if (results.length === data.questions.length) return go(4);
+        question(data.questions[results.length], () => { results.push(true); host.answered(data.questions[results.length - 1], true, results); next(); });
+      };
+      next();
+    },
+    () => {
+      const words = sentence(), send = (then) => () => host.done(data.id, null, then);
+      words.say(data.keep);
+      body.append(words.box, shown(data.end));
+      at(...[data.next && host.contents ? [sign(GRID, 'Contents'), send('contents'), 'tonal'] : null, data.next ? [sign(ARROW, `Next: ${data.next}`), send('next')] : [sign(CHECK, 'Done'), send('contents')]].filter(Boolean));
+    },
+  ];
+}
+
 // ---- A lesson ----
 
 const STEPS = ['Guess', 'Try it', 'What it is called', 'Questions', 'Remember'];
@@ -893,10 +1019,13 @@ function lesson(data) {
     stage?.stop();
     drawn?.stop?.();
     stage = drawn = null;
+    for (const one of held.splice(0)) one.stop?.();
   };
   running = { stop: leave };
 
-  const pages = [
+  root.classList.toggle('young', !!data.young);
+  const held = [];
+  const pages = data.young ? youngPages({ data, body, at, go, hold: (stage, drawn) => held.push(stage, drawn) }) : [
     // 1. A question before anything is explained. What is right comes at the third step.
     () => {
       const list = make('div', 'options');
@@ -980,7 +1109,7 @@ function lesson(data) {
     leave();
     [step, been] = [i, Math.max(been, i)];
     buttons.forEach((b, k) => { b.className = k === step ? 'now' : k <= been ? 'been' : ''; b.disabled = k > been; if (k === step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-    kicker.hidden = false;
+    kicker.hidden = !!data.young;
     kicker.textContent = STEPS[i];
     body.replaceChildren();
     pages[i]();
@@ -997,6 +1126,7 @@ function practice(data) {
   const root = document.getElementById('lesson'), body = make('div', 'words'), foot = make('div', 'foot');
   running = { stop() {} };
   root.replaceChildren(body, foot);
+  root.classList.remove('young');
   const at = (...list) => { foot.replaceChildren(...list.map(([w, act]) => button(w, '', act))); foot.hidden = !list.length; };
   const box = make('div');
   body.append(box);

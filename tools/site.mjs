@@ -58,7 +58,7 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
       const path = put(`data/${key}.json`, content);
       data[key] = { url: `${path}?v=${hash(content)}`, files };
       list.push({ key, id: l.id, title: bare(l.title), about: bare(l.about), minutes: l.minutes, solid: is3d, subject: course.title, chapter: bare(chapter.title),
-        questions: l.questions.length + l.practice.length, data: data[key].url, picture: chapter.picture && `pictures/${chapter.picture}.svg?v=${hash(pictures[chapter.picture])}` });
+        questions: l.young ? 0 : l.questions.length + l.practice.length, data: data[key].url, picture: chapter.picture && `pictures/${chapter.picture}.svg?v=${hash(pictures[chapter.picture])}` });
       for (const [t, d] of l.name.terms ?? []) terms.push([bare(t), bare(d), key]);
     });
     if (chapter.picture) put(`pictures/${chapter.picture}.svg`, pictures[chapter.picture]);
@@ -80,7 +80,7 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
     put(`${path}index.html`, pages.whole({ ...given, path, up }, site));
     made.push(path);
   };
-  const key = TRY.find((k) => data[k]) ?? list.find((l) => !l.solid)?.key, first = key && { key, url: data[key].url, lesson: lessons(all).find((x) => x.key === key).lesson };
+  const key = TRY.find((k) => data[k]) ?? list.find((l) => !l.solid && !lessons(all).find((x) => x.key === l.key).lesson.young)?.key, first = key && { key, url: data[key].url, lesson: lessons(all).find((x) => x.key === key).lesson };
   page('', { kind: 'home', title: pages.NAME, about: 'Short lessons with drawings that you move, in math, physics, chemistry, biology, programming and engineering. Free, without an account.', main: pages.home({ courses: all, pictures, first }) });
   for (const course of all) {
     page(`${course.id}/`, { kind: 'subject', title: course.title, about: `${course.about}. Lessons of a few minutes, each with a drawing to move.`, main: pages.subject({ course, pictures }) });

@@ -38,8 +38,7 @@ const LOOK = `(() => {
   const out = [], tall = document.body.getBoundingClientRect().height, wide = document.documentElement.scrollWidth;
   if (tall > 1190) out.push('is ' + Math.round(tall) + ' px tall: a card shows 1200');
   if (wide > innerWidth + 1) out.push('is wider than the page by ' + (wide - innerWidth) + ' px');
-  const stage = document.querySelector('.stage');
-  if (stage) {
+  for (const stage of document.querySelectorAll('.stage')) {
     const s = stage.getBoundingClientRect();
     if (s.height > 350) out.push('the drawing is ' + Math.round(s.height) + ' px tall: 350 at most, so there is room to scroll by');
     const seen = [...stage.querySelectorAll('svg text')].filter((t) => { for (let e = t; e && e !== stage; e = e.parentElement) { const c = getComputedStyle(e); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity < .1) return false; } return t.textContent.trim(); });
@@ -111,13 +110,26 @@ try {
           await sleep(solid(lesson) ? 200 : 60);
           if (!await b.js(`document.querySelector('.task').classList.contains('right')`)) wrong('step 2', `task ${i + 1} isn't done after solve.${t.check}()`);
           await look(`step 2, task ${i + 1} done`);
-          if (i + 1 < lesson.move.tasks.length && await b.js(`!!document.querySelector('.task button')`)) await click('.task button');
+          if (lesson.young) { if (i + 1 < lesson.move.tasks.length) await click('.foot button:last-child'); } else if (i + 1 < lesson.move.tasks.length && await b.js(`!!document.querySelector('.task button')`)) await click('.task button');
         }
         await click('.foot button:last-child');
         await look('step 3');
         await click('.foot button:last-child');
         for (const [i, q] of lesson.questions.entries()) {
           if (i === 0 || i === 1) await look(`question ${i + 1}`);
+          if (lesson.young) {
+            // First a wrong one, to see what a child is told then.
+            if (q.options) { await click(`.options button[data-option="${(q.right + 1) % q.options.length}"]`); if (i === 0) await look(`question ${i + 1}, a wrong one`); await click(`.options button[data-option="${q.right}"]`); } else {
+              await click('.foot button:last-child');
+              await look(`question ${i + 1}, a wrong one`);
+              await b.js(`void learn.drawn.solve.right()`);
+              await click('.foot button:last-child');
+            }
+            if (!await b.js(`document.querySelector('.task').classList.contains('right')`)) wrong(`question ${i + 1}`, 'the right answer is not taken as right');
+            await look(`question ${i + 1}, answered`);
+            await click('.foot button:last-child');
+            continue;
+          }
           if (q.options) await click(`.options button[data-option="${q.right}"]`);
           else {
             for (const c of String(q.number).replace('-', '')) await b.js(`[...document.querySelectorAll('.keys button')].find((k) => k.textContent === ${JSON.stringify(c)}).click()`);
@@ -129,6 +141,7 @@ try {
           await click('.foot button:last-child');
         }
         await look('step 5');
+        if (!lesson.young) {
         // The questions for practice, for their formulas and their height.
         await b.js(`void practice({ questions: DATA.practice })`);
         for (const q of lesson.practice) {
@@ -137,6 +150,7 @@ try {
           if (q.options) await click(`.options button[data-option="${q.right}"]`);
           else { for (let k = 0; k < 2 && !await b.js(`!!document.querySelector('.foot button')`); k++) { await b.js(`[...document.querySelectorAll('.keys button')].find((x) => x.textContent === '0')?.click()`); await b.js(`document.querySelector('.keys .check')?.click()`); } }
           await click('.foot button:last-child');
+        }
         }
       } catch (e) { wrong('', e.message.split('\n').slice(0, 3).join(' ')); }
       for (const e of b.errors) wrong('error', e.split('\n').slice(0, 3).join(' '));

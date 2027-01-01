@@ -8,7 +8,7 @@ const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const read = (path) => JSON.parse(readFileSync(join(ROOT, path), 'utf8'));
 
 /** The order of the subjects, in Kolahal and on the website. */
-export const SUBJECTS = ['math', 'physics', 'chemistry', 'biology', 'programming', 'engineering-math', 'engineering-physics', 'engineering'];
+export const SUBJECTS = ['first', 'math', 'physics', 'chemistry', 'biology', 'programming', 'engineering-math', 'engineering-physics', 'engineering'];
 
 /** What can't be read: a chapter that isn't written yet is left out without a word, and one with a mistake in its JSON is named here. */
 export const unread = [];
@@ -69,6 +69,30 @@ export function issues(all = courses()) {
       if (q.within === undefined && String(q.number).length > 8) say(where, 'a number with many digits needs within');
     } else say(where, 'needs options or a number');
   };
+  /** A lesson for small children: short sentences, pictures, and nothing for the review. */
+  const young = (at, l) => {
+    const short = (where, value) => { text(where, value, 60); const n = String(value ?? '').split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length; if (n > 9) say(where, `has ${n} words: 9 at most for a child`); };
+    const picture = (where, p) => { if (!p?.visual || !p.say) say(where, 'needs a picture: { visual, options, say }'); };
+    const choice = (where, q) => {
+      short(`${where} ask`, q.ask);
+      if (!(q.options.length >= 2 && q.options.length <= 4)) say(where, 'has 2 to 4 pictures to choose from');
+      q.options.forEach((o, i) => picture(`${where} option ${i + 1}`, o));
+      if (!q.options[q.right]) say(where, 'right must be the place of an option, from 0');
+    };
+    choice(`${at} guess`, l.guess);
+    if (!existsSync(join(ROOT, 'lessons', `${l.move.visual}.js`))) say(at, `has no drawing lessons/${l.move.visual}.js`);
+    for (const [i, t] of l.move.tasks.entries()) for (const k of ['ask', 'done']) short(`${at} task ${i + 1} ${k}`, t[k]);
+    short(`${at} name`, l.name.text[0]);
+    picture(`${at} name`, l.name.picture);
+    for (const [i, q] of l.questions.entries()) {
+      const where = `${at} question ${i + 1}`;
+      if (q.options) { choice(where, q); if (q.why.length !== q.options.length) say(where, 'why has a sentence for each option'); } else { short(`${where} ask`, q.ask); picture(where, q.pull); short(`${where} hint`, q.hint); }
+      for (const w of [q.why].flat()) short(`${where} why`, w);
+    }
+    short(`${at} keep`, l.keep);
+    picture(`${at} end`, l.end);
+    if (!l.sources?.length) say(at, 'needs sources: where its facts can be looked up');
+  };
   for (const course of all) {
     text(`${course.id} title`, course.title, 24);
     text(`${course.id} about`, course.about, 80);
@@ -86,6 +110,7 @@ export function issues(all = courses()) {
         text(`${at} title`, l.title, 44);
         text(`${at} about`, l.about, 60);
         if (!(l.minutes >= 2 && l.minutes <= 9)) say(at, 'minutes must be 2 to 9');
+        if (l.young) { young(at, l); continue; }
         question(`${at} guess`, { ...l.guess, why: l.guess?.then ?? '', hint: '.' });
         text(`${at} move say`, l.move?.say, 220);
         const file = join(ROOT, 'lessons', `${l.move?.visual}.js`);

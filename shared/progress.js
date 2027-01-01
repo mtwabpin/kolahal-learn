@@ -38,7 +38,8 @@ function review(states, today, most = REVIEW) {
  * All questions of a lesson that a review can ask, with their ids: those of the lesson and those for practice. The ones of the
  * lesson are 0, 1, 2 …, those for practice go on after them.
  */
-const asked = (lesson) => [...lesson.questions, ...lesson.practice].map((q, i) => ({ ...q, id: `${lesson.id}:${i}` }));
+/** A lesson for small children leaves none: its pictures need their drawing. */
+const asked = (lesson) => (lesson.young ? [] : [...lesson.questions, ...lesson.practice].map((q, i) => ({ ...q, id: `${lesson.id}:${i}` })));
 
 /**
  * What a finished lesson leaves for later: a state for each of its questions. results has true or false for each question

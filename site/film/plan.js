@@ -4,7 +4,7 @@
 /** The picture, and what the apps for short videos put over it at each side: nothing important goes there. */
 export const SIZE = [1080, 1920];
 export const SAFE = { top: 220, bottom: 420, left: 60, right: 140 };
-export const SUBJECTS = ['math', 'physics', 'chemistry', 'biology', 'programming', 'engineering-math', 'engineering-physics', 'engineering'];
+export const SUBJECTS = ['first', 'math', 'physics', 'chemistry', 'biology', 'programming', 'engineering-math', 'engineering-physics', 'engineering'];
 /** How long a film may be before it is played faster, and how much faster at most. */
 const LONG = 45, HURRY = 0.86;
 
@@ -128,7 +128,7 @@ export function plan(lesson, moving, { scenes = null, line = '', clean = false }
         const asked = t, last = parts.at(-1);
         const { code } = lesson.guess;
         t += Math.max(1.3, read(last) * 0.8) + (code ? Math.min(3, 0.5 + code.length * 0.4) * k : 0);
-        const options = lesson.guess.options.map((text) => { const from = t; t += (0.45 + count(text) * 0.17) * k; return { text, from }; });
+        const options = lesson.guess.options.map((o) => { const text = o.say ?? o; const from = t; t += (0.45 + count(text) * 0.17) * k; return { text, from }; });
         t += 0.8;
         if (code) put('code', code.join('\n'), asked, t, { silent: true });
         put('ask', last, asked, t, { said: options[0]?.from ?? t });
@@ -147,7 +147,7 @@ export function plan(lesson, moving, { scenes = null, line = '', clean = false }
         t = Math.max(t, s.solved + 1.5);
         s.items.at(-1).to = t;
       } else if (name === 'answer') {
-        const then = pieces(lesson.guess.then), formula = [lesson.name.formula ?? []].flat()[0], right = lesson.guess.options[lesson.guess.right], from = t;
+        const then = pieces(lesson.guess.then), formula = [lesson.name.formula ?? []].flat()[0], answer = lesson.guess.options[lesson.guess.right], right = answer.say ?? answer, from = t;
         t += Math.max(1.2, (0.6 + count(right) * 0.22) * k);
         const said = t;
         for (const p of then) { put('then', p, t, t + read(p)); t += read(p); }
