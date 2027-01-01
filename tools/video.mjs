@@ -155,6 +155,8 @@ try {
       // First with all tasks, for what the finger can do, then as it is without a choice.
       const { how } = await open(page, key, { all: true }), plan = await open(page, key), bad = [...await look(page, key, plan), ...page.errors.map((e) => e.split('\n')[0])];
       console.log(`${bad.length ? 'BAD' : 'ok '} ${key}  ${plan.seconds.toFixed(0)} s  ${plan.how.join(' ')}${plan.tempo < 1 ? `  tempo ${plan.tempo.toFixed(2)}` : ''}`);
+      const left = plan.how.flatMap((h, i) => (h === 'out' ? [i + 1] : []));
+      if (left.length) console.log(`      leaves out task ${left.join(' and ')}, or it would be too long: shorter texts make room`);
       for (const line of [...new Set(bad)]) console.log(`      ${line}`);
       wrong += bad.length;
       how.forEach((h, i) => { if (h === 'fade' || h === 'jump') none.push(`${key}: task ${i + 1} (${list.find((l) => l.key === key).lesson.move.tasks[i].check})${h === 'jump' ? ', the finger gets only a part of the way' : ''}`); });
