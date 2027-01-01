@@ -1,4 +1,4 @@
-// Work: a sled is pulled by a rope at any angle. Only the part of the pull along the way counts, and part times way is an area.
+// Work: a sled is pulled by a rope at any angle. Only the part of the pull along the way counts, and part times distance is an area.
 visual('physics-sled-work', (stage) => {
   const MOST = 5, UNIT = 10, LONG = 10; // squares of 10 N, and meters
   let pull = [3, 2], way = 6;
