@@ -85,6 +85,8 @@ visual('physics-four-diodes', (stage) => {
       const out = 'M30 62V82H92', back = 'M30 102V168H236V82H212';
       d = `${out}${back}M${p(from)}L${p(top)}${end ? (top === T ? `V10H312V154H152L${p(D)}` : `V154H312V10H152L${p(T)}`) : ''}L${p(to)}`;
     }
+    // In between the capacitor feeds the lamp.
+    else if (micro && !short() && it.v * here >= 0 && Math.abs(here) > Math.abs(it.v) + 0.05) d = 'M256 76V10H312V154H256V88';
     svg.set(hot, { d });
     svg.set(glow, { style: `fill:#ffc93c;fill-opacity:${0.45 * bright}` });
     svg.set(bulb, { class: bright > 0.02 ? 'b area bold' : 'f bold', style: bright > 0.02 ? `fill:#ffc93c;fill-opacity:${0.1 + 0.9 * bright}` : null });

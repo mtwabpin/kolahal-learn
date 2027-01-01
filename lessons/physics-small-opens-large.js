@@ -39,7 +39,7 @@ visual('physics-small-opens-large', (stage) => {
   svg.add('text', { x: 40, y: 200 }, 'into the base');
   const small = svg.arrow('c heavy'), grip = [svg.add('circle', { r: 14, class: 'c halo' }), svg.add('circle', { r: 8, class: 'c grip' })];
   const amount = svg.add('text', { class: 'c strong middle' });
-  const large = svg.arrow('c bold'), largeName = svg.add('text', { x: 292, y: 82, class: 'c strong middle' });
+  const large = svg.arrow('b bold'), largeName = svg.add('text', { x: 292, y: 82, class: 'b strong middle' });
   const Y = (B1 + B2) / 2, tail = () => TIP - 14 - base * PX;
 
   function draw() {
@@ -65,7 +65,7 @@ visual('physics-small-opens-large', (stage) => {
     }
   }
   stage.drawn(draw);
-  stage.numbers(() => `[c:base] ${say(base, 2)} mA | lamp ${say(main(), 0)} mA${full() ? ' | **fully open**' : base ? ` = ${GAIN} × ${say(base, 2)} mA` : ' | **closed**'}`);
+  stage.numbers(() => `[c:base] ${say(base, 2)} mA | lamp ${say(main(), 0)} mA${full() ? ' | **fully on**' : base ? ` = ${GAIN} × ${say(base, 2)} mA` : ' | **off**'}`);
   stage.motion((s) => { if (main() > 0) { time += s * (0.3 + main() / MOST); draw(); } });
   const put = (v) => { base = snap(limit(v, 0, 1), 0.05); };
   stage.handle({

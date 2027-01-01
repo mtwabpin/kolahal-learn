@@ -52,7 +52,7 @@ visual('physics-doped-crystal', (stage) => {
       if (c && c < COLS) bar(x1, y, x2, y, gap); else { bonds.add('path', { d: `M${x1} ${y}H${x2}`, class: 'grid', style: 'stroke-width:3' }); if (gap) moving.add('circle', { cx: (x1 + x2) / 2, cy: y, r: 5.5, class: 'c bold', style: 'fill:var(--card)' }); }
       if (c < COLS && r < ROWS - 1) bar(LEFT + c * STEP, y + 11, LEFT + c * STEP, y + STEP - 11);
       // The electron of the next bond is about to jump in: that is how a hole moves on.
-      if (gap && c < COLS && gap.jump > 0.55) { const x = LEFT + c * STEP, a = moving.arrow('c'); a.to(x + 15, y - 14, x - 15, y - 14, 8); }
+      if (gap && c < COLS && gap.jump > 0.55) { const x = LEFT + c * STEP, a = moving.arrow('f'); a.to(x + 15, y - 14, x - 15, y - 14, 8); }
     }
     for (let k = 0; k < free(); k++) {
       const x = 322 - ((k * 97 + 120 + time * 34) % 284), y = TOP + STEP * ([1, 0, 2, 1][k] + 0.5) + 5 * Math.sin(time * 3 + k * 2);
@@ -79,7 +79,8 @@ visual('physics-doped-crystal', (stage) => {
   function drop(l) { if (l.spot) { l.place = nearest(...l.spot, l === donor ? taker : donor); l.spot = null; } }
   let filmed = false; // while the film carries an atom
   // A handle calls for an update when the finger lifts: then the atom falls into place.
-  stage.again.push(() => { if (!stage.held && !filmed && loose.some((l) => l.spot)) { loose.forEach(drop); draw(); } });
+  // First in the list, so that the line of numbers sees it already.
+  stage.again.unshift(() => { if (!stage.held && !filmed && loose.some((l) => l.spot)) { loose.forEach(drop); draw(); } });
   loose.forEach((l) => stage.handle({
     at: () => at(l),
     to: (x, y) => { l.spot = [limit(x, 14, W - 14), limit(y, 14, H - 30)]; l.place = -1; },

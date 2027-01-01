@@ -40,7 +40,7 @@ visual('physics-one-way-gap', (stage) => {
   svg.add('rect', { x: 180, y: FLOOR - 10, width: 70, height: 20, rx: 4, class: 'f bold', style: 'fill:var(--card)' });
   svg.add('text', { x: 215, y: FLOOR - 18, class: 'middle' }, `${OHMS} Ω`);
   const flow = svg.arrow('c bold'), back = svg.arrow('a bold');
-  const flowName = svg.add('text', { x: 215, y: 187, class: 'c middle' }, 'current'), backName = svg.add('text', { x: 215, y: 243, class: 'a middle' }, 'electrons');
+  const flowName = svg.add('text', { x: 215, y: 187, class: 'c middle' }, 'current in the diode'), backName = svg.add('text', { x: 215, y: 243, class: 'a middle' }, 'electrons in the diode');
   const amount = svg.add('text', { x: 215, y: 217, class: 'middle strong' });
 
   // The charges stand a little out of line, always the same way.
