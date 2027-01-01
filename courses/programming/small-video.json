@@ -1,0 +1,540 @@
+{
+  "id": "small-video",
+  "title": "How video gets so small",
+  "about": "What is sent of a film, what is borrowed from other pictures, and what is left out",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "video-only-changes",
+      "title": "Only what changed",
+      "about": "Pull a boat, then the view, and see what has to be sent",
+      "minutes": 4,
+      "plain": "Frame difference",
+      "also": ["video compression", "video codec", "why is video so small", "interframe", "key frame", "keyframe", "delta frame", "how does video work"],
+      "needs": ["bytes-text-color"],
+      "guess": {
+        "ask": "A camera stands still and films a quiet lake for a minute. A small boat crosses it. What does the video file say for most of the pictures?",
+        "options": ["How the whole picture looks, each time anew", "What is different from another picture", "Where the boat is, and nothing about the lake"],
+        "right": 1,
+        "then": "Now and then there is a complete picture. Most of the others say only what isn't as it was before."
+      },
+      "move": {
+        "visual": "programming-video-changes",
+        "say": "Above is a picture of a film. Dashed: where the boat was in the picture before. Pull the [a:boat] or the [b:view], and see below which cells are different now.",
+        "tasks": [
+          { "check": "none", "ask": "Make the picture the same as the one before.", "done": "Nothing is different, so nothing has to be sent. The old picture stays on the screen." },
+          { "check": "clear", "ask": "Pull the boat all the way off its old place. Leave the view as it is.", "done": "40 cells: 20 where the boat is now, and 20 where it was, because what was behind it came out. Going farther adds nothing." },
+          { "check": "view", "ask": "Now pull the view by one cell or more, as if the camera turned.", "done": "More than half of the cells are different, though nothing new has happened. Here it isn't enough to send what changed." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A film is a row of pictures, often 24 to 60 in a second. Written down cell by cell it would be huge. But one picture is mostly like the one before.",
+          "So a video file has a complete picture, a **key picture**, only now and then. The pictures after it say what is different. Where nothing changed, the old cells stay.",
+          "If the camera moves, most cells get a different color. Then the file needs a different way to say it: \"[[video-block-moved]]\"."
+        ],
+        "formula": "\\text{new} = \\text{before} + \\text{changes}",
+        "terms": [
+          ["Key picture", "Also key frame: a complete picture that needs no other one"],
+          ["Codec", "A method to make a video or a sound small and to bring it back, from coder and decoder"]
+        ],
+        "more": [
+          "Here a cell counts as changed when it differs at all. In a real film the camera's noise changes nearly every cell a little, so small differences are left out. Real methods don't look at single cells but at blocks of them, and say for a whole block \"as before\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A picture of a film has 1920 by 1080 dots, about 2 million, with 3 bytes each. There are 25 pictures in a second. About how many million bytes is that in a second, if all is written down? Calculate with 2 million dots.",
+          "number": 150,
+          "hint": "First the bytes of one picture.",
+          "why": "2 million · 3 = 6 million bytes for a picture, and 25 of them are 150 million bytes, each second."
+        },
+        {
+          "ask": "A camera stands still. A ball covers 30 cells of the picture and flies so fast that in the next picture it is somewhere else completely. The ball and what is behind it have different colors. How many cells are different?",
+          "number": 60,
+          "hint": "Two places look different now.",
+          "why": "30 where the ball is now, and 30 where it was and the background came out again."
+        },
+        {
+          "ask": "You jump to the middle of a video, and it takes a moment until the picture is there. What is a likely reason?",
+          "options": ["The player has to start at the last key picture before that place", "The player has to read the film from its beginning", "The pictures in the middle are larger"],
+          "right": 0,
+          "why": ["The pictures after it say only what changed. So the player takes the key picture and adds the changes up to your place.", "That isn't needed: it can begin at any key picture.", "Nothing makes pictures in the middle larger than others."]
+        },
+        {
+          "ask": "Which of these films, each a minute long and equally large on the screen, gives the smallest file with this method?",
+          "options": ["A walk through a forest with the camera in the hand", "A talk in front of a still wall", "A flag in the wind, filling the whole picture"],
+          "right": 1,
+          "why": ["The camera moves, so nearly all cells change all through the film.", "The wall stays as it is. Only the person moves, and only a little.", "The flag changes everywhere, in every picture."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A picture has 400 cells. From one picture to the next, 20 of them change. What percentage is that?",
+          "number": 5,
+          "unit": "%",
+          "hint": "What is 1% of 400?",
+          "why": "1% of 400 is 4, and 20 ÷ 4 = 5."
+        },
+        {
+          "ask": "A film has 25 pictures in a second and a key picture every 4 seconds. How many pictures in 4 seconds say only what changed?",
+          "number": 99,
+          "hint": "How many pictures are there in 4 seconds?",
+          "why": "4 · 25 = 100 pictures. One is the key picture, so 99 are left."
+        },
+        {
+          "ask": "A key picture takes 100 000 bytes, each of the other pictures 5000. How many thousand bytes do a key picture and the 99 after it take together?",
+          "number": 595,
+          "hint": "99 · 5 is 5 less than 100 · 5.",
+          "why": "99 · 5000 = 495 000, and 100 000 more are 595 000. As 100 key pictures it would be 10 million."
+        },
+        {
+          "ask": "A video file is damaged in one place. For two seconds there are wrong colors, and they even move along. Then the picture is right again, all at once. What happened at that moment?",
+          "options": ["The player repaired the file", "A key picture came", "The damaged dots wore off"],
+          "right": 1,
+          "why": ["The file is as it was. The player went on adding changes to a wrong picture.", "It is complete, so it doesn't build on the wrong pictures before it.", "Without a complete picture, a wrong color can stay as long as nothing else is drawn there."]
+        },
+        {
+          "ask": "Why doesn't a film have only one key picture, at the very beginning, and after that only changes?",
+          "options": ["Changes can be stored only for a few seconds", "One could hardly jump to a place, and a mistake would stay", "The colors would get darker with time"],
+          "right": 1,
+          "why": ["Changes can be stored for as long as one likes.", "To jump in, the player would have to add up all changes from the start. And a wrong cell could stay until the end.", "Adding changes doesn't make a picture darker."]
+        },
+        {
+          "ask": "In a cartoon, a black square on a white page moves from one picture to the next by half of its own width. The square covers 36 cells. How many cells are different?",
+          "number": 36,
+          "hint": "Half of the square lies on its old place, black on black.",
+          "why": "18 cells turned white behind it and 18 turned black in front of it. The 18 in the middle were black before and still are."
+        }
+      ],
+      "keep": "In most video files, nearly all pictures say only what differs from another picture. A complete one comes now and then.",
+      "sources": ["RFC 6386: VP8 Data Format and Decoding Guide, sections 3 and 4", "T. Wiegand, G. J. Sullivan, G. Bjøntegaard, A. Luthra, Overview of the H.264/AVC Video Coding Standard, IEEE Transactions on Circuits and Systems for Video Technology 13 (2003)"]
+    },
+    {
+      "id": "video-block-moved",
+      "title": "This block was over there",
+      "about": "Look for a block of the new picture in the one before",
+      "minutes": 5,
+      "plain": "Motion compensation",
+      "also": ["motion vector", "motion estimation", "block matching", "motion search", "residual", "macroblock", "why does encoding take so long", "h.264"],
+      "needs": ["video-only-changes"],
+      "guess": {
+        "ask": "A car drives through a film. The file says for a piece of the picture: \"Take it from there, 7 cells to the left.\" How does the computer find out where \"there\" is?",
+        "options": ["It knows what a car looks like and follows it", "It tries many places and takes one where little is left over", "The camera measures how fast the car is"],
+        "right": 1,
+        "then": "It compares numbers, cell by cell. Whether they are a car or a cloud doesn't matter."
+      },
+      "move": {
+        "visual": "programming-video-block",
+        "say": "[b:This block] of the new picture was somewhere in the picture before. Pull the [a:frame] over it. [c:The rest] is the difference, cell by cell: dark is little.",
+        "tasks": [
+          { "check": "car", "ask": "Find where the car's front came from: a rest below 9.", "done": "The car is nearly gone from the rest. Only bits of wall and road beside it remain, since those didn't move along. Instead of 64 cells the file says an [a:arrow] and this small rest." },
+          { "check": "wall", "ask": "Choose **Wall**. Its own place fits already. Find another one with a rest below 3.", "done": "The bricks look alike, so this place fits as well. The arrow says where similar cells are. It doesn't say that the wall has moved." },
+          { "check": "bird", "ask": "Choose **Bird**, and let the computer try all places.", "done": "All 260 places leave a large rest. The bird wasn't in the picture before. Such a block is sent in full, as in a photo." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The new picture is cut into blocks. For each, the computer looks in the picture before for a place that fits well. The way there is the **motion vector**: two numbers, how far sideways and how far up or down.",
+          "What doesn't fit, the **rest**, is sent too. If it is nearly empty, it takes little room.",
+          "The player has no search to do. It fetches the cells and adds the rest. So making a small file can take much longer than playing it."
+        ],
+        "formula": "\\b{\\text{new block}} = \\a{\\text{old cells, moved}} + \\c{\\text{rest}}",
+        "terms": [
+          ["Motion vector", "How far away the cells lie that a block is taken from"],
+          ["Rest", "Also residual: new block minus the cells it was taken from"]
+        ],
+        "more": [
+          "The number of the rest here is how far the 64 cells are off on average, if black is 0 and white 100. A little noise is added to both pictures, as a camera has it. Real methods use blocks of different sizes, go by halves and quarters of a cell, and rarely try every place: they begin where the neighbors moved to. They also count how many bits the arrow itself takes."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a film the camera turns slowly to the right, over a street where nothing moves. What can the arrows of the blocks look like?",
+          "options": ["All are zero, because nothing in the street moves", "Most are about equal", "Each points in another direction"],
+          "right": 1,
+          "why": ["In the picture everything moves, even if the street doesn't.", "The whole picture goes to the left, so most blocks come from a place to the right of them, equally far.", "That would fit if each thing went its own way."]
+        },
+        {
+          "ask": "One cell of a new block is 73 bright. The cell it is taken from has 70. What number stands in the rest?",
+          "number": 3,
+          "hint": "New minus old.",
+          "why": "73 − 70 = 3. The player adds it again: 70 + 3 = 73."
+        },
+        {
+          "ask": "A computer tries a block at 30 places side by side and at 20 places one above the other, in every combination. How many places is that?",
+          "number": 600,
+          "hint": "30 in each row.",
+          "why": "30 · 20 = 600, for a single block. That is why real searches skip most places."
+        },
+        {
+          "ask": "A film shows a plain blue sky, and the camera stands still. In the file, one block of the sky is taken from a place 9 cells away. What does that say?",
+          "options": ["The sky has moved by 9 cells", "The place fitted, and nothing more", "There must be a mistake in the file"],
+          "right": 1,
+          "why": ["Nothing in the picture moved.", "In a plain sky many places fit equally well. Any of them gives the right picture.", "The picture comes out right, so nothing is wrong."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A block has 16 by 16 cells. How many cells can one arrow and a nearly empty rest stand for?",
+          "number": 256,
+          "hint": "16 rows of 16.",
+          "why": "16 · 16 = 256."
+        },
+        {
+          "ask": "A new block of four cells is 50, 52, 60, 40 bright. The cells it is taken from are 50, 50, 61, 40. What does the rest say for the third cell? It can be less than zero.",
+          "number": -1,
+          "hint": "New minus old, for the third cell.",
+          "why": "60 − 61 = −1. The whole rest is 0, 2, −1, 0."
+        },
+        {
+          "ask": "Making a small video file from a film can take longer than the film itself, and a phone still plays the file without trouble. Why?",
+          "options": ["Making it is a search, and playing it only follows the arrows", "The phone leaves out every other picture", "Files are written more slowly than they are read"],
+          "right": 0,
+          "why": ["The search tries many places for each block. The player gets told the one that was taken.", "It shows all of them. Following arrows is little work.", "A file of this size is written quickly. The calculating before it takes the time."]
+        },
+        {
+          "ask": "Which of these is hardest to take from the picture before, block by block?",
+          "options": ["A train that goes by", "Confetti that falls and turns", "A picture on the wall while the camera turns"],
+          "right": 1,
+          "why": ["The train keeps its look and moves as a whole: arrows fit well.", "Each piece goes its own way and changes its look, so within a block nothing fits together.", "It moves as a whole, the same way as the wall."]
+        },
+        {
+          "ask": "A car moves 14 cells to the right from one picture to the next. Its blocks are found in the picture before. By how many cells to the left do their arrows point?",
+          "number": 14,
+          "hint": "The arrow goes from the new place to the old one.",
+          "why": "The arrow says where to fetch the cells: 14 cells back to the left."
+        },
+        {
+          "ask": "A block is taken from a place that fits exactly, cell by cell. How large is the average of its rest?",
+          "number": 0,
+          "hint": "What is left when two equal numbers are taken from each other?",
+          "why": "Every cell minus an equal one is 0, so nothing is left. Then the arrow alone is enough."
+        }
+      ],
+      "keep": "A block of a video is fetched from another place in another picture. The file says from where, and what doesn't fit.",
+      "sources": ["RFC 6386: VP8 Data Format and Decoding Guide, section 5", "T. Wiegand, G. J. Sullivan, G. Bjøntegaard, A. Luthra, Overview of the H.264/AVC Video Coding Standard (2003), section IV.H"]
+    },
+    {
+      "id": "video-ahead-and-back",
+      "title": "Looking ahead and back",
+      "about": "A tram uncovers a house, and a later picture shows it",
+      "minutes": 4,
+      "plain": "B-frames (bidirectional prediction)",
+      "also": ["b frame", "p frame", "i frame", "i p b frames", "decode order", "bidirectional", "gop", "reordering", "video delay"],
+      "needs": ["video-block-moved"],
+      "guess": {
+        "ask": "Three pictures of a film are shown in the order 1, 2, 3. Some files send them in the order 1, 3, 2. What is that good for?",
+        "options": ["Picture 2 can then borrow from picture 3 as well", "Picture 3 is then shown a little earlier", "It makes the film harder to copy"],
+        "right": 0,
+        "then": "What can be borrowed needn't be sent. The player has to know picture 3 before it builds picture 2, and shows them in the right order afterward."
+      },
+      "move": {
+        "visual": "programming-video-between",
+        "say": "A tram goes by, in three pictures. In picture 2 the color says where each block can be taken from: [a:picture 1], [d:picture 3], or [c:nowhere]. Pull the trams.",
+        "tasks": [
+          { "check": "out", "ask": "Picture 2 may look **Only back**. Pull its tram until it has left its place in picture 1 completely.", "done": "10 blocks are [c:new]: the houses that the tram hid in picture 1. The tram itself could be borrowed, moved along." },
+          { "check": "ahead", "ask": "Let picture 2 look **Back and ahead**, so that no block is new.", "done": "Picture 3 shows the houses, so they are [d:taken from there]. For that it has to be sent before picture 2." },
+          { "check": "both", "ask": "Now pull the tram of picture 3 so that picture 2 has new blocks again.", "done": "There the tram hides these houses in picture 1 and in picture 3. What neither of them shows has to be sent." }
+        ]
+      },
+      "name": {
+        "text": [
+          "When something moves on, it uncovers what was behind it. An earlier picture can't show that, but a later one often does.",
+          "So there are pictures that borrow from both sides, called **B**. Those that only look back are called **P**, and key pictures **I**. Many B blocks even take the average of an earlier and a later place, which often fits better than either of them.",
+          "The price is a wait: the later picture is sent first, and the player holds it back. In a video call there is no time to wait for a later picture, so B pictures of this kind are mostly left out there."
+        ],
+        "terms": [
+          ["I, P, B", "Complete in itself; predicted from others before it; borrowed from both sides"],
+          ["Sending order", "The order in which the player needs the pictures, not the one it shows them in"]
+        ],
+        "more": [
+          "Here the houses stand still and the trams look the same in all three pictures, so each block fits exactly or not at all. In newer methods a P picture can look at several pictures, and a B picture needn't have a later one among those it uses. Some methods have no B pictures but a hidden picture from later on, which does a similar job."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Four pictures are shown in the order 1, 2, 3, 4. Pictures 2 and 3 borrow from 1 and 4. Which one has to be sent right after picture 1?",
+          "number": 4,
+          "hint": "What must be there before picture 2 can be built?",
+          "why": "2 and 3 need picture 4. So the order is 1, 4, and then 2 and 3."
+        },
+        {
+          "ask": "A door opens, and behind it a garden appears that stays in view. Where can the picture in which the door is half open take the garden from?",
+          "options": ["From a picture before, when the door was shut", "From a picture after, when the door is open", "From none, a garden has too much detail"],
+          "right": 1,
+          "why": ["Then the door hid it.", "There the garden is in full view, in the same place.", "Detail doesn't matter for borrowing. The cells only have to be there."]
+        },
+        {
+          "ask": "In a live talk over video, why do programs usually do without pictures that borrow from later ones?",
+          "options": ["Each side would hear and see the other later", "Faces can't be borrowed", "The pictures would have fewer colors"],
+          "right": 0,
+          "why": ["A picture could be sent only when a later one is there. That waiting adds to the delay.", "Faces can be borrowed like anything else, here from earlier pictures.", "Borrowing has nothing to do with the number of colors."]
+        },
+        {
+          "ask": "A film has 30 pictures in a second. A picture can only be built when the third picture after it is there. How many milliseconds does that wait last at least?",
+          "number": 100,
+          "unit": "ms",
+          "hint": "How long do three pictures take?",
+          "why": "3 of 30 pictures are a tenth of a second, and that is 100 ms."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A bus covers 24 blocks of the picture. In the next picture it has moved on so far that all of its old place is free. How many blocks of background have come out behind it?",
+          "number": 24,
+          "hint": "As much as it covered.",
+          "why": "All 24 blocks it hid before can now be seen."
+        },
+        {
+          "ask": "Pictures are shown in the order 1, 2, 3, 4, 5. Picture 5 is built from 1, picture 3 from 1 and 5, pictures 2 and 4 from their neighbors. Which picture is sent third?",
+          "number": 3,
+          "hint": "1 comes first. What does each of the others wait for?",
+          "why": "1, then 5, then 3, and after that 2 and 4, whose neighbors are then there."
+        },
+        {
+          "ask": "A bird flies through one single picture of a film. It is in none of the pictures before or after. Where do its blocks come from?",
+          "options": ["From the picture after, if that one is sent first", "From no other picture, they are sent in full", "From the average of both neighbors"],
+          "right": 1,
+          "why": ["The bird isn't in the picture after.", "No other picture has cells that fit.", "Two pictures without a bird have an average without a bird."]
+        },
+        {
+          "ask": "A block is taken as the average of two places, one in an earlier and one in a later picture. In one cell they are 40 and 50 bright. How bright is the cell?",
+          "number": 45,
+          "hint": "Add them and take half.",
+          "why": "40 + 50 = 90, and half of that is 45. In a slow fade from one scene to the next, such an average fits well."
+        },
+        {
+          "ask": "A player gets the pictures in the order 1, 3, 2. In what order does it show them?",
+          "options": ["1, 3, 2", "1, 2, 3", "3, 2, 1"],
+          "right": 1,
+          "hint": "The sending order is only for building them.",
+          "why": "It keeps picture 3 back until picture 2 has been built and shown."
+        },
+        {
+          "ask": "Of 12 pictures, 1 is complete with 60 thousand bytes, 3 look back with 20 thousand each, and 8 borrow from both sides with 5 thousand each. How many thousand bytes are that together?",
+          "number": 160,
+          "hint": "Three kinds: 60, then 3 · 20, then 8 · 5.",
+          "why": "60 + 60 + 40 = 160. Twelve complete pictures would take 720."
+        }
+      ],
+      "keep": "What comes out from behind something is often in a later picture. So that one can be sent first, and borrowed from.",
+      "sources": ["T. Wiegand, G. J. Sullivan, G. Bjøntegaard, A. Luthra, Overview of the H.264/AVC Video Coding Standard (2003), sections II, IV.H and VII", "RFC 6386: VP8 Data Format and Decoding Guide, section 3, on a method without B pictures"]
+    },
+    {
+      "id": "video-goes-blocky",
+      "title": "Why it goes blocky",
+      "about": "Pull confetti over a picture that has little room",
+      "minutes": 5,
+      "plain": "Quantization and bit rate",
+      "also": ["compression artifacts", "pixelated video", "bitrate", "blocking artifacts", "macroblocking", "confetti video quality", "quantization parameter", "rate control", "snow ruins video"],
+      "needs": ["jpeg-blocks"],
+      "guess": {
+        "ask": "In a show everything looks sharp. Then confetti falls, and even the singer's face turns into squares. What happened?",
+        "options": ["The video has fewer dots for a moment", "The confetti takes up the room, and everything is kept more roughly", "The camera can't keep up with the confetti"],
+        "right": 1,
+        "then": "The number of dots stays the same. But each second of video often gets about the same number of bits, and so much new detail doesn't fit in finely."
+      },
+      "move": {
+        "visual": "programming-video-blocky",
+        "say": "Pull the [a:confetti] down. [e:Only so many numbers] fit for this picture. If it has more, they are rounded more roughly, until enough of them are 0.",
+        "tasks": [
+          { "check": "confetti", "ask": "Pull the confetti all the way down. Don't make more room for the numbers.", "done": "So much new detail fits only when rounded very roughly. Now most of the numbers are 0, and you see the blocks. Tap one to see its numbers." },
+          { "check": "room", "ask": "Leave the confetti. Make [e:room] until it is rounded to 16s or finer.", "done": "Where no confetti hides it, the face is clear again. The picture had the same number of dots all along. What was missing was room for its numbers." },
+          { "check": "calm", "ask": "Push the confetti up again. Then make the [e:room] as small as 200 or less, with the picture still rounded to 32s or finer.", "done": "So 200 numbers are enough for the calm picture. With all the confetti it takes more than twice as many for the same rounding." }
+        ]
+      },
+      "name": {
+        "text": [
+          "As in \"[[jpeg-blocks]]\", each block is written as amounts of wave patterns. Each amount is divided by a **step** and rounded. With a large step most amounts become 0, and zeros cost next to nothing.",
+          "How many bits a second of video gets is its **bit rate**. Often it can't go above a limit, for example because the line is slow. If a scene has much new detail, the step has to grow. Then a block is little more than one even color, and its edges show.",
+          "So blocky isn't the same as few dots. It means too few bits for what happens in the picture."
+        ],
+        "formula": "\\b{\\text{sent}} = \\text{round}\\left(\\frac{\\text{amount}}{\\c{\\text{step}}}\\right)",
+        "terms": [
+          ["Step", "Also quantizer: what the amounts are rounded to. A large one is rough"],
+          ["Bit rate", "How many bits each second of video gets"]
+        ],
+        "more": [
+          "This picture stands alone, as after a cut, when there is nothing to borrow. Confetti is also hard to borrow in a running film. Here each number counts the same, while real files give larger ones more bits. Players also smooth the edges of blocks, so that very rough pictures look blurred rather than blocky. Some files have a fixed quality instead, and get larger when confetti falls."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a block, a wave pattern has the amount 37. The step is 10. What number is sent?",
+          "number": 4,
+          "hint": "Divide, then round to a whole number.",
+          "why": "37 ÷ 10 = 3.7, rounded 4. The player makes 4 · 10 = 40 of it, so it is off by 3."
+        },
+        {
+          "ask": "A block has the amounts 90, 14, −9 and 3. The step is 20. How many of them are still not 0 after rounding?",
+          "number": 2,
+          "hint": "Divide each by 20. What is less than a half becomes 0.",
+          "why": "90 ÷ 20 = 4.5 and 14 ÷ 20 = 0.7: both are more than a half, so they stay. But −0.45 and 0.15 become 0."
+        },
+        {
+          "ask": "A video stays at the same bit rate. Which scene is the most likely to get blocky?",
+          "options": ["A person reading at a desk", "A diver among thousands of small bubbles", "A slow look at a white wall"],
+          "right": 1,
+          "why": ["Little changes, so the bits are enough.", "Each bubble is new detail that goes its own way. It is like confetti.", "There is hardly any detail to send."]
+        },
+        {
+          "ask": "A video is blocky. You store it again with twice as many dots and a high bit rate. What do you get?",
+          "options": ["A sharp video", "The same blocks, kept very well", "An even smaller file"],
+          "right": 1,
+          "why": ["The amounts that became 0 aren't in the file any more.", "More dots and bits keep well what is there. They don't bring back what was rounded away.", "With a high bit rate the file gets larger."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "An amount of 52 is sent with the step 16. What does the player make of it?",
+          "number": 48,
+          "hint": "First what is sent, then that number times 16.",
+          "why": "52 ÷ 16 = 3.25, so 3 is sent, and 3 · 16 = 48."
+        },
+        {
+          "ask": "A video has a bit rate of 4 million bits a second. How many million bytes does a minute of it take? A byte has 8 bits.",
+          "number": 30,
+          "hint": "60 seconds, then divide by 8.",
+          "why": "4 · 60 = 240 million bits, and 240 ÷ 8 = 30 million bytes."
+        },
+        {
+          "ask": "An amount is rounded with the step 8. By how much can it be off at most?",
+          "number": 4,
+          "hint": "The worst place is exactly between two steps.",
+          "why": "Half a step: 4. With the step 32 it can be 16."
+        },
+        {
+          "ask": "Two videos have the same number of dots and the same length. One file is ten times as large as the other. Which statement must be true?",
+          "options": ["On average, the larger one has ten times the bit rate", "The larger one looks ten times as good", "The smaller one has fewer dots"],
+          "right": 0,
+          "why": ["The same time and ten times the bits: that is ten times as many bits in each second.", "It can look better, or show a wilder scene. The size alone doesn't say.", "The number of dots is the same, as the question says."]
+        },
+        {
+          "ask": "Why does a rough step make the squares visible, and not some other shape?",
+          "options": ["Screens are made of squares of this size", "Each block is rounded on its own, so neighbors no longer meet", "Rounded numbers always look square"],
+          "right": 1,
+          "why": ["A screen's dots are much smaller than these blocks.", "One block ends up a bit too light and the next a bit too dark. The border between them becomes an edge.", "With a sound the same rounding gives no squares at all."]
+        },
+        {
+          "ask": "All amounts of a block but the first become 0. The first one is for the pattern that is the same everywhere. What does the block look like?",
+          "options": ["Black", "One even color", "As before"],
+          "right": 1,
+          "why": ["The first amount still says how light the block is.", "Only its average is left.", "All its detail was in the other amounts."]
+        }
+      ],
+      "keep": "A video goes blocky when a scene has more new detail than its bits can hold. The dots are all there, but rounded too roughly.",
+      "sources": ["T. Wiegand, G. J. Sullivan, G. Bjøntegaard, A. Luthra, Overview of the H.264/AVC Video Coding Standard (2003), sections IV.I and IV.K", "RFC 6386: VP8 Data Format and Decoding Guide, sections 5 and 9.6"]
+    },
+    {
+      "id": "video-ladder",
+      "title": "A ladder of qualities",
+      "about": "Pull a dip into the line, and keep the film running",
+      "minutes": 5,
+      "plain": "Adaptive bitrate streaming",
+      "also": ["buffering", "why does video buffer", "streaming", "abr", "hls", "dash", "video quality drops", "auto quality", "rebuffering", "segments"],
+      "needs": ["video-goes-blocky", "process-pipe"],
+      "guess": {
+        "ask": "You watch a film on a train. In a tunnel the picture gets rough, and a little later it is sharp again. Who decided that?",
+        "options": ["The player on your phone", "The line, which makes pictures smaller when it is full", "Somebody at the film's server"],
+        "right": 0,
+        "then": "The film lies ready in several qualities. For every few seconds of it, the player usually chooses which one to fetch."
+      },
+      "move": {
+        "visual": "programming-video-ladder",
+        "say": "The film comes in pieces of 4 seconds. Pull the [a:dip] of the line down or sideways. [d:Green] is what you see: the higher, the sharper. [b:Yellow] is film that waits in store.",
+        "tasks": [
+          { "check": "stop", "ask": "With **One quality**: make the dip so deep that the film stands still.", "done": "Film came in more slowly than it was watched, until the [b:store] was empty. Then it [c:stands still] until the next piece is there." },
+          { "check": "ladder", "ask": "Take **Four qualities**, and a dip down to 1.", "done": "It goes on. When the store shrinks, the player fetches rougher pieces, which come faster. The picture gets rough a while after the line does, since older pieces are shown first." },
+          { "check": "under", "ask": "Stay with four qualities. Find a dip in which even this film stands still.", "done": "So little comes in that the store runs empty before the next piece is there. A ladder helps only as long as enough for a rough picture arrives." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The film is stored several times, each time with another bit rate: a **ladder** of qualities. All are cut into pieces at the same moments, a few seconds long. So the player can take each piece from another rung.",
+          "It fetches ahead and keeps a **buffer**, some seconds of film in store. If the buffer is full, it dares a better quality. If it gets low, it takes a rougher one. Most people would rather see a rough picture than one that stands still.",
+          "At the start the store is empty. So many films begin rough and soon get sharp."
+        ],
+        "formula": "\\text{time to fetch} = \\frac{\\text{bit rate} \\cdot \\text{length}}{\\a{\\text{speed of the line}}}",
+        "terms": [
+          ["Buffer", "What has come in and isn't shown yet. An empty one makes the film stand still"],
+          ["Rung", "One of the qualities in which the whole film is stored"]
+        ],
+        "more": [
+          "The four qualities here need 0.5, 1, 2 and 4 million bits a second (Mbit/s), and \"One quality\" is the best of them. The player's rule is a simple one: less than 6, 10 or 14 seconds in store. Real players have their own rules, and many measure how fast the last pieces came. A piece that has begun is fetched to its end here. Each piece can be shown without the one before it, so it usually begins with a key picture."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A piece of film is 4 seconds long and has 2 million bits a second. The line brings 4 million bits a second. How many seconds does it take to fetch the piece?",
+          "number": 2,
+          "unit": "s",
+          "hint": "First how many bits the piece has.",
+          "why": "4 · 2 = 8 million bits, and 8 ÷ 4 = 2 s. Meanwhile 2 s are watched and 4 s come in, so the store grows."
+        },
+        {
+          "ask": "20 seconds of film are in store when the line breaks off completely. How many seconds does the film still run?",
+          "number": 20,
+          "unit": "s",
+          "hint": "Nothing comes in, and one second is used in each second.",
+          "why": "The store is used up after 20 s. If the line is back before that and quick enough, nobody notices."
+        },
+        {
+          "ask": "You drive into a dead spot, and the picture stays sharp for a while. It gets rough only after the spot. Why?",
+          "options": ["The player shows first what it had in store", "The player noticed the dead spot too late", "The server was still sending the sharp pieces"],
+          "right": 0,
+          "why": ["The sharp pieces came in before the dead spot. The rough ones that were fetched afterward are shown later.", "It may have reacted at once. But what you see was fetched some seconds before.", "In the dead spot nothing came in. The sharp film was already in your phone."]
+        },
+        {
+          "ask": "On the same unsteady line, a live broadcast is more likely to stand still than a film. Why?",
+          "options": ["Live pictures have more dots", "The player can't store much of what hasn't happened yet", "Live pictures can't be made smaller"],
+          "right": 1,
+          "why": ["They can have as many as any film.", "The store can hold only the few seconds by which you are behind. So a short dip empties it.", "They go through the same methods as a film."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A film needs 3 million bits a second. The line brings only 2 million. 10 seconds are in store. After how many seconds does the film stand still?",
+          "number": 30,
+          "unit": "s",
+          "hint": "How much film comes in each second, and how much is used?",
+          "why": "Each second brings 2/3 of a second of film and uses 1. So the store loses 1/3 of a second each second: 10 s last for 30 s."
+        },
+        {
+          "ask": "A film of 90 minutes is cut into pieces of 6 seconds. How many pieces is that in each quality?",
+          "number": 900,
+          "hint": "How many pieces make one minute?",
+          "why": "10 pieces a minute, and 90 · 10 = 900."
+        },
+        {
+          "ask": "A film is stored with 1, 2 and 5 million bits a second. What is the server's storage for it, compared with the best quality alone? Answer in percent.",
+          "number": 160,
+          "unit": "%",
+          "hint": "All three together, divided by the 5.",
+          "why": "1 + 2 + 5 = 8, and 8 ÷ 5 = 1.6, which is 160%. The lower rungs cost little."
+        },
+        {
+          "ask": "Why are all qualities of a film cut at exactly the same moments?",
+          "options": ["So that the next piece can come from any of them", "So that all files get the same size", "So that the sound is the same everywhere"],
+          "right": 0,
+          "why": ["Where one piece ends, a piece of any other quality can go on.", "The sizes differ: that is the point of the ladder.", "The sound would be the same with other cuts too."]
+        },
+        {
+          "ask": "You pause a film on a slow line and wait two minutes. Then it runs longer without a stop. Why?",
+          "options": ["The player went on fetching while nothing was watched", "The line gets faster during a pause", "The film has fewer bits after a pause"],
+          "right": 0,
+          "why": ["The store filled up, as far as the player allows.", "A pause doesn't change the line.", "The pieces are the same as before."]
+        },
+        {
+          "ask": "The line brings 6 million bits a second. Pieces of 4 seconds with 3 million bits a second are fetched one after the other. How many seconds of film come in during 10 seconds?",
+          "number": 20,
+          "unit": "s",
+          "hint": "How many times as fast as needed is the line?",
+          "why": "6 ÷ 3 = 2 seconds of film in each second, so 20 s in 10 s. 10 of them are watched, and 10 go into the store."
+        }
+      ],
+      "keep": "A streamed film lies ready in several qualities. When its store gets low, the player takes rougher pieces, so that the film goes on.",
+      "sources": ["RFC 8216: HTTP Live Streaming, sections 2, 3 and 6.3", "T.-Y. Huang, R. Johari, N. McKeown, M. Trunnell, M. Watson, Using the Buffer to Avoid Rebuffers: Evidence from a Large Video Streaming Service, arXiv:1401.2209 (2014)"]
+    }
+  ]
+}
