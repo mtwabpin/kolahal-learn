@@ -7,7 +7,7 @@ A lesson takes three to five minutes and teaches one idea. It is two things:
 
 The same files make the plugin for Kolahal and the website. `lessons/kit.js` draws the steps, the questions, the
 formulas, sliders and axes, so a lesson has none of that. `courses/chemistry/atoms.json` and
-`lessons/chemistry-build-an-atom.js` are the example to copy.
+`lessons/chemistry-build-an-atom.js` are the example to copy. Lessons for grades 1 and 2 have another form: see "For small children".
 
 ## The five steps
 
@@ -130,6 +130,86 @@ with a finger to be seen. So `solve` sets the same variables as the controls do,
 can give `film: { even: async (film) => … }` beside `checks` and `solve`: see site/film.
 There `await film.set(1, x, y)` moves the second control or handle to its values, one after another (a slider has one), `await film.wait(0.5)` holds
 still for that many seconds, and site/film/frame.js says what else there is.
+
+## For small children
+
+The subject `first` is for grades 1 and 2, for children who don't read yet or read slowly. Its lessons have `"young": true`, and a form of their own: one
+short sentence at a time, which a voice can read aloud, and everything else is a picture. `courses/first/clock.json` and `lessons/first-clock.js` are
+the example to copy. There is no guess, no formula and no practice, and nothing comes back for review. The steps:
+
+1. **Move.** 1 to 3 tasks with the drawing. The first one shows where to pull.
+2. **Name.** One sentence that says what was seen, with a drawing.
+3. **Questions.** 2 or 3. The first has 2 pictures to choose from, the others 2 or 3, or something to move. After a wrong picture the right one is shown at once.
+4. **Keep.** One sentence with a picture, and a few words for the grown-up.
+
+```json
+{
+  "id": "clock-hours", "young": true, "title": "Full hours", "about": "The short hand shows the hour", "minutes": 3,
+  "move": {
+    "visual": "first-clock", "options": { "hand": "short", "goals": { "seven": { "at": 420, "from": 180, "mark": true } } },
+    "tasks": [{ "check": "seven", "ask": "Pull the [e:short hand] to 7.", "done": "It is 7 o'clock." }]
+  },
+  "name": {
+    "text": ["The [e:short hand] shows the hour."],
+    "picture": { "visual": "first-clock", "options": { "hand": "short", "start": 420 }, "say": "A clock to play with" }
+  },
+  "questions": [
+    {
+      "ask": "Which clock shows 5?",
+      "picture": { "visual": "first-picture", "options": { "show": "number", "number": 5 }, "say": "5" },
+      "options": [
+        { "visual": "first-picture", "options": { "show": "clock", "at": 660 }, "say": "11 o'clock" },
+        { "visual": "first-picture", "options": { "show": "clock", "at": 300 }, "say": "5 o'clock" }
+      ],
+      "right": 1,
+      "why": ["This is 11. Here is 5.", "It is 5 o'clock."]
+    },
+    {
+      "ask": "Pull it to 10.",
+      "pull": { "visual": "first-clock", "options": { "hand": "short", "start": 360, "goals": { "right": { "at": 600 } } }, "say": "A clock to move" },
+      "hint": "10 is here. Pull it there.",
+      "why": "It is 10 o'clock."
+    }
+  ],
+  "keep": "The short hand shows the hour.",
+  "end": { "visual": "first-picture", "options": { "show": "clock", "at": 480, "hot": "short" }, "say": "A clock at 8" },
+  "more": "Look at a clock with hands together at breakfast. Where is the short hand?",
+  "sources": ["…"]
+}
+```
+
+- A **picture** is `{ visual, options, say }`: a drawing by its name, and its name in words, for screen readers and for the voice. An option's `say` has 30
+  characters at most, and no two options of a question have the same.
+- The options stay in the order you write. Put the right one at different places.
+- `why` with options has a sentence for each, in the same order. The one of a wrong picture says what was tapped, then where the right one is: "This is 11. Here is 5."
+- `picture` in a question is optional: what the question is about. `pull` is a drawing to move in place of options, `hint` what is said when it isn't right yet.
+  A chapter has at least one question with `pull`.
+- `more` is optional: one or two sentences for the grown-up, 200 characters at most, about something to do together away from the screen. It isn't read aloud.
+
+**Words.** A sentence has 9 words and 60 characters at most, better 5 words. Say what to do or what is there: "Pull it to 9.", "It is 9 o'clock.", "Here is 5." Use the
+words of a child of six, and the same word for the same thing in the whole chapter. Numbers are digits, a time is as one says it: "half past 7", not 7:30.
+Nothing is "wrong", and nothing is praised. The voice reads what is written: `**` and `[e:…]` are left out, and ½ ¼ ¾ + − × ÷ = < > % ° become words.
+Another sign can't be read, so write a word for it.
+
+**The drawing.** A lesson loads one file, that of `move.visual`, and `lessons/young.js`. All its pictures are in these two, so a chapter has one file with a
+`visual(…)` for what moves and one for its pictures. `young.js` has `first-picture` (a number, a clock, the sky at an hour, bed, breakfast, school, play), and
+`art` with what drawings have in common: the colors `PAINT`, `flat` and `line` for the style of a shape, `child`, `head`, `house`, `sky`, `sun`, `moon`, `stars`,
+`clock`, `number`, `piece` (of a round cake) and `bow` (an arrow along a circle). Use these, so that all chapters look like one book. Take them at the top of
+the file: `const { flat, child } = art;`. What only one chapter needs stays in its file.
+
+A drawing for small children gives, beside `checks` and `solve`:
+
+- `begin(name)`: the task with this check begins, or `'right'` for a question with `pull`. Put the thing where it starts, and mark where it goes if the sentence
+  doesn't make that clear. A task must not be reached already when it begins.
+- `show()`: what was pulled isn't right yet. Put it back to its start and mark the place.
+- `checks.right` and `solve.right` for a question with `pull`. While a finger holds the thing (`stage.held`) nothing is reached.
+
+What is pulled is large (a grip of 13 units at least, with a halo of 22), and goes to the nearest place that makes sense when it is let go. A place where a tap does the same is
+welcome. Everything that is tapped is 64 px large at least. A drawing has no text but numbers. A button in the drawing has a sign and a word for screen readers:
+`stage.buttons([[sign(path, 'One more'), act]])`, with `path` from a 24 by 24 icon.
+
+`look.mjs` goes through these lessons too, and taps every wrong picture first. `--say` writes what the voice reads, in order: read it aloud yourself. Look at the
+pictures as a child who can't read: is it clear what to do without the sentence?
 
 ## Looking at it
 
