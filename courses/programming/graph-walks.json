@@ -1,0 +1,979 @@
+{
+  "id": "graph-walks",
+  "title": "Graphs: searching them",
+  "about": "Mazes, recipes, friends and pipes: one way to draw them, and five ways to search",
+  "level": "Grades 10 and up",
+  "lessons": [
+    {
+      "id": "graph-wide-deep",
+      "title": "Wide or deep",
+      "about": "Search a cave with a list of rooms that wait",
+      "minutes": 5,
+      "plain": "Breadth-first and depth-first search",
+      "also": [
+        "bfs",
+        "dfs",
+        "maze solver",
+        "queue or stack",
+        "graph traversal",
+        "find the exit of a maze"
+      ],
+      "needs": [
+        "stack-and-queue",
+        "shortest-way"
+      ],
+      "guess": {
+        "ask": "A robot searches a maze. It always goes on from the door it has seen last, until it finds the exit. Is the way it found the shortest?",
+        "options": [
+          "Yes, or it would have found another",
+          "Not always, there may be a shorter one",
+          "No, never"
+        ],
+        "right": 1,
+        "then": "It followed one way to its end before it looked at the others. A shorter way may begin at a door that is still waiting."
+      },
+      "move": {
+        "visual": "programming-graph-cave",
+        "say": "Rooms that were seen and not entered wait in the [b:list], with a card for each path to them. Take one from its left end or from its right end. The [e:exit] can be pulled to another room.",
+        "tasks": [
+          {
+            "check": "wide",
+            "ask": "Get to the exit by always taking the oldest.",
+            "done": "The rooms were entered in the order of their distance: first all that are 1 path away, then those 2 away, and so on. So no way to the exit is shorter."
+          },
+          {
+            "check": "deep",
+            "ask": "Start again, and always take the newest. Find a way that is longer than needed.",
+            "done": "Each time it went on from the room it had seen last. It got out, but not by the shortest way."
+          },
+          {
+            "check": "luck",
+            "ask": "Pull the exit to a room that \"always the newest\" finds with fewer rooms than \"always the oldest\".",
+            "done": "The exit lies on the way that is followed first. Which search is quicker depends on where the exit is."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Both searches are the same program. Only one thing differs: from which end of the list the next room comes. The oldest first (a **queue**) is **breadth-first search**: it spreads like rings in water. The newest first (a **stack**) is **depth-first search**: it goes along one way as deep as it can.",
+          "Going wide finds a way with the fewest paths, but many rooms can wait at once. Going deep often needs a shorter list, but its way can be a long detour. Either one enters each room once at most, so the work grows with the number of rooms and paths."
+        ],
+        "code": [
+          "waiting, came = [(\"A\", None)], {}",
+          "while waiting:",
+          "    # oldest. The newest: pop()",
+          "    room, before = waiting.pop(0)",
+          "    if room in came:",
+          "        continue",
+          "    came[room] = before",
+          "    if room == \"D\":",
+          "        break",
+          "    for door in doors[room]:",
+          "        waiting.append((door, room))"
+        ],
+        "terms": [
+          [
+            "`came`",
+            "For each room that was entered, from which one. Followed backward from the exit, it gives the way"
+          ]
+        ],
+        "more": [
+          "A room is marked when it is entered, so it can wait twice. If it were marked when it gets on the list, going deep wouldn't always be a true depth-first search.",
+          "A function that calls itself goes deep too. It takes the paths in the opposite order.",
+          "In Python, `pop(0)` moves all other things in the list. For long lists, use a `deque` with `popleft()`."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A leads to B and C, B leads to D, and C leads to E. After A, the list is B, C. In which order are the places entered when the oldest is always taken?",
+          "options": [
+            "A, B, C, D, E",
+            "A, C, E, B, D",
+            "A, B, D, C, E"
+          ],
+          "right": 0,
+          "why": [
+            "B is taken and puts D behind C. So C comes before D.",
+            "This is the order with the newest first: C was added after B.",
+            "D was added to the list after C, so it has to wait for C."
+          ]
+        },
+        {
+          "ask": "Each place of a net leads to 3 places that nobody has seen. The search always takes the oldest. It has entered the start and everything up to 2 steps away. How many places are waiting now?",
+          "number": 27,
+          "hint": "How many places are 1 step away, and how many 2?",
+          "why": "3 places are 1 step away, 9 are 2 steps away and 27 are 3 steps away. Those 27 are waiting."
+        },
+        {
+          "ask": "A puzzle with sliding tiles is a net: each position is a place, and each move a line. A program is to find a solution with the fewest moves. Which search does that?",
+          "options": [
+            "Either one",
+            "Always take the oldest position",
+            "Always take the newest position"
+          ],
+          "right": 1,
+          "why": [
+            "Both find a solution in the end, but the newest first doesn't look for the one with the fewest moves.",
+            "It looks at all positions that are 1 move away, then 2, and so on. The first solution it meets has the fewest moves.",
+            "It may find a solution with many more moves than needed."
+          ]
+        },
+        {
+          "ask": "A search that always takes the oldest has entered a place that is 4 steps from the start. What can't happen after that?",
+          "options": [
+            "It enters another place that is 4 steps away",
+            "It enters a place that is 5 steps away",
+            "It enters a place that is 3 steps away"
+          ],
+          "right": 2,
+          "why": [
+            "This can happen: others at 4 may still be on the list.",
+            "This can happen: after those at 4 come those at 5.",
+            "All places at 3 were put on the list before the first one at 4, so they are done."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Five corridors lead away from a hall, each 10 rooms long with no branches. The search starts in the hall and always takes the oldest. How many rooms has it entered before it gets to a first room that is 10 rooms away? Don't count the hall.",
+          "number": 45,
+          "hint": "Everything that is nearer comes first. How many rooms are at most 9 away?",
+          "why": "5 corridors with 9 rooms each: 45."
+        },
+        {
+          "ask": "Each place leads to 2 places that nobody has seen. The search always takes the newest, and goes 1 level deeper with each step. It enters its first place on level 10. How many others are waiting in the list at that moment?",
+          "number": 10,
+          "hint": "On each level one of the two is entered, and the other one stays in the list.",
+          "why": "One is left behind on each of the levels 1 to 10. With the oldest first it would be 1023."
+        },
+        {
+          "ask": "What does this program print?",
+          "code": [
+            "to = {1: [2, 3], 2: [4], 3: [5],",
+            "      4: [], 5: []}",
+            "w = [1]",
+            "while w:",
+            "    p = w.pop()",
+            "    print(p)",
+            "    w.extend(to[p])"
+          ],
+          "options": [
+            "1, 3, 5, 2, 4",
+            "1, 2, 3, 4, 5",
+            "1, 3, 2, 5, 4"
+          ],
+          "right": 0,
+          "why": [
+            "pop() takes the newest: 3 was added after 2, and 5 after that.",
+            "This would be pop(0), which takes the oldest.",
+            "After 3, its neighbor 5 is the newest in the list, so it comes before 2."
+          ]
+        },
+        {
+          "ask": "A program has to visit all pages of a website that can be reached from its first page. It marks each page it has seen. Which search gets to all of them?",
+          "options": [
+            "Only the one that takes the newest first",
+            "Both, only the order differs",
+            "Only the one that takes the oldest first"
+          ],
+          "right": 1,
+          "why": [
+            "The oldest first gets to all of them too: nothing on the list is forgotten.",
+            "Each page that is seen gets on the list, and the program stops when the list is empty.",
+            "The newest first gets to all of them too: nothing on the list is forgotten."
+          ]
+        },
+        {
+          "ask": "On squared paper without an edge, you go from a square to the one on the left, on the right, above or below. How many squares are exactly 3 steps away from your square?",
+          "number": 12,
+          "hint": "With 1 step you reach 4 squares. Draw those that need 2.",
+          "why": "4, 8, 12: each ring has 4 more than the one before."
+        },
+        {
+          "ask": "Why does a search mark the rooms it has seen?",
+          "options": [
+            "Or it couldn't know which room is the exit",
+            "Or the list would be too short",
+            "Or it could go around in a circle forever"
+          ],
+          "right": 2,
+          "why": [
+            "The exit is recognized by itself. Marks say what was seen before.",
+            "Without marks the list gets longer, as rooms are added again and again.",
+            "From B it sees A again, and from A again B. The mark stops that."
+          ]
+        }
+      ],
+      "keep": "Take the oldest first, and the first way you find has the fewest steps. Take the newest first, and you follow one way to its end.",
+      "sources": [
+        "Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 4.1: Undirected Graphs",
+        "Thomas H. Cormen and others, Introduction to Algorithms, chapter Elementary Graph Algorithms"
+      ]
+    },
+    {
+      "id": "graph-what-first",
+      "title": "What has to come first",
+      "about": "Put a recipe in order, with an arrow for each rule",
+      "minutes": 5,
+      "plain": "Topological sorting",
+      "also": [
+        "topological sort",
+        "dependencies",
+        "dependency graph",
+        "circular dependency",
+        "build order",
+        "prerequisites",
+        "dag"
+      ],
+      "needs": [
+        "graph-wide-deep"
+      ],
+      "guess": {
+        "ask": "There are some steps, and rules such as \"this one before that one\". How many orders keep all the rules?",
+        "options": [
+          "Exactly one",
+          "Always at least one",
+          "Often several, and sometimes none"
+        ],
+        "right": 2,
+        "then": "Steps with no rule between them can often change places. And rules that lead around in a circle can't all be kept."
+      },
+      "move": {
+        "visual": "programming-graph-order",
+        "say": "Each arrow goes from a step to one that comes after it. Pull the cards up and down, until no [c:arrow points up].",
+        "tasks": [
+          {
+            "check": "sorted",
+            "ask": "Put the steps in an order that works.",
+            "done": "All arrows point down: whatever a step needs stands above it."
+          },
+          {
+            "check": "other",
+            "ask": "Find a different order that works too.",
+            "done": "Steps without a rule between them can change places. With these 5 rules, 30 of all 720 orders work."
+          },
+          {
+            "check": "circle",
+            "ask": "Add 2 rules: fry before you cook, and cook before you fry. Let the program do its steps until it is stuck.",
+            "done": "Three steps are in place, and the program finds no fourth. Cooking waits for frying, and frying for cooking."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Steps and arrows are a **directed graph**. An order in which every arrow points forward is a **topological order**. Programs need one to build software from its parts, to install packages, or to recalculate a spreadsheet.",
+          "The program takes a step that waits for nothing, puts it next, and crosses out its arrows. That may set others free. With a count of arrows at each step, it deals with each step and each arrow once: here 6 + 5 = 11, in place of trying up to 720 orders. If steps are left and all of them wait, there is a **circle** in the rules."
+        ],
+        "code": [
+          "todo = list(needs)",
+          "while todo:",
+          "    ready = [s for s in todo",
+          "        if not needs[s] & set(todo)]",
+          "    if not ready:",
+          "        print(\"a circle\"); break",
+          "    print(ready[0])",
+          "    todo.remove(ready[0])"
+        ],
+        "terms": [
+          [
+            "Circle",
+            "Arrows that lead back to where they began. Books say cycle"
+          ],
+          [
+            "`needs[s]`",
+            "The set of steps that have to come before s"
+          ],
+          [
+            "`&`",
+            "What is in both sets"
+          ]
+        ],
+        "more": [
+          "The short program looks through all steps again each time, so it does more work than the one with counts.",
+          "Python has this ready in the module `graphlib`. For a circle it raises a `CycleError`."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Socks go on before shoes, and trousers go on before shoes. In how many orders can the three be put on?",
+          "number": 2,
+          "hint": "What has to be last?",
+          "why": "Shoes are last. Socks and trousers can change places: 2 orders."
+        },
+        {
+          "ask": "File A of a program needs file B first, B needs C, and C needs A. What can a tool do that builds them one after the other?",
+          "options": [
+            "Report a circle, as no order works",
+            "Begin with C, as it is the last one named",
+            "Build them in the order of the alphabet"
+          ],
+          "right": 0,
+          "why": [
+            "Each of the three waits for one of the others. One of the three rules has to go.",
+            "C needs A, and A isn't there yet.",
+            "A needs B, and B isn't there yet."
+          ]
+        },
+        {
+          "ask": "The rules are: K before L, M before L, L before N. Which order keeps them?",
+          "options": [
+            "K, M, N, L",
+            "M, K, L, N",
+            "K, L, M, N"
+          ],
+          "right": 1,
+          "why": [
+            "N has to wait for L.",
+            "K and M both come before L, and N is last.",
+            "M has to come before L."
+          ]
+        },
+        {
+          "ask": "Five jobs take one day each. A has to be done before B and before C. Both B and C come before D, and D comes before E. There are enough people to do several jobs on one day. How many days does it take at least?",
+          "number": 4,
+          "hint": "Which jobs can share a day? Look for the longest chain.",
+          "why": "A, then B and C together, then D, then E. The longest chain of arrows has 4 jobs."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A comes before B, and C comes before D. There are no other rules. In how many orders can the four be done?",
+          "number": 6,
+          "hint": "Choose which two of the four places A and B get. Then all is settled.",
+          "why": "There are 6 ways to choose two places out of four: ABCD, ACBD, ACDB, CABD, CADB, CDAB."
+        },
+        {
+          "ask": "Water has to boil for 10 minutes, and then noodles cook in it for 8. Onions are chopped in 4 minutes, and then fried for 6. There are enough hands and pots. After how many minutes are both ready at the earliest?",
+          "unit": "min",
+          "number": 18,
+          "hint": "The two chains run side by side.",
+          "why": "10 + 8 = 18 and 4 + 6 = 10. The longer chain decides."
+        },
+        {
+          "ask": "In a spreadsheet, A1 is B1 + 1, B1 is C1 · 2, and C1 is the number 5. Which cell has to be known first?",
+          "options": [
+            "B1",
+            "A1",
+            "C1"
+          ],
+          "right": 2,
+          "why": [
+            "B1 is worked out from C1.",
+            "A1 is worked out from B1, which needs C1.",
+            "It waits for nothing. Then come B1 = 10 and A1 = 11."
+          ]
+        },
+        {
+          "ask": "The order P, Q, R, S keeps all rules so far. One rule is added. With which one does this order no longer work?",
+          "options": [
+            "S before Q",
+            "P before S",
+            "Q before S"
+          ],
+          "right": 0,
+          "why": [
+            "S stands behind Q in this order.",
+            "P stands before S already.",
+            "Q stands before S already."
+          ]
+        },
+        {
+          "ask": "For five courses there is a rule for each pair, which of the two comes first. There is no circle. How many orders keep all the rules?",
+          "number": 1,
+          "hint": "Could two courses change places?",
+          "why": "For any two, a rule says which comes first. So nothing can change places, and there is one order."
+        },
+        {
+          "ask": "Four jobs have no rules between them at all. In how many orders can they be done?",
+          "number": 24,
+          "hint": "How many choices are there for the first, and how many for the second?",
+          "why": "4 · 3 · 2 · 1 = 24."
+        }
+      ],
+      "keep": "Take something that waits for nothing, cross it out, and go on. If everything that is left waits, the rules go in a circle.",
+      "sources": [
+        "Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 4.2: Directed Graphs",
+        "Python documentation, graphlib: Functionality to operate with graph-like structures"
+      ]
+    },
+    {
+      "id": "graph-one-group",
+      "title": "Do they belong together?",
+      "about": "Join people to groups, and ask for the head of each",
+      "minutes": 6,
+      "plain": "Union-find",
+      "also": [
+        "disjoint sets",
+        "disjoint set union",
+        "connected components",
+        "quick union",
+        "weighted quick union",
+        "friends of friends"
+      ],
+      "needs": [
+        "networks-cheapest-net"
+      ],
+      "guess": {
+        "ask": "Every day two people become friends. A program has to tell at any time whether two people are connected through friends. What is the least that it has to keep for each person?",
+        "options": [
+          "One other person of the group",
+          "A list of all friends",
+          "A list of everyone in the group"
+        ],
+        "right": 0,
+        "then": "Each points to one other, up to a head that points to nobody else. Two people with the same head are in one group."
+      },
+      "move": {
+        "visual": "programming-graph-groups",
+        "say": "Pull from one person at the left to another, and they are friends. At the right, each points to one other, up to the [d:head] of the group.",
+        "tasks": [
+          {
+            "check": "two",
+            "ask": "Join people until there are only 2 groups.",
+            "done": "Each friendship between two groups leaves one group fewer. From 8 people to 2 groups it takes 6 of them."
+          },
+          {
+            "check": "chain",
+            "ask": "The head of the first group goes under that of the second. Start again, and make a way up that is 5 steps long.",
+            "done": "The tree looks almost like a chain. In a real chain of a million people, a question could take nearly a million steps."
+          },
+          {
+            "check": "flat",
+            "ask": "Now choose \"Smaller under larger\", and join all 8. How long can you make the longest way?",
+            "done": "With 8 people it is never longer than 3 steps. A way gets one step longer only when its group gets at least twice as large."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "To ask whether two belong together, follow both ways up. If they end at the same **head**, it is one group. To join two groups, one head gets to point to the other. That is all, and it is called **union-find**.",
+          "What a question costs is the number of steps up. So the larger group stays on top: then the longest way for 8 people has 3 steps at most, and for a million 19, as a group can't double more often than that."
+        ],
+        "code": [
+          "def head(x):",
+          "    while above[x] != x:",
+          "        x = above[x]",
+          "    return x",
+          "",
+          "def join(a, b):",
+          "    a, b = head(a), head(b)",
+          "    if a == b:",
+          "        return",
+          "    if size[a] > size[b]:",
+          "        a, b = b, a",
+          "    above[a] = b",
+          "    size[b] += size[a]"
+        ],
+        "terms": [
+          [
+            "Head",
+            "The person who points to nobody else. Books say root"
+          ],
+          [
+            "Component",
+            "A group of points that are connected, in the language of graphs"
+          ]
+        ],
+        "more": [
+          "Many programs also let everyone they pass on the way up point straight to the head. Then the ways get shorter with use.",
+          "This is how a program can tell, as in \"[[networks-cheapest-net]]\", whether two villages are joined already."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In union-find, A points to B, B points to C, C points to D, and D is the head. How many steps is it from A up to the head?",
+          "number": 3,
+          "hint": "Count the arrows on the way.",
+          "why": "A to B, B to C, C to D: 3 steps."
+        },
+        {
+          "ask": "Each number in the list says to whom that person points, counted from 0. Are 0 and 3 in the same group?",
+          "code": [
+            "above = [1, 2, 2, 4, 4]"
+          ],
+          "options": [
+            "Yes, as 1 and 4 are friends",
+            "No, their heads are 2 and 4",
+            "Yes, both have someone above them"
+          ],
+          "right": 1,
+          "why": [
+            "The list doesn't say that. 1 points to 2, and 4 to itself.",
+            "0 points to 1, and 1 to 2, which points to itself. 3 points to 4, which points to itself.",
+            "Everyone has a head. What counts is whether it is the same one."
+          ]
+        },
+        {
+          "ask": "10 people don't know each other. Then there are 6 friendships, and each one connects two people who weren't in the same group before. How many groups are there now? A single person counts as a group.",
+          "number": 4,
+          "hint": "What does each such friendship do to the number of groups?",
+          "why": "Each leaves one group fewer: 10 − 6 = 4."
+        },
+        {
+          "ask": "1024 people are joined by union-find, and the smaller group always goes under the larger one. How many steps can the longest way up have at most?",
+          "number": 10,
+          "hint": "A way gets longer by 1 only when the group gets at least twice as large.",
+          "why": "From 1 to 1024 a group can double 10 times."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "8 people, and 9 friendships. 3 of them are between two people who were in the same group already. How many groups are there in the end? A single person counts as a group.",
+          "number": 2,
+          "hint": "Only a friendship between two groups changes their number.",
+          "why": "6 friendships joined two groups: 8 − 6 = 2."
+        },
+        {
+          "ask": "In union-find, a group of 5 people is joined with one of 12, and the smaller goes under the larger. For how many people does the way up to the head get longer?",
+          "number": 5,
+          "hint": "Which people have a new head above their old one?",
+          "why": "The 5 people of the smaller group have one more step. For the 12 nothing changes."
+        },
+        {
+          "ask": "What is in the list at the end?",
+          "code": [
+            "def head(x):",
+            "    while above[x] != x:",
+            "        x = above[x]",
+            "    return x",
+            "def join(a, b):",
+            "    above[head(a)] = head(b)",
+            "above = [0, 1, 2, 3]",
+            "join(0, 1)",
+            "join(1, 2)"
+          ],
+          "options": [
+            "[1, 1, 2, 3]",
+            "[2, 2, 2, 3]",
+            "[1, 2, 2, 3]"
+          ],
+          "right": 2,
+          "why": [
+            "The second join is missing: 1 points to 2 after it.",
+            "0 still points to 1. Only heads get to point to someone new.",
+            "First 0 points to 1. Then the head of 1, which is 1 itself, points to 2."
+          ]
+        },
+        {
+          "ask": "A program makes a maze. It begins with walls between all cells, and takes a wall away only if the cells on its two sides aren't connected yet. What does that lead to?",
+          "options": [
+            "There is only one way between any two cells",
+            "There are no dead ends",
+            "Some cells can't be reached"
+          ],
+          "right": 0,
+          "why": [
+            "A second way would need a wall taken away between cells that were connected already.",
+            "There are dead ends: a cell with three walls left is one.",
+            "If it goes on through all walls, every cell is connected in the end."
+          ]
+        },
+        {
+          "ask": "Union-find has joined many friends. Now two people stop being friends. Can the trees tell whether both are still in one group?",
+          "options": [
+            "Yes, they are never in one group after that",
+            "No, they don't keep who is a friend of whom",
+            "Yes, if both have the same head, they are"
+          ],
+          "right": 1,
+          "why": [
+            "They may still be connected through other friends.",
+            "They only keep who points to whom. The groups have to be made again from the friendships that are left.",
+            "The head is still the same, as nothing was changed. That says nothing about the friendships that are left."
+          ]
+        },
+        {
+          "ask": "32 people are joined by union-find, and the smaller group always goes under the larger one. How many steps can the longest way up have at most?",
+          "number": 5,
+          "hint": "How many times can a group double from 1 to 32?",
+          "why": "1, 2, 4, 8, 16, 32: it doubles 5 times."
+        }
+      ],
+      "keep": "Let each one point to another, up to a head. Two are in one group if they have the same head.",
+      "sources": [
+        "Robert Sedgewick, Kevin Wayne, Algorithms, 4th edition, section 1.5: Case Study: Union-Find",
+        "Thomas H. Cormen and others, Introduction to Algorithms, chapter on data structures for disjoint sets"
+      ]
+    },
+    {
+      "id": "graph-narrow-cut",
+      "title": "As much as fits through",
+      "about": "Widen pipes, and see which ones matter",
+      "minutes": 6,
+      "plain": "Maximum flow, minimum cut",
+      "also": [
+        "max flow min cut",
+        "ford-fulkerson",
+        "bottleneck",
+        "network flow",
+        "capacity",
+        "edmonds-karp"
+      ],
+      "needs": [
+        "graph-wide-deep"
+      ],
+      "guess": {
+        "ask": "Water flows from a lake to a town through a net of pipes. More should arrive. Which pipe has to get wider?",
+        "options": [
+          "Any of them",
+          "The widest one",
+          "One in the narrowest place of the net"
+        ],
+        "right": 2,
+        "then": "What the narrowest place lets through is all that can arrive. Wider pipes elsewhere change nothing."
+      },
+      "move": {
+        "visual": "programming-graph-pipes",
+        "say": "The largest possible [a:flow] runs from the lake to the town. Pull a point up to make its pipe wider, or down. 3/5 means: 3 flow, and 5 would fit.",
+        "tasks": [
+          {
+            "check": "more",
+            "ask": "Make pipes wider until more water arrives.",
+            "done": "More arrives once the [c:red pipes] together let more through. All water has to pass through one of them."
+          },
+          {
+            "check": "useless",
+            "ask": "Now make a pipe wider by 2 or more that isn't red.",
+            "done": "The same amount arrives as before. The red pipes let no more through, whatever the others can carry."
+          },
+          {
+            "check": "twelve",
+            "ask": "Bring 12 buckets a second to the town.",
+            "done": "When one narrow place is widened, another one becomes the narrowest. So you had to follow the red pipes through the net."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Cut pipes until no water can get from the lake to the town. Such a set is a **cut**, and what its pipes could carry together is its width. No flow can be larger than any cut. And the **largest flow** is exactly as large as the **narrowest cut**.",
+          "The program looks for a way on which there is still room, and sends one more bucket along it, again and again. It may also send water back, which means that less goes through a pipe than before. When it finds no way, the pipes that stop it are the narrowest cut, and prove the result. This is the **Ford-Fulkerson method**."
+        ],
+        "code": [
+          "def push(here, seen):",
+          "    if here == \"Town\":",
+          "        return True",
+          "    seen.add(here)",
+          "    for to in free[here]:",
+          "        if free[here][to] > 0 \\",
+          "          and to not in seen \\",
+          "          and push(to, seen):",
+          "            free[here][to] -= 1",
+          "            free[to][here] += 1",
+          "            return True",
+          "    return False"
+        ],
+        "terms": [
+          [
+            "`free`",
+            "How many more buckets fit through each pipe. In the other direction: how many can be taken back"
+          ]
+        ],
+        "more": [
+          "Several cuts can be equally narrow. Then one wider pipe may not be enough. The drawing marks the cut nearest to the lake.",
+          "It is a model: real water also needs pressure, and rubs on the pipes."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "One pipe carries 5 buckets a second at most, and leads into another that carries 3 at most. How many buckets a second can arrive at the end?",
+          "number": 3,
+          "hint": "Which of the two lets less through?",
+          "why": "What passes the first has to pass the second too: 3."
+        },
+        {
+          "ask": "From a lake, two separate ways lead to a town. On one there is a pipe for 4 buckets a second and then one for 6, on the other one for 5 and then one for 2. How many buckets a second can arrive?",
+          "number": 6,
+          "hint": "Work out each way by itself.",
+          "why": "The first lets 4 through, and the second 2: 4 + 2 = 6."
+        },
+        {
+          "ask": "In a net, 9 buckets a second flow to the town. Somebody finds a cut whose pipes carry 9 together. Could another way to share the water bring 10?",
+          "options": [
+            "Yes, if more water enters at the lake",
+            "That can't be known from this",
+            "No, all water has to pass this cut"
+          ],
+          "right": 2,
+          "why": [
+            "It would be stopped at the cut, which carries 9.",
+            "The cut is the proof. It settles the question without trying anything.",
+            "Nothing gets to the town except through these pipes, and they carry 9."
+          ]
+        },
+        {
+          "ask": "In a net of pipes, a flow of 10 is found, and a cut with a width of 12. What is known about the largest flow?",
+          "fixed": true,
+          "options": [
+            "It is exactly 10",
+            "It is at least 10 and at most 12",
+            "It is exactly 12"
+          ],
+          "right": 1,
+          "why": [
+            "Maybe there is a better way to share the water that nobody has found.",
+            "10 is possible, as it was found, and no more than 12 gets through the cut.",
+            "Another cut may be narrower than this one."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A road has a tunnel for 800 cars an hour, then a bridge for 500, then a street for 700. How many cars an hour can get through at most?",
+          "unit": "cars an hour",
+          "number": 500,
+          "hint": "All cars have to go over all three parts.",
+          "why": "The bridge is the narrowest part: 500."
+        },
+        {
+          "ask": "Three doors lead from a hall to a yard. 40, 60 and 30 people a minute fit through them. The yard has one gate for 100 people a minute. How many people a minute can leave through the gate?",
+          "number": 100,
+          "hint": "Compare the three doors together with the gate.",
+          "why": "The doors let 130 through, but the gate only 100."
+        },
+        {
+          "ask": "In a net, 10 buckets a second arrive. The narrowest cut carries 10, and every other cut carries at least 11. One other cut carries exactly 11. A pipe that is only in the narrowest cut gets wider by 3. How many buckets a second can arrive now?",
+          "number": 11,
+          "hint": "What becomes the narrowest cut?",
+          "why": "The old cut now carries 13, so the one with 11 is the narrowest."
+        },
+        {
+          "ask": "A program for the largest flow has sent 1 bucket from A to B. Later it \"sends 1 back\" from B to A. What does that mean?",
+          "options": [
+            "The bucket takes another way from A",
+            "Water now flows from B to A",
+            "The bucket is lost"
+          ],
+          "right": 0,
+          "why": [
+            "The pipe from A to B is used less, and what was sent there goes on by another way.",
+            "The two cancel out, so nothing flows between A and B.",
+            "As much arrives at the town as leaves the lake."
+          ]
+        },
+        {
+          "ask": "Ann and Ben can do job 1 only. Chi can do jobs 1, 2 and 3. Each person does one job at most, and each job is done by one person. How many jobs can be done at once?",
+          "number": 2,
+          "hint": "How many of the three people can have a job each?",
+          "why": "Ann or Ben does job 1, and Chi does job 2 or 3. One is left over. This is a flow too: from people to jobs."
+        },
+        {
+          "ask": "A pipe carries 4 buckets a second in the largest flow, and 9 would fit. It is replaced by one that carries 6. How much arrives at the town?",
+          "options": [
+            "3 less than before",
+            "As much as before",
+            "2 less than before"
+          ],
+          "right": 1,
+          "why": [
+            "9 − 6 = 3 was never used.",
+            "The same flow still fits, as only 4 go through this pipe.",
+            "6 − 4 = 2 is what is left free in this pipe. It isn't lost."
+          ]
+        }
+      ],
+      "keep": "The narrowest cut decides how much gets through. Widening anything else doesn't help.",
+      "sources": [
+        "Jeff Erickson, Algorithms, chapter 10: Maximum Flows and Minimum Cuts",
+        "Thomas H. Cormen and others, Introduction to Algorithms, chapter Maximum Flow"
+      ]
+    },
+    {
+      "id": "graph-with-hint",
+      "title": "A search with a hint",
+      "about": "Tell the search how far the goal is, and count what it saves",
+      "minutes": 5,
+      "plain": "A* search",
+      "also": [
+        "a star",
+        "pathfinding",
+        "heuristic",
+        "path finding in games",
+        "best-first search",
+        "how do enemies find the player",
+        "navigation"
+      ],
+      "needs": [
+        "shortest-way",
+        "graph-wide-deep"
+      ],
+      "guess": {
+        "ask": "A program looks for the shortest way on a map. It is also told how far each place is from the goal in a straight line. What does this hint change?",
+        "options": [
+          "Where it looks first",
+          "Which way is the shortest",
+          "How long the roads are"
+        ],
+        "right": 0,
+        "then": "The map stays the same. The program only tries places first that seem to lead toward the goal."
+      },
+      "move": {
+        "visual": "programming-graph-hint",
+        "say": "The search looks at the [a:colored cells] until it gets to the [e:goal]. Pull the goal, or the [b:wall], to another place.",
+        "tasks": [
+          {
+            "check": "hint",
+            "ask": "Give the search the distance that is left as a hint.",
+            "done": "It looks at less than half of the cells, and finds a way of the same length."
+          },
+          {
+            "check": "trap",
+            "ask": "Keep this hint. Pull the wall and the goal so that it has to look at 60 cells or more.",
+            "done": "The hint leads straight on into the wall. So the search fills the space before the wall, until it finds the way around it."
+          },
+          {
+            "check": "wrong",
+            "ask": "Now choose a hint that is 4 times too large. Find places for which the way gets longer than the shortest.",
+            "done": "The hint counts so much that the search hurries toward the goal and takes the first way it gets."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A search without a hint takes the cell with the fewest steps so far. **A*** adds a guess of the steps that are left, and takes the cell where both together are the least. Cells that lead away from the goal have to wait.",
+          "The guess here is the number of cells across plus the number down. A wall can make the real way longer, but never shorter. **If the guess is never too large, the way found is the shortest**. A larger guess is often quicker, but can miss it."
+        ],
+        "formula": "f = \\a{\\text{steps so far}} + \\e{\\text{guess of the rest}}",
+        "code": [
+          "while waiting:",
+          "    _, steps, at = heappop(waiting)",
+          "    if at == goal:",
+          "        break",
+          "    new = steps + 1",
+          "    for to in around(at):",
+          "        if new < best.get(to, 999):",
+          "            best[to] = new",
+          "            f = new + guess(to)",
+          "            heappush(waiting,",
+          "                (f, new, to))"
+        ],
+        "terms": [
+          [
+            "Heuristic",
+            "A guess that helps to search"
+          ],
+          [
+            "`heappop`",
+            "Takes out the entry with the least f"
+          ]
+        ],
+        "more": [
+          "With a guess of 0 it is \"[[shortest-way]]\".",
+          "Of equally good cells, the one with more steps comes first. Otherwise the first map would take 68 cells, not 43.",
+          "To look at each cell only once, the guess may also fall by 1 at most with each step (consistent), as here."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "You can go left, right, up and down on squared paper. The goal is 4 squares to the right and 3 squares up. How many steps does the guess \"across plus down\" give?",
+          "number": 7,
+          "hint": "You can't go slanted.",
+          "why": "4 + 3 = 7. Without walls this is the real number too."
+        },
+        {
+          "ask": "Three places wait in an A* search. P: 6 steps so far, guess 5. Q: 9 steps, guess 1. R: 4 steps, guess 8. Which one is taken next?",
+          "fixed": true,
+          "options": [
+            "P",
+            "Q",
+            "R"
+          ],
+          "right": 1,
+          "why": [
+            "6 + 5 = 11, and Q has less.",
+            "9 + 1 = 10 is the smallest sum.",
+            "It has the fewest steps, but 4 + 8 = 12 is the largest sum."
+          ]
+        },
+        {
+          "ask": "A route planner guesses the rest of the way by the length of the straight line to the goal. Why is that safe?",
+          "options": [
+            "Most roads are straight",
+            "The straight line is the real length",
+            "No road is shorter than the straight line"
+          ],
+          "right": 2,
+          "why": [
+            "Whether roads are straight or not, the guess may only not be too large.",
+            "Roads have bends, so the real way is often longer.",
+            "So the guess is never too large, and the way found is the shortest."
+          ]
+        },
+        {
+          "ask": "What does an A* search do if the guess is 0 for each place?",
+          "options": [
+            "It spreads to all sides",
+            "It finds no way",
+            "It goes straight to the goal"
+          ],
+          "right": 0,
+          "why": [
+            "Only the steps so far count then. 0 is never too large, so the way found is still the shortest.",
+            "It still takes one place after the other until it gets to the goal.",
+            "Without a hint it can't know where the goal is."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A map has squares. You are in column 2, row 3, and the goal is in column 9, row 7. You can go left, right, up and down. What does the guess \"across plus down\" give?",
+          "number": 11,
+          "hint": "How many columns are between the two, and how many rows?",
+          "why": "9 − 2 = 7 and 7 − 3 = 4, which makes 11."
+        },
+        {
+          "ask": "An A* search gets to a place after 12 steps, and the guess for the rest is 9, which is never too large. How many steps does a way through this place to the goal have at least?",
+          "number": 21,
+          "hint": "The rest of the way takes as many steps as the guess, or more.",
+          "why": "12 + 9 = 21."
+        },
+        {
+          "ask": "A figure in a game can also go slanted, which counts as 1 step. Is the guess \"across plus down\" still safe?",
+          "options": [
+            "Yes, but the search gets slower",
+            "No, it can be too large",
+            "Yes, it is as good as before"
+          ],
+          "right": 1,
+          "why": [
+            "The speed isn't the problem: the guess can be larger than the real way.",
+            "For 3 across and 3 down it says 6, but 3 slanted steps are enough. The larger of the two numbers would be safe.",
+            "With slanted steps, the real way can be shorter than the guess."
+          ]
+        },
+        {
+          "ask": "Without a hint, a search looks at 200 cells. With a hint, it looks at 50. What percentage of the cells does the hint save?",
+          "unit": "%",
+          "number": 75,
+          "hint": "How many cells are saved, out of 200?",
+          "why": "150 of 200 are saved, which is 75%."
+        },
+        {
+          "ask": "Suppose the guess is exactly the real distance for each place, and there is one shortest way. Which places does A* take?",
+          "options": [
+            "All that are as near as the goal",
+            "None, as it knows the way already",
+            "Only those on the shortest way"
+          ],
+          "right": 2,
+          "why": [
+            "This is the search without a hint.",
+            "It still has to go from place to place to get to the goal.",
+            "On it the sum is as small as it can be. Everywhere else it is larger."
+          ]
+        },
+        {
+          "ask": "A goal is 60 km away in a straight line. No road allows more than 120 km/h. What is the largest guess for the driving time, in minutes, that is never too large?",
+          "unit": "min",
+          "number": 30,
+          "hint": "How long does it take at the highest speed on a straight road?",
+          "why": "60 km at 120 km/h take half an hour. No real way can be quicker."
+        }
+      ],
+      "keep": "A guess of what is left shows a search where to look first. If the guess is never too large, the shortest way is still found.",
+      "sources": [
+        "P. E. Hart, N. J. Nilsson, B. Raphael, A Formal Basis for the Heuristic Determination of Minimum Cost Paths, IEEE Transactions on Systems Science and Cybernetics 4, 1968",
+        "Amit Patel, Amit's Thoughts on Pathfinding: Heuristics"
+      ]
+    }
+  ]
+}
