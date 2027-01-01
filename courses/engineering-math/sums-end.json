@@ -1,0 +1,918 @@
+{
+  "id": "sums-end",
+  "title": "Does the sum end?",
+  "about": "Series without a last term: when they have a sum, and how to find out",
+  "level": "First year of university",
+  "lessons": [
+    {
+      "id": "sums-overhang",
+      "title": "A stack that reaches out",
+      "about": "Ever shorter pulls that still go past any distance",
+      "minutes": 6,
+      "plain": "Harmonic series",
+      "also": [
+        "divergence test",
+        "nth term test",
+        "block stacking problem",
+        "overhang",
+        "leaning tower of lire",
+        "1 + 1/2 + 1/3 + 1/4",
+        "does the harmonic series converge",
+        "partial sum"
+      ],
+      "needs": [
+        "seq-endless-sum",
+        "rotation-tip-over"
+      ],
+      "guess": {
+        "ask": "The terms of a sum without end get as small as you like. Does the sum have a limit then?",
+        "options": [
+          "Yes, there is hardly anything left to add",
+          "Not always, it can still pass every number",
+          "No, a sum without end has no limit"
+        ],
+        "right": 1,
+        "then": "1/2 + 1/4 + 1/8 + … has one, and 1 + 1/2 + 1/3 + … has none. In both the terms go to 0."
+      },
+      "move": {
+        "visual": "engineering-math-sums-overhang",
+        "say": "Pull the [b:block] out over the edge. It stays as long as the [d:center of mass] isn't past the edge. Then put a block under it, and pull both.",
+        "tasks": [
+          {
+            "check": "half",
+            "ask": "Pull the single block out as far as it stays.",
+            "done": "Half of its length. Its center is right above the edge."
+          },
+          {
+            "check": "out",
+            "ask": "Put blocks under it and pull each time, until the [e:top block] is out by 1 or more.",
+            "done": "The top block is past the edge with all of its length. With each pull at its limit, 4 blocks are enough: 1/2 + 1/4 + 1/6 + 1/8 is a little more than 1."
+          },
+          {
+            "check": "two",
+            "ask": "Now bring the top block out by 2. The button \"Ten more\" builds the whole stack with each pull at its limit.",
+            "done": "With one block on each layer that takes at least 31. For 3 it takes 227. It gets slow, but there is no distance at which it ends."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "If each pull goes to its limit, the one with $n$ blocks is $\\frac{1}{2n}$. So the top block is out by half of $1 + \\frac{1}{2} + \\frac{1}{3} + \\dots + \\frac{1}{n}$. This is the **harmonic series**.",
+          "It **diverges**: its sums pass every number. After the first term, take groups of 1, 2, 4, 8 and so on. Each group is at least $\\frac{1}{2}$, as $\\frac{1}{3} + \\frac{1}{4} > 2 \\cdot \\frac{1}{4}$, and there are groups without end.",
+          "The **divergence test**: if the terms of a series don't go to 0, it has no sum. If they do go to 0, this test decides **nothing**."
+        ],
+        "formula": [
+          "\\e{\\text{out}} = \\frac{1}{2} \\left( 1 + \\frac{1}{2} + \\dots + \\frac{1}{n} \\right)",
+          "\\sum a_n \\text{ converges} \\Rightarrow a_n \\to 0"
+        ],
+        "terms": [
+          [
+            "Partial sum",
+            "The sum of the first $n$ terms"
+          ],
+          [
+            "Converge",
+            "The partial sums have a limit, a number. Otherwise the series diverges"
+          ]
+        ],
+        "more": [
+          "The blocks are all equal, stiff and exactly laid, one on each layer. Right at the limit a real stack falls at the slightest touch. With more than one block on a layer, fewer blocks reach the same distance.",
+          "The sum of $n$ terms grows about as $\\ln n + 0.58$. After a million terms it is 14.4."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What about $\\sum \\frac{n}{2n + 1} = \\frac{1}{3} + \\frac{2}{5} + \\frac{3}{7} + \\dots$?",
+          "options": [
+            "It diverges, as its terms go to $\\frac{1}{2}$",
+            "It converges, as its terms settle down",
+            "The divergence test doesn't decide it"
+          ],
+          "right": 0,
+          "why": [
+            "In the end each term adds about a half, without end.",
+            "The terms settle, but not at 0. So the sums go on growing.",
+            "It decides whenever the terms don't go to 0."
+          ]
+        },
+        {
+          "ask": "Blocks of 24 cm are stacked at the edge of a table, one on each layer, with each pull at its limit. How far out is the end of the top one of 3 blocks, in cm?",
+          "number": 22,
+          "unit": "cm",
+          "hint": "The pulls are a half, a quarter and a sixth of a block.",
+          "why": "12 + 6 + 4 = 22 cm."
+        },
+        {
+          "ask": "The 8 terms from $\\frac{1}{9}$ to $\\frac{1}{16}$ are each at least $\\frac{1}{16}$. What is their sum at least? Give a decimal number.",
+          "number": 0.5,
+          "hint": "8 times the smallest one.",
+          "why": "$8 \\cdot \\frac{1}{16} = 0.5$. The next 16 terms again add at least 0.5."
+        },
+        {
+          "ask": "All you know of a series is that its terms go to 0. What follows?",
+          "options": [
+            "It converges",
+            "It diverges",
+            "Nothing yet about its sum"
+          ],
+          "right": 2,
+          "why": [
+            "$1 + \\frac{1}{2} + \\frac{1}{3} + \\dots$ has such terms and diverges.",
+            "$\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\dots$ has such terms and converges.",
+            "Every convergent series has such terms, but some divergent ones have them too."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "To which number do the terms $\\frac{n}{4n + 3}$ go? Give a decimal number.",
+          "number": 0.25,
+          "hint": "For a large $n$, the 3 hardly counts.",
+          "why": "$\\frac{1}{4} = 0.25$. It isn't 0, so a series with these terms diverges."
+        },
+        {
+          "ask": "Blocks of 30 cm are stacked at the edge of a table, one on each layer, and all pulls so far were at their limit. How far can a stack of 5 be pulled out next, in cm?",
+          "number": 3,
+          "unit": "cm",
+          "hint": "With $n$ blocks it is $\\frac{1}{2n}$ of a block.",
+          "why": "$\\frac{30}{10} = 3$ cm."
+        },
+        {
+          "ask": "In the harmonic series the first term is 1, and each group of 1, 2, 4, 8, … terms after it adds at least $\\frac{1}{2}$. After how many terms is the sum at least 4, by this count?",
+          "number": 64,
+          "unit": "terms",
+          "hint": "It takes 6 groups after the 1.",
+          "why": "1 + 6 · 0.5 = 4, and 1 + 1 + 2 + 4 + 8 + 16 + 32 = 64. In fact 31 terms are enough."
+        },
+        {
+          "ask": "What about $\\sum \\cos \\frac{1}{n}$?",
+          "options": [
+            "It diverges, as its terms go to 1",
+            "It converges, as $\\frac{1}{n}$ goes to 0",
+            "It converges, as a cosine is never more than 1"
+          ],
+          "right": 0,
+          "why": [
+            "$\\cos 0 = 1$, so in the end each term adds nearly 1.",
+            "What is added is the cosine, and that goes to 1.",
+            "Terms below 1 can still add up to more than any number."
+          ]
+        },
+        {
+          "ask": "A program adds $1 + \\frac{1}{2} + \\frac{1}{3} + \\dots$ with about 7 digits. After two million terms the sum stays at 15.4. What does that say?",
+          "options": [
+            "The series converges to about 15.4",
+            "New terms are too small for its 7 digits",
+            "The series converges, to a little more than 15.4"
+          ],
+          "right": 1,
+          "why": [
+            "The series diverges. What stands still is the program.",
+            "Beside 15.4 a term of 0.0000005 is lost in rounding. The true sum goes on growing.",
+            "The true sum passes every number."
+          ]
+        },
+        {
+          "ask": "A stack is pulled by $\\frac{1}{2}$, then $\\frac{1}{4}$, $\\frac{1}{8}$, $\\frac{1}{16}$ of a block and so on, always half as far. Its top block comes as close as you like to a distance, but never passes it. Which one, in blocks?",
+          "number": 1,
+          "unit": "blocks",
+          "hint": "It is a geometric series.",
+          "why": "$\\frac{1/2}{1 - 1/2} = 1$. These pulls shrink fast enough."
+        }
+      ],
+      "keep": "If the terms don't go to 0, the series has no sum. If they do, that alone decides nothing.",
+      "sources": [
+        "OpenStax, Calculus Volume 2, section 5.3: The Divergence and Integral Tests",
+        "Wikipedia, Block-stacking problem",
+        "Paterson, Peres, Thorup, Winkler, Zwick: Maximum overhang (2007), for more than one block on a layer"
+      ]
+    },
+    {
+      "id": "sums-curve",
+      "title": "Blocks under a curve",
+      "about": "Slide a row of blocks by one, and an area answers for a sum",
+      "minutes": 6,
+      "plain": "Integral test and p-series",
+      "also": [
+        "p series",
+        "p-test",
+        "1/n^2",
+        "1 + 1/4 + 1/9",
+        "basel problem",
+        "remainder estimate",
+        "improper integral",
+        "maclaurin-cauchy test"
+      ],
+      "needs": [
+        "sums-overhang",
+        "integral-without-end"
+      ],
+      "guess": {
+        "ask": "$1 + \\frac{1}{2} + \\frac{1}{3} + \\dots$ passes every number. What about $1 + \\frac{1}{4} + \\frac{1}{9} + \\dots$, with squares below?",
+        "options": [
+          "It does so too, only later",
+          "It never gets past 2",
+          "It never gets past 1"
+        ],
+        "right": 1,
+        "then": "Without the first block, all of them fit under the curve $\\frac{1}{x^2}$ from 1 on. That area is 1, so the sum stays below 1 + 1."
+      },
+      "move": {
+        "visual": "engineering-math-sums-curve",
+        "say": "Each [b:block] is 1 wide and as high as a term, so its area is the term. Pull the [b:row] to the left by one. Then bend the [d:curve].",
+        "tasks": [
+          {
+            "check": "under",
+            "ask": "Slide the row to the left by a whole block.",
+            "done": "Before, each block stood out over the curve. Now each one fits under it. Only block 1 is left of $x = 1$. So all others together are less than the [d:area] from 1 on."
+          },
+          {
+            "check": "one",
+            "ask": "Pull the [d:curve] until the area under it, from 1 on without end, is 1.",
+            "done": "It is $\\frac{1}{x^2}$. All blocks together are less than 1 + 1 = 2. Exactly, they come to $\\frac{\\pi^2}{6} \\approx 1.64$."
+          },
+          {
+            "check": "edge",
+            "ask": "Now raise the curve, only until its area has no end.",
+            "done": "It is $\\frac{1}{x}$. From 1 to $x$ the area is $\\ln x$, and that passes every number. Blocks that stand out over this curve do so too."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **integral test**: take a function $f$ that is positive, continuous and falling from some place on, with $f(n) = a_n$. Then $\\sum a_n$ and the area under $f$ from there on, without end, **both** converge or **both** diverge.",
+          "With $f(x) = \\frac{1}{x^p}$ it settles all the **p-series** at once.",
+          "The area isn't the sum. It only says whether there is one, and holds it between two bounds."
+        ],
+        "formula": [
+          "\\sum_{n=1}^{\\infty} \\frac{1}{n^p} \\text{ converges exactly if } p > 1",
+          "\\d{\\int_1^{\\infty} f \\, dx} < \\b{\\sum_{n=1}^{\\infty} a_n} < a_1 + \\d{\\int_1^{\\infty} f \\, dx}"
+        ],
+        "more": [
+          "The two bounds are for an $f$ that falls from 1 on, and for a sum that exists. What is missing after $N$ terms is, in the same way, less than the area from $N$ on. For $\\frac{1}{n^2}$ that is $\\frac{1}{N}$.",
+          "At $p = 1.1$ the sum exists, but 1000 blocks are at 5.6, and all of them at about 10.6. Looking at the first thousand terms wouldn't tell."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The area under $\\frac{1}{x^3}$ from 1 on is 0.5. Below which number is $\\sum_{n=1}^{\\infty} \\frac{1}{n^3}$, by the picture with the blocks?",
+          "number": 1.5,
+          "hint": "The first block stands outside that area.",
+          "why": "1 + 0.5 = 1.5. Exactly, the sum is about 1.20."
+        },
+        {
+          "ask": "What about $\\sum \\frac{1}{\\sqrt{n}}$?",
+          "options": [
+            "It converges, as its terms go to 0",
+            "It diverges",
+            "It converges, as roots grow without end"
+          ],
+          "right": 1,
+          "why": [
+            "That alone isn't enough.",
+            "It is a p-series with $p = \\frac{1}{2}$, and that isn't more than 1.",
+            "They do, but more slowly than $n$. So the terms are even larger than $\\frac{1}{n}$."
+          ]
+        },
+        {
+          "ask": "You add the first 10 terms of $\\sum \\frac{1}{n^2}$. What is missing is less than the area under $\\frac{1}{x^2}$ from 10 on. How large is that area?",
+          "number": 0.1,
+          "hint": "$\\int_N^{\\infty} \\frac{dx}{x^2} = \\frac{1}{N}$",
+          "why": "$\\frac{1}{10} = 0.1$. What is really missing is about 0.095."
+        },
+        {
+          "ask": "$f$ is positive, continuous and falling, and its area from 1 on is 3. What is known about $f(1) + f(2) + f(3) + \\dots$?",
+          "options": [
+            "It is 3",
+            "It is less than 3",
+            "It converges, and it is more than 3"
+          ],
+          "right": 2,
+          "why": [
+            "The blocks don't fill the same area as the curve.",
+            "Blocks that start at 1 stand out over a falling curve.",
+            "It is between 3 and $3 + f(1)$."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the area under $\\frac{4}{x^3}$ from 1 on, without an end?",
+          "number": 2,
+          "hint": "An antiderivative is $-\\frac{2}{x^2}$.",
+          "why": "$0 - (-2) = 2$. So $\\sum \\frac{4}{n^3}$ converges too."
+        },
+        {
+          "ask": "After 5 terms of $\\sum \\frac{1}{n^3}$, what is missing is less than $\\int_5^{\\infty} \\frac{dx}{x^3}$. How large is that?",
+          "number": 0.02,
+          "hint": "$\\frac{1}{2 \\cdot 5^2}$",
+          "why": "$\\frac{1}{50} = 0.02$."
+        },
+        {
+          "ask": "What is the largest $p$ for which $\\sum \\frac{1}{n^p}$ diverges?",
+          "number": 1,
+          "hint": "Think of the harmonic series.",
+          "why": "At $p = 1$ it diverges, and for every larger $p$ it converges."
+        },
+        {
+          "ask": "What about $\\sum \\frac{1}{n^{1.01}}$?",
+          "options": [
+            "It converges",
+            "It diverges, as 1.01 is too close to 1",
+            "Only a computer can tell, by adding many terms"
+          ],
+          "right": 0,
+          "why": [
+            "1.01 is more than 1. The area under the curve from 1 on is 100.",
+            "There is no region around 1: everything above it converges.",
+            "No number of terms decides it. The area does."
+          ]
+        },
+        {
+          "ask": "An antiderivative of $\\frac{1}{x \\ln x}$ is $\\ln(\\ln x)$. What about $\\sum_{n=2}^{\\infty} \\frac{1}{n \\ln n}$?",
+          "options": [
+            "It converges, as its terms are smaller than $\\frac{1}{n}$ from $n = 3$ on",
+            "It diverges, as $\\ln(\\ln x)$ has no upper end",
+            "It converges, as $\\ln(\\ln x)$ grows very slowly"
+          ],
+          "right": 1,
+          "why": [
+            "They are smaller, but to be smaller than a series without a sum says nothing.",
+            "The area passes every number, and so do the blocks.",
+            "Slowly, but past every number."
+          ]
+        },
+        {
+          "ask": "$f(x) = \\sin^2(\\pi x)$ is 0 at every whole number, so $\\sum f(n) = 0$. But its area has no end. Why doesn't that go against the integral test?",
+          "options": [
+            "$f$ isn't continuous",
+            "$f$ goes up and down, and the test needs one that falls",
+            "The test holds only for $\\frac{1}{x^p}$"
+          ],
+          "right": 1,
+          "why": [
+            "It is, everywhere. It lacks another condition.",
+            "Between two whole numbers it rises to 1, where no term of the series sees it.",
+            "It holds for all functions that are positive, continuous and falling."
+          ]
+        }
+      ],
+      "keep": "If a function is positive, continuous and falling, the sum of its values at 1, 2, 3, … converges exactly when its area does.",
+      "sources": [
+        "OpenStax, Calculus Volume 2, section 5.3: The Divergence and Integral Tests",
+        "OpenStax, Calculus Volume 2, section 3.7: Improper Integrals"
+      ]
+    },
+    {
+      "id": "sums-line",
+      "title": "Under a falling line",
+      "about": "Lay a geometric series over the terms, if you can",
+      "minutes": 7,
+      "plain": "Comparison test and ratio test",
+      "also": [
+        "direct comparison test",
+        "d'alembert",
+        "quotient test",
+        "inconclusive",
+        "majorant",
+        "n factorial",
+        "limit of the ratio",
+        "convergence tests"
+      ],
+      "needs": [
+        "sums-curve"
+      ],
+      "guess": {
+        "ask": "In $\\frac{3}{1} + \\frac{9}{2} + \\frac{27}{6} + \\frac{81}{24} + \\dots$ the top is always 3 times as much, and the bottom is $n!$. Does it have a sum?",
+        "options": [
+          "No, powers of 3 grow too fast",
+          "Yes, in the end $n!$ grows faster",
+          "No, its terms grow at the start"
+        ],
+        "right": 1,
+        "then": "From each term to the next the factor is $\\frac{3}{n + 1}$. After a while it is smaller than a half, and then it gets smaller still."
+      },
+      "move": {
+        "visual": "engineering-math-sums-line",
+        "say": "The [a:dots] are the terms of a series. Equal steps down this axis are equal factors, so a geometric series is a straight [d:line] here. Pull its two points.",
+        "tasks": [
+          {
+            "check": "over",
+            "ask": "Lay the line over all dots, so that it still falls.",
+            "done": "Each dot is less than the line at its place. The line has a sum, so the dots have one too, and it is smaller."
+          },
+          {
+            "check": "steep",
+            "ask": "Take $\\frac{3^n}{n!}$. Lay a line over all dots that falls to a half or less at each step.",
+            "done": "From dot to dot the factor is $\\frac{3}{n + 1}$. It goes to 0, so in the end these dots fall faster than any straight line."
+          },
+          {
+            "check": "never",
+            "ask": "Take $\\frac{1}{n^2}$, now up to 200. Choose a line that falls by a factor of 0.9 or less, and look where the dots are at the end.",
+            "done": "From some place on, all dots are over the line. So it is with every factor below 1. Still $\\sum \\frac{1}{n^2}$ has a sum: this comparison is no help here."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **comparison test** is for two series without negative terms. If from some place on the terms of one are at most as large as those of a convergent one, it converges. If they are at least as large as those of a divergent one, it diverges.",
+          "The **ratio test** compares with a geometric series. Take the limit $L$ of the [a:factor] from one term to the next, without its sign. In the drawing it is $\\frac{1}{2}$, then 0, then 1.",
+          "A factor that grows without end counts as $L > 1$. If $L = 1$, or if there is no limit otherwise, this test decides **nothing**: $\\sum \\frac{1}{n}$ and $\\sum \\frac{1}{n^2}$ both have $L = 1$."
+        ],
+        "formula": [
+          "L = \\lim_{n \\to \\infty} \\left| \\frac{a_{n+1}}{a_n} \\right|",
+          "\\cases{L < 1 & \\text{converges} \\\\ L > 1 & \\text{diverges} \\\\ L = 1 & \\text{not decided}}"
+        ],
+        "more": [
+          "To be smaller than a divergent series says nothing, and neither does to be larger than a convergent one.",
+          "With $L < 1$ the series converges even when all its terms are made positive. That is called absolute convergence.",
+          "The drawing shows the terms up to 20 or 200. What it says about all dots is calculated for the first 3000. For these three series and every line you can set, nothing changes after that."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "What is the limit of the factor from one term of $\\sum \\frac{n^3}{5^n}$ to the next?",
+          "number": 0.2,
+          "before": "$L =$",
+          "hint": "$\\left( \\frac{n + 1}{n} \\right)^3$ goes to 1.",
+          "why": "$1 \\cdot \\frac{1}{5} = 0.2$. That is below 1, so the series converges."
+        },
+        {
+          "ask": "For some series, the ratio test gives $L = 1$. What follows?",
+          "options": [
+            "It converges",
+            "It diverges",
+            "Another test is needed"
+          ],
+          "right": 2,
+          "why": [
+            "$\\sum \\frac{1}{n}$ has $L = 1$ and diverges.",
+            "$\\sum \\frac{1}{n^2}$ has $L = 1$ and converges.",
+            "$L = 1$ comes with both kinds of series."
+          ]
+        },
+        {
+          "ask": "Which comparison shows that $\\sum \\frac{1}{n^2 + 5}$ converges?",
+          "options": [
+            "With $\\sum \\frac{1}{n^2}$",
+            "With $\\sum \\frac{1}{n}$",
+            "With $\\sum \\frac{1}{2^n}$"
+          ],
+          "right": 0,
+          "why": [
+            "Its terms are larger, and it converges.",
+            "Its terms are larger too, but it diverges. To be smaller than that says nothing.",
+            "It converges, but in the end its terms are smaller. That says nothing."
+          ]
+        },
+        {
+          "ask": "A series starts with 4, and each term is positive and at most half of the one before. What is its sum at most?",
+          "number": 8,
+          "hint": "Compare with 4 + 2 + 1 + …",
+          "why": "$\\frac{4}{1 - 0.5} = 8$."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is the limit of the factor from one term of $\\sum \\frac{3^n}{n \\cdot 4^n}$ to the next?",
+          "number": 0.75,
+          "before": "$L =$",
+          "hint": "$\\frac{n}{n + 1}$ goes to 1.",
+          "why": "$\\frac{3}{4} = 0.75$, so it converges."
+        },
+        {
+          "ask": "In $\\sum \\frac{10^n}{n!}$ the factor from term $n$ to the next is $\\frac{10}{n + 1}$. What is the first $n$ at which it is smaller than a half?",
+          "number": 20,
+          "before": "$n =$",
+          "hint": "$n + 1$ has to be more than 20.",
+          "why": "$\\frac{10}{21} < \\frac{1}{2}$. At $n = 19$ it is exactly a half."
+        },
+        {
+          "ask": "What is the limit of the factor from one term of $\\sum \\frac{1.1^n}{n^2}$ to the next?",
+          "number": 1.1,
+          "before": "$L =$",
+          "hint": "$\\frac{n^2}{(n + 1)^2}$ goes to 1.",
+          "why": "1.1 is more than 1, so it diverges. The $n^2$ only delays that."
+        },
+        {
+          "ask": "What about $\\sum \\frac{1}{n - 0.5}$?",
+          "options": [
+            "It diverges, as its terms are larger than those of $\\sum \\frac{1}{n}$",
+            "It converges, as its terms go to 0",
+            "It converges, as its terms are smaller than those of $\\sum \\frac{1}{n - 1}$"
+          ],
+          "right": 0,
+          "why": [
+            "And $\\sum \\frac{1}{n}$ diverges.",
+            "That alone isn't enough.",
+            "They are, from $n = 2$ on. But that series diverges, so it says nothing."
+          ]
+        },
+        {
+          "ask": "In a series of positive terms, each is smaller than the one before. Does it converge?",
+          "options": [
+            "Yes, as each factor is below 1",
+            "Not always",
+            "No, never"
+          ],
+          "right": 1,
+          "why": [
+            "The factors can go to 1. Then the ratio test decides nothing.",
+            "In $1 + \\frac{1}{2} + \\frac{1}{3} + \\dots$ it is so, and it diverges. In $1 + \\frac{1}{2} + \\frac{1}{4} + \\dots$ it is so too, and it converges.",
+            "$1 + \\frac{1}{2} + \\frac{1}{4} + \\dots$ is such a series, and it has the sum 2."
+          ]
+        },
+        {
+          "ask": "What about $\\sum \\frac{n!}{2^n}$?",
+          "options": [
+            "It converges, as it is divided by powers of 2",
+            "It diverges, as the factor $\\frac{n + 1}{2}$ grows without end",
+            "The ratio test doesn't decide it"
+          ],
+          "right": 1,
+          "why": [
+            "$n!$ grows faster than $2^n$.",
+            "From $n = 3$ on each term is larger than the one before, so they don't even go to 0.",
+            "It does decide it: a factor that grows without end counts as $L > 1$."
+          ]
+        }
+      ],
+      "keep": "If the factor from term to term has a limit below 1 in size, the series converges. Above 1 it diverges, at 1 this decides nothing.",
+      "sources": [
+        "OpenStax, Calculus Volume 2, section 5.4: Comparison Tests",
+        "OpenStax, Calculus Volume 2, section 5.6: Ratio and Root Tests"
+      ]
+    },
+    {
+      "id": "sums-order",
+      "title": "When the order counts",
+      "about": "The same numbers, each once, and any sum you like",
+      "minutes": 6,
+      "plain": "Conditional convergence",
+      "also": [
+        "alternating series test",
+        "leibniz",
+        "riemann rearrangement theorem",
+        "absolute convergence",
+        "alternating harmonic series",
+        "ln 2",
+        "leibniz criterion",
+        "1 - 1/2 + 1/3"
+      ],
+      "needs": [
+        "sums-overhang"
+      ],
+      "guess": {
+        "ask": "$1 - \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4} + \\dots$ has the sum 0.69. Now the same numbers are added in another order, each once. What comes out?",
+        "options": [
+          "0.69, as the order of a sum doesn't count",
+          "It depends on the order",
+          "Nothing, they can't be added in another order"
+        ],
+        "right": 1,
+        "then": "For a sum with a last term the order doesn't count. For one without end it can, if the plus terms alone and the minus terms alone have no end."
+      },
+      "move": {
+        "visual": "engineering-math-sums-order",
+        "say": "The numbers are $1, -\\frac{1}{2}, \\frac{1}{3}, -\\frac{1}{4}, \\dots$ Each [a:plus] goes up, each [c:minus] goes down. Add more terms, then choose where the sum should go.",
+        "tasks": [
+          {
+            "check": "turns",
+            "ask": "Take plus and minus in turn, and add 30 terms or more.",
+            "done": "Each jump goes back, but less far than the one before. So the sum is shut in, closer each time. It goes to $\\ln 2 \\approx 0.69$."
+          },
+          {
+            "check": "high",
+            "ask": "Choose \"Toward the line\", and pull the [e:line] to 1.5. Have 30 terms or more.",
+            "done": "Under the line, the next plus is taken, over it the next minus. Here several plus are needed to make up for one minus."
+          },
+          {
+            "check": "low",
+            "ask": "Now pull the line below 0.",
+            "done": "Now minus comes more often. No number is left out for good, and none comes twice. But the sum is another one."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The **alternating series test**: if the signs take turns, and the sizes never grow and go to 0, the series converges. What is missing is then at most as large as the next term.",
+          "If the sizes alone have a sum too, the series converges **absolutely**. Then every order gives the same sum.",
+          "If it converges, but its sizes don't, it does so only **conditionally**. Then the plus terms alone have no end, and neither have the minus terms. So the sum can be led to any number, and as the jumps go to 0, it stays there."
+        ],
+        "formula": [
+          "\\a{1} - \\c{\\frac{1}{2}} + \\a{\\frac{1}{3}} - \\c{\\frac{1}{4}} + \\dots = \\ln 2",
+          "\\sum |a_n| < \\infty \\Rightarrow \\sum a_n \\text{ converges}"
+        ],
+        "more": [
+          "That every number can be reached is Riemann's rearrangement theorem. An order can also make the sum pass every number, or never settle.",
+          "With two plus and one minus in turn, $1 + \\frac{1}{3} - \\frac{1}{2} + \\frac{1}{5} + \\frac{1}{7} - \\frac{1}{4} + \\dots$, the sum is $\\frac{3}{2} \\ln 2 \\approx 1.04$.",
+          "The drawing shows up to 60 terms. In any order, the end is only seen with more and more."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "$1 - \\frac{1}{2} + \\frac{1}{3} - \\dots$ is stopped after the term $-\\frac{1}{10}$. What is missing to its full sum is at most $\\frac{1}{n}$, by the alternating series test. What is $n$?",
+          "number": 11,
+          "before": "$n =$",
+          "hint": "It is the next term.",
+          "why": "The next term is $\\frac{1}{11}$, and it already goes past the full sum."
+        },
+        {
+          "ask": "$1 - \\frac{1}{4} + \\frac{1}{9} - \\frac{1}{16} + \\dots$ is added in another order. What happens to its sum?",
+          "options": [
+            "It can become any number",
+            "It stays the same",
+            "It can't have one then"
+          ],
+          "right": 1,
+          "why": [
+            "For that the sizes alone must have no end. But $\\sum \\frac{1}{n^2}$ converges.",
+            "The sizes $\\frac{1}{n^2}$ have a sum, so it converges absolutely.",
+            "An absolutely convergent series has its sum in every order."
+          ]
+        },
+        {
+          "ask": "Why can $1 - \\frac{1}{2} + \\frac{1}{3} - \\dots$, in another order, get to 100?",
+          "options": [
+            "The plus terms alone pass every number",
+            "Its terms can be used more than once",
+            "The minus terms are left out"
+          ],
+          "right": 0,
+          "why": [
+            "So there is always enough left to get up to 100, and back to it after each minus.",
+            "Each term comes exactly once.",
+            "All of them come, only later."
+          ]
+        },
+        {
+          "ask": "What about $\\frac{1}{2} - \\frac{2}{3} + \\frac{3}{4} - \\frac{4}{5} + \\dots$?",
+          "options": [
+            "It converges, as the signs take turns",
+            "It converges to 0, as plus and minus cancel",
+            "It diverges, as its terms don't go to 0"
+          ],
+          "right": 2,
+          "why": [
+            "The sizes must also go to 0. Here they go to 1.",
+            "The sums keep jumping by nearly 1, so they never settle.",
+            "Their sizes go to 1. No series with such terms has a sum."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is $1 - \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4}$? Round to two decimals.",
+          "number": 0.58,
+          "within": 0.005,
+          "hint": "$\\frac{12 - 6 + 4 - 3}{12}$",
+          "why": "$\\frac{7}{12} \\approx 0.58$. The full sum, 0.69, is within $\\frac{1}{5}$ of it."
+        },
+        {
+          "ask": "How many terms of $1 - \\frac{1}{2} + \\frac{1}{3} - \\dots$ are needed until the next term is exactly 0.01?",
+          "number": 99,
+          "unit": "terms",
+          "hint": "The next term is number 100.",
+          "why": "After 99 terms the next is $\\frac{1}{100}$. So the error is at most 0.01. This series is slow."
+        },
+        {
+          "ask": "What is $1 - \\frac{1}{2} + \\frac{1}{4} - \\frac{1}{8} + \\dots$, without end? Round to two decimals.",
+          "number": 0.67,
+          "within": 0.005,
+          "hint": "A geometric series with the factor $-\\frac{1}{2}$.",
+          "why": "$\\frac{1}{1 + 0.5} = \\frac{2}{3} \\approx 0.67$."
+        },
+        {
+          "ask": "What about $1 - \\frac{1}{\\sqrt{2}} + \\frac{1}{\\sqrt{3}} - \\dots$?",
+          "options": [
+            "It converges conditionally",
+            "It converges absolutely",
+            "It diverges"
+          ],
+          "right": 0,
+          "why": [
+            "The sizes fall to 0, so it converges. But $\\sum \\frac{1}{\\sqrt{n}}$ has no sum.",
+            "For that $\\sum \\frac{1}{\\sqrt{n}}$ would have to converge. It is a p-series with $p = \\frac{1}{2}$.",
+            "The signs take turns and the sizes fall to 0. That is enough."
+          ]
+        },
+        {
+          "ask": "$\\sum |a_n|$ converges. What about $\\sum a_n$?",
+          "options": [
+            "It converges too, in every order",
+            "It converges only if the signs take turns",
+            "That depends on the order"
+          ],
+          "right": 0,
+          "why": [
+            "That is absolute convergence.",
+            "The signs may come in any pattern.",
+            "The order counts only when $\\sum |a_n|$ diverges."
+          ]
+        },
+        {
+          "ask": "The numbers 5, −3, 2 and −1 are added in another order. Can the sum change?",
+          "options": [
+            "No",
+            "Yes, as there are plus and minus terms",
+            "Yes, if the negative ones come first"
+          ],
+          "right": 0,
+          "why": [
+            "It is 3 in every order. Only sums without a last term can change.",
+            "Signs alone aren't enough. It takes terms without end.",
+            "The sums on the way change, the last one doesn't."
+          ]
+        }
+      ],
+      "keep": "A series that converges only because plus and minus cancel can get any sum by a change of order. One whose sizes have a sum can't.",
+      "sources": [
+        "OpenStax, Calculus Volume 2, section 5.5: Alternating Series",
+        "Wikipedia, Riemann series theorem"
+      ]
+    },
+    {
+      "id": "sums-reach",
+      "title": "How far a power series reaches",
+      "about": "A circle in the plane that ends at a hole",
+      "minutes": 7,
+      "plain": "Radius of convergence",
+      "also": [
+        "interval of convergence",
+        "taylor series",
+        "singularity",
+        "pole",
+        "analytic function",
+        "1/(1+x^2)",
+        "cauchy-hadamard",
+        "why does the taylor series stop working"
+      ],
+      "needs": [
+        "curve-from-derivatives",
+        "complex-water-mirror",
+        "sums-line"
+      ],
+      "guess": {
+        "ask": "The curve $\\frac{1}{1 + x^2}$ is smooth for every $x$. For which $x$ does its Taylor series around 0 have a sum?",
+        "options": [
+          "For every $x$, as the curve has no gap",
+          "Between −1 and 1",
+          "Only at 0"
+        ],
+        "right": 1,
+        "then": "For complex numbers the function does have gaps: at $i$ and $-i$ the bottom is 0. They are 1 away from the center, and the series reaches no further."
+      },
+      "move": {
+        "visual": "engineering-math-sums-reach",
+        "say": "Below is a [a:curve], and its [b:Taylor polynomial] around the [b:center a]. Above is the plane of complex numbers. At the [c:crosses], the **poles**, the function has no value.",
+        "tasks": [
+          {
+            "check": "terms",
+            "ask": "Take powers up to 20 or more.",
+            "done": "Between −1 and 1 the fit gets better. Further out it gets worse, though the [a:curve] is smooth there. The [d:circle] above says why: it ends at the poles."
+          },
+          {
+            "check": "center",
+            "ask": "Pull the [b:center] until the radius is 1.25.",
+            "done": "The radius is the distance from the center to the nearest pole, by Pythagoras."
+          },
+          {
+            "check": "pole",
+            "ask": "Put the center back to 0. Then pull the [c:upper pole] until the series reaches 1.5 to both sides.",
+            "done": "The curve changes with its poles, and the series reaches as far as the poles are away."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **power series** is a sum of powers of $x - \\b{a}$, each with a factor. It has a **radius of convergence** $\\d{R}$. Closer to $a$ than $R$, it converges. Further away, it diverges.",
+          "At a distance of exactly $R$, this says **nothing**. Each of the two ends has to be looked at by itself: $\\sum \\frac{x^n}{n}$ has $R = 1$, converges at −1 and diverges at 1.",
+          "For the Taylor series of a fraction of two polynomials with nothing left to cancel, $R$ is the distance to the nearest pole in the plane. For $e^x$, which has none, $R$ is infinite."
+        ],
+        "formula": [
+          "\\sum_{n=0}^{\\infty} c_n (x - \\b{a})^n, \\quad |x - \\b{a}| < \\d{R}",
+          "\\frac{1}{1 + x^2} = 1 - x^2 + x^4 - \\dots"
+        ],
+        "more": [
+          "With the pole at $p + qi$, the curve is $\\frac{1}{(x - p)^2 + q^2}$. As its factors are real, there is a second pole at $p - qi$. At the two ends of the green part this series diverges.",
+          "A radius can also be 0: then the series has a sum only at its center. Often $R$ comes from the ratio test. If $\\left| \\frac{c_{n+1}}{c_n} \\right|$ has a limit other than 0, $R$ is 1 divided by it."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "$\\frac{1}{x^2 + 9}$ has its poles at $3i$ and $-3i$. What is the radius of convergence of its Taylor series around $x = 4$?",
+          "number": 5,
+          "before": "$R =$",
+          "hint": "4 sideways and 3 up.",
+          "why": "$\\sqrt{4^2 + 3^2} = 5$."
+        },
+        {
+          "ask": "What is the radius of convergence of the Taylor series of $\\frac{1}{1 - x}$ around $x = -2$?",
+          "number": 3,
+          "before": "$R =$",
+          "hint": "Where is the bottom 0?",
+          "why": "The pole is at 1, and that is 3 away from −2."
+        },
+        {
+          "ask": "For which real $x$ does $\\sum_{n=1}^{\\infty} \\frac{x^n}{n}$ converge?",
+          "options": [
+            "$-1 \\le x < 1$",
+            "$-1 < x < 1$",
+            "$-1 \\le x \\le 1$"
+          ],
+          "right": 0,
+          "why": [
+            "At −1 it is an alternating series with terms that fall to 0. At 1 it is the harmonic series.",
+            "At −1 the signs take turns and the sizes fall to 0. So that end belongs to it.",
+            "At 1 it is $1 + \\frac{1}{2} + \\frac{1}{3} + \\dots$, which diverges."
+          ]
+        },
+        {
+          "ask": "For which $x$ does $\\sum \\frac{x^n}{n!}$ converge, the series of $e^x$?",
+          "options": [
+            "Between −1 and 1",
+            "For every $x$",
+            "For positive $x$"
+          ],
+          "right": 1,
+          "why": [
+            "It does there, but also everywhere else.",
+            "From term to term the factor is $\\frac{x}{n + 1}$, and that goes to 0 for every $x$.",
+            "It does there, but for negative $x$ too."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "$\\frac{1}{(x - 2)(x + 5)}$ has poles at 2 and at −5. What is the radius of convergence of its Taylor series around 0?",
+          "number": 2,
+          "before": "$R =$",
+          "hint": "The nearest one counts.",
+          "why": "2 is nearer to 0 than −5."
+        },
+        {
+          "ask": "What is the radius of convergence of $\\sum \\frac{(x - 3)^n}{2^n}$?",
+          "number": 2,
+          "before": "$R =$",
+          "hint": "It is a geometric series with the factor $\\frac{x - 3}{2}$.",
+          "why": "$\\left| \\frac{x - 3}{2} \\right| < 1$ means $|x - 3| < 2$. So it converges between 1 and 5."
+        },
+        {
+          "ask": "What is the radius of convergence of $\\sum (4x)^n$? Give a decimal number.",
+          "number": 0.25,
+          "before": "$R =$",
+          "hint": "The factor $4x$ has to be between −1 and 1.",
+          "why": "$|x| < \\frac{1}{4}$."
+        },
+        {
+          "ask": "A power series around 0 converges at $x = 4$. Where does it converge for sure?",
+          "options": [
+            "At $x = -3$",
+            "At $x = -4$",
+            "At $x = 5$"
+          ],
+          "right": 0,
+          "why": [
+            "Its radius is at least 4, and −3 is closer to 0 than that.",
+            "If the radius is exactly 4, this is the other end, and that can be different.",
+            "The radius may be exactly 4."
+          ]
+        },
+        {
+          "ask": "Where does $\\sum n! \\, x^n$ converge?",
+          "options": [
+            "Only at $x = 0$",
+            "Between −1 and 1",
+            "For every $x$"
+          ],
+          "right": 0,
+          "why": [
+            "From term to term the factor is $(n + 1) x$. For any other $x$ its size grows without end.",
+            "Even at 0.001 the factor $(n + 1) x$ is more than 1 in the end.",
+            "The factorials stand on top here. In the series of $e^x$ they stand below."
+          ]
+        },
+        {
+          "ask": "$\\ln(1 + x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\dots$ has the radius 1 around 0. What does that say about $x = 1$?",
+          "options": [
+            "It converges there",
+            "It diverges there",
+            "Nothing yet"
+          ],
+          "right": 2,
+          "why": [
+            "It does, but not because of the radius. At the ends the radius decides nothing.",
+            "At $x = 1$ it is $1 - \\frac{1}{2} + \\frac{1}{3} - \\dots$, which converges. The radius doesn't tell.",
+            "1 is exactly at the end. The alternating series test shows that it converges there."
+          ]
+        }
+      ],
+      "keep": "A power series converges within a distance around its center, and diverges further out. The two ends need a look of their own.",
+      "sources": [
+        "OpenStax, Calculus Volume 2, section 6.1: Power Series and Functions",
+        "Jeremy Orloff, Complex Variables with Applications (LibreTexts), section 8.4: Taylor Series Examples",
+        "Wikipedia, Radius of convergence"
+      ]
+    }
+  ]
+}
