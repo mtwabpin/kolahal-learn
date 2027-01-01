@@ -1,0 +1,960 @@
+{
+  "id": "curves-letters",
+  "title": "Curves and letters",
+  "about": "How drawing programs bend a line, and how a font turns into pixels",
+  "level": "Grades 10 to 12, programmers",
+  "lessons": [
+    {
+      "id": "curve-four",
+      "title": "A curve from four points",
+      "about": "Pull two handles and see how the curve is built",
+      "minutes": 5,
+      "plain": "Bézier curve",
+      "also": [
+        "bezier curve",
+        "cubic bezier",
+        "de casteljau",
+        "pen tool",
+        "vector graphics",
+        "control points",
+        "spline"
+      ],
+      "needs": [
+        "screen-places"
+      ],
+      "guess": {
+        "ask": "A drawing program makes a curve from two ends and two handles. Where are the handles?",
+        "options": [
+          "On the curve, at a third and two thirds",
+          "At the highest places of the curve",
+          "Usually beside it: they pull at the curve"
+        ],
+        "right": 2,
+        "then": "The curve starts and ends in its two ends. The handles pull it toward them, and it usually passes beside them."
+      },
+      "move": {
+        "visual": "programming-curve-four",
+        "say": "The [c:curve] goes from P₀ to P₃. Pull the handles P₁ and P₂, and run t from 0 to 1.",
+        "tasks": [
+          {
+            "check": "half",
+            "ask": "Set t to 0.5.",
+            "done": "Each dot is in the middle of its line: [a:3 dots], between them [d:2], between these [c:1]. That one is on the curve."
+          },
+          {
+            "check": "wave",
+            "ask": "Pull the handles so that the curve becomes an S.",
+            "done": "One handle is above the line from P₀ to P₃, the other below. The curve starts toward P₁ and arrives from P₂."
+          },
+          {
+            "check": "loop",
+            "ask": "Pull the handles past each other until the curve crosses itself.",
+            "done": "A loop. A curve from four points can cross itself once, and not more."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This is a **Bézier curve**. To find one place on it, go the same part t along each of the three lines. That gives [a:3 points]. Go t along the lines between them: [d:2 points]. And once more: [c:one point], on the curve.",
+          "The same step three times over, and each is only a mix of two points. When t runs from 0 to 1, the last point draws the curve. Drawing programs, fonts and animations use it, because four points take little room and a handle is something one can pull."
+        ],
+        "formula": "Q = P_0 + t \\cdot (P_1 - P_0)",
+        "terms": [
+          [
+            "Q",
+            "The point a part t of the way from P₀ to P₁"
+          ],
+          [
+            "t",
+            "From 0, the start, to 1, the end"
+          ],
+          [
+            "Handle",
+            "Also called a control point. The curve ends in P₀ and P₃, and P₁ and P₂ only pull"
+          ]
+        ],
+        "more": [
+          "The way with lines is called de Casteljau's algorithm. Written out at t = 1/2, the four points count 1, 3, 3 and 1 eighths: (P₀ + 3P₁ + 3P₂ + P₃) ÷ 8.",
+          "It also cuts the curve in two. The heavy part up to the point is itself a curve from four points: P₀ and the first point of each round. Many programs cut again and again, until the pieces are nearly straight, and draw those. The curve isn't run through at an even speed."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The four points of a Bézier curve have the heights 0, 8, 8 and 0. How high is the curve at t = 1/2?",
+          "number": 6,
+          "hint": "The middles of neighbors first: 4, 8, 4. Then again, and again.",
+          "why": "4, 8, 4, then 6, 6, then 6."
+        },
+        {
+          "ask": "Which points of a Bézier curve from P₀, P₁, P₂, P₃ are always on the curve?",
+          "options": [
+            "P₀ and P₃",
+            "All four",
+            "P₁ and P₂"
+          ],
+          "right": 0,
+          "why": [
+            "At t = 0 it is in P₀, at t = 1 in P₃.",
+            "It is pulled toward P₁ and P₂, and in general misses both.",
+            "These two are the handles. In general the curve misses them."
+          ]
+        },
+        {
+          "ask": "In which direction does a Bézier curve leave its first point P₀, if P₁ is somewhere else?",
+          "options": [
+            "Straight toward P₃",
+            "Straight toward P₁",
+            "Halfway between P₁ and P₂"
+          ],
+          "right": 1,
+          "why": [
+            "Only when P₁ lies in that direction.",
+            "The line from P₀ to P₁ touches the curve at its start.",
+            "P₂ has no influence on the direction at the start."
+          ]
+        },
+        {
+          "ask": "A Bézier curve is cut in two at t = 1/2 with the lines. What are the two pieces?",
+          "options": [
+            "Two straight lines",
+            "Two curves that differ a little from the old one",
+            "Two Bézier curves that together are exactly the old one"
+          ],
+          "right": 2,
+          "why": [
+            "They are as curved as before. Only after many cuts are they nearly straight.",
+            "Nothing is lost: the cut is exact.",
+            "Each has four points of its own, taken from the same lines."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The four points of a Bézier curve have the heights 0, 4, 12 and 16. How high is the curve at t = 1/2?",
+          "number": 8,
+          "hint": "Take the middles of neighbors, three times.",
+          "why": "2, 8, 14, then 5, 11, then 8."
+        },
+        {
+          "ask": "The four points of a Bézier curve have the heights 8, 0, 0 and 8. How high is the curve at t = 1/2?",
+          "number": 2,
+          "hint": "Take the middles of neighbors, three times.",
+          "why": "4, 0, 4, then 2, 2, then 2. It doesn't come down to the height of the handles."
+        },
+        {
+          "ask": "One step of the construction: P is at 20 and Q at 60. Which place is a part t = 1/4 of the way from P to Q?",
+          "number": 30,
+          "hint": "The whole way is 40.",
+          "why": "20 + 40 ÷ 4 = 30."
+        },
+        {
+          "ask": "You move only the handle P₁ of a Bézier curve. Which part of the curve moves?",
+          "options": [
+            "Only the first half",
+            "Only the place nearest to P₁",
+            "All of it except its two ends"
+          ],
+          "right": 2,
+          "why": [
+            "P₁ counts most there, but not only there.",
+            "Every place between the ends is a mix that has a part of P₁ in it.",
+            "For every t between 0 and 1, P₁ has a part in the mix."
+          ]
+        },
+        {
+          "ask": "The four points of a Bézier curve have heights between 10 and 50. Can the curve reach a height of 60?",
+          "options": [
+            "No, each of its points is a mix of the four",
+            "Yes, if a handle pulls strongly",
+            "Yes, in the middle of a loop"
+          ],
+          "right": 0,
+          "why": [
+            "A mix is never higher than the highest of them.",
+            "The handle itself is at 50 at most, and the curve doesn't go beyond it.",
+            "A loop is made of the same mixes."
+          ]
+        },
+        {
+          "ask": "How do you get a straight line from a Bézier curve with four points?",
+          "options": [
+            "By leaving t at 0 all the way",
+            "With both handles on the line between the ends",
+            "That isn't possible"
+          ],
+          "right": 1,
+          "why": [
+            "That gives one point, the start.",
+            "Then every mix lies on that line too.",
+            "It is, and fonts and drawing programs do it."
+          ]
+        }
+      ],
+      "keep": "Four points make a curve: go the same part t along each line, and again between the points you get.",
+      "sources": [
+        "Pomax: A Primer on Bézier Curves (de Casteljau's algorithm, splitting curves)",
+        "Patrikalakis, Maekawa, Cho: Shape Interrogation for Computer Aided Design and Manufacturing, Hyperbook Edition (Bézier curves)"
+      ]
+    },
+    {
+      "id": "curve-join",
+      "title": "Where two curves meet smoothly",
+      "about": "Turn and stretch a handle until the joint can't be seen",
+      "minutes": 5,
+      "plain": "G1 and G2 continuity",
+      "also": [
+        "continuity",
+        "curvature comb",
+        "smooth point",
+        "tangent continuity",
+        "curvature continuity",
+        "g1",
+        "g2",
+        "c1",
+        "poly-bezier"
+      ],
+      "needs": [
+        "curve-four"
+      ],
+      "guess": {
+        "ask": "Two curves meet without a corner. Is the joint then as smooth as the rest?",
+        "options": [
+          "Yes, no corner means smooth",
+          "Not always: how much they bend can jump there",
+          "Yes, if both curves are equally long"
+        ],
+        "right": 1,
+        "then": "The direction can fit and the bend still jump, for example from a wide curve into a narrow one. Reflections show it."
+      },
+      "move": {
+        "visual": "programming-curve-join",
+        "say": "Two curves meet at the point in the middle. The teeth are long where a curve bends much. Pull the handle of the [b:right curve].",
+        "tasks": [
+          {
+            "check": "line",
+            "ask": "Turn the handle until the corner is gone.",
+            "done": "Both handles now lie in one line, so both curves have the same direction at the joint."
+          },
+          {
+            "check": "same",
+            "ask": "Keep it in line, and make both handles 60 long.",
+            "done": "The handles match, but the radius at the joint still jumps, from 150 to 67. So do the teeth."
+          },
+          {
+            "check": "bend",
+            "ask": "Keep it in line, and find the length where both radii are equal.",
+            "done": "At 90 both radii are 150. The teeth meet at one height: no corner, and no jump in the bend."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A long shape is made of several curves, one after the other. A joint can be smooth in several degrees. The **direction** is the same when both handles lie in one line with the joint. That takes away the corner.",
+          "The **bend** is the next step. At each place a circle fits the curve best, and the smaller its radius, the more the curve bends. If that jumps, a shiny surface shows it: reflections get a kink there."
+        ],
+        "formula": [
+          "\\text{bend} = \\frac{2}{3} \\cdot \\frac{h}{a^2}",
+          "r = \\frac{1}{\\text{bend}}"
+        ],
+        "terms": [
+          [
+            "a",
+            "The length of the handle at the joint"
+          ],
+          [
+            "h",
+            "How far the curve's other handle is from the line of this one"
+          ],
+          [
+            "G1, G2",
+            "The usual names. G1: the same direction. G2: the same bend too"
+          ]
+        ],
+        "more": [
+          "In the drawing, the left curve has a = 60 and h = 36: 2/3 · 36 ÷ 3600 = 1/150, so r = 150. The right one has h = 81 when its handle is in line, and with a = 90 that is 2/3 · 81 ÷ 8100 = 1/150 too.",
+          "The teeth stand at right angles to the curve, on the outer side of the bend. Very long ones are cut off here. Handles of the same length in one line also give the same speed when t runs on evenly, which matters for motion, not for the shape."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "The handle at the end of a Bézier curve is a = 20 long, and the other handle is h = 12 away from its line. The bend is 2/3 · h ÷ a². What is the radius there?",
+          "number": 50,
+          "hint": "First 2/3 of 12, then divide by 400. The radius is 1 divided by the bend.",
+          "why": "8 ÷ 400 = 1/50, so the radius is 50."
+        },
+        {
+          "ask": "A handle is made twice as long, in the same direction. The curve's other handle stays. How does the bend at its end change?",
+          "options": [
+            "It becomes half as much",
+            "It becomes a quarter",
+            "It becomes twice as much"
+          ],
+          "right": 1,
+          "why": [
+            "The length counts squared.",
+            "The bend is divided by a², and 2² = 4.",
+            "A longer handle makes the curve leave straighter, not more bent."
+          ]
+        },
+        {
+          "ask": "The side of a car has two surfaces that meet in the same direction, but their bend jumps. How can that be seen?",
+          "options": [
+            "As a corner that one can feel",
+            "As a gap between them",
+            "The reflections get a kink at the joint"
+          ],
+          "right": 2,
+          "why": [
+            "With the same direction there is no corner.",
+            "They meet, so there is no gap.",
+            "A reflection follows the direction of the surface, and that suddenly begins to change at another rate."
+          ]
+        },
+        {
+          "ask": "What is enough to avoid a corner where two Bézier curves meet?",
+          "options": [
+            "The joint and the handles next to it lie in one line, one on each side",
+            "Both handles next to the joint are equally long",
+            "Both curves are equally long"
+          ],
+          "right": 0,
+          "why": [
+            "Then both curves have the same direction there.",
+            "Equally long handles can still point in different directions.",
+            "The length of a curve says nothing about its direction at the end."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The handle at the end of a Bézier curve is a = 10 long, and the other handle is h = 6 away from its line. The bend is 2/3 · h ÷ a². What is the radius there?",
+          "number": 25,
+          "hint": "First 2/3 of 6, then divide by 100.",
+          "why": "4 ÷ 100 = 1/25, so the radius is 25."
+        },
+        {
+          "ask": "The bend at the end of a Bézier curve is 2/3 · h ÷ a². For one curve, h is 4 times as large as for its neighbor. How many times as long must its handle a be, for the same bend?",
+          "number": 2,
+          "hint": "a counts squared.",
+          "why": "4 ÷ 2² = 1, so twice as long."
+        },
+        {
+          "ask": "A curve arrives at a joint going up at an angle of 30°. At which angle must the next curve leave, so that there is no corner? In degrees.",
+          "number": 30,
+          "unit": "°",
+          "hint": "The direction doesn't change at the joint.",
+          "why": "The same direction: 30°."
+        },
+        {
+          "ask": "A railway goes from a straight line directly into a circle, without a corner. What do the passengers feel at the joint?",
+          "options": [
+            "Nothing, because there is no corner",
+            "A sudden push to the side",
+            "The train gets slower"
+          ],
+          "right": 1,
+          "why": [
+            "The direction fits, but the bend jumps from 0.",
+            "The bend jumps, and with it the sideways force. So many tracks have a curve between that begins straight and bends more and more.",
+            "A curve slows a train a little, but that isn't what is felt at the joint."
+          ]
+        },
+        {
+          "ask": "You want a sharp tip between two curves, as at the top of a heart. What do you do with the two handles at the joint?",
+          "options": [
+            "Let them point in different directions, not in one line",
+            "Make both equally long",
+            "Put them in one line, one on each side"
+          ],
+          "right": 0,
+          "why": [
+            "Then the direction jumps, and that is a corner.",
+            "The length doesn't decide about a corner.",
+            "That makes the joint smooth."
+          ]
+        },
+        {
+          "ask": "What does a curvature comb, a row of teeth on a curve, show by the length of its teeth?",
+          "options": [
+            "How long the curve is",
+            "How steep the curve is",
+            "How much the curve bends at each place"
+          ],
+          "right": 2,
+          "why": [
+            "The teeth stand for single places, not for the whole.",
+            "A steep straight line has teeth of length 0.",
+            "A jump from one tooth to the next is a jump in the bend."
+          ]
+        }
+      ],
+      "keep": "Handles in one line take away the corner. The joint is hard to see when the bend fits too.",
+      "sources": [
+        "Sederberg: Computer Aided Geometric Design, course notes, Brigham Young University, 2.9.3 (bend at the end of a curve), 2.10 (G1 and G2, reflections, railroads), 2.11 (curvature combs)",
+        "C.-K. Shene, CS3621 Introduction to Computing with Geometry, notes: Derivatives of a Bézier Curve (joining two curves)"
+      ]
+    },
+    {
+      "id": "letter-outline",
+      "title": "A letter is an outline",
+      "about": "Pull a letter larger, then fill it with pixels",
+      "minutes": 5,
+      "plain": "Outline fonts",
+      "also": [
+        "truetype",
+        "opentype",
+        "font file",
+        "glyph",
+        "units per em",
+        "font hinting",
+        "anti-aliasing",
+        "antialiasing",
+        "vector font"
+      ],
+      "needs": [
+        "curve-four"
+      ],
+      "guess": {
+        "ask": "A font shows the letter n at 12 pixels and at 300. What does an ordinary font file hold for it?",
+        "options": [
+          "A picture for each size",
+          "One outline, made of points and curves",
+          "One very large picture that is made smaller"
+        ],
+        "right": 1,
+        "then": "The font keeps points and curves once. For each size their numbers are multiplied, and then pixels are made."
+      },
+      "move": {
+        "visual": "programming-letter-outline",
+        "say": "This n is 20 points: [c:12 on the outline], [a:8 handles] beside it. Pull the letter at its corner.",
+        "tasks": [
+          {
+            "check": "twice",
+            "ask": "Make the type 40 pixels in size.",
+            "done": "The same 20 points. Each number from the font is multiplied by 40 ÷ 1000 now."
+          },
+          {
+            "check": "uneven",
+            "ask": "With \"Yes or no\", find a size where one stem is painted wider than the other.",
+            "done": "In the font both stems are 90 units wide. But one of them covers one more pixel center."
+          },
+          {
+            "check": "shades",
+            "ask": "Keep a size with uneven stems, and fill the pixels in shades.",
+            "done": "A pixel now gets as much color as the part of it that is covered. So both stems have the same weight."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A font keeps an **outline** for each letter: points, with straight lines and [[curve-four|Bézier curves]] between them. Their numbers are whole **units**. Here 1000 units are the size of the type. Each size comes from the same points, by one multiplication.",
+          "The pixels come last. The simplest way asks for each pixel's center, as with [[tri-inside|triangles]]. At small sizes a stem is then one pixel wide here and two there, by chance. Shades help, and so do small corrections to the outline."
+        ],
+        "formula": "x_\\text{pixels} = x \\cdot \\frac{\\text{size}}{1000}",
+        "terms": [
+          [
+            "Stem",
+            "An upright stroke of a letter"
+          ],
+          [
+            "Size",
+            "How many pixels the 1000 units are"
+          ],
+          [
+            "Hinting",
+            "Moving the points of a small letter a little, so that its stems fit the pixels"
+          ]
+        ],
+        "more": [
+          "The letter is drawn for this lesson. How many units the size has is up to the font: 1000 and 2048 are common. TrueType outlines have curves with one handle, others have two, as here.",
+          "The grid is enlarged: each square is one pixel. Some fonts hold pictures too, as for emoji in color."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a font with 1000 units, a point is at x = 600. The type is 20 pixels in size. At how many pixels is the point?",
+          "number": 12,
+          "unit": "px",
+          "hint": "600 · 20 ÷ 1000.",
+          "why": "12 000 ÷ 1000 = 12."
+        },
+        {
+          "ask": "The same letter is stored once in an outline font and shown at 10 and at 100 pixels. What needs more room in the font file?",
+          "options": [
+            "Neither: both come from the same points",
+            "The large letter",
+            "The small one, because it needs more care"
+          ],
+          "right": 0,
+          "why": [
+            "Only the multiplication is different.",
+            "It fills more pixels on the screen, but not in the file.",
+            "Corrections for small sizes may be in the file too, but not as another letter."
+          ]
+        },
+        {
+          "ask": "In small type without shades, one stem of an m is 2 pixels wide and the other two are 1, though all are equal in the font. Why?",
+          "options": [
+            "The font has a mistake",
+            "The screen is turned a little",
+            "The stems lie differently on the grid of pixels"
+          ],
+          "right": 2,
+          "why": [
+            "In the font the three have the same width.",
+            "The grid is straight. The stems only begin at other places between two centers.",
+            "A stem 1.4 pixels wide covers one center or two, depending on where it begins."
+          ]
+        },
+        {
+          "ask": "A stroke of a letter is 50 units wide, in a font with 1000 units. At which size in pixels is it exactly 1 pixel wide?",
+          "number": 20,
+          "unit": "px",
+          "hint": "50 times the size, divided by 1000, is 1.",
+          "why": "1000 ÷ 50 = 20."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "In a font with 1000 units, a stem is 80 units wide. The type is 25 pixels in size. How many pixels wide is the stem?",
+          "number": 2,
+          "unit": "px",
+          "hint": "80 · 25 ÷ 1000.",
+          "why": "2000 ÷ 1000 = 2."
+        },
+        {
+          "ask": "A font has 2048 units for its size. A stem is 256 units wide. How many pixels wide is it in type of 16 pixels?",
+          "number": 2,
+          "unit": "px",
+          "hint": "256 is an eighth of 2048.",
+          "why": "An eighth of 16 is 2."
+        },
+        {
+          "ask": "A letter in type of 12 pixels is 7 pixels wide. How many pixels wide is it in type of 36 pixels, without corrections for the grid?",
+          "number": 21,
+          "unit": "px",
+          "hint": "The size is 3 times as large.",
+          "why": "7 · 3 = 21."
+        },
+        {
+          "ask": "A pixel at the edge of a letter is covered to one quarter. The letter is black on white, and it is filled in shades. What color does the pixel get?",
+          "options": [
+            "Black",
+            "A light gray",
+            "White"
+          ],
+          "right": 1,
+          "why": [
+            "Only if it is covered all over.",
+            "A quarter of the way from white to black. How it is mixed exactly differs between programs.",
+            "That would be right if it wasn't covered at all."
+          ]
+        },
+        {
+          "ask": "What does hinting do?",
+          "options": [
+            "It fits a small letter to the grid of pixels",
+            "It guesses the next word",
+            "It replaces the outline by a picture"
+          ],
+          "right": 0,
+          "why": [
+            "It moves some points a little, so that equal stems come out equal.",
+            "That is done by a keyboard, not a font.",
+            "It is still an outline. The pixels are made from it afterward."
+          ]
+        },
+        {
+          "ask": "Why is a photo blurred when made ten times as large, but a letter from an outline font is not?",
+          "options": [
+            "Letters have fewer colors",
+            "The letter's edge is worked out anew for each size",
+            "Letters are stored with more pixels"
+          ],
+          "right": 1,
+          "why": [
+            "A photo of a black letter gets blurred or jagged all the same.",
+            "A photo has only the pixels it was taken with.",
+            "An outline has no pixels at all."
+          ]
+        }
+      ],
+      "keep": "An ordinary font keeps points and curves, not pixels. One multiplication gives every size, and the pixels come last.",
+      "sources": [
+        "OpenType specification: TrueType fundamentals (units, scaling a glyph, grid-fitting, scan converter)",
+        "OpenType specification: glyf table"
+      ]
+    },
+    {
+      "id": "letter-inside",
+      "title": "Inside or outside?",
+      "about": "Send a ray through a Q and count the outlines it crosses",
+      "minutes": 5,
+      "plain": "Nonzero and even-odd fill rules",
+      "also": [
+        "fill rule",
+        "winding number",
+        "nonzero",
+        "non-zero winding",
+        "evenodd",
+        "even-odd rule",
+        "point in polygon",
+        "svg fill-rule"
+      ],
+      "needs": [
+        "letter-outline"
+      ],
+      "guess": {
+        "ask": "An O is made of two outlines, one inside the other. What tells a computer that the middle stays empty?",
+        "options": [
+          "A note in the font: \"hole here\"",
+          "The smaller outline is always empty",
+          "The outlines around the middle are counted"
+        ],
+        "right": 2,
+        "then": "Fonts count each outline with its direction. The inner one runs the other way, so in the middle the sum is 0."
+      },
+      "move": {
+        "visual": "programming-letter-inside",
+        "say": "This Q is three outlines with directions. A ray goes from the point to the right. An outline that goes down across it counts [d:+1], one that goes up [c:−1]. Pull the point.",
+        "tasks": [
+          {
+            "check": "hole",
+            "ask": "Pull the point into the hole of the Q.",
+            "done": "For each +1 there is a −1. The sum is 0, so there is no ink."
+          },
+          {
+            "check": "overlap",
+            "ask": "Pull it to where the tail lies over the ring.",
+            "done": "Two outlines go round this place the same way. The sum is 2. That isn't 0, so there is ink."
+          },
+          {
+            "check": "odd",
+            "ask": "Leave it there. Choose \"Ink if odd\".",
+            "done": "The number of crossings is even here, so this rule leaves an empty patch where tail and ring overlap."
+          },
+          {
+            "check": "turned",
+            "ask": "Choose \"Ink if not 0\" and let the inner outline turn right. Then look into the hole.",
+            "done": "Both ring outlines run the same way now. The sum in the hole is 2, and the hole is filled."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "To see whether a place is inside, send a ray from it in any direction and look at what it crosses. With **nonzero**, each outline counts +1 or −1 by its direction, and there is ink where the sum isn't 0. The sum is called the **winding number**.",
+          "With **even-odd**, only the number of crossings counts: odd is inside. Then the direction doesn't matter, but parts that overlap leave gaps.",
+          "TrueType fonts use the first rule. So a tail can lie over a ring, and the outline of a hole has to run the other way round. Pictures in the SVG format can choose between both."
+        ],
+        "formula": "\\d{1} - \\c{1} + \\d{1} = 1 \\ne 0",
+        "terms": [
+          [
+            "Winding number",
+            "How many times the outlines go round a place: one way +1, the other way −1"
+          ]
+        ],
+        "more": [
+          "The direction of the ray doesn't change the result. Which way counts +1 doesn't matter for this rule either, because only 0 or not 0 is asked. Here an outline that runs clockwise counts +1.",
+          "The letter is drawn for this lesson, and its round outlines are made of 72 short straight lines."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A ray from a place crosses outlines that count +1, +1 and −1. What is the winding number?",
+          "number": 1,
+          "hint": "Add them up.",
+          "why": "1 + 1 − 1 = 1. It isn't 0, so with the nonzero rule there is ink."
+        },
+        {
+          "ask": "The outlines of an O both run clockwise, and it is filled with the nonzero rule. What is seen?",
+          "options": [
+            "An O with its hole",
+            "A filled disk without a hole",
+            "Only the hole is filled"
+          ],
+          "right": 1,
+          "why": [
+            "For that, the inner outline has to run the other way.",
+            "In the middle the sum is 2, and that isn't 0.",
+            "In the ring the sum is 1, so there is ink too."
+          ]
+        },
+        {
+          "ask": "A star with five points is drawn in one stroke, without lifting the pen. The line goes round its middle twice, the same way. Where do the two fill rules differ?",
+          "options": [
+            "In the middle: nonzero fills it, even-odd leaves it empty",
+            "In the points: only nonzero fills them",
+            "Nowhere: both fill all of it"
+          ],
+          "right": 0,
+          "why": [
+            "The winding number there is 2: not 0, but even.",
+            "In the points it is 1, which is not 0 and also odd.",
+            "In the middle 2 is not 0, but it is even."
+          ]
+        },
+        {
+          "ask": "A ray from a place crosses 4 outlines, and the winding number is 2. Is there ink?",
+          "options": [
+            "With both rules",
+            "With neither rule",
+            "With nonzero yes, with even-odd no"
+          ],
+          "right": 2,
+          "why": [
+            "4 is even, so even-odd says no.",
+            "2 isn't 0, so nonzero says yes.",
+            "2 isn't 0, and 4 is even."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A ray from a place crosses outlines that count +1, −1, −1 and +1. What is the winding number?",
+          "number": 0,
+          "hint": "Add them up.",
+          "why": "They cancel out. With the nonzero rule there is no ink."
+        },
+        {
+          "ask": "Three circles lie one inside the other, and all run clockwise, each counting +1. What is the winding number in the innermost one?",
+          "number": 3,
+          "hint": "How many outlines does a ray from there cross?",
+          "why": "1 + 1 + 1 = 3."
+        },
+        {
+          "ask": "Three circles lie one inside the other. They make an outer ring, a middle ring and an inner disk. How many of these three parts are filled with the even-odd rule?",
+          "number": 2,
+          "hint": "How many lines does a ray cross from each part?",
+          "why": "From the outer ring 1, from the middle ring 2, from the disk 3. 1 and 3 are odd."
+        },
+        {
+          "ask": "How many separate outlines does a capital B have, drawn in the usual way without overlaps?",
+          "number": 3,
+          "hint": "The outer edge, and one for each hole.",
+          "why": "One around the letter and two for its holes."
+        },
+        {
+          "ask": "You test one place with a ray to the right, and then with a ray upward. Can the winding numbers differ?",
+          "options": [
+            "Yes, a ray upward crosses other lines",
+            "No, both give the same number",
+            "Yes, upward it gets the other sign"
+          ],
+          "right": 1,
+          "why": [
+            "It crosses other lines, but the sum is the same.",
+            "The sum says how many times the outlines go round the place, and no ray changes that.",
+            "What counts is the way round, clockwise or not, and that is the same seen from every ray."
+          ]
+        },
+        {
+          "ask": "A plus sign is made of two bars that lie over each other. It is filled with the even-odd rule. What does it look like?",
+          "options": [
+            "As usual",
+            "Nothing is filled",
+            "With an empty square in its middle"
+          ],
+          "right": 2,
+          "why": [
+            "For that the overlap would have to be filled too.",
+            "The four arms are in one bar only, so they are filled.",
+            "There a ray crosses an even number of lines."
+          ]
+        }
+      ],
+      "keep": "Count the outlines around a place, each with its direction. If the sum isn't 0, there is ink.",
+      "sources": [
+        "OpenType specification: TrueType fundamentals (the scan converter, winding number)",
+        "W3C, Scalable Vector Graphics (SVG) 2: Painting, the fill-rule property"
+      ]
+    },
+    {
+      "id": "letter-spaces",
+      "title": "The spaces between letters",
+      "about": "Pull a V nearer to an A until the white is even",
+      "minutes": 4,
+      "plain": "Kerning and tracking",
+      "also": [
+        "kerning",
+        "tracking",
+        "letter-spacing",
+        "letter spacing",
+        "advance width",
+        "side bearing",
+        "typography",
+        "gpos"
+      ],
+      "needs": [
+        "letter-outline"
+      ],
+      "guess": {
+        "ask": "All letters of a word have the same small room on both sides. Will the spaces look the same?",
+        "options": [
+          "Yes, equal distances look equal",
+          "No, slanted letters such as A and V leave more white",
+          "No, letters at the end of a word look wider"
+        ],
+        "right": 1,
+        "then": "Between A and V two slants run side by side, and the white there is larger than between straight letters."
+      },
+      "move": {
+        "visual": "programming-letter-spaces",
+        "say": "The dashed boxes stand side by side, but A and V leave more white, as designers call the empty space. The bars show its mean width. Pull the V.",
+        "tasks": [
+          {
+            "check": "even",
+            "ask": "Pull the V until all three bars are equally high.",
+            "done": "The boxes overlap now, and the white is even. A font keeps such a number for the pair A V, here −65 units."
+          },
+          {
+            "check": "all",
+            "ask": "Give every letter at least 50 units more space.",
+            "done": "All three whites grew by the same amount, so they are still even. The −65 stays."
+          },
+          {
+            "check": "without",
+            "ask": "With the extra space, pull the V back to 0.",
+            "done": "The white between A and V stands out again. Space for all letters can't replace the number for one pair."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "In a font each letter has a **width** that includes some room on both sides. A program sets one letter, goes on by its width, and sets the next.",
+          "For pairs such as A V that leaves too much white. So many fonts have a list of pairs, each with a number of units to go back or forward. This is **kerning**. Extra space for all letters alike is called **tracking**, and comes on top."
+        ],
+        "formula": "x_\\text{next} = x + w + \\b{k} + \\a{s}",
+        "terms": [
+          [
+            "w",
+            "The width of the letter, with its room on both sides"
+          ],
+          [
+            "k",
+            "Kerning: for this pair only, often below 0"
+          ],
+          [
+            "s",
+            "Tracking: the same after every letter"
+          ]
+        ],
+        "more": [
+          "The bars show the mean width of the white between two letters, from foot to top, in units of which 1000 are the size of the type. It is a measure chosen for this lesson. The holes inside letters aren't counted.",
+          "Designers of type decide by eye, pair by pair, and may choose another number. These letters were drawn for this lesson."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a font with 1000 units, the kerning of a pair is −65. The type is 20 pixels in size. How many pixels nearer does the second letter move?",
+          "number": 1.3,
+          "unit": "px",
+          "hint": "65 · 20 ÷ 1000.",
+          "why": "1300 ÷ 1000 = 1.3."
+        },
+        {
+          "ask": "An A and a V are each 700 units wide, and their kerning is −80. How many units is the pair AV wide?",
+          "number": 1320,
+          "hint": "Both widths, and then 80 less.",
+          "why": "700 + 700 − 80 = 1320."
+        },
+        {
+          "ask": "A headline in capitals looks too tight everywhere. What helps?",
+          "options": [
+            "Kerning for one pair",
+            "Tracking: the same extra space for all",
+            "A list of wider pairs for A and V"
+          ],
+          "right": 1,
+          "why": [
+            "That moves only this pair.",
+            "The whole line gets looser, and kerning still works.",
+            "The other letters would stay tight."
+          ]
+        },
+        {
+          "ask": "Why isn't the letter A made narrower in the font, so that it fits with V?",
+          "options": [
+            "Then A and H would be too close",
+            "A letter's width can't be changed",
+            "Then V would have to be taller"
+          ],
+          "right": 0,
+          "why": [
+            "The width counts beside every neighbor, and only some of them leave so much white.",
+            "The designer sets it. It is a number in the font.",
+            "The height has nothing to do with it."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Three letters are 600, 500 and 600 units wide. Between the second and the third, the kerning is −50. How many units wide are they together?",
+          "number": 1650,
+          "hint": "All widths, then the kerning.",
+          "why": "600 + 500 + 600 − 50 = 1650."
+        },
+        {
+          "ask": "A font has 2000 units for its size. A pair has a kerning of −120. How many pixels nearer does the second letter move, in type of 50 pixels?",
+          "number": 3,
+          "unit": "px",
+          "hint": "120 · 50 ÷ 2000.",
+          "why": "6000 ÷ 2000 = 3."
+        },
+        {
+          "ask": "A text has a tracking of +20 units. One pair in it has a kerning of −70. By how many units does the distance of this pair change in all? Less than 0 means nearer.",
+          "number": -50,
+          "hint": "Both are added.",
+          "why": "20 − 70 = −50."
+        },
+        {
+          "ask": "Which of these pairs of capitals is most likely to need kerning?",
+          "options": [
+            "H I",
+            "N M",
+            "L T"
+          ],
+          "right": 2,
+          "why": [
+            "Two straight stems side by side: the widths are made for that.",
+            "Both have straight stems at the sides.",
+            "Above the foot of the L and below the arm of the T there is a lot of white."
+          ]
+        },
+        {
+          "ask": "What does a kerning above 0 do?",
+          "options": [
+            "It moves the two letters apart",
+            "It moves them together",
+            "It makes both letters wider"
+          ],
+          "right": 0,
+          "why": [
+            "That is rarer, and helps where two letters would touch.",
+            "For that the number is below 0.",
+            "The letters stay as they are. Only the distance changes."
+          ]
+        },
+        {
+          "ask": "The boxes of an A and a V overlap after kerning. Is that a mistake?",
+          "options": [
+            "Yes, letters must not overlap",
+            "Yes, the V then covers the A",
+            "No, the letters don't touch"
+          ],
+          "right": 2,
+          "why": [
+            "Only the boxes do.",
+            "The V leans over the foot of the A, and white stays between them.",
+            "A box includes empty corners, and these can lie over each other."
+          ]
+        }
+      ],
+      "keep": "Letters look evenly spaced when the white between them is even, not when their boxes stand side by side.",
+      "sources": [
+        "OpenType specification: kern table (kerning pairs and values)",
+        "FontShop, Adventures in Space: Kerning",
+        "Wikipedia: Kerning (kerning and tracking, values of a font)"
+      ]
+    }
+  ]
+}
