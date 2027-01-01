@@ -1,0 +1,528 @@
+{
+  "id": "shader-start",
+  "title": "Shaders: a color for every pixel",
+  "about": "A small program that every pixel runs, and what a few lines of it can paint",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "shader-pixel",
+      "title": "One program for every pixel",
+      "about": "Run three lines of code with a fingertip",
+      "minutes": 4,
+      "guess": {
+        "ask": "A shader paints a sun on a screen of 2.5 million pixels. How often does its program run for one picture?",
+        "options": ["Once", "Twice: for the sky and for the sun", "2.5 million times"],
+        "right": 2,
+        "then": "Each pixel runs the whole program for itself. The graphics chip does very many of them at the same time."
+      },
+      "move": {
+        "visual": "programming-shader-pixel",
+        "say": "Most pixels of this picture are still covered. Move your finger over them: each one that you touch runs the three lines of code, with its own place `p`.",
+        "tasks": [
+          { "check": "find", "ask": "A sun is hidden here. Look at the distance d, and find a pixel that turns gold.", "done": "It is less than 50 from the sun's middle, so this pixel stops at the second line: [b:gold]." },
+          { "check": "all", "ask": "Let all 180 pixels run the program at once.", "done": "The same three lines for each, with no first pixel and no last. Only `p` is different." },
+          { "check": "edge", "ask": "Pull the number until the sun touches the upper edge.", "done": "You changed one number, and every pixel asked its question again." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **shader** is a program that is run for every pixel of a picture. It gets the place of the pixel, `p`, and gives back one color.",
+          "Other programs draw things: here a circle, there a line. In a shader each pixel asks: **what is at my place?** For a circle the question is how far it is to the middle.",
+          "A pixel knows nothing of the others. So none has to be first, and the **graphics chip** works on very many at once."
+        ],
+        "code": ["half4 main(float2 p) {", "    float d = distance(p, sun);", "    if (d < 50.0) return gold;", "    return sky;", "}"],
+        "terms": [
+          ["`distance(p, sun)`", "How far p is from the sun's middle"],
+          ["`float`, `float2`", "A number with a point, and two in one: `p.x` and `p.y`"],
+          ["`half4`", "Red, green, blue, and how opaque"]
+        ],
+        "more": ["`sun`, `gold` and `sky` were set before. This is AGSL, Android's shader language. Write 50.0, not 50: many of them don't mix whole numbers with others. GLSL has `vec2`, `vec4`, and the place in `gl_FragCoord`. WGSL has `vec2f` and `vec4f`."]
+      },
+      "questions": [
+        {
+          "ask": "The middle of the sun is at (100, 100). Which color does the pixel at (130, 140) get?",
+          "code": ["float d = distance(p, sun);", "if (d < 50.0) return gold;", "return sky;"],
+          "options": ["sky", "gold", "Half of each"],
+          "right": 0,
+          "why": ["It is 30 across and 40 down from the middle: d = √(900 + 1600) = 50. And 50 is not less than 50.", "Work out d: 30 across and 40 down.", "The program gives back one color, either one or the other."]
+        },
+        {
+          "ask": "A shader paints a picture of 100 × 50 pixels, 30 times a second. How many times does its program run in one second?",
+          "number": 150000,
+          "hint": "How many pixels are there? Each runs the program once for each picture.",
+          "why": "100 × 50 = 5000 pixels, and 5000 × 30 = 150,000."
+        },
+        {
+          "ask": "Somebody wants each pixel to take the color that its left neighbor has worked out, a little darker. Why doesn't that work in a shader?",
+          "options": ["Pixels are counted from the right", "Each pixel runs by itself, maybe at the same moment", "Colors can't be made darker in a shader"],
+          "right": 1,
+          "why": ["They are counted from the left. But that isn't the reason.", "The neighbor may not be done yet. A pixel has only its own place, and works everything out from that.", "They can: multiply the color by 0.9, for example."]
+        },
+        {
+          "ask": "What does the pixel at p = (40, 120) give back?",
+          "code": ["if (p.y < 100.0) return sky;", "if (p.y < 150.0) return beach;", "return sea;"],
+          "options": ["sky", "beach", "sea"],
+          "right": 1,
+          "fixed": true,
+          "why": ["40 is its x. The code asks for y.", "120 is not less than 100, so it goes on. It is less than 150, so it stops at the second line.", "It stops at the second line already, since 120 is less than 150."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The sun is at (200, 100). A pixel is at (140, 180). What is its `distance(p, sun)`?",
+          "number": 100,
+          "hint": "How far is it across, and how far down? Then use Pythagoras.",
+          "why": "60 across and 80 down: √(3600 + 6400) = √10,000 = 100."
+        },
+        {
+          "ask": "A screen is 1080 pixels wide and 2400 high. How many million times does a shader run for one picture? Round to one decimal.",
+          "number": 2.6,
+          "within": 0.01,
+          "unit": "million",
+          "hint": "1080 × 2400, then divide by a million.",
+          "why": "1080 × 2400 = 2,592,000, about 2.6 million."
+        },
+        {
+          "ask": "In `if (d < 40.0) return gold;` the 40 becomes 80. About how many times as many pixels are gold now?",
+          "number": 4,
+          "hint": "The circle is twice as wide, and twice as high.",
+          "why": "The area of a circle grows with the square of its radius: 2 × 2 = 4."
+        },
+        {
+          "ask": "The picture is 300 pixels wide. What does it look like?",
+          "code": ["if (p.x < 200.0) return blue;", "return red;"],
+          "options": ["Two thirds blue, on the left", "Two thirds blue, at the top", "Two thirds red, on the left"],
+          "right": 0,
+          "why": ["x is counted from the left edge, and 200 of 300 are two thirds.", "x goes across. The top would be a question about `p.y`.", "Pixels with an x below 200 are on the left, and they give back blue."]
+        },
+        {
+          "ask": "Why can a graphics chip work on a great many pixels at the same time?",
+          "options": ["It guesses most of them from a few", "It paints only what has changed", "No pixel has to wait for the result of another"],
+          "right": 2,
+          "why": ["It works out every one of them.", "Here it works out all of them again for each picture.", "Each pixel needs only its own place, so they can be shared out to many small processors."]
+        },
+        {
+          "ask": "A pixel at (50, 20) should be the last one inside a circle around (50, 80), so that the circle reaches up to it. What is the circle's radius?",
+          "number": 60,
+          "hint": "The two have the same x.",
+          "why": "They are at the same x, so the distance is 80 − 20 = 60."
+        }
+      ],
+      "keep": "A shader doesn't draw things. Every pixel asks what is at its own place.",
+      "sources": ["Android Developers, Using AGSL in your Android app, and AGSL Quick Reference", "The Book of Shaders, by Patricio Gonzalez Vivo and Jen Lowe: What is a shader?"]
+    },
+    {
+      "id": "shader-place",
+      "title": "A place becomes a color",
+      "about": "Put x and y into red, green and blue",
+      "minutes": 4,
+      "guess": {
+        "ask": "The further right, the more red a pixel is. The further down, the more green. What is in the lower right corner?",
+        "options": ["Yellow", "Brown", "Black"],
+        "right": 0,
+        "then": "Red and green are both full there. Red light and green light together are yellow."
+      },
+      "move": {
+        "visual": "programming-shader-place",
+        "say": "`uv` is the place of a pixel, from 0 to 1 in both directions. Three lines say how much [c:red], [d:green] and [a:blue] it gets. Move the ring, and pull what stands in the lines.",
+        "tasks": [
+          { "check": "yellow", "ask": "Move the ring to where the picture is pure yellow.", "done": "uv is (1, 1), so the color is (1, 1, 0): red and green, no blue." },
+          { "check": "gray", "ask": "Turn it gray: a smooth change from black to white.", "done": "With three equal numbers it is gray. All 0 is black, all 1 is white." },
+          { "check": "two", "ask": "Make it blue on the left, red on the right, without green.", "done": "`1.0 - uv.x` is the other way round: 1 on the left, 0 on the right." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A color is three numbers from 0 to 1: how bright the [c:red], the [d:green] and the [a:blue] light of a pixel are. A place is two numbers. So a place can be turned into a color directly.",
+          "First the place is divided by the size of the picture. Then it runs from 0 to 1 on every screen, however many pixels it has. This is often called **uv**."
+        ],
+        "code": ["float2 uv = p / size;", "half red   = uv.x;", "half green = uv.y;", "half blue  = 0.0;", "return half4(red, green, blue, 1.0);"],
+        "terms": [
+          ["`p / size`", "Divides both numbers: x by the width, y by the height"],
+          ["`1.0 - uv.x`", "The same change, the other way round"],
+          ["`half`", "A number that is less exact than a `float`. For a color that is enough"]
+        ],
+        "more": ["People who write shaders do this to look inside them. A shader can't print a number, so they give it back as a color: what is brighter is larger. In AGSL, y goes down, as on the screen. In GLSL on the web it goes up, so the same lines give a picture that is upside down."]
+      },
+      "questions": [
+        {
+          "ask": "A picture is 200 wide and 100 high. What is the red of the pixel at p = (50, 80)?",
+          "code": ["float2 uv = p / size;", "half red = uv.x;"],
+          "number": 0.25,
+          "hint": "Only x counts here. Divide it by the width.",
+          "why": "uv.x = 50 ÷ 200 = 0.25."
+        },
+        {
+          "ask": "Which color is this?",
+          "code": ["return half4(0.0, 1.0, 1.0, 1.0);"],
+          "options": ["A light blue-green (cyan)", "Yellow", "Pink (magenta)", "White"],
+          "right": 0,
+          "why": ["No red, full green and full blue.", "Yellow is red and green: (1, 1, 0).", "That is red and blue: (1, 0, 1).", "White needs all three, and red is 0 here. The last number only says that it is opaque."]
+        },
+        {
+          "ask": "A picture should be black at its lower edge and white at its upper edge. What goes into all three colors?",
+          "options": ["`uv.y`", "`1.0 - uv.y`", "`1.0 - uv.x`"],
+          "right": 1,
+          "why": ["y grows downward, so that would be white at the bottom.", "At the top y is 0 and this is 1, white. At the bottom it is 0, black.", "x goes across. That is white on the left and black on the right."]
+        },
+        {
+          "ask": "Why is the place divided by the size of the picture first?",
+          "options": ["So that the program runs for fewer pixels", "Because a shader can't work with numbers above 1", "So that it runs from 0 to 1 on every screen"],
+          "right": 2,
+          "why": ["It runs for each pixel all the same.", "It can. Only a color above 1 gets no brighter.", "Then 0.5 is the middle, on a small screen and on a large one."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A picture is 400 wide and 200 high. What is `uv.y` of the pixel at p = (100, 150)?",
+          "number": 0.75,
+          "hint": "Divide y by the height.",
+          "why": "150 ÷ 200 = 0.75."
+        },
+        {
+          "ask": "A picture is 300 wide. At which `p.x` does this give exactly 0.8?",
+          "code": ["half red = 1.0 - p.x / 300.0;"],
+          "number": 60,
+          "hint": "What must p.x / 300 be, so that 1 minus it is 0.8?",
+          "why": "p.x / 300 must be 0.2, and 0.2 × 300 = 60."
+        },
+        {
+          "ask": "Somebody writes `half red = 2.0 * uv.x;`. From which uv.x on is red full and gets no brighter?",
+          "number": 0.5,
+          "hint": "A color is full at 1.",
+          "why": "2 × 0.5 = 1. All pixels further right get more than 1, which is shown as 1."
+        },
+        {
+          "ask": "What does the picture look like?",
+          "code": ["half g = uv.y;", "return half4(g, g, g, 1.0);"],
+          "options": ["Green, brighter toward the bottom", "Gray, from black at the top to white at the bottom", "Gray, from black on the left to white on the right"],
+          "right": 1,
+          "why": ["The same number goes into red, green and blue. That has no color.", "Three equal numbers are a gray, and y grows downward.", "For that it would have to be uv.x."]
+        },
+        {
+          "ask": "A shader gives a wrong picture. You want to know how large its variable `d` is at each pixel. What helps?",
+          "options": ["Give d back as a brightness, and look", "Print d for every pixel", "Run the program for one pixel only"],
+          "right": 0,
+          "why": ["`half4(d, d, d, 1.0)` shows it everywhere at once: bright is large. Divide it first if it goes above 1.", "A shader can't print, and there would be millions of lines.", "The chip runs it for all of them, and it can only answer with a color."]
+        },
+        {
+          "ask": "Which corner of this picture is blue, and nothing but blue?",
+          "code": ["return half4(uv.x, uv.y, 1.0, 1.0);"],
+          "options": ["Lower right", "Upper left", "Upper right"],
+          "right": 1,
+          "why": ["There red, green and blue are all 1: white.", "uv is (0, 0) there, so red and green are 0, and blue is 1.", "There red is 1 too, which gives a pink."]
+        }
+      ],
+      "keep": "Divide the place by the size: two numbers from 0 to 1, ready to be a color.",
+      "sources": ["Android Developers, AGSL Quick Reference", "The Book of Shaders: Uniforms (gl_FragCoord), and Colors"]
+    },
+    {
+      "id": "shader-edge",
+      "title": "Hard edges and soft ones",
+      "about": "mix and smoothstep, pulled at both ends",
+      "minutes": 5,
+      "guess": {
+        "ask": "`mix(blue, gold, t)` is blue at t = 0 and gold at t = 1. What is it at t = 0.25?",
+        "options": ["Gold with a little blue", "Blue with a little gold", "Half of each"],
+        "right": 1,
+        "then": "t is the share of the second color: a quarter gold, three quarters blue."
+      },
+      "move": {
+        "visual": "programming-shader-edge",
+        "say": "Pull the two ends of the edge. The curve says how much [b:gold] is in each place of the strip above it: none at t = 0, and nothing but gold at t = 1.",
+        "tasks": [
+          { "check": "hard", "ask": "Make the edge as hard as it goes.", "done": "Outlines are drawn so, with an edge about one pixel wide." },
+          { "check": "wide", "ask": "Let the change go over the whole strip.", "done": "The same code. Only its two numbers are different." },
+          { "check": "half", "ask": "Make the edge 100 wide or more, with half of each color at the dashed line.", "done": "The line is in the middle between the two ends: t is 0.5." }
+        ]
+      },
+      "name": {
+        "text": [
+          "`smoothstep(a, b, x)` turns a place into a share `t`. Before [a:a] it is 0, after [b:b] it is 1, and in between it rises in a soft curve. `mix` makes a color from that share.",
+          "First it works out how far x has come on its way from a to b: that is u. Then it bends the straight line, so that it starts and ends level. So the eye sees no kink."
+        ],
+        "formula": ["u = \\frac{x - \\a{a}}{\\b{b} - \\a{a}}", "t = u \\cdot u \\cdot (3 - 2u)"],
+        "terms": [
+          ["`mix(A, B, t)`", "A · (1 − t) + B · t, for each of the numbers in a color"],
+          ["`smoothstep`", "From 0 to 1, soft at both ends"],
+          ["`clamp(t, 0.0, 1.0)`", "Keeps t from going below 0 or above 1"]
+        ],
+        "more": ["With a = 40, b = 200 and x = 80, u is 40 ÷ 160 = 0.25, and t = 0.25 × 0.25 × 2.5 ≈ 0.16. Straight would be 0.25. Always give smoothstep the smaller number first: the other way round its result isn't defined."]
+      },
+      "questions": [
+        {
+          "ask": "What is `mix(10.0, 30.0, 0.25)`?",
+          "number": 15,
+          "hint": "Go a quarter of the way from 10 to 30.",
+          "why": "From 10 to 30 it is 20, and a quarter of that is 5. Or: 10 × 0.75 + 30 × 0.25 = 15."
+        },
+        {
+          "ask": "What is `smoothstep(100.0, 300.0, 200.0)`?",
+          "number": 0.5,
+          "hint": "How far is 200 on the way from 100 to 300?",
+          "why": "200 is halfway, so u = 0.5, and t = 0.5 × 0.5 × (3 − 1) = 0.5. In the middle the bent curve meets the straight one."
+        },
+        {
+          "ask": "A circle has an ugly outline like a staircase. Which change in the code helps?",
+          "options": ["A soft edge, about one pixel wide", "Make the circle larger, so that the steps are smaller", "Use a brighter color"],
+          "right": 0,
+          "why": ["Then a pixel that is only partly covered gets a part of the color. This is called antialiasing.", "The steps stay as large as a pixel, however large the circle is.", "That makes the steps easier to see."]
+        },
+        {
+          "ask": "At u = 0.1, is the smooth curve above or below the straight one?",
+          "options": ["Above", "Below", "At the same height"],
+          "right": 1,
+          "fixed": true,
+          "why": ["It starts level, so at first it stays behind.", "0.1 × 0.1 × 2.8 = 0.028, and the straight one is at 0.1.", "They meet at 0, at 0.5 and at 1."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is `mix(50.0, 200.0, 0.4)`?",
+          "number": 110,
+          "hint": "How far is it from 50 to 200? Go 0.4 of that.",
+          "why": "200 − 50 = 150, and 0.4 × 150 = 60. 50 + 60 = 110."
+        },
+        {
+          "ask": "What is `smoothstep(0.0, 10.0, 2.0)`? First u, then u × u × (3 − 2u).",
+          "number": 0.104,
+          "within": 0.005,
+          "hint": "u is 0.2.",
+          "why": "u = 0.2, so 0.2 × 0.2 × (3 − 0.4) = 0.04 × 2.6 = 0.104."
+        },
+        {
+          "ask": "What is `smoothstep(20.0, 60.0, 75.0)`?",
+          "number": 1,
+          "hint": "75 is beyond the second end.",
+          "why": "After the second end it stays at 1."
+        },
+        {
+          "ask": "A sky should go from `low` at the bottom edge to `high` at the top edge. uv.y is 0 at the top. Which line is right?",
+          "options": ["`mix(high, low, uv.y)`", "`mix(low, high, uv.y)`", "`mix(high, low, 0.5)`"],
+          "right": 0,
+          "why": ["At the top uv.y is 0, which gives the first color, high.", "At the top uv.y is 0. That would give low up there.", "That is the same color everywhere."]
+        },
+        {
+          "ask": "An edge should be 30 wide, and t should be 0.5 at x = 100. At which x does the edge begin?",
+          "number": 85,
+          "hint": "The place with 0.5 is in the middle of the edge.",
+          "why": "Half of 30 lies before the middle: 100 − 15 = 85. It ends at 115."
+        },
+        {
+          "ask": "Why does a gradient with smoothstep often look better than a straight one?",
+          "options": ["It uses more colors", "It starts and ends level, so no line is seen there", "It is brighter in the middle"],
+          "right": 1,
+          "why": ["Both go through the same mixes of two colors.", "The eye notices where a straight change suddenly begins or stops. The bent curve has no such place.", "In the middle both are at 0.5."]
+        }
+      ],
+      "keep": "smoothstep says how far along you are. mix turns that into a color.",
+      "sources": ["Khronos, OpenGL ES Shading Language Specification: Common Functions (mix, clamp, smoothstep)", "The Book of Shaders: Shaping functions"]
+    },
+    {
+      "id": "shader-time",
+      "title": "Time makes it move",
+      "about": "sin swings, fract starts again",
+      "minutes": 4,
+      "guess": {
+        "ask": "A shader remembers nothing from one picture to the next. How can it make a ball move?",
+        "options": ["It works out the place from the time", "It can't", "It looks at the last picture"],
+        "right": 0,
+        "then": "The time is a number that it is given. It works out the place anew for each picture."
+      },
+      "move": {
+        "visual": "programming-shader-time",
+        "say": "The code turns the time into the place of the ball. Below it you see where the ball was in the last 4 seconds. Pull the numbers, or pull the time itself.",
+        "tasks": [
+          { "check": "edges", "ask": "Let the ball swing from edge to edge.", "done": "`sin` goes from −1 to 1: as far to the left as to the right." },
+          { "check": "quick", "ask": "Make it swing twice as quickly.", "done": "Twice the number: for the ball, time goes by twice as quickly." },
+          { "check": "again", "ask": "Choose `fract`. Let it go from the left edge to the right one, again and again.", "done": "`fract` goes from 0 to 1 and falls back to 0." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A shader gets the **time** in seconds. It remembers nothing, so there is no \"a little further than before\". It asks: where is the ball at this time?",
+          "Two functions turn a time that grows and grows into something that comes back. **sin** swings softly between −1 and 1. **fract** keeps what is after the point: fract(3.7) is 0.7. It rises evenly to 1 and starts again at 0."
+        ],
+        "code": ["float s = sin(time * 2.0);", "float x = 180.0 + 160.0 * s;"],
+        "terms": [
+          ["`sin(time * 2.0)`", "One swing takes 2π ÷ 2, about 3.1 seconds"],
+          ["`fract(time * 2.0)`", "Starts again 2 times a second"],
+          ["180.0 + 160.0 * s", "The middle, and how far it goes to each side"]
+        ],
+        "more": ["A number that a shader is given from outside, the same for all pixels, is called a **uniform**: time, size, the theme's colors. In the lesson How pictures move, a program adds a step to x in each picture. A shader can't keep an x, so it always starts from the time."]
+      },
+      "questions": [
+        {
+          "ask": "What is `fract(12.25)`?",
+          "number": 0.25,
+          "hint": "Keep what is after the point.",
+          "why": "12.25 − 12 = 0.25."
+        },
+        {
+          "ask": "Between which two places does this ball swing?",
+          "code": ["float s = sin(time);", "float x = 200.0 + 50.0 * s;"],
+          "options": ["0 and 50", "150 and 250", "200 and 250"],
+          "right": 1,
+          "why": ["50 is how far it goes, and 200 the middle.", "s goes from −1 to 1, so from 200 − 50 to 200 + 50.", "sin also goes below 0, down to −1."]
+        },
+        {
+          "ask": "A dot should jump back to its start every 4 seconds, and move evenly in between. Which one is right?",
+          "options": ["`fract(time * 4.0)`", "`sin(time / 4.0)`", "`fract(time / 4.0)`"],
+          "right": 2,
+          "why": ["That starts again 4 times a second.", "sin swings back and forth, and never jumps.", "time / 4 needs 4 seconds to grow by 1, and then fract starts again."]
+        },
+        {
+          "ask": "What is x at time = 2.5?",
+          "code": ["float s = fract(time * 0.5);", "float x = 400.0 * s;"],
+          "number": 100,
+          "hint": "First the time times 0.5, then only what is after the point.",
+          "why": "2.5 × 0.5 = 1.25, fract gives 0.25, and 400 × 0.25 = 100."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "What is `fract(7.6)`?",
+          "number": 0.6,
+          "hint": "Keep what is after the point.",
+          "why": "7.6 − 7 = 0.6."
+        },
+        {
+          "ask": "How many seconds does one full swing of `sin(time * 3.14)` take? Round to a whole number. sin has gone round once after about 6.28.",
+          "number": 2,
+          "hint": "At which time is time × 3.14 equal to 6.28?",
+          "why": "6.28 ÷ 3.14 = 2."
+        },
+        {
+          "ask": "A light should pulse between 0 and 1. But sin goes from −1 to 1. Which one is right?",
+          "options": ["`0.5 + 0.5 * sin(time)`", "`1.0 + sin(time)`", "`0.5 * sin(time)`"],
+          "right": 0,
+          "why": ["At −1 it is 0, at 1 it is 1.", "That goes from 0 to 2.", "That goes from −0.5 to 0.5."]
+        },
+        {
+          "ask": "What is x at time = 7?",
+          "code": ["float s = fract(time * 0.25);", "float x = 20.0 + 100.0 * s;"],
+          "number": 95,
+          "hint": "7 × 0.25 = 1.75.",
+          "why": "fract(1.75) = 0.75, and 20 + 100 × 0.75 = 95."
+        },
+        {
+          "ask": "A phone is slow and shows only 10 pictures a second instead of 60. What happens to a ball whose x comes from the time?",
+          "options": ["It moves at a sixth of its speed", "It is at the right places, but seen less often", "It stops now and then to catch up"],
+          "right": 1,
+          "why": ["That happens when a program adds a fixed step for each picture. Here only the time counts.", "Each picture works out the place for its own moment. So it isn't slower, only less smooth.", "It has nothing to catch up with: each picture starts from the time."]
+        },
+        {
+          "ask": "What is a uniform?",
+          "options": ["A number that each pixel works out for itself", "A variable that keeps its value until the next picture", "A number given from outside, the same for all pixels"],
+          "right": 2,
+          "why": ["That is an ordinary variable in the shader.", "A shader keeps nothing from one picture to the next.", "The time, the size of the screen, a color of the theme."]
+        }
+      ],
+      "keep": "A shader remembers nothing. It works out from the time where things are now.",
+      "sources": ["Android Developers, Using AGSL in your Android app (animation with a time uniform)", "The Book of Shaders: Uniforms, and Shaping functions"]
+    },
+    {
+      "id": "shader-aspect",
+      "title": "A circle on any screen",
+      "about": "Why it became an egg, and how it gets round",
+      "minutes": 5,
+      "guess": {
+        "ask": "Places go from 0 to 1 across, and from 0 to 1 down. What does a circle of radius 0.4 look like on a wide screen?",
+        "options": ["Round", "Too high", "Too wide"],
+        "right": 2,
+        "then": "0.4 of a large width is more than 0.4 of a small height."
+      },
+      "move": {
+        "visual": "programming-shader-aspect",
+        "say": "Pull the corner of the screen. The numbers at its edges are `uv`, which is 0 in the middle. The buttons change what the place is divided by.",
+        "tasks": [
+          { "check": "square", "ask": "Get the sun round without changing the code.", "done": "The screen is square now. Only then are both 0.4 equally long." },
+          { "check": "wide", "ask": "Get it round on a screen at least twice as wide as high. Change the code.", "done": "Both directions are divided by the same number now." },
+          { "check": "narrow", "ask": "Now an upright screen, at least twice as high as wide, with all of the sun on it.", "done": "`min` takes the shorter side, so 0.4 always fits." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Dividing by `size` stretches the space: 1 means the whole width in one direction and the whole height in the other. Distances are wrong then, and a circle becomes an egg.",
+          "Divide both directions by **one** number, and all is round again. With the shorter side, a circle that fits on one screen fits on all of them. Before that, half of the size is taken away, so that (0, 0) is in the middle."
+        ],
+        "code": ["float2 uv = (p - 0.5 * size)", "    / min(size.x, size.y);"],
+        "terms": [
+          ["Aspect ratio", "Width divided by height. A screen of 300 × 150 has 2"],
+          ["`min(a, b)`", "The smaller one of two numbers"],
+          ["`length(uv)`", "How far uv is from (0, 0)"]
+        ],
+        "more": ["One pixel on a screen of 300 × 140: p = (240, 70). From the middle it is (90, 0). Divided by size that is 0.3, so it is in the sun. Divided by min it is 90 ÷ 140 ≈ 0.64, so it is outside. To fill a wide screen with a picture, people also divide by the height, or by max."]
+      },
+      "questions": [
+        {
+          "ask": "A screen is 400 wide and 200 high. What is `uv.x` of the pixel at p = (300, 100)?",
+          "code": ["float2 uv = (p - 0.5 * size)", "    / min(size.x, size.y);"],
+          "number": 0.5,
+          "hint": "First take away half of the width. Then divide by the shorter side.",
+          "why": "300 − 200 = 100, and 100 ÷ 200 = 0.5."
+        },
+        {
+          "ask": "The screen is 400 wide and 200 high. This code paints a sun. How wide is it, in pixels?",
+          "code": ["float2 uv = (p - 0.5 * size) / size;", "if (length(uv) < 0.25) return gold;"],
+          "number": 200,
+          "hint": "To the right it goes as far as uv.x = 0.25. How many pixels is that?",
+          "why": "0.25 × 400 = 100 to each side, so 200. It is only 2 × 0.25 × 200 = 100 high: an ellipse."
+        },
+        {
+          "ask": "A shader divides both directions by `size.y`. What happens to a circle of radius 0.4 on an upright phone that is twice as high as wide?",
+          "options": ["It becomes an egg", "It is round, but cut off at the left and right", "It is round and all of it is seen"],
+          "right": 1,
+          "why": ["Both directions are divided by the same number, so it stays round.", "It is 0.8 of the height wide, and the screen is only 0.5 of the height wide.", "The height is the longer side here. Compare 0.8 of the height with the width."]
+        },
+        {
+          "ask": "Why is half of the size taken away first?",
+          "options": ["So that (0, 0) is in the middle of the screen", "So that the picture is half as large", "So that no number is negative"],
+          "right": 0,
+          "why": ["The pixel in the middle has p = 0.5 × size. Take that away, and 0 is left.", "It moves the numbers, and doesn't shrink anything.", "On the contrary: to the left and above the middle they are negative now."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A screen is 1080 wide and 2400 high. What is its aspect ratio, width divided by height?",
+          "number": 0.45,
+          "hint": "1080 ÷ 2400.",
+          "why": "1080 ÷ 2400 = 0.45. An upright screen has an aspect ratio below 1."
+        },
+        {
+          "ask": "A screen is 500 wide and 300 high. What is `uv.y` of the pixel at p = (250, 0)?",
+          "code": ["float2 uv = (p - 0.5 * size)", "    / min(size.x, size.y);"],
+          "number": -0.5,
+          "hint": "It is at the upper edge, above the middle.",
+          "why": "0 − 150 = −150, and −150 ÷ 300 = −0.5."
+        },
+        {
+          "ask": "A circle should be 90 pixels wide on a screen of 300 × 600. Places are divided by the shorter side. What is the circle's radius in uv?",
+          "number": 0.15,
+          "hint": "How many pixels is the radius?",
+          "why": "The radius is 45 pixels, and 45 ÷ 300 = 0.15."
+        },
+        {
+          "ask": "The code divides by `size`, and the sun is too high and too narrow. What kind of screen is it?",
+          "options": ["A wide one", "An upright one", "A square one"],
+          "right": 1,
+          "why": ["There the sun gets too wide.", "0.4 of the long height is more than 0.4 of the short width.", "On a square one it is round."]
+        },
+        {
+          "ask": "A game wants a grid of squares on every screen. What does it divide the place by?",
+          "options": ["By `size`, as it is always from 0 to 1 then", "By one number for both directions", "x by the height, and y by the width"],
+          "right": 1,
+          "why": ["Then the cells get as wide or as flat as the screen.", "Then a step across is as long as a step down, and the cells are square.", "That are two numbers again, and the cells are stretched."]
+        },
+        {
+          "ask": "Somebody forgets to take away half of the size, and paints where `length(uv) < 0.4`. Where is the circle?",
+          "options": ["In the lower right corner", "In the middle, but smaller", "Around the upper left corner, cut off"],
+          "right": 2,
+          "why": ["There uv is largest, and far from 0.", "The size stays the same. The place of 0 is another one.", "There p and uv are (0, 0). Only a quarter of it is on the screen."]
+        }
+      ],
+      "keep": "Divide both directions by the same number, and a circle stays round.",
+      "sources": ["The Book of Shaders: Shapes", "Kolahal's guide Your first shader, which paints a low sun on any screen in eight steps. The Shader maker on Kolahal's website writes a shader from a description, to read and to change"]
+    }
+  ]
+}
