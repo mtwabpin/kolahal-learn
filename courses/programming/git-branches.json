@@ -1,0 +1,873 @@
+{
+  "id": "git-branches",
+  "title": "Git: branches and working together",
+  "about": "Two lines of work, and how they come together again",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "git-branch",
+      "title": "A branch is a label",
+      "about": "Make a branch and see which label moves along",
+      "minutes": 5,
+      "guess": {
+        "ask": "A project has 5000 files. You make a branch to try out an idea. What does Git write?",
+        "options": [
+          "A copy of all files",
+          "A small file with one name in it",
+          "A list of all changes so far"
+        ],
+        "right": 1,
+        "then": "A branch is a label at a commit. Making one takes no longer for a large project."
+      },
+      "move": {
+        "visual": "programming-git-branch",
+        "say": "[a:main] and [b:idea] are labels at a commit. [e:HEAD] says which one you work on. Pull it to another label to switch.",
+        "tasks": [
+          {
+            "check": "made",
+            "ask": "Make a branch.",
+            "done": "The label takes 41 bytes: a name of 40 digits and a line end. No file was copied."
+          },
+          {
+            "check": "two",
+            "ask": "Pull HEAD to idea and make two commits.",
+            "done": "Only idea moved along. main stayed where it was."
+          },
+          {
+            "check": "fork",
+            "ask": "Go back to main and make a commit there.",
+            "done": "Both go on from the same commit, and neither sees the other's work."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **branch** is a label with a name that is at one commit. All that the arrows lead to from there belongs to it.",
+          "HEAD is at the branch you work on. A new commit comes after the one at this label, and then **this label moves** to it. All others stay.",
+          "`git branch idea` makes a branch, and `git switch idea` goes to it. `git switch -c idea` does both. After that:"
+        ],
+        "code": [
+          "$ cat .git/HEAD",
+          "ref: refs/heads/idea",
+          "$ cat .git/refs/heads/idea",
+          "15c8733c77a1b0453089924ab9634bb1…"
+        ],
+        "terms": [
+          [
+            "Branch",
+            "A label that moves along with new commits"
+          ],
+          [
+            "main",
+            "The usual name of the first branch. Older projects have master"
+          ]
+        ],
+        "more": [
+          "The name is shortened here. Git can also keep many labels together in one file, which changes nothing in how they work.",
+          "A commit can belong to several branches: the first two here belong to both."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "HEAD is at idea. You make a commit. Which label moves?",
+          "options": [
+            "main",
+            "idea",
+            "Both"
+          ],
+          "right": 1,
+          "why": [
+            "It stays until you commit or merge there.",
+            "HEAD is at idea, so idea moves to the new commit.",
+            "Only the one that HEAD is at."
+          ]
+        },
+        {
+          "ask": "main has 4 commits. You make the branch idea there. Then 3 commits follow on idea and 2 on main. How many commits are there in all?",
+          "number": 9,
+          "hint": "The first 4 are shared.",
+          "why": "4 + 3 + 2 = 9."
+        },
+        {
+          "ask": "A project has 5000 files in the newest commit. You make a branch there. How many of the files does Git copy?",
+          "number": 0,
+          "hint": "What is a branch?",
+          "why": "None. It writes a label with the name of a commit."
+        },
+        {
+          "ask": "The work of idea is in main now. You delete the branch idea. What is gone?",
+          "options": [
+            "Its commits",
+            "The label",
+            "Its files"
+          ],
+          "right": 1,
+          "why": [
+            "main leads to them too.",
+            "Only the name that led to a commit.",
+            "They are in the commits, and these stay."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "main has 4 commits. You make the branch idea there. Then 3 commits follow on idea and 2 on main. How many commits does `git log` show on idea?",
+          "number": 7,
+          "hint": "Follow the arrows back from idea.",
+          "why": "Its 3 own and the 4 shared ones."
+        },
+        {
+          "ask": "There are 10 commits. You make 5 branches at the newest one, and nothing else. How many commits are there now?",
+          "number": 10,
+          "hint": "Does a branch make a commit?",
+          "why": "Still 10. Only 5 labels were added."
+        },
+        {
+          "ask": "main has 6 commits in a row. You make a branch at the fourth and add 3 commits there. How many commits belong to this branch?",
+          "number": 7,
+          "hint": "How many are there up to where it starts?",
+          "why": "4 + 3 = 7."
+        },
+        {
+          "ask": "You work on an idea, and a mistake in main has to be repaired at once. What do branches help with?",
+          "options": [
+            "You switch to main, repair it, and come back",
+            "You have to finish the idea first",
+            "You repair it in the idea and wait"
+          ],
+          "right": 0,
+          "why": [
+            "First commit what you have. The idea then waits on its branch.",
+            "It can stay half done on its branch.",
+            "Then the repair would come only with the unfinished idea."
+          ]
+        },
+        {
+          "ask": "By mistake you made a commit on main that belongs to a new branch. What helps?",
+          "options": [
+            "Make a branch here, then move main back by one",
+            "Delete the project and clone it again",
+            "Nothing"
+          ],
+          "right": 0,
+          "why": [
+            "The new label keeps the commit, so main can go back. If it is already on a server, others may have it.",
+            "Then the commit would be gone.",
+            "Labels can be moved."
+          ]
+        },
+        {
+          "ask": "Two branches start from the same commit. In one you delete a file and commit. What does the other one see?",
+          "options": [
+            "The file is gone there too",
+            "The file is still there"
+          ],
+          "right": 1,
+          "why": [
+            "Each branch leads to commits of its own.",
+            "Its newest commit is another one, and that still has the file."
+          ]
+        }
+      ],
+      "keep": "A branch is a small label at a commit. A new commit moves only the label you are on.",
+      "sources": [
+        "Scott Chacon and Ben Straub, Pro Git, 2nd edition (git-scm.com/book), chapters Git Branching and Git Internals"
+      ]
+    },
+    {
+      "id": "git-merge",
+      "title": "Bringing two branches together",
+      "about": "Pull one label to the other, in two cases",
+      "minutes": 5,
+      "guess": {
+        "ask": "Your idea is finished and should go into main. Since you began, nobody changed main. What does Git have to do?",
+        "options": [
+          "Copy all files over",
+          "Make a commit with both versions",
+          "Move the label main forward"
+        ],
+        "right": 2,
+        "then": "idea has all that main has. Only if main went on too, a commit is needed that joins both."
+      },
+      "move": {
+        "visual": "programming-git-merge",
+        "say": "Pull [a:main] to the end of [b:idea]: that is `git merge idea`. Blue commits belong to main.",
+        "tasks": [
+          {
+            "check": "slide",
+            "ask": "Bring idea into main.",
+            "done": "The label moved on, and no commit was made: a fast forward."
+          },
+          {
+            "check": "two",
+            "ask": "Now main has a commit of its own. Bring idea into it again.",
+            "done": "A [d:merge commit], with an arrow to each of the two."
+          },
+          {
+            "check": "both",
+            "ask": "Pull idea to main.",
+            "done": "Fast forward again: main has all that idea has, and more."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "To **merge** is to bring the work of another branch into yours. You switch to main and run `git merge idea`.",
+          "If main has nothing that idea lacks, its label moves forward: a **fast forward**. Else Git puts the changes of both together and makes a [d:merge commit], which has two parents.",
+          "Only the branch you are on moves. idea stays where it is."
+        ],
+        "code": [
+          "$ git log --oneline --graph",
+          "*   7523a11 Merge branch 'idea'",
+          "|\\",
+          "| * 196e5af Clock",
+          "| * 211cf60 Timer",
+          "* | 927e8eb Sound",
+          "|/",
+          "* 15c8733 Menu",
+          "* d36b2ad Start"
+        ],
+        "terms": [
+          [
+            "Fast forward",
+            "The label moves on, without a new commit"
+          ],
+          [
+            "Merge commit",
+            "A commit with two parents"
+          ]
+        ],
+        "more": [
+          "With `git merge --no-ff` a merge commit is made even where the label could move on. Some teams want this, to see later what belonged together.",
+          "To take a merge back before you push: `git reset --hard HEAD@{1}`, where you were before it. Commit your edits first."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "When is a fast forward possible?",
+          "options": [
+            "When main has no commit that idea lacks",
+            "When both have the same number of commits",
+            "When idea has only one commit"
+          ],
+          "right": 0,
+          "why": [
+            "Then nothing has to be put together.",
+            "Both can still have commits of their own.",
+            "The number doesn't matter."
+          ]
+        },
+        {
+          "ask": "How many parents does the merge commit of two branches have?",
+          "number": 2,
+          "hint": "Count its arrows.",
+          "why": "One is the last commit of main, the other the last of idea."
+        },
+        {
+          "ask": "main has 5 commits when idea starts there. Then idea gets 3 commits and main 2. You merge idea into main. How many commits belong to main now?",
+          "number": 11,
+          "hint": "Don't forget the merge commit.",
+          "why": "5 + 3 + 2 + 1 = 11."
+        },
+        {
+          "ask": "You are on main and merge idea. Which label moves?",
+          "options": [
+            "main",
+            "idea",
+            "Both"
+          ],
+          "right": 0,
+          "why": [
+            "The branch you are on takes the other one in.",
+            "It stays at its last commit.",
+            "Only the one you are on."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "main has 10 commits. idea starts there and gets 4. main gets none. You merge idea into main. How many commits belong to main?",
+          "number": 14,
+          "hint": "Is a merge commit needed?",
+          "why": "10 + 4 = 14, with a fast forward."
+        },
+        {
+          "ask": "main has 6 commits when idea starts there. Then idea gets 2 commits and main 1. You merge idea into main. How many commits belong to main?",
+          "number": 10,
+          "hint": "Both went on.",
+          "why": "6 + 2 + 1 and the merge commit: 10."
+        },
+        {
+          "ask": "idea starts at the third commit of main. main gets 2 more, and idea 4. How many commits of main stand in the way of a fast forward?",
+          "number": 2,
+          "hint": "Which commits of main aren't in idea?",
+          "why": "The 2 that came after idea started. As they are there, a merge commit is needed."
+        },
+        {
+          "ask": "`git merge idea` says \"Already up to date.\" What does it mean?",
+          "options": [
+            "All of idea is in your branch already",
+            "idea has no commits",
+            "The merge has failed"
+          ],
+          "right": 0,
+          "why": [
+            "There is nothing to bring in.",
+            "It may have many, but you have them too.",
+            "Nothing had to be done."
+          ]
+        },
+        {
+          "ask": "idea was merged into main. May you delete the label idea?",
+          "options": [
+            "Yes, main leads to its commits",
+            "No, its commits would be lost"
+          ],
+          "right": 0,
+          "why": [
+            "Nothing is lost, as all its commits belong to main now.",
+            "The merge commit has an arrow to them."
+          ]
+        },
+        {
+          "ask": "What can you read from a merge commit that a fast forward doesn't leave behind?",
+          "options": [
+            "Who made each commit",
+            "That there were two lines of work",
+            "Which files there are"
+          ],
+          "right": 1,
+          "why": [
+            "This is in every commit.",
+            "After a fast forward the history looks as if all was done in a row.",
+            "Every commit has this."
+          ]
+        }
+      ],
+      "keep": "A merge moves the label forward if it can. If both went on, it makes a commit with two parents.",
+      "sources": [
+        "Scott Chacon and Ben Straub, Pro Git, 2nd edition (git-scm.com/book), chapter Git Branching",
+        "Git manual page: git-merge"
+      ]
+    },
+    {
+      "id": "git-conflict",
+      "title": "When both changed the same line",
+      "about": "Read three versions and decide where Git can't",
+      "minutes": 6,
+      "guess": {
+        "ask": "In main a line says 60, in idea it says 30. How does Git know which one to take?",
+        "options": [
+          "The newer one wins",
+          "It looks at the version before both",
+          "It always asks"
+        ],
+        "right": 1,
+        "then": "If it was 30 before, only main changed it, so 60 counts. Git asks only if both changed it."
+      },
+      "move": {
+        "visual": "programming-git-conflict",
+        "say": "The same file in [a:main], as it was before both, and in [b:idea]. Pull the [e:point] down to merge line by line.",
+        "tasks": [
+          {
+            "check": "stop",
+            "ask": "Pull down until it stops.",
+            "done": "time was changed only in main, so 60 counts. But lives was changed by both."
+          },
+          {
+            "check": "solved",
+            "ask": "Pull one of the two into the result, and read on to the end.",
+            "done": "size came from idea without a question. One line needed you."
+          },
+          {
+            "check": "blind",
+            "ask": "Now do it without the version before.",
+            "done": "Three lines are unclear. Nobody can tell who changed them."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "For a merge Git looks for the last commit that both branches share, and compares three versions. Changed on one side only: this side counts. Changed on both sides in different ways: a [c:conflict].",
+          "Git then stops and writes both versions into the file, between marks. You make the line as it should be, with one of them, both or something else, and delete the marks. Then `git add` and `git commit`. To get out instead, `git merge --abort` takes you back to before the merge."
+        ],
+        "code": [
+          "<<<<<<< HEAD",
+          "lives = 5",
+          "=======",
+          "lives = 1",
+          ">>>>>>> idea"
+        ],
+        "terms": [
+          [
+            "Conflict",
+            "Both sides changed the same place in different ways"
+          ],
+          [
+            "Merge base",
+            "The version before both"
+          ]
+        ],
+        "more": [
+          "With `merge.conflictStyle` set to `zdiff3`, Git also shows the version before.",
+          "Git looks at groups of lines. Changes in lines side by side are a conflict too, and conflicts close together become one. What the lines mean it doesn't know: a merge without a conflict can still break the program."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Before, a line said `speed = 5`. main has `speed = 5`, idea has `speed = 8`. Which speed does the merge give?",
+          "number": 8,
+          "hint": "Who changed the line?",
+          "why": "Only idea changed it, so its version counts."
+        },
+        {
+          "ask": "Before, a line said `speed = 5`. Both branches changed it to `speed = 7`. What happens?",
+          "options": [
+            "A conflict",
+            "7, without a question",
+            "It stays 5"
+          ],
+          "right": 1,
+          "why": [
+            "Both want the same, so there is nothing to decide.",
+            "The same change on both sides counts once.",
+            "Both sides changed it."
+          ]
+        },
+        {
+          "ask": "main changed lines 2, 5 and 9 of a file. idea changed lines 5 and 7, line 5 in another way. How many lines need a decision?",
+          "number": 1,
+          "hint": "Which line did both change?",
+          "why": "Only line 5. The others were changed on one side."
+        },
+        {
+          "ask": "A merge went through without a conflict. Does the program work?",
+          "options": [
+            "Surely, or Git would have said so",
+            "It has to be tested"
+          ],
+          "right": 1,
+          "why": [
+            "Git compares lines. It doesn't run the program.",
+            "One side may have renamed a function that the other one uses in a new place."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "main changed lines 1, 4, 20 and 30. idea changed lines 4, 12 and 20, always in another way than main. How many conflicts are there?",
+          "number": 2,
+          "hint": "Which lines are in both lists?",
+          "why": "Lines 4 and 20."
+        },
+        {
+          "ask": "main changed lines 1, 4, 20 and 30. idea changed lines 4, 12 and 20, always in another way than main. How many lines does Git take over without a question?",
+          "number": 3,
+          "hint": "Which lines are in only one of the lists?",
+          "why": "Lines 1 and 30 from main and line 12 from idea."
+        },
+        {
+          "ask": "Before: `lives = 3`. main: `lives = 4`. idea: `lives = 3`. What number is in the merged file?",
+          "number": 4,
+          "hint": "Compare each side with the version before.",
+          "why": "Only main changed it."
+        },
+        {
+          "ask": "In a file you find lines with `<<<<<<<` and `>>>>>>>`. What does it mean?",
+          "options": [
+            "A conflict that isn't decided yet",
+            "The file is damaged",
+            "A comment by another person"
+          ],
+          "right": 0,
+          "why": [
+            "Git wrote both versions there. One has to be made of them, and the marks deleted.",
+            "All of its content is there, one place even twice.",
+            "Git writes these marks."
+          ]
+        },
+        {
+          "ask": "Why are conflicts rarer when branches are merged often?",
+          "options": [
+            "There is less that both could have changed",
+            "Git learns from earlier merges",
+            "Small files have no conflicts"
+          ],
+          "right": 0,
+          "why": [
+            "The version before both is then younger, and both sides are closer to it.",
+            "As usually set up, each merge starts from the versions alone.",
+            "Two people can change the same line in a small file too."
+          ]
+        },
+        {
+          "ask": "You are in the middle of a merge with many conflicts and want to begin again. What helps?",
+          "options": [
+            "`git merge --abort`",
+            "Delete the other branch",
+            "Delete the marks only"
+          ],
+          "right": 0,
+          "why": [
+            "All is then as it was before the merge.",
+            "Your files would still be half merged.",
+            "Then both versions stay in the file, one below the other."
+          ]
+        }
+      ],
+      "keep": "Git compares both sides with the version before. It asks only where both changed the same place.",
+      "sources": [
+        "Scott Chacon and Ben Straub, Pro Git, 2nd edition (git-scm.com/book), chapters Git Branching and Git Tools, Advanced Merging",
+        "Git manual page: git-merge"
+      ]
+    },
+    {
+      "id": "git-rebase",
+      "title": "Starting from another commit",
+      "about": "Pull a branch to another place and look at the names",
+      "minutes": 6,
+      "guess": {
+        "ask": "With `git rebase` a branch gets another starting point. What happens to its commits?",
+        "options": [
+          "They are moved over",
+          "They are made again, with new names",
+          "They become one commit"
+        ],
+        "right": 1,
+        "then": "The name depends on the commit before. With another one before it, it is another commit."
+      },
+      "move": {
+        "visual": "programming-git-rebase",
+        "say": "The branch [b:idea] starts from the second commit. Pull its [e:foot] to another one.",
+        "tasks": [
+          {
+            "check": "moved",
+            "ask": "Let idea start from the newest commit of main.",
+            "done": "[d:Two new commits] with the same changes. The old ones have no label any more."
+          },
+          {
+            "check": "middle",
+            "ask": "Pull it to the commit before that.",
+            "done": "Other names again, as there is another commit before them."
+          },
+          {
+            "check": "friend",
+            "ask": "A friend has built on idea. Pull it to the newest commit now.",
+            "done": "The friend still has the old ones. Put together, the history would have both changes twice."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "**Rebase** makes each commit of your branch again, one after another, on another commit. On idea you run `git rebase main`. The [d:new commits] look alike but have new names.",
+          "After that the history is one straight row, and main can be moved on with a fast forward. A merge would keep both lines and add a commit.",
+          "So rebase only what nobody else has. Whoever has the old commits keeps them, and the two histories don't fit together any more."
+        ],
+        "code": [
+          "$ git log --oneline idea",
+          "5d6777e Clock",
+          "0b8620f Timer",
+          "e7b7a25 Levels",
+          "927e8eb Sound",
+          "15c8733 Menu",
+          "d36b2ad Start"
+        ],
+        "terms": [
+          [
+            "Rebase",
+            "Making the commits of a branch again on another commit"
+          ]
+        ],
+        "more": [
+          "Each task here starts from the old commits again. In a real repository `git reflog` lists these, and `git reset --hard` brings them back.",
+          "A conflict can come up at each of the commits. Solve it, `git add`, `git rebase --continue`. To get out: `git rebase --abort`."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A branch has 4 commits of its own. You rebase it onto the newest commit of main, which went on meanwhile. How many commits get a new name?",
+          "number": 4,
+          "hint": "Each is made again.",
+          "why": "All 4, as the first has another parent, and so each after it."
+        },
+        {
+          "ask": "Which commits may you rebase without trouble for others?",
+          "options": [
+            "Those that only you have",
+            "All, the changes are the same",
+            "Those on main that all work with"
+          ],
+          "right": 0,
+          "why": [
+            "Nobody else has built on the old ones.",
+            "The names are others, and for Git they are other commits.",
+            "The others still have the old ones and build on them."
+          ]
+        },
+        {
+          "ask": "main has 5 commits when idea starts there. Then main gets 2 and idea 3. You rebase idea onto main, and main moves on with a fast forward. How many commits belong to main?",
+          "number": 10,
+          "hint": "Is there a merge commit?",
+          "why": "5 + 2 + 3 = 10. With a merge it would be 11."
+        },
+        {
+          "ask": "What is different after a rebase, compared with a merge?",
+          "options": [
+            "The files at the end",
+            "The history is one row",
+            "Fewer changes are in it"
+          ],
+          "right": 1,
+          "why": [
+            "Without conflicts they are the same.",
+            "The commits come one after another, as if the work had begun later.",
+            "All changes are in it."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "You rebase 3 commits that a friend also has. Later the friend merges your new branch into the old one. How many commits carry these 3 changes now?",
+          "number": 6,
+          "hint": "The old ones are still in the friend's branch.",
+          "why": "3 old and 3 new: each change is in the history twice."
+        },
+        {
+          "ask": "main has 8 commits. idea starts at the sixth and has 5 commits of its own. You rebase idea onto the newest of main. How many commits belong to idea then?",
+          "number": 13,
+          "hint": "What is before its own commits now?",
+          "why": "8 + 5 = 13. Before, it was 6 + 5 = 11."
+        },
+        {
+          "ask": "You rebase a branch of 6 commits onto main. How many commits of main get a new name?",
+          "number": 0,
+          "hint": "Does anything change before or in them?",
+          "why": "None. Only the commits of your branch are made again."
+        },
+        {
+          "ask": "Why does a commit get a new name when it is rebased, though its changes are the same?",
+          "options": [
+            "It has another parent",
+            "Git counts on",
+            "The message gets longer"
+          ],
+          "right": 0,
+          "why": [
+            "The name of the parent is part of what the name is worked out from.",
+            "Names aren't counted.",
+            "The message stays the same."
+          ]
+        },
+        {
+          "ask": "After a rebase you find that it was a mistake. What helps?",
+          "options": [
+            "Nothing, the old commits are gone",
+            "The reflog has the old commits"
+          ],
+          "right": 1,
+          "why": [
+            "They only have no label any more.",
+            "`git reset --hard` to the old name brings the branch back, as long as it isn't cleaned up."
+          ]
+        },
+        {
+          "ask": "Three people work on the branch `menu`, and it is on the server. main went on. How do you bring main's changes into it without trouble?",
+          "options": [
+            "Merge main into `menu`",
+            "Rebase `menu` onto main"
+          ],
+          "right": 0,
+          "why": [
+            "That adds a commit, and all others stay as the three know them.",
+            "Then the two others have commits that are not in the new `menu`."
+          ]
+        }
+      ],
+      "keep": "A rebase makes your commits again, with new names. Do it only with commits that nobody else has.",
+      "sources": [
+        "Scott Chacon and Ben Straub, Pro Git, 2nd edition (git-scm.com/book), chapter Git Branching, Rebasing",
+        "Git manual page: git-rebase"
+      ]
+    },
+    {
+      "id": "git-remote",
+      "title": "Two computers",
+      "about": "Push, fetch, and a push that is refused",
+      "minutes": 6,
+      "guess": {
+        "ask": "You send your commits to the server, and it refuses. A friend has sent some before you. Why does Git do this?",
+        "options": [
+          "Only one person may send each day",
+          "The friend's commits would be left out",
+          "The server is full"
+        ],
+        "right": 1,
+        "then": "main on the server may only move forward. So you first get the friend's commits and put both together."
+      },
+      "move": {
+        "visual": "programming-git-remote",
+        "say": "Pull [a:your main] down to push. Pull the server's main up to fetch. origin/main is where the server was when you last asked.",
+        "tasks": [
+          {
+            "check": "pushed",
+            "ask": "Make a commit and push it.",
+            "done": "The server has it now, and its main moved on."
+          },
+          {
+            "check": "refused",
+            "ask": "Let a friend push. Then make a commit and push too.",
+            "done": "Refused. From your commit no arrow leads to the friend's."
+          },
+          {
+            "check": "both",
+            "ask": "Fetch, merge, and push again.",
+            "done": "The merge commit leads to both, so the server's main can move on."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The repository on the server is called a **remote**. Each computer has commits and labels of its own. `git push` sends your commits and moves the label on the server. `git fetch` gets those you lack and moves only [f:origin/main]: your files stay as they are.",
+          "A push is refused if the server's main couldn't move **forward** to your commit. Then fetch, merge or rebase, and push again. `git pull` does the first two."
+        ],
+        "code": [
+          "$ git push",
+          " ! [rejected]  main -> main",
+          "               (fetch first)",
+          "$ git fetch",
+          "$ git merge origin/main",
+          "$ git push",
+          "   6e89ef6..89c43e6  main -> main"
+        ],
+        "terms": [
+          [
+            "origin",
+            "The usual name of the remote that a project came from"
+          ],
+          [
+            "origin/main",
+            "Where its main was when you last asked"
+          ]
+        ],
+        "more": [
+          "The output is shortened. `git push --force` moves the label anyway, and nothing there leads to the friend's commit. `--force-with-lease` does so only if the server's main is still where your origin/main is. An editor that fetches by itself defeats this. The friend here always fetches first."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "You run `git fetch`, and there is something new. What changes in your folder?",
+          "options": [
+            "The files get the new state",
+            "Nothing",
+            "Your commits are replaced"
+          ],
+          "right": 1,
+          "why": [
+            "That happens only with a merge or a rebase.",
+            "Only the commits come, and origin/main moves.",
+            "Yours stay as they are."
+          ]
+        },
+        {
+          "ask": "Why is a push refused when the server has a commit that you lack?",
+          "options": [
+            "Its main would lose that commit",
+            "Two people can't use one server",
+            "Your commit has a mistake"
+          ],
+          "right": 0,
+          "why": [
+            "If the label moved to your commit, nothing would lead to the other one.",
+            "They can. They only have to put their work together.",
+            "Git doesn't judge what is in it."
+          ]
+        },
+        {
+          "ask": "You have 3 commits that aren't pushed. A friend has pushed 2. You fetch, merge and push. How many commits does the server get from you?",
+          "number": 4,
+          "hint": "What does the merge add?",
+          "why": "Your 3 and the merge commit. It has the friend's 2 already."
+        },
+        {
+          "ask": "You were offline for a day. What does origin/main show?",
+          "options": [
+            "Where main on the server is now",
+            "Where it was when you last asked"
+          ],
+          "right": 1,
+          "why": [
+            "Your computer can't know this without asking.",
+            "It moves only when you fetch, pull or push."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "`git status` says you are 2 commits ahead and 3 behind. You merge origin/main. By how many commits does your main grow?",
+          "number": 4,
+          "hint": "The 3 you lack, and one more.",
+          "why": "3 from the server and the merge commit."
+        },
+        {
+          "ask": "You clone a project with 12 commits in a row and make 2 commits. A friend pushes 1. You haven't fetched. How many commits are on your computer?",
+          "number": 14,
+          "hint": "What do you know of the friend's commit?",
+          "why": "12 + 2. The friend's isn't there yet."
+        },
+        {
+          "ask": "You clone a project with 12 commits in a row and make 2 commits. A friend pushes 1. You fetch and merge. How many commits belong to your main?",
+          "number": 16,
+          "hint": "12 shared, yours, the friend's, and one that joins them.",
+          "why": "12 + 2 + 1 + 1 = 16."
+        },
+        {
+          "ask": "What does `git pull` do, if nothing else is set up?",
+          "options": [
+            "It fetches and then merges or rebases",
+            "It gets the commits and changes no file",
+            "It sends your commits to the server"
+          ],
+          "right": 0,
+          "why": [
+            "If both sides went on, newer versions of Git want you to say which of the two.",
+            "That is `git fetch`.",
+            "That is `git push`."
+          ]
+        },
+        {
+          "ask": "A push is refused. You use `git push --force`. What can happen?",
+          "options": [
+            "Commits of others are no longer on the branch",
+            "Both works are put together",
+            "Nothing, the server refuses this always"
+          ],
+          "right": 0,
+          "why": [
+            "The label on the server moves to your commit, and nothing leads to theirs.",
+            "Force joins nothing.",
+            "Many servers allow it unless the branch is protected."
+          ]
+        },
+        {
+          "ask": "What works without a connection to the server?",
+          "options": [
+            "Making commits and branches",
+            "Pushing",
+            "Fetching"
+          ],
+          "right": 0,
+          "why": [
+            "The whole history is on your computer.",
+            "The commits have to get to the server.",
+            "The server has to be asked."
+          ]
+        }
+      ],
+      "keep": "A push may only move the server's label forward. If it is refused: fetch, put both together, push.",
+      "sources": [
+        "Scott Chacon and Ben Straub, Pro Git, 2nd edition (git-scm.com/book), chapters Git Branching, Remote Branches, and Git Basics",
+        "Git manual pages: git-push, git-fetch, git-pull"
+      ]
+    }
+  ]
+}
