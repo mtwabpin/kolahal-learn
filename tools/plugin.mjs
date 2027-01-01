@@ -5,10 +5,10 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writ
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT, courses, groupsOf, issues, lessons, solid } from './data.mjs';
-import { vocabulary } from './find.mjs';
+import { clean, vocabulary } from './find.mjs';
 
-/** What a search looks through beside the title: the words a lesson explains, without their marks, a line for each. */
-const words = (lesson) => [...new Set((lesson.name.terms ?? []).map(([t]) => t.replace(/\$[^$]*\$|[*`$]|\[(?:[a-f]:)?|\]/g, '').trim()))].filter(Boolean).join('\n');
+/** What a search looks through beside the title: the words a lesson explains, as the website has them, so that both find in the same order. A line for each. */
+const words = (lesson) => [...new Set((lesson.name.terms ?? []).map(([t]) => clean(t)))].filter(Boolean).join('\n');
 
 /**
  * The plugin's data files: { 'chapters.json': […], 'words.json': […], 'math.json': […] … }, each a list of rows. Kolahal takes 20 at most, so there can be

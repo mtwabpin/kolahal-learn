@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import { bare } from '../site/words.mjs';
 
 export const { EMPTY, stem, wordsOf } = createRequire(import.meta.url)('../shared/find.js');
-const clean = (t) => bare(String(t));
+export const clean = (t) => bare(String(t));
 
 /** What a lesson can be found by, without the words of its text: one text for each thing, as shared/find.js scores them. */
 export const phrases = (lesson, chapter, subject) => [lesson.title, lesson.plain ?? '', ...(lesson.also ?? []), ...(lesson.name.terms ?? []).map(([t]) => t), lesson.about, `${chapter} ${subject}`].filter(Boolean).map(clean);
