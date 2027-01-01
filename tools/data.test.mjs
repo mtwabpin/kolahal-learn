@@ -46,6 +46,7 @@ test('sentences are short, and can be said', () => {
 test('a formula isn\'t broken by its backslash, a power is a formula, and quotation marks are straight', () => {
   one(/name text 1: has a broken backslash/, (l) => { l.name.text = ['It is $\tan 45°$.']; });
   one(/has a curly quotation mark/, (l) => { l.keep = 'It is a “clock”.'; });
+  one(/has no space between two sentences/, (l) => { l.keep = 'All of it is gone.Without it nothing starts.'; });
   one(/has a power with \^/, (l) => { l.keep = 'It is 2^3.'; });
   is.deepEqual(said((l) => { l.more = 'It is $2^{3}$, in code `2^3`.'; }), []);
 });
