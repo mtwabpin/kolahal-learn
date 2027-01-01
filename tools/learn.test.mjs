@@ -79,3 +79,39 @@ test('with questions turned off nothing asks: not the pages, the review, practic
   p.run(off.items[0].tap.args);
   is.match(reads(p.run()), /questions for today/, 'and is there again when they are turned on');
 });
+/** Every tap on what was shown, as the args it runs with. */
+const taps = (said) => [...JSON.stringify(said.page).matchAll(/"args":"([^"]*)"/g)].map((m) => m[1]);
+test('a subject with groups lists its chapters under their names, and a chapter opens with its group', () => {
+  const p = phone(), s = all.find((x) => x.chapters.some((c) => c.group)), names = [...new Set(s.chapters.map((c) => c.group))], { page } = p.run(`subject ${s.id}`);
+  is.deepEqual(page.cards.map((c) => c.title), names);
+  is.ok(page.cards.length < 8, 'a page has 8 cards at most, and "Go on" is one of them');
+  is.deepEqual(page.cards.flatMap((c) => c.items.map((i) => i.title)), s.chapters.map((c) => c.title));
+  const last = s.chapters.at(-1), { page: group } = p.run(`chapter ${s.id}/${last.id}`), [card] = group.cards;
+  is.equal(group.title, last.group);
+  is.equal(card.kind, 'contents');
+  is.deepEqual(card.sections.filter((x) => x.open).map((x) => x.title), [last.title]);
+  is.equal(card.sections.length, s.chapters.filter((c) => c.group === last.group).length);
+  for (const x of s.chapters) { const { page: one } = p.run(`chapter ${s.id}/${x.id}`); is.ok(JSON.stringify(one).length < 60000 && one.cards[0].sections.filter((c) => c.items.some((i) => i.now)).length <= 1, x.id); }
+  // Once something is done, the way on is at the top.
+  does(p, s.chapters[0].lessons[0], []);
+  p.run();
+  is.equal(p.run(`subject ${s.id}`).page.cards[0].title, 'Go on');
+});
+test('a subject without groups shows its lessons at once', () => {
+  const s = all.find((x) => x.chapters.every((c) => !c.group)), { page } = phone().run(`subject ${s.id}`);
+  is.deepEqual(page.cards.map((c) => c.kind), ['contents']);
+  is.ok(taps({ page }).includes(`lesson ${s.chapters[0].lessons[0].id}`));
+});
+test('the name that books use is in every list, and nothing is shown of the words for the search', () => {
+  const p = phone(), { lesson, chapter, course } = all.flatMap((course) => course.chapters.flatMap((chapter) => chapter.lessons.map((lesson) => ({ course, chapter, lesson })))).find(({ lesson: l, course: c }) => l.plain && l.also && c.chapters[0].group);
+  for (const line of [`chapter ${course.id}/${chapter.id}`, `find ${lesson.title}`, `lesson ${lesson.id}`]) is.ok(reads(p.run(line)).includes(lesson.plain), line);
+  is.ok(!reads(p.run(`chapter ${course.id}/${chapter.id}`)).includes(lesson.also.at(-1)));
+});
+test('a lesson that was opened by a link leads back to the one with the link', () => {
+  const p = phone();
+  is.equal(p.run(`lesson ${two.id}`).page.buttons, undefined);
+  const { page } = p.run(`lesson ${two.id} from ${one.id}`);
+  is.deepEqual(page.buttons.map((b) => b.args), [`lesson ${one.id}`]);
+  is.equal(p.run(`lesson ${two.id} from nowhere`).page.buttons, undefined);
+  for (const l of [one, two]) is.ok(p.run(`lesson ${l.id}`).page.subtitle.length <= 80);
+});

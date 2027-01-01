@@ -1,6 +1,6 @@
 // The film of a lesson: made from its data and its drawing, with nothing written for it. plan.js says when, this shows it.
 // window.film is what the page (film.js) and the tool (tools/video.mjs) use: open(), then to(seconds) for each picture, or play().
-import { SAFE, SIZE, flat, pieces, plan, sceneNames } from './plan.js';
+import { SAFE, SIZE, flat, pieces, plan, lessonFrom, sceneNames } from './plan.js';
 
 /** A film that is longer leaves out a task, if the person hasn't chosen the scenes. */
 const MOST = 47;
@@ -29,7 +29,7 @@ const load = (file) => (files[file] ??= new Promise((good, bad) => document.head
 async function read(key) {
   const answer = await fetch(`../data/${key}.json`);
   if (!answer.ok) throw new Error(`No lesson ${key}`);
-  const lesson = await answer.json();
+  const lesson = lessonFrom(await answer.text());
   for (const file of lesson.files) await load(file);
   return lesson;
 }

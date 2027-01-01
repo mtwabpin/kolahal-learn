@@ -1,6 +1,7 @@
 // The pages of the website, as functions that give HTML. tools/site.mjs calls them. Every link is relative to its page: `up` is the
 // way to the top of the site ("../../" and so on). What a person has done is put in later, by site.js.
 import { TONES } from './colors.mjs';
+import { groupsOf } from '../tools/data.mjs';
 import { bare, escape, rich, words } from './words.mjs';
 
 export const NAME = 'Kolahal Learn';
@@ -69,8 +70,10 @@ const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
 const picture = (svg) => `<div class="picture stage" aria-hidden="true">${svg ?? ''}</div>`;
 const list = (names) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]);
 
+/** The line under a lesson's title: the name books use, where the title doesn't say it, then what it is about. */
+const under = (l, short) => [l.plain && `<span class="plain-name">${escape(l.plain)}</span>`, short ? '' : escape(bare(l.about))].filter(Boolean).join(' · ');
 /** Lessons to choose from. [from] is the way from this page to the chapter's folder. */
-const items = (chapter, from, now) => `<ol class="items">${chapter.lessons.map((l, i) => `<li><a class="item" href="${from}${l.id}/" data-lesson="${l.id}"${l === now ? ' aria-current="page"' : ''}><span class="mark"><span>${i + 1}</span>${icon('done')}</span><span class="what"><span class="title">${escape(bare(l.title))}</span>${now ? '' : ` <span class="dim">${escape(bare(l.about))}</span>`}</span>${now ? '' : ` <span class="dim time">${l.minutes} min</span>`}</a></li>`).join('')}</ol>`;
+const items = (chapter, from, now) => `<ol class="items">${chapter.lessons.map((l, i) => `<li><a class="item" href="${from}${l.id}/" data-lesson="${l.id}"${l === now ? ' aria-current="page"' : ''}><span class="mark"><span>${i + 1}</span>${icon('done')}</span><span class="what"><span class="title">${escape(bare(l.title))}</span>${under(l, now) && ` <span class="dim">${under(l, now)}</span>`}</span>${now ? '' : ` <span class="dim time">${l.minutes} min</span>`}</a></li>`).join('')}</ol>`;
 
 export function home({ courses, pictures, first }) {
   // The subjects for engineers are one word here, and the first steps have a sentence of their own. The cards below name each.
@@ -96,22 +99,27 @@ ${first ? `<section class="try" data-key="${first.key}" data-url="${first.url}">
 }
 
 export function subject({ course, pictures }) {
-  return `<div class="page-head of-${course.id}">
-<h1>${escape(course.title)}</h1>
-<p class="lead">${escape(course.about)}. <span data-count="${course.id}/">${plural(course.chapters.reduce((n, x) => n + x.lessons.length, 0), 'lesson')}</span></p>
-</div>
-<div class="chapters of-${course.id}">
-${course.chapters.map((c, i) => `<details class="card chapter" id="${c.id}"${i ? '' : ' open'}>
-<summary>${picture(c.picture ? pictures[c.picture] : '')}<span class="what"><h2>${escape(bare(c.title))}</h2> <span class="dim about">${escape(bare(c.about))}</span> <span class="dim">${escape(c.level)}</span> <span class="dim"><span data-count="${course.id}/${c.id}/">${plural(c.lessons.length, 'lesson')}</span></span></span>${icon('more')}</summary>
+  const groups = groupsOf(course), named = groups.length > 1, h = named ? 'h3' : 'h2';
+  const cards = (chapters) => `<div class="chapters">
+${chapters.map((c) => `<details class="card chapter" id="${c.id}"${c === course.chapters[0] ? ' open' : ''}>
+<summary>${picture(c.picture ? pictures[c.picture] : '')}<span class="what"><${h}>${escape(bare(c.title))}</${h}> <span class="dim about">${escape(bare(c.about))}</span> <span class="dim">${escape(c.level)}</span> <span class="dim"><span data-count="${course.id}/${c.id}/">${plural(c.lessons.length, 'lesson')}</span></span></span>${icon('more')}</summary>
 ${items(c, `${c.id}/`)}
 </details>`).join('\n')}
 </div>`;
+  return `<div class="page-head of-${course.id}">
+<h1>${escape(course.title)}</h1>
+<p class="lead">${escape(course.about)}. <span data-count="${course.id}/">${plural(course.chapters.reduce((n, x) => n + x.lessons.length, 0), 'lesson')}</span></p>
+${groups.length > 2 ? `<nav class="groups" aria-label="Groups of chapters">${groups.map((g) => `<a href="#${g.id}">${escape(g.name)}</a>`).join('')}</nav>
+` : ''}</div>
+${named ? groups.map((g) => `<section class="of-${course.id}" aria-labelledby="${g.id}"><h2 id="${g.id}" tabindex="-1">${escape(g.name)}</h2>
+${cards(g.chapters)}
+</section>`).join('\n') : `<div class="of-${course.id}">${cards(course.chapters)}</div>`}`;
 }
 
 export function lesson({ course, chapter, lesson: l, key, film }) {
   return `<div class="sheet card">
 <div class="lesson-head"><a class="round" href="../../#${chapter.id}" aria-label="Back to ${escape(course.title)}: ${escape(bare(chapter.title))}">${icon('back')}</a>
-<div><p class="over">${escape(bare(chapter.title))}</p><h1>${escape(bare(l.title))}</h1></div></div>
+<div><p class="over">${escape(bare(chapter.title))}</p><h1>${escape(bare(l.title))}</h1>${l.plain ? `<p class="over">${escape(l.plain)}</p>` : ''}</div></div>
 <div id="lesson" tabindex="-1"></div>
 <div id="words">${words(l)}</div>
 </div>

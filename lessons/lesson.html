@@ -29,6 +29,8 @@ Object.assign(host, {
   done: () => kolahal.run(data.nextId ? `lesson ${data.nextId}` : `subject ${data.subject}`),
   practiced: () => kolahal.run(data.what),
   hush: () => kolahal.hush?.(),
+  // The lesson it leads to knows this one, for the way back.
+  link: (key) => ({ act: () => kolahal.run(`lesson ${key.split('/').at(-1)}${data.lesson ? ` from ${data.lesson.id}` : ''}`) }),
   noQuestions: () => { host.questions = false; kolahal.set('questions', 'off'); },
   switch: 'Questions are off. The switch is on the first page of Learn.',
 });

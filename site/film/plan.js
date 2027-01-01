@@ -61,8 +61,12 @@ export function flatTex(source) {
   while (i < tokens.length) out += one();
   return out.replace(/\s+/g, ' ').replace(/([([]) /g, '$1').replace(/ ([)\].,])/g, '$1').trim();
 }
+/** A text with only the words of its links to other lessons: a film leads nowhere. */
+const unlinked = (text) => String(text).replace(/\[\[[a-z0-9/-]+\|([^\]]+)\]\]/g, '$1');
+/** A lesson without links, from its JSON. */
+export const lessonFrom = (json) => JSON.parse(json, (_, v) => (typeof v === 'string' ? unlinked(v) : v));
 /** Words with marks as plain text. */
-export const flat = (text) => String(text).replace(/\$([^$]+)\$/g, (_, t) => flatTex(t)).replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1').replace(/\[[a-f]:([^\]]+)\]/g, '$1');
+export const flat = (text) => unlinked(text).replace(/\$([^$]+)\$/g, (_, t) => flatTex(t)).replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1').replace(/\[[a-f]:([^\]]+)\]/g, '$1');
 
 /** The words of a text, each with its marks. What is between $ $, ** **, ` ` or [a: ] stays in one piece. */
 export const tokens = (text) => String(text).match(/(?:\$[^$]+\$|`[^`]+`|\*\*[^*]+\*\*|\[[a-f]:[^\]]+\]|[^\s$*[`]|[$*[`])+/g) ?? [];
@@ -114,7 +118,8 @@ export const sceneNames = (lesson, line = '') => [...(lesson.young ? [] : ['ques
  * When everything is shown: { scenes, seconds, tempo }. moving has the seconds that the finger needs for each task, from the
  * drawing. A scene is { name, from, to, items }; an item is { kind, text, from, to }. A task has also begin and solved: when the finger starts and is done.
  */
-export function plan(lesson, moving, { scenes = null, line = '', clean = false } = {}) {
+export function plan(given, moving, { scenes = null, line = '', clean = false } = {}) {
+  const lesson = lessonFrom(JSON.stringify(given));
   const wanted = sceneNames(lesson, line).filter((n) => (!scenes || scenes.includes(n) || n === 'end') && !(clean && !n.startsWith('task')));
   const at = (k) => {
     const out = [];

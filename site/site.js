@@ -110,7 +110,8 @@ const get = (path) => {
 };
 const loaded = {};
 const script = (path) => loaded[path] ??= new Promise((good, bad) => {
-  document.head.append(Object.assign(document.createElement('script'), { src: at(path), onload: good, onerror: () => { delete loaded[path]; bad(new Error(path)); } }));
+  // In the order they are asked for: a drawing for small children needs young.js before it.
+  document.head.append(Object.assign(document.createElement('script'), { src: at(path), async: false, onload: good, onerror: () => { delete loaded[path]; bad(new Error(path)); } }));
 });
 /** The kit first: a drawing needs what is in it. */
 async function scripts(list) {
@@ -137,7 +138,7 @@ function hook() {
   };
   Object.defineProperties(host, { canSpeak: { get: () => voice.can }, reading: { get: () => !!kept.get('voice'), set(on) { if (on) kept.set('voice', '1'); else kept.drop('voice'); } } });
   Object.defineProperty(host, 'questions', { get: () => asking() });
-  Object.assign(host, { speak: voice.speak, hush: voice.hush, whole: true, noQuestions: () => { asking(false); asks(); mark(); }, switch: 'Questions are off. The switch is on the page You.' });
+  Object.assign(host, { link: (key) => ({ href: at(`${key}/`) }), speak: voice.speak, hush: voice.hush, whole: true, noQuestions: () => { asking(false); asks(); mark(); }, switch: 'Questions are off. The switch is on the page You.' });
 }
 /** What of the kit is still running ends with its page. */
 function leave() {
@@ -217,6 +218,8 @@ const PAGES = {
     const show = (one) => { for (const c of chapters) c.open = c === one; };
     const wanted = chapters.find((c) => c.id === asked);
     if (wanted) { show(wanted); wanted.scrollIntoView(); return; }
+    const group = asked && document.getElementById(asked);
+    if (group) { group.scrollIntoView(); return; }
     const all = await lessons(), id = nextOf(all.filter((l) => location.pathname === new URL(`${subjectOf(l)}/`, BASE).pathname), record())?.key.split('/')[1];
     if (page === main && !history.state?.y) show(chapters.find((c) => c.id === id) ?? chapters[0]);
   },
@@ -572,7 +575,12 @@ document.addEventListener('click', (e) => {
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download') || a.hasAttribute('data-whole')) return;
   const url = new URL(a.href);
   if (url.origin !== location.origin || !url.pathname.startsWith(BASE.pathname) || url.pathname.startsWith(`${BASE.pathname}film/`)) return;
-  if (url.pathname === location.pathname && url.hash) return;
+  if (url.pathname === location.pathname && url.hash) {
+    // To a group of chapters on the same page: Back still leaves the page.
+    const to = a.closest('.groups') && document.getElementById(url.hash.slice(1));
+    if (to) { e.preventDefault(); history.replaceState(history.state, '', url.hash); to.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); to.focus({ preventScroll: true }); }
+    return;
+  }
   e.preventDefault();
   go(url.href);
 });

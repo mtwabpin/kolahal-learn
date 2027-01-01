@@ -45,11 +45,33 @@ which is shown under the words in the mono font (at most about 36 characters a l
 force is [a:blue] in the drawing, in the text and in the formula. a is blue, b yellow, c red, d green, e the theme's accent, f gray.
 Color is never the only sign: the thing has a name or a letter too.
 
+A text that explains can link to another lesson: `[[lesson-id]]` shows its title, and `[[lesson-id|words]]` the words. Links work in `name` (its texts, `more` and the meaning of
+a term), `done`, `why`, `then` and `keep`, and in the `more` of a lesson for small children; nowhere else. In a video, for the voice and where a link isn't possible only the words are left, so the
+sentence makes sense without it, and a title stands in quotes: `as in \"[[power-and-kilowatt-hours]]\"`. Name another lesson in this way only, never as plain text: `check.mjs` then says when it is gone.
+
 Formulas are a small part of TeX: `x^2`, `x_1`, `\frac{a}{b}`, `\sqrt{x}`, `\sqrt[3]{x}`, `\sum_{i=1}^{n}`, `\int_0^1`,
 `\lim_{x \to 0}`, `\vec{v}`, `\bar{x}`, `\hat{n}`, `\binom{n}{k}`, `\text{words}`, `\left( … \right)`,
 `\matrix{a & b \\ c & d}` (square brackets), `\grid{a & b \\ c & d}` (a determinant's bars), `\cases{x & \text{if } x > 0 \\ -x & \text{if } x < 0}`,
 Greek letters, `\cdot \times \pm \le \ge \ne \approx \to \Rightarrow \infty \degree \in \cup \cap` and the like, and `\a{…}` to `\f{…}` for the colors.
 In JSON each `\` is written `\\`. Chemical formulas: `$\text{H}_2\text{O}$`.
+
+## Finding it
+
+Four fields beside `title` and `about`, all optional, for lessons of both forms:
+
+- `"plain": "Coriolis effect"`: the name that books use, 40 characters at most, when the title doesn't say it. It is shown wherever the lesson is listed, and under its heading.
+- `"also": ["sink", "why do storms spin"]`: 1 to 12 words or phrases that people type when they look for this, in small letters. They are never shown. Persons, other spellings, the words
+  of other countries; nothing that is in the title, and nothing so general that it fits twenty lessons.
+- `"needs": ["circular-motion"]`: 0 to 3 lessons, by their ids, that one should have seen before this one, from any subject. No circle.
+- `"until": "2029"`: when a fact in the lesson gets old, the year in which to look at it again. `node tools/check.mjs --due` lists the lessons whose year has come.
+
+`node tools/fields.mjs <table>` writes the first three for many lessons at once, from a table with a line for each: `id | plain | also, separated by commas | needs, separated by spaces`.
+
+## Chapters and groups
+
+`courses/<subject>/course.json` names the chapters of a subject in their order. With more than about six, they stand in groups of 3 to 7 with names of 1 to 3 words:
+`"chapters": [{ "group": "Numbers", "chapters": ["numbers", "remainders"] }, …]`. Then each chapter is in one. The groups are headings on the website and in the plugin; the address of a
+lesson doesn't have them. A chapter that is named and has no file yet is left out.
 
 ## The JSON
 

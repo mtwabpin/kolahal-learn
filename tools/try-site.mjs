@@ -79,7 +79,8 @@ const SEEN = `(() => {
   if (document.documentElement.scrollWidth > innerWidth) out.push('is wider than the window');
   for (const e of document.querySelectorAll('a, button, input, summary')) {
     const r = e.getBoundingClientRect();
-    if (!shown(e) || e.closest('.stage, .slider, #steps, .prose, .skip') || e.matches('.skip')) continue;
+    // A link in a sentence is as tall as its line.
+    if (!shown(e) || e.closest('.stage, .slider, #steps, .prose, .skip') || e.matches('.skip, .way')) continue;
     if (r.height < 47.5 || r.width < 47.5) out.push('"' + (e.innerText || e.ariaLabel || e.id).slice(0, 30) + '" is ' + Math.round(r.width) + ' by ' + Math.round(r.height) + ' px');
     if (e.scrollWidth > e.clientWidth + 1 && e.localName !== 'input') out.push('"' + e.innerText.slice(0, 30) + '" is cut off');
   }
@@ -102,7 +103,7 @@ const SEEN = `(() => {
 /** A finger on the middle of something, which counts as a touch of the person. */
 async function tap(selector) {
   await until(`!!document.querySelector(${JSON.stringify(selector)})`);
-  const [x, y] = await b.js(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+  const [x, y] = await b.js(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getClientRects()[0]; return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
   await b.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
   await b.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await sleep(150);
@@ -280,6 +281,27 @@ try {
     is('search finds a word that is explained', (await b.js(`(async () => 1)()`), await look(term), (await words('#found')).includes(term)), `${term} of ${where}`);
     is('search says when there is nothing', !(await look('zzzz')) && /Nothing/.test(await words('#state')));
 
+    // Groups of chapters, and a link in a text.
+    await b.open(`${site.url}math/`);
+    await b.js('window.here = 1');
+    await sleep(300);
+    const open = () => b.js(`[...document.querySelectorAll('.chapter')].filter((c) => c.open).map((c) => c.id).join()`), had = await open(), steps = await b.js('history.length');
+    await click('.groups a:last-child');
+    await sleep(200);
+    is('a group is a tap away, and Back still leaves the page', await same() && await b.js(`(() => { const h = [...document.querySelectorAll('[id^=group-]')].at(-1), r = h.getBoundingClientRect(); return document.activeElement === h && r.top >= 0 && r.top < innerHeight; })()`) && await b.js('history.length') === steps && await open() === had);
+    const from = made.lessons.find((l) => !data[l.key].young && /\[\[/.test(JSON.stringify(data[l.key].name.text ?? '')) && !data[l.key].code), [, aim] = /\[\[([a-z0-9/-]+)\|/.exec(JSON.stringify(data[from.key].name.text));
+    await b.open(`${site.url}${from.key}/`);
+    await until('!!window.learn?.drawn');
+    await b.js('window.here = 1; running.go("name")');
+    await click('#lesson a.way');
+    await heading(made.lessons.find((l) => l.key === aim).title);
+    await until('!!window.learn?.drawn');
+    is('a link in a text leads to its lesson without loading again', await same() && (await b.js('location.pathname')).endsWith(`/${aim}/`));
+    await b.js('history.back()');
+    await heading(from.title);
+    is('and Back leads back', await same());
+    await until('!!window.learn?.drawn');
+
     // First steps: with no voice, with one, and with one that comes late.
     if (small) {
       const l = data[small.key], page = `${site.url}${small.key}/`, plain = (t) => t.replace(/\[[a-f]:([^\]]+)\]/g, '$1'), inject = async (source) => (await b.send('Page.addScriptToEvaluateOnNewDocument', { source })).identifier, away = (identifier) => b.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
@@ -373,6 +395,15 @@ try {
       is('without a voice the button goes', !await b.js(speaker) && await b.js('STORE.voice') === '1' && b.errors.length === 0, b.errors.join(' '));
       await click('.foot button:last-child');
       await away(newer);
+
+      // A link in a text of the plugin runs the plugin with that lesson.
+      const linking = await inject(kolahal('', from));
+      await b.open(file);
+      await until('!!window.learn?.drawn');
+      await b.js('running.go("name")');
+      await tap('#lesson a.way');
+      is('a link in a text opens its lesson in the plugin, which knows the way back', (await SAID()).join() === `run lesson ${aim.split('/').at(-1)} from ${from.id}` && await b.js('location.href') === file, `${(await SAID()).join(' | ')} at ${await b.js('location.href')}`);
+      await away(linking);
 
       // Questions off in the plugin: the control in a lesson, and then every lesson.
       const school = await inject(kolahal('', first));
@@ -507,13 +538,14 @@ try {
     await b.send('Page.addScriptToEvaluateOnNewDocument', { source: VOICE(false) });
     const today = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), done = made.lessons.filter((_, i) => i % 3 !== 2).slice(0, 9);
     const some = { done: Object.fromEntries(done.map((l) => [l.id, today - 2])), last: done.at(-1).id, days: [today - 2, today - 1, today], states: Object.fromEntries(done.flatMap((l, k) => Array.from({ length: 3 }, (_, i) => [`${l.id}:${i}`, { step: 1, due: today + k - 1 }]))) };
-    const PAGES = { home: '', 'home-back': '', subject: `${subject}/`, 'lesson-1': `${first.key}/`, 'lesson-2': `${first.key}/`, 'lesson-3': `${first.key}/`, 'lesson-4': `${first.key}/`, ...(small ? { 'small-subject': `${small.key.split('/')[0]}/`, 'small-lesson': `${small.key}/`, 'small-end': `${small.key}/` } : {}), 'off-home': '', 'off-lesson': `${first.key}/`, 'off-you': 'you/', 'off-review': 'review/', review: 'review/', 'review-later': 'review/', search: 'search/?q=ch', you: 'you/', about: 'about/', lost: '404.html' };
+    const linking = made.lessons.find((l) => !data[l.key].young && /\[\[/.test(JSON.stringify(data[l.key].name.text)));
+    const PAGES = { home: '', 'home-back': '', subject: `${subject}/`, groups: 'math/', link: `${linking.key}/`, 'lesson-1': `${first.key}/`, 'lesson-2': `${first.key}/`, 'lesson-3': `${first.key}/`, 'lesson-4': `${first.key}/`, ...(small ? { 'small-subject': `${small.key.split('/')[0]}/`, 'small-lesson': `${small.key}/`, 'small-end': `${small.key}/` } : {}), 'off-home': '', 'off-lesson': `${first.key}/`, 'off-you': 'you/', 'off-review': 'review/', review: 'review/', 'review-later': 'review/', search: 'search/?q=ch', you: 'you/', about: 'about/', lost: '404.html' };
     for (const [name, path] of Object.entries(PAGES).filter(([n]) => !only || n.startsWith(only))) for (const theme of ['light', 'dark']) for (const width of [380, 1200]) {
       await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
       await b.size(width, width > 500 ? 860 : 780, 1);
       await b.open(`${site.url}about/`);
       await b.js(`localStorage.clear()`);
-      if (/back|subject|review|you|search|lesson|off|end/.test(name)) {
+      if (/back|subject|groups|review|you|search|lesson|off|end|link/.test(name)) {
         const s = structuredClone(some);
         if (name === 'review-later') for (const x of Object.values(s.states)) x.due = Math.max(x.due, today + 1);
         if (/^off/.test(name)) await b.js(`localStorage['kolahal-learn:questions'] = 'off'`);
@@ -524,13 +556,14 @@ try {
       if (name === 'small-lesson' && theme === 'dark') await b.js(`host.reading = true; voiceChanged()`);
       // The steps of a lesson, and the first of its questions after them.
       const step = Number(/^lesson-(\d)/.exec(name)?.[1] ?? 0);
+      if (name === 'link') await b.js('running.go("name")');
       if (name === 'small-end') await b.js('running.go("keep")');
       for (let i = 1; i < Math.min(step, 3); i++) await click('.foot button:last-child');
       if (step > 3) await click('.offer .tonal');
       await sleep(step ? 300 : 100);
       for (const line of await b.js(SEEN)) is(`${name} ${theme} ${width}: ${line}`, false);
       const tall = Math.min(3000, await b.js('document.documentElement.scrollHeight'));
-      if (width < 500 && !/home$|subject/.test(name)) writeFileSync(join(pics, `${name}-${theme}-${width}.png`), await b.picture());
+      if (width < 500 && !/home$|subject|groups/.test(name)) writeFileSync(join(pics, `${name}-${theme}-${width}.png`), await b.picture());
       else writeFileSync(join(pics, `${name}-${theme}-${width}.png`), await b.picture({ x: 0, y: 0, width, height: Math.min(tall, width < 500 ? 1700 : 1100) }));
     }
   }

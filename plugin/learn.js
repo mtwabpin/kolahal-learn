@@ -55,14 +55,14 @@ if (event?.name === "setup") {
   db.exec("CREATE TABLE IF NOT EXISTS states (learner INTEGER, id TEXT, step INTEGER, due INTEGER, PRIMARY KEY (learner, id))");
   db.exec("CREATE TABLE IF NOT EXISTS days (learner INTEGER, day INTEGER, PRIMARY KEY (learner, day))");
   db.exec("CREATE TABLE data.subjects (id TEXT PRIMARY KEY, n INTEGER, title TEXT, about TEXT, icon TEXT)");
-  db.exec("CREATE TABLE data.chapters (id TEXT PRIMARY KEY, subject TEXT, n INTEGER, title TEXT, level TEXT)");
-  db.exec("CREATE TABLE data.lessons (id TEXT PRIMARY KEY, chapter TEXT, n INTEGER, title TEXT, about TEXT, minutes INTEGER, solid INTEGER, words TEXT, lesson TEXT)");
+  db.exec("CREATE TABLE data.chapters (id TEXT PRIMARY KEY, subject TEXT, n INTEGER, title TEXT, level TEXT, part TEXT)");
+  db.exec("CREATE TABLE data.lessons (id TEXT PRIMARY KEY, chapter TEXT, n INTEGER, title TEXT, plain TEXT, about TEXT, minutes INTEGER, solid INTEGER, words TEXT, also TEXT, needs TEXT, lesson TEXT)");
   db.load("subjects.json", "INSERT INTO data.subjects VALUES (?, ?, ?, ?, ?)", ["id", "n", "title", "about", "icon"]);
-  db.load("chapters.json", "INSERT INTO data.chapters VALUES (?, ?, ?, ?, ?)", ["id", "subject", "n", "title", "level"]);
+  db.load("chapters.json", "INSERT INTO data.chapters VALUES (?, ?, ?, ?, ?, ?)", ["id", "subject", "n", "title", "level", "part"]);
   const subjects = db.query("SELECT id, title FROM data.subjects ORDER BY n");
   subjects.forEach((s, i) => {
     setup.step(s.title, i, subjects.length);
-    db.load(`${s.id}.json`, "INSERT INTO data.lessons VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", ["id", "chapter", "n", "title", "about", "minutes", "solid", "words", "lesson"]);
+    db.load(`${s.id}.json`, "INSERT INTO data.lessons VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", ["id", "chapter", "n", "title", "plain", "about", "minutes", "solid", "words", "also", "needs", "lesson"]);
   });
   db.exec("CREATE INDEX data.by_chapter ON lessons (chapter, n)");
   return;
@@ -111,7 +111,7 @@ function read(id) {
 }
 /** A lesson with its chapter and subject, and whether it is done. [where] is SQL on l, c, s and d. */
 const lessons = (where, values = [], order = "s.n, c.n, l.n") => db.query(`
-  SELECT l.id, l.title, l.about, l.minutes, l.solid, c.id AS chapter_id, c.title AS chapter, s.id AS subject_id, s.title AS subject, s.icon,
+  SELECT l.id, l.title, l.plain, l.about, l.minutes, l.solid, c.id AS chapter_id, c.title AS chapter, s.id AS subject_id, s.title AS subject, s.icon,
     d.day IS NOT NULL AS done
   FROM data.lessons l JOIN data.chapters c ON c.id = l.chapter JOIN data.subjects s ON s.id = c.subject
     LEFT JOIN done d ON d.lesson = l.id AND d.learner = ?
@@ -131,7 +131,9 @@ const inARow = () => streak(db.query("SELECT day FROM days WHERE learner = ?", [
 /** Opens [p], or writes [text] where no page opens. */
 const show = (p, text) => page.show({ title: "Learn", staleAfter: WEEK, ...p }) || log(text);
 const open = (args, label) => ({ args, page: "plugin", label });
-const lessonRow = (l, title = l.title) => ({ icon: l.icon, title, detail: `${l.subject}, ${l.chapter}`, trailing: `${l.minutes}\u00a0min`, tap: open(`lesson ${l.id}`, "Open the lesson") });
+/** The name that books use for a lesson, before what else its line says. Nothing where the title says it. */
+const plain = (l) => (l.plain ? `${l.plain} · ` : "");
+const lessonRow = (l, title = l.title) => ({ icon: l.icon, title, detail: `${plain(l)}${l.subject}, ${l.chapter}`, trailing: `${l.minutes}\u00a0min`, tap: open(`lesson ${l.id}`, "Open the lesson") });
 
 /** What there is to do now: the lesson after the last one, and the review. */
 function now() {
@@ -170,25 +172,55 @@ function home() {
   }, summary());
 }
 
+/** A subject's chapters in order, each with its lessons: { id, title, level, part, lessons, done }. part is the name of its group, where the subject has groups. */
+function chapters(id) {
+  const list = lessons("s.id = ?", [id]);
+  return db.query("SELECT id, title, level, part FROM data.chapters WHERE subject = ? ORDER BY n", [id])
+    .map((c) => ({ ...c, lessons: list.filter((l) => l.chapter_id === c.id) })).map((c) => ({ ...c, done: c.lessons.filter((l) => l.done).length }));
+}
+/** Chapters with their lessons, which fold. at is where to go on, and wanted the id of the chapter that is open at first. */
+const contents = (list, at, wanted) => ({
+  kind: "contents",
+  sections: list.map((c) => ({
+    title: c.title, detail: c.level, open: c.id === wanted || undefined,
+    items: c.lessons.map((l) => ({ title: l.title, detail: `${plain(l)}${l.about}, ${l.minutes}\u00a0min`, done: l.done ? true : 0, now: l.id === at?.id || undefined, tap: open(`lesson ${l.id}`, "Open the lesson") })),
+  })),
+});
+/** Without groups, all chapters with their lessons. With groups, a list of chapters under the name of each: a chapter opens on a page with its group. */
 function subject(id) {
-  const list = lessons("s.id = ?", [id]), levels = Object.fromEntries(db.query("SELECT id, level FROM data.chapters WHERE subject = ?", [id]).map((c) => [c.id, c.level]));
-  const last = store.get(`last ${me.id}`), at = next(id, last), sections = [];
-  for (const l of list) {
-    if (sections[sections.length - 1]?.id !== l.chapter_id) sections.push({ id: l.chapter_id, title: l.chapter, detail: levels[l.chapter_id], items: [] });
-    sections[sections.length - 1].items.push({ title: l.title, detail: `${l.about}, ${l.minutes}\u00a0min`, done: l.done ? true : 0, now: l.id === at?.id || undefined, tap: open(`lesson ${l.id}`, "Open the lesson") });
-  }
+  const all = chapters(id), list = all.flatMap((c) => c.lessons), at = next(id, store.get(`last ${me.id}`)), parts = [...new Set(all.map((c) => c.part).filter(Boolean))];
   // First steps leave no questions for later.
   const done = list.filter((l) => l.done).length, asks = asking() && done && asked(read(list[0].id)).length;
   show({
     title: list[0].subject,
     subtitle: `${done} of ${many(list.length, "lesson")} done`,
-    cards: [{ kind: "contents", sections: sections.map(({ id: _, ...s }) => s) }],
+    cards: !parts.length ? [contents(all, at)] : [
+      ...(done && at ? [{ kind: "list", title: "Go on", items: [{ ...lessonRow(at), detail: `${plain(at)}${at.chapter}` }] }] : []),
+      ...parts.map((p) => ({
+        kind: "list", title: p,
+        items: all.filter((c) => c.part === p).map((c) => ({ title: c.title, detail: `${c.level}, ${c.done ? `${c.done} of ${many(c.lessons.length, "lesson")} done` : many(c.lessons.length, "lesson")}`, tap: open(`chapter ${c.id}`, "Open the chapter") })),
+      })),
+    ],
     back: { args: `subject ${id}` },
     buttons: asks ? [{ label: "Practice", icon: "quiz", args: `practice ${id}`, page: "plugin" }] : undefined,
   }, `${list[0].subject}: ${done} of ${many(list.length, "lesson")} done`);
 }
 
-function lesson(id) {
+/** The chapters of a group, with [id] open. */
+function chapter(id) {
+  const of = id.split("/")[0], all = chapters(of), one = all.find((c) => c.id === id);
+  if (!one) return log("This chapter isn't there any more. Open the contents again");
+  const list = all.filter((c) => c.part === one.part), title = one.part || one.lessons[0].subject, count = list.reduce((n, c) => n + c.done, 0);
+  show({
+    title,
+    subtitle: `${count} of ${many(list.reduce((n, c) => n + c.lessons.length, 0), "lesson")} done`,
+    cards: [contents(list, next(of, store.get(`last ${me.id}`)), id)],
+    back: { args: `chapter ${id}` },
+  }, `${one.title}: ${one.done} of ${many(one.lessons.length, "lesson")} done`);
+}
+
+/** [from] is the lesson whose text had a link to this one: there is a button back to it. */
+function lesson(id, from) {
   const before = db.query("SELECT 1 FROM states WHERE learner = ? AND id = ?", [me.id, `${id}:0`]).length;
   const l = lessons("l.id = ?", [id])[0];
   if (!l) return log("This lesson isn't there any more. Open the contents again");
@@ -196,7 +228,8 @@ function lesson(id) {
   const after = subject[subject.findIndex((x) => x.id === id) + 1];
   show({
     title: l.title,
-    subtitle: `${l.chapter}, ${chapter.findIndex((x) => x.id === id) + 1} of ${chapter.length}`,
+    subtitle: `${plain(l)}${l.chapter}, ${chapter.findIndex((x) => x.id === id) + 1} of ${chapter.length}`.slice(0, 80),
+    buttons: from && read(from) ? [{ label: "Back to the lesson", icon: "undo", args: `lesson ${from}` }] : undefined,
     cards: [{
       kind: "web", file: "lesson.html",
       data: { lesson: read(id), file: `${l.chapter_id.replace("/", "-")}.js`, solid: !!l.solid, next: after?.title, nextId: after?.id, subject: l.subject_id, learner: me.id, later: before ? "They come back in Review." : "They come back tomorrow, in Review." },
@@ -296,7 +329,8 @@ const [what, id] = args;
 switch (what) {
   case undefined: home(); break;
   case "subject": subject(id); break;
-  case "lesson": lesson(id); break;
+  case "chapter": chapter(id); break;
+  case "lesson": lesson(id, args[2] === "from" ? args[3] : undefined); break;
   case "review": toReview(); break;
   case "practice": practice(id); break;
   case "questions": store.set("questions", id === "off" ? "off" : null); home(); break;

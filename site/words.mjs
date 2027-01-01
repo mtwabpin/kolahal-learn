@@ -27,6 +27,8 @@ class Fake {
 const kit = createContext({});
 runInContext(readFileSync(join(ROOT, 'lessons/kit.js'), 'utf8'), kit);
 const say = runInContext('say', kit);
+// A link in a text: the words of a lesson are only on its own page, three folders down.
+runInContext('host', kit).link = (key) => ({ href: `../../../${key}/` });
 kit.document = { createElement: (t) => new Fake(t), createElementNS: (_, t) => new Fake(t), createDocumentFragment: () => new Fake('') };
 
 export const rich = (text) => kit.rich(text).html;

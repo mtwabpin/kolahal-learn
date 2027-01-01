@@ -237,11 +237,20 @@ function tex(source, block = false) {
   return e;
 }
 
-/** Words with **strong** parts, $formulas$, `code` and [a:colored] parts, as nodes. */
+/** The way to another lesson, with [words] in it. host.link says how this page goes there: without a way, only the words. */
+function way(key, words) {
+  const to = host.link?.(key), inside = rich(words);
+  if (!to) return inside;
+  const a = make('a', 'way', inside);
+  a.setAttribute('href', to.href ?? '#');
+  if (to.act) { a.addEventListener('click', (event) => event.preventDefault()); press(a, to.act); }
+  return a;
+}
+/** Words with **strong** parts, $formulas$, `code`, [a:colored] parts and [[links|to other lessons]], as nodes. */
 function rich(text) {
   // A number stays on one line with its unit.
   text = String(text).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\d) (?=(?:[kcdmµnMG]?(?:m|g|s|N|J|W|V|A|Ω|Hz|Pa|L|l|mol|K|Wh|eV)|°C|min|h|u)(?:[²³\/·]|\b))/g, '$1\u00a0');
-  const out = document.createDocumentFragment(), marks = /\$([^$]+)\$|\*\*([^*]+)\*\*|\[([a-f]):([^\]]+)\]|`([^`]+)`/g;
+  const out = document.createDocumentFragment(), marks = /\$([^$]+)\$|\*\*([^*]+)\*\*|\[([a-f]):([^\]]+)\]|`([^`]+)`|\[\[([a-z0-9/-]+)\|([^\]]+)\]\]/g;
   let from = 0;
   for (const m of String(text).matchAll(marks)) {
     out.append(text.slice(from, m.index));
@@ -252,6 +261,7 @@ function rich(text) {
     else if (m[1]) out.append(tex(m[1]));
     else if (m[2]) out.append(make('b', '', rich(m[2])));
     else if (m[5]) out.append(make('code', '', m[5]));
+    else if (m[6]) out.append(way(m[6], m[7]));
     else out.append(make('b', `tint ${m[3]}`, rich(m[4])));
   }
   out.append(text.slice(from));
@@ -880,7 +890,7 @@ const SPEAKER = 'M14 20.72V18.67Q16.25 18 17.63 16.18T19 11.98 17.63 7.78 14 5.2
 /** A button with a sign in place of words, which are only said: also for stage.buttons([[sign(path, 'Go'), act]]). */
 const sign = (path, words) => [icon(path), make('span', 'said', words)];
 
-const SPOKEN = [[/\*\*([^*]+)\*\*|`([^`]+)`|\[[a-f]:([^\]]+)\]/g, '$1$2$3'], [/(\d)\s*(?=[½¼¾])/g, '$1 and '], [/½/g, 'a half'], [/¼/g, 'a quarter'], [/¾/g, 'three quarters'],
+const SPOKEN = [[/\[\[[a-z0-9/-]+\|([^\]]+)\]\]/g, '$1'], [/\*\*([^*]+)\*\*|`([^`]+)`|\[[a-f]:([^\]]+)\]/g, '$1$2$3'], [/(\d)\s*(?=[½¼¾])/g, '$1 and '], [/½/g, 'a half'], [/¼/g, 'a quarter'], [/¾/g, 'three quarters'],
   [/(\d)\s*[−-]\s*(?=[\d?])|−/g, '$1 minus '], [/\+/g, ' plus '], [/=/g, ' is '], [/×/g, ' times '], [/÷/g, ' divided by '], [/</g, ' is less than '], [/>/g, ' is more than '],
   [/%/g, ' percent'], [/°/g, ' degrees'], [/(^|\s)\?(?=\s|$)/g, '$1what'], [/\s+/g, ' '], [/ (?=[.,:;])/g, '']];
 /** A text as a voice says it: without its marks, and with words for its signs. */
@@ -1228,6 +1238,7 @@ function practice(data) {
  * - canSpeak: whether there is a voice. Without one a lesson has no button for it. voiceChanged() tells the lesson that it is another now.
  * - speak(text), hush(): reads a plain English text aloud, in place of the one before, and stops. Nothing may be sent anywhere for it.
  *   speak may give a promise. When it is rejected, nothing was heard, and the next tap on the button tries again.
+ * - link(key): how this page goes to the lesson of a link in a text, "subject/chapter/lesson": { href }, or { act } for a tap. Without it a link is only its words.
  * - reading: whether the person has turned the voice on. The lesson sets it, and the host may keep it.
  */
 const host = { finished() {}, done() {}, practiced() {}, answered() {}, noQuestions() { host.questions = false; }, questions: true, whole: false, switch: 'Questions are off.', contents: true, later: '', canSpeak: false, reading: false };

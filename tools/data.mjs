@@ -12,16 +12,35 @@ export const SUBJECTS = ['first', 'primary', 'math', 'statistics', 'physics', 'c
 
 /** What can't be read: a chapter that isn't written yet is left out without a word, and one with a mistake in its JSON is named here. */
 export const unread = [];
-/** Every course with its chapters and lessons in it: [{ id, title, about, icon, chapters: [{ …, lessons }] }]. */
+/** The chapters a course.json names, in order, each with its group: "chapters" has ids, or { "group": "Numbers", "chapters": [ids] }. Gives [{ id, group }]. */
+export const named = (list) => list.flatMap((c) => (typeof c === 'string' ? [{ id: c }] : c.chapters.map((id) => ({ id, group: c.group }))));
+/**
+ * Every course with its chapters and lessons in it: [{ id, title, about, icon, chapters: [{ …, group, lessons }] }]. The chapters are one flat
+ * list, each with the name of its group where it has one. A link in a text has the key of its lesson and its words: see linked().
+ */
 export function courses() {
   unread.length = 0;
-  return SUBJECTS.filter((s) => existsSync(join(ROOT, 'courses', s, 'course.json'))).map((s) => {
+  return linked(SUBJECTS.filter((s) => existsSync(join(ROOT, 'courses', s, 'course.json'))).map((s) => {
     const course = read(`courses/${s}/course.json`), chapters = [];
-    for (const c of course.chapters.filter((c) => existsSync(join(ROOT, 'courses', s, `${c}.json`)))) {
-      try { chapters.push(read(`courses/${s}/${c}.json`)); } catch (e) { unread.push(`${s}/${c}: ${e.message}`); }
+    for (const { id, group } of named(course.chapters).filter((c) => existsSync(join(ROOT, 'courses', s, `${c.id}.json`)))) {
+      try { chapters.push({ ...read(`courses/${s}/${id}.json`), ...(group ? { group } : {}) }); } catch (e) { unread.push(`${s}/${id}: ${e.message}`); }
     }
     return { ...course, chapters };
-  }).filter((course) => course.chapters.length);
+  }).filter((course) => course.chapters.length));
+}
+/** A link as it is written, [[lesson-id]] or [[lesson-id|words]], and as it is everywhere else: [[subject/chapter/lesson-id|words]]. */
+const LINK = /\[\[([a-z0-9/-]*)(?:\|([^\]]*))?\]\]/g;
+/** A text with the words of its links in their place. which(key) says for which: without it, for all. */
+export const unlinked = (text, which = () => true) => text.replace(LINK, (whole, to, words) => (words !== undefined && which(to) ? words : whole));
+/** The courses with the links in their texts completed: each has the key of its lesson, and its title where no words are given. One to a lesson that isn't there stays as it was written, and issues() names it. */
+export function linked(all) {
+  const keys = new Map(lessons(all).map(({ key, lesson }) => [lesson.id, { key, title: String(lesson.title).replace(/[[\]]/g, '') }]));
+  const walk = (v) => {
+    if (typeof v === 'string') return v.includes('[[') ? v.replace(LINK, (whole, to, words) => { const l = keys.get(to); return l ? `[[${l.key}|${words ?? l.title}]]` : whole; }) : v;
+    if (Array.isArray(v)) return v.map(walk);
+    return v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v;
+  };
+  return all.map((course) => ({ ...course, chapters: course.chapters.map((chapter) => ({ ...chapter, lessons: walk(chapter.lessons) })) }));
 }
 /** Every lesson, with what it belongs to: { course, chapter, lesson, key }. key is "chemistry/atoms/build-an-atom". */
 export const lessons = (all = courses()) => all.flatMap((course) => course.chapters.flatMap((chapter) => chapter.lessons.map((lesson) => (
@@ -32,11 +51,19 @@ export const solid = (lesson) => /\.solid\(/.test(readFileSync(join(ROOT, 'lesso
 
 /** What is wrong with the data: a list of lines. */
 export function issues(all = courses()) {
-  const out = [...unread], ids = new Set();
+  const out = [...unread], ids = new Set(), known = new Map(lessons(all).map((l) => [l.lesson.id, l])), keys = new Set([...known.values()].map((l) => l.key));
   const say = (where, what) => out.push(`${where}: ${what}`);
   const text = (where, value, most, needed = true) => {
     if (value === undefined && !needed) return;
     if (typeof value !== 'string' || !value.trim()) return say(where, 'needs a text');
+    // In code, [[ is a list in a list.
+    if (value.replace(/`[^`]*`/g, '').includes('[[')) {
+      if (!LINKS.test(where)) say(where, 'has a link, which isn\'t shown there: only name, more, done, why, then and keep have links');
+      for (const [whole, to, words] of value.matchAll(LINK)) if (!keys.has(to)) say(where, `links to "${to}", and there is no such lesson`); else if (!words.trim()) say(where, `has a link without words: ${whole}`);
+      if (value.replace(LINK, '').includes('[[')) say(where, 'has [[ that is no link: [[lesson-id]] or [[lesson-id|words]]');
+      if (/\[[a-f]:[^\]]*\[\[/.test(value)) say(where, 'has a link inside a colored part: take one of them');
+      value = unlinked(value);
+    }
     if (value.length > most) say(where, `has ${value.length} characters, at most ${most}`);
     value = value.replace(/`[^`]*`/g, '');
     if (/[—–]/.test(value.replace(/\$[^$]*\$/g, ''))) say(where, 'has a long dash: use a comma, a colon or two sentences');
@@ -45,6 +72,23 @@ export function issues(all = courses()) {
     if ((value.match(/\*\*/g) ?? []).length % 2) say(where, 'has ** without its pair');
     if (/\b(simply|obviously|just(?!-in-time)|of course|easy|easily|trivial)\b/i.test(value)) say(where, `says "${/\b(simply|obviously|just(?!-in-time)|of course|easy|easily|trivial)\b/i.exec(value)[0]}": what is easy for one is not for another`);
     if (/!/.test(value.replace(/\$[^$]*\$/g, '')) && !/\d!|!\(|[a-z]!/.test(value)) say(where, 'has an exclamation mark');
+  };
+  /** The fields that help to find a lesson, and to know what comes before it. */
+  const finding = (at, l) => {
+    text(`${at} plain`, l.plain, 40, false);
+    if (l.plain && same(l.plain) === same(l.title ?? '')) say(`${at} plain`, 'says the same as the title: leave it out');
+    if (l.also !== undefined) {
+      if (!Array.isArray(l.also) || l.also.length < 1 || l.also.length > 12) say(`${at} also`, 'is a list of 1 to 12 words or phrases');
+      else {
+        for (const a of l.also) if (typeof a !== 'string' || !a.trim() || a.length > 60 || a !== a.toLowerCase().trim()) say(`${at} also`, `has ${JSON.stringify(a)}: each is a text in small letters, 60 characters at most`);
+        if (new Set(l.also).size !== l.also.length) say(`${at} also`, 'has the same words twice');
+      }
+    }
+    if (l.needs !== undefined) {
+      if (!Array.isArray(l.needs) || l.needs.length > 3 || new Set(l.needs).size !== l.needs.length) say(`${at} needs`, 'is a list of 0 to 3 different ids of lessons');
+      else for (const n of l.needs) if (n === l.id) say(`${at} needs`, 'names the lesson itself'); else if (!known.has(n)) say(`${at} needs`, `names "${n}", and there is no such lesson`);
+    }
+    if (l.until !== undefined && !(typeof l.until === 'string' && /^\d{4}$/.test(l.until))) say(`${at} until`, 'is a year as a text: "2029"');
   };
   const question = (where, q) => {
     text(`${where} ask`, q.ask, 260);
@@ -90,7 +134,7 @@ export function issues(all = courses()) {
       text(`${where} say`, p.say, most);
       if (!sources.some((s) => s.includes(`visual('${p.visual}'`))) say(where, `asks for the drawing "${p.visual}", which isn't in ${file} or lessons/young.js`);
     };
-    only(at, l, 'id young title about minutes move name questions keep end more sources');
+    only(at, l, 'id young title plain also needs until about minutes move name questions keep end more sources');
     only(`${at} move`, l.move, 'visual options tasks');
     only(`${at} name`, l.name, 'text picture');
     if (!existsSync(join(ROOT, file))) say(at, `has no drawing ${file}`);
@@ -135,6 +179,10 @@ export function issues(all = courses()) {
   for (const course of all) {
     text(`${course.id} title`, course.title, 24);
     text(`${course.id} about`, course.about, 80);
+    const groups = groupsOf(course);
+    if (groups.length > 7) say(course.id, `has ${groups.length} groups: 7 at most`);
+    if (groups.length > 1 && groups.some((g) => !g.name)) say(course.id, 'has groups, so each chapter is in one');
+    if (new Set(groups.map((g) => g.id)).size !== groups.length) say(course.id, 'has a group twice: its chapters stand together');
     for (const chapter of course.chapters) {
       const c = `${course.id}/${chapter.id}`;
       if (!ID.test(chapter.id)) say(c, 'has an id with other characters than a-z, 0-9 and -');
@@ -142,6 +190,7 @@ export function issues(all = courses()) {
       text(`${c} about`, chapter.about, 90);
       text(`${c} level`, chapter.level, 30);
       const small = chapter.lessons.filter((l) => l.young).flatMap((l) => l.questions ?? []), places = small.filter((q) => q.options).map((q) => q.right);
+      if (chapter.group !== undefined) text(`${c} group`, chapter.group, 24);
       if (small.length && !small.some((q) => q.pull)) say(c, 'has no question that is answered with the hand: one in a chapter at least has pull');
       if (places.length > 2 && new Set(places).size === 1) say(c, 'has the right picture always at the same place: change the order of some');
       for (const l of chapter.lessons) {
@@ -152,6 +201,7 @@ export function issues(all = courses()) {
         text(`${at} title`, l.title, 44);
         text(`${at} about`, l.about, 60);
         if (!(l.minutes >= 2 && l.minutes <= 9)) say(at, 'minutes must be 2 to 9');
+        finding(at, l);
         if (l.young) { young(at, l); continue; }
         question(`${at} guess`, { ...l.guess, why: l.guess?.then ?? '', hint: '.' });
         text(`${at} move say`, l.move?.say, 220);
@@ -175,8 +225,36 @@ export function issues(all = courses()) {
       }
     }
   }
+  for (const c of circles(known)) say(known.get(c[0]).key, `needs goes round in a circle: ${[...c, c[0]].join(' needs ')}`);
   return out;
 }
+/** Where a text may have links: in the words that explain, not in a task, a question or a title. */
+const LINKS = / (name( \d+)?|term \d+ meaning|done|why( \d+)?|more|keep)$/;
+const same = (t) => t.toLowerCase().replace(/^(the|an?) |[^\p{L}\p{N}]/gu, '');
+/** The circles in what lessons need: each a list of ids. A lesson is in one of them at most. */
+function circles(known) {
+  const state = new Map(), found = [];
+  const visit = (id, way) => {
+    if (state.get(id) === 'done' || !known.has(id)) return;
+    if (way.includes(id)) { if (way.at(-1) !== id) found.push(way.slice(way.indexOf(id))); return; }
+    const { needs } = known.get(id).lesson;
+    for (const n of Array.isArray(needs) ? needs : []) visit(n, [...way, id]);
+    state.set(id, 'done');
+  };
+  for (const id of known.keys()) visit(id, []);
+  return found;
+}
+/** The groups of a course's chapters, in order: [{ id, name, chapters }]. Without groups, one without a name. */
+export function groupsOf(course) {
+  const out = [];
+  for (const c of course.chapters) {
+    if (!out.length || out.at(-1).name !== c.group) out.push({ id: `group-${(c.group ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`, name: c.group, chapters: [] });
+    out.at(-1).chapters.push(c);
+  }
+  return out;
+}
+/** The lessons with a fact to look at again, as their year has come: [{ key, until }]. */
+export const due = (year = new Date().getFullYear(), all = courses()) => lessons(all).filter(({ lesson }) => Number(lesson.until) <= year).map(({ key, lesson }) => ({ key, until: lesson.until }));
 /** The files in lessons/ that no lesson uses. */
 export const unused = (all = courses()) => {
   const used = new Set(lessons(all).map(({ lesson }) => `${lesson.move.visual}.js`));

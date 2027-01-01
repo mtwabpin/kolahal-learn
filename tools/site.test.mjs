@@ -115,3 +115,22 @@ test('the switch for questions is near the top of You, and what belongs to them 
   // The list of chapters on About may have the words: one is called "A fair test".
   for (const f of ['index.html', 'about/index.html']) is.doesNotMatch(read(f).replace(/<script>.*?<\/script>/g, '').replace(/<h2>The lessons<\/h2>\s*<ul>.*?<\/ul>/s, ''), /\b(guess|test)\b/i, f);
 });
+test('links in texts lead to lessons, without JavaScript too', () => {
+  const linked = pages.filter(({ html }) => html.includes('class="way"'));
+  is.ok(linked.length > 50, `${linked.length}`);
+  for (const { f, html } of pages) is.doesNotMatch(html.replace(/<script>.*?<\/script>/g, ''), /\[\[[a-z]/, f);
+});
+test('the name that books use is under the title, in the list and on the page, and the words for the search are on neither', () => {
+  const { key, lesson } = lessons().find(({ lesson: l }) => l.plain && /^[\w ]+$/.test(l.plain)), [subject] = key.split('/'), read = (f) => readFileSync(join(out, f, 'index.html'), 'utf8');
+  is.ok(read(key).includes(`</h1><p class="over">${lesson.plain}</p>`));
+  is.ok(read(subject).includes(`<span class="plain-name">${lesson.plain}</span> · `));
+  const only = lessons().flatMap(({ key: k, lesson: l }) => (l.also ?? []).map((a) => [k, a, l])).find(([, a, l]) => /^[a-z ]{9,}$/.test(a) && !JSON.stringify({ ...l, also: 0 }).toLowerCase().includes(a));
+  is.ok(!read(only[0]).includes(only[1]), only.slice(0, 2).join(': '));
+});
+test('a subject with more than two groups has their names as headings, and links to them', () => {
+  const html = readFileSync(join(out, 'math/index.html'), 'utf8'), links = [...html.matchAll(/<a href="#(group-[\w-]+)">/g)].map((m) => m[1]);
+  is.ok(links.length > 2);
+  is.deepEqual([...html.matchAll(/<h2 id="(group-[\w-]+)"/g)].map((m) => m[1]), links);
+  is.equal((html.match(/<details [^>]* open>/g) ?? []).length, 1);
+  is.doesNotMatch(readFileSync(join(out, 'first/index.html'), 'utf8'), /group-/);
+});

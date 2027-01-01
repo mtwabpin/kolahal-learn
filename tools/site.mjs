@@ -14,7 +14,7 @@ import { dirname, join, resolve } from 'node:path';
 import { THEMES, css as colors } from '../site/colors.mjs';
 import * as pages from '../site/pages.mjs';
 import { bare, readable } from '../site/words.mjs';
-import { ROOT, courses, lessons, solid, unread } from './data.mjs';
+import { ROOT, courses, lessons, solid, unlinked, unread } from './data.mjs';
 
 const hash = (...texts) => createHash('sha256').update(texts.join('\0')).digest('hex').slice(0, 10);
 const text = (path) => readFileSync(join(ROOT, path), 'utf8');
@@ -28,12 +28,14 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
 
   // A lesson whose drawing isn't written yet, or with a formula that can't be read, is left out, and named.
   const left = [];
-  const all = courses().map((course) => ({ ...course, chapters: course.chapters.map((chapter) => ({ ...chapter, lessons: chapter.lessons.filter((l) => {
+  let all = courses().map((course) => ({ ...course, chapters: course.chapters.map((chapter) => ({ ...chapter, lessons: chapter.lessons.filter((l) => {
     const wrong = existsSync(join(ROOT, 'lessons', `${l.move?.visual}.js`)) ? readable(l) : `no lessons/${l.move?.visual}.js yet`;
     if (wrong) left.push(`${course.id}/${chapter.id}/${l.id}: ${wrong}`);
     return !wrong;
   }) })).filter((c) => c.lessons.length) })).filter((c) => c.chapters.length);
   left.push(...unread);
+  // A link to a lesson that was left out is only its words.
+  if (left.length) { const there = new Set(lessons(all).map((l) => l.key)); all = JSON.parse(JSON.stringify(all), (_, v) => (typeof v === 'string' ? unlinked(v, (to) => !there.has(to)) : v)); }
 
   // The pictures there are, by lesson (tools/pictures.mjs), and one for each chapter.
   const pictures = Object.fromEntries(readdirSync(join(ROOT, 'site/pictures')).filter((f) => f.endsWith('.svg')).map((f) => [f.slice(0, -4), text(`site/pictures/${f}`)]));
@@ -57,7 +59,7 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
       const content = JSON.stringify({ ...l, next: chapter.lessons[i + 1] ? bare(chapter.lessons[i + 1].title) : undefined, solid: is3d, files });
       const path = put(`data/${key}.json`, content);
       data[key] = { url: `${path}?v=${hash(content)}`, files };
-      list.push({ key, id: l.id, title: bare(l.title), about: bare(l.about), minutes: l.minutes, solid: is3d, subject: course.title, chapter: bare(chapter.title),
+      list.push({ key, id: l.id, title: bare(l.title), plain: l.plain, about: bare(l.about), minutes: l.minutes, solid: is3d, subject: course.title, chapter: bare(chapter.title),
         questions: l.young ? 0 : l.questions.length + l.practice.length, data: data[key].url, picture: chapter.picture && `pictures/${chapter.picture}.svg?v=${hash(pictures[chapter.picture])}` });
       for (const [t, d] of l.name.terms ?? []) terms.push([bare(t), bare(d), key]);
     });
@@ -88,7 +90,7 @@ export function build({ out = join(ROOT, 'out'), url = '' } = {}) {
       put(`${course.id}/${chapter.id}/index.html`, pages.lead(bare(chapter.title), bare(chapter.about), chapter.id));
       chapter.lessons.forEach((lesson, i) => {
         const key = `${course.id}/${chapter.id}/${lesson.id}`, next = chapter.lessons[i + 1];
-        page(`${key}/`, { kind: 'lesson', title: bare(lesson.title), about: `${bare(lesson.about)}. ${bare(lesson.keep)}`, load: [data[key].url, ...data[key].files], data: { key, url: data[key].url, ...(next ? { next: `../${next.id}/` } : {}) }, main: pages.lesson({ course, chapter, lesson, key, film }) });
+        page(`${key}/`, { kind: 'lesson', title: [bare(lesson.title), lesson.plain].filter(Boolean).join(' · '), about: `${bare(lesson.about)}. ${bare(lesson.keep)}`, load: [data[key].url, ...data[key].files], data: { key, url: data[key].url, ...(next ? { next: `../${next.id}/` } : {}) }, main: pages.lesson({ course, chapter, lesson, key, film }) });
       });
     }
   }

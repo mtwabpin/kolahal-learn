@@ -4,7 +4,7 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ROOT, courses, issues, solid } from './data.mjs';
+import { ROOT, courses, groupsOf, issues, solid } from './data.mjs';
 
 /** What a search looks through beside the title: the words a lesson explains, without their marks. */
 const words = (lesson) => [...new Set((lesson.name.terms ?? []).map(([t]) => t.replace(/\$[^$]*\$|[*`$]|\[(?:[a-f]:)?|\]/g, '').trim()))].filter(Boolean).join(' ');
@@ -13,11 +13,12 @@ const words = (lesson) => [...new Set((lesson.name.terms ?? []).map(([t]) => t.r
 export function data(all = courses()) {
   const files = {
     'subjects.json': all.map((s, n) => ({ id: s.id, n, title: s.title, about: s.about, icon: s.icon })),
-    'chapters.json': all.flatMap((s) => s.chapters.map((c, n) => ({ id: `${s.id}/${c.id}`, subject: s.id, n, title: c.title, level: c.level }))),
+    'chapters.json': all.flatMap((s) => s.chapters.map((c, n) => ({ id: `${s.id}/${c.id}`, subject: s.id, n, title: c.title, level: c.level, part: groupsOf(s).length > 1 ? c.group ?? '' : '' }))),
   };
   for (const s of all) {
     files[`${s.id}.json`] = s.chapters.flatMap((c) => c.lessons.map((lesson, n) => ({
-      id: lesson.id, chapter: `${s.id}/${c.id}`, n, title: lesson.title, about: lesson.about, minutes: lesson.minutes, solid: solid(lesson), words: words(lesson), lesson,
+      id: lesson.id, chapter: `${s.id}/${c.id}`, n, title: lesson.title, plain: lesson.plain ?? '', about: lesson.about, minutes: lesson.minutes, solid: solid(lesson), words: words(lesson),
+      also: (lesson.also ?? []).join(', '), needs: (lesson.needs ?? []).join(' '), lesson,
     })));
   }
   return files;
