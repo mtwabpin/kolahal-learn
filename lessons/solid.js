@@ -20,7 +20,7 @@ const zoomOf = (w, h) => ZOOM * Math.min(w, h);
 const turned = (m, p) => [0, 1, 2].map((i) => m[i] * p[0] + m[i + 3] * p[1] + m[i + 6] * p[2]);
 
 function glPainter(canvas) {
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false });
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false });
   if (!gl) return null;
   const HEAD = `#version 300 es
 precision highp float;

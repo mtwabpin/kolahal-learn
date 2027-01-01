@@ -435,7 +435,7 @@ class Stage {
       canvas.setAttribute('aria-hidden', 'true');
       canvas.style.cssText = 'position:absolute;z-index:-1;border-radius:0;aspect-ratio:auto;max-width:none';
       box.prepend(canvas);
-      gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false });
+      gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false });
       if (gl) build();
       canvas.addEventListener('webglcontextlost', () => { if (!gone) setTimeout(() => { if (!gone) { start(); fit(); } }, 300); }, { once: true });
     };
