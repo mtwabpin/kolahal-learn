@@ -18,13 +18,15 @@ const WANTED = {
   'math/algebra': 'equation-as-balance', 'math/trigonometry': 'trig-sine-wave', 'math/derivatives': 'growing-square', 'math/integrals': 'area-between',
   'physics/forces': 'friction-crate', 'biology/cells': 'cell-parts', 'programming/basics': 'loop-turtle', 'programming/copy-on-write': 'cow-tree',
   'engineering-physics/damping': 'damping-two-pendulums', 'engineering-physics/interference': 'interference-newtons-rings',
-  'programming/processes': 'process-slices', 'programming/memory': 'memory-pages', 'programming/git': 'git-commit', 'programming/git-branches': 'git-merge',
+  'programming/raid': 'raid-parity', 'programming/backups': 'pool-layout', 'programming/processes': 'process-slices', 'programming/memory': 'memory-pages', 'programming/git': 'git-commit', 'programming/git-branches': 'git-merge',
   'programming/nix-language': 'nix-lazy', 'programming/nix-store': 'store-ripple', 'programming/nix-building': 'build-sandbox', 'programming/nix-system': 'system-generations',
   'engineering-physics/quantum-waves': 'schrodinger-bending', 'engineering-physics/electrons': 'electrons-hall',
 };
+/** A shader's picture can't be taken as shapes: these are drawn by hand, and stay. */
+const HAND = ['shader-pixel', 'shape-distance', 'space-march'];
 const DIR = join(ROOT, 'site/pictures'), args = process.argv.slice(2), sheet = args.includes('--sheet') && resolve(args[args.indexOf('--sheet') + 1]);
 const source = (l) => { try { return readFileSync(join(ROOT, 'lessons', `${l.move.visual}.js`), 'utf8'); } catch { return ''; } };
-const draws = (l) => /\.svg\(/.test(source(l)) && !solid(l) && !/\.canvas\(/.test(source(l));
+const draws = (l) => /\.svg\(/.test(source(l)) && !solid(l) && !/\.(canvas|shader)\(/.test(source(l));
 
 /** In the page: the drawing as the text of a picture. */
 const TAKE = `(() => {
@@ -61,10 +63,11 @@ mkdirSync(DIR, { recursive: true });
 const has = () => readdirSync(DIR).filter((f) => f.endsWith('.svg')).map((f) => f.slice(0, -4));
 const wanted = [];
 for (const course of courses()) for (const chapter of course.chapters) {
+  if (chapter.lessons.some((l) => HAND.includes(l.id))) continue;
   const one = chapter.lessons.find((l) => l.id === WANTED[`${course.id}/${chapter.id}`] && draws(l)) ?? chapter.lessons.find(draws);
   if (one) wanted.push(one); else console.log(`${course.id}/${chapter.id}: no lesson that draws with shapes yet`);
 }
-for (const id of has()) if (!wanted.some((l) => l.id === id)) rmSync(join(DIR, `${id}.svg`));
+for (const id of has()) if (!HAND.includes(id) && !wanted.some((l) => l.id === id)) rmSync(join(DIR, `${id}.svg`));
 const list = wanted.filter((l) => args.includes('--all') || !has().includes(l.id)), b = await browser(), file = join(process.env.TMPDIR ?? '/tmp', `learn-picture-${process.pid}.html`);
 let bad = 0;
 try {
