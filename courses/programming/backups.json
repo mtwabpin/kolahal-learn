@@ -1,0 +1,537 @@
+{
+  "id": "backups",
+  "title": "Storage that lasts",
+  "about": "Groups of disks, copies elsewhere, and the way back after something went wrong",
+  "level": "Grades 9 to 12",
+  "lessons": [
+    {
+      "id": "pool-layout",
+      "title": "Six disks, three ways",
+      "about": "Break disks and see when the whole pool goes",
+      "minutes": 6,
+      "guess": {
+        "ask": "Six disks are joined to three mirrors of two. How many disks can break before files are lost?",
+        "options": ["Always three", "One to three, it depends", "Only one, in any case"],
+        "right": 1,
+        "then": "One of each mirror may go. But if both disks of one mirror go, that is the end."
+      },
+      "move": {
+        "visual": "programming-pool-layout",
+        "say": "Six disks in groups make one **pool**. Tap a [a:disk] to break it, and tap it again to put in a new one.",
+        "tasks": [
+          { "check": "most", "ask": "Break 3 disks so that the pool still works.", "done": "One in each mirror is fine. No file is lost." },
+          { "check": "pair", "ask": "New disks. Now end it all with only 2.", "done": "Both of one mirror. The pool is lost, though four disks are healthy." },
+          { "check": "third", "ask": "**1 raidz2**: break 3 disks.", "done": "Here any 2 may fail. The third one ends it, whichever it is." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Disks are put into **groups**, and the groups into a **pool**. Each group protects itself, with copies or with parity. ZFS calls such a group a **vdev**, short for virtual device.",
+          "New data is spread over all groups. So the pool needs **every** group: when one is lost, the whole pool is. A healthy group can't help another.",
+          "Mirrors give half of the room, and are quick to fill again. raidz2 gives more room here and stands any two failures."
+        ],
+        "formula": "\\text{pool works} = \\text{each group works}",
+        "terms": [
+          ["Pool", "All groups together, used like one large disk"],
+          ["raidz1, raidz2", "A group with one or two parity blocks in each row"]
+        ],
+        "more": [
+          "A pool can grow by another group. ZFS can also widen a raidz group by one disk since OpenZFS 2.3. It still stands as many failures as before, and old files keep their old share of parity until they are written again.",
+          "Three mirrors with data spread over them is what others call RAID 10. btrfs has no such groups: it chooses two disks for each piece of data. So in a btrfs raid1 of many disks, hardly any two may fail together."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A pool has 4 mirrors of 2 disks with 6 TB each. How many TB of files fit in?",
+          "number": 24,
+          "unit": "TB",
+          "hint": "Each mirror holds as much as one disk.",
+          "why": "4 · 6 = 24 TB, half of the 48 TB that the disks have."
+        },
+        {
+          "ask": "A pool has two groups of raidz1 with 4 disks each. One disk breaks in each group. What happens?",
+          "options": ["The pool still works", "The pool is lost"],
+          "right": 0,
+          "why": ["Each group can spare one. Now no group has anything left to spare.", "Count in each group: one is missing, and raidz1 stands one."]
+        },
+        {
+          "ask": "A pool has one group of raidz2 with healthy disks. Somebody adds a single disk as a second group, to get more room. What is the trouble?",
+          "options": ["If it breaks, the whole pool is lost", "It stays empty, as it is alone", "It turns raidz2 into raidz1"],
+          "right": 0,
+          "why": ["The pool needs every group, and this group can spare nothing.", "New data goes to it as well, and that is the trouble.", "The first group stays as it is."]
+        },
+        {
+          "ask": "How many of 8 disks in a single group of raidz2 may fail, whichever they are?",
+          "number": 2,
+          "hint": "It has two parity blocks in each row.",
+          "why": "Any 2. With a third, each row would have more gaps than parity."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "12 disks of 4 TB are two groups of raidz2 with 6 disks each. How many TB of files fit in?",
+          "number": 32,
+          "unit": "TB",
+          "hint": "How much is left of each group?",
+          "why": "Each group holds (6 − 2) · 4 = 16 TB, and two groups 32 TB."
+        },
+        {
+          "ask": "A pool of 4 mirrors with two disks each has lost one disk. Now one of the other 7 breaks, each with the same chance. With what chance, in percent, is the pool lost? Round to a whole number.",
+          "number": 14,
+          "within": 0.5,
+          "unit": "%",
+          "hint": "Which of the 7 may not break?",
+          "why": "Only the partner of the broken one: 1 of 7 ≈ 14%."
+        },
+        {
+          "ask": "A pool has 3 groups, each of them raidz1 with 3 disks. At most how many disks can be broken while it still works?",
+          "number": 3,
+          "hint": "How many in each group?",
+          "why": "One in each group, 3 in all. But 2 in the same group are already too many."
+        },
+        {
+          "ask": "Six disks are two groups of raidz1 with 3 each. Two different disks break. How many of the 15 possible pairs end the pool?",
+          "number": 6,
+          "hint": "Count the pairs inside one group first.",
+          "why": "A group of 3 has 3 pairs, and two groups have 6. In the other 9 pairs each group loses only one disk."
+        },
+        {
+          "ask": "One group of a pool is lost. Why are the files on the other groups of no use?",
+          "options": ["Large files and the lists are spread over all groups", "The other groups switch themselves off to save power", "Each group holds a copy of the lost one"],
+          "right": 0,
+          "why": ["Nearly everything has a part in the group that is gone.", "They could run on. They don't have all the parts.", "Then nothing would be lost. Groups hold different data."]
+        },
+        {
+          "ask": "You have 6 disks of 2 TB. Which layout gives the most room and still stands any one failure?",
+          "options": ["One group of raidz1", "Three mirrors", "Six single disks in one pool"],
+          "right": 0,
+          "why": ["5 · 2 = 10 TB. But it stands only one, and for many large disks that is little.", "6 TB. It stands any one failure too, with less room.", "12 TB, but a single failure ends it."]
+        }
+      ],
+      "keep": "A pool needs each of its groups. What counts isn't how many disks fail, but how many in the same group.",
+      "sources": ["OpenZFS manual pages: zpoolconcepts(7)", "OpenZFS documentation (openzfs.github.io), RAIDZ", "btrfs documentation (btrfs.readthedocs.io), mkfs.btrfs(8), Profiles"]
+    },
+    {
+      "id": "backup-deleted",
+      "title": "Deleted, twice as well",
+      "about": "Choose what can go wrong, and see what is left",
+      "minutes": 6,
+      "guess": {
+        "ask": "Your letters are on two disks that always hold the same. You delete one by mistake. Can the second disk help?",
+        "options": ["Yes, it still has the letter", "No, it is deleted there too", "Yes, until the next start"],
+        "right": 1,
+        "then": "The second disk does all that the first one does, and at once. That includes your mistakes."
+      },
+      "move": {
+        "visual": "programming-backup-deleted",
+        "say": "A letter is on disk 1. Tap a place with + to add a protection, then choose what goes wrong.",
+        "tasks": [
+          { "check": "disk", "ask": "Add only the **mirror**, and let disk 1 break.", "done": "Disk 2 has the letter. You can go on at once." },
+          { "check": "both", "ask": "Now delete the letter.", "done": "Gone from both disks at once." },
+          { "check": "snap", "ask": "Add a [b:snapshot], and delete it again.", "done": "Today is empty, but the snapshot still has the letter." },
+          { "check": "fire", "ask": "Add the [d:backup]. Then let there be a fire.", "done": "All that was at home burned. The backup was somewhere else." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each protection is for another kind of trouble. A **mirror** is for a broken disk: you work on without a break.",
+          "A [b:snapshot] is for mistakes: it keeps an older state, on the same disks. It was the subject of \"Snapshots: keep the old root\".",
+          "A [d:backup] is a copy of its own in another place, with older states too. It is the only one of the three that helps against fire and theft. RAID is **no backup**."
+        ],
+        "terms": [
+          ["Mirror", "Against a broken disk"],
+          ["Snapshot", "Against mistakes"],
+          ["Backup", "Against all of it, up to its last run"]
+        ],
+        "more": [
+          "A backup that only copies today's state over the last one takes a mistake along with the next run. So good backups keep several older states.",
+          "Some programs that blackmail people lock all files they can reach, and delete snapshots and backups if they have the rights to. So one copy should be out of their reach: switched off, unplugged, or such that it can't be changed.",
+          "The snapshot in the drawing was taken after the letter was written. What is newer than the last snapshot or backup isn't in it."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A computer has a mirror and hourly snapshots, and no backup. It is stolen. What is left?",
+          "options": ["Nothing", "The snapshots", "One disk of the mirror"],
+          "right": 0,
+          "why": ["Both disks were in the computer, and the snapshots on the disks.", "They are on the same disks, and those are with the thief.", "Both were in the computer."]
+        },
+        {
+          "ask": "You notice that a text was spoiled by mistake 3 weeks ago. The backup runs each night and keeps only the newest state. What is in it?",
+          "options": ["The spoiled text", "The good text from 3 weeks ago", "Both"],
+          "right": 0,
+          "why": ["The first night after the mistake, the good one was replaced. So older states should be kept as well.", "It was there for at most a day after the mistake.", "It keeps only one state."]
+        },
+        {
+          "ask": "Which of these goes on without a break when a disk fails?",
+          "options": ["A mirror", "A backup in the cloud", "A snapshot"],
+          "right": 0,
+          "why": ["The other disk has everything, up to this second. That is what a mirror is good at.", "All is there, but it has to be fetched first.", "It is on the disk that failed."]
+        },
+        {
+          "ask": "Snapshots are taken every 6 hours and kept for 4 days. How many different states are there to choose from?",
+          "number": 16,
+          "hint": "How many are taken in a day?",
+          "why": "24 ÷ 6 = 4 in a day, and 4 · 4 = 16."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A folder is always kept the same on your phone and your laptop, by a service over the internet. You delete a photo on the phone. Is the laptop a backup?",
+          "options": ["No, the photo goes away there too", "Yes, it is another device"],
+          "right": 0,
+          "why": ["Keeping two places the same passes on deleting as well. It helps only if the service keeps deleted files for some time.", "It is, but it does what the phone does. A backup doesn't."]
+        },
+        {
+          "ask": "The last snapshot was taken at 12:00. You write a text from 13:00 to 15:00 and delete it by mistake at 15:10. What does the snapshot of 12:00 have of it?",
+          "options": ["Nothing", "All of it", "The first hour"],
+          "right": 0,
+          "why": ["At 12:00 the text didn't exist. Snapshots help only with what was there when they were taken.", "It is older than the text.", "It wasn't begun at 12:00."]
+        },
+        {
+          "ask": "Files change by 5 GB a day, and the old versions stay in the snapshots. Snapshots are kept for 30 days. About how many GB do they hold on to?",
+          "number": 150,
+          "unit": "GB",
+          "hint": "5 GB for each day.",
+          "why": "30 · 5 = 150 GB, if other files change each day."
+        },
+        {
+          "ask": "An update spoils the settings of a computer. There is a mirror, a snapshot from before the update, and a backup of last night elsewhere. What is the shortest way back?",
+          "options": ["Go back to the snapshot", "Pull out a disk of the mirror", "Fetch everything from the backup"],
+          "right": 0,
+          "why": ["It is on the same disk and has the state from before the update. Nothing has to be copied.", "Both disks have the spoiled settings.", "It works too, but takes hours where the snapshot takes moments."]
+        },
+        {
+          "ask": "A backup runs each night at 2:00. A file is made at 9:00 and lost at 21:00 on the same day, when the disk breaks. There is no mirror. Can it be fetched from the backup?",
+          "options": ["Yes", "No"],
+          "right": 1,
+          "fixed": true,
+          "why": ["At 2:00 the file didn't exist yet, and the next run would have come 5 hours later.", "The last run was 7 hours before the file was made. A mirror would have saved it."]
+        },
+        {
+          "ask": "You have to choose one: a second disk in the computer as a mirror, or the same disk as a backup kept at your aunt's. Against how many of these does the backup help: broken disk, deleted file, theft, fire?",
+          "number": 4,
+          "hint": "Go through them one by one.",
+          "why": "All 4, though what is newer than the last backup is lost. The mirror helps against one of them, the broken disk."
+        }
+      ],
+      "keep": "A mirror repeats your mistakes, and a snapshot burns with its disk. Only a backup elsewhere helps against all of it.",
+      "sources": ["OpenZFS manual pages: zfsconcepts(7), zfs-snapshot(8)", "CISA, Back Up Business Data (cisa.gov)"]
+    },
+    {
+      "id": "backup-321",
+      "title": "Three, two, one",
+      "about": "Find places for two copies, then try a fire",
+      "minutes": 5,
+      "guess": {
+        "ask": "Your photos are on your laptop, on a second disk in it, and on a USB disk in the drawer. What is missing?",
+        "options": ["Nothing, three copies are enough", "A copy in another place", "A faster disk"],
+        "right": 1,
+        "then": "All three are in the same home. One fire or one burglar can take them all."
+      },
+      "move": {
+        "visual": "programming-backup-321",
+        "say": "Pull a [e:copy] of the photos to another place. The boxes at the bottom count copies, kinds of storage, and copies elsewhere.",
+        "tasks": [
+          { "check": "fire", "ask": "Leave them where they are, and let there be a fire.", "done": "Three copies of two kinds, and nothing is left." },
+          { "check": "rule", "ask": "Pull one copy so that all three boxes are filled. Then let there be a fire again.", "done": "One copy is enough, if it is somewhere else. From it all the others can be made again." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The rule **3-2-1** says: **3** copies of all that matters, counting the original, on **2** kinds of storage, and **1** of them in another place.",
+          "Three, because a second thing may break while you mend the first. Two kinds, because what hits one kind often spares the other: a fault in all disks of one model, for instance.",
+          "And one elsewhere, because fire, water and thieves don't stop at the first copy."
+        ],
+        "formula": "3 \\text{ copies, } 2 \\text{ kinds, } 1 \\text{ elsewhere}",
+        "terms": [["Offsite", "In another building, or better another town"]],
+        "more": [
+          "The rule is often traced back to the photographer Peter Krogh, and offices for computer safety recommend it, such as CISA in the United States. It is a rule of thumb and no law of nature.",
+          "What counts as a kind isn't defined sharply. Here it is SSD, hard disk and cloud. The cloud is made of disks too, but others look after them, in another way.",
+          "A copy that leaves the house should be encrypted. Then keep the key in two places as well, or the copy is worth nothing."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Photos are on a phone and in the cloud, and nowhere else. Which number of the rule isn't reached?",
+          "options": ["3 copies", "2 kinds of storage", "1 elsewhere"],
+          "right": 0,
+          "why": ["There are only two. If the account is closed or hacked, the phone is the only one left.", "The phone's storage and the cloud are two kinds.", "The cloud is elsewhere."]
+        },
+        {
+          "ask": "As an example, each of 3 copies is lost within a year with a chance of 1 in 10, and independently. In how many of 1000 such cases are all three lost?",
+          "number": 1,
+          "hint": "Multiply the three chances.",
+          "why": "0.1 · 0.1 · 0.1 = 0.001, which is 1 in 1000. Copies in the same house aren't independent, so the third number of the rule is what makes this true."
+        },
+        {
+          "ask": "A mirror of two disks is in the computer, and there is nothing else. How many copies does the rule count, if it asks for copies that one mistake can't delete together?",
+          "number": 1,
+          "hint": "What happens on the second disk when you delete a file?",
+          "why": "Both disks change together, so for a mistake they are one."
+        },
+        {
+          "ask": "You have a laptop, a USB disk, and a friend in another town with room in a drawer. What is the best place for the USB disk with your backup?",
+          "options": ["At the friend's", "In the bag of the laptop", "Plugged into the laptop all day"],
+          "right": 0,
+          "why": ["What happens at your home doesn't reach it. To make the next backup you have to fetch it, or have a second one.", "Whoever takes the bag has both.", "Then a fault of the laptop, or a bad program on it, can reach both."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Copies: one on the laptop's SSD, one on a hard disk in the same room, one on a hard disk at school. How many kinds of storage are these?",
+          "number": 2,
+          "hint": "Two of them are of the same kind.",
+          "why": "SSD and hard disk. With 3 copies and one of them elsewhere, the rule is fulfilled."
+        },
+        {
+          "ask": "All three copies of a film are on the same model of disk, bought on the same day. What is the risk?",
+          "options": ["A fault of this model can hit all of them at about the same time", "The same model can't hold three copies", "The disks change each other's files"],
+          "right": 0,
+          "why": ["They are of the same age and have the same weak points. That is why the rule asks for two kinds.", "Each holds its own copy.", "They don't know of each other."]
+        },
+        {
+          "ask": "As an example: at home all copies are lost together in a year with a chance of 1 in 200. The copy in another town is lost with 1 in 50, independently. In one of how many years are all lost?",
+          "number": 10000,
+          "hint": "Both have to happen in the same year.",
+          "why": "1/200 · 1/50 = 1/10 000."
+        },
+        {
+          "ask": "400 GB of photos go to a data center for the first time. The line sends 5 MB per second. 1 GB is 1000 MB. How many hours does it take? Round to a whole number.",
+          "number": 22,
+          "within": 0.5,
+          "unit": "h",
+          "hint": "400 000 MB at 5 MB per second.",
+          "why": "400 000 ÷ 5 = 80 000 s, and 80 000 ÷ 3600 ≈ 22 hours. After that only the changes have to go."
+        },
+        {
+          "ask": "An encrypted backup is at a friend's. The key is only on your laptop. The laptop is stolen. What can you do with the backup?",
+          "options": ["Nothing, without the key it can't be read", "Read it, as it is yours", "Ask the friend to read it"],
+          "right": 0,
+          "why": ["Keep the key somewhere else too, for example on paper in a safe place.", "It doesn't know whose it is. It takes the key.", "The friend has only the encrypted data as well."]
+        },
+        {
+          "ask": "2 TB of files are kept by the rule with the fewest copies that it allows. How many TB of storage are needed in all, with the original?",
+          "number": 6,
+          "unit": "TB",
+          "hint": "The original counts as one of them.",
+          "why": "3 · 2 = 6 TB."
+        }
+      ],
+      "keep": "Three copies, on two kinds of storage, one of them elsewhere. The one elsewhere is what a fire leaves you.",
+      "sources": ["CISA, Back Up Business Data (cisa.gov)", "Peter Krogh, The DAM Book: Digital Asset Management for Photographers"]
+    },
+    {
+      "id": "backup-chain",
+      "title": "Which pieces for Thursday?",
+      "about": "Pull to a day, and damage a piece on the way",
+      "minutes": 6,
+      "guess": {
+        "ask": "On Sunday everything was saved, and on each day after that only what had changed since the day before. What do you need to get Thursday back?",
+        "options": ["Only Thursday's piece", "Sunday's and Thursday's", "All from Sunday to Thursday"],
+        "right": 2,
+        "then": "Thursday's piece only says what was different from Wednesday. So it needs all before it."
+      },
+      "move": {
+        "visual": "programming-backup-chain",
+        "say": "Pull the [e:point] to the day you want back. The pieces that are needed light up. Tap a piece to damage it.",
+        "tasks": [
+          { "check": "thursday", "ask": "Go back to Thursday.", "done": "5 pieces are needed, and each leans on the one before." },
+          { "check": "last", "ask": "Damage Tuesday's piece. Which is now the last day you can get?", "done": "Monday. All later days needed Tuesday." },
+          { "check": "since", "ask": "Choose **Since Sunday**, and go to Thursday again.", "done": "Only 2 pieces now, and Tuesday's doesn't matter. But each piece is larger than the one before." }
+        ]
+      },
+      "name": {
+        "text": [
+          "A [a:full backup] has everything. An [d:incremental] one has only what changed since the backup before it, whatever kind that was. It is small, but the days form a **chain**.",
+          "A **differential** backup has all that changed since the last full one. So two pieces are always enough, and they grow from day to day.",
+          "In both cases the full one is needed for every day. So a new one is made now and then, and the old chain is kept until it is done."
+        ],
+        "formula": ["\\text{incremental: } \\a{\\text{full}} + \\d{\\text{all since}}", "\\text{differential: } \\a{\\text{full}} + \\d{\\text{the last}}"],
+        "terms": [
+          ["Incremental", "Changes since the last backup"],
+          ["Differential", "Changes since the last full backup"]
+        ],
+        "more": [
+          "The drawing takes 10 GB of other files for each day. If the same file changes every day, a differential backup has it only once and grows more slowly.",
+          "Many newer programs cut files into blocks and store each block once. Then every state can be read by itself, and any one can be deleted. But a block that many states share is there once, and if it is damaged, all of them are hit. \"Sending only what changed\" works this way too."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A full backup on Sunday, an incremental one on each other day. Wednesday's piece is damaged. What is the last day you can get back?",
+          "options": ["Tuesday", "Wednesday", "Saturday"],
+          "right": 0,
+          "why": ["Sunday, Monday and Tuesday are whole. From Wednesday on, each day needs the damaged piece.", "Wednesday needs its own piece, and that is damaged.", "Saturday needs all pieces before it."]
+        },
+        {
+          "ask": "A full backup of 200 GB on the 1st, then an incremental one of 5 GB each day. How many GB have to be read to get the state of the 11th back?",
+          "number": 250,
+          "unit": "GB",
+          "hint": "How many days lie between the 1st and the 11th?",
+          "why": "10 pieces of 5 GB come on top of the full one: 200 + 50 = 250 GB."
+        },
+        {
+          "ask": "The same with differential backups: 200 GB on the 1st, and 5 GB of other files change each day. How many pieces are needed for the 11th?",
+          "number": 2,
+          "hint": "What does the piece of the 11th hold?",
+          "why": "The full one, and the one of the 11th, which has all changes since the 1st: 50 GB. It is as much to read, but in two pieces."
+        },
+        {
+          "ask": "Why isn't the old chain deleted before the new full backup is made?",
+          "options": ["Until the new one is complete, there would be no backup at all", "The new one is worked out from the old one", "Deleting takes longer than saving"],
+          "right": 0,
+          "why": ["A disk that breaks in these hours would find you with nothing. First the new, then away with the old.", "A full one is read from the files themselves.", "It is mostly quicker."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A full backup of 100 GB, then 6 days on which 4 GB of other files change. How many GB do the 6 incremental pieces take together?",
+          "number": 24,
+          "unit": "GB",
+          "hint": "Each holds only its own day.",
+          "why": "6 · 4 = 24 GB."
+        },
+        {
+          "ask": "The same 6 days with 4 GB of other files each, now with differential pieces. How many GB do the 6 pieces take together?",
+          "number": 84,
+          "unit": "GB",
+          "hint": "The first has 4 GB, the second 8 GB.",
+          "why": "4 + 8 + 12 + 16 + 20 + 24 = 84 GB. This is the price for needing only two pieces."
+        },
+        {
+          "ask": "As an example, each piece of a backup can't be read with a chance of 1%, independently. A day needs 11 pieces. With what chance, in percent, can it be fetched back? 0.99 to the power of 11 is about 0.895. Round to a whole number.",
+          "number": 90,
+          "within": 0.6,
+          "unit": "%",
+          "hint": "All 11 have to be readable.",
+          "why": "0.895 is about 90%. With 2 pieces it would be 0.99 · 0.99 ≈ 98%."
+        },
+        {
+          "ask": "The full backup of Sunday is damaged. Which days can be fetched back from the pieces of this week?",
+          "options": ["None", "All but Sunday", "Only Saturday, as the newest"],
+          "right": 0,
+          "why": ["Every day is built on Sunday, with incremental and with differential pieces.", "The other pieces hold only changes, and nothing to add them to.", "It holds changes too, not everything."]
+        },
+        {
+          "ask": "Which kind of backup writes least on an ordinary day?",
+          "options": ["Incremental", "Differential", "Full"],
+          "right": 0,
+          "why": ["Only what changed since the last backup.", "It writes again what was in the pieces of the days before.", "It writes everything, each time."]
+        },
+        {
+          "ask": "A full backup is made on the 1st of each month, and incremental ones on all other days. At most how many pieces are needed for one day of a month with 30 days?",
+          "number": 30,
+          "hint": "Which day needs the most?",
+          "why": "The 30th needs the full one and 29 pieces. With a full one each week it would be at most 7."
+        }
+      ],
+      "keep": "An incremental backup is a chain: each day needs all pieces before it, back to the last full one.",
+      "sources": ["GNU tar manual (gnu.org), Performing Backups and Restoring Files", "OpenZFS manual pages: zfs-send(8), zfs-receive(8)"]
+    },
+    {
+      "id": "backup-restore",
+      "title": "A backup nobody has read",
+      "about": "How much is lost, and how long the way back is",
+      "minutes": 6,
+      "guess": {
+        "ask": "A program says each night: backup done. After a year the disk breaks. What do you know about the backup?",
+        "options": ["That all files are in it", "That the program ran, not what can be read", "That it is a year old"],
+        "right": 1,
+        "then": "It may be empty, or need a key you don't have. You know it once you have read it back."
+      },
+      "move": {
+        "visual": "programming-backup-restore",
+        "say": "Dots are backups. Pull the [e:moment] at which the disk breaks: [c:work] since the last backup is lost, and [b:fetching 360 GB back] takes time.",
+        "tasks": [
+          { "check": "hope", "ask": "It looks as if 5.5 hours are lost. Read the backups back.", "done": "All of Tuesday's are empty. Far more is lost than it seemed." },
+          { "check": "hour", "ask": "Mend them, and make a backup every hour.", "done": "Now at most an hour of work is lost." },
+          { "check": "quick", "ask": "Fetch it from a disk at hand.", "done": "The way back takes 1 hour instead of 10." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Two questions say how good a backup is. How much [c:work is lost]? At most what was done between two backups. And how long until [b:everything is back]? The amount divided by the speed.",
+          "People who plan for it call these the **recovery point** and the **recovery time**. Both are chosen beforehand, and both cost something.",
+          "All of it holds only if the backup can be read. So fetch a file from it now and then, and sometimes everything. A backup that nobody has read back is a **hope**."
+        ],
+        "formula": ["\\c{\\text{lost}} \\le \\text{time between backups}", "\\b{\\text{way back}} = \\frac{\\text{amount}}{\\text{speed}}"],
+        "more": [
+          "The drawing has 10 MB per second for the internet and 100 MB per second for a disk at hand. Both are examples. Buying a new disk and setting up the computer come on top.",
+          "Common reasons for empty backups: a full disk, a password that changed, a folder that was never on the list. A message only when something fails doesn't come if the program doesn't run at all."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A backup is made every 4 hours. At most how many hours of work are lost when the disk breaks, if all backups are good?",
+          "number": 4,
+          "unit": "h",
+          "hint": "What is the worst moment?",
+          "why": "The moment right before the next backup. On average it is about half, 2 hours."
+        },
+        {
+          "ask": "1.8 TB have to come back at 50 MB per second. 1 TB is 1 000 000 MB. How many hours does it take?",
+          "number": 10,
+          "unit": "h",
+          "hint": "First the seconds: 1 800 000 ÷ 50.",
+          "why": "36 000 s ÷ 3600 = 10 hours."
+        },
+        {
+          "ask": "How do you find out whether a backup is good?",
+          "options": ["Fetch files from it, and open them", "Look whether the program says \"done\"", "Look how large it is"],
+          "right": 0,
+          "why": ["This tries the whole way: the disk, the key, the program, and you know how it is done.", "It says so too when a folder isn't on its list.", "The size says little about what is in it, or whether it can be read."]
+        },
+        {
+          "ask": "A doctor's office makes a backup every 10 minutes, far away. To fetch it all takes 3 days. What is good and what isn't?",
+          "options": ["Little is lost, but it takes too long", "Much is lost, but it is back soon", "Both are good"],
+          "right": 0,
+          "why": ["At most 10 minutes of work are lost, but for 3 days nobody can work. A second copy nearby would help.", "It is the other way round.", "An office can hardly be closed for 3 days."]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Backups were made at 8:00, 12:00 and 16:00. The one of 16:00 can't be read. At 17:30 the disk breaks. How many hours of work are lost?",
+          "number": 5.5,
+          "unit": "h",
+          "hint": "Which is the last good one?",
+          "why": "From 12:00 to 17:30 it is 5.5 hours. With the last one it would have been 1.5."
+        },
+        {
+          "ask": "720 GB are on a disk that reads 200 MB per second. 1 GB is 1000 MB. How many hours does it take to fetch all of it?",
+          "number": 1,
+          "unit": "h",
+          "hint": "720 000 ÷ 200 gives seconds.",
+          "why": "3600 s, which is 1 hour."
+        },
+        {
+          "ask": "A disk breaks. You need 2 hours to buy a new one and 1 hour to set up the computer. Then 540 GB come back at 50 MB per second. 1 GB is 1000 MB. After how many hours is all back?",
+          "number": 6,
+          "unit": "h",
+          "hint": "How long does the copying take alone?",
+          "why": "540 000 ÷ 50 = 10 800 s = 3 hours, and 2 + 1 + 3 = 6."
+        },
+        {
+          "ask": "You want to lose at most 30 minutes of work. How many backups are needed in a working day from 8:00 to 16:00, if one is made at the start too?",
+          "number": 17,
+          "hint": "8:00, 8:30, 9:00, and so on, with 16:00.",
+          "why": "8 hours have 16 halves, and with the one at the start there are 17."
+        },
+        {
+          "ask": "A backup program sends a message only when something goes wrong. For 2 months there was none. What can't be ruled out?",
+          "options": ["That it hasn't run at all", "That every backup reported an error", "That the message is late by a minute"],
+          "right": 0,
+          "why": ["A program that doesn't run reports nothing either. So look at the age of the newest backup, and read from it.", "Then there would have been messages.", "A minute doesn't matter in 2 months."]
+        },
+        {
+          "ask": "Which is the best trial of a backup?",
+          "options": ["Fetch everything to an empty disk and work with it", "Make the backup twice in a row", "Read the manual of the program"],
+          "right": 0,
+          "why": ["So you know that nothing is missing, and how long it takes.", "The same mistake would be made twice.", "It says how it should be, not how yours is."]
+        }
+      ],
+      "keep": "Know how old the newest copy is and how long the way back takes. Read it back, or it is only a hope.",
+      "sources": ["CISA, Back Up Business Data (cisa.gov)", "NIST Special Publication 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems"]
+    }
+  ]
+}
