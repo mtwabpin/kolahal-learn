@@ -1,0 +1,859 @@
+{
+  "id": "containers",
+  "title": "Containers and virtual machines",
+  "about": "What a container is made of, and what it shares with the computer it runs on",
+  "level": "For programmers",
+  "lessons": [
+    {
+      "id": "container-fence",
+      "title": "A whole computer, or a fence",
+      "about": "Pull a fence down and see what is still shared",
+      "minutes": 5,
+      "guess": {
+        "ask": "A server runs 50 containers, each with its own Linux files. How many Linux kernels are running?",
+        "options": [
+          "50, one in each",
+          "One for all",
+          "None, containers need no kernel"
+        ],
+        "right": 1,
+        "then": "A container brings programs and files, but no kernel. All ask the one that is there."
+      },
+      "move": {
+        "visual": "programming-container-fence",
+        "say": "Three programs on one computer. Pull the [e:fence] down: what is above it, each has for itself. What is below is there once.",
+        "tasks": [
+          {
+            "check": "container",
+            "ask": "Give each program its own files, but leave one kernel for all.",
+            "done": "These are containers. To the kernel they are three processes."
+          },
+          {
+            "check": "all",
+            "ask": "Crash the kernel: tap it, or press the button.",
+            "done": "All three stop. They stood on the same kernel."
+          },
+          {
+            "check": "one",
+            "ask": "Pull the fence below the kernels, and crash one.",
+            "done": "Only one stops. Each virtual machine has a kernel of its own."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **virtual machine** is a whole computer made by software. It has [d:its own kernel], and that kernel can be another one: Windows on Linux, for example. The **hypervisor** below keeps the machines apart and gives each its share of the hardware.",
+          "A **container** is one or more ordinary processes with a fence around them. They bring [b:their own files], but ask the kernel of the computer they run on.",
+          "So a container starts about as quickly as a program, as no system has to start first. In return, a container is a **weaker wall** than a virtual machine: a fault in the shared kernel concerns all, and can let a program out."
+        ],
+        "formula": [
+          "\\text{container} = \\a{\\text{program}} + \\b{\\text{files}}",
+          "\\text{machine} = \\a{\\text{program}} + \\b{\\text{files}} + \\d{\\text{kernel}}"
+        ],
+        "terms": [
+          [
+            "Kernel",
+            "The part of a system that runs the programs and controls the hardware"
+          ]
+        ],
+        "more": [
+          "Docker and Podman build containers from several abilities of the Linux kernel, which the next lessons show. A hypervisor is often part of a system with a kernel of its own, as KVM is of Linux. Then that one runs too, below the machines.",
+          "The Nix chapters give programs files of their own without a fence."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "On a Mac, Docker Desktop runs a container with Linux programs. A Mac has no Linux kernel. How can this work?",
+          "options": [
+            "A virtual machine with a Linux kernel runs in the background",
+            "The container brings its own kernel",
+            "The Mac's kernel understands Linux programs"
+          ],
+          "right": 0,
+          "why": [
+            "All the Linux containers share the kernel of this one machine.",
+            "No container does. An image has programs and files in it, and the kernel comes from outside.",
+            "It has other system calls, so Linux programs can't run on it as they are."
+          ]
+        },
+        {
+          "ask": "A server runs 4 virtual machines, and in each of them 5 containers. The kernel of one virtual machine crashes. How many containers stop?",
+          "number": 5,
+          "hint": "Which containers use this kernel?",
+          "why": "The 5 in this machine. The other 15 use three other kernels."
+        },
+        {
+          "ask": "A company has a program that runs only on Windows. Its server runs Linux, and the program needs the Windows kernel. What fits?",
+          "options": [
+            "A container with the files of Windows",
+            "A virtual machine with Windows"
+          ],
+          "right": 1,
+          "why": [
+            "Its programs would ask the kernel that is there, and that is Linux.",
+            "It brings its own kernel, so it can be another system."
+          ]
+        },
+        {
+          "ask": "Why does a container usually start much faster than a virtual machine?",
+          "options": [
+            "No kernel has to start up first",
+            "It is always a smaller program",
+            "It skips checking who may do what"
+          ],
+          "right": 0,
+          "why": [
+            "The kernel has been running for a long time. Starting a container is starting a process.",
+            "It can be the same program in both.",
+            "The kernel checks its rights like those of any process."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "12 small services need 150 MB of memory each. In virtual machines, each one also needs 400 MB for a system of its own. In containers this is left out. How many MB does that save?",
+          "number": 4800,
+          "unit": "MB",
+          "hint": "What does each machine need on top?",
+          "why": "12 · 400 = 4800 MB. The 150 MB for each service are needed either way."
+        },
+        {
+          "ask": "A computer runs Fedora Linux. In a container with the files of Debian, `uname -r` prints the version of the kernel. Which one is it?",
+          "options": [
+            "The one of the computer",
+            "One that Debian brought along"
+          ],
+          "right": 0,
+          "why": [
+            "Debian's files are in the container, but no kernel of it runs.",
+            "A Debian image for containers has programs and libraries. The kernel is that of the computer."
+          ]
+        },
+        {
+          "ask": "A server with Linux runs 3 virtual machines, each with Linux too. In each there are 10 containers. How many kernels run, with that of the server?",
+          "number": 4,
+          "hint": "Containers bring none.",
+          "why": "3 in the machines and 1 on the server itself. The 30 containers add none."
+        },
+        {
+          "ask": "You want to run programs of strangers, and don't trust them at all. Which wall is thicker?",
+          "options": [
+            "A virtual machine",
+            "A container",
+            "Both are the same"
+          ],
+          "right": 0,
+          "why": [
+            "A fault in the machine's own kernel opens only this machine. To get out, a program needs one in what is below, such as the hypervisor.",
+            "It speaks with the kernel of the computer directly, and a fault there can open the way out.",
+            "In one case the kernel is shared, in the other it isn't."
+          ]
+        },
+        {
+          "ask": "A test needs a fresh system each time. Starting takes 20 s with a virtual machine and 1 s with a container. 15 tests run one after another. How many seconds are saved?",
+          "number": 285,
+          "unit": "s",
+          "hint": "How much is saved with each test?",
+          "why": "15 · (20 − 1) = 285 s."
+        },
+        {
+          "ask": "What is a container to the kernel?",
+          "options": [
+            "A computer of its own",
+            "Processes with special settings",
+            "A file that it opens"
+          ],
+          "right": 1,
+          "why": [
+            "That is how a program in a virtual machine finds it.",
+            "They take turns on the processor like all others.",
+            "An image is made of files. A container is what runs."
+          ]
+        }
+      ],
+      "keep": "A virtual machine brings its own kernel. A container uses the one that is there.",
+      "sources": [
+        "Docker documentation: What is a container?, and Docker Desktop",
+        "Linux manual pages: namespaces(7), cgroups(7)"
+      ]
+    },
+    {
+      "id": "container-sees",
+      "title": "What a process sees",
+      "about": "Draw four curtains, then look from outside",
+      "minutes": 5,
+      "guess": {
+        "ask": "In a container, a web server is process number 1. What is it in the list of the whole computer?",
+        "options": [
+          "Number 1 too",
+          "It isn't in the list",
+          "It has another number, such as 2041"
+        ],
+        "right": 2,
+        "then": "It is one process with two numbers. Inside, the counting starts again at 1."
+      },
+      "move": {
+        "visual": "programming-container-sees",
+        "say": "Left is what belongs to the [a:web server], right what belongs to [b:others]. Pull a [e:curtain] shut, and the server gets a view of its own.",
+        "tasks": [
+          {
+            "check": "first",
+            "ask": "Make the web server process number 1.",
+            "done": "It sees only itself and its helper, numbered from 1."
+          },
+          {
+            "check": "port",
+            "ask": "Port 80 is taken. Give the web server a network of its own.",
+            "done": "Now it has a port 80 of its own. The other server keeps the old one."
+          },
+          {
+            "check": "outside",
+            "ask": "Pull all four curtains shut. Then look from outside.",
+            "done": "All is still there. The web server is process 2041, and can be stopped like any other."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each curtain is a **namespace**. The kernel keeps several lists of the same kind, and tells each process only what is in its own. What isn't in the list can't be asked for by name or number.",
+          "A container gets a new namespace of each of these kinds: **pid** for processes, **mnt** for files, **net** for the network, **uts** for the name of the computer.",
+          "It works one way only. The [b:outside] sees the processes of a container, with other numbers. The container doesn't see out."
+        ],
+        "terms": [
+          [
+            "Namespace",
+            "A view of one kind of thing that only some processes share"
+          ],
+          [
+            "Port",
+            "A number that tells which program on a computer a message is for"
+          ]
+        ],
+        "more": [
+          "Linux has 8 kinds. The others are ipc (shared memory and messages), user, cgroup and time. A program may also be given some curtains and not others.",
+          "With a user namespace, the administrator inside is an ordinary user outside. Podman without root rights works so. A new network namespace is empty at first: Docker and Podman then connect it. The names and numbers here are made up."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "In a container, process 1 is the web server. You are outside and want to stop it. Which number do you use?",
+          "options": [
+            "1",
+            "The number in the list outside"
+          ],
+          "right": 1,
+          "why": [
+            "Outside, number 1 is the first process of the whole computer.",
+            "Outside the process has a number of its own there. Both mean the same process."
+          ]
+        },
+        {
+          "ask": "Three containers each have their own network, and a server listens on port 80 in each. How many of these three servers can run at the same time?",
+          "number": 3,
+          "hint": "When is a port taken?",
+          "why": "Each network has its own port 80. Only in the same network would they be in each other's way."
+        },
+        {
+          "ask": "A program in a container lists the folder /home and finds it empty. On the computer there are photos in /home. What happened to them?",
+          "options": [
+            "They were deleted for the container",
+            "The container has another tree of files",
+            "They are there, but it may not read them"
+          ],
+          "right": 1,
+          "why": [
+            "Nothing was changed on the computer.",
+            "Its /home is another folder with the same name. The photos have no name in its view.",
+            "Then the folder wouldn't look empty: it would get an error. \"Who may read this file?\" is about that."
+          ]
+        },
+        {
+          "ask": "A program in a container takes so much memory that the whole computer gets slow. Do its namespaces prevent that?",
+          "options": [
+            "Yes, it sees only its own memory",
+            "No, they decide what it sees, not how much it gets"
+          ],
+          "right": 1,
+          "why": [
+            "Every process has its own addresses anyway. That doesn't limit how much it takes.",
+            "How much it gets is set elsewhere. The next lesson is about that."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A list outside shows 120 processes. Three containers have 4, 6 and 10 of them. How many processes of the computer belong to no container?",
+          "number": 100,
+          "hint": "The list outside has the processes of the containers in it too.",
+          "why": "120 − 4 − 6 − 10 = 100."
+        },
+        {
+          "ask": "A computer has 90 processes and no containers. You start a container with a server and 7 helpers. How many processes does the server find when it lists all it can see?",
+          "number": 8,
+          "hint": "What is in its own list?",
+          "why": "Itself and the 7 helpers: 8. The list outside has these 8 too, and all others."
+        },
+        {
+          "ask": "Which namespace makes it possible that two containers each have a different file /etc/passwd?",
+          "options": [
+            "pid",
+            "mnt",
+            "net"
+          ],
+          "right": 1,
+          "why": [
+            "That one is about the numbers of processes.",
+            "Each has its own tree of files, so the same path can lead to different files.",
+            "That one is about connections and ports."
+          ]
+        },
+        {
+          "ask": "In a container without root rights on the computer, a program is the administrator. It finds a way out. What may it do outside?",
+          "options": [
+            "Everything the administrator may",
+            "Only what the user may who started it"
+          ],
+          "right": 1,
+          "why": [
+            "Its high rights hold only inside its user namespace.",
+            "To the kernel it was this user all the time. That is why such containers are safer."
+          ]
+        },
+        {
+          "ask": "Process 1 of a container ends. What does the kernel do with the other processes in this container?",
+          "options": [
+            "It stops them all",
+            "They go on without number 1",
+            "They move out to the computer"
+          ],
+          "right": 0,
+          "why": [
+            "That is the rule for the first process of a pid namespace. So a container ends with its main program.",
+            "The kernel doesn't allow that in a pid namespace.",
+            "A process never leaves the pid namespace it was born in."
+          ]
+        },
+        {
+          "ask": "5 containers run on a computer, each with its own pid namespace and 3 processes. How many processes have the number 1, each in its own view? Count the computer's own first process too.",
+          "number": 6,
+          "hint": "Each view has one.",
+          "why": "5 in the containers and 1 outside."
+        }
+      ],
+      "keep": "A namespace decides what a process sees. Outside it is still an ordinary process.",
+      "sources": [
+        "Linux manual pages: namespaces(7), pid_namespaces(7), user_namespaces(7)",
+        "Podman documentation: podman(1), Rootless mode"
+      ]
+    },
+    {
+      "id": "container-limits",
+      "title": "How much it gets",
+      "about": "A limit for memory, and one for time",
+      "minutes": 5,
+      "guess": {
+        "ask": "A program takes more and more memory, by a fault. It reaches the limit of its container. What then?",
+        "options": [
+          "It gets slower and slower",
+          "It is stopped",
+          "The limit grows with it"
+        ],
+        "right": 1,
+        "then": "Time can be handed out later. Memory that isn't there can't."
+      },
+      "move": {
+        "visual": "programming-container-limits",
+        "say": "The [a:shop] has a fault and wants ever more memory. Pull its edge to the right. Below is the [e:handle for its limit].",
+        "tasks": [
+          {
+            "check": "full",
+            "ask": "Without a limit: pull the shop larger until the computer is full.",
+            "done": "The memory was full, and the kernel stopped the largest program. The [b:database] had done nothing wrong."
+          },
+          {
+            "check": "fence",
+            "ask": "Start again. Set a limit for the shop, then pull it past that.",
+            "done": "Only the shop is stopped."
+          },
+          {
+            "check": "time",
+            "ask": "Choose **Time**. Let the job be done after 325 ms.",
+            "done": "It may run 25 ms of every 100, so it needs four turns."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A **cgroup** is a group of processes that the kernel keeps an account for: how much memory it has, how long it ran. And it can set limits for the group.",
+          "Time is cut into periods, mostly of 100 ms. When the group has used up its share, it waits for the next period. It gets slower, but lives.",
+          "Memory can't be handed out later. If the group is at its limit and the kernel can't free anything, it stops a process **in this group**."
+        ],
+        "formula": "\\text{share} = \\frac{25\\,\\text{ms}}{100\\,\\text{ms}} = 0.25\\,\\text{cores}",
+        "code": [
+          "docker run --memory 250m \\",
+          "  --cpus 0.25 shop"
+        ],
+        "terms": [
+          [
+            "cgroup",
+            "Control group: processes that are counted and limited together"
+          ]
+        ],
+        "more": [
+          "`cpu.max` has two numbers in microseconds: 25000 100000 means 25 ms in each 100 ms. The job here runs on one core. If the computer swaps, Docker allows as much swap on top of `--memory`, unless `--memory-swap` says otherwise.",
+          "Before it stops anything, the kernel takes back what it can read again later. When the whole computer is full, it chooses mostly by size."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A group may run 50 ms in every 100 ms. A job in it needs 300 ms of work on one core and starts at the beginning of a period. After how many ms is it done?",
+          "number": 550,
+          "unit": "ms",
+          "hint": "How many turns does it need? The last one ends before the period does.",
+          "why": "300 ÷ 50 = 6 turns. 5 whole periods are 500 ms, and the sixth turn takes 50 ms more."
+        },
+        {
+          "ask": "A container has a limit of 512 MB and may not swap. The computer has 16 GB, most of it free. The program in the container needs 600 MB. What happens?",
+          "options": [
+            "It gets the rest from the free memory",
+            "It is stopped at the limit"
+          ],
+          "right": 1,
+          "why": [
+            "The limit holds no matter how much is free.",
+            "The kernel looks at the account of the group, not at the whole computer."
+          ]
+        },
+        {
+          "ask": "A web server in a container with a CPU limit answers slowly, though the processor of the computer is hardly used. What can be the reason?",
+          "options": [
+            "It has used its share and waits for the next period",
+            "The processor is too warm",
+            "Other containers took its memory"
+          ],
+          "right": 0,
+          "why": [
+            "The limit holds even when nobody else wants the processor.",
+            "That would concern all programs, not only this one.",
+            "The limit for time is enough to explain it. And most of the memory of a program can't be taken by another one."
+          ]
+        },
+        {
+          "ask": "A program starts with 100 MB and takes 20 MB more each minute, by a fault. Its limit is 500 MB. After how many minutes does it reach it?",
+          "number": 20,
+          "unit": "min",
+          "hint": "How much room is there at the start?",
+          "why": "400 MB of room, and 20 MB each minute: 400 ÷ 20 = 20."
+        }
+      ],
+      "practice": [
+        {
+          "ask": "`cpu.max` says 20000 100000. A job needs 60 ms of work on one core and starts with a period. After how many ms is it done?",
+          "number": 220,
+          "unit": "ms",
+          "hint": "20 ms in each period of 100 ms.",
+          "why": "Three turns of 20 ms. Two whole periods are 200 ms, and the third turn takes 20 ms."
+        },
+        {
+          "ask": "A group may use 100 ms of processor time in each period of 100 ms. It has 4 threads that all work at once, on 4 cores. After how many ms of a period is its share used up?",
+          "number": 25,
+          "unit": "ms",
+          "hint": "Four cores use up the time four times as fast.",
+          "why": "4 · 25 ms = 100 ms. Then all four wait for 75 ms."
+        },
+        {
+          "ask": "Why is a program slowed down at its limit of time, but stopped at its limit of memory?",
+          "options": [
+            "Time comes again in the next period, memory doesn't",
+            "Memory is more expensive than time",
+            "Stopping is faster than waiting"
+          ],
+          "right": 0,
+          "why": [
+            "Whoever waits for time gets it a moment later. What fills the memory stays there until somebody lets go of it.",
+            "The price has nothing to do with it.",
+            "Whether it is fast isn't the reason."
+          ]
+        },
+        {
+          "ask": "A computer has 8000 MB. The system needs 800 MB. How many containers with a limit of 900 MB each fit, so that it can never get full?",
+          "number": 8,
+          "hint": "What is left after the system?",
+          "why": "7200 ÷ 900 = 8. With more of them it could work too, as long as not all take what they may."
+        },
+        {
+          "ask": "A container was stopped, and its exit code is 137. Codes over 128 mean: ended by a signal, and the rest is its number. Signal 9 is SIGKILL. What is a likely reason?",
+          "options": [
+            "It reached its memory limit",
+            "It had finished its work",
+            "It waited too long for the processor"
+          ],
+          "right": 0,
+          "why": [
+            "137 − 128 = 9. The kernel stops a process with this signal when its group is out of memory. Somebody could also have sent it by hand.",
+            "Then the code would be 0.",
+            "Waiting ends no process."
+          ]
+        },
+        {
+          "ask": "How do namespaces and cgroups differ?",
+          "options": [
+            "Namespaces: what it sees. Cgroups: how much it gets",
+            "Namespaces are for files, cgroups for networks",
+            "They are two words for the same thing"
+          ],
+          "right": 0,
+          "why": [
+            "A container uses both, and each works without the other.",
+            "There are namespaces for both files and networks.",
+            "They are two parts of the kernel, and a program can have one without the other."
+          ]
+        }
+      ],
+      "keep": "At its limit for time a program waits. At its limit for memory it is stopped.",
+      "sources": [
+        "Linux kernel documentation: Control Group v2 (cpu.max, memory.max, pids.max)",
+        "Docker documentation: Resource constraints"
+      ]
+    },
+    {
+      "id": "container-layers",
+      "title": "An image is a stack of layers",
+      "about": "Change the order of a build, and save 41 seconds",
+      "minutes": 5,
+      "guess": {
+        "ask": "You change one line and build your image again. It takes 42 seconds, mostly for libraries that haven't changed. What helps most?",
+        "options": [
+          "A faster computer",
+          "Another order of the steps",
+          "Fewer comments in the code"
+        ],
+        "right": 1,
+        "then": "A step is done again when something before it changed. So what changes often belongs at the end."
+      },
+      "move": {
+        "visual": "programming-container-layers",
+        "say": "Each step makes a layer on those above it in the list. Pull `COPY . .`, which copies all your files, to another place.",
+        "tasks": [
+          {
+            "check": "slow",
+            "ask": "Change app.js and look at what is built again.",
+            "done": "42 seconds for one line. Every step from `COPY . .` on was [b:made again]."
+          },
+          {
+            "check": "quick",
+            "ask": "Pull `COPY . .` to the end, then change app.js again.",
+            "done": "1 second. The layer with the libraries is [a:kept]."
+          },
+          {
+            "check": "rightly",
+            "ask": "Now change package.json, the list of libraries.",
+            "done": "42 seconds again, and rightly: they have to be installed anew."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "An **image** is what a container starts from. It is a stack of **layers**. Each holds only the files that one step added, changed or deleted, and is never changed afterwards.",
+          "If a step and all before it are the same as last time, its layer is [a:kept] from the **cache**. From the first change on, all is [b:made again].",
+          "When a container starts, it gets one more layer on top, the only one it can write to. So 20 containers share one image, and each has only its own changes."
+        ],
+        "terms": [
+          [
+            "Dockerfile",
+            "The list of steps for a build"
+          ],
+          [
+            "Cache",
+            "Layers of earlier builds, kept for the next one"
+          ]
+        ],
+        "more": [
+          "For `COPY`, the content of the files counts. For `RUN`, only the command and the layers before it: nobody looks for news on the internet. The seconds here are made up. A real Dockerfile for this also has `WORKDIR /app` after the first line, and at the end the command that starts the program.",
+          "A file that a later step deletes is only marked as deleted. It is still in the layer below."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "Step 2 copies a file with a password, and step 5 deletes it. You give the image to others. Can they find the password?",
+          "options": [
+            "No, it was deleted",
+            "Yes, it is still in the layer of step 2"
+          ],
+          "right": 1,
+          "why": [
+            "Step 5 only adds a mark: this file is gone. The layer below isn't touched.",
+            "Layers never change. A later one can only cover what is in an earlier one."
+          ]
+        },
+        {
+          "ask": "An image has 5 steps that take 10, 30, 5, 60 and 2 seconds. A change concerns the third step. How many seconds does the next build take?",
+          "number": 67,
+          "unit": "s",
+          "hint": "Which steps come from the cache?",
+          "why": "The first two are kept. 5 + 60 + 2 = 67 s."
+        },
+        {
+          "ask": "An image takes 500 MB. 10 containers run from it, and each has written 5 MB of its own. How many MB is that in all?",
+          "number": 550,
+          "unit": "MB",
+          "hint": "The image is only read.",
+          "why": "500 + 10 · 5 = 550 MB. The image is there once."
+        },
+        {
+          "ask": "A Dockerfile has the step `RUN apt-get update`. You build again after a week. Nothing in the file or before it has changed, and the cache is still there. What happens?",
+          "options": [
+            "The old layer is taken from the cache",
+            "It is run again, as there is news on the internet"
+          ],
+          "right": 0,
+          "why": [
+            "The command is the same, and so is all before it. Nobody looks whether its result would be another one today.",
+            "The cache doesn't know about that. One has to tell the build to leave out the cache."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "5 images stand on the same base of 150 MB. Each adds 30 MB of its own. How many MB do they take together on one disk?",
+          "number": 300,
+          "unit": "MB",
+          "hint": "The base is kept once.",
+          "why": "150 + 5 · 30 = 300 MB. Without shared layers it would be 5 · 180 = 900 MB."
+        },
+        {
+          "ask": "A build has the steps: base (kept), copy files 2 s, install libraries 50 s, run tests 20 s. The libraries don't need your files. You put \"copy files\" right after the install. Now a file of yours changes. How many seconds does the build take?",
+          "number": 22,
+          "unit": "s",
+          "hint": "Which step is before the change now?",
+          "why": "The install is kept. 2 + 20 = 22 s, and no longer 72 s."
+        },
+        {
+          "ask": "In which order should the steps of a Dockerfile be?",
+          "options": [
+            "What changes often last",
+            "What is quick first",
+            "What is long first"
+          ],
+          "right": 0,
+          "why": [
+            "Then a change concerns only the last few steps.",
+            "If a quick one changes each time, all the slow ones after it run again.",
+            "Then it is a matter of luck whether the slow steps are kept."
+          ]
+        },
+        {
+          "ask": "You download an image with layers of 80, 40 and 10 MB. You already have another image with the same first two layers. How many MB are downloaded?",
+          "number": 10,
+          "unit": "MB",
+          "hint": "What is there already isn't fetched again.",
+          "why": "Only the top layer of 10 MB is missing."
+        },
+        {
+          "ask": "Two containers run from one image. The first changes the file /etc/motd. What does the second one see?",
+          "options": [
+            "The changed file",
+            "The file as it is in the image"
+          ],
+          "right": 1,
+          "why": [
+            "The change is in the top layer of the first container, and nobody else has that.",
+            "The changed copy is in the first one's own layer. It is copy on write, as in the chapter of that name, but with files instead of blocks."
+          ]
+        },
+        {
+          "ask": "A step deletes 200 MB of files that an earlier step had installed. How does the size of the image change?",
+          "options": [
+            "It gets 200 MB smaller",
+            "It hardly changes"
+          ],
+          "right": 1,
+          "why": [
+            "The files are still in the earlier layer.",
+            "A layer with marks comes on top. To save the room, the files have to be deleted in the same step that made them."
+          ]
+        }
+      ],
+      "keep": "Each step is a layer on those before it. What changes often belongs at the end.",
+      "sources": [
+        "Docker documentation: Docker build cache, and Storage drivers",
+        "Open Container Initiative: Image Format Specification, Image Layer Filesystem Changeset"
+      ]
+    },
+    {
+      "id": "container-volume",
+      "title": "What stays when it is gone",
+      "about": "Replace a container without losing its data",
+      "minutes": 5,
+      "guess": {
+        "ask": "A guest book in a container stores its entries in a file there. Then a new container takes its place. What about the entries?",
+        "options": [
+          "They are in the new container too",
+          "They are gone",
+          "They are in the image now"
+        ],
+        "right": 1,
+        "then": "What a container writes belongs to it alone. The new one starts from the image."
+      },
+      "move": {
+        "visual": "programming-container-volume",
+        "say": "A visitor comes from the left, to port 8080 of the computer. First pull the [e:line] on to the container's port 80.",
+        "tasks": [
+          {
+            "check": "port",
+            "ask": "Connect port 8080 of the computer to port 80 of the container.",
+            "done": "Now the page comes. The container has a network of its own."
+          },
+          {
+            "check": "gone",
+            "ask": "Leave the book where it is, and replace the container.",
+            "done": "The guest book is gone, with the layer it was in."
+          },
+          {
+            "check": "stays",
+            "ask": "Make a new book, pull it to the [d:volume], and replace the container.",
+            "done": "It is still there. The volume was never a part of the container."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each container writes into [a:a layer of its own]. This layer is deleted together with the container. So what has to stay doesn't belong there.",
+          "A [d:volume] is a place on the computer, outside of the container. It is shown inside as a folder, here `/data`. Any later container can be given the same one.",
+          "For the way in, a port of the computer is **published**: what arrives there is passed on to a port of the container."
+        ],
+        "code": [
+          "docker run -p 8080:80 \\",
+          "  -v notes:/data guestbook"
+        ],
+        "terms": [
+          [
+            "Volume",
+            "A named place for data that outlives the containers"
+          ],
+          [
+            "Publish a port",
+            "Lead a port of the computer to one of the container: computer first, then container"
+          ]
+        ],
+        "more": [
+          "Stopping a container and starting it again doesn't delete its layer. Removing it does, and with `--rm` Docker removes it as soon as it stops.",
+          "With `-p 8080:80` other computers can come in as well. A firewall on the computer may not stop them: Docker leads the messages past ufw, for example. With `-p 127.0.0.1:8080:80` only this computer can."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "You start a server with `-p 3000:80`. Which address do you open in a browser on the same computer?",
+          "options": [
+            "http://localhost:80",
+            "http://localhost:3000"
+          ],
+          "right": 1,
+          "why": [
+            "80 is the port inside the container.",
+            "The first number is the port of the computer, the second that of the container."
+          ]
+        },
+        {
+          "ask": "A database runs in a container without a volume. A newer version comes out, and somebody replaces the container. What happens to the data?",
+          "options": [
+            "It is lost with the old container",
+            "The new version takes it over",
+            "It goes back to the image"
+          ],
+          "right": 0,
+          "why": [
+            "It was in the layer of the old container. With a volume it would still be there.",
+            "A new container knows nothing of the old one.",
+            "An image is never changed by a container."
+          ]
+        },
+        {
+          "ask": "3 containers each have a web server on their port 80. All are to be reached from outside through ports of the same computer. How many different ports of the computer are needed?",
+          "number": 3,
+          "hint": "Can one port lead to two places here?",
+          "why": "One for each, for example 8081, 8082 and 8083. Inside it is port 80 three times. A program in front that sorts the visitors would need only one."
+        },
+        {
+          "ask": "A container is stopped in the evening and the same one is started again in the morning. Nobody removed it. Is a file there that it wrote into its own layer?",
+          "options": [
+            "Yes, the layer is deleted only with the container",
+            "No, stopping deletes the layer"
+          ],
+          "right": 0,
+          "why": [
+            "Stopped isn't removed. But one shouldn't count on it: the next update removes it.",
+            "Only removing does that."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A server writes 200 MB of log files each day into the container's own layer. After 14 days the container is replaced. How many MB become free by that?",
+          "number": 2800,
+          "unit": "MB",
+          "hint": "The layer goes with the container.",
+          "why": "14 · 200 = 2800 MB. If anybody still needs the logs, they belong in a volume."
+        },
+        {
+          "ask": "A container already runs with `-p 8080:80`. You start a second one with the same option. What happens?",
+          "options": [
+            "Port 8080 is taken, and the second one fails to start",
+            "Both answer in turns",
+            "The second one gets 8081 by itself"
+          ],
+          "right": 0,
+          "why": [
+            "On the computer a port can be given out once. Another first number helps, such as `-p 8081:80`.",
+            "Nobody shares out the visitors by itself.",
+            "The option says which port it has to be."
+          ]
+        },
+        {
+          "ask": "The data of a shop is in a volume. Somebody deletes all orders by mistake. Does the volume help?",
+          "options": [
+            "Yes, it keeps old versions",
+            "No, a volume isn't a backup"
+          ],
+          "right": 1,
+          "why": [
+            "It is a folder with the present state.",
+            "It survives the container, but not a mistake in its content. For that, copies are needed."
+          ]
+        },
+        {
+          "ask": "An image has 300 MB. A shop has 4 containers from it. Each writes 50 MB into its own layer, and all four use one volume of 900 MB. How many MB are left when all four are removed, but not the image and the volume?",
+          "number": 1200,
+          "unit": "MB",
+          "hint": "What goes with a container?",
+          "why": "The layers go, 4 · 50 MB. What stays is 300 + 900 = 1200 MB."
+        },
+        {
+          "ask": "A server in a container listens on port 5432. On the computer, port 15432 is to lead there. `-p` needs two numbers. What is the first one?",
+          "number": 15432,
+          "hint": "Computer first, then container.",
+          "why": "`-p 15432:5432`. From outside the first number counts."
+        },
+        {
+          "ask": "What should be in the image, and what in a volume?",
+          "options": [
+            "The program in the image, its data in the volume",
+            "The data in the image, the program in the volume",
+            "Both in the image"
+          ],
+          "right": 0,
+          "why": [
+            "The program is replaced with each version, and the data has to stay.",
+            "Then the data would be built anew each time.",
+            "A container can't change its image, so new data would be lost."
+          ]
+        }
+      ],
+      "keep": "A container can be thrown away. What has to stay belongs in a volume.",
+      "sources": [
+        "Docker documentation: Volumes, and Publishing and exposing ports",
+        "Podman documentation: podman-run(1)"
+      ]
+    }
+  ]
+}
