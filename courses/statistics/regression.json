@@ -1,0 +1,271 @@
+{
+  "id": "regression",
+  "title": "Regression",
+  "about": "What a line through data says, and what it leaves out",
+  "level": "First year of university",
+  "lessons": [
+    {
+      "id": "regression-slope-groups",
+      "title": "What the slope means",
+      "about": "Two groups compared, not one person changed",
+      "minutes": 6,
+      "plain": "Slope and intercept",
+      "also": ["regression coefficient", "interpret the slope", "simple linear regression", "line of best fit", "conditional mean", "y = a + bx"],
+      "needs": ["stats-best-line"],
+      "guess": {
+        "ask": "In a survey, students with one hour more of study a week have 2.5 points more in the exam on average. Mia studies one hour more from now on. What does the survey say about her points?",
+        "options": ["They will rise by 2.5", "They will rise by at least 2.5", "Nothing certain: it compared different students"],
+        "right": 2,
+        "then": "It compared students who study more with others who study less. Those can differ in other ways too."
+      },
+      "move": {
+        "visual": "statistics-regression-slope-groups",
+        "say": "Each point is a student. Pull the strips [a:A] and [b:B]: each picks a group with the same hours, and its large dot is the mean of their points.",
+        "tasks": [
+          { "check": "four", "ask": "Set [b:B] to 4 hours more than [a:A].", "done": "B has 10 points more for 4 hours: 2.5 for each." },
+          { "check": "one", "ask": "Now only 1 hour more.", "done": "This step of 2.5 is the slope. The small points of the two groups still lie at nearly the same heights: many in A are above many in B." },
+          { "check": "other", "ask": "Go far to the right, [a:A] at 12 hours or more, 4 hours apart again.", "done": "10 points once more. On a straight line the step is the same everywhere." }
+        ]
+      },
+      "name": {
+        "text": [
+          "The [d:line] gives the mean of $y$ to expect at each $x$. Its **slope** $b$ compares two groups that are one step of $x$ apart: their means differ by $b$. Here that is 2.5 points for one hour.",
+          "The **intercept** $a$ is the height of the line at $x = 0$: here 25 points. It means something only if there are data near 0.",
+          "Within a strip the points spread over 20 points and more. And nobody in it was made to study more. So the slope says how groups differ, not what happens to a person who changes."
+        ],
+        "formula": ["\\hat{y} = a + \\c{b} \\cdot x", "\\c{b} = \\frac{\\text{difference of the means of } y}{\\text{difference in } x}"],
+        "terms": [["$\\hat{y}$", "Read \"y hat\": what the line gives for a value of $x$"], ["$b$", "The slope, with a unit: points per hour"]],
+        "more": [
+          "The students are invented, and made so that the mean of each strip lies on the line. In real data the means jump about the line, more so in small groups.",
+          "Saying what happens when someone changes $x$ needs more than a line through data that were only observed: see \"Why lots are drawn\"."
+        ]
+      },
+      "questions": [
+        { "ask": "For adults, a line gives the mean weight as $\\hat{y} = 0.9x - 80$, in kg for a height of $x$ cm. How many kg more do people of 180 cm weigh on average than people of 170 cm?", "number": 9, "unit": "kg", "hint": "Only the slope counts, for a step of 10 cm.", "why": "0.9 kg for each cm, times 10 cm, is 9 kg. The −80 is the same for both groups and cancels out." },
+        { "ask": "The same line, with a slope of 0.9 kg per cm. Now the heights are written in meters. What is the slope in kg per meter?", "number": 90, "hint": "A meter has 100 cm.", "why": "A step of 1 m is 100 steps of 1 cm, so 100 · 0.9 = 90. The line is the same, only its unit has changed." },
+        { "ask": "A line for hours of sleep and hours at a screen in the evening has the slope −0.4. Which sentence says what was found?", "options": ["Someone who spends an hour less at a screen will sleep 0.4 hours longer", "People with an hour more at a screen sleep 0.4 hours less on average", "Everyone with an hour more at a screen sleeps 0.4 hours less"], "right": 1, "why": ["This is about a change in one person. The data compare different people, who may differ in more than the screen.", "A comparison of two groups and their means: this is what a slope says.", "It holds for the means. Single people can be far above or below them."] },
+        { "ask": "The line $\\hat{y} = 0.9x - 80$ gives −80 kg for a height of 0 cm. What does this mean?", "options": ["Nothing, as no adult is anywhere near 0 cm", "The line was worked out wrong", "All weights have to be raised by 80 kg"], "right": 0, "why": ["The intercept fixes how high the line lies. It can be read as a weight only where there are people.", "The line can fit very well where the people are: at 170 cm it gives 73 kg.", "Then a height of 170 cm would give 153 kg. The line fits as it is, near the heights that were measured."] }
+      ],
+      "practice": [
+        { "ask": "A line is $\\hat{y} = 12 + 3x$. What mean does it give for $x = 4$?", "number": 24, "hint": "Put 4 in for $x$.", "why": "12 + 3 · 4 = 24." },
+        { "ask": "Students with 10 hours have 40 points on average, those with 16 hours have 52. The means lie on a straight line. What is its slope, in points per hour?", "number": 2, "hint": "How many points more, for how many hours more?", "why": "12 points for 6 hours are 2 points for each hour." },
+        { "ask": "A line is $\\hat{y} = 150 - 2x$. By how much does it change from $x = 20$ to $x = 35$?", "number": -30, "hint": "The slope times the step in $x$, with its sign.", "why": "The step is 15, and 15 · (−2) = −30." },
+        { "ask": "One report gives a slope of 0.1 points per minute of practice, another one 5 points per hour. Which line is steeper?", "options": ["The one with 0.1 points per minute", "The one with 5 points per hour", "One can't compare them"], "right": 0, "why": ["An hour has 60 minutes, so 0.1 per minute is 6 points per hour.", "The other one is 60 · 0.1 = 6 points per hour. A slope has a unit, and it has to be the same for comparing.", "One can, once both have the same unit: 0.1 per minute is 6 per hour."] },
+        { "ask": "What can a good line give more precisely, for students with 10 hours of study?", "options": ["The mean of 100 of them", "The points of one of them", "Both equally well"], "right": 0, "why": ["In a mean of many, those above and those below the line largely cancel each other.", "One student can be far above or below the line.", "The line gives the same number for both, but a single student strays from it far more than a mean of 100."] },
+        { "ask": "The line of best fit for two things has the slope 0. What follows?", "options": ["The line expects the same mean for each $x$", "The two have nothing to do with each other", "All values of $y$ are equal"], "right": 0, "why": ["It is flat, so a step to the side changes nothing in what it gives.", "There can be a curve that falls and rises again. A straight line through it can be flat.", "They can be spread as widely as you like around a flat line."] }
+      ],
+      "keep": "A slope says how the means of two groups differ. It doesn't say what happens to one person who changes.",
+      "sources": ["A. Gelman, J. Hill, A. Vehtari, Regression and Other Stories, chapters 6 and 7", "OpenStax, Introductory Statistics, section 12.3: The Regression Equation"]
+    },
+    {
+      "id": "regression-left-over",
+      "title": "What the line leaves over",
+      "about": "The pattern that shows a wrong form",
+      "minutes": 6,
+      "plain": "Residuals",
+      "also": ["residual plot", "r squared", "coefficient of determination", "goodness of fit", "nonlinear", "quadratic term", "model check"],
+      "needs": ["stats-best-line", "stats-squares"],
+      "guess": {
+        "ask": "A straight line explains 95% of the variance in some data: $R^2 = 0.95$. What does this say about its form?",
+        "options": ["A straight line is the right form", "95% of the points lie on the line", "It can still be the wrong form"],
+        "right": 2,
+        "then": "A line can run close to points that lie on a curve. What is left over shows it: below the line in the middle, above it at both ends."
+      },
+      "move": {
+        "visual": "statistics-regression-left-over",
+        "say": "Each point is a test drive. Below is what the [d:line] leaves over: how far [c:each point] is from it. The [b:middle of the pattern] can be pulled.",
+        "tasks": [
+          { "check": "flat", "ask": "Pull the [b:middle] up until the pattern is flat.", "done": "The line has taken over the bend, and only scatter is left: from over 5 m to less than 2 m." },
+          { "check": "arch", "ask": "Pull on, well past flat.", "done": "Now the pattern is an arch, and the line is bent too far. What is left over says which way to go." }
+        ]
+      },
+      "name": {
+        "text": [
+          "What a line leaves over for a point is its **residual**: the measured value less the one that the line gives. Above the line it is positive, below it negative.",
+          "If the form is right, the residuals show no pattern. A bowl or an arch says that the line should be curved. Here it should: the braking distance grows with the square of the speed.",
+          "$R^2$ is the share of the variance of $y$ that the line takes up. For the straight line it was 0.95 already, and still the line was wrong: at 12 km/h it gives about −10 m."
+        ],
+        "formula": ["\\c{e} = y - \\d{\\hat{y}}", "R^2 = 1 - \\frac{\\sum \\c{e}^2}{\\sum (y - \\bar{y})^2}"],
+        "terms": [["Residual", "Measured less expected, $e$"], ["Variance", "The mean of the squared distances from the mean"]],
+        "more": [
+          "The drives are invented: brakes that slow a car by 7 m/s each second, and scatter on top. The time to react isn't in it. For each bend, the rest of the curve is the best fit, so the residuals always add up to 0.",
+          "Another pattern is a funnel: residuals that get wider to one side. The line can be right then, but the usual margins of error for it aren't."
+        ]
+      },
+      "questions": [
+        { "ask": "A line is $\\hat{y} = 3 + 2x$. What is the residual of a point at $x = 4$, $y = 14$?", "number": 3, "hint": "What does the line give at 4? Measured less expected.", "why": "The line gives 3 + 2 · 4 = 11, and 14 − 11 = 3. The point lies above the line." },
+        { "ask": "The residuals of a straight line form a bowl: positive at both ends, negative in the middle. What should you try?", "options": ["A curve, such as one with $x^2$ in it", "Leaving out the points in the middle", "Measuring the same again, with more points"], "right": 0, "why": ["The pattern says that the data bend upward and the line can't.", "Those points are right. It is the form of the line that doesn't fit them.", "More points would show the same bowl more clearly, as the form stays wrong."] },
+        { "ask": "The squared distances from the mean of $y$ add up to 200. The squared residuals of a line add up to 30. What is $R^2$?", "number": 0.85, "hint": "Which share of 200 is left over? The rest is taken up.", "why": "30 ÷ 200 = 0.15 is left over, so 1 − 0.15 = 0.85 is taken up." },
+        { "ask": "The residuals are positive for small $x$, negative in the middle and positive for large $x$. You use the line for an $x$ that is larger still. What is likely, if the pattern goes on?", "options": ["The line gives too little", "The line gives too much", "The line is about right"], "right": 0, "why": ["At the right end the points already lie above the line, and they bend away from it further.", "It would, if the points at the right end lay below the line. They lie above it.", "It is about right at the two places where the residuals pass through 0, and the ends are far from those."] }
+      ],
+      "practice": [
+        { "ask": "A line is $\\hat{y} = 50 - 3x$. What is the residual of a point at $x = 10$, $y = 18$?", "number": -2, "hint": "What does the line give at 10?", "why": "The line gives 50 − 30 = 20, and 18 − 20 = −2. The point lies below the line." },
+        { "ask": "A line of best fit with an intercept goes through four points. Three residuals are 2, −3 and 4. What is the fourth?", "number": -3, "hint": "The residuals of such a line add up to 0.", "why": "2 − 3 + 4 = 3, so the fourth has to be −3." },
+        { "ask": "The squared distances from the mean of $y$ add up to 48, the squared residuals to 12. What is $R^2$?", "number": 0.75, "hint": "Which share is left over?", "why": "12 ÷ 48 = 0.25 is left over, so 0.75 is taken up." },
+        { "ask": "A line gives the weight for a height. One person has a residual of −5 kg. What does this mean?", "options": ["The person weighs 5 kg less than the line gives for this height", "The person has lost 5 kg", "The person weighs 5 kg less than the mean of all"], "right": 0, "why": ["Measured less expected is −5 kg.", "It compares the person with the line, not with the same person earlier.", "The comparison is with people of the same height, not with all. A tall person can weigh more than the mean of all and still be below the line."] },
+        { "ask": "The line for yearly spending and income has small residuals for small incomes, and large ones for large incomes. What does this mean?", "options": ["For large incomes it is less precise", "For large incomes it is always too low", "Spending doesn't depend on income"], "right": 0, "why": ["The points are spread more widely there, to both sides of the line.", "Large residuals can be positive and negative. Only their size grows.", "The line can rise clearly, and the points still spread more on one side."] },
+        { "ask": "A study of 50 000 people finds a slope that is clearly not 0, with $R^2 = 0.02$. How does this go together?", "options": ["The means differ a little, and people differ far more", "The slope must be wrong", "2% of the people follow the line"], "right": 0, "why": ["With so many people a small difference of means is found reliably. For a single person the line says hardly anything.", "A small $R^2$ doesn't make a slope wrong. It says that the line takes up little of the spread.", "$R^2$ is a share of the variance, not of the people."] }
+      ],
+      "keep": "Look at what a line leaves over. If there is a pattern in it, the line has missed something.",
+      "sources": ["F. J. Anscombe, Graphs in Statistical Analysis, The American Statistician 27 (1973), pages 17 to 21", "G. James, D. Witten, T. Hastie, R. Tibshirani, An Introduction to Statistical Learning, section 3.3.3: Potential Problems"]
+    },
+    {
+      "id": "regression-one-point",
+      "title": "One point that pulls the line",
+      "about": "A rod on springs, and where it turns",
+      "minutes": 6,
+      "plain": "Leverage and influence",
+      "also": ["outlier", "influential point", "least squares", "ordinary least squares", "ols", "cook's distance", "hat value"],
+      "needs": ["stats-best-line", "regression-left-over"],
+      "guess": {
+        "ask": "Nine points lie near a rising line, and a tenth 5 units below it. Where does the tenth turn the line the most?",
+        "options": ["In the middle of the others", "Far out to one side", "It is the same everywhere"],
+        "right": 1,
+        "then": "In the middle it pulls the whole line down a little. Far to the side it pulls with a long arm, as on a lever."
+      },
+      "move": {
+        "visual": "statistics-regression-one-point",
+        "say": "The [d:line] is a rod that hangs on springs, one for each point. Pull the [c:red point] anywhere. The dashed line is the best one for the other nine.",
+        "tasks": [
+          { "check": "middle", "ask": "Keep the [c:red point] near $x = 3$, and pull it to the top.", "done": "The rod goes up a little and hardly turns." },
+          { "check": "edge", "ask": "Pull it to the far right, and down until the rod falls.", "done": "Nine points rise, and one turns the line around." },
+          { "check": "calm", "ask": "Stay on the far right. Where does the point leave the slope as it was?", "done": "On the dashed line, or close to it: there it agrees with the other nine." }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each point pulls the rod straight up or down, like a spring: twice as far, twice as hard. It rests where the sum of the squared distances is smallest. So the rod is the line of best fit.",
+          "How far the line goes along with a point is the point's **leverage** $h$. If the point goes up by 1, the line at its place goes up by $h$. It grows with the distance from the mean of $x$, and the height of the point doesn't matter for it.",
+          "A point has **influence** if the line would be another one without it. To turn the line, a point needs both: leverage, and a place away from where the others point to."
+        ],
+        "formula": "h = \\frac{1}{n} + \\frac{(x - \\bar{x})^2}{\\sum (x_i - \\bar{x})^2}",
+        "terms": [["$n$", "The number of points, with this one"], ["$\\bar{x}$", "The mean of all $x$, with this one"]],
+        "more": [
+          "It is a model: the springs stay upright and have no length of their own, and the rod weighs nothing. Then the energy of the springs is the sum of the squares, times a constant.",
+          "A point with much influence isn't a mistake for that reason. Look up how it came about, and say what the line is with it and without it. Its own residual can be small, since it pulls the line toward itself."
+        ]
+      },
+      "questions": [
+        { "ask": "A point has the leverage 0.6. It is moved up by 5, and the others stay. How far does the line go up at its place?", "number": 3, "hint": "The leverage is the share that the line goes along.", "why": "0.6 · 5 = 3." },
+        { "ask": "Five points are at $x = 1, 2, 3, 4, 5$. What is the leverage of the one at $x = 5$?", "number": 0.6, "hint": "The mean is 3. The squared distances from it are 4, 1, 0, 1 and 4.", "why": "1 ÷ 5 + 4 ÷ 10 = 0.2 + 0.4 = 0.6." },
+        { "ask": "A point far out to the side has a small residual. Is it harmless for the line?", "options": ["Yes, as the line fits it well", "Not for sure: it may have pulled the line to itself", "No, such a point is always a mistake"], "right": 1, "why": ["The line may fit it only because it was pulled there. Work the line out without this point and compare.", "With a large leverage the line goes along with the point, and little is left over.", "It can be measured well, and it can lie right where the others point to."] },
+        { "ask": "Which point changes the slope the most?", "options": ["Far to the side, far off the line of the others", "Far to the side, on the line of the others", "In the middle, far off the line of the others"], "right": 0, "why": ["It has a long arm and pulls hard.", "It has a long arm, but it doesn't pull.", "It pulls hard, but without an arm it mostly lifts the line."] }
+      ],
+      "practice": [
+        { "ask": "20 points, and one of them lies exactly at the mean of all $x$. What is its leverage?", "number": 0.05, "hint": "Its distance from the mean is 0. What is left of the formula?", "why": "Only 1 ÷ n is left: 1 ÷ 20 = 0.05. That is the least a point can have." },
+        { "ask": "A point has the leverage 0.25. A typing error is corrected, and it goes down by 8. By how much does the line change at its place?", "number": -2, "hint": "A quarter of the way, and down.", "why": "0.25 · (−8) = −2." },
+        { "ask": "Five points are at $x = 1, 2, 3, 4, 5$. What is the leverage of the one at $x = 3$?", "number": 0.2, "hint": "How far is it from the mean of $x$?", "why": "It is at the mean, so only 1 ÷ 5 = 0.2 is left." },
+        { "ask": "In a list of adults, one is 1700 cm tall, and the slope depends on this one person. What do you do?", "options": ["Look up the source, correct it, and say so", "Keep it, as data may not be touched", "Leave out all tall people"], "right": 0, "why": ["No person is 17 m tall. It is likely 170 cm, and the source can show it.", "This value can't be true. A slope that depends on a typing error says nothing.", "Their heights are fine. Only the wrong value is at fault."] },
+        { "ask": "A point with much influence was checked, and it is measured well. What belongs in the report?", "options": ["The line with it and the line without it", "Only the line without it", "Only the line with it, and nothing about the point"], "right": 0, "why": ["Then a reader sees how much of the result depends on one point.", "A true value would be hidden because it doesn't fit.", "A reader wouldn't know that the slope depends on a single point."] },
+        { "ask": "Nine points are all at $x = 2$, and one is at $x = 8$. Which of them changes the slope of the line of best fit the most, if it is moved up by 1?", "options": ["The one at 8", "Any one of the nine", "All ten change it equally"], "right": 0, "why": ["The line goes through the mean of the nine and exactly through the tenth. So its end goes up by the full 1: the leverage is 1.", "Moving one of the nine changes their mean by only a ninth, and the slope by a ninth of what the tenth does.", "One of the nine shares its place with eight others. The tenth is alone at its end of the line."] }
+      ],
+      "keep": "A point far to the side holds a line by a long arm. Ask what the line would be without it.",
+      "sources": ["OpenStax, Introductory Statistics, section 12.6: Outliers", "G. James, D. Witten, T. Hastie, R. Tibshirani, An Introduction to Statistical Learning, section 3.3.3: Potential Problems"]
+    },
+    {
+      "id": "regression-held-constant",
+      "title": "Holding something else constant",
+      "about": "A slope for each thing, on a map of rents",
+      "minutes": 7,
+      "plain": "Multiple regression",
+      "also": ["multiple linear regression", "controlling for", "adjusted for", "partial slope", "covariate", "omitted variable bias", "ceteris paribus"],
+      "needs": ["regression-slope-groups"],
+      "guess": {
+        "ask": "In a town, the farther a flat is from the center, the higher is its rent on average. Now you compare only flats of the same size. What can you find?",
+        "options": ["Farther out must still be more expensive", "Farther out can be cheaper now", "The distance can't matter anymore"],
+        "right": 1,
+        "then": "If flats farther out are larger, the size raises their rent. Among flats of the same size only the distance is left, and that can lower it."
+      },
+      "move": {
+        "visual": "statistics-regression-held-constant",
+        "say": "Flats in an invented town, as a map. Each [e:slanted line] joins flats of equal rent. Pull the [c:red point] from the black one at 3 km and 60 m². The bars show how the rent changes.",
+        "tasks": [
+          { "check": "far", "ask": "Go to 6 km, and keep the size at 60 m².", "done": "90 coins less for 3 km: 30 for each. This is the slope for the distance, with the size held constant." },
+          { "check": "large", "ask": "Now 90 m², at 3 km.", "done": "240 coins more for 30 m²: 8 for each. This is the slope for the size, at the same distance." },
+          { "check": "usual", "ask": "Go to 6 km and 78 m², on the dashed line: that is how large flats there usually are.", "done": "3 km farther out, and 54 coins more: 18 for each km. The flats there are larger, and that adds more than the distance takes away." }
+        ]
+      },
+      "name": {
+        "text": [
+          "**Multiple regression** gives each thing a slope of its own. The one for [a:distance] compares flats of equal size, the one for [b:size] flats at equal distance.",
+          "With only the distance in the model, its slope also carries what comes along with the distance. Each km farther out usually comes with 6 m² more. That is 6 · 8 = 48 coins more for the size and 30 less for the distance: +18. Leaving out the size changes the slope, and here even its sign.",
+          "\"Held constant\" is done by calculating: no flat was moved. It works only for what was measured and put in. So a slope in such a model is still a comparison, and not yet an effect."
+        ],
+        "formula": ["\\hat{y} = 300 - \\a{30} \\cdot \\a{x_1} + \\b{8} \\cdot \\b{x_2}", "\\a{{-30}} + 6 \\cdot \\b{8} = \\c{18}"],
+        "terms": [["$x_1$, $x_2$", "Distance in km and size in m²"], ["Adjusted for size", "Another way to say that the size was held constant"]],
+        "more": [
+          "The town is cleaner than a real one: the rent follows the formula exactly, and the line of best fit through the sizes rises by exactly 6 m² for each km. In a real town a km may also cost more for a large flat than for a small one. Then the formula needs one more part.",
+          "Putting in more isn't always better. Something that comes about by the thing one studies doesn't belong in the model: see \"Chosen by what one wanted to know\"."
+        ]
+      },
+      "questions": [
+        { "ask": "A model is $\\hat{y} = 5 + 2x_1 + 3x_2$. $x_1$ goes up by 4 and $x_2$ down by 1. By how much does $\\hat{y}$ change?", "number": 5, "hint": "Each step times its own slope, then add.", "why": "4 · 2 = 8 and (−1) · 3 = −3, together 5." },
+        { "ask": "A model has the slopes −2 for $x_1$ and 5 for $x_2$. On average, $x_2$ is 0.6 higher for each step of $x_1$. Someone leaves $x_2$ out. What slope does $x_1$ get?", "number": 1, "hint": "Its own slope, plus what comes along with a step of $x_1$.", "why": "−2 + 0.6 · 5 = −2 + 3 = 1. The sign has turned." },
+        { "ask": "A model for wages has years of school and years of work in it. The slope for school is 2 coins an hour. What does it compare?", "options": ["People with equal years of work, one year of school apart", "All people, one year of school apart", "One person before and after a year of school"], "right": 0, "why": ["Work is in the model, so it is held constant for this slope.", "That would be the slope of a model with school alone. People who went to school longer often have fewer years of work.", "Nobody was sent back to school. Different people are compared."] },
+        { "ask": "When does leaving out $x_2$ not change the slope of $x_1$, although $x_2$ has a slope of its own?", "options": ["When $x_1$ and $x_2$ don't go along with each other", "When $x_2$ has a large slope", "When there are very many data"], "right": 0, "why": ["Then a step of $x_1$ brings no change of $x_2$ along, on average, and nothing is added to its slope.", "Then it changes the more, if the two go together.", "More data make the slope more precise. They don't take away what comes along with $x_1$."] }
+      ],
+      "practice": [
+        { "ask": "A model for exam points is $\\hat{y} = 20 + 4 \\cdot \\text{hours} - 3 \\cdot \\text{missed}$. What does it give for 10 hours of study and 5 missed lectures?", "number": 45, "unit": "points", "hint": "Put both numbers in.", "why": "20 + 40 − 15 = 45." },
+        { "ask": "With $x_1$ alone its slope is 6. With $x_2$ in the model, $x_2$ has the slope 2, and it is 1.5 higher for each step of $x_1$. What slope does $x_1$ have then?", "number": 3, "hint": "6 is its own slope plus 1.5 · 2.", "why": "1.5 · 2 = 3 came along with $x_1$, and 6 − 3 = 3 is its own." },
+        { "ask": "A rent is $\\hat{y} = 300 - 30 \\cdot \\text{km} + 8 \\cdot \\text{m}^2$. A flat is 2 km nearer to the center than another one, and 10 m² smaller. How does its rent differ, in coins?", "number": -20, "hint": "2 km nearer is a step of −2.", "why": "(−2) · (−30) = +60 and (−10) · 8 = −80, together −20." },
+        { "ask": "A report says: \"People who eat breakfast are healthier, adjusted for age and income.\" What can still be behind it?", "options": ["Something that wasn't measured, such as sleep", "Age, as older people eat breakfast more often", "Nothing, as it was adjusted"], "right": 0, "why": ["Only what is in the model is held constant. What isn't in it can still come along with breakfast.", "Age is in the model, so people of about equal age were compared.", "It was adjusted for two things only."] },
+        { "ask": "A medicine lowers the blood pressure, and by this prevents strokes. It has no other effect. A model for strokes holds the blood pressure constant. How does the medicine look in it?", "options": ["As if it did little or nothing", "Its effect is shown more exactly", "As if it did more than it does"], "right": 0, "why": ["People with equal blood pressure are compared, so what the medicine did by way of the pressure no longer counts.", "It answers another question: what the medicine does apart from the blood pressure. Here that is nothing.", "The way in which it works is taken out of the comparison, so less is left."] },
+        { "ask": "In a town nearly all large flats are far out and all small ones in the center. What does this do to a model with size and distance?", "options": ["Both slopes get uncertain", "Both slopes become 0", "The model gets more exact"], "right": 0, "why": ["Hardly any flats differ in only one of the two, so there is little to tell their effects apart.", "The rent still depends on both. It is only hard to say how much on each.", "The sum of both may be known well, but not which part is whose."] }
+      ],
+      "keep": "With more than one thing in it, each slope compares cases that are alike in all the others, and only in those.",
+      "sources": ["J. M. Wooldridge, Introductory Econometrics, chapter 3: Multiple Regression Analysis: Estimation", "A. Gelman, J. Hill, A. Vehtari, Regression and Other Stories, chapter 10: Linear regression with multiple predictors"]
+    },
+    {
+      "id": "regression-yes-no",
+      "title": "A line for yes and no",
+      "about": "A curve that stays between 0% and 100%",
+      "minutes": 7,
+      "plain": "Logistic regression",
+      "also": ["logit", "odds ratio", "log odds", "sigmoid", "s-curve", "maximum likelihood", "binary outcome", "classification"],
+      "needs": ["regression-slope-groups", "and-or-not", "logarithm-slide-rule"],
+      "guess": {
+        "ask": "Passing an exam is written as 1, failing as 0, and a straight line is fitted to the hours of study. What goes wrong?",
+        "options": ["For many hours it gives a chance above 100%", "Yes and no can't be written as numbers", "Nothing, a line fits here as well"],
+        "right": 0,
+        "then": "A straight line goes on rising, and a chance can't. A curve is needed that flattens at the top and at the bottom."
+      },
+      "move": {
+        "visual": "statistics-regression-yes-no",
+        "say": "24 students [a:passed] or [c:failed]. The [d:curve] gives the chance to pass, each [b:stick] how far that is from what happened. The lower point moves the curve, the upper one makes it steeper.",
+        "tasks": [
+          { "check": "fit", "ask": "Make the curve fit. Its likelihood says how well it does: reach at least 80% of the best one.", "done": "At 8 to 10 hours the chance is one half: odds of 1 : 1. About 3 or 4 hours later they are 4 : 1, and after as many again 16 : 1." },
+          { "check": "sure", "ask": "Keep the lower point near 9 hours, and make the curve as steep as you can.", "done": "Now it is nearly certain about most students, and wrong about a few. It gave those almost no chance, and that ruins the whole fit." }
+        ]
+      },
+      "name": {
+        "text": [
+          "**Logistic regression** gives the chance of a yes as an S-shaped curve that stays between 0% and 100%. The dashed straight line leaves that range at both ends.",
+          "[e:Odds] are the chance for, divided by the chance against: 4 : 1 at 80%. Equal steps in hours, as between the dashed upright lines, multiply the odds by the same factor. Their logarithm turns multiplying into adding, so it is a straight line.",
+          "The curve is chosen by its **likelihood**: for each student take the chance that the curve gave to what happened, and multiply all of them. The best curve has the largest product."
+        ],
+        "formula": ["\\e{\\text{odds}} = \\frac{p}{1 - p}", "\\ln \\frac{p}{1 - p} = a + b \\cdot x"],
+        "terms": [["$p$", "The chance of a yes"], ["$\\ln$", "The natural logarithm"], ["Odds ratio", "$e^b$: the factor for the odds when $x$ goes up by 1"]],
+        "more": [
+          "The students are invented. For the best curve, $b$ is about 0.42, so each hour multiplies the odds by about 1.5. This compares students, and says nothing certain about one who studies more.",
+          "When the odds double, the chance doesn't: from 50% it goes to 67%. Only for rare things are the two factors nearly the same."
+        ]
+      },
+      "questions": [
+        { "ask": "The odds of passing are 3 : 1. What is the chance, in percent?", "number": 75, "unit": "%", "hint": "3 pass for each one who fails. How many is that of 4?", "why": "3 of 4 pass, which is 75%." },
+        { "ask": "At 10 hours the odds are 1 : 1. They are twice as large for each hour more. What are the odds at 13 hours, as a number to 1?", "number": 8, "unit": ": 1", "hint": "Double three times.", "why": "2 · 2 · 2 = 8. The chance is then 8 of 9, about 89%." },
+        { "ask": "A chance is 50%, and then the odds double. What is the chance now?", "options": ["About 67%", "100%", "About 52%"], "right": 0, "why": ["The odds go from 1 : 1 to 2 : 1, and 2 of 3 is about 67%.", "The odds double, not the chance. However large the odds are, the chance stays below 100%.", "From 1 : 1 to 2 : 1 is a larger step: 2 of 3."] },
+        { "ask": "A curve gave a student a chance of 0.1% to pass, and she passed. What does this do to the likelihood of the curve?", "options": ["It is multiplied by 0.001", "It goes down by 0.1%", "Nothing, if the other students fit"], "right": 0, "why": ["All the chances are multiplied, so one tiny factor makes the whole product tiny.", "The chances are multiplied, not subtracted. Times 0.001 means that a thousandth is left.", "The product has a factor for each student. One that is near 0 can't be made up for by others, as they are 1 at most."] }
+      ],
+      "practice": [
+        { "ask": "The chance of rain is 90%. What are the odds for rain, as a number to 1?", "number": 9, "unit": ": 1", "hint": "The chance for, divided by the chance against.", "why": "0.9 ÷ 0.1 = 9." },
+        { "ask": "The odds are 1 : 4. What is the chance, in percent?", "number": 20, "unit": "%", "hint": "One yes for each four no. How many are there together?", "why": "1 of 5 is 20%." },
+        { "ask": "A curve gives three students chances of 0.8, 0.5 and 0.9 to pass. The first two pass, the third fails. What is the likelihood?", "number": 0.04, "hint": "For the third one, take the chance of failing.", "why": "0.8 · 0.5 · 0.1 = 0.04." },
+        { "ask": "For which question does logistic regression fit?", "options": ["Does a customer come back, yes or no?", "How much does a customer spend?", "How many minutes does a customer stay?"], "right": 0, "why": ["There are two outcomes, and the curve gives the chance of one of them.", "This is an amount and not a yes or no, so an ordinary line is the first thing to try.", "This is a length of time and not a yes or no."] },
+        { "ask": "In a logistic regression $b = 0$. What does this say?", "options": ["The chance is the same for each $x$", "The chance is 0 for each $x$", "The chance is 50% at $x = 0$"], "right": 0, "why": ["The odds are multiplied by $e^0 = 1$ for each step, so nothing changes.", "The height of the curve comes from $a$. With $b = 0$ it is flat, but it needn't be at 0.", "That would be so for $a = 0$. $b$ says only how the odds change with $x$."] },
+        { "ask": "A disease has a chance of 1 in 1000. With some habit, the odds are twice as large. What is the chance with this habit, roughly?", "options": ["2 in 1000", "500 in 1000", "1 in 2000"], "right": 0, "why": ["When something is rare, its odds and its chance are nearly the same number, so both double.", "That is one half. Twice the odds of something rare is still rare: 2 to 999.", "That is half the chance, not twice. The odds were 1 to 999 and are 2 to 999 now."] }
+      ],
+      "keep": "For a yes or no, a straight line fits the logarithm of the odds, not the chance.",
+      "sources": ["G. James, D. Witten, T. Hastie, R. Tibshirani, An Introduction to Statistical Learning, section 4.3: Logistic Regression", "A. Gelman, J. Hill, A. Vehtari, Regression and Other Stories, chapter 13: Logistic regression"]
+    }
+  ]
+}
