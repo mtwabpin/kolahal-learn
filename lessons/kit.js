@@ -39,12 +39,13 @@ const icon = (path) => {
 const CHECK = 'M9.55 18 3.85 12.3 5.27 10.88 9.55 15.15 18.72 5.97 20.15 7.4Z';
 const CROSS = 'M6.4 19 5 17.6 10.6 12 5 6.4 6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4Z';
 
+/** When a finger last lifted on a button. One for all of them: the click that follows lands on whatever is there by then, such as the button of the next step. */
+let lifted = -1000;
 /**
  * Calls act() for a tap on [button]. Right after a flick of a slider the browser takes the next tap as the end of a fling
  * and sends no click, so a finger that lifts on the button counts by itself.
  */
 function press(button, act) {
-  let lifted = -1000;
   button.addEventListener('pointerup', (event) => {
     const b = button.getBoundingClientRect(), { clientX: x, clientY: y } = event;
     if (button.disabled || event.pointerType !== 'touch' || x < b.left || x > b.right || y < b.top || y > b.bottom) return;

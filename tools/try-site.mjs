@@ -288,6 +288,14 @@ try {
       await b.open(page);
       await until('!!window.learn?.drawn');
       is('first steps have three steps, and no button without a voice', await b.js(`document.querySelectorAll('#steps button').length === 3 && document.querySelector('.speaker').getBoundingClientRect().width === 0`));
+      // The click that follows a touch lands on the button that took the place of the one touched: here the one that leads on without the next task.
+      await b.js(`void learn.drawn.solve[${JSON.stringify(l.move.tasks[0].check)}]()`);
+      await until(`document.querySelector('.task').classList.contains('right')`);
+      await tap('.foot button:last-child');
+      await sleep(400);
+      is('a touch counts for one button only', (await words('.task')).replace(/\s+/g, ' ').trim() === plain(l.move.tasks[1].ask), await words('.task'));
+      await b.open(page);
+      await until('!!window.learn?.drawn');
       await throughSmall(l);
       await until(`document.querySelector('#steps .now') === document.querySelector('#steps').lastElementChild`);
       is('the last step has the words for grown-ups', !l.more || (await words('.more')).includes(l.more));
