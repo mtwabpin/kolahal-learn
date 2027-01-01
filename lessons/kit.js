@@ -60,13 +60,13 @@ const button = (words, className, act) => press(Object.assign(make('button', cla
 
 const MATH = 'http://www.w3.org/1998/Math/MathML';
 const LETTERS = {
-  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ',
-  tau: 'τ', phi: 'φ', varphi: 'φ', omega: 'ω', Delta: 'Δ', Sigma: 'Σ', Omega: 'Ω', Gamma: 'Γ', Phi: 'Φ', Theta: 'Θ', Lambda: 'Λ', eta: 'η', psi: 'ψ', Psi: 'Ψ', chi: 'χ',
+  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ',
+  tau: 'τ', phi: 'φ', varphi: 'φ', omega: 'ω', Delta: 'Δ', Sigma: 'Σ', Omega: 'Ω', Gamma: 'Γ', Phi: 'Φ', Theta: 'Θ', Lambda: 'Λ', eta: 'η', psi: 'ψ', Psi: 'Ψ', chi: 'χ', kappa: 'κ', xi: 'ξ', zeta: 'ζ',
 };
 const SIGNS = {
   cdot: '·', times: '×', div: '÷', pm: '±', mp: '∓', le: '≤', ge: '≥', ne: '≠', approx: '≈', equiv: '≡', to: '→', rightarrow: '→', Rightarrow: '⇒',
   Leftrightarrow: '⇔', leftrightarrow: '↔', rightleftharpoons: '⇌', infty: '∞', partial: '∂', nabla: '∇', in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆',
-  cup: '∪', cap: '∩', emptyset: '∅', forall: '∀', exists: '∃', neg: '¬', land: '∧', lor: '∨', dots: '…', cdots: '⋯', perp: '⊥', parallel: '∥', angle: '∠',
+  cup: '∪', cap: '∩', emptyset: '∅', forall: '∀', exists: '∃', neg: '¬', land: '∧', lor: '∨', dots: '…', ldots: '…', cdots: '⋯', ll: '≪', gg: '≫', langle: '⟨', rangle: '⟩', perp: '⊥', parallel: '∥', angle: '∠',
   degree: '°', prime: '′', propto: '∝', mid: '|', setminus: '∖', circ: '∘', bullet: '•', hbar: 'ħ', ell: 'ℓ', R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ', '%': '%', '$': '$', '{': '{', '}': '}', '|': '‖',
 };
 const NAMES = new Set('sin cos tan cot sec csc log ln exp arcsin arccos arctan sinh cosh tanh arg det gcd lcm min max lim mod dim'.split(' '));
