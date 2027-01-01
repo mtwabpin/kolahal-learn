@@ -1,4 +1,4 @@
-// Two batteries feed one resistor. The three currents are pulled until nothing piles up at the knot, and until the walk around each loop ends at the height where it began.
+// Two batteries feed one resistor. The three currents are pulled until nothing piles up at the node, and until the walk around each loop ends at the height where it began.
 visual('engineering-circuits-two-laws', (stage) => {
   // Volts and ohms. The currents in A: up through the left and the right branch, down through the middle one.
   const V = [12, 9], R = [3, 3, 2], MOST = 4, now = [3, 1, 1];
@@ -6,7 +6,7 @@ visual('engineering-circuits-two-laws', (stage) => {
   /** The heights on the walk around loop k: at the start, after the battery, after its resistor, after the middle one. */
   const walk = (k) => { const top = V[k], after = top - R[k] * now[k]; return [0, top, after, after - R[2] * now[2]]; };
   const gap = (k) => walk(k)[3];
-  /** The currents that fit everything, from the node equation of the upper knot (the lower one is at 0 V). */
+  /** The currents that fit everything, from the node equation of the upper node (the lower one is at 0 V). */
   function solved() {
     const v = (V[0] / R[0] + V[1] / R[1]) / (1 / R[0] + 1 / R[1] + 1 / R[2]);
     return [(V[0] - v) / R[0], (V[1] - v) / R[1], v / R[2]].map((i) => snap(i, 0.5));
