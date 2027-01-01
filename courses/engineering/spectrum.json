@@ -1,0 +1,954 @@
+{
+  "id": "spectrum",
+  "title": "From the Fourier series to the transform",
+  "about": "What a spectrum says about a single pulse, and what one piece of a sound can show",
+  "level": "Second year of engineering",
+  "lessons": [
+    {
+      "id": "spectrum-wind",
+      "title": "Wound around a circle",
+      "about": "Wind a signal up, and find the waves that hide in it",
+      "minutes": 6,
+      "plain": "The Fourier integral at one frequency",
+      "also": [
+        "fourier transform explained",
+        "winding machine",
+        "complex exponential",
+        "e to the i omega t",
+        "center of mass",
+        "phasor",
+        "frequency analysis",
+        "find the frequency"
+      ],
+      "needs": [
+        "fourier-how-much",
+        "fourier-to-spectrum"
+      ],
+      "guess": {
+        "ask": "Two pure tones sound together, drawn as one wiggly line. How can you find how much of 300 Hz is in it?",
+        "options": [
+          "Turn it round 300 times a second, and average",
+          "Count the peaks in a second",
+          "Measure how high the highest peak is"
+        ],
+        "right": 0,
+        "then": "A wave of 300 Hz then always lies to the same side and is left in the average. All the others go around and cancel out."
+      },
+      "move": {
+        "visual": "engineering-spectrum-wind",
+        "say": "The [a:signal] is wound around a point in the middle. The [e:arrow] is twice the average of all that lies there. Pull the [b:point] below to wind it faster.",
+        "tasks": [
+          {
+            "check": "first",
+            "ask": "Find the number of turns at which the [e:arrow] gets longest.",
+            "done": "3 turns a second. A wave of 3 Hz is in the signal, 1 high. Its crests and its troughs all land on the right, so they don't cancel out."
+          },
+          {
+            "check": "second",
+            "ask": "Another wave is in it, half as high. Find it.",
+            "done": "5 Hz. This arrow points down: the wave begins at 0 and rises, a sine. So the direction says where in its swing a wave begins."
+          },
+          {
+            "check": "none",
+            "ask": "Find a place between these two where the arrow is gone.",
+            "done": "In these 2 s each wave makes whole turns more or fewer than the winding. So whatever lies on one side is matched by the other, and the average is 0."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "To **wind** a signal is to multiply it by an arrow of length 1 that turns clockwise, $f$ times a second. In complex numbers this arrow is $e^{-i 2\\pi f t}$. Where the signal is below zero, it lands on the opposite side.",
+          "A wave that swings as often as the winding turns stays on one side. Its average is an arrow: the **length** says how strong the wave is, and the **direction** where in its swing it begins. To the right is a cosine, down is a sine.",
+          "Done for all frequencies, without dividing by the time, this is the Fourier transform from \"[[fourier-to-spectrum]]\"."
+        ],
+        "formula": [
+          "\\hat{u}(f) = \\int_{-\\infty}^{\\infty} \\a{u(t)} \\, \\b{e^{-i 2\\pi f t}} \\, dt",
+          "\\e{\\text{arrow}} = \\frac{2}{T} \\int_0^T \\a{u(t)} \\, \\b{e^{-i 2\\pi f t}} \\, dt"
+        ],
+        "terms": [
+          [
+            "$T$",
+            "How long the piece of the signal is, here 2 s"
+          ],
+          [
+            "Phase",
+            "The angle of the arrow"
+          ]
+        ],
+        "more": [
+          "The signal is $\\cos(2\\pi \\cdot 3t) + \\frac{1}{2} \\sin(2\\pi \\cdot 5t)$, with $t$ in seconds. The arrow is twice the average, so its length is the height of the wave that fits. Around 3 and 5 it doesn't vanish at once: 2 s are a short piece. What that means is in \"[[spectrum-map]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A signal is wound around a point, 50 turns a second. How many milliseconds does one turn take?",
+          "number": 20,
+          "unit": "ms",
+          "hint": "$\\frac{1}{50}$ of a second.",
+          "why": "1 s ÷ 50 = 0.02 s = 20 ms."
+        },
+        {
+          "ask": "A pure wave of 9 Hz, 1 s long, is wound around a point at 7 turns a second. Where is its average?",
+          "options": [
+            "At the point itself",
+            "Half its height away from the point",
+            "Its whole height away from the point"
+          ],
+          "right": 0,
+          "why": [
+            "In this second the wave makes two whole turns more than the winding, so it lies on all sides alike.",
+            "That would be so at 9 turns a second, where the wave stays on one side.",
+            "Even at 9 turns a second it would be half the height at most."
+          ]
+        },
+        {
+          "ask": "The signal $4 \\cos(2\\pi \\cdot 10t)$ is wound at 10 turns a second, for 1 s. How far from the middle is its average? (The average itself, not twice.)",
+          "number": 2,
+          "hint": "To the right, the wound signal is $4 \\cos^2(2\\pi \\cdot 10t)$.",
+          "why": "The average of $\\cos^2$ over whole periods is ½, so 4 · ½ = 2. That is why twice the average gives the height."
+        },
+        {
+          "ask": "The arrow for 100 Hz used to point to the right. Now it is as long as before, but points down. What has changed in the signal?",
+          "options": [
+            "Its wave of 100 Hz begins elsewhere in its swing",
+            "Its wave of 100 Hz has become weaker",
+            "The wave now has another frequency"
+          ],
+          "right": 0,
+          "why": [
+            "The direction is the phase. From a cosine it became a sine, a quarter of a swing later.",
+            "Then the arrow would be shorter.",
+            "Then the arrow at 100 Hz would be shorter or gone."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A cosine of 6 Hz is 0.5 s long. At how many turns a second, above 6, does its average first become 0?",
+          "number": 8,
+          "hint": "In 0.5 s the winding has to make one turn more than the wave.",
+          "why": "One turn more in 0.5 s are 2 more in a second: 6 + 2 = 8."
+        },
+        {
+          "ask": "The signal $3 \\sin(2\\pi \\cdot 20t)$ is wound at 20 turns a second for 1 s. How long is the arrow that is twice the average?",
+          "number": 3,
+          "hint": "Twice the average gives the height of the wave.",
+          "why": "The height is 3. The arrow points down, as the wave is a sine."
+        },
+        {
+          "ask": "A constant voltage of 5 V is wound at 4 turns a second, for 1 s. What is the average, in volts?",
+          "number": 0,
+          "unit": "V",
+          "hint": "It is equally long on all sides.",
+          "why": "It makes four full circles around the middle, and their average is the middle: 0 V."
+        },
+        {
+          "ask": "A signal is 2 V plus waves that fit into the piece a whole number of times. It is wound at 0 turns a second. What is the average, in volts?",
+          "number": 2,
+          "unit": "V",
+          "hint": "Without turning, it is the plain average.",
+          "why": "The waves cancel out over whole swings. What is left is the constant part, 2 V."
+        },
+        {
+          "ask": "Why isn't it enough to multiply a signal by a cosine of 100 Hz and average, to see whether 100 Hz is in it?",
+          "options": [
+            "A sine of 100 Hz would give 0 and be missed",
+            "A cosine can't be multiplied with a signal",
+            "Other frequencies would then not cancel out"
+          ],
+          "right": 0,
+          "why": [
+            "Over whole swings the average of sine times cosine is 0. So both are needed, and the turning arrow does both at once.",
+            "It can, number by number.",
+            "They do cancel out over whole swings. The trouble is the wave of 100 Hz itself."
+          ]
+        },
+        {
+          "ask": "A recording is turned up to twice its height. What happens to the arrows of its spectrum?",
+          "options": [
+            "All get twice as long and keep their direction",
+            "All get twice as long and turn twice as far",
+            "They stay, and lie twice as far apart"
+          ],
+          "right": 0,
+          "why": [
+            "Each average is made of numbers twice as large.",
+            "The directions say where each wave begins. That didn't change.",
+            "Loudness doesn't move a frequency."
+          ]
+        }
+      ],
+      "keep": "Wind a signal at one frequency and average: the arrow says how strong that wave is, and where its swing begins.",
+      "sources": [
+        "Wikipedia: Fourier transform",
+        "M. Lichtman, PySDR: A Guide to SDR and DSP using Python, chapter Frequency Domain"
+      ]
+    },
+    {
+      "id": "spectrum-squeeze",
+      "title": "Short in time, wide in frequency",
+      "about": "Squeeze a pulse, and its spectrum spreads",
+      "minutes": 6,
+      "plain": "Scaling and the time-bandwidth product",
+      "also": [
+        "uncertainty principle signal",
+        "gaussian pulse",
+        "sinc function",
+        "bandwidth of a pulse",
+        "dirac delta",
+        "impulse spectrum",
+        "scaling property",
+        "pulse width",
+        "gabor limit"
+      ],
+      "needs": [
+        "fourier-to-spectrum"
+      ],
+      "guess": {
+        "ask": "A short crack and a long hum are equally loud. Which of them reaches over more frequencies?",
+        "options": [
+          "The short crack",
+          "The long hum",
+          "Both reach over equally many"
+        ],
+        "right": 0,
+        "then": "What is short in time is wide in frequency. A hum that lasts long can have a narrow spectrum."
+      },
+      "move": {
+        "visual": "engineering-spectrum-squeeze",
+        "say": "Pull the [a:corner] of the pulse, and watch its [e:spectrum] below. The [b:lower point] stands at one over the width. It can be pulled too.",
+        "tasks": [
+          {
+            "check": "half",
+            "ask": "Make the box 0.5 ms wide.",
+            "done": "The spectrum first gets to 0 at 2 kHz now. With 1 ms it was at 1 kHz. Half as long, twice as wide."
+          },
+          {
+            "check": "push",
+            "ask": "Make the box as short and as high as it goes.",
+            "done": "0.25 ms and 4 V. At 0 Hz the spectrum is the area, 1 V · ms, as at the start. But now it reaches 4 kHz before its first zero."
+          },
+          {
+            "check": "bell",
+            "ask": "Take the bell. Pull the [b:lower point] inward until the pulse is 1.9 ms wide or more.",
+            "done": "Narrow in frequency, and so long in time. The bell's spectrum has no ripples: those come from the hard edges of the box."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Squeeze a pulse to half its length, and every wave in it has to swing twice as fast. So its spectrum gets **twice as wide**. It also gets half as high, if the pulse stays as high, for at 0 Hz it is the **area** of the pulse.",
+          "So no pulse is narrow in both. Measured as the spread of its energy, the product of both widths has a **lowest value**, and only the bell reaches it.",
+          "A very short push has all frequencies alike, up to some limit. So one push can test a whole system, as in \"[[convolution-push]]\"."
+        ],
+        "formula": [
+          "\\a{u(k \\, t)} \\to \\e{\\frac{1}{k} \\, \\hat{u}\\left( \\frac{f}{k} \\right)}",
+          "\\a{\\Delta t} \\cdot \\e{\\Delta f} \\ge \\frac{1}{4\\pi}"
+        ],
+        "terms": [
+          [
+            "$k$",
+            "How many times as fast the pulse runs, a number above 0"
+          ],
+          [
+            "$\\Delta t$, $\\Delta f$",
+            "The standard deviations of the energy over time and over frequency"
+          ],
+          [
+            "Bell",
+            "The Gaussian curve, whose spectrum is a bell again"
+          ]
+        ],
+        "more": [
+          "The bell here is $A \\, e^{-\\pi (t/w)^2}$, with the same area as the dashed box. The drawing keeps the area at 2 V · ms or less.",
+          "Frequencies below 0 belong to arrows that turn the other way, and a cosine is made of one of each. For a box $\\Delta f$ is without limit, as its ripples fall so slowly. The same rule for an electron is in \"[[packet-uncertainty]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A box pulse lasts 0.2 ms. At what frequency does its spectrum first get to 0, in kHz?",
+          "number": 5,
+          "unit": "kHz",
+          "hint": "At one over its length.",
+          "why": "1 ÷ 0.2 ms = 5 kHz. A wave of 5 kHz fits into the pulse once, and its average there is 0."
+        },
+        {
+          "ask": "A box pulse is 5 V high and lasts 4 ms. How large is its spectrum at 0 Hz, in V · ms?",
+          "number": 20,
+          "unit": "V · ms",
+          "hint": "At 0 Hz it is the area.",
+          "why": "5 V · 4 ms = 20 V · ms."
+        },
+        {
+          "ask": "A transmitter sends box pulses, and may use only half as much bandwidth from now on. What has to change?",
+          "options": [
+            "Each pulse gets twice as long",
+            "Each pulse gets half as long",
+            "Each pulse gets half as high"
+          ],
+          "right": 0,
+          "why": [
+            "Twice as long in time is half as wide in frequency. So fewer pulses fit into a second.",
+            "That would double the bandwidth.",
+            "That makes the spectrum lower at each frequency, but not narrower."
+          ]
+        },
+        {
+          "ask": "Pulses of equal length must disturb far-off frequencies as little as possible. Which shape is best?",
+          "options": [
+            "One that rises and falls gently, like a bell",
+            "A box with two hard edges",
+            "A ramp that rises evenly and then drops to 0 at once"
+          ],
+          "right": 0,
+          "why": [
+            "Without hard edges, its spectrum falls off fast and has hardly any ripples.",
+            "Each jump needs high frequencies, and the ripples reach far out.",
+            "The drop at its end is a jump, and a jump reaches far up in frequency."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "The spectrum of a clap reaches up to 5 kHz. The recording is played at half speed. Up to what frequency does it reach now, in kHz?",
+          "number": 2.5,
+          "unit": "kHz",
+          "hint": "Stretched in time by 2, squeezed in frequency by 2.",
+          "why": "5 kHz ÷ 2 = 2.5 kHz."
+        },
+        {
+          "ask": "The energy of a bell-shaped pulse has a standard deviation of 1 ms in time. How large is the one in frequency, in Hz? Round to a whole number.",
+          "number": 80,
+          "within": 0.5,
+          "unit": "Hz",
+          "hint": "For a bell, $\\Delta t \\cdot \\Delta f = \\frac{1}{4\\pi}$.",
+          "why": "1 ÷ (4π · 0.001 s) ≈ 79.6 Hz, so about 80 Hz."
+        },
+        {
+          "ask": "A box pulse is 2 V high, and its area is 1 V · ms. At what frequency does its spectrum first get to 0, in kHz?",
+          "number": 2,
+          "unit": "kHz",
+          "hint": "First find how long it lasts.",
+          "why": "It lasts 1 ÷ 2 = 0.5 ms, and 1 ÷ 0.5 ms = 2 kHz."
+        },
+        {
+          "ask": "A metal bar is hit once with a hard hammer, and once with a soft one that touches it for longer. Why does the hard one wake higher tones?",
+          "options": [
+            "Its push is shorter, so it has more high frequencies",
+            "Its push is longer, so it has more high frequencies",
+            "A hard hammer makes the bar itself stiffer"
+          ],
+          "right": 0,
+          "why": [
+            "Short in time is wide in frequency. The soft push has next to nothing at the high tones.",
+            "The soft hammer has the longer push, and it reaches less far up.",
+            "The bar and its tones stay the same. What differs is which of them are pushed."
+          ]
+        },
+        {
+          "ask": "A box pulse is made half as long and stays as high. What happens to its spectrum at 0 Hz?",
+          "options": [
+            "It gets half as large",
+            "It gets twice as large",
+            "It stays the same"
+          ],
+          "right": 0,
+          "why": [
+            "There it is the area, and the area is halved.",
+            "The spectrum gets twice as wide, but not higher.",
+            "It would, if the pulse were made twice as high at the same time."
+          ]
+        },
+        {
+          "ask": "Somebody wants a pulse that lasts 1 µs and whose spectrum is only 1 kHz wide. Is that possible?",
+          "options": [
+            "No, a pulse that short is far wider than that",
+            "Yes, if it is weak enough",
+            "Yes, if it has the shape of a bell"
+          ],
+          "right": 0,
+          "why": [
+            "A length of 1 µs goes with a width of the order of 1 MHz.",
+            "How strong a pulse is doesn't change how wide its spectrum is.",
+            "The bell comes closest to the limit, but it doesn't get under it."
+          ]
+        }
+      ],
+      "keep": "Squeeze a pulse in time, and its spectrum widens by the same factor. No pulse is narrow in both.",
+      "sources": [
+        "Wikipedia: Fourier transform (time scaling, uncertainty principle)",
+        "M. Lichtman, PySDR: A Guide to SDR and DSP using Python, chapter Frequency Domain, on scaling in time"
+      ]
+    },
+    {
+      "id": "spectrum-delay",
+      "title": "A delay only turns the arrows",
+      "about": "Pull a pulse later: no strength changes, but each angle does",
+      "minutes": 6,
+      "plain": "Time shift and linear phase",
+      "also": [
+        "time-shift theorem",
+        "shift property",
+        "phase spectrum",
+        "comb filter",
+        "echo",
+        "phase delay",
+        "group delay",
+        "magnitude and phase"
+      ],
+      "needs": [
+        "spectrum-wind"
+      ],
+      "guess": {
+        "ask": "The same clap is recorded twice, the second time with one second of silence before it. How do the strengths of its frequencies differ?",
+        "options": [
+          "Not at all",
+          "The high ones are weaker",
+          "All are weaker"
+        ],
+        "right": 0,
+        "then": "The strengths don't say when something happens. That is in the angles."
+      },
+      "move": {
+        "visual": "engineering-spectrum-delay",
+        "say": "Each [e:arrow] shows the spectrum of the pulse at one frequency. To the right is no turn. Pull the [e:pulse] to a later time.",
+        "tasks": [
+          {
+            "check": "quarter",
+            "ask": "Pull the pulse until the arrow at 100 Hz points straight down.",
+            "done": "100 Hz has turned by a quarter, 200 Hz by half a turn, 400 Hz by a whole one. No arrow got shorter: the [d:strength] is as before."
+          },
+          {
+            "check": "whole",
+            "ask": "Pull it on until all seven arrows point to the right again.",
+            "done": "10 ms later 100 Hz has made one turn, and 600 Hz six. Frequencies in between, such as 150 Hz, don't point to the right now."
+          },
+          {
+            "check": "gone",
+            "ask": "Take **With an echo**. Pull the echo to where nothing is left at 200 Hz.",
+            "done": "The two halves point against each other at 200 Hz, and cancel out. At 600 Hz they do too. At 400 Hz they add up. The strength now looks like a comb."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A delay of $\\tau$ makes each wave begin later. For a fast wave the same time is a larger part of its swing, so its arrow **turns further**. The angle grows evenly with the frequency, from 0. This is called a **linear phase**.",
+          "A filter with a linear phase delays all waves by the same time. They still meet as before, so it doesn't bend a shape by delay. If the angle isn't such a straight line, some waves come later than others, and a pulse spreads.",
+          "An **echo** is the signal plus a delayed copy. Where the copy comes half a turn late, both cancel out."
+        ],
+        "formula": [
+          "u(t - \\e{\\tau}) \\to e^{-i 2\\pi f \\e{\\tau}} \\cdot \\hat{u}(f)",
+          "\\text{angle} = -360\\degree \\cdot f \\cdot \\e{\\tau}",
+          "\\text{with echo:} \\quad \\d{|\\cos(\\pi f \\tau)|} \\cdot |\\hat{u}(f)|"
+        ],
+        "terms": [
+          [
+            "Linear phase",
+            "The angle is a straight line over the frequency, here through 0"
+          ]
+        ],
+        "more": [
+          "Later is clockwise, as in \"[[spectrum-wind]]\". The pulse is a bell around 0, so without a delay all its arrows point to the right.",
+          "The echo in the drawing is as strong as what comes at once, each half of the pulse. Its two arrows are drawn twice as long, to be seen better. Most real echoes are weaker than the sound itself. Then the dips of the comb don't go down to 0."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A signal is delayed by 2 ms. By how many degrees does its wave of 50 Hz turn?",
+          "number": 36,
+          "unit": "°",
+          "hint": "What part of its 20 ms is 2 ms?",
+          "why": "2 ms are a tenth of its period, and a tenth of 360° is 36°."
+        },
+        {
+          "ask": "A sound and its equally strong echo arrive 1 ms apart. Which is the lowest frequency that cancels out, in Hz?",
+          "number": 500,
+          "unit": "Hz",
+          "hint": "1 ms has to be half a period.",
+          "why": "The period is 2 ms, so the frequency is 500 Hz."
+        },
+        {
+          "ask": "Two recordings have the same strength at each frequency, but don't look alike. How can that be?",
+          "options": [
+            "Their waves begin at other places in their swings",
+            "One of them has frequencies that the other lacks",
+            "One of them was recorded louder"
+          ],
+          "right": 0,
+          "why": [
+            "The strengths are only half of a spectrum. The angles are the other half.",
+            "Then the strengths would differ there.",
+            "Then all its strengths would be larger."
+          ]
+        },
+        {
+          "ask": "A filter turns all frequencies of a pulse by the same 90°, and changes no strength. What does the pulse look like afterward?",
+          "options": [
+            "It has another shape",
+            "The same, but later",
+            "The same, but lower"
+          ],
+          "right": 0,
+          "why": [
+            "90° is another time for each frequency: long for slow waves, short for fast ones. So they don't meet as before.",
+            "For a plain delay, the angle would have to grow with the frequency.",
+            "No strength changed, so the energy is the same. But the waves meet in another way."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A delay has turned the wave of 250 Hz by 90°. What is the shortest delay that does this, in ms?",
+          "number": 1,
+          "unit": "ms",
+          "hint": "A quarter of its period.",
+          "why": "Its period is 4 ms, and a quarter of that is 1 ms."
+        },
+        {
+          "ask": "Sound covers 340 m in a second. By how many degrees has a tone of 25 Hz turned after 3.4 m?",
+          "number": 90,
+          "unit": "°",
+          "hint": "First find how long the sound needs.",
+          "why": "3.4 m take 10 ms. The period is 40 ms, so it is a quarter turn: 90°."
+        },
+        {
+          "ask": "Sound covers 340 m in a second. By way of a table top, a voice has 17 cm further to the microphone. Which is the lowest frequency that is weakened most, in Hz?",
+          "number": 1000,
+          "unit": "Hz",
+          "hint": "How late is the second sound? That has to be half a period.",
+          "why": "0.17 m ÷ 340 m/s = 0.5 ms. This is half of 1 ms, the period of 1000 Hz."
+        },
+        {
+          "ask": "A sound and its equally strong echo cancel out at 200 Hz, and at no lower frequency. At which of these do they cancel out too?",
+          "options": [
+            "600 Hz",
+            "400 Hz",
+            "800 Hz"
+          ],
+          "right": 0,
+          "why": [
+            "The echo is half a turn late at 200 Hz, so one and a half turns at 600 Hz.",
+            "There it is one whole turn late, and both add up.",
+            "There it is two whole turns late, and both add up."
+          ]
+        },
+        {
+          "ask": "For two filters the angle is a straight line over the frequency, through 0. For filter A it falls more steeply than for B. What does that say?",
+          "options": [
+            "A delays everything for longer than B",
+            "A lets high frequencies through more weakly",
+            "A delays only the high frequencies"
+          ],
+          "right": 0,
+          "why": [
+            "The slope is the delay, the same for all frequencies.",
+            "That would be seen in the strengths, not in the angles.",
+            "On a straight line through 0, all frequencies are delayed by the same time."
+          ]
+        },
+        {
+          "ask": "Why does a pulse keep its shape when it is delayed, although its arrows turn by different angles?",
+          "options": [
+            "The angles fit one and the same time",
+            "The arrows turn back at the end",
+            "The pulse has only one frequency"
+          ],
+          "right": 0,
+          "why": [
+            "Each wave comes later by the same time. So they meet as before, only later.",
+            "They stay turned. That is how the delay is kept in the spectrum.",
+            "A short pulse has many, and so many arrows."
+          ]
+        }
+      ],
+      "keep": "A delay changes no strength. It turns the arrow of each frequency, and the higher the frequency, the further.",
+      "sources": [
+        "S. W. Smith, The Scientist and Engineer's Guide to Digital Signal Processing, chapter 10: Fourier Transform Properties (characteristics of the phase)",
+        "Wikipedia: Comb filter"
+      ]
+    },
+    {
+      "id": "spectrum-map",
+      "title": "Which tone, and when?",
+      "about": "A map of a sound: two tones, two clicks, one window",
+      "minutes": 6,
+      "plain": "Short-time Fourier transform",
+      "also": [
+        "spectrogram",
+        "stft",
+        "sonogram",
+        "waterfall plot",
+        "time-frequency resolution",
+        "window length",
+        "fft size",
+        "bird song picture",
+        "voice print"
+      ],
+      "needs": [
+        "spectrum-squeeze"
+      ],
+      "guess": {
+        "ask": "Two tones sound together, 440 Hz and 445 Hz. Can the spectrum of a hundredth of a second show them as two?",
+        "options": [
+          "No, the piece is too short for that",
+          "Yes, if the sound is recorded finely enough",
+          "Yes, if the tones are loud enough"
+        ],
+        "right": 0,
+        "then": "In a hundredth of a second both make about four and a half swings. They differ by only a twentieth of a swing."
+      },
+      "move": {
+        "visual": "engineering-spectrum-map",
+        "say": "The [a:sound] has two tones and two [c:clicks]. Its map is below, made by moving the [b:window] over it: each column is the spectrum of one piece. Pull the window's end.",
+        "tasks": [
+          {
+            "check": "tones",
+            "ask": "Make the [b:window] 120 ms long or longer.",
+            "done": "Two thin lines: tones of 200 Hz and 260 Hz. But each click is smeared over as much time as the window is long."
+          },
+          {
+            "check": "clicks",
+            "ask": "Now make it 16 ms or shorter.",
+            "done": "Two thin lines upright: clicks at 125 ms and 175 ms. But the two tones have become one broad band that swells and fades."
+          },
+          {
+            "check": "both",
+            "ask": "Find a length at which both can be told apart, the tones and the clicks.",
+            "done": "Here it can be done: the tones are 60 Hz apart and the clicks 50 ms, and 60 Hz · 0.05 s = 3. As a rule of thumb, if this were far below 1, no length would do."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "The spectrum of a whole song says which tones are in it, but not when. So one takes it **piece by piece**, and puts the spectra side by side. This map is called a **spectrogram**.",
+          "For two tones to differ, one has to get about a whole swing ahead within the piece. That takes the time $\\frac{1}{\\Delta f}$. A **long** window parts close tones, but it blurs when something happened. A **short** one does the opposite.",
+          "This is the rule from \"[[spectrum-squeeze]]\" again. Nothing is wrong with the microphone or the computer: the piece itself doesn't hold more."
+        ],
+        "formula": [
+          "\\e{\\Delta f} \\approx \\frac{1}{\\b{T}}"
+        ],
+        "terms": [
+          [
+            "$T$",
+            "The length of the window"
+          ],
+          [
+            "$\\Delta f$",
+            "How far apart two tones must be to be told apart"
+          ]
+        ],
+        "more": [
+          "The rule is a rough one. This window is soft at both ends (a Hann window), so its tones need up to twice that distance. Why it is soft is in \"[[spectrum-edges]]\". A clean tone that sounds alone can be measured more finely than $\\frac{1}{T}$: the rule is for parting two.",
+          "The sound is made up. Each point of the map is calculated, and its color follows the decibels, over 24 dB. Such maps are used for speech, music, birds and machines."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A sound is looked at in pieces of 50 ms. About how far apart must two tones be to be told apart, by the rule $\\Delta f \\approx \\frac{1}{T}$, in Hz?",
+          "number": 20,
+          "unit": "Hz",
+          "hint": "$\\frac{1}{0.05 \\text{ s}}$",
+          "why": "1 ÷ 0.05 s = 20 Hz."
+        },
+        {
+          "ask": "Two strings sound at 440 Hz and 442 Hz. How long must a piece be at least to part them, by the rule $\\Delta f \\approx \\frac{1}{T}$, in seconds?",
+          "number": 0.5,
+          "unit": "s",
+          "hint": "They are 2 Hz apart.",
+          "why": "1 ÷ 2 Hz = 0.5 s. In that time one string makes one swing more."
+        },
+        {
+          "ask": "Somebody wants to measure the exact moments of the beats of a drum on a spectrogram. Which window fits?",
+          "options": [
+            "A short one",
+            "A long one",
+            "One as long as the whole recording"
+          ],
+          "right": 0,
+          "why": [
+            "It blurs the moments as little as possible. How fine the pitch is doesn't matter here.",
+            "It smears each beat over its whole length.",
+            "Then only one spectrum is left, and it doesn't show when anything happened."
+          ]
+        },
+        {
+          "ask": "On a spectrogram, time runs to the right and frequency up. A bird's whistle is a line that climbs to the right. What does it sound like?",
+          "options": [
+            "It gets higher",
+            "It gets louder",
+            "It gets faster from note to note"
+          ],
+          "right": 0,
+          "why": [
+            "Further right is later, and further up is higher.",
+            "Loudness is shown by the color or brightness.",
+            "One line without gaps is one whistle that slides, with no separate notes."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A computer takes 8000 readings a second, and looks at pieces of 1024 readings. How long is a piece, in ms?",
+          "number": 128,
+          "unit": "ms",
+          "hint": "1024 ÷ 8000 s.",
+          "why": "1024 ÷ 8000 = 0.128 s = 128 ms."
+        },
+        {
+          "ask": "A piece of a sound is 128 ms long. How large is $\\frac{1}{T}$, in Hz? Round to one decimal.",
+          "number": 7.8,
+          "within": 0.05,
+          "unit": "Hz",
+          "hint": "1 ÷ 0.128.",
+          "why": "1 ÷ 0.128 s ≈ 7.8 Hz. About that far apart tones can be told apart."
+        },
+        {
+          "ask": "A tuner for instruments shows small errors only after the tone has sounded for a while. What is a good reason?",
+          "options": [
+            "Close frequencies need a long piece",
+            "Tones get higher when they begin",
+            "A long piece is louder"
+          ],
+          "right": 0,
+          "why": [
+            "A difference of 1 Hz takes about a second to add up to one swing.",
+            "For some instruments the pitch moves a little at the start. But also with a perfectly even tone, a short piece shows fine differences far worse.",
+            "How loud a tone is doesn't say how high it is."
+          ]
+        },
+        {
+          "ask": "What is a thin upright line on a spectrogram, with time to the right and frequency up?",
+          "options": [
+            "A short click",
+            "A long even tone",
+            "A tone that slides upward slowly"
+          ],
+          "right": 0,
+          "why": [
+            "It has all frequencies at one moment.",
+            "That is a line from left to right.",
+            "That is a slanted line."
+          ]
+        },
+        {
+          "ask": "A spectrogram is made once more from the same recording, with a window 4 times as long. What changes?",
+          "options": [
+            "Tones are parted more finely, moments more coarsely",
+            "Both tones and moments are parted more finely",
+            "Moments are parted more finely, tones more coarsely"
+          ],
+          "right": 0,
+          "why": [
+            "Both change by about the factor 4, in opposite directions.",
+            "Nothing is gained in both at once from the same sound.",
+            "That is what a shorter window does."
+          ]
+        },
+        {
+          "ask": "Two clicks come 2 ms apart, and with them two tones sound that are 20 Hz apart. Is there a window that parts both pairs?",
+          "options": [
+            "No, 0.002 s · 20 Hz is far below 1",
+            "Yes, one of 2 ms",
+            "Yes, one of 50 ms"
+          ],
+          "right": 0,
+          "why": [
+            "The product is 0.04. What parts the tones blurs the clicks, and the other way around.",
+            "It parts the clicks, but the tones would need about 50 ms.",
+            "It may part the tones, but it smears the clicks into one."
+          ]
+        }
+      ],
+      "keep": "A long piece tells close tones apart, a short one close moments. No single length is best for both.",
+      "sources": [
+        "Wikipedia: Short-time Fourier transform (resolution issues)",
+        "M. Lichtman, PySDR: A Guide to SDR and DSP using Python, chapter Frequency Domain, on spectrograms"
+      ]
+    },
+    {
+      "id": "spectrum-edges",
+      "title": "Why windows have soft edges",
+      "about": "Cut a piece softly, and a weak tone comes out of hiding",
+      "minutes": 6,
+      "plain": "Window functions and spectral leakage",
+      "also": [
+        "hann window",
+        "hanning window",
+        "tukey window",
+        "spectral leakage",
+        "side lobes",
+        "main lobe",
+        "rectangular window",
+        "apodization",
+        "dynamic range",
+        "fade in and out"
+      ],
+      "needs": [
+        "spectrum-map",
+        "loud-in-decibels"
+      ],
+      "guess": {
+        "ask": "Before a computer takes the spectrum of a piece of a sound, it usually fades the piece in and out. What is that for?",
+        "options": [
+          "A hard cut would add frequencies that aren't there",
+          "It makes the piece shorter and the computer faster",
+          "It makes the sound more pleasant to hear"
+        ],
+        "right": 0,
+        "then": "A jump at the ends is made of very many frequencies. They spread over the whole spectrum and hide what is weak."
+      },
+      "move": {
+        "visual": "engineering-spectrum-edges",
+        "say": "A [a:piece] is cut out of a sound. Its [e:spectrum] is below. At 1250 Hz there is a second tone, with a swing 316 times smaller. Pull the [b:point] to make the edges soft.",
+        "tasks": [
+          {
+            "check": "weak",
+            "ask": "Make the [b:edges] softer until the weak tone is a hill of its own, high above the rest.",
+            "done": "The hard cut had spread the strong tone over all frequencies, and the weak one drowned in it. Soft edges take most of that away."
+          },
+          {
+            "check": "close",
+            "ask": "Take **A close tone**: equally strong, 35 Hz higher. Find edges that show two clear tops.",
+            "done": "Now hard edges are better. Soft ones leave little of the piece's ends, as if it were shorter. So each hill gets wider, and the two run into one."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A tone that goes on forever is one line. A **piece** of it starts and ends, and that alone spreads the line into a hill with ripples. What lands far from the true frequency is called **leakage**.",
+          "With hard edges the hill is narrow: it ends 25 Hz from its top, one over the 40 ms. But the ripples beside it fall off slowly. With fully soft edges the hill is **twice as wide**, and the ripples sink away fast.",
+          "So the best **window** depends on the question. To find something weak beside something strong, take soft edges. To part two close tones of equal strength, take hard ones, or better a longer piece."
+        ],
+        "formula": [
+          "-50 \\text{ dB} \\to 10^{-50/20} \\approx \\frac{1}{316}"
+        ],
+        "terms": [
+          [
+            "Window",
+            "The numbers by which a piece is multiplied. Soft edges go from 0 at the ends up to 1"
+          ],
+          [
+            "Hann window",
+            "The one with fully soft edges here: one whole swing of a cosine, lifted above 0"
+          ]
+        ],
+        "more": [
+          "The green bars show the tones that are really there. In the drawing the two tones are a quarter of a swing apart in the middle of the piece. With another phase, the dip between two close tones is deeper or shallower.",
+          "A computer usually looks at the spectrum only at every $\\frac{1}{T}$. With hard edges, if a wave fits into the piece a whole number of times, these places fall on the zeros between the ripples, and no leakage is seen. In measured signals that is rare."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A piece of 0.1 s is cut out of a pure tone, with hard edges. How far from the tone is the first zero of its spectrum, in Hz?",
+          "number": 10,
+          "unit": "Hz",
+          "hint": "One over the length of the piece.",
+          "why": "1 ÷ 0.1 s = 10 Hz, on both sides."
+        },
+        {
+          "ask": "One tone lies 40 dB below another. How many times smaller is its swing? (20 dB are a factor of 10.)",
+          "number": 100,
+          "hint": "40 dB are two times 20 dB.",
+          "why": "10 · 10 = 100."
+        },
+        {
+          "ask": "A worn bearing gives a faint tone at 900 Hz, next to the strong hum of the motor at 300 Hz. Which window finds it best?",
+          "options": [
+            "One with soft edges",
+            "One with hard edges",
+            "It makes no difference"
+          ],
+          "right": 0,
+          "why": [
+            "The tones are far apart, so wider hills do no harm. What counts is that the hum doesn't leak up to 900 Hz.",
+            "The ripples of the hum may be stronger than the faint tone.",
+            "With hard edges the hum leaks over the whole spectrum, with soft ones hardly."
+          ]
+        },
+        {
+          "ask": "Two tones are very close, and one is much weaker than the other. What helps most?",
+          "options": [
+            "A longer piece, with soft edges",
+            "A shorter piece, with soft edges",
+            "The same piece, turned up louder"
+          ],
+          "right": 0,
+          "why": [
+            "Longer makes all hills narrower, and soft edges keep the strong tone from leaking.",
+            "A shorter piece makes the hills wider, and they run into each other.",
+            "Louder lifts both tones and the leakage alike."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "With fully soft edges (Hann) each hill is twice as wide as with hard ones. How long must such a piece be to get hills as narrow as those of a hard piece of 50 ms, in ms?",
+          "number": 100,
+          "unit": "ms",
+          "hint": "A hill gets half as wide when the piece is twice as long.",
+          "why": "2 · 50 ms = 100 ms."
+        },
+        {
+          "ask": "A tone lies 60 dB below another. How many times smaller is its swing? (20 dB are a factor of 10.)",
+          "number": 1000,
+          "hint": "Three times 20 dB.",
+          "why": "10 · 10 · 10 = 1000."
+        },
+        {
+          "ask": "A piece of a 50 Hz hum is 60 ms long. How many swings are in it?",
+          "number": 3,
+          "hint": "One swing takes 20 ms.",
+          "why": "60 ÷ 20 = 3. It fits a whole number of times."
+        },
+        {
+          "ask": "Why does a hard cut through a tone spread it over so many frequencies?",
+          "options": [
+            "The jump at the cut needs high and low waves to build it",
+            "The tone itself changes its pitch at the cut",
+            "The computer rounds the numbers at the cut"
+          ],
+          "right": 0,
+          "why": [
+            "A sharp step can't be made of one wave, as with a square wave.",
+            "The pitch stays. What is added comes from the sudden start and end.",
+            "Rounding adds a little noise. The leakage would be there with perfect numbers too."
+          ]
+        },
+        {
+          "ask": "A short part is cut out of a song, and it clicks at the start. What takes the click away?",
+          "options": [
+            "Fade the part in over a few milliseconds",
+            "Play it at twice the speed",
+            "Record it with more readings a second"
+          ],
+          "right": 0,
+          "why": [
+            "Then it begins at 0 without a jump. It is the same as the soft edge of a window.",
+            "The jump stays, and even gets steeper.",
+            "The jump stays. It is measured only more finely."
+          ]
+        },
+        {
+          "ask": "Two equally strong tones are 50 Hz apart. A piece of 1 s is taken. Which window parts them?",
+          "options": [
+            "Both hard and soft edges do",
+            "Only hard edges do",
+            "Only soft edges do"
+          ],
+          "right": 0,
+          "why": [
+            "Their hills end 1 Hz or 2 Hz from the top. The tones are much farther apart than that.",
+            "Soft edges make the hills twice as wide, 2 Hz to each side. That is still narrow here.",
+            "Hard edges leak, but two strong tones stand out from that."
+          ]
+        }
+      ],
+      "keep": "A hard cut lets each tone leak over the whole spectrum. Soft edges stop most of that, but make each hill wider.",
+      "sources": [
+        "S. W. Smith, The Scientist and Engineer's Guide to Digital Signal Processing, chapter 9: Applications of the DFT (spectral analysis of signals)",
+        "Wikipedia: Window function",
+        "Wikipedia: Spectral leakage"
+      ]
+    }
+  ]
+}
