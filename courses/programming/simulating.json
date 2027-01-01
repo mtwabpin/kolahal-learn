@@ -1,0 +1,913 @@
+{
+  "id": "simulating",
+  "title": "Simulating things",
+  "about": "Planets, cloth and water in small steps, and what goes wrong between them",
+  "level": "Grades 9 and up, programmers",
+  "lessons": [
+    {
+      "id": "simulate-orbit",
+      "title": "Two lines in a different order",
+      "about": "A planet that drifts away, until two lines change places",
+      "minutes": 5,
+      "plain": "Semi-implicit Euler method",
+      "also": [
+        "symplectic euler",
+        "euler-cromer",
+        "simulate orbit",
+        "planet simulation",
+        "game physics",
+        "energy drift",
+        "numerical integration",
+        "explicit euler",
+        "n-body"
+      ],
+      "needs": [
+        "jump-gravity",
+        "gravity-mountain-orbit"
+      ],
+      "guess": {
+        "ask": "In a program a swing swings a little higher each time, though nobody pushes it. What is a likely cause?",
+        "options": [
+          "Real swings do that too",
+          "How the program takes its steps",
+          "The screen is too slow"
+        ],
+        "right": 1,
+        "why": "",
+        "then": "Each step is a little wrong, and with some rules all these errors add energy. A real swing without a push can't get higher."
+      },
+      "move": {
+        "visual": "programming-simulate-orbit",
+        "options": {},
+        "say": "A planet goes around a sun for three years, calculated in steps. The dashed circle is its true orbit. The [e:arrow] is the first step. Pull it longer or shorter.",
+        "tasks": [
+          {
+            "check": "leave",
+            "ask": "Pull the first step longer, until a year has 20 steps or fewer.",
+            "done": "The planet gets farther and farther out. Each step goes straight on, and so it ends a little outside the circle."
+          },
+          {
+            "check": "short",
+            "ask": "Try to save it: make the steps as short as they go.",
+            "done": "Better, but not good. With about 80 to 100 steps in a year, the planet still gets about twice as far out within three years."
+          },
+          {
+            "check": "stay",
+            "ask": "Choose \"Speed first\". Then make the steps long again: 20 in a year or fewer.",
+            "done": "The steps are long again, and the pull is the same. Its orbit is no circle any more, but the planet stays near its sun."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A simulation repeats two lines: the [e:speed] changes the place, and the pull changes the [e:speed]. If the place comes first, it moves with the old speed. That is **Euler's method**, as in \"[[numeric-euler-steps]]\", and in an orbit it adds a little energy with each step.",
+          "If the speed comes first, the place moves with the new speed. This is the **semi-implicit Euler method**. Its errors don't pile up in the energy: now it is a little too much, then a little too little.",
+          "So in things that swing or go around, such as springs, planets and ropes, many games take the speed first. It costs no more work."
+        ],
+        "code": [
+          "# stays near the sun",
+          "speed = speed + pull * dt",
+          "place = place + speed * dt"
+        ],
+        "terms": [
+          [
+            "`dt`",
+            "The length of a step in time"
+          ],
+          [
+            "Pull",
+            "Here: how much the speed changes in one second, worked out again at each place"
+          ]
+        ],
+        "more": [
+          "That the planet stays doesn't mean that each of its places is right. Both methods are of first order: half the step, about half the error. With the speed first, the orbit in the drawing is stretched and turns slowly.",
+          "The rule holds while the steps are short compared with the swing. Far longer steps than those in the drawing break the second method too. For exact places, take a method with more looks for each step: \"[[numeric-four-looks]]\"."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A ball is at place 10, with a speed of 4. The pull is −2, and a step lasts 1 second. The program changes the speed first, then the place. Where is the ball after one step?",
+          "number": 12,
+          "hint": "What is the new speed?",
+          "why": "The speed is 4 − 2 = 2, and 10 + 2 = 12."
+        },
+        {
+          "ask": "A ball is at place 0, with a speed of 5. The pull is −1, and a step lasts 1 second. The program changes the place first, then the speed. Where is the ball after two steps?",
+          "number": 9,
+          "hint": "First step: place 5, then speed 4.",
+          "why": "After the first step it is at 5 with a speed of 4, after the second at 5 + 4 = 9."
+        },
+        {
+          "ask": "A weight on a spring is at place 1 and at rest. The pull is always minus the place. A step lasts 0.5 seconds, and the program changes the speed first. What is the place after one step?",
+          "number": 0.75,
+          "hint": "The speed becomes 0 + (−1) × 0.5.",
+          "why": "The speed is −0.5, and the place 1 + (−0.5) × 0.5 = 0.75."
+        },
+        {
+          "ask": "A program lets a moon go around a planet, with the speed first and then the place. The moon stays near the planet for a thousand rounds. What can you say?",
+          "options": [
+            "All its places are exact",
+            "The program can't be wrong anywhere",
+            "It doesn't drift off, but its places can be a little wrong"
+          ],
+          "right": 2,
+          "why": [
+            "It can be too early or too late in its orbit, and the orbit a little stretched.",
+            "Staying near is a good sign, but it proves only that.",
+            "The method keeps the energy about right. That doesn't make the places exact."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A simulation runs for 10 seconds, in steps of 0.02 seconds. How many steps is that?",
+          "number": 500,
+          "hint": "How many steps are in one second?",
+          "why": "50 in a second, so 500 in ten."
+        },
+        {
+          "ask": "A frog starts at height 0 with a speed of 10. In each step its speed gets smaller by 2. The program changes the speed first, then the height. How high is the frog after 3 steps?",
+          "number": 18,
+          "hint": "The speeds are 8, 6 and 4.",
+          "why": "8 + 6 + 4 = 18."
+        },
+        {
+          "ask": "A frog starts at height 0 with a speed of 10. In each step its speed gets smaller by 2. The program changes the height first, then the speed. How high is the frog after 3 steps?",
+          "number": 24,
+          "hint": "The first step goes up by 10.",
+          "why": "10 + 8 + 6 = 24."
+        },
+        {
+          "ask": "A program moves a planet with its old speed, and then changes the speed. The steps are made half as long. What happens to the drift?",
+          "options": [
+            "It is gone",
+            "It gets smaller, but it stays",
+            "It gets larger"
+          ],
+          "right": 1,
+          "why": [
+            "Each step still ends a little too far out.",
+            "The errors are smaller, and they still all go the same way.",
+            "There are more steps, but each one is off by much less."
+          ]
+        },
+        {
+          "ask": "Two programs simulate the same spring, one with the place first, one with the speed first. The steps are extremely short. What do you see in a short run?",
+          "options": [
+            "Both look nearly the same",
+            "Only one of them swings",
+            "They swing in opposite directions"
+          ],
+          "right": 0,
+          "why": [
+            "The old and the new speed hardly differ then. The difference shows with longer steps, or after a long time.",
+            "Both follow the same spring.",
+            "The pull has the same direction in both."
+          ]
+        },
+        {
+          "ask": "In a game a weight swings on a spring without friction. What is the total energy in reality, and with the place first and then the speed?",
+          "options": [
+            "It stays the same, in the game it grows",
+            "It grows in both",
+            "It shrinks in reality, in the game it stays the same"
+          ],
+          "right": 0,
+          "why": [
+            "Each step of Euler's method adds a little.",
+            "In reality nothing adds energy.",
+            "Without friction no energy is lost."
+          ]
+        }
+      ],
+      "keep": "For things that swing or go around, change the speed first and then the place: with short enough steps, the energy doesn't run away.",
+      "sources": [
+        "Wikipedia: Semi-implicit Euler method"
+      ]
+    },
+    {
+      "id": "simulate-wall",
+      "title": "A ball that goes through a wall",
+      "about": "Make it so fast that no picture sees the hit",
+      "minutes": 5,
+      "plain": "Tunneling, continuous collision",
+      "also": ["physics engine", 
+        "collision detection",
+        "clipping through walls",
+        "ccd",
+        "swept collision",
+        "fast objects",
+        "bullet goes through wall",
+        "substeps",
+        "physics bug"
+      ],
+      "needs": [
+        "boxes-touch",
+        "game-loop"
+      ],
+      "guess": {
+        "ask": "In a game a slow ball bounces off a thin wall. A very fast one sometimes flies through it. Why?",
+        "options": [
+          "It is never inside the wall at the moment the game looks",
+          "It is strong enough to break the wall",
+          "The phone can't work with such large numbers"
+        ],
+        "right": 0,
+        "why": "",
+        "then": "A game looks at separate moments. At one the ball is in front of the wall, at the next behind it."
+      },
+      "move": {
+        "visual": "programming-simulate-wall",
+        "options": {},
+        "say": "A game knows a flying ball only at the moments of its pictures. Each circle is one of them. Pull the second ball, with the [e:ring]: the faster, the farther it gets in a picture.",
+        "tasks": [
+          {
+            "check": "through",
+            "ask": "Make the ball so fast that it gets through the wall.",
+            "done": "In one picture it is in front of the wall, in the next behind it. At none of them do the two touch, so the game notices nothing."
+          },
+          {
+            "check": "thick",
+            "ask": "Now 80 cm in a picture or more. Pull the wall so thick that wall and ball together are at least as wide as that step.",
+            "done": "Now it can't be jumped over, wherever the throw starts. At least one picture finds ball and wall on each other."
+          },
+          {
+            "check": "whole",
+            "ask": "A thin wall again, 12 cm at most, and 80 cm in a picture or more. Choose \"The whole way\".",
+            "done": "The game asks about the whole band between two pictures. The wall lies in it, so the ball is put back to where it meets the wall."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "A game that asks only \"do they touch now?\" can miss a hit between two pictures. This is called **tunneling**. Whether it happens depends on where the pictures fall, so of two throws that look alike, one can be stopped and the other get through.",
+          "No wall is missed if the [e:step] is no longer than the [b:wall] and the ball together. Games reach this with slower things, thicker walls, or several short steps for each picture.",
+          "Or they ask another question: does the band that the ball sweeps from one picture to the next meet the wall? This is **continuous collision detection**. It costs more work, so it is often kept for the things that need it."
+        ],
+        "formula": "\\e{\\text{step}} \\le \\b{\\text{wall}} + \\text{ball}",
+        "terms": [
+          [
+            "Tunneling",
+            "A thing passes another without a touch being noticed"
+          ],
+          [
+            "Step",
+            "Here: the way from one picture to the next"
+          ]
+        ],
+        "more": [
+          "The ball in the drawing flies level and at one speed. At 60 pictures in a second, a step of 90 cm is a speed of 54 m/s. The question for each picture is that of \"[[boxes-touch]]\".",
+          "What happens after the hit, the bounce, is left out here. If both things move, the band is that of their motion relative to each other. The quantum tunneling of \"[[tunnel-through-a-wall]]\" only has the same name."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A ball is 20 cm wide, and a wall is 10 cm thick. A game looks only once in each picture. How long may the ball's way in one picture be at most, in centimeters, so that it can never jump the wall?",
+          "number": 30,
+          "hint": "Ball and wall together.",
+          "why": "20 + 10 = 30.",
+          "unit": "cm"
+        },
+        {
+          "ask": "A ball flies at 30 m/s. A game makes 60 pictures in a second. How far does the ball get from one picture to the next, in centimeters?",
+          "number": 50,
+          "hint": "How many meters is that?",
+          "why": "30 ÷ 60 = 0.5 m, which is 50 cm.",
+          "unit": "cm"
+        },
+        {
+          "ask": "A ball moves 90 cm in each picture. Ball and wall together are 30 cm wide. Into how many equal shorter steps does a game have to split each picture at least, so that the wall is never jumped?",
+          "number": 3,
+          "hint": "No step may be longer than 30 cm.",
+          "why": "90 ÷ 30 = 3."
+        },
+        {
+          "ask": "In a game the same quick ball is thrown at a thin wall from different places. Sometimes it is stopped, sometimes it flies through. Why?",
+          "options": [
+            "The wall gets a little weaker with each hit",
+            "It depends on where the ball is when the game looks",
+            "The game draws lots"
+          ],
+          "right": 1,
+          "why": [
+            "The wall is as it was. It isn't even noticed when the ball flies through.",
+            "From a different start, one of its places may lie in the wall.",
+            "There is no chance in it. The same throw gives the same result."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A game moves a ball 40 cm in each picture at 60 pictures in a second. On a slower phone there are 30 in a second, and the ball is as fast as before. What about thin walls?",
+          "options": [
+            "The ball jumps more of them",
+            "The ball jumps fewer of them",
+            "Nothing changes"
+          ],
+          "right": 0,
+          "why": [
+            "Half as many pictures, so each step is twice as long: 80 cm.",
+            "For that, the steps would have to get shorter.",
+            "The steps get longer, and the walls stay as they are."
+          ]
+        },
+        {
+          "ask": "A car in a game drives at 30 m/s, and the game makes 20 pictures in a second. How far does the car get from one picture to the next, in meters?",
+          "number": 1.5,
+          "hint": "The way of a second, shared among 20.",
+          "why": "30 ÷ 20 = 1.5.",
+          "unit": "m"
+        },
+        {
+          "ask": "A box is 20 cm wide. Its left edge moves from 10 cm to 110 cm in one step. How wide is the band that it sweeps, in centimeters?",
+          "number": 120,
+          "hint": "From its left edge at the start to its right edge at the end.",
+          "why": "The right edge ends at 130 cm, and 130 − 10 = 120.",
+          "unit": "cm"
+        },
+        {
+          "ask": "Ball and wall together are 30 cm wide. A game looks 50 times in a second. Up to which speed is the wall never jumped, in meters per second?",
+          "number": 15,
+          "hint": "30 cm in each of the 50 steps.",
+          "why": "50 × 0.3 m = 15 m.",
+          "unit": "m/s"
+        },
+        {
+          "ask": "Why do many games not ask about the whole way for all things?",
+          "options": [
+            "It gives wrong results for slow things",
+            "It is possible only for balls",
+            "It costs more work, and slow things don't need it"
+          ],
+          "right": 2,
+          "why": [
+            "It is right for slow things too.",
+            "It works for boxes and other shapes as well.",
+            "A thing that moves less than its own width in a picture can't jump anything."
+          ]
+        },
+        {
+          "ask": "A wall is drawn 10 cm thick. In the game it is a box that reaches 60 cm farther back, where nobody can see it. What is that good for?",
+          "options": [
+            "A thing must be quicker to jump it",
+            "The picture is drawn quicker",
+            "The ball bounces back faster"
+          ],
+          "right": 0,
+          "why": [
+            "70 cm and the ball together have to be jumped now.",
+            "What is drawn is the same as before.",
+            "The thickness changes only whether a hit is noticed."
+          ]
+        }
+      ],
+      "keep": "A game that looks only at single moments can miss a quick hit. Take shorter steps, or ask about the whole way between two moments.",
+      "sources": [
+        "Box2D documentation: Simulation, on continuous collision detection",
+        "Wikipedia: Collision detection"
+      ]
+    },
+    {
+      "id": "simulate-cloth",
+      "title": "Cloth of points and threads",
+      "about": "Hang up a cloth, and put its threads right",
+      "minutes": 5,
+      "plain": "Verlet integration with constraints",
+      "also": [
+        "cloth simulation",
+        "verlet",
+        "rope simulation",
+        "soft body",
+        "position based dynamics",
+        "relaxation",
+        "ragdoll",
+        "curtain",
+        "flag"
+      ],
+      "needs": [
+        "simulate-orbit"
+      ],
+      "guess": {
+        "ask": "A program shows a hanging cloth. What does it know about cloth?",
+        "options": [
+          "Pictures of many real folds",
+          "Points, and how long the threads between them are",
+          "A formula for the shape of every cloth"
+        ],
+        "right": 1,
+        "why": "",
+        "then": "Points that fall and threads that keep their length are enough for a cloth that sags and swings."
+      },
+      "move": {
+        "visual": "programming-simulate-cloth",
+        "options": {},
+        "say": "A cloth of 135 points. In each step all of them fall a little. Then each thread that is too long is pulled back to its length, one after the other. Far too long ones are [c:red].",
+        "tasks": [
+          {
+            "check": "firm",
+            "ask": "Put the threads right in more rounds, until the longest has 110% of its right length or less.",
+            "done": "A thread that is put right pulls its neighbors wrong again. Each further round leaves less of that."
+          },
+          {
+            "check": "drape",
+            "ask": "Pull the two upper corners toward each other, to about half the width of the cloth.",
+            "done": "The cloth sags between them. No line of the program describes this shape. It comes from points that fall and threads that hold."
+          },
+          {
+            "check": "wide",
+            "ask": "Take 20 rounds or more, and pull the corners farther apart than the cloth is wide.",
+            "done": "Now no number of rounds helps. The threads from corner to corner, all together, are shorter than the way between the corners."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "This program keeps no speed. It remembers where a point was one step ago: the way from there to here is its speed. So it goes on by the same way once more, and gravity adds a little. This is **Verlet integration**.",
+          "Then the threads. If one is 4 mm too long, both of its ends move 2 mm toward each other. If one end is nailed down, the other moves all 4. As the speed is taken from the places, it is put right along with them.",
+          "To put right one thing after another, again and again, is called **relaxation**. Few rounds make rubber, many make firm cloth, and each round costs time. Ropes, hair and soft bodies in games are often made in the same way."
+        ],
+        "formula": [
+          "x_{\\text{next}} = x + (x - x_{\\text{last}}) + g \\cdot \\Delta t^2"
+        ],
+        "terms": [
+          [
+            "Constraint",
+            "A condition that is put right in each step. Here: this thread has this length"
+          ],
+          [
+            "Relaxation",
+            "Many small corrections in turn, until little is left to correct"
+          ]
+        ],
+        "more": [
+          "This cloth is flat: it can't fold toward you. Its threads only pull. They don't push, and don't notice each other. Its points lose 1.5% of their speed in each step, so that it comes to rest. Real cloth also resists being bent and being pulled aslant.",
+          "Shorter steps make the cloth firmer too, as gravity pulls less far in each. Many programs today take more short steps in place of more rounds."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A point in a program is at height 50. One step ago it was at 47. It goes on by the same way, and gravity takes 1 off in each step. How high is it in the next step?",
+          "number": 52,
+          "hint": "How far did it get in the last step?",
+          "why": "50 + 3 − 1 = 52."
+        },
+        {
+          "ask": "Two points of a cloth are 14 mm apart. The thread between them is 10 mm long. Both are moved by the same way to put it right. How far is each of them moved, in millimeters?",
+          "number": 2,
+          "hint": "By how much is the thread too long?",
+          "why": "4 mm too long, so 2 mm for each end.",
+          "unit": "mm"
+        },
+        {
+          "ask": "A cloth has 200 threads. Each is put right 10 times in a step, and there are 60 steps in a second. How many corrections is that in a second?",
+          "number": 120000,
+          "hint": "200 × 10 first.",
+          "why": "200 × 10 × 60 = 120 000."
+        },
+        {
+          "ask": "A rope in a game stretches like rubber when a weight hangs on it. What makes it firmer?",
+          "options": [
+            "More rounds of putting it right in each step",
+            "A heavier weight",
+            "Fewer rounds, so that less is changed"
+          ],
+          "right": 0,
+          "why": [
+            "Less of the error is left after each round.",
+            "That pulls its points farther in each step.",
+            "Then more of the error is left in each step."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A point in a program is at rest at place 20, and it was there one step ago. In each step it goes on by its last way, and gravity adds 2. Where is it after two steps?",
+          "number": 26,
+          "hint": "After the first step it is at 22.",
+          "why": "In the second step it goes on by 2, and gravity adds 2: 22 + 2 + 2 = 26."
+        },
+        {
+          "ask": "A rod between two points is 10 mm long, and it can push as well as pull. Now the points are 4 mm apart, and both are moved by the same way to put it right. How far is each one moved, in millimeters?",
+          "number": 3,
+          "hint": "They have to get 6 mm farther apart.",
+          "why": "10 − 4 = 6, so 3 for each.",
+          "unit": "mm"
+        },
+        {
+          "ask": "One end of a thread is nailed down. The thread is 10 mm long, and its ends are 13 mm apart. How far does the free end have to move, in millimeters?",
+          "number": 3,
+          "hint": "The nail doesn't move.",
+          "why": "The free end has to make up for all of it: 13 − 10 = 3.",
+          "unit": "mm"
+        },
+        {
+          "ask": "A rope is made of 12 points in a row, with a thread between each two neighbors. How many threads does it have?",
+          "number": 11,
+          "hint": "Try it with 3 points.",
+          "why": "One less than points."
+        },
+        {
+          "ask": "Four threads form a square. Its corners can still be pushed aslant to a flat diamond, with all threads as long as before. Which thread would stop that?",
+          "options": [
+            "A second one beside one of the sides",
+            "One from corner to corner, across the square",
+            "None can"
+          ],
+          "right": 1,
+          "why": [
+            "It would have the same length in the diamond.",
+            "The way across gets longer or shorter when the square leans. A thread there can't allow both.",
+            "A diagonal makes two triangles, and these hold their shape."
+          ]
+        },
+        {
+          "ask": "A program remembers only the last place of each point and no speed. A thread has pulled a point back. What about its speed?",
+          "options": [
+            "It is right along with the place",
+            "It is as before, and has to be set again",
+            "It is always 0 then"
+          ],
+          "right": 0,
+          "why": [
+            "The speed is the way from the last place to this one. If this place changes, so does it.",
+            "No speed is kept that could be wrong.",
+            "It is 0 only if the place is the same as the last one."
+          ]
+        }
+      ],
+      "keep": "Let the points fall, then put every thread right, again and again: few rounds make rubber, many make firm cloth.",
+      "sources": [
+        "T. Jakobsen, Advanced Character Physics, Game Developer",
+        "Wikipedia: Verlet integration",
+        "M. Müller, Ten Minute Physics 14: The secret of cloth simulation (slides)"
+      ]
+    },
+    {
+      "id": "simulate-frames",
+      "title": "The same jump on every screen",
+      "about": "Make the phone slower, and keep the jump",
+      "minutes": 6,
+      "plain": "Delta time and fixed time step",
+      "also": ["physics engine", 
+        "delta time",
+        "frame rate independent",
+        "fixed timestep",
+        "fix your timestep",
+        "accumulator",
+        "game runs too fast",
+        "lag",
+        "60 fps",
+        "spiral of death"
+      ],
+      "needs": [
+        "jump-gravity",
+        "game-loop"
+      ],
+      "guess": {
+        "ask": "An old game runs on a new computer that makes ten times as many pictures in a second. Everything in it is ten times as fast. How was it written?",
+        "options": [
+          "It measured the time with a clock",
+          "It was made for quick players",
+          "It moved all things by a fixed step in each picture"
+        ],
+        "right": 2,
+        "why": "",
+        "then": "Ten times as many pictures, and so ten times as many steps. The program must know how much time has passed."
+      },
+      "move": {
+        "visual": "programming-simulate-frames",
+        "options": {},
+        "say": "A frog jumps. Each dot is one picture of the game, and the wide [d:band] is the jump as it should be. Pull the [e:ring]: then each picture lasts longer, as on a slower phone.",
+        "tasks": [
+          {
+            "check": "slow",
+            "ask": "Make each picture last about twice as long: 40 ms in place of 20.",
+            "done": "The frog gets as high as before, but takes twice as long. It gets one step in each picture, and there are half as many pictures in a second."
+          },
+          {
+            "check": "low",
+            "ask": "Choose \"Long step\", as long as the picture. Slow the pictures down until the frog no longer gets as high as the box.",
+            "done": "The time is about right now, but the jump is too low. Long steps are less exact, so each phone has a jump of its own."
+          },
+          {
+            "check": "same",
+            "ask": "Choose \"Equal\", for equal steps of 10 ms, with pictures of 60 ms or more.",
+            "done": "There are few pictures, and still they lie close to the right jump. For each of them the program took several steps of 10 ms."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "**One step for each picture** makes the game as quick as the phone. **One step as long as the picture** keeps the speed, but the way changes: long steps are less exact, and quick things can pass walls, as in \"[[simulate-wall]]\".",
+          "**Equal steps** solve both. The program keeps the time that has passed, as in a jar. While there is enough in it for a step of 10 ms, it takes one out and calculates it. What is left stays for the next picture.",
+          "So the steps are the same on each phone, and only the moments at which they are shown differ."
+        ],
+        "code": [
+          "kept = kept + picture_time",
+          "while kept >= 10:",
+          "    step(10)",
+          "    kept = kept - 10",
+          "draw()"
+        ],
+        "terms": [
+          [
+            "Delta time",
+            "The time since the last picture"
+          ],
+          [
+            "Fixed time step",
+            "All steps are equally long, however long a picture lasts"
+          ]
+        ],
+        "more": [
+          "What is drawn can be up to one step late. Good programs draw a mixture of the last two steps, by the time that is left.",
+          "If a step takes longer to calculate than the time it stands for, the program falls behind more and more. So games limit how many steps they take in one picture, and rather run slower for a moment. Times here are in milliseconds (ms)."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A picture lasted 35 ms. A program takes steps of 10 ms and keeps the rest. Before this picture nothing was kept. How many milliseconds does it keep now?",
+          "number": 5,
+          "hint": "How many whole steps fit?",
+          "why": "Three steps are 30 ms, and 5 ms are left.",
+          "unit": "ms"
+        },
+        {
+          "ask": "A program takes steps of 10 ms and keeps the rest. 5 ms are kept, and the next picture lasts 35 ms. How many steps does it take now?",
+          "number": 4,
+          "hint": "Add what was kept.",
+          "why": "5 + 35 = 40 ms: four steps, and nothing is left."
+        },
+        {
+          "ask": "In a game a car moves by 2 units in each picture. It was made for 60 pictures in a second. How many units does the car move in a second on a screen with 144?",
+          "number": 288,
+          "hint": "One move for each picture.",
+          "why": "144 × 2 = 288, in place of 120."
+        },
+        {
+          "ask": "A game makes each step as long as its last picture. On a slow phone a frog doesn't get up on a box that it reaches on a quick one. Why?",
+          "options": [
+            "On the slow phone the frog has less time",
+            "Long steps give a slightly different jump",
+            "The slow phone draws the box higher"
+          ],
+          "right": 1,
+          "why": [
+            "The time is measured, so the jump lasts about as long.",
+            "The calculation is less exact with long steps, and here the jump gets lower.",
+            "The box stands where it stood."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "A picture lasts 50 ms. A program takes steps of 20 ms and has kept 15 ms. How many steps does it take?",
+          "number": 3,
+          "hint": "15 + 50 first.",
+          "why": "65 ms are enough for three steps, and 5 ms are left."
+        },
+        {
+          "ask": "A bird flies at 6 m/s. The last picture of the game lasted 50 ms. How far has the bird to be moved, in centimeters?",
+          "number": 30,
+          "hint": "50 ms are 0.05 s.",
+          "why": "6 × 0.05 = 0.3 m, which is 30 cm.",
+          "unit": "cm"
+        },
+        {
+          "ask": "A program takes steps of 10 ms and shows 25 pictures in a second. How many steps does it calculate in 2 seconds?",
+          "number": 200,
+          "hint": "Do the pictures matter?",
+          "why": "2 seconds are 2000 ms: 200 steps, however many pictures there are."
+        },
+        {
+          "ask": "A program takes a step for each 8 ms of its world. The phone needs 10 ms to calculate each of them. What happens?",
+          "options": [
+            "It falls behind more and more",
+            "It runs as it should",
+            "It gets ahead of time"
+          ],
+          "right": 0,
+          "why": [
+            "With each step 2 ms more are waiting. So programs limit how many steps they take in one picture.",
+            "For 8 ms of its world it needs 10 ms.",
+            "For this a step would have to take less than 8 ms."
+          ]
+        },
+        {
+          "ask": "Two phones, one quick and one slow, have to get exactly the same race from the same start. What is the best way?",
+          "options": [
+            "One step for each picture",
+            "A step as long as the last picture",
+            "Equal steps, as many as the time asks for"
+          ],
+          "right": 2,
+          "why": [
+            "Then the slow phone takes fewer steps in the same time.",
+            "Then the steps differ, and so do the results.",
+            "Both take the same steps in the same order."
+          ]
+        },
+        {
+          "ask": "A game was in the background for an hour. Now it is opened again, and it measures an hour since its last picture. What should it do?",
+          "options": [
+            "Calculate all steps of this hour before the first picture",
+            "Count only a short time for this picture",
+            "Take one step of an hour"
+          ],
+          "right": 1,
+          "why": [
+            "Hundreds of thousands of steps would hold the game up.",
+            "Games set a limit for the time of one picture, so that it goes on where it stopped.",
+            "A single step of an hour would throw all things far away."
+          ]
+        }
+      ],
+      "keep": "Measure how much time has passed, and use it up in equal short steps: then a game goes the same way on quick and slow screens.",
+      "sources": [
+        "G. Fiedler, Fix Your Timestep!, Gaffer On Games, 2004",
+        "Box2D documentation: Simulation, on the time step"
+      ]
+    },
+    {
+      "id": "simulate-water",
+      "title": "Water in columns",
+      "about": "Push a duck under, and wait for the wave",
+      "minutes": 5,
+      "plain": "Height field, Courant number",
+      "also": [
+        "water simulation",
+        "cfl condition",
+        "courant condition",
+        "wave equation",
+        "ripples",
+        "fluid simulation",
+        "shallow water",
+        "simulation blows up",
+        "unstable simulation"
+      ],
+      "needs": [
+        "simulate-orbit"
+      ],
+      "guess": {
+        "ask": "A program calculates waves on a pond. To save work, its steps are made longer. At first all goes well, then suddenly the water shoots up to the sky. What happened?",
+        "options": [
+          "The phone got too warm and calculated wrong",
+          "Waves were quicker than it can pass them on",
+          "More and more water came into the pond"
+        ],
+        "right": 1,
+        "why": "",
+        "then": "In each step a place hears only from its neighbors. If a wave should get farther than that in a step, the errors grow without an end."
+      },
+      "move": {
+        "visual": "programming-simulate-water",
+        "options": {},
+        "say": "A pool of water, made of 24 columns. In each step a column looks at its two neighbors, and at nothing else. Push the [b:duck] down and let it go.",
+        "tasks": [
+          {
+            "check": "wave",
+            "ask": "Push the duck under, let go, and wait two seconds.",
+            "done": "The wave has gone from column to column to the walls, and come back. No column knew more than its two neighbors."
+          },
+          {
+            "check": "burst",
+            "ask": "Make each step 80 ms long or more, and push the duck again.",
+            "done": "Now the wave has to get farther than one column in a step. A column can't know of it in time, and the errors grow with each step."
+          },
+          {
+            "check": "fine",
+            "ask": "Take 48 columns. Find a length of the step with which the wave runs for two seconds.",
+            "done": "Columns half as wide, so the steps may be only half as long. Twice the columns and twice the steps: four times the work."
+          }
+        ]
+      },
+      "name": {
+        "text": [
+          "Each column has a height and a speed. If it is lower than the mean of its two neighbors, it is pulled up. If it is higher, it is pulled down. That alone makes waves that run, meet and come back from the walls.",
+          "News travels by one column in a step. So a wave with the speed $c$ must not go farther than one column $\\Delta x$ in the time $\\Delta t$. This is the **condition of Courant, Friedrichs and Lewy**, from 1928. Their number $C$ says how many columns a wave goes in a step.",
+          "In the drawing a wave goes 2 m in a second, and 24 columns are 15 cm wide each. A step of 75 ms is the limit. For heat see \"[[numeric-steps-explode]]\"."
+        ],
+        "formula": [
+          "C = \\frac{c \\cdot \\Delta t}{\\Delta x} \\le 1",
+          "\\frac{2 \\cdot 0.03}{0.15} = 0.4"
+        ],
+        "terms": [
+          [
+            "Height field",
+            "Water as one height for each place. It can't break or splash"
+          ],
+          [
+            "$C$",
+            "The Courant number: columns that a wave goes in one step"
+          ]
+        ],
+        "more": [
+          "This is water seen from the side. On a surface each column has four neighbors, and the limit is lower.",
+          "Long waves here go 2 m/s, as in real water 40 cm deep. Waves only a few columns long lag behind, an error of the steps. All are drawn too high, and weaken slowly. What the duck pushes away is shared among all columns. While you hold it, the water calms much faster, so that shaking can't pile it up."
+        ]
+      },
+      "questions": [
+        {
+          "ask": "A program calculates waves that go 2 m in a second, with columns that are 0.1 m wide. How long may a step be at most, in milliseconds, so that a wave goes no farther than one column?",
+          "number": 50,
+          "hint": "How long does a wave take for 0.1 m?",
+          "why": "0.1 ÷ 2 = 0.05 s, which is 50 ms.",
+          "unit": "ms"
+        },
+        {
+          "ask": "In a row of columns each one looks at its two neighbors in each step. The first column is pushed. After how many steps can the 13th column notice it for the first time?",
+          "number": 12,
+          "hint": "After one step the second column notices it.",
+          "why": "From the 1st to the 13th column are 12 steps."
+        },
+        {
+          "ask": "The surface of a pond is made of columns in rows. Now they are made half as wide in both directions, and the steps half as long. How many times as much work is it?",
+          "number": 8,
+          "hint": "First count how many times as many columns there are.",
+          "why": "4 times as many columns and 2 times as many steps: 4 × 2 = 8."
+        },
+        {
+          "ask": "A simulation of waves blows up. What helps?",
+          "options": [
+            "Shorter steps",
+            "Narrower columns",
+            "Drawing it less often"
+          ],
+          "right": 0,
+          "why": [
+            "Then a wave gets less far in a step.",
+            "Then a wave has to cross more columns in the same step, and it gets worse.",
+            "The steps of the calculation stay as long as they were."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "ask": "Waves go 3 m in a second. A step lasts 0.02 s, and a column is 0.12 m wide. How many columns does a wave go in a step?",
+          "number": 0.5,
+          "hint": "How far does it get in a step?",
+          "why": "3 × 0.02 = 0.06 m, half a column."
+        },
+        {
+          "ask": "A pool is 5 m long and made of 50 equal columns. A wave goes 2 m in a second, and a step lasts 40 ms. How many columns does a wave go in a step?",
+          "number": 0.8,
+          "hint": "How wide is a column?",
+          "why": "A column is 0.1 m wide, and a wave gets 2 × 0.04 = 0.08 m far: 0.8 columns."
+        },
+        {
+          "ask": "A column of water is 4 cm high. Its neighbors are 6 cm and 10 cm high. Where is it pulled, if each column is pulled toward the mean of its neighbors?",
+          "options": [
+            "Up",
+            "Down",
+            "Nowhere"
+          ],
+          "right": 0,
+          "why": [
+            "The mean is 8 cm, and it is lower than that.",
+            "For this it would have to be higher than 8 cm.",
+            "For this it would have to be 8 cm high."
+          ]
+        },
+        {
+          "ask": "A program pulls each column by the height of both neighbors together, less two times its own height. The neighbors are 6 and 10 high, the column itself 4. What does it get?",
+          "number": 8,
+          "hint": "6 + 10 first.",
+          "why": "6 + 10 − 2 × 4 = 8."
+        },
+        {
+          "ask": "The steps of a water simulation are too long. But the water is perfectly level, and it stays calm. Why?",
+          "options": [
+            "In level water, steps may be as long as you like",
+            "With no differences between neighbors, nothing is there that could grow",
+            "The program notices that nobody is looking"
+          ],
+          "right": 1,
+          "why": [
+            "The limit is the same. The first small push makes it blow up.",
+            "Each column is pulled by 0. An error needs something to begin with.",
+            "A program calculates whether somebody looks or not."
+          ]
+        },
+        {
+          "ask": "In a simulation the water gets deeper, and so its waves get quicker. The columns stay as they are. What about the step?",
+          "options": [
+            "It may have to be shorter",
+            "It can be longer",
+            "It has nothing to do with the speed of the waves"
+          ],
+          "right": 0,
+          "why": [
+            "A quicker wave gets farther in the same step, and it must not get past one column.",
+            "Then a wave would get even farther in a step.",
+            "The speed is part of the condition."
+          ]
+        }
+      ],
+      "keep": "If each place hears only from its neighbors in a step, a wave must not go farther than one place in it, or the calculation blows up.",
+      "sources": [
+        "Wikipedia: Courant–Friedrichs–Lewy condition",
+        "M. Müller, Ten Minute Physics 20: How to write a height-field water simulation, with its program"
+      ]
+    }
+  ]
+}
