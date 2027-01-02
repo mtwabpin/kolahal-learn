@@ -5,7 +5,7 @@
 // @title Learn
 // @icon school
 // @author Kolahal
-// @version 3.2
+// @version 3.3
 // @widget list 4x2
 // @page
 // @modules progress, find
@@ -387,7 +387,14 @@ function find(text) {
   }
 }
 
+/** Deletes what a learner has done: the lessons, the review, the days in a row and where they were. The learner stays. */
+function forget(id) {
+  db.transaction(() => { for (const table of ["done", "states", "days"]) db.exec(`DELETE FROM ${table} WHERE learner = ?`, [id]); });
+  for (const key of ["last", "path"]) store.set(`${key} ${id}`, null);
+}
+
 function toLearners() {
+  const began = new Set(db.query("SELECT learner FROM done UNION SELECT learner FROM states UNION SELECT learner FROM days").map((d) => d.learner));
   const list = learners(), done = Object.fromEntries(db.query("SELECT learner, count(*) AS n FROM done GROUP BY learner").map((d) => [d.learner, d.n]));
   const name = (value) => [{ name: "name", kind: "text", label: "Name", max: 24, value: value || undefined, notIn: list.map((l) => l.name).filter((n) => n && n !== value) }];
   show({
@@ -398,6 +405,8 @@ function toLearners() {
         icon: "person", title: l.id === me.id ? fmt.color("accent", nameOf(l)) : nameOf(l), detail: `${many(done[l.id] ?? 0, "lesson")} done`, tap: { args: `learner ${l.id}`, label: `Learn as ${nameOf(l)}` },
         menu: [
           { label: "Rename", args: `rename ${l.id}`, form: { title: `Rename ${nameOf(l)}`, fields: name(l.name) } },
+          // A title takes 40 characters, a name up to 24.
+          ...(began.has(l.id) ? [{ label: "Reset progress", args: `reset ${l.id}`, danger: true, form: { title: l.name ? `Reset ${l.name.slice(0, 22)}'s progress?` : "Reset your progress?", button: "Reset", fields: [] } }] : []),
           ...(list.length > 1 ? [{ label: "Delete", args: `delete ${l.id}`, danger: true, form: { title: `Delete ${nameOf(l)}?`.slice(0, 40), button: "Delete", fields: [] } }] : []),
         ],
       })),
@@ -440,11 +449,10 @@ switch (what) {
   case "learner": store.set("learner", id); me = all.find((l) => String(l.id) === id) ?? me; toLearners(); break;
   case "add": db.exec("INSERT INTO learners (name) VALUES (?)", [event.values.name]); store.set("learner", String(db.query("SELECT max(id) AS id FROM learners")[0].id)); me = learners().at(-1); toLearners(); break;
   case "rename": db.exec("UPDATE learners SET name = ? WHERE id = ?", [event.values.name, Number(id)]); toLearners(); break;
+  case "reset": forget(Number(id)); toLearners(); break;
   case "delete":
-    for (const table of ["done", "states", "days"]) db.exec(`DELETE FROM ${table} WHERE learner = ?`, [Number(id)]);
+    forget(Number(id));
     db.exec("DELETE FROM learners WHERE id = ?", [Number(id)]);
-    store.set(`last ${id}`, null);
-    store.set(`path ${id}`, null);
     me = learners().find((l) => l.id === me.id) ?? learners()[0];
     store.set("learner", String(me.id));
     toLearners();

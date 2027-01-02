@@ -8,7 +8,7 @@ For grades 1 and 2 there are first steps: shorter lessons with pictures and one 
 - `gui learn` opens the subjects, `gui learn physics` one of them, `gui learn review` the questions for today.
 - `gui learn paths` opens the paths: lessons from different chapters that belong together, in order.
 - The switch **Questions** on the first page turns them off: no questions after a lesson, no practice and no review.
-- More than one person can learn on one phone: **Learners** on the first page.
+- More than one person can learn on one phone: **Learners** on the first page. Press and hold a name to rename it, to reset its progress or to delete it.
 - The widget shows where you were, and how many questions wait for today.
 - No network and no permissions. The lessons come with the plugin.
 

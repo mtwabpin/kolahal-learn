@@ -92,3 +92,24 @@ test('a lesson that was opened by a link leads back to the one with the link', (
   is.equal(p.run(`lesson ${two.id} from nowhere`).page.buttons, undefined);
   for (const l of [one, two]) is.ok(p.run(`lesson ${l.id}`).page.subtitle.length <= 80);
 });
+test("a learner's progress can be reset from the menu of their name, and nobody else's goes with it", () => {
+  const p = phone(), rows = () => p.run('learners').page.cards[0].items, entry = (row) => row.menu.find((m) => m.label === 'Reset progress');
+  is.equal(entry(rows()[0]), undefined, 'there is nothing to reset yet');
+  const long = 'Maximiliane Konstantinaa';
+  p.run('add', { name: 'form', values: { name: long } });
+  for (const learner of [1, 2]) {
+    p.store.set('answers', JSON.stringify({ learner, at: Date.now() - 2 * 864e5, lesson: one.id, path: 'a path', results: one.questions.map((_, i) => [i, true]) }));
+    p.run();
+  }
+  const kept = () => [1, 2].map((l) => [...['done', 'states', 'days'].map((t) => p.db.query(`SELECT count(*) AS n FROM ${t} WHERE learner = ?`, [l])[0].n > 0), ...['last', 'path'].map((k) => p.store.get(`${k} ${l}`) != null)]);
+  is.deepEqual(kept(), [Array(5).fill(true), Array(5).fill(true)]);
+  const [me, other] = rows().map(entry);
+  is.equal(me.form.title, 'Reset your progress?');
+  is.match(other.form.title, /^Reset Maximiliane .*'s progress\?$/);
+  for (const e of [me, other]) is.ok(e.danger && e.form.button === 'Reset' && e.form.title.length <= 40, e.form.title);
+  const [first, second] = p.run(other.args).page.cards[0].items;
+  is.deepEqual(kept(), [Array(5).fill(true), Array(5).fill(false)]);
+  is.match(second.title + second.detail, new RegExp(`${long}.*0 lessons done`));
+  is.ok(!entry(second) && entry(first));
+  is.match(first.detail, /^1 lesson done/);
+});
