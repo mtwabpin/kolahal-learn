@@ -256,7 +256,20 @@ try {
     await until(`/isn't a file/.test(document.querySelector('#told').innerText)`);
     is('another file is refused', JSON.stringify(await own()) === JSON.stringify(back));
     await until(`!document.querySelector('dialog')`);
+    // Two with the same progress. The first one's goes, then all of the first one.
+    await b.js(`(() => { const p = JSON.parse(localStorage['kolahal-learn:people']), of = localStorage['kolahal-learn:' + p.now]; p.list.push({ id: 'other', name: 'Ben' }); localStorage['kolahal-learn:people'] = JSON.stringify(p); localStorage['kolahal-learn:other'] = of; })()`);
+    await b.open(`${site.url}you/`);
     await click('.person button:nth-child(2)');
+    await click('dialog .quiet');
+    await until(`!!document.querySelector('dialog .risky')`);
+    is('a reset asks first', (await words('dialog[open]')).includes("Reset Ada's progress?") && JSON.stringify(await own()) === JSON.stringify(back));
+    await click('dialog .risky');
+    is('the progress of a learner can be reset, and the name stays', await own() === null && await b.js(`!localStorage['kolahal-learn:back'] && document.querySelectorAll('.person').length === 2`) && /Ada\s+0 lessons done/.test(await words('.person')));
+    is('and the other learner keeps theirs', JSON.stringify(JSON.parse(await b.js(`localStorage['kolahal-learn:other']`))) === JSON.stringify(back));
+    await until(`!document.querySelector('dialog')`);
+    await click('.person button:nth-child(2)');
+    is('then there is nothing to reset', await b.js(`[...document.querySelectorAll('dialog .quiet')].map((e) => e.innerText).join()`) === 'Delete this learner');
+    await b.js(`localStorage.removeItem('kolahal-learn:other'); localStorage['kolahal-learn:people'] = JSON.stringify({ now: JSON.parse(localStorage['kolahal-learn:people']).now, list: JSON.parse(localStorage['kolahal-learn:people']).list.slice(0, 1) })`);
     await click('dialog .quiet');
     await until(`!!document.querySelector('dialog .risky')`);
     await click('dialog .risky');

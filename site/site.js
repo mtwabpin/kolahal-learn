@@ -515,9 +515,15 @@ function learners() {
   }), el('button', { type: 'button', class: 'tonal', onclick: () => dialog('Add a learner', '', names((p, name) => { p.now = fresh(p); p.list.push({ id: p.now, name }); })) }, icon('M12 5v14', 'M5 12h14'), 'Add a learner'));
 
   function edit(one) {
-    dialog(one.name ? 'Edit' : 'Add a name', one.name, names((p, name) => { p.list.find((x) => x.id === one.id).name = name; }), people().list.length === 1 && !one.name && !began(record(one.id)) ? null : () => {
+    const has = began(record(one.id));
+    dialog(one.name ? 'Edit' : 'Add a name', one.name, names((p, name) => { p.list.find((x) => x.id === one.id).name = name; }), !has ? null : () => {
+      sure(one.name ? `Reset ${one.name}'s progress?` : 'Reset your progress?', `The lessons done${asking() ? ', the review' : ''} and the days in a row are deleted from this device. This can't be undone.`, 'Reset', () => {
+        kept.drop(one.id);
+        names(() => {})();
+      });
+    }, people().list.length === 1 && !one.name && !has ? null : () => {
       const r = record(one.id), count = Object.keys(r.done).length;
-      sure(`Delete ${one.name || 'this learner'}?`, `${count ? `${many(count, 'lesson')} ${asking() ? 'and the review go' : count === 1 ? 'goes' : 'go'}` : 'Everything of this learner goes'} from this device. This can't be undone.`, () => {
+      sure(`Delete ${one.name || 'this learner'}?`, `${count ? `${many(count, 'lesson')} ${asking() ? 'and the review go' : count === 1 ? 'goes' : 'go'}` : 'Everything of this learner goes'} from this device. This can't be undone.`, 'Delete', () => {
         kept.drop(one.id);
         names((p) => { p.list = p.list.filter((x) => x.id !== one.id); if (!p.list.length) p.list = [{ id: fresh(p), name: '' }]; p.now = p.list[0].id; })();
       });
@@ -531,18 +537,19 @@ function open(box) {
   box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
   box.showModal();
 }
-function dialog(title, name, then, remove) {
+/** Asks for a name. [reset] and [remove] each have a button under it, where there is something to reset or to delete. */
+function dialog(title, name, then, reset, remove) {
   const field = el('input', { name: 'name', maxlength: 40, autocomplete: 'off', required: '', value: name });
   const box = el('dialog', { 'aria-labelledby': 'asks' }, el('h2', { id: 'asks' }, title), el('form', { method: 'dialog' }, el('label', {}, 'Name', field),
     el('div', { class: 'pair' }, el('button', { type: 'button', class: 'tonal', onclick: () => box.close() }, 'Cancel'), el('button', { type: 'submit' }, 'Save')),
-    remove ? el('button', { type: 'button', class: 'quiet', onclick: () => { box.close(); remove(); } }, 'Delete this learner') : null));
+    ...[['Reset progress', reset], ['Delete this learner', remove]].map(([label, act]) => (act ? el('button', { type: 'button', class: 'quiet', onclick: () => { box.close(); act(); } }, label) : null))));
   $('form', box).addEventListener('submit', (e) => { const text = field.value.trim(); if (!text) { e.preventDefault(); return; } then(text); });
   open(box);
   field.select();
 }
-function sure(title, text, then) {
+function sure(title, text, yes, then) {
   const box = el('dialog', { 'aria-labelledby': 'asks' }, el('h2', { id: 'asks' }, title), el('p', {}, text),
-    el('div', { class: 'pair' }, el('button', { type: 'button', class: 'tonal', onclick: () => box.close() }, 'Cancel'), el('button', { type: 'button', class: 'risky', onclick: () => { box.close(); then(); } }, 'Delete')));
+    el('div', { class: 'pair' }, el('button', { type: 'button', class: 'tonal', onclick: () => box.close() }, 'Cancel'), el('button', { type: 'button', class: 'risky', onclick: () => { box.close(); then(); } }, yes)));
   open(box);
 }
 const told = (text) => { $('#told', main).textContent = text; };
