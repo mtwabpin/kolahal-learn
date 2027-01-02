@@ -5,7 +5,7 @@
 // @title Learn
 // @icon school
 // @author Kolahal
-// @version 3.1
+// @version 3.2
 // @widget list 4x2
 // @page
 // @modules progress, find
@@ -79,7 +79,7 @@ if (event?.name === "setup") {
 // ---- The lessons that are on the phone ----
 
 /**
- * After an update the lessons are those of the version before until the new ones are downloaded. Kolahal 1.28.0 and 1.29.0 wait for a
+ * After an update the lessons are those of the version before until the new ones are downloaded. Kolahal 1.28.0 and 1.29.0 waited for a
  * network that isn't metered with that. So their tables can be as an older version made them (tools/old-data.test.mjs has each form), and what one lacks is empty here.
  * Every query takes its tables from here: LESSONS and CHAPTERS, and WORDS, which says whether there is a list of words.
  */
@@ -188,7 +188,7 @@ function home() {
     items: subjects.map((s) => ({ icon: s.icon, title: s.title, detail: s.done ? `${s.done} of ${many(s.lessons, "lesson")} done` : `${s.about}, ${many(s.lessons, "lesson")}`, tap: open(`subject ${s.id}`, `Open ${s.title}`) })),
   }];
   if (rows.length) cards.unshift({ kind: "list", title: "Go on", items: rows });
-  if (!CURRENT) cards.unshift({ kind: "text", text: "New lessons are on their way. Until they are downloaded, you have those from before. On mobile data the download may wait for Wi-Fi." });
+  if (!CURRENT) cards.unshift({ kind: "text", text: "New lessons are on their way. Until they are downloaded, you have those from before." });
   if (paths().length) cards.push({ kind: "list", items: [{ icon: "route", title: "Paths", detail: "Lessons from different chapters that belong together, in order", tap: open("paths", "Open the paths") }] });
   cards.push({
     kind: "toggles", staleAfter: WEEK,
