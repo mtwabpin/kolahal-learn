@@ -76,6 +76,19 @@ if (event?.name === "setup") {
   return;
 }
 
+// ---- The lessons that are on the phone ----
+
+/**
+ * After an update the lessons are those of the version before until the new ones are downloaded. Kolahal 1.28.0 and 1.29.0 wait for a
+ * network that isn't metered with that. So their tables can be as an older version made them (tools/old-data.test.mjs has each form), and what one lacks is empty here.
+ * Every query takes its tables from here: LESSONS and CHAPTERS, and WORDS, which says whether there is a list of words.
+ */
+const has = (columns, table) => { try { db.query(`SELECT ${columns} FROM data.${table} LIMIT 1`); return true; } catch (e) { return false; } };
+const CURRENT = has("i, plain, also, needs", "lessons") && has("part, paths", "chapters"), WORDS = CURRENT || has("stem", "words");
+const filled = (table, columns, others) => `(SELECT ${columns}, ${Object.entries(others).map(([c, none]) => (has(c, table) ? c : `${none} AS ${c}`)).join(", ")} FROM data.${table})`;
+const LESSONS = CURRENT ? "data.lessons" : filled("lessons", "id, chapter, n, title, about, minutes, solid, words, lesson", { plain: "''", also: "''", needs: "''", i: "rowid" });
+const CHAPTERS = CURRENT ? "data.chapters" : filled("chapters", "id, subject, n, title, level", { part: "''", paths: "''" });
+
 // ---- Who learns, and what they have done ----
 
 /** Every learner, and the one whose turn it is. There is always one, without a name until someone gives it one. */
@@ -115,14 +128,14 @@ function keep() {
 
 /** A lesson as it was written, by its id. */
 function read(id) {
-  const row = db.query("SELECT lesson FROM data.lessons WHERE id = ?", [id])[0];
+  const row = db.query(`SELECT lesson FROM ${LESSONS} WHERE id = ?`, [id])[0];
   return row && JSON.parse(row.lesson);
 }
 /** A lesson with its chapter and subject, and whether it is done. [where] is SQL on l, c, s and d. */
 const lessons = (where, values = [], order = "s.n, c.n, l.n") => db.query(`
   SELECT l.i, l.id, l.title, l.plain, l.also, l.words, l.needs, l.about, l.minutes, l.solid, c.id AS chapter_id, c.title AS chapter, s.id AS subject_id, s.title AS subject, s.icon,
     d.day IS NOT NULL AS done
-  FROM data.lessons l JOIN data.chapters c ON c.id = l.chapter JOIN data.subjects s ON s.id = c.subject
+  FROM ${LESSONS} l JOIN ${CHAPTERS} c ON c.id = l.chapter JOIN data.subjects s ON s.id = c.subject
     LEFT JOIN done d ON d.lesson = l.id AND d.learner = ?
   WHERE ${where} ORDER BY ${order}`, [me.id, ...values]);
 /** Where to go on in a subject: the first lesson after [last] that isn't done, else the first one that isn't. */
@@ -130,7 +143,7 @@ function next(subject, last) {
   return onward(lessons("s.id = ?", [subject]), last);
 }
 /** The ways through lessons of several subjects: { id, title, about, part, lessons: [ids] }. part says whom it is for. */
-const paths = () => JSON.parse(db.query("SELECT paths FROM data.chapters WHERE paths <> ''")[0]?.paths ?? "[]");
+const paths = () => JSON.parse(db.query(`SELECT paths FROM ${CHAPTERS} WHERE paths <> ''`)[0]?.paths ?? "[]");
 /** The lessons of a path in its order, each as lessons() gives it. */
 function along(p) {
   const found = new Map(lessons(`l.id IN (${p.lessons.map(() => "?").join(", ")})`, p.lessons).map((l) => [l.id, l]));
@@ -167,7 +180,7 @@ function home() {
   const rows = now(), row = inARow();
   const subjects = db.query(`
     SELECT s.id, s.title, s.about, s.icon, count(l.id) AS lessons, count(d.lesson) AS done
-    FROM data.subjects s JOIN data.chapters c ON c.subject = s.id JOIN data.lessons l ON l.chapter = c.id
+    FROM data.subjects s JOIN ${CHAPTERS} c ON c.subject = s.id JOIN ${LESSONS} l ON l.chapter = c.id
       LEFT JOIN done d ON d.lesson = l.id AND d.learner = ?
     GROUP BY s.id ORDER BY s.n`, [me.id]);
   const cards = [{
@@ -175,6 +188,7 @@ function home() {
     items: subjects.map((s) => ({ icon: s.icon, title: s.title, detail: s.done ? `${s.done} of ${many(s.lessons, "lesson")} done` : `${s.about}, ${many(s.lessons, "lesson")}`, tap: open(`subject ${s.id}`, `Open ${s.title}`) })),
   }];
   if (rows.length) cards.unshift({ kind: "list", title: "Go on", items: rows });
+  if (!CURRENT) cards.unshift({ kind: "text", text: "New lessons are on their way. Until they are downloaded, you have those from before. On mobile data the download may wait for Wi-Fi." });
   if (paths().length) cards.push({ kind: "list", items: [{ icon: "route", title: "Paths", detail: "Lessons from different chapters that belong together, in order", tap: open("paths", "Open the paths") }] });
   cards.push({
     kind: "toggles", staleAfter: WEEK,
@@ -195,7 +209,7 @@ function home() {
 /** A subject's chapters in order, each with its lessons: { id, title, level, part, lessons, done }. part is the name of its group, where the subject has groups. */
 function chapters(id) {
   const list = lessons("s.id = ?", [id]);
-  return db.query("SELECT id, title, level, part FROM data.chapters WHERE subject = ? ORDER BY n", [id])
+  return db.query(`SELECT id, title, level, part FROM ${CHAPTERS} WHERE subject = ? ORDER BY n`, [id])
     .map((c) => ({ ...c, lessons: list.filter((l) => l.chapter_id === c.id) })).map((c) => ({ ...c, done: c.lessons.filter((l) => l.done).length }));
 }
 /** Chapters with their lessons, which fold. at is where to go on, and wanted the id of the chapter that is open at first. */
@@ -340,6 +354,8 @@ function search(text) {
   const typed = wanted(text), numbers = new Set();
   const fits = typed.map((t) => {
     const s = stem(t), fit = Object.create(null);
+    // Without the list of words, lessons are found by their text below.
+    if (!WORDS) return fit;
     // The words that are the same or begin like it. When there are none, it may be misspelled: then all that are about as long.
     let rows = db.query("SELECT word, at FROM data.words WHERE stem = ? OR substr(word, 1, ?) = ? OR substr(word, 1, ?) = ?", [s, t.length, t, s.length, s]), list = near(t, rows.map((r) => r.word));
     if (!list.length && t.length > 3) { rows = db.query("SELECT word, at FROM data.words WHERE length(word) BETWEEN ? AND ?", [t.length - 5, t.length + 3]); list = near(t, rows.map((r) => r.word)); }
